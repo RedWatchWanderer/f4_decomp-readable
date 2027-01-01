@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "types/InvMarkerData.h"
 #include "types/BSInvMarker.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141cfc620  bsmain/BSInvMarker.cpp:180
 
@@ -93,25 +94,6 @@ void InvMarkerData_SetScale(InvMarkerData* dst, float afScale)
 
 // @f4 0x141cfc760  bsmain/BSInvMarker.cpp:241
 namespace ns_InvMarkerData_LoadBinary {
-class NiBinaryStream
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(const void* data, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;      // 0x08
-    uint64_t Read(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
     char pad[0x398];
@@ -235,25 +217,6 @@ void BSInvMarker_CopyMembers(int64_t self, int64_t pDest)
 
 // @f4 0x141cfc920  bsmain/BSInvMarker.cpp:75
 namespace ns_BSInvMarker_LoadBinary {
-// Byte source the stream reads from: slot 5 reads a block, position at 0x08.
-class NiBinaryStream {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint64_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint64_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream {
 public:
     uint64_t unk000[115];
@@ -324,7 +287,7 @@ namespace ns_BSInvMarker_SaveBinary {
 struct NiStream;
 
 
-// An object with a member at +0x18.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSInvMarker {
     char unknown000[0x18];
     InvMarkerData Mark;
@@ -446,7 +409,7 @@ BSInvMarker* BSInvMarker_ctor(BSInvMarker* apThis)
 
 // @f4 0x141cfcbe0  bsmain/BSInvMarker.cpp:141
 namespace ns_CreateNS_BSInvMarker_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSInvMarker::Create
 void BSInvMarker_CreateObject();
 
 void CreateNS_BSInvMarker_Create(void)
@@ -583,7 +546,7 @@ void init_BSInvMarker_ms_RTTI()
 
 // @f4 0x142bfec30
 namespace ns_atexit_BSInvMarker_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSInvMarker::TagS'
 
 extern char BSInvMarker_TagS;
 void BSFixedString_dtor(void *object);

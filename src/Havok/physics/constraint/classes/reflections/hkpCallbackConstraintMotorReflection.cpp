@@ -8,7 +8,7 @@
 
 // @f4 0x141df1a70  Havok/physics/constraint/classes/reflections/hkpCallbackConstraintMotorReflection.cpp:110
 namespace ns_finishLoadedObjecthkpCallbackConstraintMotor {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkpCallbackConstraintMotor_vftable;
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkpCallbackConstraintMotor(void* p)
 
 // @f4 0x141df1a90  Havok/physics/constraint/classes/reflections/hkpCallbackConstraintMotorReflection.cpp:116
 namespace ns_cleanupLoadedObjecthkpCallbackConstraintMotor {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpCallbackConstraintMotor;
 

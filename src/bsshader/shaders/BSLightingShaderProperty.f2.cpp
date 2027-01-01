@@ -68,7 +68,7 @@ struct SceneMethods {
   void *baseMethods[6];
   void *(*asFadeNode)(SceneObject *);
   void *objectMethods[38];
-  void (*setCulled)(SceneObject *, bool);
+  void (*SetAppCulled)(SceneObject *, bool);
 };
 struct SceneObject {
   SceneMethods *methods;
@@ -110,10 +110,10 @@ void BSLightingShaderProperty::MakeValidForRendering(BSGeometry *apGeometry) {
       break;
   }
   if (!(BSGeometry_GetVertexDesc(apGeometry) & 0x80200000000000ull))
-    apGeometry->methods->setCulled(apGeometry, true);
+    apGeometry->methods->SetAppCulled(apGeometry, true);
   if (!(BSGeometry_GetVertexDesc(apGeometry) & 0x401000000000000ull) &&
       !((ulFlags & (1ull << 12)) > 0))
-    apGeometry->methods->setCulled(apGeometry, true);
+    apGeometry->methods->SetAppCulled(apGeometry, true);
   LightingMaterial *pmat = this->pMaterial;
   if ((ulFlags & (1ull << 20)) > 0) {
     pmat->normal = BSGraphics_gState_pDefaultTextureBlack_m_pObject;
@@ -269,7 +269,7 @@ struct BSLightingShaderProperty {
 struct BSTextureSet;
 struct LandscapeTextureMethods {
     void* precedingMethods[43];
-    void (*load)(BSTextureSet*, unsigned, TextureRef&, bool);
+    void (*GetTexture)(BSTextureSet*, unsigned, TextureRef&, bool);
 };
 struct BSTextureSet {
     LandscapeTextureMethods* methods;
@@ -308,9 +308,9 @@ void ApplyLandscapeTextureLayer(BSLightingShaderProperty& property, unsigned aiI
         metalness = &pmat.layerWetness[5][index];
     }
     if (apTexSet) {
-        apTexSet->methods->load(apTexSet, 0, *pdiffusetex, true);
-        apTexSet->methods->load(apTexSet, 1, *pnormaltex, false);
-        apTexSet->methods->load(apTexSet, 7, *psmoothspectex, false);
+        apTexSet->methods->GetTexture(apTexSet, 0, *pdiffusetex, true);
+        apTexSet->methods->GetTexture(apTexSet, 1, *pnormaltex, false);
+        apTexSet->methods->GetTexture(apTexSet, 7, *psmoothspectex, false);
         if (shaderData.wetness[0] != -1.0f)
             *pfWetnessControl_SpecScale = shaderData.wetness[0];
         if (shaderData.wetness[1] != -1.0f)

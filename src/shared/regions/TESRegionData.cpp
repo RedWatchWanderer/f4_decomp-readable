@@ -75,6 +75,7 @@ bool TESRegionData::LoadRegionData(REGION_DATA_BASE* apData)
 }   // namespace ns_TESRegionData_LoadRegionData
 
 // @f4 0x14028c520  shared/regions/TESRegionData.cpp:81
+// src: PDB 1.10.155 name TESRegionData::SetPriority.
 struct Record
 {
     unsigned __int64 field00;
@@ -83,7 +84,7 @@ struct Record
 };
 
 // src: reasoned - stores a percentage up to one hundred and returns whether it was accepted.
-bool SetPercentageIfValid(Record* record, unsigned char acPriority)
+bool TESRegionData_SetPriority(Record* record, unsigned char acPriority)
 {
     bool blegit = acPriority <= 100;
     if (blegit)

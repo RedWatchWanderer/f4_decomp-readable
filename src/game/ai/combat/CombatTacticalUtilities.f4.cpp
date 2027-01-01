@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatTacticalUtilities in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
@@ -46,48 +48,6 @@ public:
     uint8_t unknown2d4[0x1bc];
 };
 
-// src: PDB 1.10.155 (the class template: the member, the constructors, the destructor, the assignment, the conversion, the dereference, Acquire and Release; the bodies as the game's own copies of the reference instance have them)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-    bool operator!=(T* pObject) const { return m_pObject != pObject; }
-    bool operator==(T* pObject) const { return m_pObject == pObject; }
-
-protected:
-    T* Acquire(T* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(T* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template, member; the size, 0x4)
 template <int IndexBits, int AgeBits>
@@ -147,7 +107,7 @@ public:
         {
             aspObject = 0;
         }
-        return aspObject.getPtr() != 0;
+        return aspObject != 0;
     }
 };
 
@@ -265,15 +225,15 @@ void CombatSuppressiveFireBehavior::StartedSuppression()
     WaitTimer.StartFor(fCombatSuppressiveFirePathingWaitTime_uValue_str);
 
     CombatHandlePtr<Actor> spsuppressor(hSuppressor);
-    if (spsuppressor.getPtr())
+    if (spsuppressor)
     {
-        if (hSuppressor != hRequester && !spsuppressor.getPtr()->m_uFlags.GetBit(14)
+        if (hSuppressor != hRequester && !spsuppressor->m_uFlags.GetBit(14)
             && eType != NONE && !QFlag(4))
         {
             if (QFlag(3))
             {
                 CombatHandlePtr<Actor> spRequester(hRequester);   // Q14: the resolved requester, kept for the bytes (the PDB lists no such local); 578 B with the named handles, 528 B with a temporary handle
-                BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(spsuppressor.getPtr(), spRequester.getPtr(), 3, DST_COMBAT_PROVIDE_SUPPORT,
+                BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(spsuppressor, spRequester, 3, DST_COMBAT_PROVIDE_SUPPORT,
                                              false, -1.0f);
             }
             else
@@ -285,7 +245,7 @@ void CombatSuppressiveFireBehavior::StartedSuppression()
                     bool bresult;   // Q14: the dialogue result kept across the requester release, kept for the bytes (the PDB lists no such local); 578 B with the named requester handles and this result local, 528 B with a temporary handle and the result passed straight to the flag setter
                     {
                         CombatHandlePtr<Actor> spRequester(hRequester);   // Q14: the resolved requester, kept for the bytes (the PDB lists no such local); 578 B with the named handles, 528 B with a temporary handle
-                        bresult = BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(spsuppressor.getPtr(), spRequester.getPtr(),
+                        bresult = BSTSingletonSDMBase_pinstanceS_CombatDialogueManager->StartDialogue(spsuppressor, spRequester,
                                                                 3, edialogueTopicArray[eSuppressionType],
                                                                 false, -1.0f);
                     }
@@ -300,17 +260,6 @@ void CombatSuppressiveFireBehavior::StartedSuppression()
 
 // @f4 0x1409b52f0  game/ai/combat/CombatTacticalUtilities.cpp:167
 namespace ns_CombatSuppressiveFireBehavior_SaveGame {
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
-  void DecRefCount() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) & 0x3ff) == 0)
-      DeleteThis();
-  }
-  unsigned int uiRefCount;
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class Actor : public TESObjectREFR {};
@@ -395,7 +344,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
@@ -404,18 +353,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
   }
   return spSmartPointerOut.m_pObject != 0;
 }
-
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &aPoint) : x(aPoint.x), y(aPoint.y), z(aPoint.z) {}
-  NiPoint3 &operator=(const NiPoint3 &aPoint) {
-    x = aPoint.x;
-    y = aPoint.y;
-    z = aPoint.z;
-    return *this;
-  }
-};
 
 class AITimer {
 public:

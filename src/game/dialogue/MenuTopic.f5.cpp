@@ -423,15 +423,6 @@ inline Actor* TESObjectREFR::AsActor() {
     return cFormType == ACHR_ID ? static_cast<Actor*>(this) : 0;
 }
 class PlayerCharacter : public Actor {};
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  T *m_pObject;
-};
 
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ObjectHandle&, NiPointer<TESObjectREFR>&);
 extern PlayerCharacter* pPlayer;
@@ -468,7 +459,7 @@ public:
     }
 };
 inline Actor* AsSpeakerActor(const NiPointer<TESObjectREFR>& speaker) {
-    return speaker.m_pObject ? speaker.m_pObject->AsActor() : 0;
+    return speaker ? speaker->AsActor() : 0;
 }
 struct SpeakerLayerName { TESObjectREFR*& speaker; };
 // Q14: The input manager uses this vtable for the speaker name callback.

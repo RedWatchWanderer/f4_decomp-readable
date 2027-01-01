@@ -1,4 +1,8 @@
 // Functions of shared/tesforms/gameplay/BGSMusicSingleTrack in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -20,6 +24,7 @@
 #include "Setting.h"
 #include "BSSoundHandle.h"
 #include "enums/BSCRC32.h"
+#include "BSTArray.inl"
 
 // @f4 0x1404b8df0  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:98
 extern int uiSingleClassKey;
@@ -256,7 +261,7 @@ public:
     LoopData* pLoopData;           // 58 LNAM
 };
 
-// src: reasoned name (vtable slot 12 of BGSMusicSingleTrack: reads the track's chunks)
+// src: PDB 1.10.155 (name) (vtable slot 12 of BGSMusicSingleTrack: reads the track's chunks)
 void BGSMusicSingleTrack::Load(TESFile* apFile)
 {
     ChunkID chunk = apFile->TESFile_GetTESChunk();
@@ -913,32 +918,7 @@ const void** AutoRegisterFactory_BGSMusicSingleTrack(const void** creator, const
 }
 
 // @f4 0x1404b9c40  bscore/BSTArray.inl:72
-namespace ns_BSTArray_float_BSTArrayHeapAllocator_ctor_BGSMusicSingleTrack {
-struct UInt32HeapArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase elements;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* elements);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* elements, BSTArrayBase::IAllocatorFunctor& allocator,
-                   uint32_t capacity, uint32_t elementSize);
-
-// src: reasoned name from initializing, reserving, and setting the size of a four-byte array.
-UInt32HeapArray* InitializeUInt32HeapArray(UInt32HeapArray* array, uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    BSTArrayHeapAllocator_ctor(&array->allocator);
-    BSTArrayBase_ctor(&array->elements);
-
-    array->elements.size = 0;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->allocator);
-    const uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    if (BSTArrayBase_InitialReserve(&array->elements, allocator, capacity, sizeof(uint32_t)) && aiInitialSize) {
-        array->elements.size = aiInitialSize;
-    }
-    return array;
-}
-}   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_ctor_BGSMusicSingleTrack
+template BSTArray<float, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x1404b9cf0  shared/audio/BGSAudio.h:90
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
@@ -1124,39 +1104,10 @@ int BGSMusicSingleTrack_GetType()
 }
 
 // @f4 0x1404b9f80  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_float_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_float_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_float_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 4);
-}
-}   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<float, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1404b9fc0  bscore/BSTArray.inl:1495
-extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED resets the count and reserves at least the new count before restoring it on success.
-void ResetAndReserveHeapArrayFor4ByteEntries(uint8_t* fields, uint32_t minimum, uint32_t count) {
-    uint32_t capacity = minimum > count ? minimum : count;
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    entries->size = 0;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, fields};
-    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0x4) && count) {
-        entries->size = count;
-    }
-}
+template bool BSTArray<float, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x1429d01d0  shared/tesforms/gameplay/BGSMusicSingleTrack.cpp:47
 namespace ns_init_fMusicDuckingSeconds {
@@ -1327,7 +1278,7 @@ void BSTScatterTableBase_Rehash_BSIMusicTrack(Registry* registry);
 int atexit_atonexit(void* function);
 
 // Registers a creator with the factory manager during static initialisation.
-int init_registerBGSMusicSingleTrackTrack() {
+void init_registerBGSMusicSingleTrackTrack() {
     if (uiSingleClassKey == 0) {
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiSingleClassKey, "BGSMusicSingleTrack", BSCRC32::FORCE_CASE_NONE, 0);
     }
@@ -1345,7 +1296,7 @@ int init_registerBGSMusicSingleTrackTrack() {
         }
     }
     registerBGSMusicSingleTrackTrack = &AutoRegisterCreator_vftable_BGSMusicSingleTrack;
-    return atexit_atonexit(&atexit_registerBGSMusicSingleTrackTrack);
+    atexit_atonexit(&atexit_registerBGSMusicSingleTrackTrack);
 }
 }   // namespace ns_init_registerBGSMusicSingleTrackTrack
 
@@ -1542,7 +1493,7 @@ void DestroyINISetting_fMusicUnDuckingSeconds_Audio()
 }   // namespace ns_atexit_fMusicUnDuckingSeconds
 
 // @f4 0x142b6bd80
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerBGSMusicSingleTrackTrack'
 
 extern char IBSTCreator_BSIMusicTrack_vftable;
 extern void* registerBGSMusicSingleTrackTrack;

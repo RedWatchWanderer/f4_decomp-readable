@@ -647,7 +647,7 @@ void NiMeshParticleSystem_UpdateWorldBound(uint64_t self)
 }
 
 // @f4 0x141c61980  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:222
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiMeshParticleSystem::Create
 void NiMeshParticleSystem_CreateObject();
 
 void CreateNS_NiMeshParticleSystem_Create(void)

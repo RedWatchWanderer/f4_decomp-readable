@@ -11,7 +11,7 @@ struct KDTree
     static int getLUTSize(int);
 };
 } // namespace Umbra
-bool UmbraAABBOverlaps(const float*, const float*);
+bool Umbra_intersect(const float*, const float*);
 
 struct Vec3
 {
@@ -205,7 +205,7 @@ bool Umbra_StartCellFinder_findStartCells(Visitor* visitor, Handle handle, const
         switch (visitor->query->mode)
         {
         case 0:
-            inside = UmbraAABBOverlaps(&box.low.x, visitor->query->data);
+            inside = Umbra_intersect(&box.low.x, visitor->query->data);
             break;
         case 1:
             inside = Umbra_intersect_AABB_Quad(&box.low.x, visitor->query->data);
@@ -269,7 +269,7 @@ bool Umbra_StartCellFinder_findStartCells(Visitor* visitor, Handle handle, const
 // @f4 0x1429144f0
 namespace ns_Umbra_StartCellFinder_findStartCellsForObject {
 extern const __m128 Umbra_g_intScale;
-bool UmbraAABBOverlaps(const float* first, const float* second);
+bool Umbra_intersect(const float* first, const float* second);
 
 namespace Umbra
 {
@@ -615,7 +615,7 @@ namespace Umbra {
 switch (m_shape->mode)
 {
 case 0:
- return UmbraAABBOverlaps(&bounds.mn.x, reinterpret_cast<const float*>(m_shape->data));
+ return Umbra_intersect(&bounds.mn.x, reinterpret_cast<const float*>(m_shape->data));
 case 1:
  return intersect(bounds, *reinterpret_cast<const Quad*>(m_shape->data));
 case 2:

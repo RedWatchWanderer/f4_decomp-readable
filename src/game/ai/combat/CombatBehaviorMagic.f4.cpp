@@ -55,35 +55,6 @@
 // @f4 0x14115e800  game/ai/combat/CombatBehaviorMagic.cpp:93
 namespace ns_CombatBehaviorContextMagic_ctor_CombatInventoryItem {
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-
 class TESForm
 {
 public:
@@ -297,14 +268,14 @@ public:
             HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             arspObject = static_cast<T*>(rEntry.pObject);
             if (!(rEntry.iBits & 0x4000000) || (rEntry.iBits & 0x3E00000) != uiAge
-                || ((unsigned int)arspObject.m_pObject->m_uiRefCount >> 11) != uiIndex)
+                || ((unsigned int)arspObject->m_uiRefCount >> 11) != uiIndex)
                 arspObject = 0;
         }
         else
         {
             arspObject = 0;
         }
-        return arspObject.m_pObject != 0;
+        return arspObject != 0;
     }
 };
 
@@ -326,7 +297,7 @@ public:
     {
         if (arProxy.hHandle.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hHandle, spObject);
-            pObject = spObject.m_pObject;
+            pObject = spObject;
         } else {
             pObject = arProxy.pPtr;
         }
@@ -595,7 +566,7 @@ public:
     virtual void UnknownVirtual50();  // placeholder, not used here
     virtual void UnknownVirtual58();  // placeholder, not used here
     virtual void UnknownVirtual60();  // placeholder, not used here
-    virtual void SetAimController(CombatProjectileAimController* apController);  // src: reasoned
+    virtual void SetupAimController(CombatProjectileAimController* apController);  // src: reasoned
 };
 
 class CombatInventoryItem
@@ -685,7 +656,7 @@ CombatBehaviorContextMagic::CombatBehaviorContextMagic(CombatInventoryItem* apEq
                 pAim->uiFlags &= ~0x400;
         }
         spAimController->fAimVariance = pMagic->GetCastingType() == 2 ? fCombatMagicConcentrationAimVariance_uValue_str : fCombatMagicImmediateAimVariance_uValue_str;
-        spCaster->SetAimController(spAimController);
+        spCaster->SetupAimController(spAimController);
         CombatProjectileAimController* pAim = spAimController;
         if (AITimer_fTimer - pAim->UpdateTimer_fStartTime >= pAim->UpdateTimer_fTargetTime && pAim->CanUpdate())
             pAim->Update();
@@ -2351,7 +2322,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -2374,8 +2345,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
 
     };
     enum STATUS : int;
@@ -2872,7 +2843,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -2895,8 +2866,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
 
         template <class T>
         T* Get() const;
@@ -3068,29 +3039,6 @@ struct BSHandleRefObject {
   long uiRefCount;
 };
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
-
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   BSUntypedPointerHandle() : iBits(0) {}
@@ -3121,12 +3069,12 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const HandleTy
     HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
+        ((unsigned)spSmartPointerOut->uiRefCount >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut != 0;
 }
 namespace MagicSystem {
 enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT };

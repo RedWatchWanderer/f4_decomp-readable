@@ -17,7 +17,7 @@
 
 // @f4 0x141e05ad0  Havok/physics/physics/classes/reflections/hknpDefaultExternMeshShapeGeometryReflection.cpp:70
 namespace ns_finishLoadedObjecthknpDefaultExternMeshShapeGeometry {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpDefaultExternMeshShapeGeometry_vftable;
 
@@ -32,7 +32,7 @@ void finishLoadedObjecthknpDefaultExternMeshShapeGeometry(void* p)
 
 // @f4 0x141e05af0  Havok/physics/physics/classes/reflections/hknpDefaultExternMeshShapeGeometryReflection.cpp:76
 namespace ns_cleanupLoadedObjecthknpDefaultExternMeshShapeGeometry {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpDefaultExternMeshShapeGeometry;
 

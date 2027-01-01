@@ -21,7 +21,7 @@ extern "C" int getLayoutAlignment(const hkClassMember* m, int type, int bytesInP
 extern "C" void s_setOffset(const hkClassMember* m, int offset);
 extern "C" void hkClass_setObjectSize(hkClass* c, int size);
 
-int getMemberSize(const hkClassMember& member, const hkStructureLayout::LayoutRules& rules, hkClassMember::Type type);
+int computeMemberSize(const hkClassMember& member, const hkStructureLayout::LayoutRules& rules, hkClassMember::Type type);
 
 static inline void alignOffset(int& offset, int align) {
     int rem = offset % align;
@@ -77,7 +77,7 @@ extern "C" void retargetClassInplace(hkClass* topLevelClass, const hkStructureLa
             if (curOff != offset) {
                 s_setOffset(&m, offset);
             }
-            offset += getMemberSize(m, *rules, (hkClassMember::Type)*(const hkUint8*)((const char*)&m + 0x18));
+            offset += computeMemberSize(m, *rules, (hkClassMember::Type)*(const hkUint8*)((const char*)&m + 0x18));
         }
 
         int padded = offset;

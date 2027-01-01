@@ -934,7 +934,7 @@ extern const float fCombatChargingGoalAngleFarMaxDistance_uValue_str;   // 1024:
 extern const float fCombatChargingGoalAngleFarMin_uValue_str;   // 10: the smallest angle
 extern const float fCombatChargingGoalAngleFarMax_uValue_str;   // 30: the largest angle
 
-float MapRangeClamped(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
+float CombatAIFormulas_Interpolate(float afValue, float afInMin, float afInMax, float afOutMin, float afOutMax);
 
 // src: PC_PDB_2019 (CombatChargingSearchData; the member names past the points are reasoned)
 class CombatChargingSearchData
@@ -968,7 +968,7 @@ void CombatChargingSearchData::Setup(const NiPoint3& arStartLocation, const NiPo
     if (fStartDistance > fRange + fCombatChargingNearDistance_uValue_str)
     {
         fChargeDistance = fChargeDistance < fStartDistance ? fChargeDistance : fStartDistance;
-        fGoalAngle = MapRangeClamped(fStartDistance, fCombatChargingGoalAngleFarMinDistance_uValue_str, fCombatChargingGoalAngleFarMaxDistance_uValue_str, fCombatChargingGoalAngleFarMin_uValue_str, fCombatChargingGoalAngleFarMax_uValue_str);
+        fGoalAngle = CombatAIFormulas_Interpolate(fStartDistance, fCombatChargingGoalAngleFarMinDistance_uValue_str, fCombatChargingGoalAngleFarMaxDistance_uValue_str, fCombatChargingGoalAngleFarMin_uValue_str, fCombatChargingGoalAngleFarMax_uValue_str);
     }
 }
 }   // namespace ns_CombatChargingSearchData_Setup
@@ -2858,7 +2858,7 @@ bool AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3::AdvanceSearc
 }   // namespace ns_AStarSearch_BuildPathStep_CombatNavmeshSearchNode
 
 // @f4 0x14086c010  game/ai/combat/CombatTargetMap.h:41
-float GetAngleDelta_BGSProcedureActivate(float value);  // the measured offset
+float GetAngleDelta_BGSProcedureActivate(float value, float);  // the measured offset
 
 // src: reasoned name. A value and its allowed range.
 struct ToleranceCheck {
@@ -2867,9 +2867,9 @@ struct ToleranceCheck {
 };
 
 // src: reasoned name. Whether the measured offset is within half the range.
-bool CombatTargetLocationAngle_CheckAngle_CombatBehaviorChargingMovement(const ToleranceCheck* check)
+bool CombatTargetLocationAngle_CheckAngle_CombatBehaviorChargingMovement(const ToleranceCheck* check, float afAngle)
 {
-    return check->range * 0.5f > fabsf(GetAngleDelta_BGSProcedureActivate(check->value));
+    return check->range * 0.5f > fabsf(GetAngleDelta_BGSProcedureActivate(check->value, afAngle));
 }
 
 // @f4 0x14086d6e0  game/ai/combat/CombatPathBuilder.inl:503

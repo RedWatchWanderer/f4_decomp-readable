@@ -1,4 +1,7 @@
 // Functions of bsscript/BSScriptObjectBindPolicy in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -26,6 +29,11 @@
 #include "layout/BSTScatterTableKernel_BSFixedString_BoundScript.h"
 #include "layout/BSTSmartPointer_BoundScript.h"
 #include "layout/BoundScript_SimpleValue.h"
+#include "BSTArray.inl"
+#include "BSTSmartPointer.h"
+#include "types/ScrapHeap.h"
+#include "BSTScrapHashMap.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x1426ea270  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_MergedBoundScript {
@@ -126,14 +134,8 @@ void BSTScatterTableKernel_ConstructEntry_BSTSmallSharedArray_BoundScript(Dest* 
 }
 
 // @f4 0x1426ea370  bscore/bstscraphashmap.h:43
-namespace ns_BSTScatterTableScrapAllocator_Deallocate_BSTSmartPointer {
-void ScrapHeap_Deallocate(void*);
-
-void BSTScatterTableScrapAllocator_Deallocate_BSTSmartPointer(void* apArg1)
-{
-    ScrapHeap_Deallocate(*(void**)apArg1);
-}
-}   // namespace ns_BSTScatterTableScrapAllocator_Deallocate_BSTSmartPointer
+namespace BSScript { class BoundScript; }
+template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1426ea380  bscore/bstscraphashmap.h:43
 namespace ns_BSTScatterTableScrapAllocator_Deallocate_MergedBoundScript {
@@ -182,34 +184,8 @@ void BSTScatterTableKernel_DestructEntry_MergedBoundScript(BSFixedStringTarget* 
 }
 
 // @f4 0x1426ea450  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy_2 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptObjectBindPolicy_2
+namespace BSScript { class BoundScript; }
+template const BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x1426ea500  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSScript_BoundScript_BSTScatterTableScrapAllocator {
@@ -305,40 +281,8 @@ extern "C" bool BSTScatterTableBase_GetAtImpl_BSTSmallSharedArray_BoundScript(BS
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSTSmallSharedArray_BoundScript
 
 // @f4 0x1426ea640  bscore/BSTScatterTable.h:236
-// BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::BoundScript,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
-struct BSFixedStringBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntry {
-    void* Key;
-    void* Value;
-    BSFixedStringBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys BSFixedString and values BSTSmartPointer<BSScript::BoundScript,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
-struct BSFixedStringBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntryKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(BSFixedStringBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntry* apTable);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntry* apTable)
-{
-    BSFixedStringBSTSmartPointerBSScript_BoundScriptBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
+namespace BSScript { class BoundScript; }
+template BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetNewEntry(BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x1426ea6a0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_MergedBoundScript {
@@ -498,28 +442,12 @@ void* BSTSmartPointer_GetPtr_BSScript(const Holder* holder)
 }
 
 // @f4 0x1426ea7f0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptObjectBindPolicy(layout::BSTScatterTableKernel_BSFixedString_BoundScript* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = rcx->uiSize;
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+namespace BSScript { class BoundScript; }
+template BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableKernel::HashToEntry(BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int);
 
 // @f4 0x1426ea810  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSScriptObjectBindPolicy_2(layout::BSTScatterTableKernel_BSFixedString_BoundScript* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = rcx->uiSize;
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+namespace BSScript { class BoundScript; }
+template const BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableKernel::HashToEntry(const BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int) const;
 
 // @f4 0x1426ea830  bscore/BSTScatterTable.h:217
 namespace ns_BSTScatterTableKernel_HashToEntry_MergedBoundScript {
@@ -591,11 +519,8 @@ extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint
 }   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptObjectBindPolicy_2
 
 // @f4 0x1426ea8b0  bscore/BSTScatterTable.h:213
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BoundScript_BSTSmartPointerIntrusiveRefCount(layout::BSTScatterTableKernel_BSFixedString_BoundScript* ring, unsigned int auiHashValue)
-{
-    return (ring->uiSize - 1) & auiHashValue;
-}
+namespace BSScript { class BoundScript; }
+template unsigned int BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x1426ea8c0  bscore/BSTScatterTable.h:213
 // Maps an index onto this ring's live slot range (wrap size stored at +0x04).
@@ -685,10 +610,8 @@ bool AttenIndexArrayInitialSetup(AttenIndexArray* this_, uint32_t aiReserveSize,
 }
 
 // @f4 0x1426eaa30  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSScript_BoundScript_BSTScatterTableScrapAllocator()
-{
-}
+namespace BSScript { class BoundScript; }
+template void BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpFunctor(const BSFixedString&, const BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1426eaa40  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
@@ -775,11 +698,8 @@ unsigned int FindBoundObjectOnParentFunctor::QFound() {
 }   // namespace ns_BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_QFound
 
 // @f4 0x1426eaac0  bscore/BSTScatterTable.h:1615
-// Returns the object it is handed unchanged.
-void* BSTScatterTableDefaultKVStorage_QKey_BSFixedString_BoundScript(void* object)
-{
-    return object;
-}
+namespace BSScript { class BoundScript; }
+template const BSFixedString& BSTScatterTableDefaultKVStorage<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::QKey() const;
 
 // @f4 0x1426eaad0  bscore/BSTScatterTable.h:1615
 // Returns the object it is handed unchanged.
@@ -789,11 +709,8 @@ void* BSTScatterTableDefaultKVStorage_QKey_MergedBoundScript(void* object)
 }
 
 // @f4 0x1426eaae0  bscore/BSTScatterTable.h:77
-// Returns the object it is handed unchanged.
-void* BSTScatterTableEntry_QKey_BSScript_BoundScript(void* object)
-{
-    return object;
-}
+namespace BSScript { class BoundScript; }
+template const BSFixedString& BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x1426eaaf0  bscore/BSTScatterTable.h:77
 // Returns the object it is handed unchanged.
@@ -823,11 +740,8 @@ void* BSTSmallSharedArray_QPtr_BSScriptObjectBindPolicy_2(void* rcx)
 }
 
 // @f4 0x1426eab20  bscore/bsthashmap.h:309
-// Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
-int BSTHashMapBase_QSize_BoundScript_BSTDefaultScrapScatterTable(const int* bounds)
-{
-    return bounds[3] - bounds[4];
-}
+namespace BSScript { class BoundScript; }
+template unsigned int BSTScrapHashMap<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::MapBase::QSize() const;
 
 // @f4 0x1426eab30  bscore/bsthashmap.h:309
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
@@ -891,14 +805,8 @@ int CalculatePropertySizeFunctor::QSize() { return uiSize; }
 }   // namespace ns_BSScript_ObjBindPolicyInternal_CalculatePropertySizeFunctor_QSize
 
 // @f4 0x1426eab90  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_BoundScript_BSTScatterTableScrapAllocator {
-struct BSTScatterTableBase { char pad00[0x4]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
-
-// src: REASONED combines the two unsigned fields with the observed arithmetic operation.
-uint32_t SubtractDwordFieldsAt4And8(const BSTScatterTableBase* fields) {
-    return fields->uiSize - fields->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_BoundScript_BSTScatterTableScrapAllocator
+namespace BSScript { class BoundScript; }
+template unsigned int BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableBase::QSizeImpl() const;
 
 // @f4 0x1426eaba0  bscore/BSTScatterTable.h:1243
 struct Object
@@ -939,20 +847,8 @@ unsigned int WritePropertyFunctor::QSuccess() {
 }
 
 // @f4 0x1426eabd0  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSScript_BoundScript {
-extern char BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BSScript_BoundScript() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSScript_BoundScript() const
-{
-    return &BSTScatterTableKernel_deadbeef_BSScript_BoundScript_BSTScatterTableScrapAllocator;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSScript_BoundScript
+namespace BSScript { class BoundScript; }
+template BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableKernel::QTerminatorAddr();
 
 // @f4 0x1426eabe0  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_MergedBoundScript {
@@ -971,16 +867,8 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_Me
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_MergedBoundScript
 
 // @f4 0x1426eabf0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSScript_BoundScript {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_BSScript_BoundScript(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSScript_BoundScript
+namespace BSScript { class BoundScript; }
+template const BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableDefaultKVStorage<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::QValue() const;
 
 // @f4 0x1426eac00  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_MergedBoundScript {
@@ -995,16 +883,8 @@ void* BSTScatterTableDefaultKVStorage_QValue_MergedBoundScript(UnkObject* self) 
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_MergedBoundScript
 
 // @f4 0x1426eac10  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BSScript_BoundScript {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_BSScript_BoundScript(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BSScript_BoundScript
+namespace BSScript { class BoundScript; }
+template const BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x1426eac20  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_MergedBoundScript {
@@ -1019,87 +899,8 @@ void* BSTScatterTableEntry_QValue_MergedBoundScript(UnkObject* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_MergedBoundScript
 
 // @f4 0x1426eac30  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTScatterTableScrapAllocator {
-// Doubles the entry array of a scatter table (8 entries the first time) and inserts the used entries of the old
-// array again; its arrays come from a scrap heap.
-
-typedef unsigned int uint32_t;
-typedef unsigned long long uint64_t;
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
-
-inline uint32_t HashKey(const uint64_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-    return hash;
-}
-
-class ScrapHeap  // src: CommonLibF4 (RE/Bethesda/MemoryManager.h); a private stand-in
-{
-public:
-    void* ScrapHeap_Allocate(uint64_t size, uint32_t alignment);  // ScrapHeap::Allocate (src: CommonLibF4 id 1085394)
-    void ScrapHeap_Deallocate(void* block);                          // ScrapHeap::Deallocate (src: CommonLibF4 id 923307)
-};
-
-// A BSTScatterTable on a scrap heap (field names after CommonLibF4); a private stand-in until include/ has it.
-class BSTScatterTableBase
-{
-public:
-    struct Entry
-    {
-        uint64_t Key;
-        uint64_t Value;
-        Entry* pNext;
-    };
-
-    void BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_2(Entry* table, uint32_t hash, const Entry& item);  // inserts a key and value
-    void BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTScatterTableScrapAllocator();
-
-    unsigned char unknown000[4];
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    Entry* pTerminator;
-    ScrapHeap* pThreadScrapHeap;
-    Entry* pTable;
-};
-
-void BSTScatterTableBase::BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTScatterTableScrapAllocator()
-{
-    uint32_t oldCapacity = uiSize;
-    Entry* poldTable = pTable;
-    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-
-    Entry* newEntries = static_cast<Entry*>(pThreadScrapHeap->ScrapHeap_Allocate(uinewsize * sizeof(Entry), 16));
-    uiSize = uinewsize;
-    uiFree = uinewsize;
-    pTable = newEntries;
-    uiLastFree = uinewsize;
-    if (newEntries)
-    {
-        Entry* entry = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count)
-        {
-            entry->pNext = 0;
-            ++entry;
-        }
-    }
-
-    if (poldTable)
-    {
-        Entry* entry = poldTable;
-        uint32_t uioldsize = oldCapacity;
-        while (uioldsize--)
-        {
-            if (entry->pNext)
-                BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_2(pTable, HashKey(entry->Key), *entry);
-            ++entry;
-        }
-        pThreadScrapHeap->ScrapHeap_Deallocate(poldTable);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTScatterTableScrapAllocator
+namespace BSScript { class BoundScript; }
+template void BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableBase::Rehash();
 
 // @f4 0x1426ead00  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_MergedBoundScript {
@@ -1191,7 +992,7 @@ static inline BSTScatterTableEntry* AllocEntries(void* alloc, uint32_t n) {
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;
@@ -1503,73 +1304,15 @@ void** BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Reserve(BlockPo
 
 // @f4 0x1426eb300  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct MergedBoundScript {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
 }   // namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_SetAllocSize::MergedBoundScript, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1426eb380  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_2 {
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSScript_BoundScript_BSTScatterTableScrapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSScript_BoundScript_BSTScatterTableScrapAllocator(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy_2
+namespace BSScript { class BoundScript; }
+template bool BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableKernel::SetAt(BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x1426eb4d0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_3 {
@@ -1769,47 +1512,8 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArra
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BSScriptObjectBindPolicy_2
 
 // @f4 0x1426eb960  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_2 {
-struct ScriptObject;
-struct ScriptReference
-{
-    ScriptObject* pPtr;
-};
-struct Entry
-{
-    FixedString Key;
-    ScriptReference Value;
-    Entry* pNext;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const void* key, uint32_t seed);
-
-struct ScriptTable
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextFree;
-    Entry* chainEnd;
-    void* allocator;
-    Entry* entries;
-
-    bool BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy(Entry* storage, uint32_t hash, const char* const& name,
-                       const ScriptReference& value, bool* inserted);
-    void BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTScatterTableScrapAllocator();
-    void BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_2(const char* const& name, const ScriptReference& value);
-};
-
-void ScriptTable::BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_2(const char* const& aKey, const ScriptReference& aValue)
-{
-    uint32_t hashValue;
-    BSCRC32_GenerateCRC_uint64(&hashValue, aKey, 0);
-    const uint32_t hash = hashValue;
-    bool functor;
-    while (!BSTScatterTableKernel_SetAt_BSScriptObjectBindPolicy(entries, hash, aKey, aValue, &functor))
-        BSTScatterTableBase_Rehash_BSScript_BoundScript_BSTScatterTableScrapAllocator();
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSScriptObjectBindPolicy_2
+namespace BSScript { class BoundScript; }
+template bool BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>>::TableBase::SetAtImpl(const BSFixedString&, const BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1426eb9f0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_BSScript_BSScriptObjectBindPolicy_3 {

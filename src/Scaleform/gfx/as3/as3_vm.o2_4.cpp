@@ -22,6 +22,9 @@
 #include "layout/DisplayObjectBase.h"
 #include "layout/Ptr_TreeNode.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { struct ClassInfo; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class VMAppDomain; } } }
+
 // @f4 0x1420a6ed0  Scaleform/kernel/sf_hash.h:1141
 namespace ns_Scaleform_HashNode_NodeRef_GetHash_Object {
 struct Scaleform_HashNode_NodeRef;
@@ -3138,7 +3141,7 @@ struct Image
     virtual void unk68();
     virtual void unk70();
     virtual void unk78();
-    virtual void unk80();
+    virtual void GetMatrixInverse();
 };
 
 struct ImageDelegate
@@ -3153,7 +3156,7 @@ struct ImageDelegate
 
 void Scaleform_Render_ImageDelegate_GetMatrixInverse(ImageDelegate* obj)
 {
-    obj->inner->unk80();
+    obj->inner->GetMatrixInverse();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetMatrixInverse
 
@@ -3430,9 +3433,9 @@ struct ImageBase
 };
 
 
-void Scaleform_Render_ImageDelegate_GetMipmapCount(ImageDelegate* apArg1)
+unsigned int Scaleform_Render_ImageDelegate_GetMipmapCount(ImageDelegate* apArg1)
 {
-    apArg1->pImage->GetMipmapCount();
+    return apArg1->pImage->GetMipmapCount();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetMipmapCount
 
@@ -5545,11 +5548,12 @@ struct Object
     void* ITraits;
 };
 
-Object* Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(void* arg);
+Object* Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(void* arg, const Scaleform::GFx::AS3::ClassInfo&, Scaleform::GFx::AS3::VMAppDomain&);
 
-void* Scaleform_GFx_AS3_InstanceTraits_CTraits_GetParentInstanceTraits(void* vm)
+void* Scaleform_GFx_AS3_InstanceTraits_CTraits_GetParentInstanceTraits(void* vm, const Scaleform::GFx::AS3::ClassInfo& ci,
+    Scaleform::GFx::AS3::VMAppDomain& appDomain)
 {
-    Object* obj = Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(vm);
+    Object* obj = Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(vm, ci, appDomain);
     if (obj != 0)
         return obj->ITraits;
     return 0;
@@ -6517,7 +6521,7 @@ struct Pair {
 struct Source {
     struct VTable {
         void* slots[5];
-        Pair* (*Get)(Source* self, Pair* result);
+        Pair* (*GetSize)(Source* self, Pair* result);
     };
 
     VTable* vtable;
@@ -6532,7 +6536,7 @@ struct Scaleform_Render_Rect_unsigned_long {
 Scaleform_Render_Rect_unsigned_long* Scaleform_Render_Image_GetRect(Source* source, Scaleform_Render_Rect_unsigned_long* output)
 {
     Pair local;
-    Pair* result = source->vtable->Get(source, &local);
+    Pair* result = source->vtable->GetSize(source, &local);
     memset(&output->handle, 0, sizeof(output->handle));
     int first = result->first;
     int second = result->second;
@@ -9944,7 +9948,7 @@ struct DisplayObjectBase
     virtual void vf65();
     virtual void vf66();
     virtual void vf67();
-    virtual void* vf68(void*, void*);
+    virtual void* GetTopParent(void*, void*);
     uint8_t pad8[0x18];
     ASMovieRootBase* m20; // +0x20
 };
@@ -9961,7 +9965,7 @@ void* AvmInteractiveObj::GetTopParent(void* ignoreLockRoot) const
 {
     if (this->pDispObj->m38 != 0 && this->pDispObj->m38->m20->m20 == 2)
     {
-        return this->pDispObj->m38->vf68(ignoreLockRoot, this->pDispObj);
+        return this->pDispObj->m38->GetTopParent(ignoreLockRoot, this->pDispObj);
     }
     return this->pDispObj;
 }
@@ -10600,9 +10604,9 @@ struct Image
 };
 
 
-void Scaleform_Render_ImageDelegate_GetUse(ImageDelegate* apArg1)
+unsigned int Scaleform_Render_ImageDelegate_GetUse(ImageDelegate* apArg1)
 {
-    apArg1->pImage->GetUse();
+    return apArg1->pImage->GetUse();
 }
 }   // namespace ns_Scaleform_Render_ImageDelegate_GetUse
 
@@ -12104,7 +12108,7 @@ struct GotoFrameTarget
     virtual void unknown358();
     virtual void unknown360();
     virtual void unknown368();
-    virtual void unknown370();
+    virtual void GotoFrame();
 };
 
 namespace Scaleform {
@@ -12123,7 +12127,7 @@ void Scaleform_GFx_AS3_Stage_GotoFrame(Scaleform::GFx::AS3::Stage* object, unsig
 {
     GotoFrameTarget* target = object->pRoot;
     if (target != NULL)
-        target->unknown370();
+        target->GotoFrame();
 }
 
 // @f4 0x1420af820  Scaleform/gfx/as3/as3_value.h:2205
@@ -13260,7 +13264,7 @@ struct MemoryHeap
     virtual void unk58();
     virtual void unk60();
     virtual void unk68();
-    virtual void* unk70(void*, __int64, int);
+    virtual void* AllocAutoHeap(void*, __int64, int);
 };
 
 extern Notifier* Scaleform_Memory_pGlobalHeap;
@@ -13271,7 +13275,7 @@ void AvmDisplayObj::InitClassName(void* className)
     if (pClassName == 0)
     {
         __int64 cur = strlen((const char*)className);
-        void* result = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk70(pDispObj, cur + 1, 0);
+        void* result = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->AllocAutoHeap(pDispObj, cur + 1, 0);
         memcpy_2(result, className, cur + 1);
         pClassName = result;
     }

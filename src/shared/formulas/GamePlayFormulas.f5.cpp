@@ -1126,7 +1126,7 @@ extern "C" uint8_t PowerArmor_fNewBatteryCapacity[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'PowerArmor::fNewBatteryCapacity'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -1536,7 +1536,7 @@ extern "C" uint8_t fPowerArmorLowBatterySoundThreshold[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'fPowerArmorLowBatterySoundThreshold'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -1557,7 +1557,7 @@ extern "C" uint8_t PowerArmor_fPowerArmorNPCArmorDamageMultiplier[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'PowerArmor::fPowerArmorNPCArmorDamageMultiplier'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

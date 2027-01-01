@@ -1,4 +1,5 @@
 // Functions of game/ai/camera/FurnitureCameraState in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -14,6 +15,7 @@
 #include <new>
 #include "NiPointer.h"
 #include "types/NiCamera.h"
+#include "BSFixedString.h"
 
 // @f4 0x1412461e0  game/ai/camera/FurnitureCameraState.cpp:101
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -30,15 +32,6 @@ struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer;
-
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    void* pData;   // 0x0 (BSStringPool::Entry*)
-};
-
 
 class NiPoint4 {
 public:

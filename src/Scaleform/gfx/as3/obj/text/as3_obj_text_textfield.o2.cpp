@@ -16,6 +16,8 @@
 #include "layout/AS3_SPtr_Array.h"
 #include "layout/Ptr_DisplayObject.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 namespace Scaleform { namespace GFx { class ASString; } }
 
 // @f4 0x1423b3bb0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:492
@@ -379,12 +381,12 @@ void TextFormat::fontSet(const Value&, const ASString& value)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_fontSet
 
 // @f4 0x1423b4500  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1208
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_SPtr(void* context, uint64_t* result);
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_SPtr(void* context, uint64_t* result, long);
 
-uint64_t* Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_AS3_Obj_Text_All(void* context, uint64_t* result)
+uint64_t* Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_AS3_Obj_Text_All(void* context, uint64_t* result, long charIndex)
 {
     *result = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_SPtr(context, result);
+    Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_SPtr(context, result, charIndex);
     return result;
 }
 
@@ -592,13 +594,13 @@ struct TextField;
 }
 }
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr(Scaleform::GFx::AS3::Instances::fl_text::TextField* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr(Scaleform::GFx::AS3::Instances::fl_text::TextField* self, Result** out, long);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Text_All(Scaleform::GFx::AS3::Instances::fl_text::TextField* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Text_All(Scaleform::GFx::AS3::Instances::fl_text::TextField* self, Result** out, long lineIndex)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr(self, out);
+    Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr(self, out, lineIndex);
     return out;
 }
 
@@ -645,7 +647,7 @@ struct TextSnapshot
 };
 
 // Applies the requested count and stores the result.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void TextSnapshot::getSelected(bool* result, long beginIndex, long endIndex)
 {
     int count = (endIndex > beginIndex) ? endIndex : (beginIndex + 1);
@@ -852,13 +854,13 @@ struct TextField;
 }
 }
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr(Scaleform::GFx::AS3::Instances::fl_text::TextField* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr(Scaleform::GFx::AS3::Instances::fl_text::TextField* self, Result** out, long, long);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Text_All(Scaleform::GFx::AS3::Instances::fl_text::TextField* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Text_All(Scaleform::GFx::AS3::Instances::fl_text::TextField* self, Result** out, long beginIndex, long endIndex)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr(self, out);
+    Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr(self, out, beginIndex, endIndex);
     return out;
 }
 
@@ -875,13 +877,13 @@ struct TextSnapshot;
 }
 }
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr(Scaleform::GFx::AS3::Instances::fl_text::TextSnapshot* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr(Scaleform::GFx::AS3::Instances::fl_text::TextSnapshot* self, Result** out, long, long);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_AS3_Obj_Text_All(Scaleform::GFx::AS3::Instances::fl_text::TextSnapshot* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_AS3_Obj_Text_All(Scaleform::GFx::AS3::Instances::fl_text::TextSnapshot* self, Result** out, long beginIndex, long endIndex)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr(self, out);
+    Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr(self, out, beginIndex, endIndex);
     return out;
 }
 
@@ -1120,7 +1122,7 @@ void TextField::htmlTextSet(const Value&, const ASString& value)
 
 // @f4 0x1423b6890  Scaleform/gfx/as3/obj/text/as3_obj_text_textformat.cpp:226
 namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_indentGet {
-// Same code as 0x141f92bb0 (matched). Original name unknown.
+// Same code as 0x141f92bb0 (matched).
 
 struct TextFormat;
 
@@ -1628,7 +1630,7 @@ struct TextField
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void* mouseWheelEnabledSet(void* apArg2, bool apArg3);
+    void mouseWheelEnabledSet(void* apArg2, bool apArg3);
 };
 
 struct Object2
@@ -1638,17 +1640,14 @@ struct Object2
 };
 
 
-void*TextField::mouseWheelEnabledSet(void* result, bool apArg3)
+void TextField::mouseWheelEnabledSet(void* result, bool apArg3)
 {
     if (apArg3 != 0)
     {
-        void* value = pDispObj;
         pDispObj->mfc |= 0x80;
-        return value;
+        return;
     }
-    void* value2 = pDispObj;
     pDispObj->mfc &= -0x81;
-    return value2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledSet
 
@@ -3081,7 +3080,7 @@ struct TextFormat
 };
 
 // Copies the owner's tagged slot into another slot, taking one reference on the
-// new object and releasing the slot's old value.  src: reasoned name
+// new object and releasing the slot's old value.  src: PDB 1.10.155 (name)
 void TextFormat::tabStopsGet(layout::AS3_SPtr_Array* result)
 {
     if (&mTabStops != reinterpret_cast<void**>(result)) {
@@ -3857,13 +3856,14 @@ struct StyleSheet;
 }
 }
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr(Scaleform::GFx::AS3::Instances::fl_text::StyleSheet* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr(Scaleform::GFx::AS3::Instances::fl_text::StyleSheet* self, Result** out, const Scaleform::GFx::AS3::Value&);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All(Scaleform::GFx::AS3::Instances::fl_text::StyleSheet* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All(Scaleform::GFx::AS3::Instances::fl_text::StyleSheet* self, Result** out,
+    const Scaleform::GFx::AS3::Value& formatObject)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr(self, out);
+    Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr(self, out, formatObject);
     return out;
 }
 
@@ -4552,7 +4552,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_wordWrapSet(uint64_t self, ui
 // @f4 0x142b31ad0  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

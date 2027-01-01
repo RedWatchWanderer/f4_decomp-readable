@@ -260,7 +260,7 @@ struct AllocationContext;
 struct AllocationDispatch
 {
     void (*allocationOperations[15])();
-    void* (*reserve)(AllocationContext*, size_t, size_t);
+    void* (*DoHeapAllocation)(AllocationContext*, size_t, size_t);
 };
 
 struct AllocationContext
@@ -279,7 +279,7 @@ struct AllocationContext
 
 void AbstractHeap_InitHeap(AllocationContext* context)
 {
-    context->pMemHeap = context->dispatch->reserve(context, context->MemHeapSize, context->alignment);
+    context->pMemHeap = context->dispatch->DoHeapAllocation(context, context->MemHeapSize, context->alignment);
     if (!context->pMemHeap)
         exit(0);
 

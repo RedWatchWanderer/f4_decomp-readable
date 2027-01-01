@@ -1,4 +1,6 @@
 // Functions of game/interface/menus/HUDMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -70,6 +72,10 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/Interface3D_Renderer.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
+
+namespace Scaleform { namespace GFx { class Value; } }
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace ExitPowerArmor { struct Event; }
@@ -2600,12 +2606,12 @@ struct HUDStealthMeter
 	unsigned int LastTextCRC;
 };
 extern void* HUDStealthMeter_vftable_BSGFxDisplayObject[];
-void FlashStealth_ctor(HUDStealthMeter* apThis);
+void FlashStealth_ctor(HUDStealthMeter* apThis, const Scaleform::GFx::Value&, const char*);
 extern void* HUDStealthMeter_vftable_BSTEventSink[];
 
-HUDStealthMeter* HUDStealthMeter_ctor(HUDStealthMeter* apThis)
+HUDStealthMeter* HUDStealthMeter_ctor(HUDStealthMeter* apThis, const Scaleform::GFx::Value& arFlashObject, const char* apMemberName)
 {
-	FlashStealth_ctor(apThis);
+	FlashStealth_ctor(apThis, arFlashObject, apMemberName);
 	apThis->pVtable = HUDStealthMeter_vftable_BSGFxDisplayObject;
 	apThis->LastTextCRC = 0;
 	apThis->pVtable50 = HUDStealthMeter_vftable_BSTEventSink;
@@ -2853,14 +2859,15 @@ struct DirectionalHitIndicators
 	char pad58[0xb8];
 	Member110 CurrentDirectionalHitIndicatorResultEvent;
 };
-void FlashDirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis);
+void FlashDirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis, const Scaleform::GFx::Value&, const char*);
 extern void* DirectionalHitIndicators_vftable_BSGFxDisplayObject[];
 extern void* DirectionalHitIndicators_vftable_BSTEventSink[];
 void BSTValueEventSink_DirectionalHitIndicatorResultEvent_ctor(void* apThis);
 
-DirectionalHitIndicators* DirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis)
+DirectionalHitIndicators* DirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis, const Scaleform::GFx::Value& arFlashObject,
+    const char* apMemberName)
 {
-	FlashDirectionalHitIndicators_ctor(apThis);
+	FlashDirectionalHitIndicators_ctor(apThis, arFlashObject, apMemberName);
 	apThis->pVtable = DirectionalHitIndicators_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = DirectionalHitIndicators_vftable_BSTEventSink;
 	BSTValueEventSink_DirectionalHitIndicatorResultEvent_ctor(&apThis->CurrentDirectionalHitIndicatorResultEvent);
@@ -7639,11 +7646,6 @@ void BSTGlobalEvent_RegisterSink_ExplosiveIndicatorResultEvent(void* apSink)
 
 // @f4 0x141281a00  bscore/bstarrayalg.h:428
 namespace ns_RemoveAllEqual_HUDModeType {
-class BSFixedString {
-public:
-    ~BSFixedString();
-    const char* pData;
-};
 
 struct HUDModeType {
     BSFixedString ModeString;
@@ -10048,7 +10050,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct HUDMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: HUDMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *HUDMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -10180,7 +10182,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct PowerArmorHUDMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: PowerArmorHUDMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *PowerArmorHUDMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -10196,106 +10198,21 @@ void *PowerArmorHUDMenu::PowerArmorHUDMenu_scalar_deleting_dtor(unsigned int fla
 }   // namespace ns_PowerArmorHUDMenu_scalar_deleting_dtor
 
 // @f4 0x1412846d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_ExitPowerArmor_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkExitPowerArmor_Event;  // BSTEventSink<ExitPowerArmor::Event>
-
-// BSTArray<BSTEventSink<ExitPowerArmor::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkExitPowerArmor_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkExitPowerArmor_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkExitPowerArmor_EventPtrArray::Add(BSTEventSinkExitPowerArmor_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkExitPowerArmor_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkExitPowerArmor_Event**>(data)[iindex]) BSTEventSinkExitPowerArmor_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ExitPowerArmor_Event_BSTArrayHeapAllocator_Add
+namespace ExitPowerArmor { struct Event; }
+template unsigned int BSTArray<BSTEventSink<ExitPowerArmor::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ExitPowerArmor::Event>* const&);
 
 // @f4 0x141284730  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_PreloadPowerArmor_Event_BSTArrayHeapAllocator_Add {
-// BSTArray<void*, BSTArrayHeapAllocator>
-struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-// Appends a pointer and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BSTEventSink_PreloadPowerArmor_Event_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-        ::new (static_cast<void**>(array->data) + iindex) void*(aValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PreloadPowerArmor_Event_BSTArrayHeapAllocator_Add
+namespace PreloadPowerArmor { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PreloadPowerArmor::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PreloadPowerArmor::Event>* const&);
 
 // @f4 0x141284790  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_PowerArmorLightData_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkPowerArmorLightData;  // BSTEventSink<PowerArmorLightData>
-
-// BSTArray<BSTEventSink<PowerArmorLightData>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPowerArmorLightDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkPowerArmorLightData* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkPowerArmorLightDataPtrArray::Add(BSTEventSinkPowerArmorLightData* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkPowerArmorLightData*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkPowerArmorLightData**>(data)[iindex]) BSTEventSinkPowerArmorLightData*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_PowerArmorLightData_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<PowerArmorLightData>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PowerArmorLightData>* const&);
 
 // @f4 0x1412847f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_RequestHUDModesEvent_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkRequestHUDModesEvent;  // BSTEventSink<RequestHUDModesEvent>
-
-// BSTArray<BSTEventSink<RequestHUDModesEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRequestHUDModesEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkRequestHUDModesEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkRequestHUDModesEventPtrArray::Add(BSTEventSinkRequestHUDModesEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkRequestHUDModesEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkRequestHUDModesEvent**>(data)[iindex]) BSTEventSinkRequestHUDModesEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_RequestHUDModesEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<RequestHUDModesEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<RequestHUDModesEvent>* const&);
 
 // @f4 0x141284850  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_PipboyLightEvent {
-struct BSTEventSinkBSTValueRequestEventPipboyLightEvent;  // BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkBSTValueRequestEventPipboyLightEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray::Add(BSTEventSinkBSTValueRequestEventPipboyLightEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSTValueRequestEventPipboyLightEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSTValueRequestEventPipboyLightEvent**>(data)[iindex]) BSTEventSinkBSTValueRequestEventPipboyLightEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_PipboyLightEvent
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>* const&);
 
 // @f4 0x1412848b0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_Add_HUDComponentBase {
@@ -10384,94 +10301,21 @@ extern "C" uint32_t BSTArray_HUDModeType_BSTArrayHeapAllocator_Add(BSTArray_HUDM
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_Add_HUDMenu
 
 // @f4 0x1412849b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_ExitPowerArmor {
-struct BSTEventSinkExitPowerArmor_Event;  // BSTEventSink<ExitPowerArmor::Event>
-
-// BSTArray<BSTEventSink<ExitPowerArmor::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkExitPowerArmor_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkExitPowerArmor_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkExitPowerArmor_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_ExitPowerArmor
+namespace ExitPowerArmor { struct Event; }
+template unsigned int BSTArray<BSTEventSink<ExitPowerArmor::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1412849f0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_PreloadPowerArmor {
-struct BSTEventSinkPreloadPowerArmor_Event;  // BSTEventSink<PreloadPowerArmor::Event>
-
-// BSTArray<BSTEventSink<PreloadPowerArmor::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPreloadPowerArmor_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkPreloadPowerArmor_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkPreloadPowerArmor_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_PreloadPowerArmor
+namespace PreloadPowerArmor { struct Event; }
+template unsigned int BSTArray<BSTEventSink<PreloadPowerArmor::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141284a30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_PowerArmorLightData {
-struct BSTEventSinkPowerArmorLightData;  // BSTEventSink<PowerArmorLightData>
-
-// BSTArray<BSTEventSink<PowerArmorLightData>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPowerArmorLightDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkPowerArmorLightDataPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkPowerArmorLightData*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_PowerArmorLightData
+template unsigned int BSTArray<BSTEventSink<PowerArmorLightData>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141284a70  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_RequestHUDModesEvent {
-struct BSTEventSinkRequestHUDModesEvent;  // BSTEventSink<RequestHUDModesEvent>
-
-// BSTArray<BSTEventSink<RequestHUDModesEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRequestHUDModesEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkRequestHUDModesEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkRequestHUDModesEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_RequestHUDModesEvent
+template unsigned int BSTArray<BSTEventSink<RequestHUDModesEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141284ab0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PipboyLightEvent {
-struct BSTEventSinkBSTValueRequestEventPipboyLightEvent;  // BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSTValueRequestEventPipboyLightEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTValueRequestEvent_PipboyLightEvent
+template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141284af0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_HUDComponentBase {
@@ -10501,109 +10345,21 @@ uint32_t Array::BSTArray_AddUninitialized_HUDComponentBase()
 }   // namespace ns_BSTArray_AddUninitialized_HUDComponentBase
 
 // @f4 0x141284b30  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_ExitPowerArmor_Event_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkExitPowerArmor_Event;  // BSTEventSink<ExitPowerArmor::Event>
-
-// BSTArray<BSTEventSink<ExitPowerArmor::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkExitPowerArmor_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkExitPowerArmor_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_ExitPowerArmor_Event_BSTArrayHeapAllocator_Clear
+namespace ExitPowerArmor { struct Event; }
+template void BSTArray<BSTEventSink<ExitPowerArmor::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141284b60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_PreloadPowerArmor {
-struct BSTEventSinkPreloadPowerArmor_Event;  // BSTEventSink<PreloadPowerArmor::Event>
-
-// BSTArray<BSTEventSink<PreloadPowerArmor::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPreloadPowerArmor_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkPreloadPowerArmor_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_PreloadPowerArmor
+namespace PreloadPowerArmor { struct Event; }
+template void BSTArray<BSTEventSink<PreloadPowerArmor::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141284b90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_PowerArmorLightData_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkPowerArmorLightData;  // BSTEventSink<PowerArmorLightData>
-
-// BSTArray<BSTEventSink<PowerArmorLightData>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPowerArmorLightDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkPowerArmorLightDataPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_PowerArmorLightData_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<PowerArmorLightData>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141284bc0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_RequestHUDModesEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkRequestHUDModesEvent;  // BSTEventSink<RequestHUDModesEvent>
-
-// BSTArray<BSTEventSink<RequestHUDModesEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRequestHUDModesEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkRequestHUDModesEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_RequestHUDModesEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<RequestHUDModesEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141284bf0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_PipboyLightEvent {
-struct BSTEventSinkBSTValueRequestEventPipboyLightEvent;  // BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_PipboyLightEvent
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141284c20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_HUDComponentBase {
@@ -10825,38 +10581,26 @@ PowerArmorHUDMenu* TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_Crea
 }   // namespace ns_TMenuFactory_PowerArmorHUDMenu_g_pPowerArmorHUDMenuNameA_CreateMenu
 
 // @f4 0x141285100  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_ExitPowerArmor {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_ExitPowerArmor()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_ExitPowerArmor
+namespace ExitPowerArmor { struct Event; }
+template void BSTArray<BSTEventSink<ExitPowerArmor::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x141285110  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_PreloadPowerArmor {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_PreloadPowerArmor()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_PreloadPowerArmor
+namespace PreloadPowerArmor { struct Event; }
+template void BSTArray<BSTEventSink<PreloadPowerArmor::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x141285120  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_PowerArmorLightData()
-{
-}
+template void BSTArray<BSTEventSink<PowerArmorLightData>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x141285130  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_RequestHUDModesEvent()
-{
-}
+template void BSTArray<BSTEventSink<RequestHUDModesEvent>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x141285140  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_PipboyLightEvent()
-{
-}
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x141285150  bscore/BSTArray.inl:1452
 struct Element
@@ -11132,100 +10876,24 @@ void PowerArmorGeometrySDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_PowerArmorGeometry
 
 // @f4 0x141285420  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ExitPowerArmor {
-struct BSTEventSinkExitPowerArmor_Event;  // BSTEventSink<ExitPowerArmor::Event>
-
-// BSTArray<BSTEventSink<ExitPowerArmor::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkExitPowerArmor_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkExitPowerArmor_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkExitPowerArmor_Event*));
-}
-}   // namespace ns_BSTArray_MoveItems_ExitPowerArmor
+namespace ExitPowerArmor { struct Event; }
+template void BSTArray<BSTEventSink<ExitPowerArmor::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141285450  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_PreloadPowerArmor {
-struct BSTEventSinkPreloadPowerArmor_Event;  // BSTEventSink<PreloadPowerArmor::Event>
-
-// BSTArray<BSTEventSink<PreloadPowerArmor::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPreloadPowerArmor_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPreloadPowerArmor_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPreloadPowerArmor_Event*));
-}
-}   // namespace ns_BSTArray_MoveItems_PreloadPowerArmor
+namespace PreloadPowerArmor { struct Event; }
+template void BSTArray<BSTEventSink<PreloadPowerArmor::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141285480  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_PowerArmorLightData {
-struct BSTEventSinkPowerArmorLightData;  // BSTEventSink<PowerArmorLightData>
-
-// BSTArray<BSTEventSink<PowerArmorLightData>*, BSTArrayHeapAllocator>
-struct BSTEventSinkPowerArmorLightDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkPowerArmorLightDataPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkPowerArmorLightData*));
-}
-}   // namespace ns_BSTArray_MoveItems_PowerArmorLightData
+template void BSTArray<BSTEventSink<PowerArmorLightData>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1412854b0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_RequestHUDModesEvent {
-struct BSTEventSinkRequestHUDModesEvent;  // BSTEventSink<RequestHUDModesEvent>
-
-// BSTArray<BSTEventSink<RequestHUDModesEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkRequestHUDModesEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkRequestHUDModesEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkRequestHUDModesEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_RequestHUDModesEvent
+template void BSTArray<BSTEventSink<RequestHUDModesEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1412854e0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_PipboyLightEvent {
-struct BSTEventSinkBSTValueRequestEventPipboyLightEvent;  // BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBSTValueRequestEventPipboyLightEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBSTValueRequestEventPipboyLightEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_PipboyLightEvent
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141285510  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_MoveItems {
-struct HUDModeType;  // HUDModeType
-
-// BSTArray<HUDModeType, BSTArrayHeapAllocator>
-struct HUDModeTypeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void HUDModeTypeArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(HUDModeType) */);
-}
-}   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<HUDModeType, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141285540  bscore/bstevent.h:207
 namespace ns_BSTEventSource_ExitPowerArmor_Event_Notify {
@@ -12998,688 +12666,32 @@ int PowerArmorHUDUtils_MainStatusHandler_ProcessEvent(void* object, const uint32
 }   // namespace ns_PowerArmorHUDUtils_MainStatusHandler_ProcessEvent
 
 // @f4 0x1412878d0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_CurrentRadiationSourceCount_RegisterSink {
-extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = (tailCount < removeCount) ? tailCount : removeCount;
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
-    void RegisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingRegistersA.Push(pSink);
-        }
-    } else {
-        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pSinksA.Push(pSink);
-        }
-    }
-
-    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
-    if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingUnregistersA.RemoveFast(unregIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_CurrentRadiationSourceCount_RegisterSink
+template void BSTEventSource<CurrentRadiationSourceCount>::RegisterSink(BSTEventSink<CurrentRadiationSourceCount>*);
 
 // @f4 0x141287a80  bscore/bstevent.h:131
-namespace ns_BSTEventSource_ExitPowerArmor_Event_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_ExitPowerArmor_Event
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_ExitPowerArmor_Event_RegisterSink(BSTEventSource_ExitPowerArmor_Event* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	uint32_t count = lists->mLock.lockCount;
-	if (count - 1 == 0)
-	{
-		lists->mLock.owningThread = 0;
-		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
-	}
-	else
-	{
-		_InterlockedDecrement((long*)&lists->mLock.lockCount);
-	}
-}
-}   // namespace ns_BSTEventSource_ExitPowerArmor_Event_RegisterSink
+namespace ExitPowerArmor { struct Event; }
+template void BSTEventSource<ExitPowerArmor::Event>::RegisterSink(BSTEventSink<ExitPowerArmor::Event>*);
 
 // @f4 0x141287c30  bscore/bstevent.h:131
-namespace ns_BSTEventSource_PreloadPowerArmor_Event_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_PreloadPowerArmor_Event
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_PreloadPowerArmor_Event_RegisterSink(BSTEventSource_PreloadPowerArmor_Event* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	uint32_t count = lists->mLock.lockCount;
-	if (count - 1 == 0)
-	{
-		lists->mLock.owningThread = 0;
-		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
-	}
-	else
-	{
-		_InterlockedDecrement((long*)&lists->mLock.lockCount);
-	}
-}
-}   // namespace ns_BSTEventSource_PreloadPowerArmor_Event_RegisterSink
+namespace PreloadPowerArmor { struct Event; }
+template void BSTEventSource<PreloadPowerArmor::Event>::RegisterSink(BSTEventSink<PreloadPowerArmor::Event>*);
 
 // @f4 0x141287de0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_PowerArmorLightData_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_PowerArmorLightData
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_PowerArmorLightData_RegisterSink(BSTEventSource_PowerArmorLightData* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	uint32_t count = lists->mLock.lockCount;
-	if (count - 1 == 0)
-	{
-		lists->mLock.owningThread = 0;
-		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
-	}
-	else
-	{
-		_InterlockedDecrement((long*)&lists->mLock.lockCount);
-	}
-}
-}   // namespace ns_BSTEventSource_PowerArmorLightData_RegisterSink
+template void BSTEventSource<PowerArmorLightData>::RegisterSink(BSTEventSink<PowerArmorLightData>*);
 
 // @f4 0x141287f90  bscore/bstevent.h:131
-namespace ns_BSTEventSource_RequestHUDModesEvent_RegisterSink {
-extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = (tailCount < removeCount) ? tailCount : removeCount;
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
-    void RegisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingRegistersA.Push(pSink);
-        }
-    } else {
-        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pSinksA.Push(pSink);
-        }
-    }
-
-    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
-    if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingUnregistersA.RemoveFast(unregIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_RequestHUDModesEvent_RegisterSink
+template void BSTEventSource<RequestHUDModesEvent>::RegisterSink(BSTEventSink<RequestHUDModesEvent>*);
 
 // @f4 0x141288140  bscore/bstevent.h:131
-namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_DirectionalHitIndicatorResultEvent
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_DirectionalHitIndicatorResultEvent_RegisterSink(BSTEventSource_DirectionalHitIndicatorResultEvent* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	uint32_t count = lists->mLock.lockCount;
-	if (count - 1 == 0)
-	{
-		lists->mLock.owningThread = 0;
-		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
-	}
-	else
-	{
-		_InterlockedDecrement((long*)&lists->mLock.lockCount);
-	}
-}
-}   // namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_RegisterSink
+class DirectionalHitIndicatorResultEvent;
+template void BSTEventSource<DirectionalHitIndicatorResultEvent>::RegisterSink(BSTEventSink<DirectionalHitIndicatorResultEvent>*);
 
 // @f4 0x1412882f0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_ExplosiveIndicatorResultEvent_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_ExplosiveIndicatorResultEvent
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_ExplosiveIndicatorResultEvent_RegisterSink(BSTEventSource_ExplosiveIndicatorResultEvent* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	uint32_t count = lists->mLock.lockCount;
-	if (count - 1 == 0)
-	{
-		lists->mLock.owningThread = 0;
-		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
-	}
-	else
-	{
-		_InterlockedDecrement((long*)&lists->mLock.lockCount);
-	}
-}
-}   // namespace ns_BSTEventSource_ExplosiveIndicatorResultEvent_RegisterSink
+class ExplosiveIndicatorResultEvent;
+template void BSTEventSource<ExplosiveIndicatorResultEvent>::RegisterSink(BSTEventSink<ExplosiveIndicatorResultEvent>*);
 
 // @f4 0x1412884a0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_PipboyLightEvent_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_PipboyLightEvent
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_PipboyLightEvent_RegisterSink(BSTEventSource_PipboyLightEvent* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	uint32_t count = lists->mLock.lockCount;
-	if (count - 1 == 0)
-	{
-		lists->mLock.owningThread = 0;
-		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
-	}
-	else
-	{
-		_InterlockedDecrement((long*)&lists->mLock.lockCount);
-	}
-}
-}   // namespace ns_BSTEventSource_PipboyLightEvent_RegisterSink
+template void BSTEventSource<PipboyLightEvent>::RegisterSink(BSTEventSink<PipboyLightEvent>*);
 
 // @f4 0x141288650  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_Remove {
@@ -13772,888 +12784,49 @@ template BSTArrayIterator<HUDModeType> BSTArray<HUDModeType, BSTArrayHeapAllocat
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_RemoveAt
 
 // @f4 0x141288780  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_ExitPowerArmor {
-void BSTArray_RemoveFast_ExitPowerArmor(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_ExitPowerArmor
+namespace ExitPowerArmor { struct Event; }
+template void BSTArray<BSTEventSink<ExitPowerArmor::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1412887e0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_PreloadPowerArmor {
-void BSTArray_RemoveFast_PreloadPowerArmor(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_PreloadPowerArmor
+namespace PreloadPowerArmor { struct Event; }
+template void BSTArray<BSTEventSink<PreloadPowerArmor::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141288840  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_PowerArmorLightData {
-void BSTArray_RemoveFast_PowerArmorLightData(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_PowerArmorLightData
+template void BSTArray<BSTEventSink<PowerArmorLightData>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1412888a0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_RequestHUDModesEvent {
-void BSTArray_RemoveFast_RequestHUDModesEvent(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_RequestHUDModesEvent
+template void BSTArray<BSTEventSink<RequestHUDModesEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141288900  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_PipboyLightEvent(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<BSTEventSink<BSTValueRequestEvent<PipboyLightEvent>>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141288960  bscore/bstevent.h:166
-namespace ns_BSTEventSource_CurrentRadiationSourceCount_UnregisterSink {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct BSTEventSource_CurrentRadiationSourceCount {
-    BSSpinLock mLock;
-    ListedObjectArray pSinksA;
-    ListedObjectArray pPendingRegistersA;
-    ListedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_BSTEventSink_CurrentRadiationSourceCount(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_CurrentRadiationSourceCount_UnregisterSink(BSTEventSource_CurrentRadiationSourceCount* lists, ListedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->mLock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->cNotifying > 0) {
-        ListedObjectArray& deferred = lists->pPendingUnregistersA;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->pSinksA;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_BSTEventSink_CurrentRadiationSourceCount(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pPendingRegistersA;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_CurrentRadiationSourceCount_UnregisterSink
+template void BSTEventSource<CurrentRadiationSourceCount>::UnregisterSink(BSTEventSink<CurrentRadiationSourceCount>*);
 
 // @f4 0x141288b00  bscore/bstevent.h:166
-namespace ns_BSTEventSource_ExitPowerArmor_Event_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_ExitPowerArmor(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_ExitPowerArmor(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_ExitPowerArmor_Event_UnregisterSink
+namespace ExitPowerArmor { struct Event; }
+template void BSTEventSource<ExitPowerArmor::Event>::UnregisterSink(BSTEventSink<ExitPowerArmor::Event>*);
 
 // @f4 0x141288ca0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_PreloadPowerArmor_Event_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_PreloadPowerArmor(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_PreloadPowerArmor(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_PreloadPowerArmor_Event_UnregisterSink
+namespace PreloadPowerArmor { struct Event; }
+template void BSTEventSource<PreloadPowerArmor::Event>::UnregisterSink(BSTEventSink<PreloadPowerArmor::Event>*);
 
 // @f4 0x141288e40  bscore/bstevent.h:166
-namespace ns_BSTEventSource_PowerArmorLightData_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_PowerArmorLightData(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_PowerArmorLightData(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_PowerArmorLightData_UnregisterSink
+template void BSTEventSource<PowerArmorLightData>::UnregisterSink(BSTEventSink<PowerArmorLightData>*);
 
 // @f4 0x141288fe0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_RequestHUDModesEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_RequestHUDModesEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_RequestHUDModesEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_RequestHUDModesEvent_UnregisterSink
+template void BSTEventSource<RequestHUDModesEvent>::UnregisterSink(BSTEventSink<RequestHUDModesEvent>*);
 
 // @f4 0x141289180  bscore/bstevent.h:166
-namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_BSTEventSink_DirectionalHitIndicatorResultEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTEventSink_DirectionalHitIndicatorResultEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_DirectionalHitIndicatorResultEvent_UnregisterSink
+class DirectionalHitIndicatorResultEvent;
+template void BSTEventSource<DirectionalHitIndicatorResultEvent>::UnregisterSink(BSTEventSink<DirectionalHitIndicatorResultEvent>*);
 
 // @f4 0x141289320  bscore/bstevent.h:166
-namespace ns_BSTEventSource_ExplosiveIndicatorResultEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_BSTEventSink_ExplosiveIndicatorResultEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTEventSink_ExplosiveIndicatorResultEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_ExplosiveIndicatorResultEvent_UnregisterSink
+class ExplosiveIndicatorResultEvent;
+template void BSTEventSource<ExplosiveIndicatorResultEvent>::UnregisterSink(BSTEventSink<ExplosiveIndicatorResultEvent>*);
 
 // @f4 0x1412894c0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_PipboyLightEvent_UnregisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_PipboyLightEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pPendingRegistersA;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSTArray_BSTEventSink_PipboyLightEvent_BSTArrayHeapAllocator_RemoveFast(SinkArray* list, uint32_t index, uint32_t count);
-
-// Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_PipboyLightEvent_UnregisterSink(BSTEventSource_PipboyLightEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pPendingUnregistersA;
-        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(pSink);
-        if (found != 0xFFFFFFFF)
-            BSTArray_BSTEventSink_PipboyLightEvent_BSTArrayHeapAllocator_RemoveFast(list, found, 1);
-    }
-    uint32_t index = source->pPendingRegistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingRegistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_PipboyLightEvent_UnregisterSink
+template void BSTEventSource<PipboyLightEvent>::UnregisterSink(BSTEventSink<PipboyLightEvent>*);
 
 // @f4 0x141289aa0  VC/Memory:1432
 struct Deletable
@@ -14703,7 +12876,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142ac8cc0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -15436,7 +13609,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 
 // @f4 0x142bf1ac0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu()
 {
@@ -15445,7 +13618,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu()
 
 // @f4 0x142bf1ad0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu()
 {
@@ -15454,7 +13627,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu()
 
 // @f4 0x142bf1ae0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu()
 {
@@ -15463,7 +13636,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu()
 
 // @f4 0x142bf1af0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu()
 {
@@ -15472,7 +13645,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu()
 
 // @f4 0x142bf1b00
 namespace ns_atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QHUDRainRenderer::HUDRainRendererStr'
 
 extern char HUDRainRendererStr;
 void BSFixedString_dtor(void *object);
@@ -15482,7 +13655,7 @@ void atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr() { BSFixedS
 
 // @f4 0x142bf1b10
 namespace ns_atexit_HealthMeterFunc {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HealthMeterFunc'
 
 extern char HealthMeterFunc;
 void BSFixedString_dtor(void *object);
@@ -15491,7 +13664,7 @@ void atexit_HealthMeterFunc() { BSFixedString_dtor(&HealthMeterFunc); }
 }   // namespace ns_atexit_HealthMeterFunc
 
 // @f4 0x142bf1b20
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MagickaFlashFunc'
 
 extern char MagickaFlashFunc;
 void BSFixedString_dtor(void *object);
@@ -15500,7 +13673,7 @@ void atexit_MagickaFlashFunc() { BSFixedString_dtor(&MagickaFlashFunc); }
 
 // @f4 0x142bf1b30
 namespace ns_atexit_MagickaMeterFunc {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MagickaMeterFunc'
 
 extern char MagickaMeterFunc;
 void BSFixedString_dtor(void *object);
@@ -15510,7 +13683,7 @@ void atexit_MagickaMeterFunc() { BSFixedString_dtor(&MagickaMeterFunc); }
 
 // @f4 0x142bf1b40
 namespace ns_atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QPowerArmorRenderer::PowerArmorRendererStr'
 
 extern char PowerArmorRendererStr;
 void BSFixedString_dtor(void *object);
@@ -15520,7 +13693,7 @@ void atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr() { BS
 
 // @f4 0x142bf1b50
 namespace ns_atexit_StaminaFlashFunc {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StaminaFlashFunc'
 
 extern char StaminaFlashFunc;
 void BSFixedString_dtor(void *object);
@@ -15530,7 +13703,7 @@ void atexit_StaminaFlashFunc() { BSFixedString_dtor(&StaminaFlashFunc); }
 
 // @f4 0x142bf1b60
 namespace ns_atexit_StaminaHideFunc {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StaminaHideFunc'
 
 extern char StaminaHideFunc;
 void BSFixedString_dtor(void *object);
@@ -15540,7 +13713,7 @@ void atexit_StaminaHideFunc() { BSFixedString_dtor(&StaminaHideFunc); }
 
 // @f4 0x142bf1b70
 namespace ns_atexit_StaminaMeterFunc {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StaminaMeterFunc'
 
 extern char StaminaMeterFunc;
 void BSFixedString_dtor(void *object);
@@ -15663,7 +13836,7 @@ void atexit_PreloadPowerArmor_anonymous_namespace_QEventSource_evtSource() {
 
 // @f4 0x142bf1de0
 namespace ns_atexit_anonymous_namespace_QfHUD_AmmoCounterHunds_fHUD_AmmoCounterHundsStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_AmmoCounterHunds::fHUD_AmmoCounterHundsStr'
 
 extern char fHUD_AmmoCounterHundsStr;
 void BSFixedString_dtor(void *object);
@@ -15673,7 +13846,7 @@ void atexit_anonymous_namespace_QfHUD_AmmoCounterHunds_fHUD_AmmoCounterHundsStr(
 
 // @f4 0x142bf1df0
 namespace ns_atexit_anonymous_namespace_QfHUD_AmmoCounterOnes_fHUD_AmmoCounterOnesStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_AmmoCounterOnes::fHUD_AmmoCounterOnesStr'
 
 extern char fHUD_AmmoCounterOnesStr;
 void BSFixedString_dtor(void *object);
@@ -15683,7 +13856,7 @@ void atexit_anonymous_namespace_QfHUD_AmmoCounterOnes_fHUD_AmmoCounterOnesStr() 
 
 // @f4 0x142bf1e00
 namespace ns_atexit_anonymous_namespace_QfHUD_AmmoCounterTens_fHUD_AmmoCounterTensStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_AmmoCounterTens::fHUD_AmmoCounterTensStr'
 
 extern char fHUD_AmmoCounterTensStr;
 void BSFixedString_dtor(void *object);
@@ -15693,7 +13866,7 @@ void atexit_anonymous_namespace_QfHUD_AmmoCounterTens_fHUD_AmmoCounterTensStr() 
 
 // @f4 0x142bf1e10
 namespace ns_atexit_anonymous_namespace_QfHUD_ClipCounterHunds_fHUD_ClipCounterHundsStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_ClipCounterHunds::fHUD_ClipCounterHundsStr'
 
 extern char fHUD_ClipCounterHundsStr;
 void BSFixedString_dtor(void *object);
@@ -15703,7 +13876,7 @@ void atexit_anonymous_namespace_QfHUD_ClipCounterHunds_fHUD_ClipCounterHundsStr(
 
 // @f4 0x142bf1e20
 namespace ns_atexit_anonymous_namespace_QfHUD_ClipCounterOnes_fHUD_ClipCounterOnesStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_ClipCounterOnes::fHUD_ClipCounterOnesStr'
 
 extern char fHUD_ClipCounterOnesStr;
 void BSFixedString_dtor(void *object);
@@ -15713,7 +13886,7 @@ void atexit_anonymous_namespace_QfHUD_ClipCounterOnes_fHUD_ClipCounterOnesStr() 
 
 // @f4 0x142bf1e30
 namespace ns_atexit_anonymous_namespace_QfHUD_ClipCounterTens_fHUD_ClipCounterTensStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_ClipCounterTens::fHUD_ClipCounterTensStr'
 
 extern char fHUD_ClipCounterTensStr;
 void BSFixedString_dtor(void *object);
@@ -15723,7 +13896,7 @@ void atexit_anonymous_namespace_QfHUD_ClipCounterTens_fHUD_ClipCounterTensStr() 
 
 // @f4 0x142bf1e40
 namespace ns_atexit_anonymous_namespace_QfHUD_CompassDial_fHUD_CompassDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_CompassDial::fHUD_CompassDialStr'
 
 extern char fHUD_CompassDialStr;
 void BSFixedString_dtor(void *object);
@@ -15733,7 +13906,7 @@ void atexit_anonymous_namespace_QfHUD_CompassDial_fHUD_CompassDialStr() { BSFixe
 
 // @f4 0x142bf1e50
 namespace ns_atexit_anonymous_namespace_QfHUD_FatigueDial_fHUD_FatigueDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_FatigueDial::fHUD_FatigueDialStr'
 
 extern char fHUD_FatigueDialStr;
 void BSFixedString_dtor(void *object);
@@ -15743,7 +13916,7 @@ void atexit_anonymous_namespace_QfHUD_FatigueDial_fHUD_FatigueDialStr() { BSFixe
 
 // @f4 0x142bf1e60
 namespace ns_atexit_anonymous_namespace_QfHUD_HPDial_fHUD_HPDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_HPDial::fHUD_HPDialStr'
 
 extern char fHUD_HPDialStr;
 void BSFixedString_dtor(void *object);
@@ -15753,7 +13926,7 @@ void atexit_anonymous_namespace_QfHUD_HPDial_fHUD_HPDialStr() { BSFixedString_dt
 
 // @f4 0x142bf1e70
 namespace ns_atexit_anonymous_namespace_QfHUD_MaxPowerDial_fHUD_MaxPowerDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_MaxPowerDial::fHUD_MaxPowerDialStr'
 
 extern char fHUD_MaxPowerDialStr;
 void BSFixedString_dtor(void *object);
@@ -15762,7 +13935,7 @@ void atexit_anonymous_namespace_QfHUD_MaxPowerDial_fHUD_MaxPowerDialStr() { BSFi
 }   // namespace ns_atexit_anonymous_namespace_QfHUD_MaxPowerDial_fHUD_MaxPowerDialStr
 
 // @f4 0x142bf1e80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_PowerDial::fHUD_PowerDialStr'
 
 extern char fHUD_PowerDialStr;
 void BSFixedString_dtor(void *object);
@@ -15771,7 +13944,7 @@ void atexit_anonymous_namespace_QfHUD_PowerDial_fHUD_PowerDialStr() { BSFixedStr
 
 // @f4 0x142bf1e90
 namespace ns_atexit_anonymous_namespace_QfHUD_RadioDial_fHUD_RadioDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_RadioDial::fHUD_RadioDialStr'
 
 extern char fHUD_RadioDialStr;
 void BSFixedString_dtor(void *object);
@@ -15781,7 +13954,7 @@ void atexit_anonymous_namespace_QfHUD_RadioDial_fHUD_RadioDialStr() { BSFixedStr
 
 // @f4 0x142bf1ea0
 namespace ns_atexit_anonymous_namespace_QfHUD_RadsCounterOnes_fHUD_RadsCounterOnesStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_RadsCounterOnes::fHUD_RadsCounterOnesStr'
 
 extern char fHUD_RadsCounterOnesStr;
 void BSFixedString_dtor(void *object);
@@ -15791,7 +13964,7 @@ void atexit_anonymous_namespace_QfHUD_RadsCounterOnes_fHUD_RadsCounterOnesStr() 
 
 // @f4 0x142bf1eb0
 namespace ns_atexit_anonymous_namespace_QfHUD_RadsCounterTens_fHUD_RadsCounterTensStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_RadsCounterTens::fHUD_RadsCounterTensStr'
 
 extern char fHUD_RadsCounterTensStr;
 void BSFixedString_dtor(void *object);
@@ -15801,7 +13974,7 @@ void atexit_anonymous_namespace_QfHUD_RadsCounterTens_fHUD_RadsCounterTensStr() 
 
 // @f4 0x142bf1ec0
 namespace ns_atexit_anonymous_namespace_QfHUD_RadsDial_fHUD_RadsDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_RadsDial::fHUD_RadsDialStr'
 
 extern char fHUD_RadsDialStr;
 void BSFixedString_dtor(void *object);
@@ -15811,7 +13984,7 @@ void atexit_anonymous_namespace_QfHUD_RadsDial_fHUD_RadsDialStr() { BSFixedStrin
 
 // @f4 0x142bf1ed0
 namespace ns_atexit_anonymous_namespace_QfHUD_cArmLColor_fHUD_cArmLColorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cArmLColor::fHUD_cArmLColorStr'
 
 extern char fHUD_cArmLColorStr;
 void BSFixedString_dtor(void *object);
@@ -15821,7 +13994,7 @@ void atexit_anonymous_namespace_QfHUD_cArmLColor_fHUD_cArmLColorStr() { BSFixedS
 
 // @f4 0x142bf1ee0
 namespace ns_atexit_anonymous_namespace_QfHUD_cArmLLamp_fHUD_cArmLLampStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cArmLLamp::fHUD_cArmLLampStr'
 
 extern char fHUD_cArmLLampStr;
 void BSFixedString_dtor(void *object);
@@ -15831,7 +14004,7 @@ void atexit_anonymous_namespace_QfHUD_cArmLLamp_fHUD_cArmLLampStr() { BSFixedStr
 
 // @f4 0x142bf1ef0
 namespace ns_atexit_anonymous_namespace_QfHUD_cArmRColor_fHUD_cArmRColorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cArmRColor::fHUD_cArmRColorStr'
 
 extern char fHUD_cArmRColorStr;
 void BSFixedString_dtor(void *object);
@@ -15841,7 +14014,7 @@ void atexit_anonymous_namespace_QfHUD_cArmRColor_fHUD_cArmRColorStr() { BSFixedS
 
 // @f4 0x142bf1f00
 namespace ns_atexit_anonymous_namespace_QfHUD_cArmRLamp_fHUD_cArmRLampStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cArmRLamp::fHUD_cArmRLampStr'
 
 extern char fHUD_cArmRLampStr;
 void BSFixedString_dtor(void *object);
@@ -15851,7 +14024,7 @@ void atexit_anonymous_namespace_QfHUD_cArmRLamp_fHUD_cArmRLampStr() { BSFixedStr
 
 // @f4 0x142bf1f10
 namespace ns_atexit_anonymous_namespace_QfHUD_cHeadColor_fHUD_cHeadColorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cHeadColor::fHUD_cHeadColorStr'
 
 extern char fHUD_cHeadColorStr;
 void BSFixedString_dtor(void *object);
@@ -15861,7 +14034,7 @@ void atexit_anonymous_namespace_QfHUD_cHeadColor_fHUD_cHeadColorStr() { BSFixedS
 
 // @f4 0x142bf1f20
 namespace ns_atexit_anonymous_namespace_QfHUD_cHeadLamp_fHUD_cHeadLampStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cHeadLamp::fHUD_cHeadLampStr'
 
 extern char fHUD_cHeadLampStr;
 void BSFixedString_dtor(void *object);
@@ -15871,7 +14044,7 @@ void atexit_anonymous_namespace_QfHUD_cHeadLamp_fHUD_cHeadLampStr() { BSFixedStr
 
 // @f4 0x142bf1f30
 namespace ns_atexit_anonymous_namespace_QfHUD_cLegLColor_fHUD_cLegLColorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cLegLColor::fHUD_cLegLColorStr'
 
 extern char fHUD_cLegLColorStr;
 void BSFixedString_dtor(void *object);
@@ -15881,7 +14054,7 @@ void atexit_anonymous_namespace_QfHUD_cLegLColor_fHUD_cLegLColorStr() { BSFixedS
 
 // @f4 0x142bf1f40
 namespace ns_atexit_anonymous_namespace_QfHUD_cLegLLamp_fHUD_cLegLLampStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cLegLLamp::fHUD_cLegLLampStr'
 
 extern char fHUD_cLegLLampStr;
 void BSFixedString_dtor(void *object);
@@ -15891,7 +14064,7 @@ void atexit_anonymous_namespace_QfHUD_cLegLLamp_fHUD_cLegLLampStr() { BSFixedStr
 
 // @f4 0x142bf1f50
 namespace ns_atexit_anonymous_namespace_QfHUD_cLegRColor_fHUD_cLegRColorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cLegRColor::fHUD_cLegRColorStr'
 
 extern char fHUD_cLegRColorStr;
 void BSFixedString_dtor(void *object);

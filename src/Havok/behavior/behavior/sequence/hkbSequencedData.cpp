@@ -390,33 +390,6 @@ void hkbBoolVariableSequencedData::update(hkbSequence*, const hkbContext& contex
 
 // @f4 0x141a79800  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbBoolVariableSequencedData {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* memory, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* memory, int numBytes);
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get()
-    {
-        return hkContainerHeapAllocator_s_alloc;
-    }
-};
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int numElems, int elemSize);
-};
-
 namespace hkbBoolVariableSequencedData
 {
 struct Sample
@@ -425,79 +398,11 @@ struct Sample
     int m_value;
 };
 }
-
-
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    hkArray& operator=(const hkArray& a);
-};
-
-// src: PC_PDB_2019 0x141a79800
-template <>
-hkArray<hkbBoolVariableSequencedData::Sample, hkContainerHeapAllocator>&
-hkArray<hkbBoolVariableSequencedData::Sample, hkContainerHeapAllocator>::operator=(const hkArray& a)
-{
-    const int otherSize = a.m_size;
-    const int minSize = otherSize > m_size ? m_size : otherSize;
-    const int capacity = m_capacityAndFlags & CAPACITY_MASK;
-    if (capacity < otherSize)
-    {
-        int newCapacity = otherSize;
-        if (newCapacity < capacity * 2)
-            newCapacity = capacity * 2;
-        hkResult result = hkArrayUtil::_reserve(hkContainerHeapAllocator::get(), this, newCapacity, static_cast<int>(sizeof(hkbBoolVariableSequencedData::Sample)));
-    }
-
-    const hkbBoolVariableSequencedData::Sample* source = a.m_data;
-    hkbBoolVariableSequencedData::Sample* dest = m_data;
-    for (int i = 0; i < minSize; ++i)
-        dest[i] = source[i];
-
-    const int count = otherSize - minSize;
-    const hkbBoolVariableSequencedData::Sample* source2 = a.m_data + minSize;
-    hkbBoolVariableSequencedData::Sample* dest2 = m_data + minSize;
-    for (int i = 0; i < count; ++i)
-    {
-        hkbBoolVariableSequencedData::Sample* p = dest2 + i;
-        if (p)
-            *p = source2[i];
-    }
-    m_size = otherSize;
-    return *this;
-}
 }   // namespace ns_hkArray_operator_assign_hkbBoolVariableSequencedData
+template hkArray<ns_hkArray_operator_assign_hkbBoolVariableSequencedData::hkbBoolVariableSequencedData::Sample,hkContainerHeapAllocator>& hkArray<ns_hkArray_operator_assign_hkbBoolVariableSequencedData::hkbBoolVariableSequencedData::Sample, hkContainerHeapAllocator>::operator=(const hkArray<ns_hkArray_operator_assign_hkbBoolVariableSequencedData::hkbBoolVariableSequencedData::Sample,hkContainerHeapAllocator>&);
 
 // @f4 0x141a798e0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbIntVariableSequencedData {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* memory, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* memory, int numBytes);
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get()
-    {
-        return hkContainerHeapAllocator_s_alloc;
-    }
-};
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int numElems, int elemSize);
-};
-
 namespace hkbIntVariableSequencedData
 {
 struct Sample
@@ -506,79 +411,11 @@ struct Sample
     int m_value;
 };
 }
-
-
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    hkArray& operator=(const hkArray& a);
-};
-
-// src: PC_PDB_2019 0x141a798e0
-template <>
-hkArray<hkbIntVariableSequencedData::Sample, hkContainerHeapAllocator>&
-hkArray<hkbIntVariableSequencedData::Sample, hkContainerHeapAllocator>::operator=(const hkArray& a)
-{
-    const int otherSize = a.m_size;
-    const int minSize = otherSize > m_size ? m_size : otherSize;
-    const int capacity = m_capacityAndFlags & CAPACITY_MASK;
-    if (capacity < otherSize)
-    {
-        int newCapacity = otherSize;
-        if (newCapacity < capacity * 2)
-            newCapacity = capacity * 2;
-        hkResult result = hkArrayUtil::_reserve(hkContainerHeapAllocator::get(), this, newCapacity, static_cast<int>(sizeof(hkbIntVariableSequencedData::Sample)));
-    }
-
-    const hkbIntVariableSequencedData::Sample* source = a.m_data;
-    hkbIntVariableSequencedData::Sample* dest = m_data;
-    for (int i = 0; i < minSize; ++i)
-        dest[i] = source[i];
-
-    const int count = otherSize - minSize;
-    const hkbIntVariableSequencedData::Sample* source2 = a.m_data + minSize;
-    hkbIntVariableSequencedData::Sample* dest2 = m_data + minSize;
-    for (int i = 0; i < count; ++i)
-    {
-        hkbIntVariableSequencedData::Sample* p = dest2 + i;
-        if (p)
-            *p = source2[i];
-    }
-    m_size = otherSize;
-    return *this;
-}
 }   // namespace ns_hkArray_operator_assign_hkbIntVariableSequencedData
+template hkArray<ns_hkArray_operator_assign_hkbIntVariableSequencedData::hkbIntVariableSequencedData::Sample,hkContainerHeapAllocator>& hkArray<ns_hkArray_operator_assign_hkbIntVariableSequencedData::hkbIntVariableSequencedData::Sample, hkContainerHeapAllocator>::operator=(const hkArray<ns_hkArray_operator_assign_hkbIntVariableSequencedData::hkbIntVariableSequencedData::Sample,hkContainerHeapAllocator>&);
 
 // @f4 0x141a799c0  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_hkbRealVariableSequencedData {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* memory, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* memory, int numBytes);
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get()
-    {
-        return hkContainerHeapAllocator_s_alloc;
-    }
-};
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int numElems, int elemSize);
-};
-
 namespace hkbRealVariableSequencedData
 {
 struct Sample
@@ -587,49 +424,8 @@ struct Sample
     float m_value;
 };
 }
-
-
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    hkArray& operator=(const hkArray& a);
-};
-
-// src: PC_PDB_2019 0x141a799c0
-template <>
-hkArray<hkbRealVariableSequencedData::Sample, hkContainerHeapAllocator>&
-hkArray<hkbRealVariableSequencedData::Sample, hkContainerHeapAllocator>::operator=(const hkArray& a)
-{
-    const int otherSize = a.m_size;
-    const int minSize = otherSize > m_size ? m_size : otherSize;
-    const int capacity = m_capacityAndFlags & CAPACITY_MASK;
-    if (capacity < otherSize)
-    {
-        int newCapacity = otherSize;
-        if (newCapacity < capacity * 2)
-            newCapacity = capacity * 2;
-        hkResult result = hkArrayUtil::_reserve(hkContainerHeapAllocator::get(), this, newCapacity, static_cast<int>(sizeof(hkbRealVariableSequencedData::Sample)));
-    }
-
-    const hkbRealVariableSequencedData::Sample* source = a.m_data;
-    hkbRealVariableSequencedData::Sample* dest = m_data;
-    for (int i = 0; i < minSize; ++i)
-        dest[i] = source[i];
-
-    const int count = otherSize - minSize;
-    const hkbRealVariableSequencedData::Sample* source2 = a.m_data + minSize;
-    hkbRealVariableSequencedData::Sample* dest2 = m_data + minSize;
-    for (int i = 0; i < count; ++i)
-    {
-        hkbRealVariableSequencedData::Sample* p = dest2 + i;
-        if (p)
-            *p = source2[i];
-    }
-    m_size = otherSize;
-    return *this;
-}
 }   // namespace ns_hkArray_operator_assign_hkbRealVariableSequencedData
+template hkArray<ns_hkArray_operator_assign_hkbRealVariableSequencedData::hkbRealVariableSequencedData::Sample,hkContainerHeapAllocator>& hkArray<ns_hkArray_operator_assign_hkbRealVariableSequencedData::hkbRealVariableSequencedData::Sample, hkContainerHeapAllocator>::operator=(const hkArray<ns_hkArray_operator_assign_hkbRealVariableSequencedData::hkbRealVariableSequencedData::Sample,hkContainerHeapAllocator>&);
 
 // @f4 0x141a79aa0  Havok/common/base/container/array/hkarray.inl:583
 #pragma push_macro("s_alloc")
@@ -669,252 +465,46 @@ hkArray<SequencedEvent, hkContainerHeapAllocator>& hkArray_operator_assign_hkbEv
 
 // @f4 0x141a79ce0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct Sample {
+    uint64_t f[1];   // size 0x8
 };
-
-struct hkArrayBase_hkbBoolVariableSequencedData_Sample
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve(hkArrayBase_hkbBoolVariableSequencedData_Sample* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve::Sample>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a79d30  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbIntVariableSequencedData_Sample_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct Sample {
+    uint64_t f[1];   // size 0x8
 };
-
-struct hkArrayBase_hkbIntVariableSequencedData_Sample
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkbIntVariableSequencedData_Sample_reserve(hkArrayBase_hkbIntVariableSequencedData_Sample* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkbIntVariableSequencedData_Sample_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbIntVariableSequencedData_Sample_reserve::Sample>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a79d80  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct Sample {
+    uint64_t f[1];   // size 0x8
 };
-
-struct hkArrayBase_hkbRealVariableSequencedData_Sample
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkbRealVariableSequencedData_Sample_reserve(hkArrayBase_hkbRealVariableSequencedData_Sample* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbRealVariableSequencedData_Sample_reserve::Sample>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a79dd0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_reserve {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-struct hkResult { hkResult() {} hkResult(int e) : m_enum(e) {} int m_enum; };
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    hkResult _reserve(hkMemoryAllocator& alloc, int n);
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 class hkbEventSequencedData { public: struct SequencedEvent { uint64_t a, b, c, d; }; };
-
-// src: PC_PDB_2019 0x141a79dd0
-template <>
-hkResult hkArrayBase<hkbEventSequencedData::SequencedEvent>::_reserve(hkMemoryAllocator& alloc, int n) {
-    const int cap = getCapacity();
-    if (cap < n) {
-        int cc = (n < 2 * cap) ? 2 * cap : n;
-        return hkArrayUtil::_reserve(alloc, this, cc, sizeof(hkbEventSequencedData::SequencedEvent));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_reserve::hkbEventSequencedData::SequencedEvent>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a79ef0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_copyFromArray {
-// hkArrayBase<hkbBoolVariableSequencedData::Sample>::copyFromArray
-// src: PDB 1.10.155
-
-
-
-struct hkArrayUtil
-{
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int numElements, int elementSize);
-
-    template <typename T>
-    static void _copy(T* dst, const T* src, int numElements)
-    {
-        for (int i = 0; i < numElements; ++i)
-        {
-            dst[i] = src[i];
-        }
-    }
-
-    template <typename T>
-    static void _constructCopy(T* dst, const T* src, int numElements)
-    {
-        for (int i = 0; i < numElements; ++i)
-        {
-            T* slot = dst + i;
-            if (slot)
-            {
-                *slot = src[i];
-            }
-        }
-    }
-};
-
 struct Sample
 {
     float m_time;
     unsigned int m_value;
 };
-
-template <typename T>
-struct hkArrayBase
-{
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-typedef hkArrayBase<Sample> SampleArray;
-
-SampleArray& hkArrayBase_hkbBoolVariableSequencedData_Sample_copyFromArray(SampleArray* self, hkMemoryAllocator& alloc, const SampleArray& a)
-{
-    const int otherSize = a.m_size;
-    int numToCopy = otherSize;
-    if (numToCopy > self->m_size)
-    {
-        numToCopy = self->m_size;
-    }
-
-    const int capacity = self->m_capacityAndFlags & 0x3fffffff;
-    if (capacity < otherSize)
-    {
-        int newCapacity = otherSize;
-        if (newCapacity < capacity * 2)
-        {
-            newCapacity = capacity * 2;
-        }
-        hkArrayUtil::_reserve(alloc, self, newCapacity, sizeof(Sample));
-    }
-
-    hkArrayUtil::_copy(self->m_data, a.m_data, numToCopy);
-    hkArrayUtil::_constructCopy(self->m_data + numToCopy, a.m_data + numToCopy, otherSize - numToCopy);
-
-    self->m_size = otherSize;
-    return *self;
-}
 }   // namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_copyFromArray
+template hkArrayBase<ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_copyFromArray::Sample>& hkArrayBase<ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_copyFromArray::Sample>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_copyFromArray::Sample>&, hkTrait::TraitBool<0>);
 
 // @f4 0x141a7a0b0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_copyFromArray {
-
-
-
-
-class hkPlacementNewArg;
-inline void* operator new(size_t, hkPlacementNewArg* p) throw() { return p; }
-inline void operator delete(void*, hkPlacementNewArg*) throw() {}
-
-namespace hkTrait
-{
-    template<bool B>
-    struct TraitBool
-    {
-    };
-}
-
 class hkbRealVariableSequencedData
 {
 public:
@@ -924,123 +514,11 @@ public:
         float m_value;
     };
 };
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    static void copy(T* dst, const T* src, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            dst[i] = src[i];
-        }
-    }
-
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline hkResult _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            const int cap2 = 2 * capacity;
-            const int newSize = (n < cap2) ? cap2 : n;
-            return hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-        return HK_SUCCESS;
-    }
-
-    static __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-            t[i].~T();
-    }
-
-    static __forceinline void constructWithArray(T* t, int n, const T* tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            new ((t + i)) T(tcopy[i]);
-    }
-
-protected:
-    // Assigns a's elements: reserve, destroy the surplus, assign the overlap, copy-construct the rest.
-    // src: PC_PDB_2019 0x141a7a0b0
-    hkArrayBase& copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& a, hkTrait::TraitBool<false>)
-    {
-        const int oldSize = m_size;
-        const int newSize = a.getSize();
-        const int copiedSize = newSize > oldSize ? oldSize : newSize;
-        _reserve(alloc, newSize);
-        destruct(m_data + newSize, oldSize - newSize);
-        copy(m_data, a.m_data, copiedSize);
-        constructWithArray(m_data + copiedSize, newSize - copiedSize, a.m_data + copiedSize);
-        m_size = newSize;
-        return *this;
-    }
-
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template hkArrayBase<hkbRealVariableSequencedData::Sample>& hkArrayBase<hkbRealVariableSequencedData::Sample>::copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase<hkbRealVariableSequencedData::Sample>& a, hkTrait::TraitBool<false>);
 }   // namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_copyFromArray
+template hkArrayBase<ns_hkArrayBase_hkbRealVariableSequencedData_Sample_copyFromArray::hkbRealVariableSequencedData::Sample>& hkArrayBase<ns_hkArrayBase_hkbRealVariableSequencedData_Sample_copyFromArray::hkbRealVariableSequencedData::Sample>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkbRealVariableSequencedData_Sample_copyFromArray::hkbRealVariableSequencedData::Sample>&, hkTrait::TraitBool<0>);
 
 // @f4 0x141a7a190  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_copyFromArray {
-
-
-
-
-namespace hkTrait {
-template <bool B>
-struct TraitBool {};
-}
-
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    __forceinline hkArrayBase() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-
-    static __forceinline void destruct(T* p, int32_t n)
-    {
-        for (int32_t i = n - 1; i >= 0; --i) {
-            p[i].~T();
-        }
-    }
-
-    static __forceinline void copy(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            dst[i] = src[i];
-        }
-    }
-
-    static __forceinline void construct(T* dst, const T* src, int32_t n)
-    {
-        for (int32_t i = 0; i < n; ++i) {
-            new (&dst[i]) T(src[i]);
-        }
-    }
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<false>);
-    hkArrayBase& copyFromArray(hkMemoryAllocator& a, const hkArrayBase& other, hkTrait::TraitBool<true>);
-};
-
 class hkbEventSequencedData {
 public:
     struct SequencedEvent {
@@ -1056,28 +534,5 @@ public:
         {}
     };
 };
-
-// src: PC_PDB_2019 0x141a7a190
-template <>
-hkArrayBase<hkbEventSequencedData::SequencedEvent>&
-hkArrayBase<hkbEventSequencedData::SequencedEvent>::copyFromArray(
-    hkMemoryAllocator& alloc,
-    const hkArrayBase<hkbEventSequencedData::SequencedEvent>& a,
-    hkTrait::TraitBool<false>)
-{
-    int32_t oldSize = m_size;
-    int32_t newSize = a.m_size;
-    int32_t common = (newSize > oldSize) ? oldSize : newSize;
-    int32_t cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < newSize) {
-        int32_t cap2 = 2 * cap;
-        int32_t nextCap = (newSize < cap2) ? cap2 : newSize;
-        hkArrayUtil::_reserve(alloc, this, nextCap, sizeof(hkbEventSequencedData::SequencedEvent));
-    }
-    destruct(m_data + newSize, oldSize - newSize);
-    copy(m_data, a.m_data, common);
-    construct(m_data + common, a.m_data + common, newSize - common);
-    m_size = newSize;
-    return *this;
-}
 }   // namespace ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_copyFromArray
+template hkArrayBase<ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_copyFromArray::hkbEventSequencedData::SequencedEvent>& hkArrayBase<ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_copyFromArray::hkbEventSequencedData::SequencedEvent>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_copyFromArray::hkbEventSequencedData::SequencedEvent>&, hkTrait::TraitBool<0>);

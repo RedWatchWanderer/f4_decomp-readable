@@ -99,6 +99,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x1411f7700  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPathUtilities_lambda_3917b636_operator_call {
@@ -685,48 +686,12 @@ template <class T1, class T2> struct BSTTuple {
   T2 second;
 };
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis() throw();
-  void IncRefCount() throw() {
-    _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount));
-  }
-  void DecRefCount() throw() {
-    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) &
-         0x3ff) == 0)
-      DeleteThis();
-  }
-  unsigned int uiRefCount;
-};
 class TESForm {
 public:
   virtual ~TESForm();
   char formData[0x18];
 };
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-
-template <class T> class NiPointer {
-public:
-  NiPointer() throw() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const throw() { return m_pObject; }
-  T *m_pObject;
-};
 
 template <class Handle> class BSPointerHandleManager {
 public:
@@ -756,16 +721,16 @@ inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const unsigned int iAge = iBits & 0x3e00000;
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry =
         BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
+    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.getPtr());
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+        (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
       spSmartPointerOut = 0;
     }
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut != 0;
 }
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     RefManager;
@@ -1499,7 +1464,7 @@ struct CombatPath {
     virtual void unk70();
     virtual void SetAccelerationDecelerationMult();
     virtual void GetPathRequest();
-    virtual MatchList* findMatches();
+    virtual MatchList* GetRequest();
 };
 
 void* CombatPathUtilities_GetChildPath(void* holder);
@@ -1516,7 +1481,7 @@ void CombatPathUtilities::StartFollowingPath(Actor* context, CombatPath* holder)
     if (CombatPathUtilities_GetChildPath(holder) != 0)
         return;
 
-    MatchList* list = holder->findMatches();
+    MatchList* list = holder->GetRequest();
     if (list == 0)
         return;
 
@@ -1705,6 +1670,11 @@ extern "C" bool Actor_IsPathing(void* self);
 extern "C" bool Actor_GetCurrentPathingRequest(void* self, void** out);
 extern "C" int CombatPathUtilities_GetSpeed(float speed);
 
+struct IMovementParameters {
+    virtual void Unk00();
+    virtual float GetMaxSpeed();
+};
+
 extern "C" int CombatPathUtilities_GetDesiredSpeed(Actor* apActor)
 {
     int espeed = 0;
@@ -1716,7 +1686,7 @@ extern "C" int CombatPathUtilities_GetDesiredSpeed(Actor* apActor)
         if (Actor_GetCurrentPathingRequest(apActor, &sprequest)) {
             void* inner = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(sprequest) + 0x100);
             void** vtbl = *reinterpret_cast<void***>(inner);
-            espeed = CombatPathUtilities_GetSpeed(reinterpret_cast<float(*)(void*)>(vtbl[1])(inner));
+            espeed = CombatPathUtilities_GetSpeed(reinterpret_cast<IMovementParameters*>(inner)->GetMaxSpeed());
         }
     }
     if (sprequest != nullptr) {
@@ -2140,7 +2110,7 @@ struct BSPathingSolution;
 struct CombatPathingSolution
 {
 	BSPathingSolution* spPath;
-    unsigned char CalculateLocation();
+    unsigned char CalculateLocation(float afPosition, NiPoint3A& arLocation);
 };
 
 struct BSPathingSolution
@@ -2149,16 +2119,16 @@ struct BSPathingSolution
 	unsigned int CurrentPathingNodes_iSize;
 };
 
-unsigned char BSPathingSolution_ComputeLocationFromParameter(BSPathingSolution*);
+unsigned char BSPathingSolution_ComputeLocationFromParameter(BSPathingSolution*, float, NiPoint3A&);
 
-unsigned char CombatPathingSolution::CalculateLocation()
+unsigned char CombatPathingSolution::CalculateLocation(float afPosition, NiPoint3A& arLocation)
 {
 	BSPathingSolution* v0 = spPath;
 	if (v0)
 	{
 	if (v0->CurrentPathingNodes_iSize >= 2)
 	{
-	unsigned char computeLocationFromParameter = BSPathingSolution_ComputeLocationFromParameter(v0);
+	unsigned char computeLocationFromParameter = BSPathingSolution_ComputeLocationFromParameter(v0, afPosition, arLocation);
 	unsigned __int64 v1 = computeLocationFromParameter;
 	if ((unsigned char)v1)
 	{
@@ -2188,7 +2158,7 @@ struct VTable {
     void* unk50;
     void* unk58;
     void* unk60;
-    void (*unk68)(void* self, void* arg);
+    void (*DoWritePathingSolution)(void* self, void* arg);
 };
 
 struct Obj {
@@ -2202,7 +2172,7 @@ extern "C" void CombatPathingSolution_SaveGame(Obj* self)
     uint64_t local[2];
     PathingStreamSaveGame_ctor(local);
     VTable* vt = *reinterpret_cast<VTable**>(local);
-    vt->unk68(local, self);
+    vt->DoWritePathingSolution(local, self);
     vt = *reinterpret_cast<VTable**>(local);
     vt->unk08(local, self->unk08);
     PathingStreamSaveGame_dtor(local);
@@ -2217,14 +2187,32 @@ struct CombatPathingSolution_LoadGame_Struct {
     uint64_t unk08;
 };
 
+struct PathingStreamLoadGame {
+    virtual void Unk00();
+    virtual void DoRead(uint64_t*);
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void DoReadPathingSolution(CombatPathingSolution_LoadGame_Struct*);
+};
+
 extern "C" void CombatPathingSolution_LoadGame(CombatPathingSolution_LoadGame_Struct* self)
 {
     uint64_t obj[2];
     PathingStreamLoadGame_ctor(&obj);
     void** vtable = *reinterpret_cast<void***>(&obj);
-    reinterpret_cast<void(*)(void*, CombatPathingSolution_LoadGame_Struct*)>(vtable[0x70 / 8])(&obj, self);
+    reinterpret_cast<PathingStreamLoadGame*>(&obj)->DoReadPathingSolution(self);
     vtable = *reinterpret_cast<void***>(&obj);
-    reinterpret_cast<void(*)(void*, uint64_t*)>(vtable[1])(&obj, &self->unk08);
+    reinterpret_cast<PathingStreamLoadGame*>(&obj)->DoRead(&self->unk08);
     PathingStreamLoadGame_dtor(&obj);
 }
 
@@ -2659,7 +2647,7 @@ struct RefObject;
 // The virtual table of the ref-counted payload.  src: reasoned name
 struct RefObjectVtbl {
     void (*unknown0)(RefObject*);  // +0x00
-    void (*release)(RefObject*);   // +0x08
+    void (*DeleteThis)(RefObject*);   // +0x08
 };
 
 // The ref-counted payload embedded in the object at +0x20.  src: reasoned name
@@ -2703,7 +2691,7 @@ void CombatPathingGoalPolicyFollow::Update()
         RefObject* ref = reinterpret_cast<RefObject*>(static_cast<char*>(object) + 0x20);
         long count = _InterlockedDecrement(&ref->refCount);
         if ((count & 0x3ff) == 0)
-            ref->vtbl->release(ref);
+            ref->vtbl->DeleteThis(ref);
     }
 }
 }   // namespace ns_CombatPathingGoalPolicyFollow_Update
@@ -6157,7 +6145,7 @@ CombatPath* CombatPathUtilities_CreateCombatPath_CombatPathRequestWeightedMultiG
 
 // @f4 0x1412001e0  game/ai/combat/CombatPathUtilities.inl:19
 namespace ns_CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFollow {
-// A reference-counted object (count at +8).  src: reasoned name
+// A reference-counted object (count at +8).  src: PDB 1.10.155 (name)
 struct CombatPathingRequest {
     virtual void DeleteThis(uint32_t flags);
     volatile long uiRefCount;
@@ -21501,25 +21489,30 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicySta
 
 // @f4 0x141209190  game/ai/combat/CombatTunnelPath.inl:96
 // Base constructor of the object.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(ConstructedObject* object);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(ConstructedObject* object, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 extern const char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFollow;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFollow(ConstructedObject* object)
+ConstructedObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFollow(ConstructedObject* object, CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(object);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(object, apBuilder, arspRequest);
     object->vtable = &CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFollow;
     return object;
 }
 
 // @f4 0x1412091c0  game/ai/combat/CombatPathBuilder.h:175
 extern const char CombatPathBuilderT_vftable_CombatPathingGoalPolicyFollow[];
-void CombatPathBuilderStandard_ctor(DispatchObject* self);
+void CombatPathBuilderStandard_ctor(DispatchObject* self, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
-DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFollow(DispatchObject* self)
+DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFollow(DispatchObject* self,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderStandard_ctor(self);
+    CombatPathBuilderStandard_ctor(self, arspRequest, arspSolution);
     self->dispatch = CombatPathBuilderT_vftable_CombatPathingGoalPolicyFollow;
     return self;
 }
@@ -21895,9 +21888,6 @@ namespace ns_CombatPathT_ctor_CombatPathUtilities_5 {
 // vftable of CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestFlight, CombatPathDestinationLocation>.  src: RTTI
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation[];
 
-struct NiPoint3 {
-    float x, y, z;
-};
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 extern float CombatPath_DEFAULT_RADIUS;           // default search radius
 
@@ -22324,9 +22314,6 @@ namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 // vftable of CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestLanding, CombatPathDestinationLocation>.  src: RTTI
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding[];
 
-struct NiPoint3 {
-    float x, y, z;
-};
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 extern float CombatPath_DEFAULT_RADIUS;           // default search radius
 
@@ -22684,9 +22671,6 @@ namespace ns_CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 // vftable of CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestOrbit, CombatPathDestinationLocation>.  src: RTTI
 extern const void* const CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit[];
 
-struct NiPoint3 {
-    float x, y, z;
-};
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 extern float CombatPath_DEFAULT_RADIUS;           // default search radius
 

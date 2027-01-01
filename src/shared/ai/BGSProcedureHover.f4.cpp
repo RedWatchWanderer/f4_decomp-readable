@@ -267,7 +267,7 @@ public:
 
 struct BGSProcedureHoverVTable {
     void* precedingMethods[0x48 / sizeof(void*)];
-    void (*UpdateExecState)(const BGSProcedureHover* procedure, BGSProcessContext& context);
+    void (*InitExecState)(const BGSProcedureHover* procedure, BGSProcessContext& context);
 };
 
 struct BGSPackageDataFloat;
@@ -315,7 +315,7 @@ void BGSProcedureHover::ProcessHigh(BGSProcessContext& arContext) const {
     if (!ractor->pCurrentProcess) {
         return;
     }
-    vtable->UpdateExecState(this, arContext);
+    vtable->InitExecState(this, arContext);
     if (!ractor->CanFly()) {
         return;
     }

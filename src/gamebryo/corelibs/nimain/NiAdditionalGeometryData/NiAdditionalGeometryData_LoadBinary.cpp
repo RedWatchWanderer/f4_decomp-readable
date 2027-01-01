@@ -5,25 +5,7 @@
 
 #include "f4_common.h"
 #include "NiObject.h"
-
-// The stream's underlying byte source. Read fills the buffer and returns how many
-// bytes it took; written counts the bytes consumed so far.
-class NiBinaryStream {
-public:
-    virtual void slot0();
-    virtual void slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void*, unsigned);
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, unsigned auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
+#include "shared/NiBinaryStream.h"
 
 class NiStream {
 public:

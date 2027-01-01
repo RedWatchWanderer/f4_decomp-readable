@@ -374,6 +374,11 @@ void* BSFixedString_QString(void*);
 int BSFixedString_QLength(void*);
 void* BSTextureDB_Request_char(void*, void*, unsigned char, unsigned char, int, int, unsigned char, unsigned char, unsigned char);
 
+struct NiTexture {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 void Precipitation::SetWetnessEnvMap(BSFixedString* arName)
 {
     if (arName->pData != WaterEnvMapName)
@@ -397,7 +402,7 @@ void Precipitation::SetWetnessEnvMap(BSFixedString* arName)
                 if (count0 == 0)
                 {
                     void* vtable = *(void**)value4;
-                    ((void(*)(void*))(((void**)vtable)[1]))(value4);
+                    reinterpret_cast<NiTexture*>(value4)->DeleteThis();
                 }
             }
         }
@@ -2513,7 +2518,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pre
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2522,7 +2527,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precip
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation);
 }
 
 // @f4 0x1429da3b0  bsmain/bspointerhandlemanager.h:614
@@ -2530,8 +2535,8 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Precipitation(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Precipitation(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Precipitation
 
@@ -2540,8 +2545,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Preci
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation
 
@@ -2550,8 +2555,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation
 
@@ -2559,8 +2564,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precip
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation);
 }
 
 // @f4 0x1429da3f0  bsresource/bsresourcestreamer.h:162
@@ -2568,8 +2573,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipit
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation
 
@@ -2618,10 +2623,9 @@ void init_PrecipLoadArgs()
 extern float fHk2BSScaleSC_Precipitation;
 extern float fBS2HkScaleSC_Precipitation;
 
-float init_bhkConvert_fBS2HkScaleSC_Precipitation()
+void init_bhkConvert_fBS2HkScaleSC_Precipitation()
 {
     fBS2HkScaleSC_Precipitation = 1.0f / fHk2BSScaleSC_Precipitation;
-    return 1.0f / fHk2BSScaleSC_Precipitation;
 }
 
 // @f4 0x1429da510  bshavok/bhkconvert.h:61
@@ -2657,7 +2661,7 @@ void init_bhkConvert_vHk2BSScaleSC_Precipitation()
 // @f4 0x142b709d0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2671,7 +2675,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b70a30
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation()
 {
@@ -2679,7 +2683,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitati
 
 // @f4 0x142b70a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation()
 {
@@ -2688,7 +2692,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Preci
 
 // @f4 0x142b70a50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation()
 {
@@ -2697,7 +2701,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitatio
 
 // @f4 0x142b70a60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation()
 {
@@ -2705,7 +2709,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation
 
 // @f4 0x142b70a70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PrecipLoadArgs'
 
 void atexit_PrecipLoadArgs()
 {

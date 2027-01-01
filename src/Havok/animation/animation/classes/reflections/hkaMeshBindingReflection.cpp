@@ -73,7 +73,7 @@ template void hkArray<Unnamed, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_cleanupLoadedObjecthkaMeshBindingMapping
 
 // @f4 0x1419b3a20  Havok/animation/animation/classes/reflections/hkaMeshBindingReflection.cpp:128
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkaMeshBinding_ctor(void* apThis);
 
@@ -85,7 +85,7 @@ void finishLoadedObjecthkaMeshBinding(void* apThis)
 
 // @f4 0x1419b3a40  Havok/animation/animation/classes/reflections/hkaMeshBindingReflection.cpp:134
 namespace ns_cleanupLoadedObjecthkaMeshBinding {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkaMeshBinding;
 

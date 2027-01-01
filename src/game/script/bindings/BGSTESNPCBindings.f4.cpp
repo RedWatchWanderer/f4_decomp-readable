@@ -80,9 +80,9 @@ struct VMMethods {
   void (*pad0[9])();
   bool (*getType)(IVirtualMachine *, unsigned, ObjectTypePtr &);
   void (*pad1[17])();
-  void (*registerFunction)(IVirtualMachine *, void *);
+  void (*BindNativeMethod)(IVirtualMachine *, void *);
   void (*pad2)();
-  void (*setFunctionFlags)(IVirtualMachine *, const char *, const char *, bool);
+  void (*SetCallableFromTasklets)(IVirtualMachine *, const char *, const char *, bool);
 };
 class IVirtualMachine {
 public:
@@ -219,28 +219,28 @@ namespace GameScript {
 // src: PC_PDB_2019 0x1413f4210
 void BindTESNPCToScript(const BSTSmartPointer<IVirtualMachine> &apVM) {
   MemoryContext context(0x17);
-  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Form("GetClass", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetClass_ActorBase_GetClass, &BSScript_NativeFunction0_TESNPC_TESClass_vftable, 0xd, apVM));
-  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Plain("GetDeadCount", "ActorBase", GameScript_mem_ActorBase_GetDeadCount, &BSScript_NativeFunction0_TESNPC_int_vftable, 3));
-  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Form("GetGiftFilter", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetGiftFilter_ActorBase_GetGiftFilter, &BSScript_NativeFunction0_TESNPC_BGSListForm_vftable, 0x5e, apVM));
-  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Form("GetRace", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetRace_ActorBase_GetRace, &BSScript_NativeFunction0_TESNPC_TESRace_vftable, 0x11, apVM));
-  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Plain("GetLevel", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetLevel_ActorBase_GetLevel, &BSScript_NativeFunction0_TESNPC_unsigned_int_vftable, 3));
-  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Plain("GetLevelExact", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetLevelExact_ActorBase_GetLevelExact, &BSScript_NativeFunction0_TESNPC_unsigned_int_vftable, 3));
-  apVM.pPtr->methods->setFunctionFlags(apVM.pPtr, "ActorBase", "GetLevelExact", true);
-  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Plain("GetSex", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetSex_ActorBase_GetSex, &BSScript_NativeFunction0_TESNPC_int_vftable, 3));
+  apVM.pPtr->methods->BindNativeMethod(apVM.pPtr, new NativeFunction0Form("GetClass", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetClass_ActorBase_GetClass, &BSScript_NativeFunction0_TESNPC_TESClass_vftable, 0xd, apVM));
+  apVM.pPtr->methods->BindNativeMethod(apVM.pPtr, new NativeFunction0Plain("GetDeadCount", "ActorBase", GameScript_mem_ActorBase_GetDeadCount, &BSScript_NativeFunction0_TESNPC_int_vftable, 3));
+  apVM.pPtr->methods->BindNativeMethod(apVM.pPtr, new NativeFunction0Form("GetGiftFilter", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetGiftFilter_ActorBase_GetGiftFilter, &BSScript_NativeFunction0_TESNPC_BGSListForm_vftable, 0x5e, apVM));
+  apVM.pPtr->methods->BindNativeMethod(apVM.pPtr, new NativeFunction0Form("GetRace", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetRace_ActorBase_GetRace, &BSScript_NativeFunction0_TESNPC_TESRace_vftable, 0x11, apVM));
+  apVM.pPtr->methods->BindNativeMethod(apVM.pPtr, new NativeFunction0Plain("GetLevel", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetLevel_ActorBase_GetLevel, &BSScript_NativeFunction0_TESNPC_unsigned_int_vftable, 3));
+  apVM.pPtr->methods->BindNativeMethod(apVM.pPtr, new NativeFunction0Plain("GetLevelExact", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetLevelExact_ActorBase_GetLevelExact, &BSScript_NativeFunction0_TESNPC_unsigned_int_vftable, 3));
+  apVM.pPtr->methods->SetCallableFromTasklets(apVM.pPtr, "ActorBase", "GetLevelExact", true);
+  apVM.pPtr->methods->BindNativeMethod(apVM.pPtr, new NativeFunction0Plain("GetSex", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_GetSex_ActorBase_GetSex, &BSScript_NativeFunction0_TESNPC_int_vftable, 3));
   {
     NativeFunction *p = new NativeFunction;
-    apVM.pPtr->methods->registerFunction(apVM.pPtr, p ? BSScript_NativeFunction0_TESNPC_Actor_ctor(p, "GetUniqueActor", "ActorBase", GameScript_mem_ActorBase_GetUniqueActor, apVM) : 0);
+    apVM.pPtr->methods->BindNativeMethod(apVM.pPtr, p ? BSScript_NativeFunction0_TESNPC_Actor_ctor(p, "GetUniqueActor", "ActorBase", GameScript_mem_ActorBase_GetUniqueActor, apVM) : 0);
   }
-  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Plain("IsEssential", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_IsEssential_ActorBase_IsEssential, &BSScript_NativeFunction0_TESNPC_bool_vftable, 5));
-  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Plain("IsInvulnerable", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_IsInvulnerable_ActorBase_IsInvulnerable, &BSScript_NativeFunction0_TESNPC_bool_vftable, 5));
-  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Plain("IsProtected", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_IsProtected_ActorBase_IsProtected, &BSScript_NativeFunction0_TESNPC_bool_vftable, 5));
-  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction0Plain("IsUnique", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_IsUnique_ActorBase_IsUnique, &BSScript_NativeFunction0_TESNPC_bool_vftable, 5));
-  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction1VoidBool("SetEssential", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_SetEssential_ActorBase_SetEssential, &BSScript_NativeFunction1_TESNPC_void_bool_vftable));
-  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction1VoidBool("SetInvulnerable", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_SetInvulnerable_ActorBase_SetInvulnerable, &BSScript_NativeFunction1_TESNPC_void_bool_vftable));
-  apVM.pPtr->methods->registerFunction(apVM.pPtr, new NativeFunction1VoidBool("SetProtected", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_SetProtected_ActorBase_SetProtected, &BSScript_NativeFunction1_TESNPC_void_bool_vftable));
+  apVM.pPtr->methods->BindNativeMethod(apVM.pPtr, new NativeFunction0Plain("IsEssential", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_IsEssential_ActorBase_IsEssential, &BSScript_NativeFunction0_TESNPC_bool_vftable, 5));
+  apVM.pPtr->methods->BindNativeMethod(apVM.pPtr, new NativeFunction0Plain("IsInvulnerable", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_IsInvulnerable_ActorBase_IsInvulnerable, &BSScript_NativeFunction0_TESNPC_bool_vftable, 5));
+  apVM.pPtr->methods->BindNativeMethod(apVM.pPtr, new NativeFunction0Plain("IsProtected", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_IsProtected_ActorBase_IsProtected, &BSScript_NativeFunction0_TESNPC_bool_vftable, 5));
+  apVM.pPtr->methods->BindNativeMethod(apVM.pPtr, new NativeFunction0Plain("IsUnique", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_IsUnique_ActorBase_IsUnique, &BSScript_NativeFunction0_TESNPC_bool_vftable, 5));
+  apVM.pPtr->methods->BindNativeMethod(apVM.pPtr, new NativeFunction1VoidBool("SetEssential", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_SetEssential_ActorBase_SetEssential, &BSScript_NativeFunction1_TESNPC_void_bool_vftable));
+  apVM.pPtr->methods->BindNativeMethod(apVM.pPtr, new NativeFunction1VoidBool("SetInvulnerable", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_SetInvulnerable_ActorBase_SetInvulnerable, &BSScript_NativeFunction1_TESNPC_void_bool_vftable));
+  apVM.pPtr->methods->BindNativeMethod(apVM.pPtr, new NativeFunction1VoidBool("SetProtected", "ActorBase", GameScript_BindTESNPCToScript_mem_ActorBase_SetProtected_ActorBase_SetProtected, &BSScript_NativeFunction1_TESNPC_void_bool_vftable));
   {
     NativeFunction *p = new NativeFunction;
-    apVM.pPtr->methods->registerFunction(apVM.pPtr, p ? BSScript_NativeFunction2_TESNPC_void_BGSOutfit_bool_ctor(p, "SetOutfit", "ActorBase", GameScript_mem_ActorBase_SetOutfit, apVM) : 0);
+    apVM.pPtr->methods->BindNativeMethod(apVM.pPtr, p ? BSScript_NativeFunction2_TESNPC_void_BGSOutfit_bool_ctor(p, "SetOutfit", "ActorBase", GameScript_mem_ActorBase_SetOutfit, apVM) : 0);
   }
   context.restore();
 }
@@ -982,7 +982,7 @@ void* BSScript_TypeTraits_IngredientItem_ExtractFromVariable(const BSScript::Var
 void* BSScript_TypeTraits_TESGlobal_ExtractFromVariable(const BSScript::Variable&, BSScript::IVirtualMachine&);
 void* BSScript_TypeTraits_TESNPC_ExtractFromVariable(const BSScript::Variable&, BSScript::IVirtualMachine&);
 void* BSScript_TypeTraits_TESObjectMISC_ExtractFromVariable(const BSScript::Variable&, BSScript::IVirtualMachine&);
-void* BSScript_TypeTraits_TESWeather_ExtractFromVariable(const BSScript::Variable&, BSScript::IVirtualMachine&);
+void* BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable(const BSScript::Variable&, BSScript::IVirtualMachine&);
 
 }
 
@@ -1156,7 +1156,7 @@ template <> struct TypeTraits<BGSSoundDescriptorForm*> { static __forceinline BG
 template <> struct TypeTraits<IngredientItem*> { static __forceinline IngredientItem* ExtractFromVariable(const Variable& arVar, IVirtualMachine& arVM) { return static_cast<IngredientItem*>(BSScript_TypeTraits_IngredientItem_ExtractFromVariable(arVar, arVM)); } };
 template <> struct TypeTraits<TESGlobal*> { static __forceinline TESGlobal* ExtractFromVariable(const Variable& arVar, IVirtualMachine& arVM) { return static_cast<TESGlobal*>(BSScript_TypeTraits_TESGlobal_ExtractFromVariable(arVar, arVM)); } };
 template <> struct TypeTraits<TESObjectMISC*> { static __forceinline TESObjectMISC* ExtractFromVariable(const Variable& arVar, IVirtualMachine& arVM) { return static_cast<TESObjectMISC*>(BSScript_TypeTraits_TESObjectMISC_ExtractFromVariable(arVar, arVM)); } };
-template <> struct TypeTraits<TESWeather*> { static __forceinline TESWeather* ExtractFromVariable(const Variable& arVar, IVirtualMachine& arVM) { return static_cast<TESWeather*>(BSScript_TypeTraits_TESWeather_ExtractFromVariable(arVar, arVM)); } };
+template <> struct TypeTraits<TESWeather*> { static __forceinline TESWeather* ExtractFromVariable(const Variable& arVar, IVirtualMachine& arVM) { return static_cast<TESWeather*>(BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable(arVar, arVM)); } };
 
 struct StaticFunctionTag {};
 
@@ -1429,7 +1429,7 @@ void* BSScript_TypeTraits_IngredientItem_ExtractFromVariable(const BSScript::Var
 void* BSScript_TypeTraits_TESGlobal_ExtractFromVariable(const BSScript::Variable&, BSScript::IVirtualMachine&);
 void* BSScript_TypeTraits_TESNPC_ExtractFromVariable(const BSScript::Variable&, BSScript::IVirtualMachine&);
 void* BSScript_TypeTraits_TESObjectMISC_ExtractFromVariable(const BSScript::Variable&, BSScript::IVirtualMachine&);
-void* BSScript_TypeTraits_TESWeather_ExtractFromVariable(const BSScript::Variable&, BSScript::IVirtualMachine&);
+void* BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable(const BSScript::Variable&, BSScript::IVirtualMachine&);
 
 }
 
@@ -1603,7 +1603,7 @@ template <> struct TypeTraits<BGSSoundDescriptorForm*> { static __forceinline BG
 template <> struct TypeTraits<IngredientItem*> { static __forceinline IngredientItem* ExtractFromVariable(const Variable& arVar, IVirtualMachine& arVM) { return static_cast<IngredientItem*>(BSScript_TypeTraits_IngredientItem_ExtractFromVariable(arVar, arVM)); } };
 template <> struct TypeTraits<TESGlobal*> { static __forceinline TESGlobal* ExtractFromVariable(const Variable& arVar, IVirtualMachine& arVM) { return static_cast<TESGlobal*>(BSScript_TypeTraits_TESGlobal_ExtractFromVariable(arVar, arVM)); } };
 template <> struct TypeTraits<TESObjectMISC*> { static __forceinline TESObjectMISC* ExtractFromVariable(const Variable& arVar, IVirtualMachine& arVM) { return static_cast<TESObjectMISC*>(BSScript_TypeTraits_TESObjectMISC_ExtractFromVariable(arVar, arVM)); } };
-template <> struct TypeTraits<TESWeather*> { static __forceinline TESWeather* ExtractFromVariable(const Variable& arVar, IVirtualMachine& arVM) { return static_cast<TESWeather*>(BSScript_TypeTraits_TESWeather_ExtractFromVariable(arVar, arVM)); } };
+template <> struct TypeTraits<TESWeather*> { static __forceinline TESWeather* ExtractFromVariable(const Variable& arVar, IVirtualMachine& arVM) { return static_cast<TESWeather*>(BSScript_TypeTraits_TESWeather_ptr_ExtractFromVariable(arVar, arVM)); } };
 
 struct StaticFunctionTag {};
 

@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/BookMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -38,6 +39,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
+#include "BSScaleformExternalTexture.h"
 
 // @f4 0x141257680  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BookMenu_lambda_3917b636_operator_call {
@@ -828,10 +831,11 @@ bool BookMenu::OnButtonEventRelease(const BSFixedString& arEventName)
 }   // namespace ns_BookMenu_OnButtonEventRelease
 
 // @f4 0x141258550  game/interface/menus/BookMenu.cpp:774
+// src: PDB 1.10.155 name BookMenu::MapCodeObjectFunctions.
 void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(void* target, const char* name, int argument);
 
 // Calls SWFToCodeFunctionHandler_MapCodeMethodToASFunction on target with the name "SetButtonVisibility" and 0.  src: STRING "SetButtonVisibility"
-void CallSetButtonVisibility(void* target)
+void BookMenu_MapCodeObjectFunctions(void* target)
 {
     SWFToCodeFunctionHandler_MapCodeMethodToASFunction(target, "SetButtonVisibility", 0);
 }
@@ -1372,17 +1376,7 @@ void BSResource_RemapTable_dtor()
 }   // namespace ns_BSResource_RemapTable_dtor
 
 // @f4 0x141259e40  bscore/BSTArray.inl:462
-struct Entry18
-{
-	void* spGamebryoTexture;
-	void* pB;
-	void* TexturePath;
-};
-
-Entry18* BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_operator_index(Entry18** apThis, unsigned int auiIndex)
-{
-	return &(*apThis)[auiIndex];
-}
+template BSScaleformExternalTexture& BSTArray<BSScaleformExternalTexture, BSTArrayHeapAllocator>::operator[](unsigned int);
 
 // @f4 0x141259e80
 extern "C" void BookMenu_dtor(void *obj);
@@ -1391,7 +1385,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: BookMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *BookMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -1406,53 +1400,10 @@ void *ObjectStub::BookMenu_scalar_deleting_dtor(unsigned int flag)
 }
 
 // @f4 0x141259f30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSScaleformExternalTexture {
-struct BSScaleformExternalTexture;  // BSScaleformExternalTexture
-
-// BSTArray<BSScaleformExternalTexture, BSTArrayHeapAllocator>
-struct BSScaleformExternalTextureArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSScaleformExternalTextureArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BSScaleformExternalTexture) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSScaleformExternalTexture
+template unsigned int BSTArray<BSScaleformExternalTexture, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141259f70  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Clear {
-struct Element
-{
-    void BSScaleformExternalTexture_dtor() throw();
-    char pad[0x18];
-};
-
-class Array : public BSTArrayHeapAllocator
-{
-public:
-    void BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Clear(bool freeMemory);
-
-    BSTArrayBase base;      // 0x10
-};
-
-void Array::BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Clear(bool abFreeMemory)
-{
-    Element* element = (Element*)data;
-    if (element)
-    {
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count; ++i)
-            element[i].BSScaleformExternalTexture_dtor();
-        if (abFreeMemory)
-            Deallocate();
-        base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSScaleformExternalTexture, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141259fe0  bscore/BSTArray.inl:1313
 void BSScaleformExternalTexture_ctor(void* item);
@@ -1481,31 +1432,7 @@ void BSTArray_ConstructDefaultItems_BSScaleformExternalTexture(ItemArray* array,
 }
 
 // @f4 0x14125a0b0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_DestructItems {
-void BSScaleformExternalTexture_dtor(void* element);
-
-struct Element24
-{
-    uint64_t spGamebryoTexture;
-    uint64_t unk08;
-    uint64_t TexturePath;
-};
-
-struct BSTArray_BSScaleformExternalTexture
-{
-    Element24* pBuffer;
-};
-
-void BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_DestructItems(BSTArray_BSScaleformExternalTexture* table, uint32_t aiStartIndex, uint32_t aiCount)
-{
-    Element24* ploc = &table->pBuffer[aiStartIndex];
-    for (uint32_t i = 0; i < aiCount; ++i)
-    {
-        BSScaleformExternalTexture_dtor(ploc);
-        ++ploc;
-    }
-}
-}   // namespace ns_BSTArray_BSScaleformExternalTexture_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<BSScaleformExternalTexture, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14125a100  game/interface/menus/BookMenu.cpp:167
 namespace ns_LocationRotationInterpolator_GetLocation {
@@ -1854,7 +1781,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 // @f4 0x142ac6530  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2177,7 +2104,7 @@ void init_bhkConvert_vHk2BSScaleSC_BookMenu()
 // @f4 0x142bf0380
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2192,7 +2119,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf03e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BookMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BookMenu()
 {
@@ -2201,7 +2128,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BookMenu()
 
 // @f4 0x142bf03f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BookMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BookMenu()
 {
@@ -2210,7 +2137,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BookMenu()
 
 // @f4 0x142bf0400
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BookMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BookMenu()
 {
@@ -2219,7 +2146,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BookMenu()
 
 // @f4 0x142bf0410
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BookMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BookMenu()
 {
@@ -2228,7 +2155,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BookMenu()
 
 // @f4 0x142bf0420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BookMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BookMenu()
 {
@@ -2237,7 +2164,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BookMenu()
 
 // @f4 0x142bf0430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BookMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BookMenu()
 {
@@ -2292,7 +2219,7 @@ void atexit_BookMenu_strBookText()
 
 // @f4 0x142bf04d0
 namespace ns_atexit_UserEvents_QNextPage_NextPageStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QNextPage::NextPageStr'
 
 extern char UserEvents_QNextPage_NextPageStr;
 void BSFixedString_dtor(void *object);
@@ -2301,7 +2228,7 @@ void atexit_UserEvents_QNextPage_NextPageStr() { BSFixedString_dtor(&UserEvents_
 }   // namespace ns_atexit_UserEvents_QNextPage_NextPageStr
 
 // @f4 0x142bf04e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPrevPage::PrevPageStr'
 
 extern char UserEvents_QPrevPage_PrevPageStr;
 void BSFixedString_dtor(void *object);
@@ -2310,7 +2237,7 @@ void atexit_UserEvents_QPrevPage_PrevPageStr() { BSFixedString_dtor(&UserEvents_
 
 // @f4 0x142bf08f0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSResource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSResource::RemapTable>::QInstance::instance'
 
 extern char BSTSingletonImplicit_BSResource_RemapTable_QInstance_instance;
 void BSResource_RemapTable_dtor(void *object);
@@ -2320,7 +2247,7 @@ void atexit_BSTSingletonImplicit_instance_BSResource() { BSResource_RemapTable_d
 
 // @f4 0x142bf0900
 namespace ns_atexit_strClose {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strClose'
 
 extern char strClose;
 void BSFixedString_dtor(void *object);
@@ -2330,7 +2257,7 @@ void atexit_strClose() { BSFixedString_dtor(&strClose); }
 
 // @f4 0x142bf0910
 namespace ns_atexit_strNext {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strNext'
 
 extern char strNext;
 void BSFixedString_dtor(void *object);
@@ -2340,7 +2267,7 @@ void atexit_strNext() { BSFixedString_dtor(&strNext); }
 
 // @f4 0x142bf0920
 namespace ns_atexit_strOpen {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strOpen'
 
 extern char strOpen;
 void BSFixedString_dtor(void *object);
@@ -2350,7 +2277,7 @@ void atexit_strOpen() { BSFixedString_dtor(&strOpen); }
 
 // @f4 0x142bf0930
 namespace ns_atexit_strPageFlipping {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strPageFlipping'
 
 extern char strPageFlipping;
 void BSFixedString_dtor(void *object);
@@ -2360,7 +2287,7 @@ void atexit_strPageFlipping() { BSFixedString_dtor(&strPageFlipping); }
 
 // @f4 0x142bf0940
 namespace ns_atexit_strPrevious {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strPrevious'
 
 extern char strPrevious;
 void BSFixedString_dtor(void *object);

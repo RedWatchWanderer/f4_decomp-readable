@@ -123,7 +123,7 @@ extern "C" void GameScript_LogFormError_TESForm(void* object, const char* messag
                               uint32_t value, uint32_t kind);
 
 // The state object the third argument may carry at +0xa8.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TESQuest {
     char pad0[0xf4];
     // The flag byte is also observed from other threads, so the shared view is
@@ -137,7 +137,7 @@ struct TESQuest {
 };
 
 // The object the caller passes third.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSScene {
     char pad0[0xa8];
     TESQuest* pParentQuest;  // +0xa8
@@ -805,7 +805,8 @@ struct ScopedTag {
     ~ScopedTag() { etMemContextS = previous; }
 };
 
-struct Function {
+// BSScript::NativeFunction0<BGSScene,bool>
+struct BSScript_NativeFunction0_BGSScene_bool {
     void* vtable;
     char field_08[0x20];
     TypeInfo kRetType;
@@ -814,7 +815,7 @@ struct Function {
 };
 
 // Constructs a function object: base setup, vtable, callback and return type.
-Function* BSScript_NativeFunction0_BGSScene_bool_ctor(Function* object, void* asName, void* asObjName, void* apStub,
+BSScript_NativeFunction0_BGSScene_bool* BSScript_NativeFunction0_BGSScene_bool_ctor(BSScript_NativeFunction0_BGSScene_bool* object, void* asName, void* asObjName, void* apStub,
     const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>& apVM) {
     BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(object, asName, asObjName, 0, 0);
     object->callback = apStub;
@@ -1299,7 +1300,7 @@ void* BSScript_TypeTraits_BGSScene_ExtractFromVariable(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x7eu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x7eu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -1308,7 +1309,7 @@ void* BSScript_TypeTraits_BGSScene_ExtractFromVariable(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x7eu, handle);
             }
         }
@@ -1901,7 +1902,7 @@ void init_ScriptShared_sUserFlagConditional_BGSBGSSceneBindings()
 
 // @f4 0x142bf9030
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);
@@ -1911,7 +1912,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSceneBindings() { BSFixedS
 
 // @f4 0x142bf9040
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);
@@ -1921,7 +1922,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSceneBindings() { BSFixedS
 
 // @f4 0x142bf9050
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);
@@ -1931,7 +1932,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSceneBindings() { BSFixedStri
 
 // @f4 0x142bf9060
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);
@@ -1941,7 +1942,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSSceneBindings() { BSFixedStr
 
 // @f4 0x142bf9070
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);
@@ -1951,7 +1952,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSceneBindings(
 
 // @f4 0x142bf9080
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSBGSSceneBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSBGSSceneBindings;
 void BSFixedString_dtor(void *object);

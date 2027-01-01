@@ -420,10 +420,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSMusicTrack()
 extern float fHk2BSScaleSC_BGSMusicTrack;
 extern float fBS2HkScaleSC_BGSMusicTrack;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSMusicTrack()
+void init_bhkConvert_fBS2HkScaleSC_BGSMusicTrack()
 {
     fBS2HkScaleSC_BGSMusicTrack = 1.0f / fHk2BSScaleSC_BGSMusicTrack;
-    return 1.0f / fHk2BSScaleSC_BGSMusicTrack;
 }
 
 // @f4 0x1429d0570  bspathfinding/MovementDefines.h:247
@@ -465,7 +464,7 @@ extern "C" float vBS2HkScaleSC_BGSMusicTrack;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSMusicTrack;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSMusicTrack;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSMusicTrack()
 {
     float v = fBS2HkScaleSC_BGSMusicTrack;
@@ -481,7 +480,7 @@ extern "C" float vHk2BSScaleSC_BGSMusicTrack;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSMusicTrack;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSMusicTrack;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSMusicTrack()
 {
     float v = fHk2BSScaleSC_BGSMusicTrack;
@@ -494,7 +493,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSMusicTrack()
 // @f4 0x142b6bd90
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

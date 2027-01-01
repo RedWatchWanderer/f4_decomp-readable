@@ -1,4 +1,8 @@
 // Functions of shared/tesforms/gameplay/BGSAudioEffectChain in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -16,6 +20,7 @@
 #include "BSTSingletonImplicit.h"
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSIAudioEffectParameters.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402c9b20  shared/tesforms/gameplay/BGSAudioEffectChain.cpp:27
 namespace ns_BGSAudioEffectChain_ctor {
@@ -72,7 +77,7 @@ public:
     EffectArray EffectA;  // 0x28
 };
 
-// src: reasoned name — constructs the audio effect chain form.
+// src: PDB 1.10.155 (name) — constructs the audio effect chain form.
 BGSAudioEffectChain::BGSAudioEffectChain()
 {
     cFormType = 0x95;
@@ -575,18 +580,7 @@ uint64_t * BSMemStorageAllocated_BSMemStorageScrapAllocator_ctor(uint64_t *self,
 }   // namespace ns_BSMemStorageAllocated_BSMemStorageScrapAllocator_ctor
 
 // @f4 0x1402ca510  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_ctor
+template BSTArray<BSIAudioEffectParameters*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1402ca640  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_ctor {
@@ -673,21 +667,7 @@ template class BSMemStorageAllocated<BSMemStorageScrapAllocator>;
 }   // namespace ns_BSMemStorageAllocated_BSMemStorageScrapAllocator_dtor
 
 // @f4 0x1402ca740  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_dtor {
-struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(Arr* self);
-// Frees the array's block, zeroes its size, and runs the base destructors.
-void BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_dtor(Arr* self)
-{
-    if (self->data) {
-        self->Deallocate();
-        self->base.size = 0;
-    }
-    BSTArrayBase_dtor(&self->base);
-    BSTArrayHeapAllocator_dtor(self);
-}
-}   // namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_dtor
+template BSTArray<BSIAudioEffectParameters*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1402ca7e0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSIAudioEffectParameters {
@@ -991,43 +971,10 @@ BSIAudioEffectChain* BSIAudioEffectChain_scalar_deleting_dtor(BSIAudioEffectChai
 }   // namespace ns_BSIAudioEffectChain_scalar_deleting_dtor
 
 // @f4 0x1402cac20  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_Add {
-struct BSIAudioEffectParameters;  // BSIAudioEffectParameters
-
-// BSTArray<BSIAudioEffectParameters*, BSTArrayHeapAllocator>
-struct BSIAudioEffectParametersPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_Add(BSIAudioEffectParameters* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSIAudioEffectParametersPtrArray::BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_Add(BSIAudioEffectParameters* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSIAudioEffectParameters*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSIAudioEffectParameters**>(data)[iindex]) BSIAudioEffectParameters*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSIAudioEffectParameters*, BSTArrayHeapAllocator>::Add(BSIAudioEffectParameters* const&);
 
 // @f4 0x1402cac80  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_AddUninitialized {
-struct BSIAudioEffectParameters;  // BSIAudioEffectParameters
-
-// BSTArray<BSIAudioEffectParameters*, BSTArrayHeapAllocator>
-struct BSIAudioEffectParametersPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSIAudioEffectParametersPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSIAudioEffectParameters*));
-}
-}   // namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSIAudioEffectParameters*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402cacc0  bssystem/BSMemStorage.h:97
 class MemoryManager;
@@ -1051,25 +998,7 @@ void* BSMemStorageScrapAllocator_Allocate(size_t auiBufferSize)
 }
 
 // @f4 0x1402cad10  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_Clear {
-struct BSIAudioEffectParameters;  // BSIAudioEffectParameters
-
-// BSTArray<BSIAudioEffectParameters*, BSTArrayHeapAllocator>
-struct BSIAudioEffectParametersPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSIAudioEffectParametersPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSIAudioEffectParameters_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSIAudioEffectParameters*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402cad40  bssystem/bstcreatefactory.h:79
 namespace ns_BSTCreateFactoryManager_unsigned_int_BSIAudioEffectParameters_3_Create {
@@ -1342,11 +1271,12 @@ void* ConcreteFormFactory_BGSAudioEffectChain_149_GetFormName(ConcreteFormFactor
 }   // namespace ns_ConcreteFormFactory_BGSAudioEffectChain_149_GetFormName
 
 // @f4 0x1402cb0a0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSAudioEffectChain factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSAudioEffectChainFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSAudioEffectChain_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
@@ -1518,7 +1448,7 @@ void init_sAudioEffectChainFactory()
 
 // @f4 0x142b623f0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSIAudioEffectParameters {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSIAudioEffectParameters>,3,BSTSingletonImplicit> >::...'
 
 extern char instance_at_8_BGSAudioEffectChain;
 void BSTScatterTableBase_dtor_BSIAudioEffectParameters(void *object);

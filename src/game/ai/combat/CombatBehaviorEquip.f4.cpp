@@ -30,15 +30,6 @@ public:
 	uint32_t QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 };
 
-class TESForm
-{
-public:
-	virtual ~TESForm();
-	uint8_t pad08[0x1a - 0x8];
-	uint8_t cFormType;
-	uint8_t pad1b[0x20 - 0x1b];
-};
-
 class TBO_InstanceData
 {
 public:

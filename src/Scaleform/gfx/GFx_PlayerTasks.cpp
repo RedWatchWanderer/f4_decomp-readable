@@ -948,7 +948,7 @@ bool LoadQueueEntryMT::IsPreloadingFinished() // src: PC_PDB_2019 0x142273240
 // @f4 0x142b212d0  Scaleform/kernel/sf_array.h:100
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer setting a global 3x4 matrix to identity)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer setting a global 3x4 matrix to identity)
 void InitIdentityMatrix()
 {
     memset(Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

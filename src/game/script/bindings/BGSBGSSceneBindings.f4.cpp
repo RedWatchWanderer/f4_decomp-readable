@@ -4,6 +4,7 @@
 #include <utility>
 
 // @f4 0x1413b6270  bsscript/bsscripttypetraitsobject.inl:44
+// src: PDB 1.10.155 name BSScript::Internal::CreateVarFromValue.
 struct _1413b6270_TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long uiRefCount;
@@ -42,7 +43,7 @@ struct _1413b6270_VM {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, _1413b6270_TypeInfo** out);
+    virtual bool GetScriptObjectType(uint32_t kind, _1413b6270_TypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -56,7 +57,7 @@ struct _1413b6270_VM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual _1413b6270_Policy* GetPolicy();
+    virtual _1413b6270_Policy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -109,8 +110,7 @@ static inline void ResetVar_1413b6270(_1413b6270_Variable* v, const _1413b6270_V
 }
 
 // Binds a script object of VM type 0x50 and stores it in the output variable.
-// src: reasoned name
-_1413b6270_Variable* BindScriptObject_1413b6270(_1413b6270_Variable* out, void* obj, _1413b6270_VM* vm) {
+_1413b6270_Variable* BSScript_Internal_CreateVarFromValue_TESQuest(_1413b6270_Variable* out, void* obj, _1413b6270_VM* vm) {
     InitType_1413b6270(&out->VarType);
     out->uiValue = 0;
     if (obj) {
@@ -120,7 +120,7 @@ _1413b6270_Variable* BindScriptObject_1413b6270(_1413b6270_Variable* out, void* 
             _1413b6270_VarType tmp;
             _1413b6270_VarType def;
             _1413b6270_VarType* p;
-            if (vm->ResolveType(0x50, &tp.pPtr)) {
+            if (vm->GetScriptObjectType(0x50, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -131,11 +131,11 @@ _1413b6270_Variable* BindScriptObject_1413b6270(_1413b6270_Variable* out, void* 
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         _1413b6270_ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x50, obj);
+        void* handle = vm->GetObjectHandlePolicy()->GetHandle(0x50, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+                BSScript_Internal_BindCObject_TESQuest_BGSBGSSceneBindings(&objPtr.ptr, obj, vm->GetObjectHandlePolicy(), vm);
             }
         }
         if (objPtr.ptr) {
@@ -199,7 +199,7 @@ struct BSScript_Variable
 Actor* BSScript_TypeTraits_BGSScene_ExtractFromVariable(const Variable_14139e0e0& apVariable, IVirtualMachine_14139e0e0& apVM);
 
 // Wraps a native object pointer in a script variable bound through the virtual machine.
-void* BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSSceneBindings(void* apResult, void* apValue, void* apVM);
+void* BSScript_Internal_CreateVarFromValue_TESQuest(void* apResult, void* apValue, void* apVM);
 
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
@@ -212,7 +212,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_BGSScene_TESQuest(BSScript_Va
 	if (self) {
 		bSuccess = true;
 		BSScript_Variable kResult;
-		BSScript_Internal_CreateVarFromValue_TESQuest_BGSBGSSceneBindings(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413b6ac0*>(apVM), auiStackID, self), apVM);
+		BSScript_Internal_CreateVarFromValue_TESQuest(&kResult, apStub(reinterpret_cast<IVirtualMachine_1413b6ac0*>(apVM), auiStackID, self), apVM);
 		arRetValue = std::move(kResult);
 	}
 	return bSuccess;

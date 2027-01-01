@@ -1,4 +1,5 @@
 // Functions of shared/distantterrain/BGSDistantTreeBlock in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -50,6 +51,10 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "NiPoint3.h"
+#include "BSTArray.inl"
+#include "BSTScatterTable.h"
+
+namespace BSResource { struct ID; }
 
 // @f4 0x1407af6e0  shared/distantterrain/BGSDistantTreeBlock.cpp:712
 namespace ns_BGSBttDB_DBTraits_Destroy {
@@ -628,6 +633,81 @@ struct Cls_sub {
     uint32_t unk180;
 };
 
+struct BSMultiStreamInstanceTriShape {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void RemoveGroup(uint32_t);
+};
+
 extern "C" void BGSDistantTreeBlock_UpdateShaderProperties(BGSDistantTreeBlock* self)
 {
     uint32_t i = 0;
@@ -639,8 +719,7 @@ extern "C" void BGSDistantTreeBlock_UpdateShaderProperties(BGSDistantTreeBlock* 
         if (pgroup->bShaderPropertyUpToDate == 0) {
             Cls_sub* sub = static_cast<Cls_sub*>(pgroup->spGeometry);
             if (sub != nullptr && sub->unk180 > 0) {
-                void** vtbl = *reinterpret_cast<void***>(sub);
-                reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0x238 / 8])(sub, 0);
+                reinterpret_cast<BSMultiStreamInstanceTriShape*>(sub)->RemoveGroup(0);
                 BGSDistantTreeBlock_SetupInstanceVB(self, pgroup);
             }
         }
@@ -916,7 +995,7 @@ inline bool B09C0Bit(uint32_t value, int bit)
     return (value >> bit) & 1;
 }
 
-// src: reasoned name (refreshes cached slot flags; the real name is not known yet).
+// src: PDB 1.10.155 (name) (refreshes cached slot flags).
 // For every slot of every group: finds the slot's base object (trying the form id under each loaded file index), then
 // sets the slot's flag when the base is of kind 8 without its part's bit 0, or has form flag 11 or 5. A changed flag
 // marks the group dirty; any set flag marks the owner dirty.
@@ -1291,7 +1370,7 @@ struct BSResource_REntryCache {
     uint32_t MaxActive;
     uint32_t Misses;
 
-    void LockRead(SpinWait& arWait)
+    void AcquireReadCtrl(SpinWait& arWait)
     {
         long iCurrent = Ctrl.value & 0x7fffffff;
         for (;;) {
@@ -1333,7 +1412,7 @@ DistantTreeEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_BGSDist
     DistantTreeEntry* pEntry = 0;
     SpinWait kWait = { 0 };
     do {
-        LockRead(kWait);
+        AcquireReadCtrl(kWait);
         DistantTreeEntry** ppresult = BSResource_REntryCache_Search_BGSDistantTreeBlock(this, arID, &BSResource_REntryCache_deadbeef_BGSDistantTreeBlock);
         uint32_t uiTombstone = 0;
         if (ppresult) {
@@ -1700,46 +1779,8 @@ CacheWrapper::TEntry* CacheWrapper::AcquireImpl(
 }   // namespace ns_BSResource_REntryCache_Acquire_lambda_18b081fd
 
 // @f4 0x1407b1ff0  bscore/BSTScatterTable.h:342
-struct TableEntry
-{
-	uint32_t Key;
-	void* Value;
-	TableEntry* pNext;
-};
-
-struct TableHeader
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint64_t unk08;
-	TableEntry* pTerminator;
-};
-
-// Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BGSDistantTreeBlock(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
-{
-	TableEntry* found = NULL;
-	if (entries)
-	{
-		TableEntry* entry = &entries[hash & (table->uiSize - 1)];
-		if (entry && entry->pNext)
-		{
-			do
-			{
-				if (entry->Key == *key)
-				{
-					found = entry;
-					break;
-				}
-				entry = entry->pNext;
-			} while (entry && entry != table->pTerminator);
-		}
-	}
-	bool ok = found != NULL;
-	if (ok)
-		*value = found->Value;
-	return ok;
-}
+namespace ns_BSTScatterTableKernel_1407b1ff0 { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template bool BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_1407b1ff0::TreeGroup*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_1407b1ff0::TreeGroup*>::TableEntry*, unsigned int, const unsigned int&, ns_BSTScatterTableKernel_1407b1ff0::TreeGroup*&) const;
 
 // @f4 0x1407b2060  bscore/bstintrusiverbtree.h:45
 namespace ns_BSTIntrusiveRBTree_Iterate_BGSDistantTreeBlock {
@@ -1774,84 +1815,12 @@ const uintptr_t* FindNextTreeNodeWithParentTagAt28(const uintptr_t* apNode) {
 }   // namespace ns_BSTIntrusiveRBTree_Iterate_BGSDistantTreeBlock
 
 // @f4 0x1407b20d0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_InstanceData {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_InstanceData(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_InstanceData
+namespace ns_BSTScatterTableBase_KillTable_InstanceData { struct InstanceData; }   // BGSDistantTreeBlock::InstanceData
+template void BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableBase_KillTable_InstanceData::InstanceData*>::TableBase::KillTable(void (&)(const unsigned int&, ns_BSTScatterTableBase_KillTable_InstanceData::InstanceData* const&), bool);
 
 // @f4 0x1407b2190  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_TreeGroup {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_TreeGroup(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_TreeGroup
+namespace ns_BSTScatterTableBase_KillTable_TreeGroup { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template void BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableBase_KillTable_TreeGroup::TreeGroup*>::TableBase::KillTable(void (&)(const unsigned int&, ns_BSTScatterTableBase_KillTable_TreeGroup::TreeGroup* const&), bool);
 
 // @f4 0x1407b2250  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_unsigned_int {
@@ -2001,7 +1970,7 @@ void NiStreamLoadBinary_float_NiBinaryStream(NiBinaryStream* binstream, void* va
 
 // @f4 0x1407b22f0  gamebryo/corelibs/nisystem/NiBinaryStream.h:151
 namespace ns_NiStreamLoadBinary_NiPointer_BSTriShape {
-// A byte stream.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -2514,85 +2483,8 @@ bool BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_InstanceData_NoOpPreviousVa
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_InstanceData_NoOpPreviousValueFunctor
 
 // @f4 0x1407b2b70  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry
-{
-    uint32_t Key;
-    uintptr_t Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry* pTerminator;
-};
-
-extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TreeGroup(BSTScatterTableKernel* table, BSTScatterTableEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline void Fill(BSTScatterTableEntry* entry, BSTScatterTableEntry* next, const uint32_t* key, const uintptr_t* value)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableEntry* start, const uint32_t* key)
-{
-    BSTScatterTableEntry* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Fill(phead, table->pTerminator, aKey, aValue);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_TreeGroup(table, entries);
-                if (pentry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Fill(pentry, phead->pNext, aKey, aValue);
-                        phead->pNext = pentry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        pcoll->pNext = pentry;
-                        Fill(phead, table->pTerminator, aKey, aValue);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_NoOpPreviousValueFunctor
+namespace ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_NoOpPreviousValueFunctor { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template bool BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_NoOpPreviousValueFunctor::TreeGroup*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_NoOpPreviousValueFunctor::TreeGroup*>::TableEntry*, unsigned int, const unsigned int&, ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_NoOpPreviousValueFunctor::TreeGroup* const&, BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_NoOpPreviousValueFunctor::TreeGroup*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1407b2ce0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSDistantTreeBlock_InstanceData_BSTScatterTableKernel {
@@ -2621,44 +2513,8 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSDistantTreeBlock_InstanceData_BSTScat
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSDistantTreeBlock_InstanceData_BSTScatterTableKernel
 
 // @f4 0x1407b2d70  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSDistantTreeBlock_TreeGroup_BSTScatterTableKernel {
-struct TableValue;
-struct InsertPolicy;
-
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-
-struct ScatterTable
-{
-    uint32_t used;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextFree;
-    ScatterEntry* end;
-    void* allocator;
-    ScatterEntry* buckets;
-
-    bool BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_NoOpPreviousValueFunctor(ScatterEntry* storage, uint32_t hash, const uint32_t& key,
-                       const InsertPolicy& policy, TableValue* const& value);
-    void BSTScatterTableBase_Rehash_TreeGroup();
-    bool BSTScatterTableBase_SetAtImpl_uint_BGSDistantTreeBlock_TreeGroup_BSTScatterTableKernel(const uint32_t& key, const InsertPolicy& policy, TableValue* const& value);
-};
-
-bool ScatterTable::BSTScatterTableBase_SetAtImpl_uint_BGSDistantTreeBlock_TreeGroup_BSTScatterTableKernel(const uint32_t& aKey, const InsertPolicy& aValue, TableValue* const& arPreviousValue)
-{
-    uint32_t hashResult;
-    BSCRC32_GenerateCRC_2(&hashResult, aKey, 0);
-    const uint32_t hash = hashResult;
-
-    bool bresult = BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_NoOpPreviousValueFunctor(buckets, hash, aKey, aValue, arPreviousValue);
-    while (!bresult)
-    {
-        BSTScatterTableBase_Rehash_TreeGroup();
-        bresult = BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_NoOpPreviousValueFunctor(buckets, hash, aKey, aValue, arPreviousValue);
-    }
-    return bresult;
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSDistantTreeBlock_TreeGroup_BSTScatterTableKernel
+namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSDistantTreeBlock_TreeGroup_BSTScatterTableKernel { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template bool BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableBase_SetAtImpl_uint_BGSDistantTreeBlock_TreeGroup_BSTScatterTableKernel::TreeGroup*>::TableBase::SetAtImpl(const unsigned int&, ns_BSTScatterTableBase_SetAtImpl_uint_BGSDistantTreeBlock_TreeGroup_BSTScatterTableKernel::TreeGroup* const&, BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableBase_SetAtImpl_uint_BGSDistantTreeBlock_TreeGroup_BSTScatterTableKernel::TreeGroup*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1407b2e30  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_ctor {
@@ -2735,7 +2591,7 @@ void* BSTObjectArena_ctor_BGSDistantTreeBlock(void* apArg1)
 
 // @f4 0x1407b3140  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BGSDistantTreeBlock {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -2745,9 +2601,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BGSDistantTreeBlock(void* apArg1)
+void* BSResource_Entry_ctor_BGSDistantTreeBlock(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -3354,108 +3210,12 @@ void BSTObjectArena_dtor_BGSDistantTreeBlock(BSTObjectArena* queue)
 }   // namespace ns_BSTObjectArena_dtor_BGSDistantTreeBlock
 
 // @f4 0x1407b3af0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_InstanceData {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_InstanceData(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_InstanceData(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_InstanceData(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_InstanceData
+namespace ns_BSTScatterTableBase_dtor_InstanceData { struct InstanceData; }   // BGSDistantTreeBlock::InstanceData
+template BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableBase_dtor_InstanceData::InstanceData*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1407b3bb0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_TreeGroup {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_TreeGroup(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_TreeGroup(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_TreeGroup(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_TreeGroup
+namespace ns_BSTScatterTableBase_dtor_TreeGroup { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableBase_dtor_TreeGroup::TreeGroup*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1407b3d10  bsresource/BSResourceEntryDB.h:1388
 namespace ns_BSResource_EntryDB_BGSBttDB_DBTraits_dtor {
@@ -3658,7 +3418,7 @@ void TreeGroup::BGSDistantTreeBlock_TreeGroup_dtor() throw()
 // with 1 in edx to free).
 struct BSMultiStreamInstanceTriShape {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3679,7 +3439,7 @@ RefCell42a* NiPointer_BSMultiStreamInstanceTriShape_operator_assign(RefCell42a* 
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -4135,7 +3895,7 @@ extern "C" {
 struct Lock {
     VolInt lock;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = lock.v & 0x7FFFFFFF;
         long prev = Cas(&lock.v, cur + 1, cur);
@@ -4161,7 +3921,7 @@ struct Lock {
 };
 
 void Lock::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfExistImpl_BGSDistantTreeBlock(this, arg);
     _InterlockedDecrement(&lock.v);
 }
@@ -4272,27 +4032,8 @@ void BSResource_REntryCache_AcquireWriteCtrl_BGSDistantTreeBlock(Ctrl* apCtrl, B
 }   // namespace ns_BSResource_REntryCache_AcquireWriteCtrl_BGSDistantTreeBlock
 
 // @f4 0x1407b4880  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Add { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template unsigned int BSTArray<ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Add::TreeGroup*, BSTArrayHeapAllocator>::Add(ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Add::TreeGroup* const&);
 
 // @f4 0x1407b48e0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSDistantTreeBlock_InstanceData_BSTArrayHeapAllocator_Add {
@@ -4500,98 +4241,38 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BG
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BGSDistantTreeBlock
 
 // @f4 0x1407b4b50  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_TreeGroup {
-struct BGSDistantTreeBlock_TreeGroup;  // BGSDistantTreeBlock::TreeGroup
-
-// BSTArray<BGSDistantTreeBlock::TreeGroup*, BSTArrayHeapAllocator>
-struct BGSDistantTreeBlock_TreeGroupPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSDistantTreeBlock_TreeGroupPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSDistantTreeBlock_TreeGroup*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_TreeGroup
+namespace ns_BSTArray_AddUninitialized_TreeGroup { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_TreeGroup::TreeGroup*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407b4b90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_InstanceData {
-struct BGSDistantTreeBlock_InstanceData;  // BGSDistantTreeBlock::InstanceData
-
-// BSTArray<BGSDistantTreeBlock::InstanceData, BSTArrayHeapAllocator>
-struct BGSDistantTreeBlock_InstanceDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct InstanceData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSDistantTreeBlock_InstanceDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSDistantTreeBlock::InstanceData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_InstanceData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_InstanceData::InstanceData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407b4bd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TreeType {
-struct BGSDistantTreeBlock_TreeType;  // BGSDistantTreeBlock::TreeType
-
-// BSTArray<BGSDistantTreeBlock::TreeType, BSTArrayHeapAllocator>
-struct BGSDistantTreeBlock_TreeTypeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct TreeType {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSDistantTreeBlock_TreeTypeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(BGSDistantTreeBlock::TreeType) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_TreeType
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_TreeType::TreeType, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407b4c20  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_InstanceData {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_InstanceData(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_InstanceData
+namespace ns_BSTScatterTableHeapAllocator_Allocate_InstanceData { struct InstanceData; }   // BGSDistantTreeBlock::InstanceData
+template BSTScatterTableEntry<unsigned int, ns_BSTScatterTableHeapAllocator_Allocate_InstanceData::InstanceData*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ns_BSTScatterTableHeapAllocator_Allocate_InstanceData::InstanceData*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1407b4c70  bscore/BSTScatterTable.h:1665
 class MemoryManager;
 class ArrayAllocator;
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_TreeGroup(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
+namespace ns_BSTScatterTableHeapAllocator_1407b4c70 { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template BSTScatterTableEntry<unsigned int, ns_BSTScatterTableHeapAllocator_1407b4c70::TreeGroup*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ns_BSTScatterTableHeapAllocator_1407b4c70::TreeGroup*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1407b4cc0  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
@@ -4710,46 +4391,16 @@ void BSResource_EntryDB_BGSBttDB_DBTraits_CancelLoads(Object* apArg1)
 }   // namespace ns_BSResource_EntryDB_BGSBttDB_DBTraits_CancelLoads
 
 // @f4 0x1407b4dd0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Clear {
-struct BGSDistantTreeBlock_TreeGroup;  // BGSDistantTreeBlock::TreeGroup
-
-// BSTArray<BGSDistantTreeBlock::TreeGroup*, BSTArrayHeapAllocator>
-struct BGSDistantTreeBlock_TreeGroupPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSDistantTreeBlock_TreeGroupPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Clear { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template void BSTArray<ns_BSTArray_BGSDistantTreeBlock_TreeGroup_BSTArrayHeapAllocator_Clear::TreeGroup*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407b4e00  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSDistantTreeBlock_InstanceData_BSTArrayHeapAllocator_Clear {
-struct BGSDistantTreeBlock_InstanceData;  // BGSDistantTreeBlock::InstanceData
-
-// BSTArray<BGSDistantTreeBlock::InstanceData, BSTArrayHeapAllocator>
-struct BGSDistantTreeBlock_InstanceDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct InstanceData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSDistantTreeBlock_InstanceDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BGSDistantTreeBlock_InstanceData_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BGSDistantTreeBlock_InstanceData_BSTArrayHeapAllocator_Clear::InstanceData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407b4e30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Clear {
@@ -5048,42 +4699,12 @@ BSResource_Entry* BSResource_REntryCache_Create_BGSDistantTreeBlock(void* owner,
 }   // namespace ns_BSResource_REntryCache_Create_BGSDistantTreeBlock
 
 // @f4 0x1407b5410  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_InstanceData {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_InstanceData(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_InstanceData
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_InstanceData { struct InstanceData; }   // BGSDistantTreeBlock::InstanceData
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ns_BSTScatterTableHeapAllocator_Deallocate_InstanceData::InstanceData*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, ns_BSTScatterTableHeapAllocator_Deallocate_InstanceData::InstanceData*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1407b5450  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_TreeGroup {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_TreeGroup(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TreeGroup
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_TreeGroup { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ns_BSTScatterTableHeapAllocator_Deallocate_TreeGroup::TreeGroup*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, ns_BSTScatterTableHeapAllocator_Deallocate_TreeGroup::TreeGroup*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1407b54e0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BGSDistantTreeBlock {
@@ -5208,99 +4829,12 @@ void BSResource_EntryDB_BGSBttDB_DBTraits_FlushReleases(void* base)
 }   // namespace ns_BSResource_EntryDB_BGSBttDB_DBTraits_FlushReleases_BGSDistantTreeBlock
 
 // @f4 0x1407b5750  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BGSDistantTreeBlock_2 {
-// One 0x18-byte entry of the table's bucket chains.  src: reasoned name
-struct BSTScatterTableEntry {
-    uint32_t Key;       // 0x00
-    uint32_t pad;       // 0x04
-    uint64_t Value;     // 0x08
-    BSTScatterTableEntry* pNext;    // 0x10
-};
-
-// The table the lookup walks.  src: reasoned name
-struct BSTScatterTableKernel {
-    uint32_t unknown00;   // 0x00
-    uint32_t uiSize; // 0x04
-    uint64_t m_next;   // 0x08
-    BSTScatterTableEntry* pTerminator;  // 0x10
-};
-
-// Finds the entry with the key inside the bucket the hash selects.  src: reasoned name
-BSTScatterTableEntry* HashTable_Find(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t aHashValue, const uint32_t* aKey)
-{
-    BSTScatterTableEntry* presult = 0;
-    if (apTable != 0) {
-        BSTScatterTableEntry* pentry = &apTable[(table->uiSize - 1) & aHashValue];
-        if (pentry != 0 && pentry->pNext != 0) {
-            uint32_t key = *aKey;
-            do {
-                if (pentry->Key == key) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry != 0 && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSDistantTreeBlock_2
+namespace ns_BSTScatterTableKernel_GetAt_BGSDistantTreeBlock_2 { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template const BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_GetAt_BGSDistantTreeBlock_2::TreeGroup*>::TableEntry* BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_GetAt_BGSDistantTreeBlock_2::TreeGroup*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_GetAt_BGSDistantTreeBlock_2::TreeGroup*>::TableEntry*, unsigned int, const unsigned int&) const;
 
 // @f4 0x1407b57b0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSDistantTreeBlock {
-// One 24-byte slot of the table's bucket array, also used as the node of a
-// collision chain.
-struct BSTScatterTableEntry
-{
-    uint32_t Key;       // 0x00
-    uint32_t unk04;     // 0x04
-    uint64_t Value;     // 0x08
-    BSTScatterTableEntry* pNext;  // 0x10
-};
-
-struct BSTScatterTableBase
-{
-    uint32_t unk00;        // 0x00
-    uint32_t uiSize;         // 0x04
-    uint64_t m_next;        // 0x08
-    BSTScatterTableEntry* pTerminator;      // 0x10
-    uint64_t unk18;        // 0x18
-    BSTScatterTableEntry* pTable;  // 0x20
-};
-
-// Hashes a key into the table's bucket index space.
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-
-// Looks a key up in the hash table and reports its stored value.
-bool BSTScatterTableBase_GetAtImpl_BGSDistantTreeBlock(BSTScatterTableBase* table, const uint32_t* aKey, uint64_t* aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-
-    BSTScatterTableEntry* found = nullptr;
-    if (table->pTable != nullptr)
-    {
-        BSTScatterTableEntry* bucket = &table->pTable[hash & (table->uiSize - 1)];
-        if (bucket != nullptr && bucket->pNext != nullptr)
-        {
-            do
-            {
-                if (bucket->Key == *aKey)
-                {
-                    found = bucket;
-                    break;
-                }
-                bucket = bucket->pNext;
-            } while (bucket != nullptr && bucket != table->pTerminator);
-        }
-    }
-
-    bool any = found != nullptr;
-    if (any)
-        *aValue = found->Value;
-    return any;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSDistantTreeBlock
+namespace ns_BSTScatterTableBase_GetAtImpl_BGSDistantTreeBlock { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template bool BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableBase_GetAtImpl_BGSDistantTreeBlock::TreeGroup*>::TableBase::GetAtImpl(const unsigned int&, ns_BSTScatterTableBase_GetAtImpl_BGSDistantTreeBlock::TreeGroup*&) const;
 
 // @f4 0x1407b5840  bsresource/BSResourceEntryDB.h:795
 namespace ns_BSResource_EntryDBBase_GetEntry_BGSBttDB {
@@ -5345,80 +4879,12 @@ bool BSResource_EntryDBBase_GetEntry_BGSBttDB(BSResource_EntryDBBase* owner, voi
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BGSBttDB
 
 // @f4 0x1407b5910  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_InstanceData {
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct BSTScatterTableEntry {
-    uint64_t key;          // 00
-    uint64_t Value;        // 08
-    BSTScatterTableEntry* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct BSTScatterTableKernel {
-    uint32_t pad00;            // 00
-    uint32_t uiSize;         // 04  power of two
-    uint32_t uiFree;        // 08
-    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
-    BSTScatterTableEntry* pTerminator;  // 10  end-of-chain marker
-};
-
-// src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_InstanceData(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = NULL;
-    const uint32_t freeCount = table->uiFree;
-    if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
-            if (!pentry->pNext) {
-                presult = pentry;
-            }
-        } while (!presult);
-        table->uiFree = freeCount - 1;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_InstanceData
+namespace ns_BSTScatterTableKernel_GetNewEntry_InstanceData { struct InstanceData; }   // BGSDistantTreeBlock::InstanceData
+template BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_GetNewEntry_InstanceData::InstanceData*>::TableEntry* BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_GetNewEntry_InstanceData::InstanceData*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_GetNewEntry_InstanceData::InstanceData*>::TableEntry*);
 
 // @f4 0x1407b5970  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_TreeGroup {
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct BSTScatterTableEntry {
-    uint64_t key;          // 00
-    uint64_t Value;        // 08
-    BSTScatterTableEntry* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct BSTScatterTableKernel {
-    uint32_t pad00;            // 00
-    uint32_t uiSize;         // 04  power of two
-    uint32_t uiFree;        // 08
-    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
-    BSTScatterTableEntry* pTerminator;  // 10  end-of-chain marker
-};
-
-// src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TreeGroup(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = NULL;
-    const uint32_t freeCount = table->uiFree;
-    if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
-            if (!pentry->pNext) {
-                presult = pentry;
-            }
-        } while (!presult);
-        table->uiFree = freeCount - 1;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TreeGroup
+namespace ns_BSTScatterTableKernel_GetNewEntry_TreeGroup { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_GetNewEntry_TreeGroup::TreeGroup*>::TableEntry* BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_GetNewEntry_TreeGroup::TreeGroup*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_GetNewEntry_TreeGroup::TreeGroup*>::TableEntry*);
 
 // @f4 0x1407b5a80  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BGSBttDB {
@@ -5652,6 +5118,7 @@ void BSResource_EntryDBBGSBttDB_DBTraitsSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSBttDB
 
 // @f4 0x1407b5f30  bscore/bstlocklessqueue.h:289
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 struct RingQueueCursor {
     __declspec(align(128)) volatile long sequence;
 };
@@ -5664,8 +5131,8 @@ struct PointerRingQueue {
     RingQueueCursor writeCompleted;
 };
 
-// src: reasoned name from claiming a readable ring slot and advancing the completed reads.
-void* PopPointerRingQueue(PointerRingQueue* queue)
+// description (ours): from claiming a readable ring slot and advancing the completed reads.
+void* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_3(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
     unsigned int i = queue->readClaimed.sequence;
@@ -5697,20 +5164,12 @@ void* PopPointerRingQueue(PointerRingQueue* queue)
 }
 
 // @f4 0x1407b5ff0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_InstanceData {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_InstanceData()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_InstanceData
+namespace ns_BSTScatterTableKernel_NoOpFunctor_InstanceData { struct InstanceData; }   // BGSDistantTreeBlock::InstanceData
+template void BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_NoOpFunctor_InstanceData::InstanceData*>::TableKernel::NoOpFunctor(const unsigned int&, ns_BSTScatterTableKernel_NoOpFunctor_InstanceData::InstanceData* const&);
 
 // @f4 0x1407b6000  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TreeGroup {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TreeGroup()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TreeGroup
+namespace ns_BSTScatterTableKernel_NoOpFunctor_TreeGroup { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template void BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_NoOpFunctor_TreeGroup::TreeGroup*>::TableKernel::NoOpFunctor(const unsigned int&, ns_BSTScatterTableKernel_NoOpFunctor_TreeGroup::TreeGroup* const&);
 
 // @f4 0x1407b6010  bsresource/bsresourceentrycache.h:69
 namespace ns_BSResource_REntryCache_NoOpFunctor_BGSDistantTreeBlock {
@@ -5993,166 +5452,12 @@ uint32_t EntryDBBase::QueueToStreamer(const char* apNameText, Entry* apEntry, ui
 }   // namespace ns_BSResource_EntryDBBase_QueueToStreamer_BGSBttDB
 
 // @f4 0x1407b6ab0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_InstanceData {
-struct MemoryManager;
-extern "C" void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-extern "C" void  MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-extern "C" void  BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" uint32_t      MemoryManager_Instance_uiinitFence;
-
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
-
-
-struct BSTScatterTable;
-extern "C" void BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_InstanceData_BSTScatterTableHeapAllocator(
-    BSTScatterTable*   table,
-    ScatterTableEntry* entries,
-    uint32_t           hash,
-    ScatterTableEntry* sourceEntry);
-
-struct BSTScatterTable {
-    uint32_t                 tableFlags;
-    uint32_t                 capacity;
-    uint32_t                 freeCount;
-    uint32_t                 lastFree;
-    const ScatterTableEntry* sentinel;
-    uint64_t                 allocatorTag;
-    ScatterTableEntry*       entries;
-
-    // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_InstanceData();
-};
-
-void BSTScatterTable::BSTScatterTableBase_Rehash_InstanceData() {
-    uint32_t           oldCapacity = capacity;
-    ScatterTableEntry* poldTable  = entries;
-    uint32_t           uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterTableEntry* newEntries = static_cast<ScatterTableEntry*>(MemoryManager_Allocate(
-        MemoryManager::GetSingleton(),
-        static_cast<size_t>(uinewsize) * sizeof(ScatterTableEntry),
-        0,
-        false));
-    capacity  = uinewsize;
-    freeCount = uinewsize;
-    entries   = newEntries;
-    lastFree  = uinewsize;
-
-    if (newEntries) {
-        ScatterTableEntry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        ScatterTableEntry* pentry     = poldTable;
-        uint32_t           uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_InstanceData_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_InstanceData
+namespace ns_BSTScatterTableBase_Rehash_InstanceData { struct InstanceData; }   // BGSDistantTreeBlock::InstanceData
+template void BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableBase_Rehash_InstanceData::InstanceData*>::TableBase::Rehash();
 
 // @f4 0x1407b6bc0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_TreeGroup {
-struct MemoryManager;
-extern "C" void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-extern "C" void  MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-extern "C" void  BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" uint32_t      MemoryManager_Instance_uiinitFence;
-
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
-
-
-struct BSTScatterTable;
-extern "C" void BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_BSTScatterTableHeapAllocator(
-    BSTScatterTable*   table,
-    ScatterTableEntry* entries,
-    uint32_t           hash,
-    ScatterTableEntry* sourceEntry);
-
-struct BSTScatterTable {
-    uint32_t                 tableFlags;
-    uint32_t                 capacity;
-    uint32_t                 freeCount;
-    uint32_t                 lastFree;
-    const ScatterTableEntry* sentinel;
-    uint64_t                 allocatorTag;
-    ScatterTableEntry*       entries;
-
-    // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_TreeGroup();
-};
-
-void BSTScatterTable::BSTScatterTableBase_Rehash_TreeGroup() {
-    uint32_t           oldCapacity = capacity;
-    ScatterTableEntry* poldTable  = entries;
-    uint32_t           uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterTableEntry* newEntries = static_cast<ScatterTableEntry*>(MemoryManager_Allocate(
-        MemoryManager::GetSingleton(),
-        static_cast<size_t>(uinewsize) * sizeof(ScatterTableEntry),
-        0,
-        false));
-    capacity  = uinewsize;
-    freeCount = uinewsize;
-    entries   = newEntries;
-    lastFree  = uinewsize;
-
-    if (newEntries) {
-        ScatterTableEntry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        ScatterTableEntry* pentry     = poldTable;
-        uint32_t           uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_TreeGroup
+namespace ns_BSTScatterTableBase_Rehash_TreeGroup { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template void BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableBase_Rehash_TreeGroup::TreeGroup*>::TableBase::Rehash();
 
 // @f4 0x1407b6cd0  bsresource/BSResourceEntryDB.h:534
 namespace ns_BSResource_EntryDBBase_Release_BGSBttDB {
@@ -6941,7 +6246,7 @@ extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock;
 extern StreamRequest* BSTIntrusiveRBTree_Search_BGSDistantTreeBlock(StreamRequest*, const StreamRequestKey&);
 extern void BSTIntrusiveRBTree_Remove_BGSDistantTreeBlock(StreamRequest*);
 extern void BSTIntrusiveRBTree_Insert_BGSDistantTreeBlock(StreamRequest**, StreamRequest*, StreamRequest**);
-extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(IncomingQueue*);
+extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_3(IncomingQueue*);
 extern void BSResource_Streamer_ReleaseRequestList_BGSDistantTreeBlock(Streamer*, StreamRequest**);
 
 struct Streamer {
@@ -7029,7 +6334,7 @@ void BSResource_Streamer_Reschedule_BGSDistantTreeBlock(Streamer* queue, unsigne
             queue->insert(node);
             node = next;
         }
-        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(&queue->Queue_Queued)) {
+        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_3(&queue->Queue_Queued)) {
             _mm_mfence();
             if (entry->active()) {
                 unsigned priority = entry->priority();
@@ -7292,125 +6597,19 @@ HashKey** BSResource_REntryCache_Search_BGSDistantTreeBlock(BSResource_REntryCac
 
 // @f4 0x1407b7f40  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BGSDistantTreeBlock {
-struct BGSDistantTreeBlock_InstanceData;  // BGSDistantTreeBlock::InstanceData
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BGSDistantTreeBlock::InstanceData, BSTArrayHeapAllocator>
-struct BGSDistantTreeBlock_InstanceDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct InstanceData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Grows or shrinks the block to room for newSize items.
-void BGSDistantTreeBlock_InstanceDataArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 16  /* sizeof(BGSDistantTreeBlock::InstanceData) */);
-}
 }   // namespace ns_BSTArray_SetAllocSize_BGSDistantTreeBlock
+template bool BSTArray<ns_BSTArray_SetAllocSize_BGSDistantTreeBlock::InstanceData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1407b7fa0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_InstanceData_BSTScatterTableHeapAllocator {
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_InstanceData(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_InstanceData_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_InstanceData(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_InstanceData_BSTScatterTableHeapAllocator
+namespace ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_InstanceData_BSTScatterTableHeapAllocator { struct InstanceData; }   // BGSDistantTreeBlock::InstanceData
+template bool BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_InstanceData_BSTScatterTableHeapAllocator::InstanceData*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_InstanceData_BSTScatterTableHeapAllocator::InstanceData*>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_InstanceData_BSTScatterTableHeapAllocator::InstanceData*>::TableEntry*);
 
 // @f4 0x1407b80f0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_BSTScatterTableHeapAllocator {
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_TreeGroup(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_TreeGroup(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_BSTScatterTableHeapAllocator
+namespace ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_BSTScatterTableHeapAllocator { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template bool BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_BSTScatterTableHeapAllocator::TreeGroup*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_BSTScatterTableHeapAllocator::TreeGroup*>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_BSTScatterTableHeapAllocator::TreeGroup*>::TableEntry*);
 
 // @f4 0x1407b8240  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSDistantTreeBlock_InstanceData_BSTScatterTableHeapAllocator {
@@ -7440,23 +6639,14 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSDistantTreeBlock_InstanceData_BSTScat
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_TreeGroup(HashMap* map);
-
 inline uint32_t CalcHash(const uint32_t& key)
 {
     uint32_t hash;
     BSCRC32_GenerateCRC_2(&hash, key, 0);
     return hash;
 }
-
-void BSTScatterTableBase_SetAtImpl_uint_BGSDistantTreeBlock_TreeGroup_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
-{
-    uint32_t hash = CalcHash(*key);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSDistantTreeBlock_TreeGroup_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
-    {
-        BSTScatterTableBase_Rehash_TreeGroup(map);
-    }
-}
+namespace ns_BSTScatterTableBase_1407b82d0 { struct TreeGroup; }   // BGSDistantTreeBlock::TreeGroup
+template bool BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableBase_1407b82d0::TreeGroup*>::TableBase::SetAtImpl(const unsigned int&, ns_BSTScatterTableBase_1407b82d0::TreeGroup* const&);
 
 // @f4 0x1407b8570  bsresource/bsresourceentrycache.h:156
 namespace ns_BSResource_REntryCache_TryAcquireWriteOrResetCtrl_BGSDistantTreeBlock {
@@ -7667,7 +6857,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSDistantTreeBlock()
 
 // @f4 0x142bbe890
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDistantTreeBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDistantTreeBlock()
 {
@@ -7676,7 +6866,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDistantT
 
 // @f4 0x142bbe8a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSDistantTreeBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTrait...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSDistantTreeBlock()
 {
@@ -7684,7 +6874,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSDista
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_BGSDistantTreeBlock
 
 // @f4 0x142bbe8b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSDistantTreeBlock()
 {
@@ -7692,7 +6882,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_BGSDistant
 
 // @f4 0x142bbe8c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSDistantTreeBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSB...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSDistantTreeBlock()
 {
@@ -7701,7 +6891,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_BGSDistantTree
 
 // @f4 0x142bbe8d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDistantTreeBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDistantTreeBlock()
 {
@@ -7710,7 +6900,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDi
 
 // @f4 0x142bbe8e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDistantTreeBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDistantTreeBlock()
 {
@@ -7719,7 +6909,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDistantTr
 
 // @f4 0x142bbe8f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDistantTreeBlock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDistantTreeBlock()
 {

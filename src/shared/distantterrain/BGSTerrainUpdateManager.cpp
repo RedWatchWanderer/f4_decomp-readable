@@ -1,4 +1,5 @@
 // Functions of shared/distantterrain/BGSTerrainUpdateManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <stdint.h>
@@ -18,6 +19,7 @@
 #include "types/BGSTerrainManager.h"
 #include "types/BGSTerrainNode.h"
 #include "enums/BGSTerrainUpdateType.h"
+#include "BSTArray.inl"
 
 // @f4 0x1407c8530  shared/distantterrain/BGSTerrainUpdateManager.cpp:429
 namespace ns_BGSQueuedTerrainUpgrade_ctor {
@@ -76,6 +78,7 @@ QueuedTerrainUpgrade::QueuedTerrainUpgrade(BGSTerrainNode* apNode)
 }   // namespace ns_BGSQueuedTerrainUpgrade_ctor
 
 // @f4 0x1407c8600  shared/distantterrain/BGSTerrainUpdateManager.cpp:446
+// src: PDB 1.10.155 name BGSQueuedTerrainUpgrade::QReady.
 // src: PC_PDB_2019 0x1407c8600
 
 struct TESForm
@@ -106,10 +109,10 @@ public:
     TESForm* pForm28;    // 0x28
     TESForm* pForm30;    // 0x30
 
-    bool AreAllReferences() const;
+    bool QReady() const;
 };
 
-bool FormList::AreAllReferences() const
+bool FormList::QReady() const
 {
     if (!IsReferenceForm(this->pForm18))
         return false;
@@ -1157,19 +1160,20 @@ void BGSTerrainUpdateManager_ProcessUpdates(Container* container)
 }
 
 // @f4 0x1407c92d0  shared/distantterrain/BGSTerrainUpdateManager.cpp:286
-// An array element with a virtual release entry point.  src: reasoned name
+// src: PDB 1.10.155 name BGSTerrainUpdateManager::CancelAllUpdates.
+// An array element with a virtual release entry point.
 struct Element {
     virtual void DeleteThis(int32_t freeMemory);
 };
 
-// The heap-backed array of element pointers.  src: reasoned name
+// The heap-backed array of element pointers.
 struct ElementArray {
     BSTArrayHeapAllocator allocator;  // +0x00
     BSTArrayBase base;                // +0x10
 };
 
-// Releases every element and frees the array's block.  src: reasoned name
-void ReleaseAll(ElementArray* self)
+// Releases every element and frees the array's block.
+void BGSTerrainUpdateManager_CancelAllUpdates(ElementArray* self)
 {
     for (uint32_t i = 0; i < self->base.size; ++i) {
         Element* element = ((Element**)self->allocator.data)[i];
@@ -2382,22 +2386,7 @@ void* BGSQueuedTerrainUpgrade_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BGSQueuedTerrainUpgrade_scalar_deleting_dtor
 
 // @f4 0x1407ca650  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSQueuedTerrainUpdate;  // BGSQueuedTerrainUpdate
-
-// BSTArray<BGSQueuedTerrainUpdate*, BSTArrayHeapAllocator>
-struct BGSQueuedTerrainUpdatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSQueuedTerrainUpdatePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSQueuedTerrainUpdate*));
-}
-}   // namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSQueuedTerrainUpdate*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407ca690  shared/distantterrain/BGSTerrainUpdateManager.h:148
 void BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(unsigned __int64, unsigned int);
@@ -2750,20 +2739,7 @@ bool BGSQueuedTerrainUpgrade_CheckValid(const CellQuery* query)
 }
 
 // @f4 0x1407ca850  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_MoveItems {
-struct BGSQueuedTerrainUpdate;  // BGSQueuedTerrainUpdate
-
-// BSTArray<BGSQueuedTerrainUpdate*, BSTArrayHeapAllocator>
-struct BGSQueuedTerrainUpdatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSQueuedTerrainUpdatePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BGSQueuedTerrainUpdate*));
-}
-}   // namespace ns_BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSQueuedTerrainUpdate*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1407ca8d0  shared/distantterrain/BGSTerrainUpdateManager.h:133
 // src: RTTI .?AVBGSQueuedObjectDowngrade@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
@@ -2848,20 +2824,4 @@ int BGSQueuedTerrainUpgrade_QUpdateType(const BGSQueuedTerrainUpgrade*)
 }   // namespace ns_BGSQueuedTerrainUpgrade_QUpdateType
 
 // @f4 0x1407ca930  bscore/BSTArray.inl:1040
-void BSTArray_BGSQueuedTerrainUpdate_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BGSQueuedTerrainUpdate*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);

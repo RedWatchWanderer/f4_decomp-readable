@@ -1804,11 +1804,12 @@ void* ConcreteFormFactory_BGSSoundOutput_135_GetFormName(ConcreteFormFactory_BGS
 }   // namespace ns_ConcreteFormFactory_BGSSoundOutput_135_GetFormName
 
 // @f4 0x1404c16e0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSSoundOutput factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSSoundOutputFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSSoundOutput_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
@@ -1866,8 +1867,8 @@ uint64_t* BGSSoundOutput_SpeakerArrays_QArrayForChannel(uint64_t* base, uint32_t
 }
 
 // @f4 0x1404c1750  shared/tesforms/gameplay/BGSSoundOutput.h:112
-// src: reasoned - returns the incremented value for selector two, otherwise zero.
-unsigned int IncrementForSelectorTwo(const void*, unsigned int selector, unsigned int value)
+// src: PDB 1.10.155 name BGSSoundOutput::SpeakerArrays::QArrayIndexForChannel; description (ours): returns the incremented value for selector two, otherwise zero.
+unsigned int BGSSoundOutput_SpeakerArrays_QArrayIndexForChannel(const void*, unsigned int selector, unsigned int value)
 {
     if (selector == 2)
         return value + 1;
@@ -2013,7 +2014,7 @@ unsigned int BGSSoundOutput::QUseSoSDelay() const
 // @f4 0x1404c17f0  shared/tesforms/gameplay/BGSSoundOutput.h:208
 namespace ns_BGSSoundOutput_QUsesHRTF {
 // BGSSoundOutput_QUsesHRTF: whether the 32-bit value at +0x44 is zero.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BGSSoundOutput {
     uint64_t unk00;  // 00
     uint64_t SourceFiles;  // 08

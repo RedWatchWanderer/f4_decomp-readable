@@ -107,7 +107,7 @@ uint64_t NiFloatKey_LoadBinary(uint64_t self, NiStream* stream)
 }   // namespace ns_NiFloatKey_LoadBinary
 
 // @f4 0x141c2d100  gamebryo/corelibs/nianimation/NiFloatKey.cpp:169
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiFloatKey::SaveToStream
 
 void NiFloatKey_SaveToStream()
 {
@@ -139,7 +139,7 @@ uint64_t NiFloatKey_SaveBinary(NiStream* stream, uint64_t pkKey)
 
 // @f4 0x141c2d160  gamebryo/corelibs/nianimation/NiFloatKey.cpp:116
 namespace ns_NiFloatKey_Interpolate {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiFloatKey::Interpolate
 
 void NiFloatKey_Interpolate()
 {
@@ -158,7 +158,7 @@ void* NiFloatKeyautoloader_ctor(void* object)
 
 // @f4 0x141c2d430  gamebryo/corelibs/nianimation/NiFloatKey.inl:72
 namespace ns_NiFloatKey_Copy {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiFloatKey::Copy
 
 void NiFloatKey_Copy()
 {
@@ -166,7 +166,7 @@ void NiFloatKey_Copy()
 }   // namespace ns_NiFloatKey_Copy
 
 // @f4 0x141c2d440  gamebryo/corelibs/nianimation/NiFloatKey.inl:78
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
+// Same code as 0x1416dcfd0 (matched). Original: NiFloatKey::CreateArray
 int NiFloatKey_CreateArray()
 {
     return 0;
@@ -174,7 +174,7 @@ int NiFloatKey_CreateArray()
 
 // @f4 0x141c2d450  gamebryo/corelibs/nianimation/NiFloatKey.inl:85
 namespace ns_NiFloatKey_DeleteArray {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiFloatKey::DeleteArray
 
 void NiFloatKey_DeleteArray()
 {
@@ -182,7 +182,7 @@ void NiFloatKey_DeleteArray()
 }   // namespace ns_NiFloatKey_DeleteArray
 
 // @f4 0x141c2d460  gamebryo/corelibs/nianimation/NiFloatKey.inl:66
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiFloatKey::FillDerivedVals
 
 void NiFloatKey_FillDerivedVals()
 {

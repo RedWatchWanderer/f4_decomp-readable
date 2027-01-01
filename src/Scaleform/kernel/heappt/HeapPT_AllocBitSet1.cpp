@@ -73,7 +73,7 @@ inline void SetFreeBlocks(FreeNode* node, size_t bytes, size_t blocks)
     }
 }
 
-inline void ClearBit(uint32_t* bits, size_t index)
+inline void Scaleform_HeapPT_AllocBitSet1_clrBit(uint32_t* bits, size_t index)
 {
     bits[index >> 5] &= ~(1 << (index & 31));
 }
@@ -108,8 +108,8 @@ void* AllocBitSet1::Scaleform_HeapPT_AllocBitSet1_Alloc(size_t bytes, HeapSegmen
             tail->segment = segment;
             bin.Push(tail);
             size_t start = ((reinterpret_cast<uint8_t*>(best) - segment->data) + bytes) >> shift;
-            ClearBit(segment->bitSet, start);
-            ClearBit(segment->bitSet, start + tailBlocks - 1);
+            Scaleform_HeapPT_AllocBitSet1_clrBit(segment->bitSet, start);
+            Scaleform_HeapPT_AllocBitSet1_clrBit(segment->bitSet, start + tailBlocks - 1);
         } else {
             bytes += tailBytes;
         }
@@ -420,10 +420,11 @@ void Scaleform_HeapPT_AllocBitSet1_ReleaseSegment(Scaleform::HeapPT::AllocBitSet
 }
 
 // @f4 0x142458930  Scaleform/kernel/heappt/HeapPT_AllocBitSet1.h:76
+// src: PDB 1.10.155 name Scaleform::HeapPT::AllocBitSet1::clrBit.
 // name: solver name, address-suffixed
 
-// src: reasoned name (clears one bit of a bit array indexed by a bit number)
-void ClearBit(uint32_t* bits, uint64_t bit)
+// description (ours): (clears one bit of a bit array indexed by a bit number)
+void Scaleform_HeapPT_AllocBitSet1_clrBit(uint32_t* bits, uint64_t bit)
 {
     bits[bit >> 5] &= ~(1u << (bit & 0x1f));
 }

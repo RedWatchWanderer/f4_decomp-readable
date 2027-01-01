@@ -1218,7 +1218,7 @@ void InitINISetting_bDoHUDQuadsMerge_Display()
 
 // @f4 0x142c0ba80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectHUDGlass {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectHUDGlass()
 {
@@ -1227,7 +1227,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectHUDGlass()
 
 // @f4 0x142c0ba90
 namespace ns_atexit_Blur1Tex {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::Blur1Tex'
 
 extern char Blur1Tex;
 void ImageSpaceTexture_dtor(void *object);
@@ -1236,7 +1236,7 @@ void atexit_Blur1Tex() { ImageSpaceTexture_dtor(&Blur1Tex); }
 }   // namespace ns_atexit_Blur1Tex
 
 // @f4 0x142c0baa0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::Blur2Tex'
 
 extern char Blur2Tex;
 void ImageSpaceTexture_dtor(void *object);

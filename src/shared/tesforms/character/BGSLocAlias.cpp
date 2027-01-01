@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSLocAlias in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <string.h>
@@ -21,6 +22,10 @@
 #include "types/BGSLocation.h"
 #include "types/TESConditionItem.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
+#include "BSTArray_inst.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -572,9 +577,10 @@ extern "C" void BGSLocAlias_UpdateFromExternalAlias(BGSLocAlias* self)
 }   // namespace ns_BGSLocAlias_UpdateFromExternalAlias
 
 // @f4 0x14056b090  shared/tesforms/character/BGSLocAlias.cpp:342
+// src: PDB 1.10.155 name BGSLocAlias::GetLinkedAlias.
 extern void *TESQuest_GetAlias_uint(void *owner, uint32_t identifier);
 // src: RTTI for BGSLocAlias, reasoned resolution through the alias owner.
-void *ResolveLocationAlias(void *alias) {
+void *BGSLocAlias_GetLinkedAlias(void *alias) {
   TESQuest *ptargetquest = ((BGSBaseAlias *)alias)->QExternalQuest();
   if (ptargetquest)
     return TESQuest_GetAlias_uint(ptargetquest,
@@ -651,108 +657,10 @@ uint32_t BSCRC32_CRC_BGSBaseAlias_BSIntToType(uint64_t* aData, uint32_t aInitial
 }   // namespace ns_BSCRC32_CRC_BGSBaseAlias_BSIntToType
 
 // @f4 0x14056b1f0  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_AlwaysMatchFunctor {
-// Bucket of a scatter table keyed by an 8-byte value.
-struct BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int {
-    uint64_t Key;
-    uint64_t value;
-    BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* pNext;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* sentinel;
-};
-
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* apTable, uint32_t auiHashValue, const uint64_t* arKey)
-{
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* pentry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* pprev = 0;
-            do {
-                if (pentry->Key == *arKey) {
-                    BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* pfree = pentry->pNext;
-                    removed = true;
-                    if (pfree == table->sentinel) {
-                        if (pprev) {
-                            pprev->pNext = table->sentinel;
-                        }
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int), pfree, sizeof(BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int));
-                        pfree->pNext = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_AlwaysMatchFunctor
+template bool BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableEntry*, unsigned int, const BGSBaseAlias* const&, BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x14056b2c0  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_BSTArray {
-// Bucket of a scatter table keyed by an 8-byte value.
-struct BSTScatterTableEntry {
-    uint64_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry* pNext;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    BSTScatterTableEntry* sentinel;
-};
-
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey)
-{
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry* pprev = 0;
-            do {
-                if (pentry->Key == *arKey) {
-                    BSTScatterTableEntry* pfree = pentry->pNext;
-                    removed = true;
-                    if (pfree == table->sentinel) {
-                        if (pprev) {
-                            pprev->pNext = table->sentinel;
-                        }
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(BSTScatterTableEntry), pfree, sizeof(BSTScatterTableEntry));
-                        pfree->pNext = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_BSTArray
+template bool BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableEntry*, unsigned int, const BGSBaseAlias* const&, BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x14056b390  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSBaseAlias {
@@ -774,49 +682,7 @@ int32_t Find_BGSBaseAlias(BSTPointerArray* arArray, void* const* arValue, uint32
 }   // namespace ns_Find_BGSBaseAlias
 
 // @f4 0x14056b3e0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSBaseAlias_BSTArray_BGSLocAlias {
-struct BSTScatterTableEntry
-{
-    uint64_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    BSTScatterTableEntry* pTerminator;
-};
-
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSBaseAlias_BSTArray_BGSLocAlias(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, uint64_t* aKey, uint64_t* aValue)
-{
-    BSTScatterTableEntry* found = NULL;
-    if (apTable != NULL)
-    {
-        uint64_t slot = (uint64_t)(table->uiSize - 1) & auiHashValue;
-        BSTScatterTableEntry* node = &apTable[slot];
-        if (node != NULL && node->pNext != NULL)
-        {
-            uint64_t searchKey = *aKey;
-            do
-            {
-                if (node->Key == searchKey)
-                {
-                    found = node;
-                    break;
-                }
-                node = node->pNext;
-            } while (node != NULL && node != table->pTerminator);
-        }
-    }
-    bool result = (found != NULL);
-    if (result)
-        *aValue = found->Value;
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSBaseAlias_BSTArray_BGSLocAlias
+template bool BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableEntry*, unsigned int, const BGSBaseAlias* const&, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*&) const;
 
 // @f4 0x14056b450  bscore/bstarrayalg.h:409
 namespace ns_RemoveFirstEqual_BGSBaseAlias {
@@ -882,103 +748,10 @@ bool RemoveFirstEqual_BGSBaseAlias_BSTArrayHeapAllocator_BGSBaseAlias(PointerArr
 }   // namespace ns_RemoveFirstEqual_BGSBaseAlias_BSTArrayHeapAllocator_BGSBaseAlias
 
 // @f4 0x14056b590  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int
-{
-    uint64_t Key;
-    uint32_t Value;
-    BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* pTerminator;
-};
-
-extern BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline void Construct(BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* next)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* start, const uint64_t* key)
-{
-    BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Construct(phead, aKey, aValue, table->pTerminator);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint(table, entries);
-                if (pentry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Construct(pentry, aKey, aValue, phead->pNext);
-                        phead->pNext = pentry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        pcoll->pNext = pentry;
-                        Construct(phead, aKey, aValue, table->pTerminator);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableKernel::SetAt(BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableEntry*, unsigned int, const BGSBaseAlias* const&, const unsigned int&, BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14056b700  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSBaseAlias_uint_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_BGSBaseAlias_uint(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSBaseAlias_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_BGSBaseAlias_uint(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSBaseAlias_uint_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableBase::SetAtImpl(const BGSBaseAlias* const&, const unsigned int&, BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14056b810  shared/tesforms/character/BGSBaseAlias.h:59
 namespace ns_BGSBaseAlias_ctor_BSFixedString {
@@ -1197,46 +970,10 @@ BGSLocAlias* BGSLocAlias_scalar_deleting_dtor(BGSLocAlias* alias, uint32_t flags
 }   // namespace ns_BGSLocAlias_scalar_deleting_dtor
 
 // @f4 0x14056bb60  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSBaseAlias_BSTScatterTableDefaultKVStorage {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BGSBaseAlias_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSBaseAlias_BSTScatterTableDefaultKVStorage
+template BSTScatterTableEntry<BGSBaseAlias const*, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSBaseAlias const*, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x14056bbb0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Clear {
-struct BGSBaseAlias;  // BGSBaseAlias
-
-// BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>
-struct BGSBaseAliasPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSBaseAliasPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14056bbe0  shared/tesforms/character/BGSLocAlias.h:88
 // BGSLocAlias_ClearExternalQuest: clears the pointer at +0x38.
@@ -1260,43 +997,10 @@ void Object::BGSLocAlias_ClearExternalQuest()
 }
 
 // @f4 0x14056bbf0  bscore/BSTScatterTable.h:209
-namespace ns_BSTScatterTableKernel_ConstructEntry_BGSBaseAlias {
-// BSTScatterTableKernel_ConstructEntry_BGSBaseAlias: builds a table entry in place from a key, a 32-bit value and the next entry of its chain. The entry
-// is a private stand-in in own words (the layout of a scatter-table entry: key, value, next).
-
-struct BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int
-{
-    BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int(void* const& key, const uint32_t& value, BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* next) : Key(key), Value(value), pNext(next) {}
-
-    void* Key;
-    uint32_t Value;
-    BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* pNext;
-};
-
-void BSTScatterTableKernel_ConstructEntry_BGSBaseAlias(BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* apEntry, BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* apNext, void* const& aKey, const uint32_t& aValue)
-{
-    new (apEntry) BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int(aKey, aValue, apNext);
-}
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSBaseAlias
+template void BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableKernel::ConstructEntry(BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableEntry*, BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableEntry*, const BGSBaseAlias* const&, const unsigned int&);
 
 // @f4 0x14056bc10  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSBaseAlias_uint {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BGSBaseAlias_uint(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSBaseAlias_uint
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSBaseAlias const*, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSBaseAlias const*, unsigned int, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x14056bc80  shared/tesforms/character/BGSBaseAlias.h:202
 
@@ -1392,143 +1096,20 @@ void BGSBaseAlias::DetachFromAlias(BGSBaseAlias* apAlias)
 }
 
 // @f4 0x14056be00  bscore/BSTScatterTable.h:301
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct ScatterEntry24 {
-    uint64_t Key;          // 00
-    uint64_t Value;        // 08
-    ScatterEntry24* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct ScatterTable24 {
-    uint32_t pad00;            // 00
-    uint32_t uiSize;         // 04  power of two
-    uint32_t uiFree;        // 08
-    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
-    ScatterEntry24* pTerminator;  // 10  end-of-chain marker
-};
-
-// The slot a hash maps to.
-inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entries, uint32_t hash)
-{
-    return &entries[hash & (table->uiSize - 1)];
-}
-
-// src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSBaseAlias_BSTArray_BGSLocAlias_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
-{
-    ScatterEntry24* presult = NULL;
-    if (entries) {
-        ScatterEntry24* pentry = SlotFor(table, entries, hash);
-        if (pentry && pentry->pNext) {
-            do {
-                if (pentry->Key == *key) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
+template const BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableEntry* BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableEntry*, unsigned int, const BGSBaseAlias* const&) const;
 
 // @f4 0x14056be60  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSBaseAlias_BSTArray {
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct BSTScatterTableBase
-{
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    HashEntry* pTerminator;
-    uint64_t unk18;
-    HashEntry* pTable;
-};
-
-bool BSTScatterTableBase_GetAtImpl_BGSBaseAlias_BSTArray(BSTScatterTableBase* map, const uint64_t* aKey, uint64_t* aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    HashEntry* found = nullptr;
-    if (map->pTable) {
-        HashEntry* entry = &map->pTable[hash & (map->uiSize - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != map->pTerminator);
-        }
-    }
-    bool result = found != nullptr;
-    if (result) {
-        *aValue = found->value;
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSBaseAlias_BSTArray
+template bool BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableBase::GetAtImpl(const BGSBaseAlias* const&, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*&) const;
 
 // @f4 0x14056bf00  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint {
-// Scatter-table free slot search: walks the free offset backwards around the power-of-two table until it finds an
-// entry with no chain link, and takes it from the free count.
-
-struct BSTScatterTableKernel
-{
-	ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint(ScatterEntry* a_entries);
-
-	uint32_t unk00;       // 00
-	uint32_t uiSize;    // 04
-	uint32_t uiFree;   // 08
-	uint32_t uiLastFree;  // 0C
-};
-
-ScatterEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint(ScatterEntry* apTable)
-{
-	ScatterEntry* presult = 0;
-	if (uiFree) {
-		uint32_t mask = uiSize - 1;
-		do {
-			uiLastFree = (uiLastFree - 1) & mask;
-			ScatterEntry* pentry = apTable + uiLastFree;
-			if (!pentry->next)
-				presult = pentry;
-		} while (!presult);
-		--uiFree;
-	}
-	return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint
+template BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableEntry* BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableEntry*);
 
 // @f4 0x14056bf60  bscore/BSTScatterTable.h:1634
-// Hashes one 64-bit value and stores the result through the first pointer.
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-// Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_BGSBaseAlias_Hash(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
+template unsigned int BSTScatterTableDefaultHashPolicy<BGSBaseAlias const*>::Hash(const BGSBaseAlias* const&) const;
 
 // @f4 0x14056c020  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14056c060  shared/tesforms/character/BGSLocAlias.h:87
 namespace ns_BGSLocAlias_QExternalQuest {
@@ -1550,22 +1131,16 @@ TESQuest* BGSLocAlias_QExternalQuest(const BGSLocAlias* self) {
 }   // namespace ns_BGSLocAlias_QExternalQuest
 
 // @f4 0x14056c070  bscore/BSTScatterTable.h:1615
-// Returns the object itself.
-void* BSTScatterTableDefaultKVStorage_BGSBaseAlias_unsigned_int_QKey(void* self) { return self; }
+template const BGSBaseAlias* const& BSTScatterTableDefaultKVStorage<BGSBaseAlias const*, unsigned int>::QKey() const;
 
 // @f4 0x14056c080  bscore/BSTScatterTable.h:1615
-// Returns the object itself.
-void* BSTScatterTableDefaultKVStorage_QKey_BGSBaseAlias(void* self) { return self; }
+template const BGSBaseAlias* const& BSTScatterTableDefaultKVStorage<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::QKey() const;
 
 // @f4 0x14056c090  bscore/BSTScatterTable.h:77
-namespace ns_BSTScatterTableEntry_QKey_BGSBaseAlias_uint {
-// Returns the object itself.
-void* BSTScatterTableEntry_QKey_BGSBaseAlias_uint(void* self) { return self; }
-}   // namespace ns_BSTScatterTableEntry_QKey_BGSBaseAlias_uint
+template const BGSBaseAlias* const& BSTScatterTableEntry<BGSBaseAlias const*, unsigned int, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x14056c0a0  bscore/BSTScatterTable.h:77
-// Returns the object itself.
-void* BSTScatterTableEntry_QKey_BGSBaseAlias_BSTArray(void* self) { return self; }
+template const BGSBaseAlias* const& BSTScatterTableEntry<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x14056c0b0  shared/tesforms/character/BGSLocAlias.h:92
 namespace ns_BGSLocAlias_QType {
@@ -1581,309 +1156,34 @@ const BSFixedString& BGSLocAlias_QType(const BGSLocAlias*)
 }   // namespace ns_BGSLocAlias_QType
 
 // @f4 0x14056c0c0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_BGSBaseAlias_unsigned_int_QValue {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_BGSBaseAlias_unsigned_int_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSBaseAlias_unsigned_int_QValue
+template const unsigned int& BSTScatterTableDefaultKVStorage<BGSBaseAlias const*, unsigned int>::QValue() const;
 
 // @f4 0x14056c0d0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSBaseAlias {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_BGSBaseAlias(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSBaseAlias
+template BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>* const& BSTScatterTableDefaultKVStorage<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::QValue() const;
 
 // @f4 0x14056c0e0  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BGSBaseAlias_uint {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableEntry_QValue_BGSBaseAlias_uint(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSBaseAlias_uint
+template const unsigned int& BSTScatterTableEntry<BGSBaseAlias const*, unsigned int, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x14056c0f0  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BGSBaseAlias_BSTArray {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_BGSBaseAlias_BSTArray(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSBaseAlias_BSTArray
+template BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>* const& BSTScatterTableEntry<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x14056c100  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BGSBaseAlias_uint {
-// src: modding community
-struct MemoryManager;
-// src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-// src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-// src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-// src: reasoned
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-// src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
-
-// src: reasoned
-struct WorldCellSecondaryMapTag;
-
-// BSTScatterTable  // src: modding community
-template <typename Key, typename Value, typename Tag>
-struct BSTScatterTable {
-    // src: reasoned
-    struct Entry {
-        Key key;
-        Value value;
-        Entry* pNext;
-    };
-
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    const Entry* sentinel;
-    uint64_t allocatorTag;
-    Entry* entries;
-
-    // src: reasoned
-    void Grow();
-};
-
-// src: reasoned
-typedef BSTScatterTable<uint64_t, uint64_t, WorldCellSecondaryMapTag> WorldCellSecondaryScatterTable;
-
-// src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTScatterTableHeapAllocator(
-    WorldCellSecondaryScatterTable* table,
-    WorldCellSecondaryScatterTable::Entry* entries,
-    uint32_t hash,
-    WorldCellSecondaryScatterTable::Entry* sourceEntry);
-
-// BSTScatterTable<uint64_t, uint64_t, WorldCellSecondaryMapTag>::Grow  // src: reasoned
-template <>
-void BSTScatterTable<uint64_t, uint64_t, WorldCellSecondaryMapTag>::Grow() {
-    uint32_t oldCapacity = capacity;
-    Entry* poldTable = entries;
-    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    Entry* newEntries = static_cast<Entry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(Entry),
-            0,
-            false));
-    capacity = uinewsize;
-    freeCount = uinewsize;
-    entries = newEntries;
-    lastFree = uinewsize;
-
-    if (newEntries) {
-        Entry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->pNext = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        Entry* pentry = poldTable;
-        uint32_t uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->pNext != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSBaseAlias_uint
+template void BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableBase::Rehash();
 
 // @f4 0x14056c210  bscore/BSTArray.inl:1040
-void BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x14056c270  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_BGSBaseAlias_uint {
-struct UnkTable
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* pTable;
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkTable table;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove_BGSBaseAlias_uint(UnkOwner* owner, uint64_t* aKey)
-{
-    UnkTable* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_BGSBaseAlias_uint
+template bool BSTHashMap<BGSBaseAlias const*, unsigned int>::MapBase::Remove(const BGSBaseAlias* const&);
 
 // @f4 0x14056c2c0  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_BGSBaseAlias_BSTArray {
-struct UnkTable
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* pTable;
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkTable table;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_BSTArray(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove_BGSBaseAlias_BSTArray(UnkOwner* owner, uint64_t* aKey)
-{
-    UnkTable* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_BSTArray(table, table->pTable, hash, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_BGSBaseAlias_BSTArray
+template bool BSTHashMap<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::MapBase::Remove(const BGSBaseAlias* const&);
 
 // @f4 0x14056c310  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_BGSBaseAlias_BSTScatterTableDefaultKVStorage {
-// Removes a key from the chain of its bucket in a scatter table, for callers that do not want the removed key and
-// value back; returns whether the key was there.
-
-typedef unsigned int uint32_t;
-typedef unsigned long long uint64_t;
-
-// A BSTScatterTable keyed by 32-bit values; a private stand-in until include/ has the type.
-class ScatterTable
-{
-public:
-    struct Pair
-    {
-        uint32_t key;
-        uint64_t value;
-    };
-
-    struct Entry
-    {
-        Pair pair;
-        Entry* pNext;
-    };
-
-    // The last argument receives the removed key and value (this callee does not fill it).
-    bool BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_AlwaysMatchFunctor(Entry* table, uint32_t hash, const uint32_t& key, Pair& removed);
-    bool BSTScatterTableKernel_Remove_BGSBaseAlias_BSTScatterTableDefaultKVStorage(Entry* table, uint32_t hash, const uint32_t& key);
-};
-
-bool ScatterTable::BSTScatterTableKernel_Remove_BGSBaseAlias_BSTScatterTableDefaultKVStorage(Entry* apTable, uint32_t auiHashValue, const uint32_t& aKey)
-{
-    Pair functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_AlwaysMatchFunctor(apTable, auiHashValue, aKey, functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSBaseAlias_BSTScatterTableDefaultKVStorage
+template bool BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableKernel::Remove(BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableEntry*, unsigned int, const BGSBaseAlias* const&);
 
 // @f4 0x14056c330  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_BGSBaseAlias_BSTArray {
-// Removes a key from the chain of its bucket in a scatter table, for callers that do not want the removed key and
-// value back; returns whether the key was there.
-
-typedef unsigned int uint32_t;
-typedef unsigned long long uint64_t;
-
-// A BSTScatterTable keyed by 32-bit values; a private stand-in until include/ has the type.
-class ScatterTable
-{
-public:
-    struct Pair
-    {
-        uint32_t key;
-        uint64_t value;
-    };
-
-    struct Entry
-    {
-        Pair pair;
-        Entry* pNext;
-    };
-
-    // The last argument receives the removed key and value (this callee does not fill it).
-    bool BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_BSTArray(Entry* table, uint32_t hash, const uint32_t& key, Pair& removed);
-    bool BSTScatterTableKernel_Remove_BGSBaseAlias_BSTArray(Entry* table, uint32_t hash, const uint32_t& key);
-};
-
-bool ScatterTable::BSTScatterTableKernel_Remove_BGSBaseAlias_BSTArray(Entry* apTable, uint32_t auiHashValue, const uint32_t& aKey)
-{
-    Pair functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_BSTArray(apTable, auiHashValue, aKey, functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSBaseAlias_BSTArray
+template bool BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableKernel::Remove(BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableEntry*, unsigned int, const BGSBaseAlias* const&);
 
 // @f4 0x14056c350  shared/tesforms/character/BGSBaseAlias.h:145
 namespace ns_BGSBaseAlias_RemoveFromLinkedExternalMap {
@@ -2010,106 +1310,19 @@ void BGSBaseAlias::RemoveFromLinkedExternalMap() {
 }   // namespace ns_BGSBaseAlias_RemoveFromLinkedExternalMap
 
 // @f4 0x14056c4f0  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSBaseAlias_uint {
-// Chained hash container: bucket count, live entry count, a sentinel node and the bucket array.
-struct BSTScatterTableBase {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    uint64_t unk18;
-    void* pTable;
-};
-
-// Hashes a 64-bit value with the given seed and stores the 32-bit result in the low half of hash.
-void BSCRC32_GenerateCRC_uint64(uint64_t* hash, uint64_t value, uint32_t seed);
-
-// Unlinks the entry whose key matches from the bucket chain and returns whether it was found.
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_AlwaysMatchFunctor(BSTScatterTableBase* container, void* buckets, uint32_t hash, const uint64_t* key, uint32_t* out);
-
-bool BSTScatterTableBase_RemoveImpl_BGSBaseAlias(BSTScatterTableBase* self, const uint64_t* aKey)
-{
-    uint32_t out;
-    uint64_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_AlwaysMatchFunctor(self, self->pTable, (uint32_t)hash, aKey, &out);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSBaseAlias_uint
+template bool BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableBase::RemoveImpl(const BGSBaseAlias* const&);
 
 // @f4 0x14056c540  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSBaseAlias_BSTArray {
-struct BSTScatterTableBase
-{
-    void* header[4];
-    void* pTable;
-};
-
-extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int flags);
-extern void BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_BSTArray(BSTScatterTableBase* table, void* buckets, unsigned hash, const char** name, bool* inserted);
-
-// src: reasoned name, twin of 0x140610a00 (hashes the string, then inserts it into the table's buckets)
-void InsertHashedName(BSTScatterTableBase* table, const char** aKey)
-{
-    unsigned hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    bool inserted;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSBaseAlias_BSTArray(table, table->pTable, hash, aKey, &inserted);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSBaseAlias_BSTArray
+template bool BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableBase::RemoveImpl(const BGSBaseAlias* const&);
 
 // @f4 0x14056c5a0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTScatterTableHeapAllocator {
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-bool BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
-        } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_uint(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead)
-                    pcoll = pcoll->next;
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
-            }
-        }
-        inserted = true;
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableKernel::SetAt(BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableEntry*, unsigned int, BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableEntry*);
 
 // @f4 0x14056c6f0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BGSBaseAlias_uint(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BGSBaseAlias_uint_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSBaseAlias_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_BGSBaseAlias_uint(map);
-}
+template bool BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableBase::SetAtImpl(const BGSBaseAlias* const&, const unsigned int&);
 
 // @f4 0x1429d3cc0  shared/tesforms/character/BGSLocAlias.cpp:29
 namespace ns_init_BGSLocAlias_Type {
@@ -2127,7 +1340,7 @@ void init_BGSLocAlias_Type()
 
 // @f4 0x142b6d460
 namespace ns_atexit_BGSLocAlias_Type {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSLocAlias::Type'
 
 extern char BGSLocAlias_Type;
 void BSFixedString_dtor(void *object);

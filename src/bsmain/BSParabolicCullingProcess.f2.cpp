@@ -10,6 +10,7 @@
 #include "types/NiCamera.h"
 #include "types/BSCullingProcess.h"
 #include "types/NiPlane.h"
+#include "NiPointer.h"
 
 // @f4 0x1429777b0  bsmain/BSParabolicCullingProcess.cpp:307
 namespace ns_BSParabolicCullingProcess_TestBaseVisibility_NiBound {
@@ -63,12 +64,6 @@ namespace ns_BSParabolicCullingProcess_TestParabolicCulling {
 
 
 
-// A pointer to an object (layout only: the data member this function reads).
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
 
 
 class BSParabolicCullingProcess : public BSCullingProcess {
@@ -100,13 +95,13 @@ unsigned int BSParabolicCullingProcess::TestParabolicCulling(NiBound const& arBo
     if (fBoundDist < 0.0f) {
         if (fplanedist - arBound.m_fRadius < 0.0f) {
             // the bound reaches across the plane: both accumulators, or the only one there is
-            uiresult = spBackAccumulator.m_pObject ? 3 : 1;
+            uiresult = spBackAccumulator ? 3 : 1;
         } else {
             // the bound lies entirely on one side of the plane: 1 in front of it, 0 on it, 2 behind it
             int iboundside = (fplanedist < 0.0f) ? 2 : ((fplanedist > 0.0f) ? 1 : 0);
             // the main accumulator takes what is in front of the plane, the back accumulator what is not
             uiresult = iboundside == 1 ? 1 : 2;
-            if (!spBackAccumulator.m_pObject && uiresult == 2)
+            if (!spBackAccumulator && uiresult == 2)
                 uiresult = 0;
         }
     }

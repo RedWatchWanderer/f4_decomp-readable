@@ -172,7 +172,7 @@ hkbGetWorldFromModelModifier::hkbGetWorldFromModelModifier(hkFinishLoadedObjectF
 
 // @f4 0x141edefe0  Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifier.h:21
 namespace ns_hkbGetWorldFromModelModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -212,7 +212,7 @@ void hkbGetWorldFromModelModifier_operator_delete(GameObject* object, uint64_t i
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141edf060

@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatUtilities in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -108,6 +109,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_TBO_InstanceData.h"
 #include "layout/EquippedItem.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x1410ae0e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatUtilities_lambda_3917b636_operator_call {
@@ -1937,16 +1940,16 @@ public:
     int unk0cc;
     NiPoint3 data_Location;  // 0xd0
 
-    void CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* dir, float factor, NiPoint3* out);
+    bool CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* dir, float factor, NiPoint3* out);
 };
 
 bool CombatUtilities_CalculateProjectileTrajectory(const NiPoint3* from, const NiPoint3* to, float scale, const NiPoint3* dir, float angle, NiPoint3* result);
 
-void Projectile::CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* arLocation, float afHeading, NiPoint3* arTrajectoryLocation) {
+bool Projectile::CombatUtilities_CalculateProjectileTrajectory_Projectile_2(NiPoint3* arLocation, float afHeading, NiPoint3* arTrajectoryLocation) {
     NiPoint3 projectileVelocity;
     GetLinearVelocity(&projectileVelocity);
     float scale = GetGravity();
-    CombatUtilities_CalculateProjectileTrajectory(&data_Location, &projectileVelocity, scale, arLocation, afHeading, arTrajectoryLocation);
+    return CombatUtilities_CalculateProjectileTrajectory(&data_Location, &projectileVelocity, scale, arLocation, afHeading, arTrajectoryLocation);
 }
 }   // namespace ns_CombatUtilities_CalculateProjectileTrajectory_Projectile_2
 
@@ -2355,7 +2358,7 @@ struct Reference
 struct ActorDispatch
 {
     void* actorOperations[0x790 / sizeof(void*)];
-    PlayerTargeting* (*GetTargeting)(Actor* actor);
+    PlayerTargeting* (*GetCombatGroup)(Actor* actor);
 };
 
 struct Actor
@@ -2380,7 +2383,7 @@ bool Actor::CombatUtilities_IsActorFightingTarget(Reference* apTarget)
     bool bresult = false;
     if (this == TESObjectREFR_pPlayerRefr)
     {
-        PlayerTargeting* pcombatGroup = dispatch->GetTargeting(this);
+        PlayerTargeting* pcombatGroup = dispatch->GetCombatGroup(this);
         if (pcombatGroup && CombatGroup_IsTarget(pcombatGroup, apTarget) &&
             Actor_IsPointInAimCone(this, &apTarget->position, DEG_60_CombatUtilities))
         {
@@ -3134,14 +3137,7 @@ float CombatUtilities_CalculatePathingHeightOffset(const NiPoint3& arLocation1, 
 
 // @f4 0x1410b66f0  game/ai/combat/CombatUtilities.cpp:2553
 namespace ns_CombatUtilities_CalculatePathingDistanceSquared_Actor {
-struct Actor;
 
-
-struct Actor
-{
-	char pad00[0xd0];
-	NiPoint3A data_Location;
-};
 
 float Actor_GetHeight();
 void CombatUtilities_CalculatePathingDistanceSquared(void*, unsigned __int64, float, float);
@@ -3149,7 +3145,7 @@ void CombatUtilities_CalculatePathingDistanceSquared(void*, unsigned __int64, fl
 void CombatUtilities_CalculatePathingDistanceSquared_Actor(Actor* apActor, unsigned __int64 arLocation, float afLocationHeight)
 {
 	float height = Actor_GetHeight();
-	CombatUtilities_CalculatePathingDistanceSquared(&apActor->data_Location, arLocation, height, afLocationHeight);
+	CombatUtilities_CalculatePathingDistanceSquared(&apActor->data.Location, arLocation, height, afLocationHeight);
 }
 }   // namespace ns_CombatUtilities_CalculatePathingDistanceSquared_Actor
 
@@ -3314,7 +3310,6 @@ float CombatUtilities_CalculateDistanceSquared_NiPoint3(CombatUtilities_Calculat
 // @f4 0x1410b6b70  game/ai/combat/CombatUtilities.cpp:2679
 namespace ns_CombatUtilities_CalculateMeleeDistanceSquared {
 struct Arg1;
-struct Actor;
 
 
 struct Arg1
@@ -3328,17 +3323,11 @@ struct NiPoint3A
 	char data[0x8];
 };
 
-struct Actor
-{
-	char pad00[0xd0];
-	NiPoint3A data_Location;
-};
-
 void CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(Actor*, void*, Arg1*, void*);
 
 void CombatUtilities_CalculateMeleeDistanceSquared(Actor* apAttacker, Arg1* apTarget)
 {
-	CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(apAttacker, &apAttacker->data_Location, apTarget, &apTarget->kd0);
+	CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(apAttacker, &apAttacker->data.Location, apTarget, &apTarget->kd0);
 }
 }   // namespace ns_CombatUtilities_CalculateMeleeDistanceSquared
 
@@ -3755,8 +3744,6 @@ public:
     TESObjectCELL* pParentCell;
     OBJ_REFR data;
 };
-
-class Actor : public TESObjectREFR {};
 
 class CombatUtilities
 {
@@ -6282,17 +6269,6 @@ unsigned int BSTArray<EdgeCost,BSScrapArrayAllocator>::Add<BSFastNavmeshEdgeHand
 
 // @f4 0x1410bb5f0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_LineSegment {
-// src: PC_PDB_2019 0x1410bb5f0
-
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& aSrc) : x(aSrc.x), y(aSrc.y), z(aSrc.z) {}
-
-    float x;    // 0x00
-    float y;    // 0x04
-    float z;    // 0x08
-};
 
 class LineSegment
 {
@@ -7485,11 +7461,6 @@ template void BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAll
 
 // @f4 0x1410bcbe0  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_LineSegment {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 namespace CombatMathUtilities {
 class LineSegment {
 public:
@@ -7557,7 +7528,7 @@ struct FindEdgePredicateB
     }
 };
 
-// src: reasoned name (pack has no decoration for 0x1410bce30)
+// src: PDB 1.10.155 (name) (pack has no decoration for 0x1410bce30)
 template <class T, class Functor, class Allocator, class V>
 unsigned int Find(const BSTArray<T, Allocator>& arArray, const V& arValue, unsigned int aiStartIndex, const Functor& arFunctor)
 {
@@ -7615,7 +7586,7 @@ struct FindEdgeFunctor
     }
 };
 
-// src: reasoned name (pack has no decoration for 0x1410bce30)
+// src: PDB 1.10.155 (name) (pack has no decoration for 0x1410bce30)
 template <class T, class Functor, class Allocator, class V>
 unsigned int Find(const BSTArray<T, Allocator>& arArray, const V& arValue, unsigned int aiStartIndex, const Functor& arFunctor)
 {
@@ -8021,7 +7992,7 @@ public:
     EquippedItemData* equipData;
 };
 
-// src: reasoned name (minimum and maximum distances calculated together)
+// src: PDB 1.10.155 (name) (minimum and maximum distances calculated together)
 class CombatRange {
 public:
     float fMinRange;
@@ -9523,23 +9494,7 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUt
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUtilities
 
 // @f4 0x1410be990  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSFastNavmeshEdgeHandle_float {
-struct BSTTupleBSFastNavmeshEdgeHandleFloat;  // BSTTuple<BSFastNavmeshEdgeHandle,float>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<BSFastNavmeshEdgeHandle,float>, BSScrapArrayAllocator>
-struct BSTTupleBSFastNavmeshEdgeHandleFloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleBSFastNavmeshEdgeHandleFloatArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BSTTuple<BSFastNavmeshEdgeHandle,float>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSFastNavmeshEdgeHandle_float
+template unsigned int BSTArray<BSTTuple<BSFastNavmeshEdgeHandle,float>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1410be9d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_LineSegment {
@@ -9561,30 +9516,7 @@ uint32_t BSTTupleCombatMathUtilities_LineSegmentFloatArrayScrap::AddUninitialize
 }   // namespace ns_BSTArray_AddUninitialized_LineSegment
 
 // @f4 0x1410bea10  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSFastNavmeshEdgeHandle_float {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_BSFastNavmeshEdgeHandle_float(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_BSFastNavmeshEdgeHandle_float(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSFastNavmeshEdgeHandle_float
+template void BSTArray<BSTTuple<BSFastNavmeshEdgeHandle,float>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1410bea40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_LineSegment {
@@ -9630,25 +9562,7 @@ extern "C" void* TESShout_GetHighestVariationSpell(TESShout_GetHighestVariationS
 }
 
 // @f4 0x1410beb00  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BSFastNavmeshEdgeHandle_float {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_BSFastNavmeshEdgeHandle_float(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BSFastNavmeshEdgeHandle_float(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 32);
-}
-}   // namespace ns_BSTArray_InitialReserve_BSFastNavmeshEdgeHandle_float
+template bool BSTArray<BSTTuple<BSFastNavmeshEdgeHandle,float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1410beb40  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_CombatMathUtilities {
@@ -10184,7 +10098,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatUtilities()
 // @f4 0x142beb030
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -10199,7 +10113,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142beb090
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtilities()
 {
@@ -10207,7 +10121,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtili
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatUtilities
 
 // @f4 0x142beb0a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatUtilities()
 {
@@ -10215,7 +10129,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Comba
 
 // @f4 0x142beb0b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatUtilities()
 {
@@ -10224,7 +10138,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatUtilit
 
 // @f4 0x142beb0c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatUtilities()
 {
@@ -10233,7 +10147,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatUtilities()
 
 // @f4 0x142beb0d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatUtilities()
 {
@@ -10242,7 +10156,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatUtilitie
 
 // @f4 0x142beb0e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatUtilities()
 {

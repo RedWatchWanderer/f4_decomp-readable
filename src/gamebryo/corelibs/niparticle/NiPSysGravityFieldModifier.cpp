@@ -6,6 +6,7 @@
 #include "NiPoint3.h"
 #include "types/NiRTTI.h"
 #include "types/NiCloningProcess.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c72760  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:162
 namespace ns_NiPSysGravityFieldModifier_CreateClone {
@@ -83,23 +84,6 @@ void NiPSysGravityFieldModifier::CopyMembers(unsigned __int64 pkDest)
 namespace ns_NiPSysGravityFieldModifier_LoadBinary {
 // NiPSysGravityFieldModifier::LoadBinary (vtable slot 27): loads the base
 // field-modifier data and the direction, then sets the direction.
-
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 struct NiStream
 {
@@ -288,7 +272,7 @@ void NiPSysGravityFieldModifier_ProcessClone(NiPSysGravityFieldModifier* self, N
 }   // namespace ns_NiPSysGravityFieldModifier_ProcessClone
 
 // @f4 0x141c733e0  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:201
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysGravityFieldModifier::Create
 void NiPSysGravityFieldModifier_CreateObject();
 
 void CreateNS_NiPSysGravityFieldModifier_Create(void)

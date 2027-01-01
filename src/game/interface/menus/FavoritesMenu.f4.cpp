@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/FavoritesMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
@@ -70,16 +71,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (class BSFixedString and its member)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 // The symbol information lists no equality operator for this class; the comparison the game
 // makes is on the interned entry pointers, written here as a free inline operator.
@@ -2660,7 +2651,7 @@ void *LocalScatterTableFindValue(LocalOwner *owner,
                                       const unsigned __int64 &key);
 void *ScatterTableFindValue(Owner *owner,
                                       const unsigned __int64 &key);
-unsigned ReadValue28(const ObjectWithValue28 *object);
+unsigned PipboyArray_GetSize(const ObjectWithValue28 *object);
 void PipboySubMenu_UpdateCSStringDataEntry(const PipboyObject *source, const BSFixedString &key,
                    const BSFixedStringCS &scaleformKey, Value &target);
 void PipboyInventoryMenu_UpdateConditionalDataEntry(const PipboyObject *source, const BSFixedString &typeKey,
@@ -2705,7 +2696,7 @@ int lambda_eaef85d283fa556c9c45e047921135dd::operator()(
     PipboyArray *inventory = (PipboyArray *)ScatterTableFindValue(
         (Owner *)pEntry, (const unsigned __int64 &)PipboyInventoryData_ItemCardInfoKeySC);
     bool found = false;
-    for (unsigned i = 0; !found && i < ReadValue28((ObjectWithValue28 *)inventory);
+    for (unsigned i = 0; !found && i < PipboyArray_GetSize((ObjectWithValue28 *)inventory);
          ++i) {
       PipboyObject *item = inventory->items[i];
       PipboyUInt *pammoEntry = (PipboyUInt *)LocalScatterTableFindValue(

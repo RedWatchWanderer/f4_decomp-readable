@@ -1,4 +1,10 @@
 // Functions of shared/ai/ActorCause in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -20,6 +26,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -648,15 +655,6 @@ public:
     uint32_t iBufferPosition;        // 14
 };
 
-// src: PC_PDB_2019
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-    NiPoint3& operator=(const NiPoint3& arPoint) { x = arPoint.x; y = arPoint.y; z = arPoint.z; return *this; }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019
 class ActorCause
@@ -1232,43 +1230,10 @@ int32_t Find_ActorCause_BSTArrayHeapAllocator_ActorCause(BSTArray_ActorCause_ptr
 }   // namespace ns_Find_ActorCause_BSTArrayHeapAllocator_ActorCause
 
 // @f4 0x14069a990  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ActorCause_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_ctor
+template BSTArray<ActorCause*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14069a9f0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_dtor {
-struct ActorCause;  // ActorCause
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<ActorCause*, BSTArrayHeapAllocator>
-struct ActorCausePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_ActorCause_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void ActorCausePtrArray::BSTArray_ActorCause_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_dtor
+template BSTArray<ActorCause*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14069aac0
 namespace ns_ActorCause_scalar_deleting_dtor {
@@ -1297,74 +1262,17 @@ void* ActorCause_scalar_deleting_dtor(void* self, unsigned int flags)
 }   // namespace ns_ActorCause_scalar_deleting_dtor
 
 // @f4 0x14069ab20  bscore/BSTArray.inl:584
-namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_ActorCause_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ActorCause*, BSTArrayHeapAllocator>::Add(ActorCause* const&);
 
 // @f4 0x14069ab80  bscore/BSTArray.inl:731
-namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_AddUninitialized {
-struct ActorCause;  // ActorCause
-
-// BSTArray<ActorCause*, BSTArrayHeapAllocator>
-struct ActorCausePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ActorCausePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ActorCause*));
-}
-}   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ActorCause*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14069ac00  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_Clear {
-struct ActorCause;  // ActorCause
-
-// BSTArray<ActorCause*, BSTArrayHeapAllocator>
-struct ActorCausePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void ActorCausePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_Clear
+template void BSTArray<ActorCause*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14069ac30  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_ActorCause_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<ActorCause*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14069ac40  bscore/BSTArray.inl:865
 int64_t BSTArray_ActorCause_BSTArrayHeapAllocator_GetIndex(uintptr_t rcx, uintptr_t rdx)
@@ -1385,39 +1293,10 @@ struct ActorCause {
 int ActorCause_GetRefCount(ActorCause* p) { return p->iRefCount; }
 
 // @f4 0x14069ac60  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_MoveItems {
-struct ActorCause;  // ActorCause
-
-// BSTArray<ActorCause*, BSTArrayHeapAllocator>
-struct ActorCausePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void ActorCausePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(ActorCause*));
-}
-}   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ActorCause*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14069ac90  bscore/BSTArray.inl:1040
-void BSTArray_ActorCause_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<ActorCause*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x14069acf0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveAt {
@@ -1504,19 +1383,7 @@ BSTArrayIterator_ActorCause_ptr PointerArray::BSTArray_ActorCause_BSTArrayHeapAl
 }   // namespace ns_BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x14069ae20  bscore/BSTArray.inl:1146
-void BSTArray_ActorCause_BSTArrayHeapAllocator_RemoveFast_uint(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<ActorCause*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x142a553f0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorCause {
@@ -1703,7 +1570,7 @@ void init_bhkConvert_vHk2BSScaleSC_ActorCause()
 // @f4 0x142bb7ee0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1718,7 +1585,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bb7f40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause()
 {
@@ -1726,7 +1593,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause
 
 // @f4 0x142bb7f50
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorCause()
 {
@@ -1734,7 +1601,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorCause()
 
 // @f4 0x142bb7f60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorCause {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorCause()
 {
@@ -1770,7 +1637,7 @@ void atexit_kCauseList()
 
 // @f4 0x142bb7fd0
 namespace ns_atexit_kCauseLock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::kCauseLock'
 
 void atexit_kCauseLock()
 {

@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -10,6 +11,10 @@
 #include "OBJ_REFR.h"
 #include "BSTEventSink.h"
 #include "shared/BGSEquipIndex.h"
+#include "NiPointer.h"
+#include "BSFixedString.h"
+#include "TESForm.h"
+#include "BSHandleRefObject.h"
 
 // src: PC_PDB_2019 0x1401c0040 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
@@ -22,14 +27,6 @@ namespace BSStringPool
 
 // src: PC_PDB_2019 (class BSFixedString: its constructor from a string 0x141b41d40 and destructor 0x141b41e60); src: PDB
 // 1.10.155 (the member)
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -63,89 +60,6 @@ class BSTHashMap;
 // src: PDB 1.10.155 (base over the shared BaseFormComponent, the destructor, virtual slots 2 to 73 with their parameters
 // (the IsReference pair in descending slot order), members, GetFormID with the body of the game's own copy 0x1400234c0;
 // the size, 0x20); a private stand-in until the shared TESForm has its inline members
-class TESForm : public BaseFormComponent
-{
-public:
-    virtual ~TESForm();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile*);
-    virtual bool LoadPartial(TESFile*);
-    virtual bool LoadEdit(TESFile*);
-    virtual TESForm* CreateDuplicateForm(bool, BSTHashMap<TESForm*, TESForm*, BSTDefaultScatterTable>*);
-    virtual bool AddChange(int);
-    virtual void RemoveChange(int);
-    virtual bool FindInFileFast(TESFile*);
-    virtual bool CheckSaveGame(BGSSaveFormBuffer*) const;
-    virtual void SaveGame(BGSSaveFormBuffer*);
-    virtual void LoadGame(BGSLoadFormBuffer*);
-    virtual void InitLoadGame(BGSLoadFormBuffer*);
-    virtual void FinishLoadGame(BGSLoadFormBuffer*);
-    virtual void Revert(BGSLoadFormBuffer*);
-    virtual void InitItemImpl();
-    virtual TESFile* GetRevertFile() const;
-    virtual TESFile* GetDescriptionOwnerFile() const;
-    virtual ENUM_FORM_ID GetSavedFormType() const;
-    virtual void GetFormDetailedString(char*, unsigned int) const;
-    virtual bool GetKnown() const;
-    virtual bool GetRandomAnim() const;
-    virtual bool GetPlayable(const TBO_InstanceData*) const;
-    virtual bool IsHeadingMarker() const;
-    virtual bool IsHeadtrackMarker() const;
-    virtual bool GetDangerous() const;
-    virtual bool QHasCurrents() const;
-    virtual bool GetObstacle() const;
-    virtual bool QIsLODLandObject() const;
-    virtual bool GetOnLocalMap() const;
-    virtual bool GetMustUpdate() const;
-    virtual void SetOnLocalMap(bool);
-    virtual bool GetIgnoredBySandbox() const;
-    virtual void SetDelete(bool);
-    virtual void SetAltered(bool);
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound(TESFile*);
-    virtual void SavePreviewTransform(CHUNK_ID);
-    virtual void LoadPreviewTransform(TESFile*);
-    virtual bool IsBoundObject() const;
-    virtual bool IsObject() const;
-    virtual bool IsMagicItem() const;
-    virtual bool IsWater() const;
-    virtual TESObjectREFR* IsReference();
-    virtual const TESObjectREFR* IsReference() const;
-    virtual unsigned int GetRefCount() const;
-    virtual const char* GetTextForParsedSubTag(const BSFixedString&) const;
-    virtual void Copy(TESForm*);
-    virtual bool BelongsInGroup(FORM*, bool, bool);
-    virtual void CreateGroupData(FORM*, FORM_GROUP*);
-    virtual unsigned int GetFormEditorIDLength() const;
-    virtual const char* GetFormEditorID() const;
-    virtual bool SetFormEditorID(const char*);
-    virtual bool IsParentForm();
-    virtual bool IsParentFormTree();
-    virtual bool IsFormTypeChild(unsigned char);
-    virtual bool LoopingActivate(TESObjectREFR*, TESObjectREFR*);
-    virtual bool Activate(TESObjectREFR*, TESObjectREFR*, TESBoundObject*, int);
-    virtual void SetFormID(unsigned int, bool);
-    virtual const char* GetObjectTypeName() const;
-    virtual bool QAvailableInGame() const;
-    virtual BGSMod::Template::Items* GetObjectTemplate();
-    virtual BGSPreviewTransform* GetPreviewTransform();
-    virtual BGSSoundTagComponent* GetSoundTagComponent();
-    virtual unsigned int GetFilledSlots() const;
-    virtual unsigned int GetFilledSlotsImpl() const;
-    virtual float GetDesirability(TBO_InstanceData*, const TESForm*) const;
-
-    unsigned int GetFormID() const { return iFormID; }
-
-    TESFileContainer SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 // src: PDB 1.10.155 (member, IncRef and DecRef)
 struct BSIntrusiveRefCounted
@@ -212,62 +126,7 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex)
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
-// src: PDB 1.10.155 (member, the default constructor and the one from a pointer, the destructor, the assignment from a pointer, the conversion,
-// operator*, operator->, operator== with a pointer, getPtr, Acquire and Release)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TObject* apObject) : m_pObject(apObject) { Acquire(apObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject& operator*() const { return *m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    bool operator==(TObject* apObject) const { return m_pObject == apObject; }
-    TObject* getPtr() const { return m_pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse)
 template <class TUntyped>
@@ -510,7 +369,6 @@ class NiControllerManager;
 class NiUpdateData;
 class PerformOpFunc;
 class NiAlphaProperty;
-class BSFixedString;
 class NiCullingProcess;
 
 // src: PDB 1.10.155 (base over the shared NiRefObject, the destructor, virtual slots 2 to 39 with their parameters

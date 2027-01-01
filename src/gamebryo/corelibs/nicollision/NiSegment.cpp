@@ -19,7 +19,7 @@ namespace ns_NiSegment_LoadBinary {
 struct NiStream;
 
 
-// An object with a member at +0xc.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiSegment {
     char unknown000[0xc];
     NiPoint3 m_kDirection;
@@ -43,7 +43,7 @@ namespace ns_NiSegment_SaveBinary {
 struct NiStream;
 
 
-// An object with a member at +0xc.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiSegment {
     char unknown000[0xc];
     NiPoint3 m_kDirection;

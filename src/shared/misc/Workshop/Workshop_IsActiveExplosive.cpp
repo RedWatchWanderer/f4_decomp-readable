@@ -150,7 +150,7 @@ public:
     virtual void unresolved_vfunc_179();   // slot 179 (+0x598)
     virtual void unresolved_vfunc_180();   // slot 180 (+0x5a0)
     virtual void unresolved_vfunc_181();   // slot 181 (+0x5a8)
-    virtual Projectile* GetAsProjectile();   // slot 182 (+0x5b0)
+    virtual Projectile* IsProjectile();   // slot 182 (+0x5b0)
 
     TESForm* QBaseObject() const { return *reinterpret_cast<TESForm* const*>(reinterpret_cast<const char*>(this) + 0xe0); }
     ExtraDataList* QExtraList() const { return *reinterpret_cast<ExtraDataList* const*>(reinterpret_cast<const char*>(this) + 0x100); }
@@ -166,7 +166,7 @@ namespace Workshop
 bool Workshop::IsActiveExplosive(TESObjectREFR& arRef)
 {
     bool isExploding = false;
-    Projectile* pactivatedProjectile = arRef.GetAsProjectile();
+    Projectile* pactivatedProjectile = arRef.IsProjectile();
     if (pactivatedProjectile)
     {
         const float timer = pactivatedProjectile->GetExplosionSpeed();

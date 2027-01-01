@@ -180,8 +180,8 @@ void BSOffsetAnimationGenerator_activate(void)
 }
 
 // @f4 0x141f6fef0  Havok/behavior/custom/generator/bsoffsetanimation/BSOffsetAnimationGenerator.cpp:88
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFieldsD0AndC0AndE1(uint8_t* fields) {
+// src: PDB 1.10.155 name BSOffsetAnimationGenerator::deactivate; description (ours): initializes the selected object fields to their observed default values.
+void BSOffsetAnimationGenerator_deactivate(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 208) = 0;
     *reinterpret_cast<uint32_t*>(fields + 192) = 0;
     fields[225] = 0;

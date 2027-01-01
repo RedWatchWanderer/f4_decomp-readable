@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/TerminalMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSIntrusiveRefCounted.h"
@@ -71,6 +72,8 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/HackingGame_WordMapping.h"
+#include "BSTArray.inl"
+#include "BSTScatterTable.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace HackingGame { class WordBucket; }
@@ -285,6 +288,11 @@ static inline void DestroyArrayDerived(BSTArrayHeapAllocator* allocator)
     BSTArrayHeapAllocator_dtor(allocator);
 }
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 TerminalMenu::~TerminalMenu()
 {
     int32_t negativeOne = -1;
@@ -308,7 +316,7 @@ TerminalMenu::~TerminalMenu()
         MaskedObject* object = &holder->object;
         long oldValue = _InterlockedExchangeAdd(&object->refCount, (long)negativeOne);
         if (((oldValue - 1) & 0x3ff) == 0)
-            ((void (*)(MaskedObject*))object->vtable[1])(object);
+            reinterpret_cast<NiRefObject*>(object)->DeleteThis();
     }
 
     TerminalMenuUtils_pDefaultTerminalObj = 0;
@@ -1619,8 +1627,8 @@ namespace ns_TerminalMenuUtils_GetPasswordLength {
 // Returns the game setting object.  src: traced callee
 extern "C" uint32_t BGSTerminal_GetHackDifficultyLockLevel(void* pFirst, void* pSecond);
 
-// Clamps the slot index.  src: symbol (?GetClampedSlot@@YAII_N@Z)
-uint32_t GetClampedSlot(uint32_t uSlot, bool bFlag);
+// Clamps the slot index.  src: symbol (?GamePlayFormulas_GetHackingWordLength@@YAII_N@Z)
+uint32_t GamePlayFormulas_GetHackingWordLength(uint32_t uSlot, bool bFlag);
 
 // The first global object.  src: data in the executable
 class BGSTerminal;
@@ -1651,7 +1659,7 @@ uint32_t TerminalMenuUtils_GetPasswordLength()
 
     uint32_t uSlot = BGSTerminal_GetHackDifficultyLockLevel(pFirst, pSecond);
 
-    return GetClampedSlot(uSlot, bFlag);
+    return GamePlayFormulas_GetHackingWordLength(uSlot, bFlag);
 }
 }   // namespace ns_TerminalMenuUtils_GetPasswordLength
 
@@ -4566,41 +4574,7 @@ void ExtraLinkedRef::ForEachPair(void* arFunc, uint8_t abWarn)
 }   // namespace ns_ExtraLinkedRef_ForEachPair_lambda_8a3e806b
 
 // @f4 0x140bd03d0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_TerminalMenu {
-struct BSTScatterTableEntry_void_ptr_unsigned_int {
-    uint64_t Key;
-    uint32_t Value;
-    uint32_t pad;
-    BSTScatterTableEntry_void_ptr_unsigned_int* pNext;
-};
-struct BSTScatterTableKernel {
-    uint32_t pad0;
-    uint32_t uiSize;
-    void* pad8;
-    BSTScatterTableEntry_void_ptr_unsigned_int* pTerminator;
-};
-bool BSTScatterTableKernel_GetAt_TerminalMenu(BSTScatterTableKernel* t, BSTScatterTableEntry_void_ptr_unsigned_int* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
-    BSTScatterTableEntry_void_ptr_unsigned_int* found = 0;
-    if (apTable) {
-        BSTScatterTableEntry_void_ptr_unsigned_int* e = &apTable[auiHashValue & (t->uiSize - 1)];
-        if (e && e->pNext) {
-            uint64_t k = *aKey;
-            do {
-                if (e->Key == k) {
-                    found = e;
-                    break;
-                }
-                e = e->pNext;
-            } while (e && e != t->pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *aValue = found->Value;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_TerminalMenu
+template bool BSTDefaultScatterTable<void*, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<void*, unsigned int>::TableEntry*, unsigned int, void* const&, unsigned int&) const;
 
 // @f4 0x140bd0440  bscore/bstarrayalg.inl:148
 namespace ns_HeapSort_HackingGame_WordMapping_lambda_2ad3bb42_BSTArrayHeapAllocator {
@@ -4691,143 +4665,13 @@ bool IsInArray_TerminalMenu(const void* arr, const uint64_t* key)
 }
 
 // @f4 0x140bd05e0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_TerminalMenu {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_TerminalMenu(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_TerminalMenu
+template void BSTDefaultScatterTable<void*, unsigned int>::TableBase::KillTable(void (&)(void* const&, const unsigned int&), bool);
 
 // @f4 0x140bd0820  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_TerminalMenu {
-struct BSTScatterTableEntry_void_ptr_unsigned_int
-{
-    uint64_t Key;
-    uint32_t Value;
-    BSTScatterTableEntry_void_ptr_unsigned_int* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_void_ptr_unsigned_int* pTerminator;
-};
-
-extern BSTScatterTableEntry_void_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntry_TerminalMenu(BSTScatterTableKernel* table, BSTScatterTableEntry_void_ptr_unsigned_int* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline void Construct(BSTScatterTableEntry_void_ptr_unsigned_int* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry_void_ptr_unsigned_int* next)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry_void_ptr_unsigned_int* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_void_ptr_unsigned_int* start, const uint64_t* key)
-{
-    BSTScatterTableEntry_void_ptr_unsigned_int* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_TerminalMenu(BSTScatterTableKernel* table, BSTScatterTableEntry_void_ptr_unsigned_int* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_void_ptr_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Construct(phead, aKey, aValue, table->pTerminator);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_void_ptr_unsigned_int* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_void_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_TerminalMenu(table, entries);
-                if (pentry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_void_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Construct(pentry, aKey, aValue, phead->pNext);
-                        phead->pNext = pentry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        pcoll->pNext = pentry;
-                        Construct(phead, aKey, aValue, table->pTerminator);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_TerminalMenu
+template bool BSTDefaultScatterTable<void*, unsigned int>::TableKernel::SetAt(BSTDefaultScatterTable<void*, unsigned int>::TableEntry*, unsigned int, void* const&, const unsigned int&, BSTDefaultScatterTable<void*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140bd0990  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_TerminalMenu {
-void BSTScatterTableBase_Rehash_TerminalMenu(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_TerminalMenu(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_TerminalMenu(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TerminalMenu(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_TerminalMenu(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TerminalMenu
+template bool BSTDefaultScatterTable<void*, unsigned int>::TableBase::SetAtImpl(void* const&, const unsigned int&, BSTDefaultScatterTable<void*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140bd0a20  bscore/bstarrayalg.inl:372
 namespace ns_SortedFind_HackingGame {
@@ -5330,56 +5174,7 @@ void BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_dtor(void* apArg1)
 }   // namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_dtor
 
 // @f4 0x140bd1390  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_TerminalMenu {
-struct BSTScatterTableEntry_void_ptr_unsigned_int {
-    void* Key;
-    void* owner;
-    void* pNext;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    BSTScatterTableEntry_void_ptr_unsigned_int* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_TerminalMenu(BSTScatterTableEntry_void_ptr_unsigned_int* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_TerminalMenu(Collection* object)
-{
-    BSTScatterTableEntry_void_ptr_unsigned_int* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->pNext) {
-                BSTScatterTableKernel_NoOpFunctor_TerminalMenu(entry, &entry->owner);
-                entry->pNext = 0;
-            }
-            ++entry;
-        }
-        BSTScatterTableEntry_void_ptr_unsigned_int* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_TerminalMenu
+template BSTDefaultScatterTable<void*, unsigned int>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140bd14b0  shared/tesforms/world/TESObjectREFR_Events.h:96
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_TerminalRunResultsCallback {
@@ -5766,7 +5561,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct TerminalMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: TerminalMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *TerminalMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -5789,7 +5584,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct TerminalMenuButtons
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: TerminalMenuButtons::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *TerminalMenuButtons_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -5877,27 +5672,7 @@ void* HackingGame_WordMapping_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HackingGame_WordMapping_scalar_deleting_dtor
 
 // @f4 0x140bd1d30  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BGSTerminal_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BGSTerminal*, BSTArrayHeapAllocator>::Add(BGSTerminal* const&);
 
 // @f4 0x140bd1d90  bscore/BSTArray.inl:602
 namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Add {
@@ -5992,115 +5767,37 @@ uint32_t BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add(BSTObjec
 }   // namespace ns_BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x140bd1ee0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSTerminal;  // BGSTerminal
-
-// BSTArray<BGSTerminal*, BSTArrayHeapAllocator>
-struct BGSTerminalPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSTerminalPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSTerminal*));
-}
-}   // namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSTerminal*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140bd1f20  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TerminalMenu_ListItem_BSTArrayHeapAllocator_AddUninitialized {
-struct TerminalMenu_ListItem;  // TerminalMenu::ListItem
-
-// BSTArray<TerminalMenu::ListItem, BSTArrayHeapAllocator>
-struct TerminalMenu_ListItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ListItem {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TerminalMenu_ListItemArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(TerminalMenu::ListItem) */);
-}
 }   // namespace ns_BSTArray_TerminalMenu_ListItem_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_TerminalMenu_ListItem_BSTArrayHeapAllocator_AddUninitialized::ListItem, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140bd1f60  bscore/BSTArray.inl:731
 namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_AddUninitialized {
-struct HackingGame_WordMapping;  // HackingGame::WordMapping
-
-// BSTArray<HackingGame::WordMapping, BSTArrayHeapAllocator>
-struct HackingGame_WordMappingArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct WordMapping {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HackingGame_WordMappingArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(HackingGame::WordMapping) */);
-}
 }   // namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_AddUninitialized::WordMapping, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140bd1fa0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_AddUninitialized {
-struct BSFixedStringCS;  // BSFixedStringCS
-
-// BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>
-struct BSFixedStringCSArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSFixedStringCSArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSFixedStringCS) */);
-}
-}   // namespace ns_BSTArray_BSFixedStringCS_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSFixedStringCS, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140bd1fe0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_AddUninitialized {
-struct HackingGame_WordBucket;  // HackingGame::WordBucket
-
-// BSTArray<HackingGame::WordBucket, BSTArrayHeapAllocator>
-struct HackingGame_WordBucketArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct WordBucket {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HackingGame_WordBucketArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(HackingGame::WordBucket) */);
-}
 }   // namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_AddUninitialized::WordBucket, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140bd2030  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_TerminalMenu {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_TerminalMenu(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TerminalMenu
+template BSTScatterTableEntry<void*, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<void*, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140bd2090  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
@@ -6151,46 +5848,15 @@ bool HolotapeMenuItemHandler_CheckActivateOptionText(HolotapeMenuItemHandler* ob
 }   // namespace ns_HolotapeMenuItemHandler_CheckActivateOptionText
 
 // @f4 0x140bd2140  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_Clear {
-struct BGSTerminal;  // BGSTerminal
-
-// BSTArray<BGSTerminal*, BSTArrayHeapAllocator>
-struct BGSTerminalPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSTerminalPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSTerminal_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSTerminal*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140bd2170  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_TerminalMenu_ListItem_BSTArrayHeapAllocator_Clear {
-struct TerminalMenu_ListItem;  // TerminalMenu::ListItem
-
-// BSTArray<TerminalMenu::ListItem, BSTArrayHeapAllocator>
-struct TerminalMenu_ListItemArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct ListItem {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TerminalMenu_ListItemArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_TerminalMenu_ListItem_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_TerminalMenu_ListItem_BSTArrayHeapAllocator_Clear::ListItem, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140bd21a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_Clear {
@@ -6558,23 +6224,7 @@ namespace TerminalMenuUtils
 }   // namespace ns_TerminalMenuUtils_CurrentlyAtTopLevel
 
 // @f4 0x140bd2770  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_TerminalMenu {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_uint_BSTScatterTableDefaultKVStorage(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TerminalMenu
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<void*, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<void*, unsigned int, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140bd27f0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_HackingGame_WordMapping_BSTArrayHeapAllocator_DestructItems {
@@ -6678,65 +6328,10 @@ template void BSTArray<HackingGame::WordBucket, BSTArrayHeapAllocator>::Destruct
 }   // namespace ns_BSTArray_HackingGame_WordBucket_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x140bd2970  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_TerminalMenu_2 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_TerminalMenu_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_TerminalMenu_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_TerminalMenu_2
+template const BSTDefaultScatterTable<void*, unsigned int>::TableEntry* BSTDefaultScatterTable<void*, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<void*, unsigned int>::TableEntry*, unsigned int, void* const&) const;
 
 // @f4 0x140bd29d0  bscore/BSTScatterTable.h:1133
-extern "C" {
-void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-bool BSTScatterTableBase_GetAtImpl_TerminalMenu(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
-    uint8_t* found = nullptr;
-    if (table != nullptr) {
-        uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
-        uint8_t* cur = table + static_cast<uint64_t>(hash & (cap - 1)) * 0x18;
-        if (cur != nullptr && *reinterpret_cast<void* const*>(cur + 0x10) != nullptr) {
-            uint64_t key = *keyPtr;
-            do {
-                if (*reinterpret_cast<const uint64_t*>(cur) == key) {
-                    found = cur;
-                    break;
-                }
-                cur = *reinterpret_cast<uint8_t* const*>(cur + 0x10);
-            } while (cur != nullptr && cur != *reinterpret_cast<uint8_t* const*>(self + 0x10));
-        }
-    }
-    bool ok = (found != nullptr);
-    if (ok) {
-        *outVal = *reinterpret_cast<const uint32_t*>(found + 8);
-    }
-    return ok;
-}
+template bool BSTDefaultScatterTable<void*, unsigned int>::TableBase::GetAtImpl(void* const&, unsigned int&) const;
 
 // @f4 0x140bd2a80  shared/tesforms/world/TESObjectREFR_Events.h:104
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_TerminalRunResultsCallback {
@@ -6785,12 +6380,7 @@ uint64_t MenuItem::BGSTerminal_MenuItem_GetDisplayText()
 }   // namespace ns_BGSTerminal_MenuItem_GetDisplayText
 
 // @f4 0x140bd2ac0  bscore/BSTArray.inl:546
-uint64_t BSTArray_BGSTerminal_BSTArrayHeapAllocator_GetLast(uint64_t self)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    return value2 + (static_cast<uint64_t>((value1 - 1)) * 8);
-}
+template BGSTerminal*& BSTArray<BGSTerminal*, BSTArrayHeapAllocator>::GetLast();
 
 // @f4 0x140bd2ad0  game/interface/menus/TerminalMenu.cpp:471
 namespace ns_HackingGame_GetLockedOut {
@@ -6807,42 +6397,7 @@ uint32_t HackingGame_GetLockedOut()
 }   // namespace ns_HackingGame_GetLockedOut
 
 // @f4 0x140bd2ae0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_TerminalMenu {
-// BSTScatterTableEntry<void*, uint>: one slot of the hash table.
-struct BSTScatterTableEntry_void_ptr_unsigned_int {
-    void* Key;
-    uint32_t Value;
-    BSTScatterTableEntry_void_ptr_unsigned_int* pNext;
-};
-
-// BSTScatterTableKernel for keys void* and values uint: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry_void_ptr_unsigned_int* GetNewEntry(BSTScatterTableEntry_void_ptr_unsigned_int* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry_void_ptr_unsigned_int* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry_void_ptr_unsigned_int* apTable)
-{
-    BSTScatterTableEntry_void_ptr_unsigned_int* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TerminalMenu
+template BSTDefaultScatterTable<void*, unsigned int>::TableEntry* BSTDefaultScatterTable<void*, unsigned int>::TableKernel::GetNewEntry(BSTDefaultScatterTable<void*, unsigned int>::TableEntry*);
 
 // @f4 0x140bd2b40  shared/tesforms/world/TESObjectREFR_Events.h:108
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetNext_TerminalRunResultsCallback {
@@ -6954,16 +6509,7 @@ const void* BGSProcedureRangeExecState::TerminalRunResultsCallback_GetType() con
 }   // namespace ns_TerminalRunResultsCallback_GetType
 
 // @f4 0x140bd2bc0  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_void_Hash_TerminalMenu {
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-uint32_t BSTScatterTableDefaultHashPolicy_void_Hash_TerminalMenu(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_void_Hash_TerminalMenu
+template unsigned int BSTScatterTableDefaultHashPolicy<void*>::Hash(void* const&) const;
 
 // @f4 0x140bd2cf0  game/interface/menus/TerminalMenu.cpp:166
 namespace ns_TerminalRunResultsCallback_Load {
@@ -6979,12 +6525,7 @@ void TerminalRunResultsCallback_Load(char* self)
 }   // namespace ns_TerminalRunResultsCallback_Load
 
 // @f4 0x140bd2d10  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TerminalMenu {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TerminalMenu()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TerminalMenu
+template void BSTDefaultScatterTable<void*, unsigned int>::TableKernel::NoOpFunctor(void* const&, const unsigned int&);
 
 // @f4 0x140bd2d20  bscore/BSTObjectArena.h:66
 struct BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEnd_Object {
@@ -7006,7 +6547,7 @@ void* BSTObjectArena_BSFixedStringCS_BSTObjectArenaScrapAlloc_32_PageEndT(void* 
 
 // @f4 0x140bd2d40  game/interface/menus/TerminalMenu.cpp:136
 namespace ns_TerminalRunResultsCallback_QActive {
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct TerminalRunResultsCallback {
     char unknown000[0x10];
     uint32_t uiMode;
@@ -7132,18 +6673,14 @@ void *ReturnInputPointer(void *value) { return value; }
 }   // namespace ns_BGSTerminal_BodyTextItem_QItemText
 
 // @f4 0x140bd2df0  shared/tesforms/objects/BGSTerminal.h:172
-// src: reasoned name: passes a pointer through unchanged.
-void *PassThroughPointer(void *value) { return value; }
+// src: PDB 1.10.155 name BGSTerminal::MenuItem::QItemText; description (ours): passes a pointer through unchanged.
+void *BGSTerminal_MenuItem_QItemText(void *value) { return value; }
 
 // @f4 0x140bd2e00  bscore/BSTScatterTable.h:1615
-namespace ns_BSTScatterTableDefaultKVStorage_void_unsigned_int_QKey {
-// src: reasoned name: returns the supplied pointer value.
-void *ReturnPointerValue(void *value) { return value; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_void_unsigned_int_QKey
+template void* const& BSTScatterTableDefaultKVStorage<void*, unsigned int>::QKey() const;
 
 // @f4 0x140bd2e10  bscore/BSTScatterTable.h:77
-// src: reasoned name: echoes the input pointer.
-void *EchoPointer(void *value) { return value; }
+template void* const& BSTScatterTableEntry<void*, unsigned int, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140bd2e20  bscore/bsstring.h:514
 struct NamedString {
@@ -7241,44 +6778,13 @@ char* BSStringT_char_21_FixedLengthMemoryManagementPol_QString(BSStringT_char_21
 }   // namespace ns_BSStringT_char_21_FixedLengthMemoryManagementPol_QString
 
 // @f4 0x140bd2eb0  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TerminalMenu {
-extern char BSTScatterTableKernel_deadbeef_4;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_TerminalMenu() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_TerminalMenu() const
-{
-    return &BSTScatterTableKernel_deadbeef_4;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TerminalMenu
+template BSTDefaultScatterTable<void*, unsigned int>::TableEntry* BSTDefaultScatterTable<void*, unsigned int>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140bd2ec0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_void_unsigned_int_QValue {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_void_unsigned_int_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_void_unsigned_int_QValue
+template const unsigned int& BSTScatterTableDefaultKVStorage<void*, unsigned int>::QValue() const;
 
 // @f4 0x140bd2ed0  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_TerminalMenu {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableEntry_QValue_TerminalMenu(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_TerminalMenu
+template const unsigned int& BSTScatterTableEntry<void*, unsigned int, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140bd2ee0  shared/tesforms/objects/BGSTerminal.h:305
 namespace ns_BGSTerminal_QWelcomeText {
@@ -7334,93 +6840,4 @@ int WordBucket::QWordCount()
 }   // namespace ns_HackingGame_WordBucket_QWordCount
 
 // @f4 0x140bd2f10  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_TerminalMenu {
-// src: modding community
-struct MemoryManager;
-// src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-// src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-// src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-// src: reasoned
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-// src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
-
-// src: modding community
-struct BSTScatterTable;
-// src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_TerminalMenu_2(
-    BSTScatterTable* table,
-    ScatterEntry* entries,
-    uint32_t hash,
-    ScatterEntry* sourceEntry);
-
-// BSTScatterTable  // src: modding community
-struct BSTScatterTable {
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    const ScatterEntry* sentinel;
-    uint64_t allocatorTag;
-    ScatterEntry* entries;
-
-    // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_TerminalMenu();
-};
-
-void BSTScatterTable::BSTScatterTableBase_Rehash_TerminalMenu() {
-    uint32_t oldCapacity = capacity;
-    ScatterEntry* poldTable = entries;
-    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
-    capacity = uinewsize;
-    freeCount = uinewsize;
-    entries = newEntries;
-    lastFree = uinewsize;
-
-    if (newEntries) {
-        ScatterEntry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        ScatterEntry* pentry = poldTable;
-        uint32_t uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_TerminalMenu_2(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_TerminalMenu
+template void BSTDefaultScatterTable<void*, unsigned int>::TableBase::Rehash();

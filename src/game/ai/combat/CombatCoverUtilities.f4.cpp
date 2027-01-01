@@ -122,14 +122,6 @@ public:
 class CombatObject : public NiRefObject {
 };
 
-// A point.  src: PC_PDB_2019 (NiPoint3)
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // A BSTArray on the heap allocator.
 template <class T>
@@ -293,42 +285,6 @@ CombatCoverSearch::CombatCoverSearch(const CombatCoverSearchData& arSearchData)
 // @f4 0x14100ae70  game/ai/combat/CombatCoverUtilities.cpp:1034
 namespace ns_CombatCoverSearch_SetCoverLocation {
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* newObject)
-    {
-        T* oldObject = m_pObject;
-        if (oldObject != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            m_pObject = newObject;
-            if (oldObject) {
-                oldObject->DecRefCount();
-            }
-        }
-        return *this;
-    }
-    NiPointer& operator=(const NiPointer& other)
-    {
-        T* oldObject = m_pObject;
-        T* newObject = other.m_pObject;
-        if (oldObject != newObject) {
-            if (newObject) {
-                newObject->IncRefCount();
-            }
-            m_pObject = newObject;
-            if (oldObject) {
-                oldObject->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (class name)
 class CombatCoverLocation : public NiRefObject {
@@ -348,19 +304,19 @@ public:
     uint64_t unk68;
     uint64_t CoverEdgeSegment_fOffsetArray;
     uint64_t CoverEdgeSegment_fLOSOffsetArray;
-    NiPoint3 CoverLocation;      // src: reasoned name
-    NiPoint3 AttackLocation; // src: reasoned name
+    NiPoint3 CoverLocation;      // src: PDB 1.10.155 (name)
+    NiPoint3 AttackLocation; // src: PDB 1.10.155 (name)
     uint64_t unk98;
     uint64_t unkA0;
-    int32_t eActorStance;           // src: reasoned name
+    int32_t eActorStance;           // src: PDB 1.10.155 (name)
 };
 
-// The search's pending request, which holds the chosen cover location.  src: reasoned name
+// The search's pending request, which holds the chosen cover location.  src: PDB 1.10.155 (name)
 struct CombatCoverSearchResult {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t spCoverSearch;
-    NiPointer<CombatCoverLocation> spCoverLocation;  // src: reasoned name
+    NiPointer<CombatCoverLocation> spCoverLocation;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 (class name)
@@ -407,11 +363,11 @@ public:
     uint64_t CoverLocationKeySet_pTerminator;
     uint64_t unk120;
     uint64_t CoverLocationKeySet_pTable;
-    CombatCoverSearchResult* pCoverSearchResult;  // src: reasoned name
+    CombatCoverSearchResult* pCoverSearchResult;  // src: PDB 1.10.155 (name)
     uint64_t pRequest;
     uint64_t spSearchArea_m_pObject;
-    uint32_t eResult;         // src: reasoned name
-    NiPoint3 CoverLocation;      // src: reasoned name
+    uint32_t eResult;         // src: PDB 1.10.155 (name)
+    NiPoint3 CoverLocation;      // src: PDB 1.10.155 (name)
     uint32_t CurrentLocation_x;
     uint32_t CurrentLocation_y;
     uint32_t CurrentLocation_z;
@@ -426,7 +382,7 @@ public:
 void CombatCoverSearch::SetCoverLocation(const NiPointer<CombatCoverLocation>& arspCoverLocation)
 {
     eResult = 0x15;
-    CombatCoverLocation* cover = arspCoverLocation.m_pObject;
+    CombatCoverLocation* cover = arspCoverLocation.getPtr();
     const NiPoint3* point;
     switch (cover->eActorStance) {
     case 2:
@@ -2218,7 +2174,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -2242,7 +2198,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindCover(RefPtr* destina
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindCover

@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/TESObjectWEAP in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -32,9 +33,6 @@
 #include "shared/BGSAimModel.h"
 #include "shared/BGSAimModelData.h"
 #include "shared/BGSModPropertyValue.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "shared/Form.h"
@@ -103,6 +101,8 @@
 #include "layout/TESObjectWEAP.h"
 #include "layout/TESObjectWEAP_Data.h"
 #include "layout/TESObjectWEAP_InstanceData.h"
+#include "BSTArray.inl"
+#include "BSTScatterTable.h"
 
 // @f4 0x140347f60  bsmain/BSModelDB.h:365
 namespace ns_TESObjectWEAP_lambda_3763db3e_ctor {
@@ -1904,7 +1904,7 @@ enum COMPONENT_ID
     COMPONENT_ID_CKWD = 0x44574b43,   // the keywords
 };
 
-// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// src: PDB 1.10.155 (name) (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of a weapon, or null.
 BaseFormComponent* GetComponentsWEAP(TESForm* apForm, unsigned int auiType)
 {
@@ -1951,9 +1951,9 @@ namespace ns_TESObjectWEAP_SendWeaponFiredEvent {
 extern unsigned char WeaponUtils_WeaponFiredEventSource[];
 void* BSTEventSource_WeaponFiredEvent_Notify(void*, void*);
 
-void* TESObjectWEAP_SendWeaponFiredEvent(char* arEvt)
+void TESObjectWEAP_SendWeaponFiredEvent(char* arEvt)
 {
-    return BSTEventSource_WeaponFiredEvent_Notify(WeaponUtils_WeaponFiredEventSource, arEvt);
+    BSTEventSource_WeaponFiredEvent_Notify(WeaponUtils_WeaponFiredEventSource, arEvt);
 }
 }   // namespace ns_TESObjectWEAP_SendWeaponFiredEvent
 
@@ -2186,13 +2186,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
-// The member at 0x08 of the extra data; the class is not identified yet.
-class BSFixedString {
-public:
-    int BSFixedString_QLength();
-
-    void* pData;
-};
 
 // Extra data the object owns at 0x2d0 (0x40 bytes); the class is not identified yet.
 class BGSModelMaterialSwap {
@@ -2332,7 +2325,7 @@ public:
 void TESObjectWEAP::TESObjectWEAP_CopyHelper(TESObjectWEAP* apCopy)
 {
     pEmbeddedWeaponMod = apCopy->pEmbeddedWeaponMod;
-    if (IsFlag14Set() || (apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.BSFixedString_QLength() != 0)) {
+    if (IsFlag14Set() || (apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.QLength() != 0)) {
         if (!p1stPersonModel) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2340,11 +2333,11 @@ void TESObjectWEAP::TESObjectWEAP_CopyHelper(TESObjectWEAP* apCopy)
             void* memory = MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false);
             p1stPersonModel = memory ? BGSModelMaterialSwap_ctor(memory) : nullptr;
         }
-    } else if (!IsFlag14Set() && p1stPersonModel && !(apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.BSFixedString_QLength() != 0)) {
+    } else if (!IsFlag14Set() && p1stPersonModel && !(apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.QLength() != 0)) {
         delete p1stPersonModel;
         p1stPersonModel = nullptr;
     }
-    if (p1stPersonModel && (apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.BSFixedString_QLength() != 0)) {
+    if (p1stPersonModel && (apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.QLength() != 0)) {
         p1stPersonModel->CopyComponent(apCopy->p1stPersonModel);
     }
     if (!IsFlag3Set()) {
@@ -3003,13 +2996,14 @@ float TESObjectWEAP_QDefaultFOVMult()
 }   // namespace ns_TESObjectWEAP_QDefaultFOVMult
 
 // @f4 0x14034cab0  shared/tesforms/objects/TESObjectWEAP.cpp:3682
+// src: PDB 1.10.155 name TESObjectWEAP::CollectSoundKeywords.
 struct FoundPointerArgument {
   void *arOutArray;
 };
 extern void *BGSKeywordForm_GetInstanceKeywordData(void *collection, const void *key);
 extern void BGSKeywordForm_ForEachKeyword_lambda_dcb01f63(void *object, const FoundPointerArgument *argument);
 // src: reasoned — finds a collection entry and forwards a captured pointer.
-void UpdateFoundCollectionEntry(void *owner, void *value, const void *key) {
+void TESObjectWEAP_CollectSoundKeywords(void *owner, void *value, const void *key) {
   void *pkeyworddata = BGSKeywordForm_GetInstanceKeywordData(static_cast<uint8_t *>(owner) + 0x150, key);
   if (pkeyworddata) {
     FoundPointerArgument argument = {value};
@@ -3227,10 +3221,11 @@ int TESObjectWEAP::GetDamagePerSecond(InstanceData* apData) {
 }   // namespace ns_TESObjectWEAP_GetDamagePerSecond
 
 // @f4 0x14034cdd0  shared/tesforms/objects/TESObjectWEAP.cpp:2634
+// src: PDB 1.10.155 name TESObjectWEAP::GetSoundLevelValue.
 extern int AiFormulas_GetSoundLevelValue(uint32_t mode, float value);
 // src: reasoned — evaluates mode and scalar parameters from instance or base
 // data.
-int EvaluateInstanceOrBaseScalar(const void *owner, const void *instance) {
+int TESObjectWEAP_GetSoundLevelValue(const void *owner, const void *instance) {
   if (instance) {
     const uint8_t *data = static_cast<const uint8_t *>(instance);
     return AiFormulas_GetSoundLevelValue(*reinterpret_cast<const uint32_t *>(data + 0x114),
@@ -3553,7 +3548,7 @@ extern "C" bool BSFlattenedBoneTree_ForEachChild_lambda_78d495c7(NiAVObject* pNo
 extern "C" NiAVObject* BSFlattenedBoneTree_GetOrCreateBoneNode_int(NiAVObject* pNode, int32_t iIndex, bool* pbFlag);
 
 // Returns the projectile node for the object.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 NiAVObject* TESObjectWEAP::GetFireNode(NiAVObject* pObject, NiAVObject* apWeaponBone, bool abActorShooter)
 {
     NiAVObject* pChosen = apWeaponBone != NULL ? apWeaponBone : pObject;
@@ -3597,13 +3592,14 @@ NiAVObject* TESObjectWEAP::GetFireNode(NiAVObject* pObject, NiAVObject* apWeapon
 }   // namespace ns_TESObjectWEAP_GetFireNode
 
 // @f4 0x14034d040  shared/tesforms/objects/TESObjectWEAP.cpp:2718
+// src: PDB 1.10.155 name TESObjectWEAP::GetSneakAttackMultiplier.
 struct ScalarSetting {
   const char *name;
   float value;
 };
 extern const ScalarSetting *CombatSneakAttackMultipliersA[];
 // src: reasoned — resolves one of twelve category settings with a unit default.
-float GetObjectCategoryFactor(const layout::TESObjectWEAP* object) {
+float TESObjectWEAP_GetSneakAttackMultiplier(const layout::TESObjectWEAP* object) {
   int8_t category = object->WeaponData.eType;
   if (static_cast<uint8_t>(category) <= 11)
     return CombatSneakAttackMultipliersA[category]->value;
@@ -3835,6 +3831,14 @@ float TESObjectWEAP::GetShotsPerSecond(const InstanceData* apInstanceData) const
 
 // @f4 0x14034d280  shared/tesforms/objects/TESObjectWEAP.cpp:3742
 namespace ns_TESObjectWEAP_GetMeleeAttackSpeed {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x14034d280
 // Shared/TESForms/Objects/TESObjectWEAP.cpp
 
@@ -3996,6 +4000,8 @@ MELEE_ATTACK_SPEED TESObjectWEAP::GetMeleeAttackSpeed() const
 
 // @f4 0x14034d310  shared/tesforms/objects/TESObjectWEAP.cpp:3754
 namespace ns_TESObjectWEAP_SetMeleeAttackSpeed {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint32_t auiKey, uint32_t auiSeed);
@@ -4949,13 +4955,6 @@ bool TESNPC::WeaponUtils_HasObject(uint32_t aiFormID)
 
 // @f4 0x14034e460  shared/tesforms/objects/TESObjectWEAP.cpp:513
 namespace ns_WeaponUtils_FindImportantWeaponSubgraphs {
-class TESForm {
-public:
-  char pad00[0x14];
-  unsigned int iFormID;
-  char pad18[2];
-  unsigned char cFormType;
-};
 class TESRace : public TESForm {};
 template <class T> class BSTScrapSet;
 
@@ -5597,7 +5596,7 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x2b8];
-    void* (__fastcall* fn2b8)(void*);
+    void* (__fastcall* GetBaseInstanceData)(void*);
 };
 
 struct Obj {
@@ -5614,7 +5613,7 @@ extern "C" void WeaponProperties_GetOriginalRangedData(Cls* arData, Obj* apObj)
     if (apObj == nullptr) {
         return;
     }
-    Res* res = static_cast<Res*>(apObj->vtable->fn2b8(apObj));
+    Res* res = static_cast<Res*>(apObj->vtable->GetBaseInstanceData(apObj));
     Cls* porigranged = res->ptr98;
     if (porigranged != nullptr) {
         arData->unk00 = porigranged->unk00;
@@ -7542,7 +7541,7 @@ struct WeaponProperties_ModfDamageToWeaponMult_Sub {
 
 struct WeaponProperties_ModfDamageToWeaponMult_Vtbl {
     uint8_t unk00[0x2b8];
-    WeaponProperties_ModfDamageToWeaponMult_Sub* (__fastcall* func2b8)(void*);
+    WeaponProperties_ModfDamageToWeaponMult_Sub* (__fastcall* GetBaseInstanceData)(void*);
 };
 
 struct TESBoundObject {
@@ -7553,9 +7552,9 @@ extern "C" void WeaponProperties_ModfDamageToWeaponMult(InstanceData* arData, vo
 {
     float xmm2;
     if (apObj != nullptr) {
-        WeaponProperties_ModfDamageToWeaponMult_Sub* result = apObj->vtable->func2b8(apObj);
+        WeaponProperties_ModfDamageToWeaponMult_Sub* result = apObj->vtable->GetBaseInstanceData(apObj);
         if (result != nullptr) {
-            WeaponProperties_ModfDamageToWeaponMult_Sub* result2 = apObj->vtable->func2b8(apObj);
+            WeaponProperties_ModfDamageToWeaponMult_Sub* result2 = apObj->vtable->GetBaseInstanceData(apObj);
             xmm2 = result2->unkdc;
         } else {
             xmm2 = 0.0f;
@@ -14948,69 +14947,16 @@ uint32_t BSTArray_Add_Projectile_BSPointerHandleSmartPointer(BSTArray_NiPointer_
 
 // @f4 0x140354da0  shared/tesforms/objects/BGSMod_Property.h:176
 namespace ns_BGSMod_Property_Mod_Apply_unsigned_char {
-uint8_t BGSMod_Property_Mod_StepValue_int(void* context, uint8_t a, uint8_t b);
+uint8_t BGSMod_Property_Mod_StepValue_int(void* context, uint8_t a, uint8_t b, unsigned char);
 
-void BGSMod_Property_Mod_Apply_unsigned_char(void* context, uint8_t* arData, const uint8_t* arBaseData)
+void BGSMod_Property_Mod_Apply_unsigned_char(void* context, uint8_t* arData, const uint8_t* arBaseData, unsigned char acRank)
 {
-    *arData = BGSMod_Property_Mod_StepValue_int(context, *arData, *arBaseData);
+    *arData = BGSMod_Property_Mod_StepValue_int(context, *arData, *arBaseData, acRank);
 }
 }   // namespace ns_BGSMod_Property_Mod_Apply_unsigned_char
 
 // @f4 0x140354dc0  bscore/BSTScatterTable.h:606
-struct ScatterEntry {
-    uint32_t Key;
-    uint32_t Value;
-    ScatterEntry* pNext;
-};
-
-struct OutFunctor {
-    uint32_t* pValueStore;
-};
-
-struct ScatterTable {
-    uint32_t pad00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t pad0C;
-    ScatterEntry* pTerminator;
-
-    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint32_t& key, OutFunctor& out);
-};
-
-// Removes a matching key from a scatter table bucket chain.
-// src: PC_PDB_2019 0x140354dc0
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint32_t& key, OutFunctor& out) {
-    bool removed = false;
-    if (entries) {
-        ScatterEntry* pentry = &entries[hash & (uiSize - 1)];
-        if (pentry->pNext) {
-            uint32_t k = key;
-            ScatterEntry* prev = 0;
-            do {
-                if (pentry->Key == k) {
-                    removed = true;
-                    *out.pValueStore = pentry->Value;
-                    ScatterEntry* pfree = pentry->pNext;
-                    if (pfree == pTerminator) {
-                        if (prev) {
-                            prev->pNext = pTerminator;
-                        }
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(ScatterEntry), pfree, sizeof(ScatterEntry));
-                        pfree->pNext = 0;
-                    }
-                    ++uiFree;
-                } else {
-                    prev = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != pTerminator);
-        }
-    }
-    return removed;
-}
+template bool BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableEntry*, unsigned int, const unsigned int&, BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableKernel::AlwaysMatchExtractValueFunctor&);
 
 // @f4 0x140354ff0  bscore/bstarrayalg.h:197
 namespace ns_Find_WeaponFiredEvent_ArrayEqualFunctor {
@@ -16896,127 +16842,11 @@ bool IsInArray_BSTEventSink_WeaponFiredEvent(BSTEventSinkWeaponFiredEventPtrArra
 
 // @f4 0x140356e70  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_MELEE_ATTACK_SPEED {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-void BSTScatterTableBase_KillTable_MELEE_ATTACK_SPEED(layout::BSTScatterTableBase_unsigned_int_MELEE_ATTACK_SPEED* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
-{
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(reinterpret_cast<unsigned char*>(table) + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(&table->pTable);
-    if (entries) {
-        unsigned char* entry = entries;
-        for (uint32_t uisize = counts.capacity; uisize--; entry += 16) {
-            void*& next = *reinterpret_cast<void**>(entry + 8);
-            if (next) {
-                aFunctor(entry, entry + 4);
-                next = nullptr;
-            }
-        }
-        if (abFreeMemory) {
-            unsigned char* storage = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, storage, false);
-            counts.capacity = 0;
-            entries = nullptr;
-        }
-    } else {
-        counts.capacity = 0;
-    }
-    counts.freeCount = counts.capacity;
-    counts.freeOffset = counts.capacity;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_MELEE_ATTACK_SPEED
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+template void BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableBase::KillTable(void (&)(const unsigned int&, const MELEE_ATTACK_SPEED&), bool);
 
 // @f4 0x140356f30  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED
-{
-    uint32_t Key;
-    uint32_t Value;
-    BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* pTerminator;
-};
-
-extern BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline void Fill(BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* entry, BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* next, const uint32_t* key, const uint32_t* value)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* start, const uint32_t* key)
-{
-    BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Fill(phead, table->pTerminator, aKey, aValue);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* freeEntry = BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED(table, entries);
-                if (freeEntry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Fill(freeEntry, phead->pNext, aKey, aValue);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        pcoll->pNext = freeEntry;
-                        Fill(phead, table->pTerminator, aKey, aValue);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableEntry*, unsigned int, const unsigned int&, const MELEE_ATTACK_SPEED&, BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1403570a0  bscore/bstbtree.h:280
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_NoOpFunctor {
@@ -17029,30 +16859,7 @@ void BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_NoOpFunctor(void* f
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_NoOpFunctor
 
 // @f4 0x1403570c0  bscore/BSTScatterTable.h:1058
-extern "C" {
-void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t value, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(void* map, void* table, uint32_t hash, uint32_t* key, uint64_t a3, uint64_t a4);
-void BSTScatterTableBase_Rehash_MELEE_ATTACK_SPEED(void* map);
-}
-
-struct Map {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pTerminator;
-    uint64_t unk18;
-    void* pTable;
-};
-
-// BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableKernel: insert with retry after growing.
-void BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableKernel(Map* map, uint32_t* key, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
-    uint32_t h = hash;
-    while (!BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(map, map->pTable, h, key, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_MELEE_ATTACK_SPEED(map);
-    }
-}
+template bool BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableBase::SetAtImpl(const unsigned int&, const MELEE_ATTACK_SPEED&, BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140357260  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_37800fb6_unsigned_int {
@@ -17545,7 +17352,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_d3dcc050(NiAVObject* ap3D, Visit
 
 // @f4 0x140357d50  bsmain/bspointerhandlesmartpointer.h:79
 extern "C" {
-    void BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_TESObjectWEAP(void* param1, void* param2);
+    void BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(void* param1, void* param2);
 }
 
 struct TargetObject {
@@ -17554,7 +17361,7 @@ struct TargetObject {
 
 TargetObject* BSPointerHandleSmartPointer_ctor_TESObjectWEAP(TargetObject* self, void* unk_arg1) {
     self->m_pObject = nullptr;
-    BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer_TESObjectWEAP(unk_arg1, self);
+    BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(unk_arg1, self);
     return self;
 }
 
@@ -18046,46 +17853,7 @@ void BSTEventSource_WeaponFiredEvent::BSTEventSource_WeaponFiredEvent_dtor()
 }   // namespace ns_BSTEventSource_WeaponFiredEvent_dtor
 
 // @f4 0x140358590  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void BSTScatterTableKernel_NoOpFunctor_MELEE_ATTACK_SPEED(void* key, void* val);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
-}
-
-void BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED(layout::BSTScatterTableBase_unsigned_int_MELEE_ATTACK_SPEED* self) {
-    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
-    if (table != nullptr) {
-        uint32_t i = self->uiSize;
-        while (i != 0) {
-            --i;
-            if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
-                BSTScatterTableKernel_NoOpFunctor_MELEE_ATTACK_SPEED(table, table + 4);
-                *reinterpret_cast<void**>(table + 8) = nullptr;
-            }
-            table += 0x10;
-        }
-        HeapFree(self->pTable);
-        self->uiSize = 0;
-        self->uiFree = 0;
-        self->pTable = nullptr;
-        self->uiLastFree = 0;
-        return;
-    }
-    self->uiSize = 0;
-    self->uiFree = 0;
-    self->uiLastFree = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED
+template BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1403586b0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESObjectWEAP_43_dtor {
@@ -18588,112 +18356,21 @@ void* TESObjectWEAP_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESObjectWEAP_scalar_deleting_dtor
 
 // @f4 0x140358f70  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Add
+class WeaponFiredEvent;
+template unsigned int BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<WeaponFiredEvent>* const&);
 
 // @f4 0x140358fd0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add {
-uint32_t BSTArrayBase_AddUninitialized( void* base, void* functor, uint32_t capacity, uint32_t elemSize );
-
-
-template <class T>
-struct ScrapArray : BSScrapArrayAllocator // src: reasoned
-{
-    BSTArrayBase base;
-
-    uint32_t BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add( const T& item );
-};
-
-template <class T>
-uint32_t ScrapArray<T>::BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add( const T& aValue )
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor( this );
-    uint32_t iindex = BSTArrayBase_AddUninitialized( &base, &functor, capacity, sizeof( T ) );
-    if ( iindex != static_cast<uint32_t>( -1 ) )
-    {
-        T* entries = static_cast<T*>( data );
-        new ( &entries[iindex] ) T( aValue );
-    }
-    return iindex;
-}
-
-template struct ScrapArray<uint64_t>;
-}   // namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<TESObjectWEAP*, BSScrapArrayAllocator>::Add(TESObjectWEAP* const&);
 
 // @f4 0x140359040  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_WeaponFiredEvent {
-struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
-
-// BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkWeaponFiredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkWeaponFiredEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkWeaponFiredEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_WeaponFiredEvent
+class WeaponFiredEvent;
+template unsigned int BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140359080  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_AddUninitialized {
-struct TESObjectWEAP;  // TESObjectWEAP
-class ScrapHeap;
-
-// BSTArray<TESObjectWEAP*, BSScrapArrayAllocator>
-struct TESObjectWEAPPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESObjectWEAPPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESObjectWEAP*));
-}
-}   // namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<TESObjectWEAP*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1403590c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_AddUninitialized {
-struct NiPointerProjectile;  // NiPointer<Projectile>
-class ScrapHeap;
-
-// BSTArray<NiPointer<Projectile>, BSScrapArrayAllocator>
-struct NiPointerProjectileArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerProjectileArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<Projectile>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<Projectile>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140359100  bscore/bstbtree.h:151
 namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_SubgraphIdentifier {
@@ -18719,20 +18396,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_SubgraphIdentifier(Output* output,
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_SubgraphIdentifier
 
 // @f4 0x140359150  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_MELEE_ATTACK_SPEED {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_MELEE_ATTACK_SPEED(void*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(auiCount) * 16, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_MELEE_ATTACK_SPEED
+template BSTScatterTableEntry<unsigned int, MELEE_ATTACK_SPEED, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, MELEE_ATTACK_SPEED, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1403591a0  shared/tesforms/objects/BGSMod_Bridge.h:105
 namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_BGSObjectInstanceExtra {
@@ -18815,22 +18479,5 @@ void BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_Mod(void* apThi
 }   // namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_Mod
 
 // @f4 0x1403592b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
-
-// BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkWeaponFiredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkWeaponFiredEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Clear
+class WeaponFiredEvent;
+template void BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::Clear(bool);

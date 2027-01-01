@@ -117,7 +117,7 @@ struct hkStringPtr {
     void* getLength() const;
 };
 
-// src: reasoned; hkString_strLen on the untagged pointer, or null. Name unknown.
+// src: reasoned; hkString_strLen on the untagged pointer, or null.
 void* hkStringPtr::getLength() const
 {
     void* p = (void*)(m_stringAndFlag & ~1ull);
@@ -349,78 +349,10 @@ void releaseHandle(ReleaseHandle* self, ReleaseAllocator* alloc)
 }
 
 // @f4 0x1414b0720  Havok/common/base/container/array/hkarray.inl:76
-namespace ns_hkArrayBase_char_reserve_hkStringPtr {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_char {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-int32_t* hkArrayBase_char_reserve_hkStringPtr(hkArrayBase_char* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 1);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
-}   // namespace ns_hkArrayBase_char_reserve_hkStringPtr
+template hkResult hkArrayBase<char>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1414b0790  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkStringPtr {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_char {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-void hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkStringPtr(hkArray_char* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff));
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
-}   // namespace ns_hkArray_char_hkContainerHeapAllocator_clearAndDeallocate_hkStringPtr
+template void hkArray<char, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1414b0800  Havok/common/base/container/array/hkarray.h:346
-namespace ns_hkArray_char_hkContainerHeapAllocator_reserve {
-// A buffer whose storage is (re)allocated through the shared allocator functor.
-// The two flag bits at the top of capacityFlags are separate from the count.
-struct hkArray_char
-{
-    void* m_data;             // +0x00
-    uint32_t m_size;         // +0x08
-    uint32_t m_capacityAndFlags; // +0x0c
-};
-
-extern void* hkContainerHeapAllocator_s_alloc;
-
-// Grows the buffer's storage to at least `capacity` elements.
-void hkArrayUtil_reserve(uint32_t* result, void* allocator, hkArray_char* buffer, int capacity, uint32_t itemSize);
-
-uint32_t* hkArray_char_hkContainerHeapAllocator_reserve(hkArray_char* buffer, uint32_t* result, int size)
-{
-    int capacity = (int)(buffer->m_capacityAndFlags & 0x3fffffff);
-    if (capacity < size)
-    {
-        capacity += capacity;
-        if (size < capacity)
-            size = capacity;
-
-        hkArrayUtil_reserve(result, &hkContainerHeapAllocator_s_alloc, buffer, size, 1);
-        return result;
-    }
-
-    *result = 0;
-    return result;
-}
-}   // namespace ns_hkArray_char_hkContainerHeapAllocator_reserve
+template hkResult hkArray<char, hkContainerHeapAllocator>::reserve(int);

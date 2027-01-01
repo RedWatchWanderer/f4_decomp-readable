@@ -829,8 +829,8 @@ public:
     virtual ~BSAudio();
     virtual bool Init();                                                  // +0x8
     virtual void Shutdown();                                              // +0x10
-    virtual BSGameSound* CreateSound(const BSResource::ID& arFile);       // +0x18
-    virtual void DestroySound(BSGameSound* apSound);                      // +0x20
+    virtual BSGameSound* GetGameSound(const BSResource::ID& arFile);       // +0x18
+    virtual void ReleaseGameSound(BSGameSound* apSound);                      // +0x20
     virtual void GetSystemName();
     virtual void ApplyReverbType();
     virtual void SetTime(float afTime);                                   // +0x38
@@ -1290,7 +1290,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
                 LoadedSoundFinder finder(ptmpSound->QSourceKey(), ploaded);
                 SoundMap.ForEach(finder);
                 if (ploaded) {
-                    pcached = tPlatformInstanceS->CreateSound(NullID);
+                    pcached = tPlatformInstanceS->GetGameSound(NullID);
                     pcached->Copy(ploaded, false);
                     pcached->uiStateFlags.Clear(0x10);
                 } else {
@@ -1311,7 +1311,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
                 }
             }
             OverrideCacheValues(*ptmpSound, *pcached);
-            if (ptmpSound->QSourceKey() == pcached->QSourceKey() || !Precache(ptmpSound)) tPlatformInstanceS->DestroySound(ptmpSound);
+            if (ptmpSound->QSourceKey() == pcached->QSourceKey() || !Precache(ptmpSound)) tPlatformInstanceS->ReleaseGameSound(ptmpSound);
             pcached->uiSoundID = apMsg->uiID;
             ptmpSound = pcached;
         insert:
@@ -1340,7 +1340,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
                 SoundStateMap.Remove(ptmpSound->QSoundID(), pinfo);
                 StateMapRWLock.UnlockWrite();
                 if (pinfo) pFreeSoundInfos->Push(pinfo);
-                tPlatformInstanceS->DestroySound(ptmpSound);
+                tPlatformInstanceS->ReleaseGameSound(ptmpSound);
             }
         }
         break;
@@ -1366,7 +1366,7 @@ PROCESS_AUDIO_MESSAGE_RESULT BSAudioManager::ProcessMessage(BSSoundMessage* apMs
         break;
 
     case MRELEASE_GAMESOUND:
-        if (BSGameSound* psound = static_cast<BSGameSound*>(apMsg->pData)) tPlatformInstanceS->DestroySound(psound);
+        if (BSGameSound* psound = static_cast<BSGameSound*>(apMsg->pData)) tPlatformInstanceS->ReleaseGameSound(psound);
         break;
 
     case MSET_COMPLETION_CALLBACK: {

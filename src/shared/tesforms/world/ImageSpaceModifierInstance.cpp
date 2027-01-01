@@ -28,19 +28,18 @@
 extern float appTimer_fDelta;
 extern float appTimer_fRealTimeDelta;
 
-uint32_t ImageSpaceModifierInstance_UpdateAge(ImageSpaceModifierInstance* self)
+void ImageSpaceModifierInstance_UpdateAge(ImageSpaceModifierInstance* self)
 {
     const uint32_t value1 = self->uiFlags;
     if (!((static_cast<uint8_t>((value1 >> 3)) & 1) == 0)) {
         const float value2 = appTimer_fRealTimeDelta;
         const float value3 = self->fAge;
         self->fAge = (value2 + value3);
-        return (value1 >> 3);
+        return;
     }
     const float value2 = appTimer_fDelta;
     const float value3 = self->fAge;
     self->fAge = (value2 + value3);
-    return (value1 >> 3);
 }
 
 // @f4 0x140396340  shared/tesforms/world/ImageSpaceModifierInstance.cpp:46
@@ -261,7 +260,7 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void* vf1(Object3*);
+    virtual void* DeleteThis(Object3*);
     int m_uiRefCount; // +0x8
 };
 
@@ -312,7 +311,7 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
             long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
             if (count0 == 0)
             {
-                result = value4->vf1(apArg2);
+                result = value4->DeleteThis(apArg2);
             }
         }
     }
@@ -1210,9 +1209,9 @@ struct ImageSpaceModifierInstanceRB {
     float x58;              // +0x58
 };
 
-int ImageSpaceModifierInstanceRB_PrintInfo(ImageSpaceModifierInstanceRB* info, char* apBuffer)
+void ImageSpaceModifierInstanceRB_PrintInfo(ImageSpaceModifierInstanceRB* info, char* apBuffer)
 {
-    return FormatTextBuffer(apBuffer, 0x800, "  RB  Rampup: %f  Start: %f  Rampdown: %f  DownStart: %f  Str: %f", info->x4c, info->x50, info->x54, info->x58, info->fStrength);
+    FormatTextBuffer(apBuffer, 0x800, "  RB  Rampup: %f  Start: %f  Rampdown: %f  DownStart: %f  Str: %f", info->x4c, info->x50, info->x54, info->x58, info->fStrength);
 }
 }   // namespace ns_ImageSpaceModifierInstanceRB_PrintInfo
 
@@ -1469,7 +1468,7 @@ uint64_t ImageSpaceModifierInstance_dtor(ImageSpaceModifierInstance* self)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1490,7 +1489,7 @@ RefCell42a* NiPointer_ImageSpaceModifierInstance_operator_assign(RefCell42a* sel
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

@@ -1,4 +1,6 @@
 // Functions of game/interface/menus/MultiActivateMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include <memory>
@@ -38,6 +40,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 // @f4 0x140b7a790  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1866,7 +1870,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct MultiActivateMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: MultiActivateMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *MultiActivateMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -2253,208 +2257,12 @@ void BSTEventSource_MultiActivateUseRolloverEvent::BSTEventSource_MultiActivateU
 }   // namespace ns_BSTEventSource_MultiActivateUseRolloverEvent_Notify
 
 // @f4 0x140b7dbc0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_RegisterSink {
-extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = (tailCount < removeCount) ? tailCount : removeCount;
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
-    void RegisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingRegistersA.Push(pSink);
-        }
-    } else {
-        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pSinksA.Push(pSink);
-        }
-    }
-
-    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
-    if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingUnregistersA.RemoveFast(unregIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_RegisterSink
+class CompanionMenuEnabled;
+template void BSTEventSource<BSTValueRequestEvent<CompanionMenuEnabled> >::RegisterSink(BSTEventSink<BSTValueRequestEvent<CompanionMenuEnabled>>*);
 
 // @f4 0x140b7dd70  bscore/bstevent.h:131
-namespace ns_BSTEventSource_RegisterSink_MultiActivateUseRolloverEvent {
-extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = (tailCount < removeCount) ? tailCount : removeCount;
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
-    void RegisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingRegistersA.Push(pSink);
-        }
-    } else {
-        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pSinksA.Push(pSink);
-        }
-    }
-
-    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
-    if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingUnregistersA.RemoveFast(unregIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_RegisterSink_MultiActivateUseRolloverEvent
+class MultiActivateUseRolloverEvent;
+template void BSTEventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent> >::RegisterSink(BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>*);
 
 // @f4 0x140b7df20  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_MultiActivateManager {
@@ -2607,222 +2415,12 @@ void BSTValueEventSource_MultiActivateUseRolloverEvent_SetValue(BSTValueEventSou
 }   // namespace ns_BSTValueEventSource_MultiActivateUseRolloverEvent_SetValue
 
 // @f4 0x140b7e0d0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_BSTValueRequestEvent_CompanionMenuEnabled(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTValueRequestEvent_CompanionMenuEnabled(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_BSTValueRequestEvent_CompanionMenuEnabled_UnregisterSink
+class CompanionMenuEnabled;
+template void BSTEventSource<BSTValueRequestEvent<CompanionMenuEnabled> >::UnregisterSink(BSTEventSink<BSTValueRequestEvent<CompanionMenuEnabled>>*);
 
 // @f4 0x140b7e270  bscore/bstevent.h:166
-namespace ns_BSTEventSource_UnregisterSink_MultiActivateUseRolloverEvent {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_BSTValueRequestEvent_MultiActivateUseRolloverEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    long count = static_cast<long>(lock.lockCount);
-    if (count - 1 == 0) {
-        lock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lock.lockCount, 0, count);
-    } else {
-        _InterlockedDecrement((long*)&lock.lockCount);
-    }
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_BSTValueRequestEvent_MultiActivateUseRolloverEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_UnregisterSink_MultiActivateUseRolloverEvent
+class MultiActivateUseRolloverEvent;
+template void BSTEventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent> >::UnregisterSink(BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>*);
 
 // @f4 0x140b7e410  game/interface/menus/MultiActivateMenu.h:92
 namespace ns_IMultiActivateUser_UpdatePickRef {
@@ -2835,24 +2433,8 @@ void IMultiActivateUser_UpdatePickRef(IMultiActivateUser* object)
 }   // namespace ns_IMultiActivateUser_UpdatePickRef
 
 // @f4 0x140b7e420  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_MultiActivateUseRolloverEvent {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_BSTEventSink_MultiActivateUseRolloverEvent__ptr {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_begin_MultiActivateUseRolloverEvent(BSTArray_BSTEventSink_MultiActivateUseRolloverEvent__ptr* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
-}   // namespace ns_BSTArray_begin_MultiActivateUseRolloverEvent
+class MultiActivateUseRolloverEvent;
+template BSTArrayIterator<BSTEventSink<MultiActivateUseRolloverEvent>*> BSTArray<BSTEventSink<MultiActivateUseRolloverEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140b7e440  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_MultiActivateMenu {
@@ -2927,19 +2509,8 @@ void* BSTArray_begin_BSTSmartPointer(BSTArray* self, void** dst)
 }   // namespace ns_BSTArray_begin_BSTSmartPointer
 
 // @f4 0x140b7e4c0  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_end_MultiActivateUseRolloverEvent(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+class MultiActivateUseRolloverEvent;
+template BSTArrayIterator<BSTEventSink<MultiActivateUseRolloverEvent>*> BSTArray<BSTEventSink<MultiActivateUseRolloverEvent>*, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140b7e4f0  bscore/BSTArray.inl:308
 // Resolves an element pointer from a small-array handle: writes the address

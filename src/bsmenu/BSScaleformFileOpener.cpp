@@ -25,6 +25,8 @@
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "types/BSSafeSleep.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x142114650  bsmenu/BSScaleformFileOpener.cpp:139
 extern "C" void* Scaleform_RefCountImplCore_vftable;
 extern "C" void* BSScaleformFileOpener_vftable;
@@ -294,7 +296,7 @@ struct REntryCache {
     uint32_t uiGrowThreshold;
     uint32_t uiTotalAllocated;
 
-    void LockRead(uint32_t& spins) {
+    void AcquireReadCtrl(uint32_t& spins) {
         int32_t cur = lock & 0x7FFFFFFF;
         VolInt expected(cur);
         VolInt desired(cur + 1);
@@ -365,7 +367,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
     struct { uint32_t n; } uiSpins = { 0 };
 
     do {
-        LockRead(uiSpins.n);
+        AcquireReadCtrl(uiSpins.n);
         Entry** ppresult = BSResource_REntryCache_Search_ScaleformFile(this, arID, &BSResource_REntryCache_deadbeef_ScaleformFile);
         if (ppresult) {
             Entry* pFound = *ppresult;
@@ -1463,11 +1465,11 @@ struct Object
     unsigned int UserFlags; // +0x28
 };
 
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
-void* BSResource_Entry_ctor_ScaleformFile(Object* apArg1)
+void* BSResource_Entry_ctor_ScaleformFile(Object* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     apArg1->pNext = 0;
     apArg1->Data = 0;
     apArg1->UserFlags = 0;
@@ -1732,11 +1734,11 @@ namespace BSResource
 
 // @f4 0x142116320  bsmenu/BSScaleformFileOpener.cpp:67
 namespace ns_ScaleformFile_DBTraits_ArgsType_ctor_char {
-void BSFixedString_ctor_char(void*);
+void BSFixedString_ctor_char(void*, const char*);
 
-void* ScaleformFile_DBTraits_ArgsType_ctor_char(void* apArg1)
+void* ScaleformFile_DBTraits_ArgsType_ctor_char(void* apArg1, const char* apRealPath)
 {
-    BSFixedString_ctor_char(apArg1);
+    BSFixedString_ctor_char(apArg1, apRealPath);
     return apArg1;
 }
 }   // namespace ns_ScaleformFile_DBTraits_ArgsType_ctor_char
@@ -2869,7 +2871,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -2895,7 +2897,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arID) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfExistImpl_ScaleformFile(this, arID);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -6281,7 +6283,7 @@ void BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<Scalef
 }   // namespace ns_BSResource_StreamerTraits_StreamRequest_SetPriority_ScaleformFile
 
 // @f4 0x14211a350  bsresource/bsresourcestreamer.h:133
-// src: REASONED 0x14211a350
+// src: PDB 1.10.155 name BSResource::StreamerTraits::RBTNodeAccess::SetRed; description (ours): 0x14211a350
 //
 // Sets or clears bit 0 of the 64-bit word at +0x28 according to the argument.
 // Nothing in the executable names the class or the flag, so both are named for
@@ -6290,14 +6292,14 @@ void BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<Scalef
 class FlagWord
 {
 public:
-	void SetFlag(bool abRed);
+	void SetRed(bool abRed);
 
 private:
 	unsigned char      m_reserved[0x28];
 	unsigned long long ParentAndBlack;        // +0x28
 };
 
-void FlagWord::SetFlag(bool abRed)
+void FlagWord::SetRed(bool abRed)
 {
 	if (abRed)
 		ParentAndBlack &= ~1ull;
@@ -6597,7 +6599,7 @@ void init_ScaleformFile_SWFExt()
 
 // @f4 0x142c01560
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ScaleformFile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData *,BSResource::EntryDBTra...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ScaleformFile()
 {
@@ -6606,7 +6608,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_ScaleformFile()
 
 // @f4 0x142c01570
 namespace ns_atexit_ScaleformFile_FileData_QEmptyFileData_instance {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScaleformFile::FileData::QEmptyFileData::instance'
 
 extern char instance_TextName_pData;
 void BSFixedString_dtor(void *object);

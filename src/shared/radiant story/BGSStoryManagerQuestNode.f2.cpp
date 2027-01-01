@@ -54,7 +54,7 @@ __forceinline BSTScatterTableEntry_TESQuest_ptr_float* KeyedValueFind(BGSStoryMa
     return found;
 }
 
-// src: reasoned name (a keyed value with a default; the real name is not known yet).
+// src: PDB 1.10.155 (name) (a keyed value with a default).
 // The value filed under the key; when there is none (or it is zero), the value filed under no key, else zero.
 float BGSStoryManagerQuestNode::GetQuestHoursUntilReset(const void* apQuest)
 {

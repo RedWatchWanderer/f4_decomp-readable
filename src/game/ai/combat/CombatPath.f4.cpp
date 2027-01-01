@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatPath in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -181,39 +182,6 @@ public:
     long m_uiRefCount;   // +0x08
 };
 
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer(T* apObject = 0) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class TESFile;
 class CombatController;
@@ -1877,52 +1845,7 @@ class Actor;
 
 // src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
 // references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
 
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
-            DeleteThis();
-    }
-};
-
-// src: PDB 1.10.155 (member, the constructor, the destructor, operator= and its parameter, the conversion and
-// operator->)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    // takes a reference to the new object before it lets go of the old one
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (member, IsBitwiseNull, SetBitwiseNull, QIndex, QAge): the index in the low bits, the age above it
 template <unsigned int IndexBits, unsigned int AgeBits>
@@ -1977,7 +1900,7 @@ public:
             unsigned int uiIndex = aHandle.QIndex();
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+            spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
             if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
             {
                 aHandle.SetBitwiseNull();
@@ -2006,15 +1929,6 @@ public:
     }
 };
 
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject
@@ -2823,62 +2737,11 @@ class BSPathingRequest;
 class NiPoint3;
 class CombatController;
 
-// src: PDB 1.10.155 (members, the constructors, the destructor, the assignment from a pointer, the conversion,
-// the dereference and getPtr)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    template <class U>
-    NiPointer(const NiPointer<U>& arPointer) : m_pObject(arPointer.m_pObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOldObject = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOldObject) pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T& operator*() const { return *m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
 // src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the low
 // ten bits of the count are the references, the bits from eleven up the object's handle entry; a private
 // stand-in because the shared header declares no QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (the class template: its member, IsBitwiseNull, SetBitwiseNull, QIndex and QAge); the
 // bodies as the game's own copies of the 21 / 5 instance have them
@@ -2962,7 +2825,7 @@ public:
     CombatHandlePtr(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > ahObject)
     {
         BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahObject, spObject);
-        pObject = spObject.getPtr();
+        pObject = spObject;
     }
 
     operator T*() const { return pObject; }
@@ -3452,35 +3315,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
-
 struct BSIntrusiveRefCounted
 {
     long uiRefCount;
@@ -3864,35 +3698,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
-
 struct BSIntrusiveRefCounted
 {
     long uiRefCount;
@@ -4265,7 +4070,7 @@ public:
 struct PathingStreamVT
 {
     void* slots[12];
-    void (*WriteRequest)(PathingStreamSaveGame* self, const BSTSmartPointer<PathingRequest>& arspRequest); // +0x60
+    void (*DoWritePathingRequest)(PathingStreamSaveGame* self, const BSTSmartPointer<PathingRequest>& arspRequest); // +0x60
 };
 
 class PathingRequestFlyOrbit : public PathingRequest {};
@@ -4282,7 +4087,7 @@ void CombatPathRequestOrbit::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 {
     {
         PathingStreamSaveGame kStream(apSaveGameBuffer);
-        (*(PathingStreamVT**)&kStream)->WriteRequest(&kStream, spRequest);
+        (*(PathingStreamVT**)&kStream)->DoWritePathingRequest(&kStream, spRequest);
     }
     apSaveGameBuffer->WriteDataImpl(fOrbitRadius);
 }
@@ -4360,7 +4165,7 @@ public:
 struct PathingStreamSaveGame {
   struct Methods {
     void *baseMethods[12];
-    void (*writeRequest)(PathingStreamSaveGame *, const NiPointer<PathingRequest> &);
+    void (*DoWritePathingRequest)(PathingStreamSaveGame *, const NiPointer<PathingRequest> &);
   } *methods;
   BGSSaveGameBuffer *apSaveGameBuffer;
 };
@@ -4387,7 +4192,7 @@ void CombatPathRequestLanding::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) con
   PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
   {
     NiPointer<PathingRequest> request(spRequest);
-    stream.methods->writeRequest(&stream, request);
+    stream.methods->DoWritePathingRequest(&stream, request);
   }
   PathingStreamSaveGame_dtor(&stream);
   {
@@ -4899,35 +4704,6 @@ public:
     }
 };
 
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* const& apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
 class TESForm
 {
 public:
@@ -5001,21 +4777,6 @@ public:
 
     NiPointer<T> spObject;  // member names are guesses
     T* pObject;
-};
-
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x, y, z;
 };
 
 extern const NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO (guess)
@@ -5108,13 +4869,6 @@ bool CombatPathDestinationRef::UpdateRef(CombatPath* apPath, TESObjectREFR& arRe
 // @f4 0x1411ddfb0  game/ai/combat/CombatPath.cpp:1596
 namespace ns_CombatPathDestinationRefs_Update {
 
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& arPt) : x(arPt.x), y(arPt.y), z(arPt.z) {}
-    NiPoint3& operator=(const NiPoint3& arPt) { x = arPt.x; y = arPt.y; z = arPt.z; return *this; }
-    float x, y, z;
-};
 class TESWorldSpace;
 class BGSWorldLocation
 {
@@ -5250,7 +5004,7 @@ struct CombatPathDestinationRefs {
     BSTArrayBase valueCount;
 };
 
-// src: reasoned name, reference-counted ownership interface.
+// src: PDB 1.10.155 (name), reference-counted ownership interface.
 struct NiRefObject {
     virtual void Reserved();
     virtual void DeleteThis();
@@ -6058,7 +5812,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -6082,7 +5836,7 @@ void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(RefPtr* destination)
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 
@@ -6141,7 +5895,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -6165,7 +5919,7 @@ void CombatPathRequest_CombatPathingRequestMultiGoal_LoadGame(RefPtr* destinatio
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 
@@ -6199,35 +5953,6 @@ public:
     long m_uiRefCount;
 };
 
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-private:
-    T* m_pObject;
-};
 
 struct BSIntrusiveRefCounted
 {

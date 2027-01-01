@@ -1,4 +1,5 @@
 // Functions of game/misc/RadioManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -16,60 +17,12 @@
 #include "shared/ScatterEntry.h"
 #include "shared/NoOpFunctor.h"
 #include "Setting.h"
+#include "BSTEventSource.inl"
+#include "BSTSet.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140cd52e0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
-{
-    SetEntry* result = 0;
-    if (table->freeCount) {
-        do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        --table->freeCount;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
-{
-    if (entries) {
-    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!phead->next) {
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-        --table->freeCount;
-        return true;
-    }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (phead == pcoll) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = phead->next;
-        phead->next = freeEntry;
-    } else {
-        while (pcoll->next != phead) {
-            pcoll = pcoll->next;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->next = freeEntry;
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+template bool BSTSet<float>::TableKernel::SetAt(BSTSet<float>::TableEntry*, unsigned int, BSTSet<float>::TableEntry*);
 
 // @f4 0x140cd5470  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager_6 {
@@ -346,29 +299,7 @@ bool BSTScatterTableKernel_SetAt_RadioManager_10(SetTable* table, SetEntry* entr
 }   // namespace ns_BSTScatterTableKernel_SetAt_RadioManager_10
 
 // @f4 0x140cd5b40  bscore/BSTScatterTable.h:1120
-namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-// src: PC_PDB_2019 0x140cd5b40
-
-extern "C" void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
-extern "C" int BSTScatterTableKernel_SetAtIfNotPresent_float(void* self, void* table, uint32_t crc, const float& key, const float& value, void* functor);
-extern "C" void BSTScatterTableBase_Rehash_float_BSTSetKeyValuePolicy(void* self);
-
-struct BSTScatterTableBase { uint8_t pad[0x20]; void* pTable; };
-
-bool SetAtIfNotPresent(BSTScatterTableBase* self, const float& aKey, const float& aValue)
-{
-    uint32_t crcRaw;
-    BSCRC32_GenerateCRC_2(crcRaw, *(const uint32_t*)&aKey, 0);
-    uint32_t crc = crcRaw;
-    NoOpFunctor functor;
-    int result = BSTScatterTableKernel_SetAtIfNotPresent_float(self, self->pTable, crc, aKey, aValue, &functor);
-    while (result == 0) {
-        BSTScatterTableBase_Rehash_float_BSTSetKeyValuePolicy(self);
-        result = BSTScatterTableKernel_SetAtIfNotPresent_float(self, self->pTable, crc, aKey, aValue, &functor);
-    }
-    return result == 1;
-}
-}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+template bool BSTSet<float>::TableBase::SetAtIfNotPresentImpl(const float&, const float&);
 
 // @f4 0x140cd5be0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_SceneChannel_BSTScatterTableHeapAllocator {
@@ -395,52 +326,10 @@ void BSTScatterTableBase_SetAtImpl_uint_SceneChannel_BSTScatterTableHeapAllocato
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_SceneChannel_BSTScatterTableHeapAllocator
 
 // @f4 0x140cd5c70  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_float_int_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_float_int_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_float_int(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_float_int_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_float_int_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_float_int(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_float_int_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<float, int>::TableBase::SetAtImpl(const float&, const int&);
 
 // @f4 0x140cd5d00  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_float_BSTSetKeyValuePolicy(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_float_BSTSetKeyValuePolicy(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+template bool BSTSet<float>::TableBase::SetAtImpl(const float&, const float&);
 
 // @f4 0x140cd5d90  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_6 {
@@ -565,310 +454,16 @@ void BSTScatterTableBase_SetAtImpl_RadioManager_10(HashMap* map, const uint32_t*
 }
 
 // @f4 0x140cd6340  bscore/bstevent.h:166
-namespace ns_BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_PipboyFrequencyDetectionEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_PipboyFrequencyDetectionEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_UnregisterSink
+namespace RadioManager { struct PipboyFrequencyDetectionEvent; }
+template void BSTEventSource<RadioManager::PipboyFrequencyDetectionEvent>::UnregisterSink(BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>*);
 
 // @f4 0x140cd64e0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_RadioManager_PipboyRadioTuningEvent_UnregisterSink {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_PipboyRadioTuningEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_PipboyRadioTuningEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_RadioManager_PipboyRadioTuningEvent_UnregisterSink
+namespace RadioManager { struct PipboyRadioTuningEvent; }
+template void BSTEventSource<RadioManager::PipboyRadioTuningEvent>::UnregisterSink(BSTEventSink<RadioManager::PipboyRadioTuningEvent>*);
 
 // @f4 0x140cd6680  bscore/bstevent.h:166
-namespace ns_BSTEventSource_UnregisterSink_RadioManager {
-extern "C" {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_PipboyTransmitterDetectionEvent(void* array, uint32_t index, uint32_t count);
-}
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = removeCount;
-        if (tailCount < moveCount) {
-            moveCount = tailCount;
-        }
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock              mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t                 cNotifying;
-
-    // BSTEventSource<T>::UnregisterSink instantiation; exact owner unverified
-    void UnregisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::UnregisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingUnregistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingUnregistersA.Push(pSink);
-        }
-    } else {
-        uint32_t sinkIdx = pSinksA.Find(pSink);
-        if (sinkIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-            BSTArray_RemoveFast_PipboyTransmitterDetectionEvent(&pSinksA, sinkIdx, 1);
-        }
-    }
-
-    uint32_t regIdx = pPendingRegistersA.Find(pSink);
-    if (regIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingRegistersA.RemoveFast(regIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_UnregisterSink_RadioManager
+namespace RadioManager { struct PipboyTransmitterDetectionEvent; }
+template void BSTEventSource<RadioManager::PipboyTransmitterDetectionEvent>::UnregisterSink(BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>*);
 
 // @f4 0x142a9b8c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager {
@@ -1031,7 +626,7 @@ void BSTArrayHeapAllocator_ctor(void *object);
 void BSTArrayBase_ctor(void *object);
 void atexit_atonexit(void *object);
 
-// src: reasoned name: initializes a group of global engine objects.
+// Original: dynamic initializer for '(anonymous namespace)::PipboyFrequencyDetectionEventSource'. src: reasoned name: initializes a group of global engine objects.
 void InitializeGlobalObjects() {
   PipboyFrequencyDetectionEventSource_mLock_uiLockCount = 0;
   (void)PipboyFrequencyDetectionEventSource;
@@ -1063,7 +658,7 @@ void BSTArrayHeapAllocator_ctor(void *object);
 void BSTArrayBase_ctor(void *object);
 void atexit_atonexit(void *object);
 
-// src: reasoned name: initializes a group of global engine objects.
+// Original: dynamic initializer for '(anonymous namespace)::PipboyRadioTuningEventSource'. src: reasoned name: initializes a group of global engine objects.
 void init_PipboyRadioTuningEventSource() {
   PipboyRadioTuningEventSource_mLock_uiLockCount = 0;
   (void)PipboyRadioTuningEventSource;
@@ -1708,7 +1303,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Rad
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RadioManager
 
 // @f4 0x142bd7a60
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RadioManager()
 {
@@ -1716,7 +1311,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_RadioManage
 
 // @f4 0x142bd7a70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RadioManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_RadioManager()
 {
@@ -1725,7 +1320,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Radio
 
 // @f4 0x142bd7a80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RadioManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RadioManager()
 {
@@ -1734,7 +1329,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_RadioManager
 
 // @f4 0x142bd7a90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RadioManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RadioManager()
 {
@@ -1743,7 +1338,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_RadioManager()
 
 // @f4 0x142bd7aa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RadioManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RadioManager()
 {
@@ -1752,7 +1347,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_RadioManager()
 
 // @f4 0x142bd7ab0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RadioManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RadioManager()
 {
@@ -1761,7 +1356,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_RadioManager()
 
 // @f4 0x142bd7ac0
 namespace ns_atexit_DiscoveredFreqs {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DiscoveredFreqs'
 
 extern char DiscoveredFreqs_at_8;
 void BSTScatterTableBase_dtor_float_BSTSetKeyValuePolicy(void *object);
@@ -1771,7 +1366,7 @@ void atexit_DiscoveredFreqs() { BSTScatterTableBase_dtor_float_BSTSetKeyValuePol
 
 // @f4 0x142bd7ad0
 namespace ns_atexit_PipboyFrequencyDetectionEventSource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PipboyFrequencyDetectionEventSource'
 
 extern char PipboyFrequencyDetectionEventSource;
 void BSTEventSource_RadioManager_PipboyFrequencyDetectionEvent_dtor(void *object);
@@ -1780,7 +1375,7 @@ void atexit_PipboyFrequencyDetectionEventSource() { BSTEventSource_RadioManager_
 }   // namespace ns_atexit_PipboyFrequencyDetectionEventSource
 
 // @f4 0x142bd7ae0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PipboyRadioTuningEventSource'
 
 extern char PipboyRadioTuningEventSource;
 void BSTEventSource_RadioManager_PipboyRadioTuningEvent_dtor(void *object);
@@ -1789,7 +1384,7 @@ void atexit_PipboyRadioTuningEventSource() { BSTEventSource_RadioManager_PipboyR
 
 // @f4 0x142bd7af0
 namespace ns_atexit_PipboyTransmitterDetectionEventSource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PipboyTransmitterDetectionEventSource'
 
 extern char PipboyTransmitterDetectionEventSource;
 void BSTEventSource_RadioManager_PipboyTransmitterDetectionEvent_dtor(void *object);
@@ -1799,7 +1394,7 @@ void atexit_PipboyTransmitterDetectionEventSource() { BSTEventSource_RadioManage
 
 // @f4 0x142bd7b00
 namespace ns_atexit_PlayerFreqsMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PlayerFreqsMap'
 
 extern char PlayerFreqsMap_at_8;
 void BSTScatterTableBase_dtor_float_int(void *object);
@@ -1809,7 +1404,7 @@ void atexit_PlayerFreqsMap() { BSTScatterTableBase_dtor_float_int(&PlayerFreqsMa
 
 // @f4 0x142bd7b10
 namespace ns_atexit_RangeInfoCache {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RangeInfoCache'
 
 extern char RangeInfoCache;
 void StaticObjectCache_RangeInfo_256_dtor(void *object);
@@ -1845,7 +1440,7 @@ void atexit_ReceiverDataCache()  // `dynamic atexit destructor for 'ReceiverData
 
 // @f4 0x142bd7b70
 namespace ns_atexit_ReceiverMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ReceiverMap'
 
 extern char ReceiverMap_at_8;
 void BSTScatterTableBase_dtor_ReceiverData(void *object);
@@ -1875,7 +1470,7 @@ void atexit_RepeaterDataCache()
 
 // @f4 0x142bd7bc0
 namespace ns_atexit_RepeaterMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RepeaterMap'
 
 extern char RepeaterMap_at_8;
 void BSTScatterTableBase_dtor_RepeaterData(void *object);
@@ -1885,7 +1480,7 @@ void atexit_RepeaterMap() { BSTScatterTableBase_dtor_RepeaterData(&RepeaterMap_a
 
 // @f4 0x142bd7bd0
 namespace ns_atexit_SceneChannelCache {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::SceneChannelCache'
 
 extern char SceneChannelCache;
 void StaticObjectCache_SceneChannel_32_dtor(void *object);
@@ -1895,7 +1490,7 @@ void atexit_SceneChannelCache() { StaticObjectCache_SceneChannel_32_dtor(&SceneC
 
 // @f4 0x142bd7be0
 namespace ns_atexit_TheInitialLoadListener {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TheInitialLoadListener'
 
 extern char BSTEventSink_MainStatus_StageEvent_vftable;
 extern void* TheInitialLoadListener;
@@ -1907,7 +1502,7 @@ void atexit_TheInitialLoadListener()
 }   // namespace ns_atexit_TheInitialLoadListener
 
 // @f4 0x142bd7bf0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TheLoadGameListener'
 
 extern char BSTEventSink_TESLoadGameEvent_vftable;
 extern void* TheLoadGameListener;
@@ -1919,7 +1514,7 @@ void atexit_TheLoadGameListener()
 
 // @f4 0x142bd7c00
 namespace ns_atexit_ThePlayerCellListener {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ThePlayerCellListener'
 
 extern char BSTEventSink_BGSActorCellEvent_vftable;
 extern void* ThePlayerCellListener;
@@ -1932,7 +1527,7 @@ void atexit_ThePlayerCellListener()
 
 // @f4 0x142bd7c10
 namespace ns_atexit_TheWorkshopListener {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TheWorkshopListener'
 
 extern char BSTEventSink_Workshop_ItemDestroyedEvent_vftable;
 extern void* TheWorkshopListener;
@@ -1965,7 +1560,7 @@ void atexit_TransmitterDataCache()
 
 // @f4 0x142bd7c60
 namespace ns_atexit_TransmitterMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::TransmitterMap'
 
 extern char TransmitterMap_at_8;
 void BSTScatterTableBase_dtor_TransmitterData(void *object);

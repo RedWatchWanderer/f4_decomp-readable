@@ -1115,7 +1115,7 @@ void ReleaseGraphNodeChildren(GraphNode* node);
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the node's children, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::Render::FilterSet::scalar deleting destructor. src: reasoned name (releases the node's children, then frees it from the global heap when flag bit 0 is set)
 void* GraphNode_Destroy(GraphNode* object, unsigned int flags)
 {
     ReleaseGraphNodeChildren(object);

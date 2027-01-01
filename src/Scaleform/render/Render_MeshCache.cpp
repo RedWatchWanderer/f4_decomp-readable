@@ -100,6 +100,7 @@ void Scaleform_HashSetBase::Scaleform_HashSetBase_RemoveAlt_MeshCacheItem(MeshCa
 }   // namespace ns_Scaleform_HashSetBase_RemoveAlt_MeshCacheItem
 
 // @f4 0x14243bd40  Scaleform/kernel/sf_hash.h:741
+// src: PDB 1.10.155 name Scaleform::HashSetBase::add.
 // src: PC_PDB_2019 0x14243bd40
 
 extern void Scaleform_HashSetBase_setRawCapacity_MeshCacheItem(void* self, void* out, unsigned long long newCap);
@@ -120,7 +121,7 @@ struct Hash {
     Table* pTable;
 };
 
-void LocalFn(Hash* self, void* out, unsigned long long* val, unsigned long long hash) {
+void Scaleform_HashSetBase_MeshCacheItem_ptr_HashFunctor_add_MeshCacheItem_ptr(Hash* self, void* out, unsigned long long* val, unsigned long long hash) {
     Table* t = self->pTable;
     if (!t) {
         Scaleform_HashSetBase_setRawCapacity_MeshCacheItem(self, out, 8);
@@ -799,7 +800,7 @@ void* Scaleform_Render_MeshCacheItem_MeshBaseContent_operator_index_Array::Scale
 }
 
 // @f4 0x14243c440  Scaleform/render/Render_MeshCache.h:199
-struct Record
+struct MeshCacheItem
 {
     int unk00;
     int unk04;
@@ -815,7 +816,7 @@ struct Record
     int unk2c;
     int HashKey;
 };
-int Scaleform_Render_MeshCacheItem_HashFunctor_operator_call(const void* context, const Record* record)
+int Scaleform_Render_MeshCacheItem_HashFunctor_operator_call(const void* context, const MeshCacheItem* record)
 {
     return record->HashKey;
 }
@@ -2165,6 +2166,7 @@ void Scaleform::Render::MeshCacheListSet::EvictAll()
 }   // namespace ns_Scaleform_Render_MeshCacheListSet_EvictAll
 
 // @f4 0x14243d220  Scaleform/render/Render_MeshCache.cpp:228
+// src: PDB 1.10.155 name Scaleform::Render::MeshCacheListSet::EvictLRU.
 // Drains a circular queue: while the queue (sentinel node) is not empty, the handler processes its first node
 // (virtual slot 8; it unlinks what it handles) and the loop stops with true once the handler's result reaches the
 // limit. Returns false when the queue empties first. Real names unknown.
@@ -2191,12 +2193,12 @@ public:
 
 struct Drainer
 {
-    bool Drain(QueueNode* queue, void* context, size_t limit);
+    bool EvictLRU(QueueNode* queue, void* context, size_t limit);
 
     Handler* pCache;   // 00
 };
 
-bool Drainer::Drain(QueueNode* queue, void* context, size_t limit)
+bool Drainer::EvictLRU(QueueNode* queue, void* context, size_t limit)
 {
     while (queue->next != queue) {
         if (pCache->Evict(queue->next, context, 0) >= limit)
@@ -2791,7 +2793,7 @@ extern "C" void Scaleform_Render_MeshStagingBuffer_Reset(void* self);
 struct MemoryHeapVtable
 {
     void* slots[10];
-    unsigned char* (*Alloc_2)(void* self, unsigned __int64 size, int flags);
+    unsigned char* (*Alloc)(void* self, unsigned __int64 size, int flags);
 };
 
 struct MemoryHeap
@@ -2813,7 +2815,7 @@ bool MeshStagingBuffer::Initialize(MemoryHeap* pheap, unsigned __int64 size)
     if (pBuffer != nullptr && size != BufferSize)
         Scaleform_Render_MeshStagingBuffer_Reset(this);
 
-    unsigned char* buffer = pheap->vtable->Alloc_2(pheap, size, 0);
+    unsigned char* buffer = pheap->vtable->Alloc(pheap, size, 0);
     pBuffer = buffer;
     if (buffer == nullptr)
         return false;
@@ -3996,7 +3998,7 @@ void TargetHashSet::setRawCapacity(void* pheapAddr, uint64_t newSize)
 // @f4 0x142b37f20  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

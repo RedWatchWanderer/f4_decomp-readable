@@ -4,7 +4,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141de1850  Havok/behavior/behavior/classes/reflections/hkbDelayedModifierReflection.cpp:119
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbDelayedModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -16,7 +16,7 @@ void finishLoadedObjecthkbDelayedModifier(void* apThis)
 
 // @f4 0x141de1870  Havok/behavior/behavior/classes/reflections/hkbDelayedModifierReflection.cpp:125
 namespace ns_cleanupLoadedObjecthkbDelayedModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbDelayedModifier;
 

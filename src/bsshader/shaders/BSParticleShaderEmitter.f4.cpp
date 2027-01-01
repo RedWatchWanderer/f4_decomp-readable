@@ -11,22 +11,6 @@
 // @f4 0x14284b650  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_BSParticleShaderGeometryEmitter {
 
-template<class T>
-struct NiPointer {
-    T* m_pObject;
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject) {
-        T* object = other.m_pObject;
-        if (object)
-            object->IncRefCount();
-        m_pObject = object;
-    }
-    ~NiPointer() {
-        T* object = m_pObject;
-        if (object)
-            object->DecRefCount();
-    }
-};
-
 class BSFlattenedBoneRef {
 public:
     NiPointer<NiAVObject> spBaseObj;
@@ -34,8 +18,8 @@ public:
     BSFlattenedBoneRef(const BSFlattenedBoneRef& other)
         : spBaseObj(other.spBaseObj), iBone(other.iBone)
     {
-        if (spBaseObj.m_pObject)
-            spBaseObj.m_pObject->IncRefCount();
+        if (spBaseObj)
+            spBaseObj->IncRefCount();
     }
 };
 

@@ -1,5 +1,7 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
+#include "BSFixedString.h"
 
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void*, int manualReset, int initiallySignaled, const char*);
 
@@ -14,12 +16,6 @@ class BSSocketServer {
 public:
     BSSocketServer() throw();
     unsigned char state[0x18];
-};
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    const char* pData;
 };
 
 extern BSFixedString DefaultVersionStringC;     // DefaultVersionString

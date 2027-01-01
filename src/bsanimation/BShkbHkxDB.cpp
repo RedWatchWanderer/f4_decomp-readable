@@ -1,4 +1,5 @@
 // Functions of bsanimation/BShkbHkxDB in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string>
 #include <vector>
@@ -43,6 +44,9 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BShkbHkxDB_DBTraits_ArgsType.h"
 #include "layout/BShkbHkxDB_ProjectDBData.h"
+#include "BSTScatterTable.h"
+
+namespace BSResource { struct ID; }
 
 // @f4 0x1414a5c00  bsanimation/BShkbHkxDB.cpp:74
 struct BShkbGlobalTransitionData {
@@ -153,7 +157,7 @@ namespace ns_BShkbHkxDBUtils_IsHkxDerivativeDBData {
 // The table's second slot resolves the stored value.  src: reasoned name
 struct ResolverVTable {
     void* unknown00;
-    void* (*Resolve)(void* self);  // 0x08
+    void* (*GetDBDataTypeImpl)(void* self);  // 0x08
 };
 
 // The object that resolves a value.  src: reasoned name
@@ -171,7 +175,7 @@ extern "C" void* ProjecthkxDBDataName;
 // src: reasoned name
 bool Resolver_IsAccepted(BSAnimationDBData* arDBData)
 {
-    void* rdataType = arDBData->vtable->Resolve(arDBData);
+    void* rdataType = arDBData->vtable->GetDBDataTypeImpl(arDBData);
     return *(void**)rdataType == hkxDBDataName
         || *(void**)rdataType == ProjecthkxDBDataName;
 }
@@ -2017,67 +2021,8 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator
 }
 
 // @f4 0x1414a8520  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_hkbStateMachine {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-// Returns memory to the game heap, setting the heap up first if needed.
-inline void GameHeapFree(void* memory)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
-}
-
-// Scatter table on the game heap (BSTHashMap layout).
-struct HeapHashMap
-{
-    uint32_t unk00;
-    uint32_t capacity;   // 0x04
-    uint32_t freeCount;  // 0x08
-    uint32_t freeIndex;  // 0x0c
-    void* sentinel;      // 0x10
-    uint64_t allocator;  // 0x18
-    MapEntry* entries;   // 0x20
-
-    void BSTScatterTableBase_KillTable_hkbStateMachine(void (*destroy)(uint64_t* key, uint64_t* value), bool releaseStorage);
-};
-
-// Destroys every used slot with the given routine and empties the table, freeing the slot storage when asked to.
-void HeapHashMap::BSTScatterTableBase_KillTable_hkbStateMachine(void (*aFunctor)(uint64_t* key, uint64_t* value), bool abFreeMemory)
-{
-    if (entries)
-    {
-        MapEntry* pentry = entries;
-        for (uint32_t uisize = capacity; uisize-- != 0;)
-        {
-            if (pentry->next)
-            {
-                aFunctor(&pentry->key, &pentry->value);
-                pentry->next = 0;
-            }
-            ++pentry;
-        }
-        if (abFreeMemory)
-        {
-            GameHeapFree(entries);
-            capacity = 0;
-            entries = 0;
-        }
-    }
-    else
-    {
-        capacity = 0;
-    }
-    freeCount = capacity;
-    freeIndex = capacity;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_hkbStateMachine
+class hkbStateMachine;
+template void BSTDefaultScatterTable<unsigned short, hkbStateMachine*>::TableBase::KillTable(void (&)(const unsigned short&, hkbStateMachine* const&), bool);
 
 // @f4 0x1414a85e0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_int {
@@ -2403,6 +2348,7 @@ bool ScatterTablea8b60::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixe
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB
 
 // @f4 0x1414a8cd0  bscore/BSTScatterTable.h:1058
+// src: PDB 1.10.155 name BSTScatterTableBase::SetAtImpl.
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -2415,8 +2361,7 @@ struct EntryOwner
     void* pTable;
 };
 
-// src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_BSAnimationDBData_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
     unsigned int index;
@@ -2750,7 +2695,7 @@ void* BSTSmallArray_LoadedBehavior_1_ctor(void* apArg1)
 
 // @f4 0x1414a9440  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BSAnimationDBData {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -2760,9 +2705,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BSAnimationDBData(void* apArg1)
+void* BSResource_Entry_ctor_BSAnimationDBData(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -3100,9 +3045,6 @@ void* BSResource_Streamer_ctor_BSAnimationDBData(BSResource_Streamer* apArg1)
 namespace ns_BShkbHkxDB_DBTraits_ArgsType_ctor {
 // Reference-counted pointer member: its assignment operator keeps the count in
 // the header ahead of the pointee.
-struct BSFixedString {
-    void* pData;
-};
 
 // Assigns the reference-counted pointer member at offset 8 from another object.
 void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString* rhs);
@@ -3447,56 +3389,8 @@ void BSTObjectArena_dtor_BSAnimationDBData(BSTObjectArena* queue)
 }   // namespace ns_BSTObjectArena_dtor_BSAnimationDBData
 
 // @f4 0x1414a9fa0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_hkbStateMachine {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_hkbStateMachine(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_hkbStateMachine(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_hkbStateMachine(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_hkbStateMachine
+class hkbStateMachine;
+template BSTDefaultScatterTable<unsigned short, hkbStateMachine*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1414aa060  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSFixedString_int {
@@ -4030,7 +3924,7 @@ void hkbBehaviorGraph_GlobalTransitionData_operator_delete(GameObject* p, uint64
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbBehaviorGraph_GlobalTransitionData_operator_delete
 
@@ -4975,16 +4869,8 @@ void Object::BSTSingletonSDMOpStaticBuffer_Destroy_BSResource()
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_BSResource
 
 // @f4 0x1414ac240  bscore/BSTScatterTable.h:211
-struct Self {
-    void* f0;
-    void* Value;
-    void* pNext;
-};
-
-void BSTScatterTableKernel_DestructEntry_ushort(Self* apEntry)
-{
-    apEntry->pNext = nullptr;
-}
+class hkbStateMachine;
+template void BSTDefaultScatterTable<unsigned short, hkbStateMachine*>::TableKernel::DestructEntry(BSTDefaultScatterTable<unsigned short, hkbStateMachine*>::TableEntry*);
 
 // @f4 0x1414ac250  bscore/BSTScatterTable.h:211
 namespace ns_BSTScatterTableKernel_DestructEntry_int {
@@ -5321,11 +5207,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BSAnimationDBData(void*);
+void BSTScatterTableBase_GetAtImpl_BSAnimationDBData(void*, const BSFixedString&, const IBSTCreator<BSAnimationDBData>*&);
 
-void BSTHashMapBase_GetAt_BSAnimationDBData(Object* apArg1)
+void BSTHashMapBase_GetAt_BSAnimationDBData(Object* apArg1, const BSFixedString& aKey, const IBSTCreator<BSAnimationDBData>*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BSAnimationDBData(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSAnimationDBData(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSAnimationDBData
 
@@ -5607,18 +5493,14 @@ void BSResource_EntryDBBShkbHkxDB_DBTraitsSDMBase::KillSDM()
 }
 
 // @f4 0x1414ac940  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_hkbStateMachine {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_hkbStateMachine()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_hkbStateMachine
+class hkbStateMachine;
+template void BSTDefaultScatterTable<unsigned short, hkbStateMachine*>::TableKernel::NoOpFunctor(const unsigned short&, hkbStateMachine* const&);
 
 // @f4 0x1414ac950  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_int()
 {
 }
+template void BSTDefaultScatterTable<BSFixedString, int>::TableKernel::NoOpFunctor(const BSFixedString&, const int&);
 
 // @f4 0x1414ac960  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSAnimationDBData {
@@ -6363,7 +6245,7 @@ extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData;
 extern StreamRequest* BSTIntrusiveRBTree_Search_BSAnimationDBData(StreamRequest*, const StreamRequestKey&);
 extern void BSTIntrusiveRBTree_Remove_BSAnimationDBData(StreamRequest*);
 extern void BSTIntrusiveRBTree_Insert_BSAnimationDBData(StreamRequest**, StreamRequest*, StreamRequest**);
-extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationDBData(IncomingQueue*);
+extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next(IncomingQueue*);
 extern void BSResource_Streamer_ReleaseRequestList_BSAnimationDBData(Streamer*, StreamRequest**);
 
 struct Streamer {
@@ -6451,7 +6333,7 @@ void BSResource_Streamer_Reschedule_BSAnimationDBData(Streamer* queue, unsigned 
             queue->insert(node);
             node = next;
         }
-        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BSAnimationDBData(&queue->Queue_Queued)) {
+        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next(&queue->Queue_Queued)) {
             _mm_mfence();
             if (entry->active()) {
                 unsigned priority = entry->priority();

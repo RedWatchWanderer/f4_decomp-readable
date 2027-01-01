@@ -1765,7 +1765,7 @@ void atexit_BSFaceGenMorphData_Morphs()
 
 // @f4 0x142bb74d0
 namespace ns_atexit_BSFaceGenBaseMorphExtraData_sTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSFaceGenBaseMorphExtraData::sTag'
 
 extern char BSFaceGenBaseMorphExtraData_sTag;
 void BSFixedString_dtor(void *object);

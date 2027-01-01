@@ -28,9 +28,9 @@
 #include "types/TESObjectCELL.h"
 #include "types/TESFullName.h"
 #include "types/PositionPlayerEvent.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/GridCell.h"
 #include "enums/BSContainer.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140ed0030  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_2dc2248e {
@@ -635,6 +635,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_be787e3e(EffectTargetMap* apTable) /
 
 // @f4 0x140ed0730  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_CheckForQuestTargetsUpdateFunctor {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 class TESQuest : public TESForm {};
 
 
@@ -1115,7 +1116,7 @@ struct NiPointer_Projectile
     Projectile* m_pObject;
 };
 
-bool ResolveHandle(const uint32_t* handle, NiPointer_Projectile& out);
+bool BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(const uint32_t* handle, NiPointer_Projectile& out);
 
 class FindReplacementSlotFunctor
 {
@@ -1124,7 +1125,7 @@ public:
     {
         NiPointer_Projectile sprune;
         sprune.m_pObject = 0;
-        ResolveHandle(&arhRune, sprune);
+        BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(&arhRune, sprune);
         if (!sprune.m_pObject)
         {
             uiReplacementIndex = auiArrayIndex;
@@ -1172,42 +1173,5 @@ template void PlayerCharacter::ForEachRune<FindReplacementSlotFunctor>(FindRepla
 }   // namespace ns_PlayerCharacter_ForEachRune_FindReplacementSlotFunctor
 
 // @f4 0x140ed0fb0  bscore/BSTScatterTable.h:342
-// Hash lookup: walks one bucket chain of 24-byte entries and hands back the
-// value of the entry whose key matches.
-// src: reasoned name (hash bucket lookup)
-
-struct HashEntry {
-    void* Key;        // 0x00
-    void* Value;      // 0x08
-    HashEntry* pNext;  // 0x10
-};
-
-struct HashTable {
-    uint32_t unk00;       // 0x00
-    uint32_t uiSize; // 0x04
-    uint32_t uiFree;       // 0x08
-    uint32_t uiLastFree;       // 0x0c
-    HashEntry* end;       // 0x10
-};
-
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_QuestTargetArray_PlayerCharacter(HashTable* table, HashEntry* buckets, uint32_t hash, void** key, void** out)
-{
-    HashEntry* found = 0;
-    if (buckets != 0) {
-        HashEntry* entry = &buckets[(table->uiSize - 1) & hash];
-        if (entry != 0 && entry->pNext != 0) {
-            void* wanted = *key;
-            do {
-                if (entry->Key == wanted) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry != 0 && entry != table->end);
-        }
-    }
-    bool ok = found != 0;
-    if (ok)
-        *out = found->Value;
-    return ok;
-}
+class QuestTargetArray;
+template bool BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableKernel::GetAt(const BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableEntry*, unsigned int, TESQuest* const&, QuestTargetArray*&) const;

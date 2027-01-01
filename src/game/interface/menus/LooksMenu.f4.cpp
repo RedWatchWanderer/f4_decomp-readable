@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/LooksMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSTArray.h"
@@ -203,7 +204,7 @@ struct RefrVirtuals {
     void* slots000[0x74];
     void (*Slot74)(Actor*, int, bool);                 // +0x3a0
     void* slots3a8[0x35];
-    void (*SlotAA)(TESObjectREFR*, void*);             // +0x550
+    void (*SetObjectReference)(TESObjectREFR*, void*);             // +0x550
 };
 // GetGraphVariableImpl(const BSFixedString&, float&) is private in the kit class: called through a view of its slot.
 struct AnimGraphVirtuals {
@@ -212,7 +213,7 @@ struct AnimGraphVirtuals {
 };
 struct KeyboardVirtuals {
     void* slots00[7];
-    void (*Slot07)(BSKeyboardDevice*, float, float, bool);   // +0x38
+    void (*SetDirectionRepeatRates)(BSKeyboardDevice*, float, float, bool);   // +0x38
 };
 class BSKeyboardDevice {
 public:
@@ -453,7 +454,7 @@ LooksMenu::LooksMenu(const UIMessage&)
     BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 0x20, false, UserEvents::SENDER_MENU);
     BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, spInputLayer->uiLayerID, 0x20, false, UserEvents::SENDER_MENU);
     BSKeyboardDevice* pKeyboard = BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager);
-    pKeyboard->pVirtuals->Slot07(pKeyboard, fLooksMenuDirectionRepeatRateShort_uValue_str, fLooksMenuDirectionRepeatRateLong_uValue_str, true);
+    pKeyboard->pVirtuals->SetDirectionRepeatRates(pKeyboard, fLooksMenuDirectionRepeatRateShort_uValue_str, fLooksMenuDirectionRepeatRateLong_uValue_str, true);
     BSTEventSource_ChargenCharacterUpdateEvent_RegisterSink(LooksMenuUtils_pChargenUtils[0], static_cast<BSTEventSink<ChargenCharacterUpdateEvent>*>(this));
     if (LooksMenuUtils_pChargenUtils[1])
         BSTEventSource_ChargenCharacterUpdateEvent_RegisterSink(LooksMenuUtils_pChargenUtils[1], static_cast<BSTEventSink<ChargenCharacterUpdateEvent>*>(this));
@@ -468,10 +469,10 @@ LooksMenu::LooksMenu(const UIMessage&)
 
     spLookTarget = NewReference();
     TESForm_SetTemporary(spLookTarget);
-    Virtuals(spLookTarget)->SlotAA(spLookTarget, pXMarker);
+    Virtuals(spLookTarget)->SetObjectReference(spLookTarget, pXMarker);
     spMirrorTarget = NewReference();
     TESForm_SetTemporary(spMirrorTarget);
-    Virtuals(spMirrorTarget)->SlotAA(spMirrorTarget, pXMarker);
+    Virtuals(spMirrorTarget)->SetObjectReference(spMirrorTarget, pXMarker);
 
     if (LooksMenuUtils_pChargenUtils[0] && LooksMenuUtils_pChargenUtils[0]->GetActor()->pCurrentProcess) {
         IAnimationGraphManagerHolder* pHolder = AnimGraphHolder(LooksMenuUtils_pChargenUtils[0]->GetActor());
@@ -1263,12 +1264,6 @@ namespace ns_LooksMenu_AdvanceMovie {
 namespace BSStringPool {
 class Entry;
 }
-class BSFixedString {
-public:
-    BSFixedString(const char *apString);
-    ~BSFixedString();
-    BSStringPool::Entry *pData;
-};
 
 
 namespace BSGraphics {
@@ -2075,15 +2070,6 @@ enum Axis : int;
 struct Group;
 }
 
-class BSFixedString {
-public:
-    explicit BSFixedString(const char* apStr);
-    BSFixedString(const BSFixedString& arRhs);
-    ~BSFixedString();
-
-    void* pData;
-};
-
 void* AllocateDefaultAlignedBytes(size_t aSize);
 
 namespace Scaleform {
@@ -2378,7 +2364,7 @@ public:
     virtual void vfunc18();
     virtual bool GetAnimationVariableFloat(const BSFixedString& arVariable, float& arOut) const;
     virtual bool GetAnimationVariableInt(const BSFixedString& arVariable, int32_t& arOut) const;
-    virtual bool GetAnimationVariableBool(const BSFixedString& arVariable, bool& arOut) const;
+    virtual bool GetGraphVariableImpl(const BSFixedString& arVariable, bool& arOut) const;
 
     bool SetGraphVariable(const BSFixedString& arVariable, float afValue);
 };
@@ -2567,12 +2553,6 @@ public:
     void QueueLooksMenuPick();
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
 class BSGFxShaderFXTarget;
 class LooksMenu : public GameMenuBase, public BSTEventSink<ChargenCharacterUpdateEvent> {
 public:
@@ -2675,7 +2655,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
     switch (funcID) {
     case 0: {
         bool bdoNotInterrupt = false;
-        pPlayer->AnimGraphHolder.GetAnimationVariableBool(DoNotInterruptSC, bdoNotInterrupt);
+        pPlayer->AnimGraphHolder.GetGraphVariableImpl(DoNotInterruptSC, bdoNotInterrupt);
         if (!bpendingface && !bdoNotInterrupt) {
             void* pMem = AllocateDefaultAlignedBytes(sizeof(LooksMenuUtils::ExitConfirmCallback));
             LooksMenuUtils::ExitConfirmCallback* pCallback = pMem ? new (pMem) LooksMenuUtils::ExitConfirmCallback() : nullptr;
@@ -2689,7 +2669,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
     case 1: {
         if (LooksMenuUtils_pChargenUtils[0] != nullptr && LooksMenuUtils_pChargenUtils[1] != nullptr) {
             bool bdoNotInterrupt = false;
-            pPlayer->AnimGraphHolder.GetAnimationVariableBool(DoNotInterruptSC, bdoNotInterrupt);
+            pPlayer->AnimGraphHolder.GetGraphVariableImpl(DoNotInterruptSC, bdoNotInterrupt);
             LooksMenuUtils_HeadTrackYaw = 0.0f;
             LooksMenuUtils_HeadTrackPitch = 0.0f;
             UpdateLookTarget();
@@ -2711,11 +2691,11 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
                 MenuObj.SetMember("isFemale", Scaleform::GFx::Value(LooksMenu_uiSelectedCharacter == 1));
                 uint32_t presetCount = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->pCharacterPresetsA ? LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->pCharacterPresetsA->size : 0;
                 MenuObj.SetMember("characterPresetCount", Scaleform::GFx::Value(presetCount));
-                if (spLookTarget.m_pObject != nullptr && LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter] != nullptr && LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().pCurrentProcess != nullptr) {
-                    LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().pCurrentProcess->SetProcedureHeadTrackTarget(&LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor(), spLookTarget.m_pObject);
+                if (spLookTarget != nullptr && LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter] != nullptr && LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().pCurrentProcess != nullptr) {
+                    LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().pCurrentProcess->SetProcedureHeadTrackTarget(&LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor(), spLookTarget);
                 }
                 if (LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor().pCurrentProcess != nullptr) {
-                    LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor().pCurrentProcess->SetProcedureHeadTrackTarget(&LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor(), spMirrorTarget.m_pObject);
+                    LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor().pCurrentProcess->SetProcedureHeadTrackTarget(&LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor(), spMirrorTarget);
                 }
                 Scaleform::GFx::Value dirty;
                 MenuObj.GetMember("dirty", &dirty);
@@ -2875,7 +2855,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
         UpdateLookTarget();
         LooksMenuUtils_pTarget1->AsActor()->AnimGraphHolder.SetGraphVariable(BodyCameraRotationSC, 0.5f);
         bool bdontInterrupt = false;
-        pPlayer->AnimGraphHolder.GetAnimationVariableBool(DoNotInterruptSC, bdontInterrupt);
+        pPlayer->AnimGraphHolder.GetGraphVariableImpl(DoNotInterruptSC, bdontInterrupt);
         TESIdleForm* pIdle = nullptr;
         if (!bdontInterrupt && pPlayer->pCurrentProcess != nullptr) {
             switch (LooksMenuUtils_EditMode) {
@@ -2907,7 +2887,7 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
             QueueHeadtracking = true;
         }
         bool bdontInterrupt = false;
-        pPlayer->AnimGraphHolder.GetAnimationVariableBool(DoNotInterruptSC, bdontInterrupt);
+        pPlayer->AnimGraphHolder.GetGraphVariableImpl(DoNotInterruptSC, bdontInterrupt);
         TESIdleForm* pIdle = nullptr;
         if (!bdontInterrupt && pPlayer->pCurrentProcess != nullptr) {
             switch (LooksMenuUtils_EditMode) {

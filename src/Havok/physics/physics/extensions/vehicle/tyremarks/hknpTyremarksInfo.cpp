@@ -247,7 +247,7 @@ void hknpTyremarksInfo::getWheelTyremarksStrips(const hknpVehicleInstance* vehic
 
 // @f4 0x141f94e10  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.h:58
 namespace ns_hknpTyremarksWheel_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -276,41 +276,7 @@ void hknpTyremarksWheel_operator_new(unsigned long long nbytes)
 }   // namespace ns_hknpTyremarksWheel_operator_new
 
 // @f4 0x141f94ec0  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_hknpTyremarkPoint_pushBack {
-// addr: 0x1418a6030
-// src: reasoned from the exported symbol name and instruction flow
-
-
-struct hkArrayUtilBase {};
-
-struct hknpTyremarkPoint
-{
-    __m128 m_pointLeft;
-    __m128 m_pointRight;
-};
-
-struct hkArrayBase_hknpTyremarkPoint
-{
-    hknpTyremarkPoint* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayBase_hknpTyremarkPoint_pushBack(hkArrayBase_hknpTyremarkPoint* array, hkMemoryAllocator& alloc, const hknpTyremarkPoint* t)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(alloc, array, 0x20);
-
-    hknpTyremarkPoint* slot = array->m_data + array->m_size;
-    if (slot != 0)
-    {
-        slot->m_pointLeft = t->m_pointLeft;
-        slot->m_pointRight = t->m_pointRight;
-    }
-
-    ++array->m_size;
-}
-}   // namespace ns_hkArrayBase_hknpTyremarkPoint_pushBack
+template void hkArrayBase<hknpTyremarkPoint>::_pushBack(hkMemoryAllocator&, const hknpTyremarkPoint&);
 
 // @f4 0x141f94f20  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable
@@ -341,31 +307,7 @@ HashSlot* hkArrayBase_hknpTyremarksWheel_reserve(HashTable* table, HashSlot* slo
 }
 
 // @f4 0x141f94f70  Havok/common/base/container/array/hkarray.inl:310
-namespace ns_hkArrayBase_hknpTyremarksWheel_setSize {
-struct Elem {
-    uint8_t unk00[8];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141f94f70
-template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
-}   // namespace ns_hkArrayBase_hknpTyremarksWheel_setSize
+template void hkArrayBase<hknpTyremarksWheel*>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141f94fd0  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.inl:15
 #pragma push_macro("g_vectorfConstants")
@@ -426,70 +368,7 @@ void* hknpVehicleInstance_getChassisTransform(Object* apArg1)
 }
 
 // @f4 0x141f950c0  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_pushBack {
-// addr: 0x1418a60a0
-// src: reasoned from Havok hkArray pushBack of a 32-byte element
-
-struct hknpTyremarkPoint
-{
-    __m128 m_pointLeft;
-    __m128 m_pointRight;
-};
-
-struct hkArray_hknpTyremarkPoint
-{
-    hknpTyremarkPoint* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern uint8_t hkContainerHeapAllocator_s_alloc[];
-void hkArrayUtil_reserveMore(void*, void*, int);
-
-void hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_pushBack(hkArray_hknpTyremarkPoint* array, const hknpTyremarkPoint* e)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x20);
-
-    hknpTyremarkPoint* slot = array->m_data + array->m_size;
-    if (slot != 0)
-    {
-        slot->m_pointLeft = e->m_pointLeft;
-        slot->m_pointRight = e->m_pointRight;
-    }
-
-    ++array->m_size;
-}
-}   // namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_pushBack
+template void hkArray<hknpTyremarkPoint, hkContainerHeapAllocator>::pushBack(const hknpTyremarkPoint&);
 
 // @f4 0x141f95120  Havok/common/base/container/array/hkarray.h:348
-namespace ns_hkArray_hknpTyremarksWheel_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
-    uint8_t unk00[8];
-};
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x141f95120
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
-}   // namespace ns_hkArray_hknpTyremarksWheel_hkContainerHeapAllocator_setSize
+template void hkArray<hknpTyremarksWheel*, hkContainerHeapAllocator>::setSize(int);

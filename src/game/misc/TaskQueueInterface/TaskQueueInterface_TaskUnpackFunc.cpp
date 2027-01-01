@@ -391,7 +391,7 @@ void Actor_StartGreetingPlayer(Obj, Obj, bool);  // StartGreetingPlayer@Actor
 bool PlayerCharacter_IsSleepingorResting(Obj);  // IsSleepingorResting@PlayerCharacter
 void PlayerCharacter_InterruptSleep(Obj);  // InterruptSleep@PlayerCharacter
 void ProcessLists_RemoveActorFromTempChangeList(Obj, Obj);  // RemoveActorFromTempChangeList@ProcessLists
-void AIProcess_SetIsAggressor(Obj, bool);  // SetByteBitAtDEMask4
+void AIProcess_SetIsAggressor(Obj, bool);
 bool Actor_IsInCombatantFaction(Obj);  // IsInCombatantFaction@Actor
 Obj Actor_GetCrimeTrackingFaction(Obj);  // GetCrimeTrackingFaction@Actor
 void Actor_SetPlayerResistingArrest(Obj, bool, Obj);  // SetPlayerResistingArrest@Actor

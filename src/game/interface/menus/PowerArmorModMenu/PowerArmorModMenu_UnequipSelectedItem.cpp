@@ -20,6 +20,7 @@
 #include "shared/BGSObjectInstance.h"
 #include "BSFixedString.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
+#include "NiPointer.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -174,26 +175,6 @@ namespace BSContainer
     };
 }
 
-// src: PDB 1.10.155 (member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject) m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
 

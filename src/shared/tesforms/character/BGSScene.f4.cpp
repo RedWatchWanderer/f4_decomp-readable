@@ -1738,7 +1738,7 @@ public:
     virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void SetInput();
     virtual void GetActionPercentDone();
     // src: reasoned name (starts the action again for its scene)
-    virtual void RestartAction(BGSScene* apScene);     // 12
+    virtual void StartAction(BGSScene* apScene);     // 12
 
     // src: PC_PDB_2019 0x140597910
     bool GetInPhaseRange(unsigned int auiPhase);
@@ -1820,7 +1820,7 @@ void BGSScene::RestartActiveActionForAlias(unsigned int auiID)
             BGSSceneAction* pAction = *itCurrent;
             // Q14: the alias is compared as auiID == iActorID; the other order swaps the operands of the compare.
             if (pAction && (pAction->bActive || pAction->GetInPhaseRange(uiPhase)) && auiID == pAction->iActorID) {
-                pAction->RestartAction(this);
+                pAction->StartAction(this);
                 pAction->bActionComplete = false;
             }
         }
@@ -2034,7 +2034,7 @@ public:
     virtual ~BGSSceneAction();
     // Placeholders for virtual slots this function does not use (keep the slot offsets).
     virtual void Unused08(), Unused10(), Unused18(), Unused20(), Unused28(), Unused30(), Unused38();
-    virtual SCENE_ACTION_TYPE UnknownVirtual40() const = 0;   // returns the action's type
+    virtual SCENE_ACTION_TYPE GetActionType() const = 0;   // returns the action's type
     virtual void Unused48(), Unused50();
     virtual void LoadGame(BGSScene* apScene, BGSLoadFormBuffer* apLoadGameBuffer);
     static BGSSceneAction* CreateAction(SCENE_ACTION_TYPE aeType);
@@ -2412,7 +2412,7 @@ void BGSScene::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
         apLoadGameBuffer->LoadDataEndian(&uiloadtype, 4, 4);
         SCENE_ACTION_TYPE eloadtype = (SCENE_ACTION_TYPE)uiloadtype;
         if (!bbaddata && i < ActionsA.size)
-            bbaddata = eloadtype != ActionsA[i]->UnknownVirtual40();
+            bbaddata = eloadtype != ActionsA[i]->GetActionType();
         if (bbaddata) {
             BGSSceneAction* pAction = BGSSceneAction::CreateAction(eloadtype);
             pAction->LoadGame(this, apLoadGameBuffer);

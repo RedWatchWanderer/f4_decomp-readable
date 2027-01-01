@@ -17,7 +17,7 @@ struct Holder {
 // Reports entry 122 as "WordOfPower".  src: STRING "WordOfPower"
 void GameScript_BindTESWordOfPowerTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(122, "WordOfPower");
+    holder->pPtr->RegisterObjectType(122, "WordOfPower");
 }
 
 // @f4 0x142add450  bsscript/bsscriptconstants.h:46
@@ -96,7 +96,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindi
 
 // @f4 0x142bfb2c0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESWordOfPowerBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESWordOfPowerBindings;
 void BSFixedString_dtor(void *object);
@@ -106,7 +106,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESWordOfPowerBindings() { BS
 
 // @f4 0x142bfb2d0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESWordOfPowerBindings;
 void BSFixedString_dtor(void *object);
@@ -115,7 +115,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings() { BS
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWordOfPowerBindings
 
 // @f4 0x142bfb2e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESWordOfPowerBindings;
 void BSFixedString_dtor(void *object);
@@ -124,7 +124,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESWordOfPowerBindings() { BSFix
 
 // @f4 0x142bfb2f0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESWordOfPowerBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESWordOfPowerBindings;
 void BSFixedString_dtor(void *object);
@@ -134,7 +134,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESWordOfPowerBindings() { BSFi
 
 // @f4 0x142bfb300
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESWordOfPowerBindings;
 void BSFixedString_dtor(void *object);

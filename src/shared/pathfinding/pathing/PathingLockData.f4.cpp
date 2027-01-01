@@ -11,6 +11,7 @@
 #include "NiPointer.h"
 #include "shared/HandleManager.h"
 #include "types/ActorLockData.h"
+#include "Actor.h"
 
 // @f4 0x140779f40  shared/pathfinding/pathing/PathingLockData.cpp:102
 namespace ns_PathingLockData_CanTraverse_bool {
@@ -231,10 +232,6 @@ public:
     uint32_t uiFlags0C;         // 0c
 };
 
-// src: RTTI (Actor: TESObjectREFR at 0, MagicTarget at 110, ActorState at 128)
-class Actor : public TESObjectREFR, public MagicTarget, public ActorState
-{
-};
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
 // Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
@@ -287,7 +284,7 @@ inline NiPointer<Actor> LookupActorByHandle(const BSPointerHandle<Actor>& handle
 class BSPathingStreamWrite
 {
 public:
-    virtual ~BSPathingStreamWrite();        // 00
+    virtual void Unk00();        // 00
     virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04(); virtual void Unk05();
     virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09();
     // src: reasoned name (virtual slot 0a: writes one bool)

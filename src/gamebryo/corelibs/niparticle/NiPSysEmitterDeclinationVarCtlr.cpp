@@ -102,11 +102,11 @@ void NiPSysEmitterDeclinationVarCtlr_IsEqual(void)
 
 // @f4 0x141c70820  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:25
 extern const char NiPSysEmitterDeclinationVarCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self, const char*);
 
-DispatchObject* NiPSysEmitterDeclinationVarCtlr_ctor_char(DispatchObject* self)
+DispatchObject* NiPSysEmitterDeclinationVarCtlr_ctor_char(DispatchObject* self, const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(self);
+    NiPSysModifierFloatCtlr_ctor_char(self, pcModifierName);
     self->dispatch = NiPSysEmitterDeclinationVarCtlr_vftable;
     return self;
 }

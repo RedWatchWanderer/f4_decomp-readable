@@ -768,7 +768,7 @@ uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uin
 }
 
 // @f4 0x14282d6e0  bsshader/BSShaderAccumulator.cpp:330
-// Same code as 0x1418d1c10 (matched). Original name unknown.
+// Same code as 0x1418d1c10 (matched). Original: BSShaderAccumulator::RegisterObject_Frozen
 
 bool BSShaderAccumulator_RegisterObject_Frozen()
 {
@@ -1193,7 +1193,7 @@ struct BSRenderPass;
 struct BSGeometryVTable
 {
     void* pad0[0x1d8 / 8];
-    BSRenderPass* (*GetRenderPass)(BSGeometry*);
+    BSRenderPass* (*GetSegmentData)(BSGeometry*);
 };
 
 struct BSGeometry
@@ -1204,7 +1204,7 @@ struct BSGeometry
 struct BSShaderPropertyVTable
 {
     void* pad0[0x170 / 8];
-    BSRenderPass* (*GetRenderPass)(BSShaderProperty*, BSGeometry*);
+    BSRenderPass* (*CreateVatsMaskRenderPass)(BSShaderProperty*, BSGeometry*);
 };
 
 struct BSShaderProperty
@@ -1235,8 +1235,8 @@ struct BSShaderAccumulator
 // src: PC_PDB_2019 0x14282da60
 bool BSShaderAccumulator::RegisterObject_VatsQuery(BSShaderAccumulator* apAccumulator, BSGeometry* apGeometry, BSShaderProperty* apShaderProp)
 {
-    if ((apGeometry == nullptr || apGeometry->vptr->GetRenderPass(apGeometry) == nullptr) && (apShaderProp->ulFlags & 0x0800000000000000ull) <= 0) return true;
-    BSRenderPass* ppass = apShaderProp->vptr->GetRenderPass(apShaderProp, apGeometry);
+    if ((apGeometry == nullptr || apGeometry->vptr->GetSegmentData(apGeometry) == nullptr) && (apShaderProp->ulFlags & 0x0800000000000000ull) <= 0) return true;
+    BSRenderPass* ppass = apShaderProp->vptr->CreateVatsMaskRenderPass(apShaderProp, apGeometry);
     if (ppass == nullptr || ppass->uiPassEnum == -1)
     {
         return true;
@@ -1861,7 +1861,7 @@ void BSShaderAccumulator::RenderBlendedDecals()
 
 // @f4 0x14282e460  bsshader/BSShaderAccumulator.cpp:1614
 namespace ns_BSShaderAccumulator_FinishAccumulating_ScreenSplatter {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: BSShaderAccumulator::FinishAccumulating_ScreenSplatter
 void BSShaderAccumulator_RenderAllBatches();
 
 void BSShaderAccumulator_FinishAccumulating_ScreenSplatter(void)
@@ -3393,7 +3393,7 @@ BSMultiIndexTriShape* BSMultiIndexTriShape::QAdditionalShaderProperty() { return
 // @f4 0x14282fa60  bsshader/BSBatchRenderer.h:460
 namespace ns_BSBatchRenderer_QAutoClearPasses {
 // BSBatchRenderer_QAutoClearPasses: returns the byte at +0x350.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSBatchRenderer {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08

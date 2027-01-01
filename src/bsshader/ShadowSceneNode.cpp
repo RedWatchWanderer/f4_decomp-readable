@@ -1,4 +1,9 @@
 // Functions of bsshader/ShadowSceneNode in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -67,6 +72,8 @@
 #include "layout/BSDeferredDecal_BSDFDecal.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/NiPointer_BSLight.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BSDeferredDecal { class BSDFDecal; }
@@ -1234,7 +1241,7 @@ void ShadowSceneNode::UpdateLightHavokCaster(BSLight * apSSLight)
 
 // @f4 0x142810ce0  bsshader/ShadowSceneNode.cpp:2038
 namespace ns_ShadowSceneNode_UpdateQueuedDynamicLight {
-// Three single-precision components.  src: reasoned name
+// Three single-precision components.  src: PDB 1.10.155 (name)
 struct NiPoint3A {
     NiPoint3A() {}
     NiPoint3A(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -3668,146 +3675,19 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingListT_0(BSFadeNode* apFadeNode, L
 }   // namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingListT_0
 
 // @f4 0x142816830  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BSMultiBoundRoom_ctor {
-// Two pointers and a count, then a member at +0x18.  src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-struct BSScrapArray_BSMultiBoundRoom_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    Member member;
-
-    BSScrapArray_BSMultiBoundRoom_ptr* BSScrapArray_BSMultiBoundRoom_ctor();
-};
-
-void BSTArrayBase_ctor(Member* member);
-
-// Starts empty and constructs the member.
-BSScrapArray_BSMultiBoundRoom_ptr* BSScrapArray_BSMultiBoundRoom_ptr::BSScrapArray_BSMultiBoundRoom_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&member);
-    return this;
-}
-}   // namespace ns_BSScrapArray_BSMultiBoundRoom_ctor
+template BSScrapArray<BSMultiBoundRoom*>::BSScrapArray();
 
 // @f4 0x142816860  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BSPortal_ctor {
-// Two pointers and a count, then a member at +0x18.  src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-struct BSScrapArray_BSPortal_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    Member member;
-
-    BSScrapArray_BSPortal_ptr* BSScrapArray_BSPortal_ctor();
-};
-
-void BSTArrayBase_ctor(Member* member);
-
-// Starts empty and constructs the member.
-BSScrapArray_BSPortal_ptr* BSScrapArray_BSPortal_ptr::BSScrapArray_BSPortal_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&member);
-    return this;
-}
-}   // namespace ns_BSScrapArray_BSPortal_ctor
+template BSScrapArray<BSPortal*>::BSScrapArray();
 
 // @f4 0x142816890  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_ctor {
-// Two pointers and a count, then a member at +0x18.  src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-struct BSTArray_BSMultiBoundRoom_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    Member member;
-
-    BSTArray_BSMultiBoundRoom_ptr_BSScrapArrayAllocator* BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_ctor();
-};
-
-void BSTArrayBase_ctor(Member* member);
-
-// Starts empty and constructs the member.
-BSTArray_BSMultiBoundRoom_ptr_BSScrapArrayAllocator* BSTArray_BSMultiBoundRoom_ptr_BSScrapArrayAllocator::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&member);
-    return this;
-}
-}   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_ctor
+template BSTArray<BSMultiBoundRoom*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x1428168c0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_ctor {
-// Two pointers and a count, then a member at +0x18.  src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-struct BSTArray_BSPortal_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    Member member;
-
-    BSTArray_BSPortal_ptr_BSScrapArrayAllocator* BSTArray_BSPortal_BSScrapArrayAllocator_ctor();
-};
-
-void BSTArrayBase_ctor(Member* member);
-
-// Starts empty and constructs the member.
-BSTArray_BSPortal_ptr_BSScrapArrayAllocator* BSTArray_BSPortal_ptr_BSScrapArrayAllocator::BSTArray_BSPortal_BSScrapArrayAllocator_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&member);
-    return this;
-}
-}   // namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_ctor
+template BSTArray<BSPortal*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x1428168f0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_ctor {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_BSShadowLight_BSTArrayHeapAllocator_ctor(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_ctor
+template BSTArray<BSShadowLight*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x142816910  bscore/BSTArray.inl:43
 extern "C" {
@@ -3824,171 +3704,25 @@ void* BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_ctor(vo
 }
 
 // @f4 0x142816930  bscore/BSTArray.inl:56
-namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_uint {
-// BSTArray<PointerEntry, BSTArrayHeapAllocator>
-struct PointerEntryArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase count;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* count);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
-                   uint32_t capacity, uint32_t elementSize);
-
-// Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor(&array->count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
-    return array;
-}
-}   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x142816990  bscore/BSTArray.inl:43
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_ShadowSceneNode: construct the array allocator and base, then return it.
-void* BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_ctor_ShadowSceneNode(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+template BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x142816a30
-namespace ns_BSScrapArray_BSMultiBoundRoom_dtor {
-struct BSScrapArray_BSMultiBoundRoom_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BSMultiBoundRoom_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSMultiBoundRoom_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BSMultiBoundRoom_ptr::BSScrapArray_BSMultiBoundRoom_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BSMultiBoundRoom_dtor
+template BSScrapArray<BSMultiBoundRoom*>::~BSScrapArray();
 
 // @f4 0x142816a60
-namespace ns_BSScrapArray_BSPortal_dtor {
-struct BSScrapArray_BSPortal_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BSPortal_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSPortal_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BSPortal_ptr::BSScrapArray_BSPortal_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BSPortal_dtor
+template BSScrapArray<BSPortal*>::~BSScrapArray();
 
 // @f4 0x142816a90  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_dtor {
-struct BSTArray_BSMultiBoundRoom_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BSMultiBoundRoom_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BSMultiBoundRoom_ptr_BSScrapArrayAllocator::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_dtor
+template BSTArray<BSMultiBoundRoom*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x142816ac0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_dtor {
-struct BSTArray_BSPortal_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BSPortal_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BSPortal_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BSPortal_ptr_BSScrapArrayAllocator::BSTArray_BSPortal_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_dtor
+template BSTArray<BSPortal*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x142816af0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_dtor {
-struct BSShadowLight;  // BSShadowLight
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSShadowLight*, BSTArrayHeapAllocator>
-struct BSShadowLightPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSShadowLight_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSShadowLightPtrArray::BSTArray_BSShadowLight_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_dtor
+template BSTArray<BSShadowLight*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x142816b30  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_dtor {
@@ -4147,7 +3881,7 @@ OwnedRef** NiPointer_BSMultiBoundRoom_operator_assign_ShadowSceneNode(OwnedRef**
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -4256,206 +3990,31 @@ void* ShadowSceneNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_ShadowSceneNode_scalar_deleting_dtor
 
 // @f4 0x142817100  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Add {
-struct BSLight;  // BSLight
-
-// BSTArray<BSLight*, BSTArrayHeapAllocator>
-struct BSLightPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSLight* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSLightPtrArray::Add(BSLight* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSLight*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSLight**>(data)[iindex]) BSLight*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSLight*, BSTArrayHeapAllocator>::Add(BSLight* const&);
 
 // @f4 0x142817160  bscore/BSTArray.inl:602
-namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode {
-// The heap block of a scrap array (memory from the thread's scrap heap).  src: RTTI (class key from
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* allocator;
-    void* data;
-    uint32_t capacity;
-
-    uint32_t GetCapacity() const { return capacity; }
-};
-
-// A scrap array of pointer-sized items.
-struct ScrapPointerArray : BSScrapArrayAllocator {
-    BSTArrayBase base;
-
-    uint32_t BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode(void* const& a_item);
-};
-
-// Appends a copy of a_item and returns its index (the array grows through the scrap allocator's functor).
-uint32_t ScrapPointerArray::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode(void* const& amValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t iindex = base.AddUninitialized(functor, GetCapacity(), sizeof(void*));
-    new (&static_cast<void**>(data)[iindex]) void*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode
+template unsigned int BSTArray<BSMultiBoundRoom*, BSScrapArrayAllocator>::Add(BSMultiBoundRoom*&&);
 
 // @f4 0x1428171c0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode_2 {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode_2(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Add_ShadowSceneNode_2
+template unsigned int BSTArray<BSMultiBoundRoom*, BSScrapArrayAllocator>::Add(BSMultiBoundRoom* const&);
 
 // @f4 0x142817220  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSPortal_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSPortal_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSPortal*, BSTArrayHeapAllocator>::Add(BSPortal* const&);
 
 // @f4 0x142817280  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add {
-
-
-// BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>
-struct BSLightNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const NiPointer<BSLight>& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSLightNiPtrArray::Add(const NiPointer<BSLight>& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<BSLight>));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiPointer<BSLight>*>(data)[iindex]) NiPointer<BSLight>(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::Add(const NiPointer<BSLight>&);
 
 // @f4 0x1428172f0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_AddUninitialized {
-struct BSLight;  // BSLight
-
-// BSTArray<BSLight*, BSTArrayHeapAllocator>
-struct BSLightPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSLightPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSLight*));
-}
-}   // namespace ns_BSTArray_BSLight_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSLight*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142817330  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_AddUninitialized {
-struct BSMultiBoundNode;  // BSMultiBoundNode
-
-// BSTArray<BSMultiBoundNode*, BSTArrayHeapAllocator>
-struct BSMultiBoundNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSMultiBoundNodePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSMultiBoundNode*));
-}
-}   // namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSMultiBoundNode*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142817370  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_AddUninitialized {
-struct BSMultiBoundRoom;  // BSMultiBoundRoom
-class ScrapHeap;
-
-// BSTArray<BSMultiBoundRoom*, BSScrapArrayAllocator>
-struct BSMultiBoundRoomPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSMultiBoundRoomPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSMultiBoundRoom*));
-}
-}   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BSMultiBoundRoom*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1428173b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_AddUninitialized {
-struct BSPortal;  // BSPortal
-
-// BSTArray<BSPortal*, BSTArrayHeapAllocator>
-struct BSPortalPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPortalPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPortal*));
-}
-}   // namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSPortal*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1428173f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NiPointer_BSDeferredDecal_BSDFDecal {
@@ -4476,137 +4035,22 @@ uint32_t NiPointerBSDeferredDecal_BSDFDecalArray::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_NiPointer_BSDeferredDecal_BSDFDecal
 
 // @f4 0x142817430  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_AddUninitialized {
-struct NiPointerBSLight;  // NiPointer<BSLight>
-
-// BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>
-struct NiPointerBSLightArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerBSLightArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<BSLight>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142817470  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_Clear {
-struct BSMultiBoundNode;  // BSMultiBoundNode
-
-// BSTArray<BSMultiBoundNode*, BSTArrayHeapAllocator>
-struct BSMultiBoundNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSMultiBoundNodePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSMultiBoundNode*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1428174a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Clear
+template void BSTArray<BSMultiBoundRoom*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1428174d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSPortal_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSPortal_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSPortal_BSScrapArrayAllocator_Clear
+template void BSTArray<BSPortal*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x142817500  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_Clear {
-struct BSPortal;  // BSPortal
-
-// BSTArray<BSPortal*, BSTArrayHeapAllocator>
-struct BSPortalPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPortalPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSPortal*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142817530  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_Clear {
-struct BSShadowLight;  // BSShadowLight
-
-// BSTArray<BSShadowLight*, BSTArrayHeapAllocator>
-struct BSShadowLightPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSShadowLightPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSShadowLight*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142817560  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_Clear {
@@ -4650,45 +4094,7 @@ void BSTArray_NiPointer_BSDeferredDecal_BSDFDecal::BSTArray_NiPointer_BSDeferred
 }   // namespace ns_BSTArray_NiPointer_BSDeferredDecal_BSDFDecal_BSTArrayHeapAllocator_Clear
 
 // @f4 0x1428175e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Clear {
-struct NiPointer_BSLight {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_BSLight {
-    NiPointer_BSLight* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Clear(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_BSLight::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Clear(bool abFreeMemory) {
-    NiPointer_BSLight* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1428176c0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSDeferredDecal {
@@ -4712,25 +4118,7 @@ void BSTArray_DestructItems_BSDeferredDecal(NiRefObject*** apThis, unsigned int 
 }   // namespace ns_BSTArray_DestructItems_BSDeferredDecal
 
 // @f4 0x142817710  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_DestructItems {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
-
-void BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_DestructItems(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
-{
-	NiRefObject** ppEntry = *apThis + aiStartIndex;
-	for (unsigned int i = 0; i < aiCount; ++i)
-	{
-		NiRefObject* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
-			pObject->DeleteThis();
-	}
-}
-}   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_DestructItems
+template void BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x142817800  bsshader/ShadowSceneNode.h:143
 namespace ns_ShadowSceneNode_GetRTTI {
@@ -4765,24 +4153,7 @@ NiPointLight* NiPointLight::GetWorldLocation() { return (NiPointLight*)(this + 0
 }   // namespace ns_NiPointLight_GetWorldLocation
 
 // @f4 0x142817830  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x142817880  gamebryo/corelibs/nimain/NiCullingProcess.h:44
 namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode {
@@ -4820,61 +4191,13 @@ bool NiCullingProcess_IsExactKindOf_ShadowSceneNode_2(void* pkRTTI, NiCullingPro
 }   // namespace ns_NiCullingProcess_IsExactKindOf_ShadowSceneNode_2
 
 // @f4 0x1428178d0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_MoveItems {
-struct BSMultiBoundNode;  // BSMultiBoundNode
-
-// BSTArray<BSMultiBoundNode*, BSTArrayHeapAllocator>
-struct BSMultiBoundNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSMultiBoundNodePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSMultiBoundNode*));
-}
-}   // namespace ns_BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSMultiBoundNode*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x142817900  bscore/BSTArray.inl:1478
-extern "C" {
-    void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
-}
-
-void BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* param_rax = self;
-    void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
-
-    uint32_t stack_28 = 8;
-    uint32_t stack_20 = aiCount;
-    uint32_t arg_r8 = aiSrcIndex;
-    uint32_t arg_rdx = aiDestIndex;
-
-    BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)self + 0x18),
-        param_rdx_deref,
-        arg_rdx,
-        arg_r8,
-        stack_20,
-        stack_28
-    );
-}
+template void BSTArray<BSMultiBoundRoom*, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x142817930  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_MoveItems {
-struct BSPortal;  // BSPortal
-
-// BSTArray<BSPortal*, BSTArrayHeapAllocator>
-struct BSPortalPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSPortalPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSPortal*));
-}
-}   // namespace ns_BSTArray_BSPortal_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSPortal*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x142817960  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSDeferredDecal {
@@ -4893,78 +4216,16 @@ void NiPointerBSDeferredDecal_BSDFDecalArray::MoveItems(uint32_t aiDestIndex, ui
 }   // namespace ns_BSTArray_MoveItems_BSDeferredDecal
 
 // @f4 0x142817990  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_MoveItems {
-struct NiPointerBSLight;  // NiPointer<BSLight>
-
-// BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>
-struct NiPointerBSLightArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void NiPointerBSLightArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<BSLight>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x142817b30  bscore/BSTArray.inl:1040
-void BSTArray_BSMultiBoundNode_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BSMultiBoundNode*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x142817b90  bscore/BSTArray.inl:1040
-void BSTArray_BSMultiBoundRoom_BSScrapArrayAllocator_Remove(void* self, uint32_t index, uint32_t count)
-{
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
-    if (count == base->size) {
-        if (*reinterpret_cast<void**>(raw + 0x8) != nullptr) {
-            base->size = 0;
-        }
-    } else {
-        base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, index + count, base->size - index - count, 0x8);
-        base->size -= count;
-    }
-}
+template void BSTArray<BSMultiBoundRoom*, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x142817c00  bscore/BSTArray.inl:1040
-// Stand-in (Q5 flagged until include/ has the class).
-class Cls {
-public:
-    void* data;             // +0x00
-    uint32_t unk08;         // Q4 debt
-    uint32_t unk0c;         // Q4 debt
-    BSTArrayBase f10;       // +0x10 (size at +0x10)
-
-    void BSTArray_BSPortal_BSTArrayHeapAllocator_Remove(uint32_t p2, uint32_t p3);
-};
-
-void Cls::BSTArray_BSPortal_BSTArrayHeapAllocator_Remove(uint32_t self, uint32_t aiIndex)
-{
-    if (aiIndex == f10.size) {
-        if (data != 0) {
-            f10.size = 0;
-        }
-    } else {
-        f10.MoveItems(data, self, self + aiIndex, f10.size - self - aiIndex, 8);
-        f10.size -= aiIndex;
-    }
-}
+template void BSTArray<BSPortal*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x142817c60  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_BSDeferredDecal {
@@ -5010,38 +4271,7 @@ void BSTArray<NiPointer<BSDeferredDecal::BSDFDecal>, BSTArrayHeapAllocator>::Rem
 }   // namespace ns_BSTArray_Remove_BSDeferredDecal
 
 // @f4 0x142817d40  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Remove {
-
-
-
-// BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>
-struct NiPointerBSLightArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Remove(uint32_t index, uint32_t count);  // BSTArray::Remove  // src: modding community (Buffout 4 PDB)
-};
-
-// src: PC_PDB_2019 0x142817d40
-// Removes count items from index: releases them and closes the gap (removing them all just empties the array).
-void NiPointerBSLightArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    if (aiHowMany == size) {
-        if (data) {
-            NiPointer<BSLight>* items = (NiPointer<BSLight>*)data;
-            uint32_t total = size;
-            for (uint32_t i = 0; i < total; i++) {
-                items[i].~NiPointer<BSLight>();
-            }
-            size = 0;
-        }
-    } else {
-        NiPointer<BSLight>* items = (NiPointer<BSLight>*)data + aiIndex;
-        for (uint32_t i = 0; i < aiHowMany; i++) {
-            items[i].~NiPointer<BSLight>();
-        }
-        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(NiPointer<BSLight>));
-        size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Remove
+template void BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x142817e20  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveAt {
@@ -5182,39 +4412,7 @@ void PointerArray::BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveFast_u
 }   // namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x142818210  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_BSShadowLight_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSShadowLight_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<BSShadowLight*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x142b4b550  bsshader/ShadowSceneNode.cpp:88
 namespace ns_init_ShadowSceneNode_HEMISPHERE_FOV_RAD {
@@ -5280,7 +4478,7 @@ void init_kTempFrustum()
 
 // @f4 0x142c08fa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShadowSceneNode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ShadowSceneNode()
 {
@@ -5289,7 +4487,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_ShadowSceneNode()
 
 // @f4 0x142c08ff0
 namespace ns_atexit_kTempFrustum {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::kTempFrustum'
 
 extern char kTempFrustum;
 void BSCompoundFrustum_dtor(void *object);

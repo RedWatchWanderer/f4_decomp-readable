@@ -532,7 +532,7 @@ void init_Scaleform_GFx_ImageFileKeyInterface_Instance()
 }
 
 // @f4 0x142c01b80
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::GFx::ImageFileKeyInterface_Instance'
 
 extern char Scaleform_GFx_ResourceKey_KeyInterface_vftable;
 extern void* ImageFileKeyInterface_Instance;

@@ -757,7 +757,7 @@ namespace ns_NiPointer_CellHfCollision_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -778,7 +778,7 @@ NiPointer_CellHfCollision* NiPointer_CellHfCollision_operator_assign(NiPointer_C
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -794,7 +794,7 @@ namespace ns_NiPointer_bhkWorld_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -815,7 +815,7 @@ NiPointer_bhkWorld* NiPointer_bhkWorld_operator_assign(NiPointer_bhkWorld* self,
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1219,7 +1219,7 @@ extern "C" float vBS2HkScaleSC_ExtraDataCell;
 extern "C" float vBS2HkScaleSC_m128_f32_1_ExtraDataCell;
 extern "C" float vBS2HkScaleSC_m128_f32_2_ExtraDataCell;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_ExtraDataCell()
 {
     float v = fBS2HkScaleSC_ExtraDataCell;
@@ -1234,7 +1234,7 @@ extern "C" float vHk2BSScaleSC_ExtraDataCell;
 extern "C" float vHk2BSScaleSC_m128_f32_1_ExtraDataCell;
 extern "C" float vHk2BSScaleSC_m128_f32_2_ExtraDataCell;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_ExtraDataCell()
 {
     float v = fHk2BSScaleSC_ExtraDataCell;

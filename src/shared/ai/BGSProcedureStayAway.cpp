@@ -1,4 +1,7 @@
 // Functions of shared/ai/BGSProcedureStayAway in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
@@ -33,6 +36,7 @@
 #include "enums/BSContainer.h"
 #include "types/TESPackage.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -102,7 +106,6 @@ class BGSProcedureStayAway;
 extern "C" int Actor_GetProcessLevel(void*);
 extern "C" void BGSProcedureStayAway_UpdateExecState(void*, void*);
 extern "C" void BGSProcedureStayAwayExecState_ProcessHigh(void*, void*);
-struct Actor { char pad[0x300]; void* pCurrentProcess; };
 struct BGSProcessParams { Actor* rProcessingActor; };
 struct BGSProcessContext { BGSProcessParams* rParams; void* rExecState; };
 void BGSProcedureStayAway_Process(void* self, BGSProcessContext* arContext)
@@ -385,7 +388,6 @@ namespace ns_BGSProcedureStayAway_ProcessHigh {
 class BGSProcedureStayAway;
 extern "C" void BGSProcedureStayAway_UpdateExecState(void*, void*);
 extern "C" void BGSProcedureStayAwayExecState_ProcessHigh(void*, void*);
-struct Actor { char pad[0x300]; void* pCurrentProcess; };
 struct BGSProcessParams { Actor* rProcessingActor; };
 struct BGSProcessContext { BGSProcessParams* rParams; void* rExecState; };
 void BGSProcedureStayAway_ProcessHigh(void* self, BGSProcessContext* arContext)
@@ -398,7 +400,8 @@ void BGSProcedureStayAway_ProcessHigh(void* self, BGSProcessContext* arContext)
 }   // namespace ns_BGSProcedureStayAway_ProcessHigh
 
 // @f4 0x140027cc0  shared/ai/BGSProcedureStayAway.cpp:414
-void FUN_0(BSTArrayHeapAllocator* allocators)
+// src: PDB 1.10.155 name BGSProcedureStayAwayExecState::RecycleChildren.
+void BGSProcedureStayAwayExecState_RecycleChildren(BSTArrayHeapAllocator* allocators)
 {
     BSTArrayHeapAllocator* allocator = allocators + 2;
     if (allocator->data) {
@@ -1179,15 +1182,6 @@ uint32_t BGSProcedureStayAway_lambda_fb5cd639_operator_call(Functor* self, Form*
 
 // @f4 0x140028bd0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BGSProcedureStayAway {
-// src: PC_PDB_2019 0x140028bd0
-// BSTArray<BSPathingAvoidNode,BSTArrayHeapAllocator>::ConstructItems<BSPathingAvoidNode const&>
-// (Shared/AI/BGSProcedureStayAway.cpp)
-
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
-};
 
 class BSPathingAvoidNode {
 public:
@@ -1845,38 +1839,10 @@ void* BGSProcedureStayAwayExecState::BGSProcedureStayAwayExecState_scalar_deleti
 }   // namespace ns_BGSProcedureStayAwayExecState_scalar_deleting_dtor
 
 // @f4 0x1400296c0  bscore/BSTArray.inl:584
-// A growable array of 32-bit values: the heap block plus the element count.
-struct UInt32Array
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    inline uint32_t PushBack(const uint32_t& item)
-    {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-        uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(uint32_t));
-        if (index != 0xFFFFFFFF)
-            new (&static_cast<uint32_t*>(allocator.data)[index]) uint32_t(item);
-        return index;
-    }
-};
-
-// Appends one value to the array, growing it through the heap allocator when it is full.
-uint32_t BSTArray_Add_BGSProcedureStayAway(UInt32Array* array, const layout::BSPointerHandle_TESObjectREFR* value)
-{
-    return array->PushBack(value->iBits);
-}
+template unsigned int BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Add(const BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>&);
 
 // @f4 0x140029720  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_BGSProcedureStayAway {
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    float x;
-    float y;
-    float z;
-};
 
 class BSPathingAvoidNode
 {
@@ -1916,82 +1882,26 @@ unsigned int BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::Add(const BSPa
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_BGSProcedureStayAway
 
 // @f4 0x1400297c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSProcedureStayAway {
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSProcedureStayAway
+template unsigned int BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140029800  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_AddUninitialized {
-struct BSPathingAvoidNode;  // BSPathingAvoidNode
-
-// BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>
-struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSPathingAvoidNode {
+    uint32_t f[9];   // size 0x24
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathingAvoidNodeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 36  /* sizeof(BSPathingAvoidNode) */);
-}
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_AddUninitialized::BSPathingAvoidNode, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140029840  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BGSProcedureStayAway {
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BGSProcedureStayAway
+template void BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140029870  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Clear {
-struct BSPathingAvoidNode;  // BSPathingAvoidNode
-
-// BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>
-struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct BSPathingAvoidNode {
+    uint32_t f[9];   // size 0x24
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSPathingAvoidNodeArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Clear::BSPathingAvoidNode, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140029970  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_BGSProcedureStayAway_IProcedure_Destroy {
@@ -2016,9 +1926,7 @@ void BSTDerivedCreator<BGSProcedureStayAway, IProcedure>::Destroy(IProcedure* ap
 
 // @f4 0x140029990  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BGSProcedureStayAway()
-{
-}
+template void BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1400299a0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -2118,31 +2026,10 @@ void* BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_GetTypeName()
 }   // namespace ns_BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_GetTypeName
 
 // @f4 0x140029a50  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BGSProcedureStayAway {
-void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
-
-void BSTArray_InitialReserve_BGSProcedureStayAway(char* self, uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f((BSTArrayHeapAllocator*)self);
-    BSTArrayBase_InitialReserve(self + 0x10, &f, aiReserveSize, 4);
-}
-}   // namespace ns_BSTArray_InitialReserve_BGSProcedureStayAway
+template bool BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140029a90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BGSProcedureStayAway {
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>) */);
-}
-}   // namespace ns_BSTArray_MoveItems_BGSProcedureStayAway
+template void BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140029ac0  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureStayAwayParamTypes {
@@ -2277,62 +2164,18 @@ void* BGSPackageDataObjectList_QTypeS()
 }   // namespace ns_BGSPackageDataObjectList_QTypeS
 
 // @f4 0x140029ba0  bscore/BSTArray.inl:1040
-void BSTArray_Remove_BGSProcedureStayAway(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 4);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140029c00  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint {
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, 4  /* sizeof(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>) */);
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint
+template void BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140029c60  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_SetAllocSize {
-struct BSPathingAvoidNode;  // BSPathingAvoidNode
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>
-struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct BSPathingAvoidNode {
+    uint32_t f[9];   // size 0x24
 };
-
-// Grows or shrinks the block to room for newSize items.
-void BSPathingAvoidNodeArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 36  /* sizeof(BSPathingAvoidNode) */);
-}
 }   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_SetAllocSize::BSPathingAvoidNode, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140029ca0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BGSProcedureStayAway {
@@ -2894,7 +2737,7 @@ extern "C" float vBS2HkScaleSC_BGSProcedureStayAway;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSProcedureStayAway;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSProcedureStayAway;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSProcedureStayAway()
 {
     float v = fBS2HkScaleSC_BGSProcedureStayAway;
@@ -2910,7 +2753,7 @@ extern "C" float vHk2BSScaleSC_BGSProcedureStayAway;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSProcedureStayAway;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSProcedureStayAway;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSProcedureStayAway()
 {
     float v = fHk2BSScaleSC_BGSProcedureStayAway;
@@ -2938,7 +2781,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142b522e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureStayAway {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureStayAway()
 {
@@ -2947,7 +2790,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedur
 
 // @f4 0x142b522f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureStayAway {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedureStayAway()
 {
@@ -2956,7 +2799,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPr
 
 // @f4 0x142b52300
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureStayAway {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureStayAway()
 {
@@ -2965,7 +2808,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedure
 
 // @f4 0x142b52310
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureStayAway {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureStayAway()
 {
@@ -2974,7 +2817,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureStayA
 
 // @f4 0x142b52320
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureStayAway {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureStayAway()
 {
@@ -2983,7 +2826,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedureSt
 
 // @f4 0x142b52330
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureStayAway {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureStayAway()
 {
@@ -2991,7 +2834,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureStayAway
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureStayAway
 
 // @f4 0x142b52340
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
 void BSFixedString_dtor(void *object);
@@ -3000,7 +2843,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProc
 
 // @f4 0x142b52350
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes_BGSProcedureStayAway {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureStayAwayParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes;
 void BSFixedString_dtor(void *object);
@@ -3010,7 +2853,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureStayAwayParamTypes_BGS
 
 // @f4 0x142b52360
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureStayAway {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureTravelParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes;
 void BSFixedString_dtor(void *object);
@@ -3020,7 +2863,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSPr
 
 // @f4 0x142b52370
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureStayAway {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3030,7 +2873,7 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 
 // @f4 0x142b52380
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAwayExecState_BGSProcedureStayAway {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureStayAwayExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureStayAwayExecState;
 void BSFixedString_dtor(void *object);
@@ -3040,7 +2883,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureStayAwayExecState_BGSProcedureStay
 
 // @f4 0x142b52390
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureStayAway {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTravelExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTravelExecState;
 void BSFixedString_dtor(void *object);
@@ -3050,7 +2893,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureStayAw
 
 // @f4 0x142b523a0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureStayAway {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 void BSFixedString_dtor(void *object);
@@ -3060,7 +2903,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureStayAway
 
 // @f4 0x142b523b0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandom,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3069,7 +2912,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway
 
 // @f4 0x142b523c0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandomExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
@@ -3078,7 +2921,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureSt
 
 // @f4 0x142b523d0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequence,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3088,7 +2931,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 
 // @f4 0x142b523e0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureStayAway {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequenceExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState;
 void BSFixedString_dtor(void *object);
@@ -3098,7 +2941,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedure
 
 // @f4 0x142b523f0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureStayAway {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneous,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
 void BSFixedString_dtor(void *object);
@@ -3108,7 +2951,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureStayA
 
 // @f4 0x142b52400
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureStayAway {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
@@ -3118,7 +2961,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProce
 
 // @f4 0x142b52410
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStacked,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3128,7 +2971,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 
 // @f4 0x142b52420
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureStayAway {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStackedExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 void BSFixedString_dtor(void *object);
@@ -3138,7 +2981,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureS
 
 // @f4 0x142b52430
 namespace ns_atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataObjectList {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSPackageDataTypeCheck<IAITarget,BGSPackageDataObjectList>::QInstanceS::Instance'
 
 extern char IPackageDataTypeCheck_vftable;
 extern void* BGSPackageDataTypeCheck_Instance_IAITarget;
@@ -3150,7 +2993,7 @@ void atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataObjectList(
 }   // namespace ns_atexit_BGSPackageDataTypeCheck_Instance_IAITarget_BGSPackageDataObjectList
 
 // @f4 0x142b52440
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSProcedureStayAway::InitSDM::autoRegBGSProcedureStayAway'
 
 extern char IBSTCreator_IProcedure_vftable;
 extern void* autoRegBGSProcedureStayAway;

@@ -391,7 +391,7 @@ public:
     virtual void unk98();
     virtual void unkA0();
     virtual int getMotionType(hkReferencedObject* body);
-    virtual void setMotionType(hkReferencedObject* body, int motionType, int activation);
+    virtual void setRigidBodyTypeImpl(hkReferencedObject* body, int motionType, int activation);
     virtual void unkB8();
     virtual void setCollisionFilterInfo(hkReferencedObject* body, int filterInfo);
 };
@@ -526,7 +526,7 @@ void hkbAttachmentModifier::detach(const hkbContext& context)
             physics->markForWrite();
             if (!m_attachmentSetup->m_keepMotionType && m_oldMotionType != 0xff
                 && physics->getMotionType(m_attacheeRB) == 0)
-                physics->setMotionType(m_attacheeRB, m_oldMotionType, 0);
+                physics->setRigidBodyTypeImpl(m_attacheeRB, m_oldMotionType, 0);
             physics->setCollisionFilterInfo(m_attacheeRB, m_oldFilterInfo);
             physics->unmarkForWrite();
         }
@@ -617,7 +617,7 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x141ecba40  Havok/behavior/behavior/modifier/attachment/hkbAttachmentModifier.h:29
 namespace ns_hkbAttachmentModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -647,7 +647,7 @@ void hkbAttachmentModifier_operator_new(unsigned long long nbytes)
 
 // @f4 0x141ecba70  Havok/behavior/behavior/attachment/hkbAttachmentSetup.h:22
 namespace ns_hkbAttachmentSetup_operator_new_hkbAttachmentModifier {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -687,7 +687,7 @@ void hkbAttachmentModifier_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ecbb00  Havok/common/base/types/hkrefptr.inl:109

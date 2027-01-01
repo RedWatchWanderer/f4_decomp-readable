@@ -53,6 +53,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 #include "layout/ButtonEvent.h"
+#include "BSTArray.inl"
 
 template <class T0, class T1> class BSPointerHandle;
 template <int V0, int V1> class BSUntypedPointerHandle;
@@ -1171,72 +1172,6 @@ namespace ns_Console_lambda_02321fea_operator_call {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 
 
-class TESForm {
-public:
-    virtual void v00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void v05();
-    virtual void v06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void v32();
-    virtual void v33();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual const char* GetFormEditorID();
-
-    uint8_t unk08[0xc];
-    uint32_t iFormID;
-};
-
 struct NameList;
 void BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(NameList* list, const char* text);
 
@@ -2330,21 +2265,21 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
-    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell);
 };
 
 extern "C" void* tes;
-extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(void* apGrid, ForEachReferenceFunc& arFunc);
+extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(void* apGrid, ForEachReferenceFunc& arFunc, TESObjectCELL*);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_059ee313(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell) {
     int result;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         result = TESObjectCELL_ForEachReference_lambda_059ee313(pInterior, arFunc);
     } else {
-        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(pGridCellA, arFunc);
+        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313(pGridCellA, arFunc, apStartCell);
         if (result == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -3292,7 +3227,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char ConsoleHotkeyManager_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// Original: (anonymous namespace)::ConsoleHotkeyManager::scalar deleting destructor. src: reasoned name (a short helper written out from its behaviour).
 char* ConsoleHotkeyManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     *reinterpret_cast<char**>(arg0) = ConsoleHotkeyManager_vftable;
@@ -3478,23 +3413,7 @@ uint32_t ConsoleMacroArray::Add()
 }   // namespace ns_BSTArray_ConsoleMacro_BSTArrayHeapAllocator_Add
 
 // @f4 0x141262000  bscore/BSTArray.inl:731
-uint32_t BSTArrayBase_AddUninitialized(char*, void*, uint32_t, uint32_t);
-extern char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_ConsoleCommand_BSTArrayHeapAllocator_AddUninitialized(char* self)
-{
-    struct Local20 {
-        char* f0;
-        char* f8;
-    };
-    Local20 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
-    out1.f8 = self;
-    out1.f0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, value1, 0x100);
-    return result2;
-}
+template unsigned int BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141262040  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ConsoleHotkey_BSTArrayHeapAllocator_AddUninitialized {
@@ -4720,7 +4639,7 @@ void atexit_ConsoleMacroArray()
 
 // @f4 0x142bf0bf0
 namespace ns_atexit_UserEvents_QPickNext_PickNextStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPickNext::PickNextStr'
 
 extern char UserEvents_QPickNext_PickNextStr;
 void BSFixedString_dtor(void *object);
@@ -4730,7 +4649,7 @@ void atexit_UserEvents_QPickNext_PickNextStr() { BSFixedString_dtor(&UserEvents_
 
 // @f4 0x142bf0c00
 namespace ns_atexit_UserEvents_QPickPrevious_PickPreviousStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPickPrevious::PickPreviousStr'
 
 extern char UserEvents_QPickPrevious_PickPreviousStr;
 void BSFixedString_dtor(void *object);
@@ -4878,7 +4797,7 @@ public:
 
 extern SettingT<INISettingCollection> rConsoleHistoryTextColor;
 
-// Exit-time destructor of one INI setting; its name is not known yet.
+// Original: dynamic atexit destructor for '(anonymous namespace)::rConsoleHistoryTextColor'. Exit-time destructor of one INI setting.
 void atexit_rConsoleHistoryTextColor()
 {
     rConsoleHistoryTextColor.~SettingT();

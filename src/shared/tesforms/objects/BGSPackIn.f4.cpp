@@ -152,9 +152,9 @@ struct BGSPackIn {
     virtual void Slot40();
     virtual void Slot41();
     virtual void Slot42();
-    virtual void Slot43(TESFile* file);
+    virtual void LoadObjectBound(TESFile* file);
     virtual void Slot44();
-    virtual void Slot45(TESFile* file);
+    virtual void LoadPreviewTransform(TESFile* file);
     virtual void Slot46();
     virtual void Slot47();
     virtual void Slot48();
@@ -222,10 +222,10 @@ bool BGSPackIn_Load(BGSPackIn* object, TESFile* file)
             break;
         }
         case 0x444e424f:
-            object->Slot43(file);
+            object->LoadObjectBound(file);
             break;
         case 0x4e525450:
-            object->Slot45(file);
+            object->LoadPreviewTransform(file);
             break;
         case 0x50435453:
             TESForm_LoadSoundTagComponent(object, file);

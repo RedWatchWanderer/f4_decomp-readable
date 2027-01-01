@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiTextKeyExtraData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiObject.h"
@@ -7,6 +8,7 @@
 #include "shared/NiBinaryStream.h"
 #include "types/NiTextKey.h"
 #include "types/NiCloningProcess.h"
+#include "BSFixedString.h"
 
 // @f4 0x141c46890  gamebryo/corelibs/nianimation/NiTextKeyExtraData.cpp:29
 namespace ns_NiTextKeyExtraData_CopyMembers {
@@ -28,15 +30,6 @@ public:
     }
 protected:
     static void UpdateInitState(char*, unsigned int*);
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-private:
-    const char* pData;
 };
 
 class NiTextKey
@@ -120,16 +113,6 @@ inline MemoryManager& MemoryManager::Instance()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 0x141b41ca0
-    BSFixedString();
-    // src: PC_PDB_2019 0x141b41e60
-    ~BSFixedString();
-
-    void* data;
-};
 
 
 // src: PC_PDB_2019 (class name)
@@ -252,7 +235,7 @@ public:
     uint64_t unk388;
     uint64_t unk390;
 
-    NiBinaryStream* m_pkIstr;  // src: reasoned name
+    NiBinaryStream* m_pkIstr;  // src: PDB 1.10.155 (name)
 };
 
 // One named time point of an animation.  src: PC_PDB_2019 (class name)
@@ -284,8 +267,8 @@ class NiTextKeyExtraData : public NiExtraData {
 public:
     virtual void LoadBinary(NiStream& stream);
 
-    uint32_t m_uiNumKeys;  // src: reasoned name
-    NiTextKey* m_pKeys;   // src: reasoned name
+    uint32_t m_uiNumKeys;  // src: PDB 1.10.155 (name)
+    NiTextKey* m_pKeys;   // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141c469d0

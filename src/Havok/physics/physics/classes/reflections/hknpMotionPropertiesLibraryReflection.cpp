@@ -6,7 +6,7 @@
 #include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141e06d50  Havok/physics/physics/classes/reflections/hknpMotionPropertiesLibraryReflection.cpp:77
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpMotionPropertiesLibrary_ctor(void* apThis);
 
@@ -18,7 +18,7 @@ void finishLoadedObjecthknpMotionPropertiesLibrary(void* apThis)
 
 // @f4 0x141e06d70  Havok/physics/physics/classes/reflections/hknpMotionPropertiesLibraryReflection.cpp:83
 namespace ns_cleanupLoadedObjecthknpMotionPropertiesLibrary {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpMotionPropertiesLibrary;
 

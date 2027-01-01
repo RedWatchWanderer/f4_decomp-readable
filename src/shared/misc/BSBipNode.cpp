@@ -1,4 +1,6 @@
 // Functions of shared/misc/BSBipNode in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiPoint3.h"
@@ -147,15 +149,6 @@ void BSTransCon::UpdateTarget(unsigned short asIndex, float afTime)
 
 // @f4 0x1401c99d0  shared/misc/BSBipNode.cpp:68
 namespace ns_BSTransCon_UpdateAllButTarget {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  void operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-  }
-};
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;
 extern const float NiQuatTransform_INVALID_SCALE;

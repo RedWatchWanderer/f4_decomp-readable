@@ -210,7 +210,7 @@ void hkSerializeDeprecated_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1417fb090
@@ -256,7 +256,7 @@ void init_hkSingletonRegisterhkSerializeDeprecated() {
 }
 
 // @f4 0x142bfcaa0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'createInstance::s_instance'
 
 extern char hkBaseObject_vftable;
 extern void* s_instance_hkSerializeDeprecated;

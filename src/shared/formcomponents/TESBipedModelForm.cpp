@@ -410,12 +410,6 @@ extern "C" void* TESBipedModelForm_GetWorldModel(void* apObj, void* apRef)
 
 // @f4 0x14014dad0  shared/formcomponents/TESBipedModelForm.cpp:294
 namespace ns_TESBipedModelForm_GetWorldTESModel_TESForm {
-struct BSFixedString
-{
-    const void* pData;
-
-    uint32_t BSFixedString_QLength() const;
-};
 
 // One 0x40-byte model entry: the model path at +0x08.
 class BGSMaterialSwap;
@@ -461,7 +455,7 @@ BGSModelMaterialSwap* TESBipedModelForm_GetWorldTESModel_TESForm(TESForm* apObj,
         return &pbipedModel->worldModel[0];
     TESNPC* pownerNPC = apRef->TESObjectREFR_GetOwnerAsNPC();
     int esex = pownerNPC ? pownerNPC->TESActorBase_GetSex() : SEX_MALE;
-    if (pbipedModel->worldModel[esex].cModel.BSFixedString_QLength() == 0 && esex == SEX_FEMALE)
+    if (pbipedModel->worldModel[esex].cModel.QLength() == 0 && esex == SEX_FEMALE)
         esex = SEX_MALE;
     return &pbipedModel->worldModel[esex];
 }
@@ -513,6 +507,7 @@ const char* TESBipedModelForm::TESBipedModelForm_GetIcon_SEX( int32_t aeSex ) co
 }   // namespace ns_TESBipedModelForm_GetIcon_SEX
 
 // @f4 0x14014dc30  shared/formcomponents/TESBipedModelForm.cpp:360
+// src: PDB 1.10.155 name TESBipedModelForm::GetMessageIcon.
 extern uint32_t BSFixedString_QLength(const void *string);
 extern const char *BSFixedString_QString(const void *string);
 inline const void *PreferredTextSlot(const void *object, int32_t index) {
@@ -521,7 +516,7 @@ inline const void *PreferredTextSlot(const void *object, int32_t index) {
 }
 // src: reasoned — selects the preferred text slot with a fallback for an empty
 // alternate.
-const char *GetPreferredSlotText(const void *object, int32_t aeSex) {
+const char *TESBipedModelForm_GetMessageIcon(const void *object, int32_t aeSex) {
   if (!BSFixedString_QLength(PreferredTextSlot(object, aeSex)) && aeSex == SEX_FEMALE)
     aeSex = SEX_MALE;
   return BSFixedString_QString(PreferredTextSlot(object, aeSex));
@@ -952,7 +947,7 @@ extern "C" float vBS2HkScaleSC_TESBipedModelForm;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESBipedModelForm;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESBipedModelForm;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESBipedModelForm()
 {
     float v = fBS2HkScaleSC_TESBipedModelForm;
@@ -968,7 +963,7 @@ extern "C" float vHk2BSScaleSC_TESBipedModelForm;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESBipedModelForm;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESBipedModelForm;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESBipedModelForm()
 {
     float v = fHk2BSScaleSC_TESBipedModelForm;
@@ -996,7 +991,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;

@@ -107,8 +107,8 @@ Fence* Scaleform_Render_Fence_ctor(Fence* apThis)
 }   // namespace ns_Scaleform_Render_Fence_ctor
 
 // @f4 0x142326680  Scaleform/render/Render_Sync.h:158
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And8And10And18And20And28And30And38(uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::Render::FenceFrame::FenceFrame; description (ours): initializes the selected object fields to their observed default values.
+uint8_t* Scaleform_Render_FenceFrame_ctor(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
@@ -350,7 +350,7 @@ struct MemoryHeap
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60(void* data);
+    virtual void Free(void* data);
 };
 
 extern Allocator* Scaleform_Memory_pGlobalHeap;
@@ -419,7 +419,7 @@ void Scaleform_Render_FenceFrame_dtor(FenceFrame* frame)
 
     Scaleform_ConstructorMov_DestructArray_Fence(fences->data, fences->count);
     MemoryHeap* recycler = (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap));
-    return recycler->unk60(fences->data);
+    return recycler->Free(fences->data);
 }
 }   // namespace ns_Scaleform_Render_FenceFrame_dtor
 
@@ -769,7 +769,7 @@ class RenderSync
 {
 public:
     char pad00[0x40];                                     // 0x00
-    void (*FreeFenceFrame)(FenceImpl*, unsigned __int64); // 0x40
+    void (*ReleaseFence)(FenceImpl*, unsigned __int64); // 0x40
     char pad48[0x18];                                     // 0x48
     ListAllocLH<FenceImpl> FenceImplAlloc;                // 0x60
     char pad68[0x20];                                     // 0x68
@@ -804,7 +804,7 @@ void Scaleform::ConstructorMov<Scaleform::Ptr<Scaleform::Render::Fence> >::Destr
             if (pFence->HasData != 0)
             {
                 RenderSync* pContext = pImpl->RSContext;
-                pContext->FreeFenceFrame(pImpl, pImpl->APIHandle);
+                pContext->ReleaseFence(pImpl, pImpl->APIHandle);
                 pContext->FenceImplAlloc.Free(pFence->Data);
                 pContext->FenceAlloc.Free(pFence);
             }
@@ -1148,7 +1148,7 @@ class RenderSync
 {
 public:
     char pad1[0x40];
-    void (*FenceFrameAlloc_pHeapOrPtr)(FenceImpl* data, unsigned __int64 apiHandle); // 0x40
+    void (*ReleaseFence)(FenceImpl* data, unsigned __int64 apiHandle); // 0x40
     ListAlloc<FenceImpl> FenceImplAlloc; // 0x48 (pFree at 0x60)
     ListAlloc<Fence>     FenceAlloc;     // 0x70 (pFree at 0x88)
 };
@@ -1161,7 +1161,7 @@ void Fence::Release()
         {
             FenceImpl* data = Data;
             RenderSync* rs = data->RSContext;
-            rs->FenceFrameAlloc_pHeapOrPtr(data, data->APIHandle);
+            rs->ReleaseFence(data, data->APIHandle);
 
             rs->FenceImplAlloc.Free(Data);
             rs->FenceAlloc.Free(this);
@@ -1559,7 +1559,7 @@ struct MemoryHeap
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual Object4* vf14(void*, int, void*);
+    virtual Object4* AllocAutoHeap(void*, int, void*);
 };
 
 struct Object4
@@ -1593,7 +1593,7 @@ void* Scaleform_ListAllocBase_allocate_FenceFrame(Scaleform_ListAllocBase* apArg
     }
     void* value4 = apArg1->pHeapOrPtr;
     tmp = 2;
-    Object4* result = (Object4*)(Scaleform_Memory_pGlobalHeap->vf14(value4, 0x1fc8, &tmp));
+    Object4* result = (Object4*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(value4, 0x1fc8, &tmp));
     result->m1fc0 = 0;
     if (apArg1->LastPage != 0)
     {

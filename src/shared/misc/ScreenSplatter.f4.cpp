@@ -1,4 +1,5 @@
 // Functions of shared/misc/ScreenSplatter in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT2_SPECIAL_MEMBERS
@@ -28,14 +29,6 @@
 
 // @f4 0x1401e4af0  shared/misc/ScreenSplatter.cpp:55
 namespace ns_BSSplatterExtraData_KillSDM {
-class BSFixedString
-{
-public:
-	BSFixedString(const char*);
-	~BSFixedString();
-
-	void* pData;
-};
 
 extern char BSSplatterExtraData_sTag[];
 void BSFixedString_operator_assign_2(void*, const BSFixedString&);
@@ -168,12 +161,6 @@ void ScreenSplatter::Update() {
 
 // @f4 0x1401e4d30  shared/misc/ScreenSplatter.cpp:201
 namespace ns_ScreenSplatter_Activate {
-class BSFixedString {
-    const char* value;
-public:
-    BSFixedString(const char*);
-    ~BSFixedString();
-};
 extern BSFixedString BSSplatterExtraData_sTag;
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -207,7 +194,7 @@ class NiNode : public NiAVObject {
 public:
     struct Dispatch {
         void* otherMethods[58];
-        void (*Attach)(NiNode*, NiAVObject*, bool);
+        void (*AttachChild)(NiNode*, NiAVObject*, bool);
     };
     Dispatch* methods;
 };
@@ -249,7 +236,7 @@ void ScreenSplatter::Activate(unsigned auiCount, float afDuration, ScreenSplatte
             BSSplatterExtraData* extra = new BSSplatterExtraData(splatterData);
             NiObjectNET_AddExtraData(pnode, extra);
             NiObjectNET_SetName_2(pnode, BSFixedString("ScreenSplatterRoot"));
-            ScreenSplatter_spRoot->methods->Attach(ScreenSplatter_spRoot, pnode, true);
+            ScreenSplatter_spRoot->methods->AttachChild(ScreenSplatter_spRoot, pnode, true);
             BSBloodSplatterShaderProperty_SetFadeSourceRecurse(pnode, &extra->data.fAlpha);
             NiUpdateData UpdateData;
             NiAVObject_Update(ScreenSplatter_spRoot, UpdateData);

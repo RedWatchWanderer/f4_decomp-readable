@@ -1,5 +1,7 @@
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NiPoint3.h"
 
 class MemoryManager {
 public:
@@ -49,15 +51,6 @@ template <class T> struct BSTSmartPointer {
       ptr = value;
       Release(old);
     }
-    return *this;
-  }
-};
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &pt) {
-    x = pt.x;
-    y = pt.y;
-    z = pt.z;
     return *this;
   }
 };

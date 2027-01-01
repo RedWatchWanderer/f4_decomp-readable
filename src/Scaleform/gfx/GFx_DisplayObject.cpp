@@ -697,7 +697,7 @@ struct MemoryHeap {
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual void unk60(void* arg) = 0;
+    virtual void Free(void* arg) = 0;
 };
 
 struct TreeNode {
@@ -732,13 +732,13 @@ void Scaleform_GFx_DisplayObjectBase_dtor(DisplayObjectBase* obj)
     obj->unk18 = &Scaleform_GFx_DisplayObjectBase_vftable_LogBase;
 
     if (first)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(first);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(first);
 
     if (obj->pPerspectiveData)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(obj->pPerspectiveData);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(obj->pPerspectiveData);
 
     if (obj->pIndXFormData)
-        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->unk60(obj->pIndXFormData);
+        (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(obj->pIndXFormData);
 
     uint8_t index = obj->AvmObjOffset;
     if (index)
@@ -1562,13 +1562,13 @@ struct ASMovieRootBase
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8();
+    virtual void FindTarget();
 };
 
 
 void MovieImpl::FindTarget()
 {
-    m18->vf8();
+    m18->FindTarget();
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_FindTarget
 
@@ -1594,7 +1594,7 @@ struct ASMovieRootBase
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual void vf8(void*, void*);
+    virtual void FindTarget(void*, void*);
 };
 
 struct CharacterHandle
@@ -1607,7 +1607,7 @@ struct CharacterHandle
 
 void CharacterHandle::ForceResolveCharacter(MovieImpl* proot)
 {
-    proot->pASMovieRoot->vf8(&m18, this);
+    proot->pASMovieRoot->FindTarget(&m18, this);
 }
 }   // namespace ns_Scaleform_GFx_CharacterHandle_ForceResolveCharacter
 

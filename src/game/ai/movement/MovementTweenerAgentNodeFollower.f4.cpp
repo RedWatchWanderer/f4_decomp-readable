@@ -1,4 +1,6 @@
 // Functions of game/ai/movement/MovementTweenerAgentNodeFollower in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "BSReadWriteLock.h"
@@ -16,6 +18,7 @@
 #include "IMovementState.h"
 #include "types/MovementAgent.h"
 #include "NiPointer.h"
+#include "NiPoint3.h"
 
 // @f4 0x140f3eee0  game/ai/movement/MovementTweenerAgentNodeFollower.cpp:41
 namespace ns_MovementTweenerAgentNodeFollower_ctor {
@@ -141,27 +144,6 @@ public:
     {
         if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
             DeleteSelf();
-    }
-};
-
-struct NiPoint3
-{
-    float x, y, z;
-
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    NiPoint3& operator-=(const NiPoint3& arPoint)
-    {
-        x -= arPoint.x;
-        y -= arPoint.y;
-        z -= arPoint.z;
-        return *this;
     }
 };
 

@@ -41,7 +41,7 @@ extern "C" uint8_t fRadioPathSearchFailTimeMult[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fRadioPathSearchFailTimeMult'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -91,7 +91,7 @@ extern "C" uint8_t fRadioRadiusCheckInterval[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fRadioRadiusCheckInterval'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -111,7 +111,7 @@ extern "C" uint8_t fRadioStaleLocInterval[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fRadioStaleLocInterval'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

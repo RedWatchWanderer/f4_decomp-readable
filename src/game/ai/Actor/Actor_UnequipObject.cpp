@@ -510,7 +510,7 @@ public:
     bool IsPipboyLightOn() const;
 };
 
-extern PlayerCharacter* TESObjectREFR_pPlayerRefr;   // the player, as the actor lists know it
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr; // the player, as the actor lists know it
 extern PlayerCharacter* pPlayer;   // PlayerCharacter::pinstanceS
 extern const char* sCantUnequipGeneric_uValue_str;        // the text of the "cannot unequip" message setting
 extern bool bDisableGearedUp_uValue_str;                // set while forced unequips may not keep a weapon geared up

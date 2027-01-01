@@ -154,7 +154,7 @@ struct HUDComponentBase {
     void EnableWidgetDisplay();
 };
 
-// src: reasoned name (one instance of a template). Sets the flag at +0xf1 to 1 and clears the one at +0xc0.
+// src: PDB 1.10.155 (name) (one instance of a template). Sets the flag at +0xf1 to 1 and clears the one at +0xc0.
 void HUDComponentBase::EnableWidgetDisplay()
 {
     bWidgetDisplayEnabled = true;
@@ -173,7 +173,7 @@ struct HUDComponentBase {
     void DisableWidgetDisplay();
 };
 
-// src: reasoned name (one instance of a template). Sets the flag at +0xf1 to 0 and clears the one at +0xc0.
+// src: PDB 1.10.155 (name) (one instance of a template). Sets the flag at +0xf1 to 0 and clears the one at +0xc0.
 void HUDComponentBase::DisableWidgetDisplay()
 {
     bWidgetDisplayEnabled = false;
@@ -196,7 +196,7 @@ struct HUDComponentBase {
     void EnableWidgetDisplayMS(uint32_t duration);
 };
 
-// src: reasoned name. Starts the timer for the duration from now.
+// src: PDB 1.10.155 (name). Starts the timer for the duration from now.
 void HUDComponentBase::EnableWidgetDisplayMS(uint32_t arMilliSecondsToDelayUntilFadeOut)
 {
     bWidgetDisplayEnabled = false;
@@ -567,7 +567,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a78e60  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -717,7 +717,7 @@ void init_bhkConvert_vHk2BSScaleSC_HUDComponentBase()
 // @f4 0x142bc83d0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -732,7 +732,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc8430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDComponentBase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDComponentBase()
 {
@@ -741,7 +741,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDComponen
 
 // @f4 0x142bc8440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDComponentBase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDComponentBase()
 {
@@ -750,7 +750,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDComponent
 
 // @f4 0x142bc8450
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDComponentBase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDComponentBase()
 {

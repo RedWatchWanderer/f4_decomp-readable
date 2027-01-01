@@ -20,7 +20,7 @@ extern void TESObjectCELL_Detach(TESObjectCELL *self, bool abDetachHavok, bool a
 class GridCellArray;
 struct GridMethods {
     void (*operations[6])();
-    void (*ClearTileExtraPair)(GridCellArray*, unsigned, unsigned);
+    void (*ClearItem)(GridCellArray*, unsigned, unsigned);
 };
 class GridArray {
 protected:
@@ -80,7 +80,7 @@ void GridCellArray::Detach(unsigned aiX, unsigned aiY)
         } else {
             TESObjectCELL_Detach(pgridcell->pCell, true, false);
         }
-        methods->ClearTileExtraPair(this, aiX, aiY);
+        methods->ClearItem(this, aiX, aiY);
     }
 }
 }   // namespace ns_GridCellArray_Detach
@@ -135,7 +135,7 @@ public:
 
     void AttachAllLand3D();
 
-    GridCell* pGridCellA;  // src: reasoned name
+    GridCell* pGridCellA;  // src: PDB 1.10.155 (name)
     uint64_t unk20;
     uint64_t QueuedAttachA_pBuffer;
     uint64_t unk30;
@@ -145,7 +145,7 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint32_t WorldCenter_z;
-    bool bLandAttached;  // src: reasoned name
+    bool bLandAttached;  // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x1401d3230

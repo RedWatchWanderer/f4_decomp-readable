@@ -1,4 +1,8 @@
 // Functions of bspathfinding/BSNavmeshBounds in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "MemoryManager.h"
@@ -19,6 +23,7 @@
 #include "types/BSNavmeshBounds.h"
 #include "types/BSCompressedNavmeshBounds.h"
 #include "types/EditorNavMeshBounds.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -67,11 +72,11 @@ inline MemoryManager &GetManager() {
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void ReadFloat(float &) = 0;
   virtual void ReadDouble(double &) = 0;
   virtual void ReadSigned(int &) = 0;
-  virtual void ReadUnsigned(unsigned &) = 0;
+  virtual void DoRead(unsigned &) = 0;
   virtual void ReadShort(short &) = 0;
   virtual void ReadUnsignedShort(unsigned short &) = 0;
 };
@@ -114,7 +119,7 @@ void BSNavmeshBounds::Read(BSPathingStreamRead &aStream) {
     pVertices = 0;
   }
   unsigned uisize = 0;
-  aStream.ReadUnsigned(uisize);
+  aStream.DoRead(uisize);
   uiNumTriangles = static_cast<unsigned short>(uisize);
   if (uiNumTriangles) {
     unsigned bytes = uiNumTriangles * unsigned(sizeof(*pTriangles));
@@ -123,7 +128,7 @@ void BSNavmeshBounds::Read(BSPathingStreamRead &aStream) {
     for (unsigned short i = 0; i < uiNumTriangles; ++i)
       pTriangles[i].Read(aStream);
   }
-  aStream.ReadUnsigned(uisize);
+  aStream.DoRead(uisize);
   uiNumVertices = static_cast<unsigned short>(uisize);
   if (uiNumVertices) {
     unsigned bytes = uiNumVertices * unsigned(sizeof(*pVertices));
@@ -164,7 +169,7 @@ struct BSPathingStreamWrite {
     virtual void WriteFloat(float value);
     virtual void unk10();
     virtual void unk18();
-    virtual void WriteCount(uint16_t count);
+    virtual void DoWrite(uint16_t count);
     virtual void unk28();
     virtual void WriteUInt16(uint16_t value);
 };
@@ -178,7 +183,7 @@ void BSNavmeshBounds_Write(BSNavmeshBounds* source, BSPathingStreamWrite& aStrea
     aStream.WriteFloat(source->BoundingBoxMax_y);
     aStream.WriteFloat(source->BoundingBoxMax_z);
 
-    aStream.WriteCount(source->uiNumTriangles);
+    aStream.DoWrite(source->uiNumTriangles);
     for (uint16_t i = 0; i < source->uiNumTriangles; ++i) {
         Ref<const NavMeshBoundsTriangle> triples = { source->pTriangles };
         aStream.WriteUInt16(triples.p[i].unk00);
@@ -186,7 +191,7 @@ void BSNavmeshBounds_Write(BSNavmeshBounds* source, BSPathingStreamWrite& aStrea
         aStream.WriteUInt16(triples.p[i].unk04);
     }
 
-    aStream.WriteCount(source->uiNumVertices);
+    aStream.DoWrite(source->uiNumVertices);
     for (uint16_t i = 0; i < source->uiNumVertices; ++i) {
         Ref<const NiPoint3> triples = { source->pVertices };
         aStream.WriteFloat(triples.p[i].x);
@@ -353,7 +358,7 @@ void BSNavmeshBounds_NavMeshBoundsTriangle_Read(uint16_t* values, BSPathingStrea
 namespace ns_BSNavmeshBounds_NavMeshBoundsTriangle_Write {
 struct VTable {
     uint64_t unk_field_1[6];
-    void (*func30)(void* self, uint16_t value);
+    void (*DoWrite)(void* self, uint16_t value);
 };
 
 struct BSPathingStreamWrite {
@@ -369,11 +374,11 @@ struct NavMeshBoundsTriangle {
 extern "C" void BSNavmeshBounds_NavMeshBoundsTriangle_Write(NavMeshBoundsTriangle* src, BSPathingStreamWrite& aStream)
 {
     VTable* vt = aStream.vtable;
-    vt->func30(&aStream, src->unk00);
+    vt->DoWrite(&aStream, src->unk00);
     vt = aStream.vtable;
-    vt->func30(&aStream, src->unk02);
+    vt->DoWrite(&aStream, src->unk02);
     vt = aStream.vtable;
-    vt->func30(&aStream, src->unk04);
+    vt->DoWrite(&aStream, src->unk04);
 }
 }   // namespace ns_BSNavmeshBounds_NavMeshBoundsTriangle_Write
 
@@ -446,15 +451,6 @@ void BSCompressedNavmeshBounds_dtor(BSCompressedNavmeshBounds* self)
 
 // @f4 0x142511180  bspathfinding/BSNavmeshBounds.cpp:1124
 namespace ns_BSCompressedNavmeshBounds_ToBSNavmeshBounds {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-    return *this;
-  }
-};
 struct NavMeshBoundsVertex {
   unsigned char x, y, z;
 };
@@ -813,16 +809,6 @@ inline MemoryManager& GetMemoryManager()
 
 inline ScrapHeap* GetScrapHeap() { return GetMemoryManager().GetThreadScrapHeap(); }
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& rhs) {
-        x = rhs.x;
-        y = rhs.y;
-        z = rhs.z;
-        return *this;
-    }
-};
-
 struct EditorNavMeshBoundsVertex {
     NiPoint3 position;
     char connectivity[36];
@@ -939,20 +925,6 @@ inline void MemoryManager::ScrapFree(void* apMemory)
     MemoryManager_Instance_cbuffer.GetThreadScrapHeap()->Deallocate(apMemory);
 }
 
-// A point.  src: PC_PDB_2019 NiPoint3
-struct NiPoint3 {
-    NiPoint3& operator=(const NiPoint3& aPt)
-    {
-        x = aPt.x;
-        y = aPt.y;
-        z = aPt.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 struct EditorNavMeshBoundsTriangle;
 struct EditorNavMeshBoundsVertex;
@@ -1626,17 +1598,6 @@ public:
     BSTArrayBase base;
 };
 
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator-(const NiPoint3& kPt) const { return NiPoint3(x - kPt.x, y - kPt.y, z - kPt.z); }
-
-    float x;
-    float y;
-    float z;
-};
-
 struct EditorNavMeshBoundsTriangle;
 
 struct EditorNavMeshBoundsVertex {
@@ -2150,7 +2111,7 @@ struct ScrapArrayParts {
     BSTArrayBase base;                // 18
 };
 
-// src: reasoned name. An object with a scrap-heap array at +0x10.
+// src: PDB 1.10.155 (name). An object with a scrap-heap array at +0x10.
 struct EditorNavMeshBoundsVertex {
     char unk00[0x10];
     ScrapArrayParts Triangles;  // 10
@@ -2245,191 +2206,28 @@ void* EditorNavMeshBoundsVertex_scalar_deleting_dtor(EditorNavMeshBoundsVertex* 
 }   // namespace ns_EditorNavMeshBoundsVertex_scalar_deleting_dtor
 
 // @f4 0x142513ad0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_Add {
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<EditorNavMeshBoundsTriangle*, BSScrapArrayAllocator>::Add(EditorNavMeshBoundsTriangle* const&);
 
 // @f4 0x142513b30  bscore/BSTArray.inl:584
-namespace ns_BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_Add {
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<EditorNavMeshBoundsVertex*, BSScrapArrayAllocator>::Add(EditorNavMeshBoundsVertex* const&);
 
 // @f4 0x142513b90  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_EditorNavMeshBoundsTriangle {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_AddUninitialized_EditorNavMeshBoundsTriangle();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_AddUninitialized_EditorNavMeshBoundsTriangle()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_AddUninitialized_EditorNavMeshBoundsTriangle
+template unsigned int BSTArray<EditorNavMeshBoundsTriangle*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x142513bd0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_EditorNavMeshBoundsVertex {
-struct EditorNavMeshBoundsVertex;  // EditorNavMeshBoundsVertex
-class ScrapHeap;
-
-// BSTArray<EditorNavMeshBoundsVertex*, BSScrapArrayAllocator>
-struct EditorNavMeshBoundsVertexPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t EditorNavMeshBoundsVertexPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(EditorNavMeshBoundsVertex*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_EditorNavMeshBoundsVertex
+template unsigned int BSTArray<EditorNavMeshBoundsVertex*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x142513c20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_Clear
+template void BSTArray<EditorNavMeshBoundsTriangle*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x142513c50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_Clear
+template void BSTArray<EditorNavMeshBoundsVertex*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x142513ce0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_MoveItems {
-extern "C" {
-    void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
-}
-
-void BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* param_rax = self;
-    void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
-
-    uint32_t stack_28 = 8;
-    uint32_t stack_20 = aiCount;
-    uint32_t arg_r8 = aiSrcIndex;
-    uint32_t arg_rdx = aiDestIndex;
-
-    BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)self + 0x18),
-        param_rdx_deref,
-        arg_rdx,
-        arg_r8,
-        stack_20,
-        stack_28
-    );
-}
-}   // namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_MoveItems
+template void BSTArray<EditorNavMeshBoundsTriangle*, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x142513d10  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_MoveItems {
-extern "C" {
-    void BSTArrayBase_MoveItems(BSTArrayBase* self, void* param_rdx, uint32_t param_r8, uint32_t param_r9, uint32_t param_rsp_20, uint32_t param_rsp_28);
-}
-
-void BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_MoveItems(BSTArrayBase* self, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    void* param_rax = self;
-    void* param_rdx_deref = *(void**)((uint8_t*)param_rax + 8);
-
-    uint32_t stack_28 = 8;
-    uint32_t stack_20 = aiCount;
-    uint32_t arg_r8 = aiSrcIndex;
-    uint32_t arg_rdx = aiDestIndex;
-
-    BSTArrayBase_MoveItems(
-        (BSTArrayBase*)((uint8_t*)self + 0x18),
-        param_rdx_deref,
-        arg_rdx,
-        arg_r8,
-        stack_20,
-        stack_28
-    );
-}
-}   // namespace ns_BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_MoveItems
+template void BSTArray<EditorNavMeshBoundsVertex*, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x142513d50  bspathfinding/bspathingstream.h:69
 namespace ns_BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Read {
@@ -2454,144 +2252,19 @@ bool BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Read(BSPathingS
 }   // namespace ns_BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Read
 
 // @f4 0x142513d90  bscore/BSTArray.inl:1146
-void BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_RemoveFast(void* self, uint32_t index, uint32_t count)
-{
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
-    uint32_t tail = base->size - index - count;
-    uint32_t moveCount = (tail < count) ? tail : count;
-    base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x8);
-    base->size -= count;
-}
+template void BSTArray<EditorNavMeshBoundsTriangle*, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x142513df0  bscore/BSTArray.inl:1146
-// BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_RemoveFast: removes a_count pointers at a_index without preserving order: fills the gap
-// with elements taken from the end of the array.
-
-struct UnorderedPointerList
-{
-    void BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_RemoveFast(uint32_t a_index, uint32_t a_count);
-
-    void* pScrapHeap;
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-void UnorderedPointerList::BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_RemoveFast(uint32_t a_index, uint32_t a_count)
-{
-    uint32_t size = base.size;
-    uint32_t tail = size - a_index - a_count;
-    uint32_t moveCount = tail < a_count ? tail : a_count;
-    base.MoveItems(allocator.data, a_index, size - moveCount, moveCount, 8);
-    base.size -= a_count;
-}
+template void BSTArray<EditorNavMeshBoundsVertex*, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x142513e50  bscore/BSTArray.inl:451
-namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<EditorNavMeshBoundsTriangle*, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142513e90  bscore/BSTArray.inl:380
-namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_SetSize {
-struct EditorNavMeshBoundsTriangle;  // EditorNavMeshBoundsTriangle
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<EditorNavMeshBoundsTriangle*, BSScrapArrayAllocator>
-struct EditorNavMeshBoundsTrianglePtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool EditorNavMeshBoundsTrianglePtrArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(EditorNavMeshBoundsTriangle*));
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(EditorNavMeshBoundsTriangle*));
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_EditorNavMeshBoundsTriangle_BSScrapArrayAllocator_SetSize
+template bool BSTArray<EditorNavMeshBoundsTriangle*, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x142513f20  bscore/BSTArray.inl:380
-namespace ns_BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_SetSize {
-// An array of 8-byte items preceded by one pointer-sized member.
-struct PointerArray
-{
-    void* pScrapHeap;                // 0x00
-    BSTArrayHeapAllocator heap;  // 0x08
-    BSTArrayBase base;           // 0x18
-};
-
-bool BSScrapArrayAllocator_Allocate(PointerArray* array, uint32_t count, uint32_t itemSize);
-bool BSScrapArrayAllocator_Reallocate(PointerArray* array, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// Sets the item count, growing the storage when the new count does not fit.
-bool BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0)
-    {
-        if (array->heap.data)
-        {
-            array->base.size = 0;
-        }
-    }
-    else if (aiNewSize == array->base.size)
-    {
-        bres = true;
-    }
-    else if (aiNewSize > array->heap.capacity)
-    {
-        if (array->heap.capacity == 0)
-        {
-            bres = BSScrapArrayAllocator_Allocate(array, aiNewSize, 8);
-        }
-        else
-        {
-            bres = BSScrapArrayAllocator_Reallocate(array, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres)
-    {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_EditorNavMeshBoundsVertex_BSScrapArrayAllocator_SetSize
+template bool BSTArray<EditorNavMeshBoundsVertex*, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x142513fb0  bspathfinding/bspathingstream.h:64
 namespace ns_BSPathingStream_Trait_BSNavmeshBounds_NavMeshBoundsTriangle_Write {

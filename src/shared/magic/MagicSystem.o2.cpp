@@ -1,4 +1,6 @@
 // Functions of shared/magic/MagicSystem in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include <intrin.h>
@@ -19,6 +21,7 @@
 #include "enums/MagicSystem_School.h"
 #include "layout/BGSEquipSlot.h"
 #include "layout/BSTArray_BGSEquipSlot.h"
+#include "BSTArray.inl"
 
 class ActorValueInfo;
 class EffectSetting;
@@ -45,11 +48,12 @@ uint32_t MagicSystem_GetShowMagicStats()
 }   // namespace ns_MagicSystem_GetShowMagicStats
 
 // @f4 0x14007b8c0  shared/magic/MagicSystem.cpp:292
+// src: PDB 1.10.155 name MagicSystem::GetMagicFailureSound.
 struct SharedMagicDefaults;
 extern SharedMagicDefaults* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
-// src: reasoned name; selects a default form by category and validates its form type.
-TESForm* SelectDefaultMagicForm(uint32_t category)
+// description (ours): selects a default form by category and validates its form type.
+TESForm* MagicSystem_GetMagicFailureSound(uint32_t category)
 {
     SharedMagicDefaults* defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     TESForm* const* choices = reinterpret_cast<TESForm* const*>(reinterpret_cast<const uint8_t*>(defaults) + 0x590);
@@ -184,13 +188,13 @@ void* MagicSystem_GetCannotCastString(int aeReason)
 }   // namespace ns_MagicSystem_GetCannotCastString
 
 // @f4 0x14007bb40  shared/magic/MagicSystem.cpp:512
+// src: PDB 1.10.155 name MagicSystem::RegisterNoCastReason.
 extern "C" {
 extern BSTArrayHeapAllocator EffectNoCastReasonsA;
 extern BSTArrayBase EffectNoCastReasonsA_iSize;
 }
 
-// src: reasoned name
-uint32_t AppendPointerAndGetId(void* value)
+uint32_t MagicSystem_RegisterNoCastReason(void* value)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&EffectNoCastReasonsA);
     uint32_t index = EffectNoCastReasonsA_iSize.AddUninitialized(
@@ -861,33 +865,12 @@ void* FixedStrings_QRightMagicNode()
 }   // namespace ns_FixedStrings_QRightMagicNode
 
 // @f4 0x14007c720  bscore/BSTArray.inl:276
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct Owner {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_begin(Owner* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
+class BGSEquipSlot;
+template BSTArrayConstIterator<BGSEquipSlot*> BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x14007c740  bscore/BSTArray.inl:297
-struct S740 { void** data; char pad[8]; uint32_t iSize; };
-
-void** BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_end(S740* self, void** out)
-{
-    uint32_t n = self->iSize;
-    if (n == 0) { *out = 0; return out; }
-    *out = self->data + n;
-    return out;
-}
+class BGSEquipSlot;
+template BSTArrayConstIterator<BGSEquipSlot*> BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator>::end() const;
 
 // @f4 0x1429a4400  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicSystem {
@@ -1054,7 +1037,7 @@ extern "C" float vBS2HkScaleSC_MagicSystem;
 extern "C" float vBS2HkScaleSC_m128_f32_1_MagicSystem;
 extern "C" float vBS2HkScaleSC_m128_f32_2_MagicSystem;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_MagicSystem()
 {
     float v = fBS2HkScaleSC_MagicSystem;
@@ -1071,7 +1054,7 @@ extern "C" float vHk2BSScaleSC_MagicSystem;
 extern "C" float vHk2BSScaleSC_m128_f32_1_MagicSystem;
 extern "C" float vHk2BSScaleSC_m128_f32_2_MagicSystem;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_MagicSystem()
 {
     float v = fHk2BSScaleSC_MagicSystem;
@@ -1099,7 +1082,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -1116,7 +1099,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b53350
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicSystem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicSystem()
 {
@@ -1125,7 +1108,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicSystem
 
 // @f4 0x142b53360
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicSystem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicSystem()
 {
@@ -1134,7 +1117,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicSystem(
 
 // @f4 0x142b53370
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicSystem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicSystem()
 {

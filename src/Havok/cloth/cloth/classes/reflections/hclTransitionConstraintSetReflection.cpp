@@ -15,7 +15,7 @@ void cleanupLoadedObjecthclTransitionConstraintSetPerParticle()
 
 // @f4 0x141e03da0  Havok/cloth/cloth/classes/reflections/hclTransitionConstraintSetReflection.cpp:130
 namespace ns_cleanupLoadedObjecthclTransitionConstraintSet {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclTransitionConstraintSet;
 
@@ -185,55 +185,20 @@ hclTransitionConstraintSet* hclTransitionConstraintSet::hclTransitionConstraintS
 
 // @f4 0x141e03f80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDeallocate {
-// Empties a Havok array of 16-byte elements and gives its buffer back to the allocator (unless the buffer is not
-// owned), leaving it with no storage.
-
-
 struct PerParticle
 {
 	float x, m_toAnimDelay, m_toSimDelay, m_toSimMaxDistance;
 };
-
-struct hkArrayBase_hclTransitionConstraintSet_PerParticle
-{
-	void hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDeallocate(hkMemoryAllocator* a_allocator);
-
-	PerParticle* m_data;            // 00
-	int32_t m_size;               // 08
-	int32_t m_capacityAndFlags;   // 0C
-};
-
-void hkArrayBase_hclTransitionConstraintSet_PerParticle::hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDeallocate(hkMemoryAllocator* alloc)
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc->bufFree(m_data, (int32_t)((m_capacityAndFlags & 0x3FFFFFFF) * sizeof(PerParticle)));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclTransitionConstraintSet_PerParticle_clearAndDeallocate::PerParticle>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141e03ff0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclTransitionConstraintSet {
-struct hkArray_hclTransitionConstraintSet_PerParticle {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct PerParticle {
+    uint64_t f[2];   // size 0x10
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hclTransitionConstraintSet(hkArray_hclTransitionConstraintSet_PerParticle* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclTransitionConstraintSet
+template void hkArray<ns_hkArray_clearAndDeallocate_hclTransitionConstraintSet::PerParticle, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0f9d0  Havok/cloth/cloth/classes/reflections/hclTransitionConstraintSetReflection.cpp:114
 // The dynamic initializer of a static object, written out as the function the compiler generates, because the

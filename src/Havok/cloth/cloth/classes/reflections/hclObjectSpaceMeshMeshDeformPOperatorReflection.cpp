@@ -5,7 +5,7 @@
 
 // @f4 0x141dfe4f0  Havok/cloth/cloth/classes/reflections/hclObjectSpaceMeshMeshDeformPOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclObjectSpaceMeshMeshDeformPOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclObjectSpaceMeshMeshDeformPOperator;
 

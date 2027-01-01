@@ -1,4 +1,6 @@
 // Functions of bsmain/BSBoneLODExtraData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -14,6 +16,8 @@
 #include "types/NiStream.h"
 #include "types/BSBoneLODTuple.h"
 #include "types/BSBoneLODExtraData.h"
+#include "shared/NiBinaryStream.h"
+#include "BSTArray.inl"
 
 // @f4 0x141cf8c00  bsmain/BSBoneLODExtraData.cpp:233
 namespace ns_BSBoneLODTuple_SaveBinary {
@@ -21,25 +25,6 @@ struct BSBoneLODTuple
 {
     uint8_t unknown000[0x8];
     unsigned char BoneName[0x8];
-};
-
-struct NiBinaryStream
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(BSBoneLODTuple* result, int count);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(BSBoneLODTuple* apBuffer, int auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
 };
 
 struct NiStream
@@ -82,11 +67,6 @@ struct NiStream
     }
 };
 
-struct BSFixedString
-{
-    const char* pData;
-};
-
 struct BSBoneLODTuple
 {
     uint32_t uiDistance;
@@ -116,16 +96,8 @@ BSBoneLODExtraData* BSBoneLODExtraData_CreateClone(BSBoneLODExtraData* self)
 
 // @f4 0x141cf8cd0  bsmain/BSBoneLODExtraData.cpp:68
 namespace ns_BSBoneLODExtraData_CopyMembers {
-struct BSFixedString;
 extern void BSFixedString_ctor_2(BSFixedString* name, const BSFixedString* other);
 extern void BSFixedString_dtor(BSFixedString* name);
-
-struct BSFixedString {
-    const char* pData;
-
-    BSFixedString(const BSFixedString& other) { BSFixedString_ctor_2(this, &other); }
-    ~BSFixedString() { BSFixedString_dtor(this); }
-};
 
 struct BSBoneLODTuple {
     uint32_t uiDistance;
@@ -138,13 +110,13 @@ struct EntryList {
     BSTArrayBase base;
 };
 
-extern void NiExtraData_CopyMembers(EntryList* list, EntryList* target);
+extern void NiExtraData_CopyMembers(EntryList* list, EntryList* target, NiCloningProcess&);
 extern void BSBoneLODExtraData_AddBoneLODData(EntryList* target, uint32_t id, BSFixedString* name) throw();
 
 // src: reasoned name (copies the base data, then adds every entry to the target)
-void EntryList_CopyTo(EntryList* list, EntryList* pDest)
+void EntryList_CopyTo(EntryList* list, EntryList* pDest, NiCloningProcess& arCloneData)
 {
-    NiExtraData_CopyMembers(list, pDest);
+    NiExtraData_CopyMembers(list, pDest, arCloneData);
     for (uint32_t ui = 0; ui < list->base.size; ++ui) {
         BSBoneLODTuple boneLODData = static_cast<BSBoneLODTuple*>(list->allocator.data)[ui];
         BSBoneLODExtraData_AddBoneLODData(pDest, boneLODData.uiDistance, &boneLODData.BoneName);
@@ -333,7 +305,7 @@ BSBoneLODExtraData::~BSBoneLODExtraData()
 }   // namespace ns_BSBoneLODExtraData_dtor
 
 // @f4 0x141cf9230  bsmain/BSBoneLODExtraData.cpp:174
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSBoneLODExtraData::Create
 void BSBoneLODExtraData_CreateObject();
 
 void CreateNS_BSBoneLODExtraData_Create(void)
@@ -925,24 +897,7 @@ int BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_Insert(BSTArray_BSBoneLODTuple
 }   // namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_Insert
 
 // @f4 0x141cf9910  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 16);
-}
-}   // namespace ns_BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_InsertUninitialized
+template bool BSTArray<BSBoneLODTuple, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x141cf9950  bsmain/BSBoneLODExtraData.h:104
 namespace ns_BSBoneLODExtraData_KeepForExport {
@@ -1068,7 +1023,7 @@ void init_BSBoneLODExtraData_ms_RTTI()
 
 // @f4 0x142bfebe0
 namespace ns_atexit_BSBoneLODExtraData_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSBoneLODExtraData::TagS'
 
 extern char BSBoneLODExtraData_TagS;
 void BSFixedString_dtor(void *object);

@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatArea in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AITimer.h"
 #include "NiPoint2.h"
@@ -426,21 +429,6 @@ bool CombatAreaShape::CheckLocation(const BSPathingLocation& arPathingLocation, 
 
 // @f4 0x140ffb6b0  game/ai/combat/CombatArea.cpp:180
 namespace ns_CombatAreaShape_CheckStraightLine {
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3& operator=(const NiPoint3& arRhs) { x = arRhs.x; y = arRhs.y; z = arRhs.z; return *this; }
-    NiPoint3 operator+(const NiPoint3& arRhs) const { return NiPoint3(x + arRhs.x, y + arRhs.y, z + arRhs.z); }
-    NiPoint3 operator-(const NiPoint3& arRhs) const { return NiPoint3(x - arRhs.x, y - arRhs.y, z - arRhs.z); }
-    NiPoint3 operator*(float fScale) const { return NiPoint3(x * fScale, y * fScale, z * fScale); }
-    float SqrLength() const { return x * x + y * y + z * z; }
-};
 
 
 class CombatController;
@@ -2605,13 +2593,13 @@ class CombatBehaviorStack
 public:
     void CheckBuffer(uint32_t auiSize);
 
-    // Address of the value stored at auiOffset.  src: reasoned name
+    // Address of the value stored at auiOffset.  src: PDB 1.10.155 (name)
     void* GetData(uint32_t auiOffset) const { return pBuffer + auiOffset; }
     // A value slot on a stack: the stack and the slot's offset.  src: reasoned name
     struct Handle
     {
         Handle(CombatBehaviorStack* apStack, uint32_t auiOffset) : pStack(apStack), uiOffset(auiOffset) {}
-        // Address of the slot (0 without a stack).  src: reasoned name
+        // Address of the slot (0 without a stack).  src: PDB 1.10.155 (name)
         void* GetData() const
         {
             void* pdata = 0;
@@ -6366,7 +6354,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatArea()
 // @f4 0x142be9e80
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -6381,7 +6369,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be9ee0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatArea {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatArea()
 {
@@ -6390,7 +6378,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatArea(
 
 // @f4 0x142be9ef0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatArea {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatArea()
 {
@@ -6399,7 +6387,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatArea()
 
 // @f4 0x142be9f00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatArea {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatArea()
 {
@@ -6408,7 +6396,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatArea()
 
 // @f4 0x142be9f10
 namespace ns_atexit_CombatAreaInvalidatedAreaSetKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatAreaInvalidatedAreaSetKey'
 
 extern char CombatAreaInvalidatedAreaSetKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -6418,7 +6406,7 @@ void atexit_CombatAreaInvalidatedAreaSetKey() { CombatBlackboardMemberBase_dtor(
 
 // @f4 0x142be9f20
 namespace ns_atexit_registerCombatAreaHoldPosition {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatAreaHoldPosition'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatAreaHoldPosition;
@@ -6431,7 +6419,7 @@ void atexit_registerCombatAreaHoldPosition()
 
 // @f4 0x142be9f30
 namespace ns_atexit_registerCombatAreaReference {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatAreaReference'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatAreaReference;
@@ -6444,7 +6432,7 @@ void atexit_registerCombatAreaReference()
 
 // @f4 0x142be9f40
 namespace ns_atexit_registerCombatAreaShape {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatAreaShape'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatAreaShape;
@@ -6456,7 +6444,7 @@ void atexit_registerCombatAreaShape()
 }   // namespace ns_atexit_registerCombatAreaShape
 
 // @f4 0x142be9f50
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatAreaStandard'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatAreaStandard;

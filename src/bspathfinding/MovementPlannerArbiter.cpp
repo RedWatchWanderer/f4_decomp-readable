@@ -1,4 +1,9 @@
 // Functions of bspathfinding/MovementPlannerArbiter in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -26,6 +31,7 @@
 #include "IMovementState.h"
 #include "shared/BSPathingStreamRead.h"
 #include "layout/VelocityObstacle_ObstaclePolygon.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -426,7 +432,7 @@ public:
     virtual void Unk00();
     virtual void GetPlannerAgentType();
     virtual void UpdateSmallDelta();
-    virtual void Plan(void* input);     // 0x18
+    virtual void UpdateLargeDelta(void* input);     // 0x18
 };
 
 struct BSTArray_IMovementPlannerAgent_ptr
@@ -466,7 +472,7 @@ void MovementPlannerArbiter::MovementPlannerArbiter_UpdateLargeDelta(MovementUpd
         IMovementPlannerAgent** it = pAgentsA.begin();
         IMovementPlannerAgent** last = pAgentsA.end();
         for (; it != last; ++it)
-            (*it)->Plan(arUpdateData.data);
+            (*it)->UpdateLargeDelta(arUpdateData.data);
     }
 }
 }   // namespace ns_MovementPlannerArbiter_UpdateLargeDelta
@@ -611,14 +617,14 @@ void MovementPlannerArbiter_RemoveAllAgents(MovementPlannerArbiter* self) { if (
 
 // @f4 0x14253b600  bspathfinding/MovementPlannerArbiter.cpp:236
 // Intrusive-refcounted object: vtable at +0x00, atomic refcount at +0x08.
-// src: reasoned name (refcount slot at +0x08 and virtual release at slot 0 in the setter).
+// src: PDB 1.10.155 name MovementPlannerArbiter::SetTranslationArbitration; description (ours): (refcount slot at +0x08 and virtual release at slot 0 in the setter).
 struct RefCountedObject
 {
     virtual ~RefCountedObject();   // vtable slot 0
     volatile long refCount;                    // +0x08
 };
 
-// Owner of the intrusive pointer at +0x30.  src: reasoned name (MovementPlannerArbiter, virtual slot 1).
+// Owner of the intrusive pointer at +0x30.  description (ours): (MovementPlannerArbiter, virtual slot 1).
 struct LocalMovementPlannerArbiter
 {
     void* m_standin00;
@@ -630,11 +636,11 @@ struct LocalMovementPlannerArbiter
     RefCountedObject* m_currentPlan;   // +0x30
 
     // Installs a new intrusive-refcounted plan, releasing the previous one.
-    // src: reasoned name (MovementPlannerArbiter virtual function slot 1).
-    void SetCurrentPlan(RefCountedObject*& a_plan);
+    // description (ours): (MovementPlannerArbiter virtual function slot 1).
+    void SetTranslationArbitration(RefCountedObject*& a_plan);
 };
 
-void LocalMovementPlannerArbiter::SetCurrentPlan(RefCountedObject*& a_plan)
+void LocalMovementPlannerArbiter::SetTranslationArbitration(RefCountedObject*& a_plan)
 {
     RefCountedObject* pNew = a_plan;
     RefCountedObject* pOld = m_currentPlan;
@@ -1502,18 +1508,7 @@ CreatorObject* AutoRegisterMovementArbiterCreator_MovementPlannerArbiter_ctor(Cr
 }   // namespace ns_AutoRegisterMovementArbiterCreator_MovementPlannerArbiter_ctor
 
 // @f4 0x14253d750  bscore/BSTArray.inl:43
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+template BSTArray<IMovementPlannerAgent*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14253d770  bscore/BSTArray.inl:56
 namespace ns_BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_ctor {
@@ -1605,29 +1600,7 @@ layout::VelocityObstacle_ObstaclePolygon* VelocityObstacle_ObstaclePolygon_ctor_
 }
 
 // @f4 0x14253db90  bscore/BSTArray.inl:155
-namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_dtor {
-struct IMovementPlannerAgent;  // IMovementPlannerAgent
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<IMovementPlannerAgent*, BSTArrayHeapAllocator>
-struct IMovementPlannerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void IMovementPlannerAgentPtrArray::BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_dtor
+template BSTArray<IMovementPlannerAgent*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14253dbd0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_dtor {
@@ -2487,22 +2460,7 @@ uint32_t BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_Add(EntryArray* ar
 }   // namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_Add
 
 // @f4 0x14253e6b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_AddUninitialized {
-struct IMovementPlannerAgent;  // IMovementPlannerAgent
-
-// BSTArray<IMovementPlannerAgent*, BSTArrayHeapAllocator>
-struct IMovementPlannerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t IMovementPlannerAgentPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(IMovementPlannerAgent*));
-}
-}   // namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<IMovementPlannerAgent*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14253e6f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_AddUninitialized {
@@ -2546,8 +2504,8 @@ uint32_t AppendAlignedScrapEntryOfSize80(uint8_t* fields) {
 }   // namespace ns_BSTArray_AddUninitialized_MovementPlannerAgentReturnDataSmallDelta
 
 // @f4 0x14253e770  bscore/BSTObjectArena.h:554
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary380(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::Begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_ObstacleMovingSphere_BSTObjectArenaScrapAlloc_Begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -2610,25 +2568,7 @@ Position* BSTObjectArena::BSTObjectArena_Begin_VelocityObstacle(Position* result
 }   // namespace ns_BSTObjectArena_Begin_ObstaclePolygon
 
 // @f4 0x14253e850  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_Clear {
-struct IMovementPlannerAgent;  // IMovementPlannerAgent
-
-// BSTArray<IMovementPlannerAgent*, BSTArrayHeapAllocator>
-struct IMovementPlannerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IMovementPlannerAgentPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_Clear
+template void BSTArray<IMovementPlannerAgent*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14253e880  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_VelocitySample_BSTSmallArrayHeapAllocator_120_Clear {
@@ -2785,9 +2725,7 @@ void BSTDerivedCreator_MovementPlannerArbiter_MovementArbiter_Destroy(void*, Mov
 
 // @f4 0x14253e9b0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<IMovementPlannerAgent*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14253e9c0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -3226,20 +3164,7 @@ bool ReserveAlignedScrapArrayFor80ByteEntries(uint8_t* fields, uint32_t aiReserv
 }   // namespace ns_BSTArray_InitialReserve_MovementPlannerAgentReturnDataSmallDelta
 
 // @f4 0x14253ed10  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_MoveItems {
-struct IMovementPlannerAgent;  // IMovementPlannerAgent
-
-// BSTArray<IMovementPlannerAgent*, BSTArrayHeapAllocator>
-struct IMovementPlannerAgentPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void IMovementPlannerAgentPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(IMovementPlannerAgent*));
-}
-}   // namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<IMovementPlannerAgent*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14253ed80  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_IMovementPlannerAgent {
@@ -3294,19 +3219,7 @@ StaticObject* BSTSingletonImplicit_QInstance_IMovementPlannerAgent()
 }   // namespace ns_BSTSingletonImplicit_QInstance_IMovementPlannerAgent
 
 // @f4 0x14253eec0  bscore/BSTArray.inl:1146
-void BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+template void BSTArray<IMovementPlannerAgent*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14253ef40  bspathfinding/movementagentdatatracker.h:73
 namespace ns_MovementAgentNullTracker_TrackAgentData_IMovementPlannerAgent {
@@ -3321,25 +3234,7 @@ void MovementAgentNullTracker_TrackAgentData_IMovementPlannerAgent(MovementAgent
 }   // namespace ns_MovementAgentNullTracker_TrackAgentData_IMovementPlannerAgent
 
 // @f4 0x14253ef50  bscore/BSTArray.inl:286
-namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_begin {
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_IMovementPlannerAgent_ptr {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_begin(BSTArray_IMovementPlannerAgent_ptr* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_IMovementPlannerAgent_BSTArrayHeapAllocator_begin
+template BSTArrayIterator<IMovementPlannerAgent*> BSTArray<IMovementPlannerAgent*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x14253ef70  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_ObstacleMovingSphere {
@@ -3528,7 +3423,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerArbiter()
 
 // @f4 0x142c032d0
 namespace ns_atexit_IMovementPlannerAgent_StageString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementPlannerAgent::StageString'
 
 extern char IMovementPlannerAgent_StageString;
 void BSFixedString_dtor(void *object);
@@ -3538,7 +3433,7 @@ void atexit_IMovementPlannerAgent_StageString() { BSFixedString_dtor(&IMovementP
 
 // @f4 0x142c032e0
 namespace ns_atexit_IMovementPlannerSetArbitration_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementPlannerSetArbitration::TypeString'
 
 extern char IMovementPlannerSetArbitration_TypeString;
 void BSFixedString_dtor(void *object);
@@ -3547,7 +3442,7 @@ void atexit_IMovementPlannerSetArbitration_TypeString() { BSFixedString_dtor(&IM
 }   // namespace ns_atexit_IMovementPlannerSetArbitration_TypeString
 
 // @f4 0x142c032f0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementPlannerArbiter'
 
 extern char IBSTCreator_MovementArbiter_vftable;
 extern void* autoRegisterMovementPlannerArbiter;
@@ -3559,7 +3454,7 @@ void atexit_autoRegisterMovementPlannerArbiter()
 
 // @f4 0x142c03400
 namespace ns_atexit_BSTSingletonImplicit_instance_IMovementPlannerAgent {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MovementAgentNullTracker<IMovementPlannerAgent,MovementPlannerAgentReturnDataSmallDelta> >::QIns...'
 
 extern char IMovementAgentDataTracker_vftable_IMovementPlannerAgent;
 extern void* BSTSingletonImplicit_instance_IMovementPlannerAgent;
@@ -3572,7 +3467,7 @@ void atexit_BSTSingletonImplicit_instance_IMovementPlannerAgent()
 
 // @f4 0x142c03410
 namespace ns_atexit_MovementPlannerArbiter_QClassArbiterType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementPlannerArbiter::QClassArbiterType::typeString'
 
 extern char typeString_MovementPlannerArbiter;
 void BSFixedString_dtor(void *object);

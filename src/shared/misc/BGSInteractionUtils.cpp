@@ -1,4 +1,6 @@
 // Functions of shared/misc/BGSInteractionUtils in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -46,6 +48,8 @@
 #include "types/ClipGeneratorData.h"
 #include "layout/BSTArray_CollectQualifyingIdlesHelperData.h"
 #include "layout/BSTArray_CollectQualifyingSubgraphsHelperData.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -859,12 +863,13 @@ float InteractionUtils_QUprightAngleCosine()
 }   // namespace ns_InteractionUtils_QUprightAngleCosine
 
 // @f4 0x14019bf90  shared/misc/BGSInteractionUtils.cpp:1458
+// src: PDB 1.10.155 name InteractionUtils::InitSDM.
 extern float fFurnitureUprightAngle_uValue_str;
 extern float UprightAngleCosine;
 void BSFurnitureMarkerUtils_InitSDM();
 
 // src: the fFurnitureUprightAngle setting supplies the angle in degrees.
-void InitializeFurnitureAngleAndNames()
+void InteractionUtils_InitSDM()
 {
     const float degreesToRadians = 0.01745329252f;
     UprightAngleCosine = cosf((fFurnitureUprightAngle_uValue_str + 0.001f) * degreesToRadians);
@@ -1409,11 +1414,12 @@ bool BGSInteractionUtils_lambda_279274ac_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x14019df60  bscore/BSScrapArray.inl:84
 namespace ns_BSScrapArray_BGSKeyword_ctor_BSTSmallArrayHeapAllocator {
-void BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(void* apThis);
+void BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(void* apThis,
+    const BSTArray<BGSKeyword const*,BSTSmallArrayHeapAllocator<8> >&);
 
-void* BSScrapArray_BGSKeyword_ctor_BSTSmallArrayHeapAllocator(void* apThis)
+void* BSScrapArray_BGSKeyword_ctor_BSTSmallArrayHeapAllocator(void* apThis, const BSTArray<BGSKeyword const*,BSTSmallArrayHeapAllocator<8> >& aCopy)
 {
-	BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(apThis);
+	BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(apThis, aCopy);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_BGSKeyword_ctor_BSTSmallArrayHeapAllocator
@@ -1868,7 +1874,7 @@ void BSFixedString_ctor_2(void* dest, const void* source); // copies a name stri
 struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32
 {
     int32_t AddUnique_BSFixedString_BSTObjectArenaScrapAlloc_32(const void* name);
-    int32_t Find_BSFixedString_BSTObjectArenaScrapAlloc_32_BSTObjectArena(const void* name, uint32_t* hint);
+    int32_t Find_BSFixedString_ArrayEqualFunctor_BSFixedString(const void* name, uint32_t* hint);
     void*   BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(); // adds an empty slot
 
     uint8_t unk00[0x38];
@@ -1879,7 +1885,7 @@ struct BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32
 int32_t BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32::AddUnique_BSFixedString_BSTObjectArenaScrapAlloc_32(const void* arValue)
 {
     uint32_t hint;
-    unsigned int uielementIndex = Find_BSFixedString_BSTObjectArenaScrapAlloc_32_BSTObjectArena(arValue, &hint);
+    unsigned int uielementIndex = Find_BSFixedString_ArrayEqualFunctor_BSFixedString(arValue, &hint);
     if (uielementIndex == 0xFFFFFFFF)
     {
         uielementIndex = Size;
@@ -2470,7 +2476,7 @@ int32_t PointerArray::Find_SubgraphIdentifier_BSScrapArrayAllocator_SubgraphIden
 
 // @f4 0x14019f1b0  bscore/bstarrayalg.h:226
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name Find; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
     void* items[32];
     PointerBlock* next;
@@ -2510,8 +2516,8 @@ struct SegmentedPointerArray {
     }
 };
 
-// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value)
+// description (ours): (index of the element equal to *value in read order, -1 when absent)
+int Find_BSFixedString_ArrayEqualFunctor_BSFixedString(SegmentedPointerArray* array, void* const* value)
 {
     unsigned int iretIndex = 0;
     SegmentIterator it = array->Begin();
@@ -4415,58 +4421,11 @@ void* hknpSphereShape_scalar_deleting_dtor(hknpSphereShape* self, unsigned int f
 }   // namespace ns_hknpSphereShape_scalar_deleting_dtor
 
 // @f4 0x1401a1310  bscore/BSTArray.inl:584
-namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_BGSInteractionUtils {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_BGSInteractionUtils(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_IKeywordFormBase_BSScrapArrayAllocator_Add_BGSInteractionUtils
+template unsigned int BSTArray<IKeywordFormBase const*, BSScrapArrayAllocator>::Add(const IKeywordFormBase* const&);
 
 // @f4 0x1401a1370  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSInteractionUtils {
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSInteractionUtils(ScrapArray* array, void** aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSInteractionUtils
+class TESIdleForm;
+template unsigned int BSTArray<TESIdleForm const*, BSScrapArrayAllocator>::Add(const TESIdleForm* const&);
 
 // @f4 0x1401a13d0  bscore/BSTArray.inl:584
 struct HitRecord {
@@ -4546,215 +4505,64 @@ uint32_t ElementArray::BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocato
 }   // namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_Add
 
 // @f4 0x1401a14e0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_SubgraphIdentifier_BSScrapArrayAllocator_Add {
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_SubgraphIdentifier_BSScrapArrayAllocator_Add(ScrapArray* array, void** aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_SubgraphIdentifier_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<SubgraphIdentifier, BSScrapArrayAllocator>::Add(const SubgraphIdentifier&);
 
 // @f4 0x1401a1540  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_AddUninitialized_BGSInteractionUtils {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_TESIdleForm_BSScrapArrayAllocator_AddUninitialized_BGSInteractionUtils();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_TESIdleForm_BSScrapArrayAllocator_AddUninitialized_BGSInteractionUtils()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 8);
-}
-}   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_AddUninitialized_BGSInteractionUtils
+class TESIdleForm;
+template unsigned int BSTArray<TESIdleForm const*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401a1580  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_IDLE_ANIM_ROOT {
-struct BSTTupleIDLE_ANIM_ROOTUint;  // BSTTuple<IDLE_ANIM_ROOT*,uint>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<IDLE_ANIM_ROOT*,uint>, BSScrapArrayAllocator>
-struct BSTTupleIDLE_ANIM_ROOTUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleIDLE_ANIM_ROOTUintArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<IDLE_ANIM_ROOT*,uint>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_IDLE_ANIM_ROOT
+class IDLE_ANIM_ROOT;
+template unsigned int BSTArray<BSTTuple<IDLE_ANIM_ROOT*,unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401a15c0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_AddUninitialized {
-struct BGSBehaviorRootData;  // BGSBehaviorRootData
-class ScrapHeap;
-
-// BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>
-struct BGSBehaviorRootDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSBehaviorRootDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BGSBehaviorRootData) */);
-}
-}   // namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401a1600  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CollectQualifyingIdlesHelperData {
-struct CollectQualifyingIdlesHelperData;  // CollectQualifyingIdlesHelperData
-class ScrapHeap;
-
-// BSTArray<CollectQualifyingIdlesHelperData, BSScrapArrayAllocator>
-struct CollectQualifyingIdlesHelperDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CollectQualifyingIdlesHelperDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(CollectQualifyingIdlesHelperData) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_CollectQualifyingIdlesHelperData
+template unsigned int BSTArray<CollectQualifyingIdlesHelperData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401a1640  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CollectQualifyingSubgraphsHelperData {
-struct CollectQualifyingSubgraphsHelperData;  // CollectQualifyingSubgraphsHelperData
-class ScrapHeap;
-
-// BSTArray<CollectQualifyingSubgraphsHelperData, BSScrapArrayAllocator>
-struct CollectQualifyingSubgraphsHelperDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CollectQualifyingSubgraphsHelperData {
+    uint64_t f[6];   // size 0x30
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CollectQualifyingSubgraphsHelperDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 48  /* sizeof(CollectQualifyingSubgraphsHelperData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_CollectQualifyingSubgraphsHelperData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CollectQualifyingSubgraphsHelperData::CollectQualifyingSubgraphsHelperData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401a1680  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_EntryPoint {
-struct InteractionUtils_EntryPoint;  // InteractionUtils::EntryPoint
-class ScrapHeap;
-
-// BSTArray<InteractionUtils::EntryPoint, BSScrapArrayAllocator>
-struct InteractionUtils_EntryPointArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct EntryPoint {
+    uint64_t f[6];   // size 0x30
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t InteractionUtils_EntryPointArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 48  /* sizeof(InteractionUtils::EntryPoint) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_EntryPoint
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_EntryPoint::EntryPoint, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401a16c0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_InteractionCombatData {
-struct InteractionUtils_InteractionCombatData;  // InteractionUtils::InteractionCombatData
-class ScrapHeap;
-
-// BSTArray<InteractionUtils::InteractionCombatData, BSScrapArrayAllocator>
-struct InteractionUtils_InteractionCombatDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct InteractionCombatData {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t InteractionUtils_InteractionCombatDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(InteractionUtils::InteractionCombatData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_InteractionCombatData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_InteractionCombatData::InteractionCombatData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401a1700  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_InteractionData {
-struct InteractionUtils_InteractionData;  // InteractionUtils::InteractionData
-class ScrapHeap;
-
-// BSTArray<InteractionUtils::InteractionData, BSScrapArrayAllocator>
-struct InteractionUtils_InteractionDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct InteractionData {
+    uint64_t f[7];   // size 0x38
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t InteractionUtils_InteractionDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 56  /* sizeof(InteractionUtils::InteractionData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_InteractionData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_InteractionData::InteractionData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401a1740  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MarkerData {
-struct InteractionUtils_MarkerData;  // InteractionUtils::MarkerData
-class ScrapHeap;
-
-// BSTArray<InteractionUtils::MarkerData, BSScrapArrayAllocator>
-struct InteractionUtils_MarkerDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct MarkerData {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t InteractionUtils_MarkerDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(InteractionUtils::MarkerData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_MarkerData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_MarkerData::MarkerData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401a1780  bscore/BSTArray.inl:731
-namespace ns_BSTArray_SubgraphIdentifier_BSScrapArrayAllocator_AddUninitialized {
-struct SubgraphIdentifier;  // SubgraphIdentifier
-class ScrapHeap;
-
-// BSTArray<SubgraphIdentifier, BSScrapArrayAllocator>
-struct SubgraphIdentifierArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t SubgraphIdentifierArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(SubgraphIdentifier) */);
-}
-}   // namespace ns_BSTArray_SubgraphIdentifier_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<SubgraphIdentifier, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401a17c0  shared/misc/BGSInteractionUtils.cpp:580
 namespace ns_InteractionCombatDataCollectFunctor_AnimationEventDataOperator {
@@ -4854,56 +4662,12 @@ BSContainer::ForEachResult InteractionCombatDataCollectFunctor::AnimationEventDa
 }   // namespace ns_InteractionCombatDataCollectFunctor_AnimationEventDataOperator
 
 // @f4 0x1401a1880  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_Clear_BGSInteractionUtils {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_TESIdleForm_BSScrapArrayAllocator_Clear_BGSInteractionUtils(bool enable);
-};
-
-void NiCamera::BSTArray_TESIdleForm_BSScrapArrayAllocator_Clear_BGSInteractionUtils(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_Clear_BGSInteractionUtils
+class TESIdleForm;
+template void BSTArray<TESIdleForm const*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1401a18b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_IDLE_ANIM_ROOT {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_IDLE_ANIM_ROOT(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_IDLE_ANIM_ROOT(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_IDLE_ANIM_ROOT
+class IDLE_ANIM_ROOT;
+template void BSTArray<BSTTuple<IDLE_ANIM_ROOT*,unsigned int>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1401a18e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_Clear {
@@ -5010,29 +4774,11 @@ void BSTArray_Clear_CollectQualifyingSubgraphsHelperData(layout::BSTArray_Collec
 
 // @f4 0x1401a1a70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct EntryPoint {
+    uint64_t f[6];   // size 0x30
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_Clear::EntryPoint, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1401a1aa0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_Clear {
@@ -5421,119 +5167,36 @@ void BSTArray_DestructItems_AnimationSystemUtils(BSTArray* owner, uint32_t aiSta
 }   // namespace ns_BSTArray_DestructItems_AnimationSystemUtils
 
 // @f4 0x1401a2130  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_InitialReserve_BGSInteractionUtils {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_TESIdleForm_BSScrapArrayAllocator_InitialReserve_BGSInteractionUtils(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_TESIdleForm_BSScrapArrayAllocator_InitialReserve_BGSInteractionUtils(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_InitialReserve_BGSInteractionUtils
+class TESIdleForm;
+template bool BSTArray<TESIdleForm const*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401a2170  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_IDLE_ANIM_ROOT {
-class ScrapArray : public BSScrapArrayAllocator
-{
-public:
-    void BSTArray_InitialReserve_IDLE_ANIM_ROOT(uint32_t count);
-
-    BSTArrayBase base;      // 0x18
-};
-
-// BSTArrayBase member (not declared in BSTArray.h yet): sizes the block for count items.
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// Reserves room for count 16-byte items.
-void ScrapArray::BSTArray_InitialReserve_IDLE_ANIM_ROOT(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 0x10);
-}
-}   // namespace ns_BSTArray_InitialReserve_IDLE_ANIM_ROOT
+class IDLE_ANIM_ROOT;
+template bool BSTArray<BSTTuple<IDLE_ANIM_ROOT*,unsigned int>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401a21b0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 32);
-}
-}   // namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401a21f0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_CollectQualifyingIdlesHelperData {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_CollectQualifyingIdlesHelperData(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_CollectQualifyingIdlesHelperData(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 32);
-}
-}   // namespace ns_BSTArray_InitialReserve_CollectQualifyingIdlesHelperData
+template bool BSTArray<CollectQualifyingIdlesHelperData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401a2230  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_InteractionData {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_InteractionData(uint32_t count);
+struct InteractionData {
+    uint64_t f[7];   // size 0x38
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_InteractionData(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 56);
-}
 }   // namespace ns_BSTArray_InitialReserve_InteractionData
+template bool BSTArray<ns_BSTArray_InitialReserve_InteractionData::InteractionData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401a2270  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize30(layout::BSTArray_CollectQualifyingSubgraphsHelperData* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_CollectQualifyingSubgraphsHelperData_BSScrapArrayAllocator_MoveItems(layout::BSTArray_CollectQualifyingSubgraphsHelperData* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(reinterpret_cast<uint8_t*>(array) + 0x18)->MoveItems(array->pBuffer, aiDestIndex, aiSrcIndex, aiCount, 0x30);
 }
 
 // @f4 0x1401a22a0  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize38(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_InteractionData_BSScrapArrayAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), aiDestIndex, aiSrcIndex, aiCount, 0x38);
 }
 
@@ -5656,166 +5319,42 @@ void BSTArray<CollectQualifyingSubgraphsHelperData, BSScrapArrayAllocator>::Remo
 }   // namespace ns_BSTArray_RemoveFast_CollectQualifyingSubgraphsHelperData
 
 // @f4 0x1401a25a0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_TESIdleForm_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_TESIdleForm_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_SetAllocSize
+class TESIdleForm;
+template bool BSTArray<TESIdleForm const*, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1401a25e0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_SetAllocSize {
-struct BGSBehaviorRootData;  // BGSBehaviorRootData
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>
-struct BGSBehaviorRootDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void BGSBehaviorRootDataArrayScrap::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 32  /* sizeof(BGSBehaviorRootData) */);
-}
-}   // namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1401a2620  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_CollectQualifyingIdlesHelperData {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_CollectQualifyingIdlesHelperData(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_CollectQualifyingIdlesHelperData(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 32);
-}
-}   // namespace ns_BSTArray_SetAllocSize_CollectQualifyingIdlesHelperData
+template bool BSTArray<CollectQualifyingIdlesHelperData, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1401a2660  bscore/BSTArray.inl:451
 namespace ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct EntryPoint {
+    uint64_t f[6];   // size 0x30
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 48);
-}
 }   // namespace ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_SetAllocSize::EntryPoint, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1401a26a0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_InteractionCombatData {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_InteractionCombatData(uint32_t count);
+struct InteractionCombatData {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_InteractionCombatData(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 40);
-}
 }   // namespace ns_BSTArray_SetAllocSize_InteractionCombatData
+template bool BSTArray<ns_BSTArray_SetAllocSize_InteractionCombatData::InteractionCombatData, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1401a26e0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_InteractionData {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_InteractionData(uint32_t count);
+struct InteractionData {
+    uint64_t f[7];   // size 0x38
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_InteractionData(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 56);
-}
 }   // namespace ns_BSTArray_SetAllocSize_InteractionData
+template bool BSTArray<ns_BSTArray_SetAllocSize_InteractionData::InteractionData, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1401a2720  bscore/BSTArray.inl:380
-namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_SetSize {
-struct TESIdleForm;  // TESIdleForm
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<TESIdleForm*, BSScrapArrayAllocator>
-struct TESIdleFormPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool TESIdleFormPtrArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, sizeof(TESIdleForm*));
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(TESIdleForm*));
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_SetSize
+class TESIdleForm;
+template bool BSTArray<TESIdleForm const*, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x1401a27b0  gamebryo/corelibs/nimain/NiQuaternion.inl:154
 namespace ns_NiQuaternion_ToRotation {
@@ -5996,73 +5535,26 @@ int64_t * BSTArray_TESIdleForm_BSScrapArrayAllocator_end(BSTArray_TESIdleForm_pt
 }   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_end
 
 // @f4 0x1401a2cc0  bscore/BSTArray.inl:308
-int64_t * BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_end(int64_t argument1,int64_t *argument2)
-{
-  if (*(uint32_t *)(argument1 + 0x18) == 0) {
-    *argument2 = 0;
-    return argument2;
-  }
-  *argument2 = (uint64_t)*(uint32_t *)(argument1 + 0x18) * 0x20 + *(int64_t *)(argument1 + 8);
-  return argument2;
-}
+template BSTArrayIterator<BGSBehaviorRootData> BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::end();
 
 // @f4 0x1401a2cf0  bscore/BSTArray.inl:308
-int64_t * BSTArray_CollectQualifyingIdlesHelperData_BSScrapArrayAllocator_end(layout::BSTArray_CollectQualifyingIdlesHelperData* argument1,int64_t *argument2)
-{
-  if (argument1->iSize == 0) {
-    *argument2 = 0;
-    return argument2;
-  }
-  *argument2 = (uint64_t)argument1->iSize * 0x20 + reinterpret_cast<int64_t>(argument1->pBuffer);
-  return argument2;
-}
+template BSTArrayIterator<CollectQualifyingIdlesHelperData> BSTArray<CollectQualifyingIdlesHelperData, BSScrapArrayAllocator>::end();
 
 // @f4 0x1401a2d20  bscore/BSTArray.inl:308
 namespace ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_end {
-namespace InteractionUtils {
-struct MarkerData {
-    void* f00; void* f08; void* f10; void* f18; void* f20; void* f28;
+struct EntryPoint {
+    uint64_t f[6];   // size 0x30
 };
-}
-
-struct MarkerIterator {
-    InteractionUtils::MarkerData* ptr;
-};
-
-// src: PC_PDB_2019 0x1401a2d20 (BSTArray end; name unverified)
-class BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator {
-public:
-    MarkerIterator BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_end();
-private:
-    void* pScrapHeap; void* pBuffer; void* unk10; uint32_t iSize;
-};
-
-MarkerIterator BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator::BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_end()
-{
-    MarkerIterator result;
-    if (iSize == 0) {
-        result.ptr = nullptr;
-    } else {
-        result.ptr = (InteractionUtils::MarkerData*)((char*)pBuffer + iSize * sizeof(InteractionUtils::MarkerData));
-    }
-    return result;
-}
 }   // namespace ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_end
+template BSTArrayIterator<ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_end::EntryPoint> BSTArray<ns_BSTArray_InteractionUtils_EntryPoint_BSScrapArrayAllocator_end::EntryPoint, BSScrapArrayAllocator>::end();
 
 // @f4 0x1401a2d50  bscore/BSTArray.inl:308
 namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_end {
-struct BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator { char pad00[0x8]; void* pBuffer; char pad10[0x8]; unsigned int iSize; };   // the members used here
-
-int64_t * BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_end(BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator* argument1,int64_t *argument2)
-{
-  if (argument1->iSize == 0) {
-    *argument2 = 0;
-    return argument2;
-  }
-  *argument2 = reinterpret_cast<int64_t>(argument1->pBuffer) + (uint64_t)argument1->iSize * 0x28;
-  return argument2;
-}
+struct MarkerData {
+    uint64_t f[5];   // size 0x28
+};
 }   // namespace ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_end
+template BSTArrayIterator<ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_end::MarkerData> BSTArray<ns_BSTArray_InteractionUtils_MarkerData_BSScrapArrayAllocator_end::MarkerData, BSScrapArrayAllocator>::end();
 
 // @f4 0x1401a2d80  Havok/physics/physics/collide/shape/convex/hknpConvexShape.h:181
 namespace ns_hknpConvexShape_getNumberOfFaces {
@@ -6322,15 +5814,7 @@ void hkMxVectorf_4_moveLoad(Source* __restrict a, Source* __restrict v)
 }   // namespace ns_hkMxVectorf_4_moveLoad
 
 // @f4 0x1401a3200  Havok/common/base/types/hkBaseTypes.h:799
-namespace ns_hkFlags_hknpShape_FlagsEnum_unsigned_short_orWith {
-// Stand-in for the owner class until include/ defines it.
-struct hkFlags_hknpShape_FlagsEnum_unsigned_short {
-    uint16_t m_storage;
-};
-
-// Updates the object's field in place.
-void hkFlags_hknpShape_FlagsEnum_unsigned_short_orWith(hkFlags_hknpShape_FlagsEnum_unsigned_short* p, uint16_t s) { p->m_storage |= s; }
-}   // namespace ns_hkFlags_hknpShape_FlagsEnum_unsigned_short_orWith
+template void hkFlags<hknpShape::FlagsEnum, unsigned short>::orWith(unsigned short);
 
 // @f4 0x1401a3210  Havok/common/base/math/vector/mx/hkmxvectorf.inl:187
 struct Matrix { __m128 a,b,c,d; void hkMxVectorf_4_setBroadcast(const Matrix& other); };
@@ -6669,7 +6153,7 @@ extern "C" float vBS2HkScaleSC_BGSInteractionUtils;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSInteractionUtils;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSInteractionUtils;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSInteractionUtils()
 {
     float v = fBS2HkScaleSC_BGSInteractionUtils;
@@ -6685,7 +6169,7 @@ extern "C" float vHk2BSScaleSC_BGSInteractionUtils;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSInteractionUtils;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSInteractionUtils;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSInteractionUtils()
 {
     float v = fHk2BSScaleSC_BGSInteractionUtils;
@@ -6712,7 +6196,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -6728,7 +6212,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b59420
 namespace ns_atexit_CutNavmeshWhenLandedKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CutNavmeshWhenLandedKeywordDO_SC'
 
 extern char CutNavmeshWhenLandedKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6738,7 +6222,7 @@ void atexit_CutNavmeshWhenLandedKeywordDO_SC() { BGSDefaultObject_dtor(&CutNavme
 
 // @f4 0x142b59430
 namespace ns_atexit_FurnitureAllowEnterThroughGeometryDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FurnitureAllowEnterThroughGeometryDO_SC'
 
 extern char FurnitureAllowEnterThroughGeometryDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6747,7 +6231,7 @@ void atexit_FurnitureAllowEnterThroughGeometryDO_SC() { BGSDefaultObject_dtor(&F
 }   // namespace ns_atexit_FurnitureAllowEnterThroughGeometryDO_SC
 
 // @f4 0x142b59440
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FurnitureAllowExitThroughGeometryDO_SC'
 
 extern char FurnitureAllowExitThroughGeometryDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6756,7 +6240,7 @@ void atexit_FurnitureAllowExitThroughGeometryDO_SC() { BGSDefaultObject_dtor(&Fu
 
 // @f4 0x142b59450
 namespace ns_atexit_GunnerSeatKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::GunnerSeatKeywordDO_SC'
 
 extern char GunnerSeatKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6766,7 +6250,7 @@ void atexit_GunnerSeatKeywordDO_SC() { BGSDefaultObject_dtor(&GunnerSeatKeywordD
 
 // @f4 0x142b59460
 namespace ns_atexit_PassengerMountKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PassengerMountKeywordDO_SC'
 
 extern char PassengerMountKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6776,7 +6260,7 @@ void atexit_PassengerMountKeywordDO_SC() { BGSDefaultObject_dtor(&PassengerMount
 
 // @f4 0x142b59470
 namespace ns_atexit_PassengerSeatKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PassengerSeatKeywordDO_SC'
 
 extern char PassengerSeatKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6785,7 +6269,7 @@ void atexit_PassengerSeatKeywordDO_SC() { BGSDefaultObject_dtor(&PassengerSeatKe
 }   // namespace ns_atexit_PassengerSeatKeywordDO_SC
 
 // @f4 0x142b59480
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StayInFurnitureOnDeathKeywordDO_SC'
 
 extern char StayInFurnitureOnDeathKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -6794,7 +6278,7 @@ void atexit_StayInFurnitureOnDeathKeywordDO_SC() { BGSDefaultObject_dtor(&StayIn
 
 // @f4 0x142b59490
 namespace ns_atexit_VehicleLinkedRefKeywordDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::VehicleLinkedRefKeywordDO_SC'
 
 extern char VehicleLinkedRefKeywordDO_SC;
 void BGSDefaultObject_dtor(void *object);

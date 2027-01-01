@@ -14,7 +14,7 @@ void cleanupLoadedObjecthclCompressibleLinkConstraintSetLink()
 
 // @f4 0x141dfa3f0  Havok/cloth/cloth/classes/reflections/hclCompressibleLinkConstraintSetReflection.cpp:125
 namespace ns_cleanupLoadedObjecthclCompressibleLinkConstraintSet {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclCompressibleLinkConstraintSet;
 
@@ -173,68 +173,19 @@ struct hkMemoryAllocator{virtual void v0();virtual void blockAlloc();virtual voi
 
 // @f4 0x141dfa670  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate {
-struct hkMemoryAllocator
-{
-    virtual void Destroy();
-    virtual void* Allocate(uint32_t bytes);
-    virtual void* AllocateBuffer(uint32_t& bytes);
-    virtual void FreeBuffer(void* buffer, uint32_t bytes);
-    virtual void bufFree(void* buffer, uint32_t bytes);
+struct Link {
+    uint64_t f[2];   // size 0x10
 };
-
-struct hkArrayBase_hclCompressibleLinkConstraintSet_Link
-{
-    void* m_data;
-    uint32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    void hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate(hkMemoryAllocator* allocator);
-};
-
-void hkArrayBase_hclCompressibleLinkConstraintSet_Link::hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate(hkMemoryAllocator* alloc)
-{
-    int32_t capacity = m_capacityAndFlags;
-    m_size = 0;
-    if (capacity >= 0)
-        alloc->bufFree(m_data, (capacity & 0x3fffffffu) * 16u);
-    m_data = 0;
-    m_capacityAndFlags = static_cast<int32_t>(0x80000000);
-}
 }   // namespace ns_hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclCompressibleLinkConstraintSet_Link_clearAndDeallocate::Link>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141dfa6e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSet {
-struct hkMemoryAllocator
-{
-    virtual void Reserve();
-    virtual void Commit();
-    virtual void Allocate();
-    virtual void Reallocate();
-    virtual void bufFree(void* memory, uint32_t bytes);
+struct Link {
+    uint64_t f[2];   // size 0x10
 };
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkArray_hclCompressibleLinkConstraintSet_Link
-{
-    void* m_data;
-    uint32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-void hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSet(hkArray_hclCompressibleLinkConstraintSet_Link* array)
-{
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0)
-    {
-        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(array->m_data, (static_cast<uint32_t>(capacityAndFlags) & 0x3fffffffu) * 16u);
-    }
-    array->m_data = 0;
-    array->m_capacityAndFlags = INT_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSet
+template void hkArray<ns_hkArray_clearAndDeallocate_hclCompressibleLinkConstraintSet::Link, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0c030  Havok/cloth/cloth/classes/reflections/hclCompressibleLinkConstraintSetReflection.cpp:109
 extern unsigned char hclCompressibleLinkConstraintSetClass_Members[];

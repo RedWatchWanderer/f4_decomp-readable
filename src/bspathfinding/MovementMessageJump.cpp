@@ -193,7 +193,7 @@ uint32_t MovementMessageJump_GetClassType()
 class BSPathingStreamWrite {
 public:
     virtual void Slot0();
-    virtual void Slot1(float);
+    virtual void DoWrite(float);
     virtual void Slot2();
     virtual void Slot3();
     virtual void Slot4();
@@ -219,7 +219,7 @@ public:
 
 void Cls::MovementMessageJump_Write(BSPathingStreamWrite* arStream)
 {
-    arStream->Slot1(fJumpHeight);
+    arStream->DoWrite(fJumpHeight);
     arStream->Slot10((uint32_t)ClampJumpDistance);
 }
 
@@ -227,7 +227,7 @@ void Cls::MovementMessageJump_Write(BSPathingStreamWrite* arStream)
 // The object whose virtual slots are driven here.  src: reasoned name
 struct Target {
     virtual void s0();
-    virtual void s1(void* data);
+    virtual void DoRead(void* data);
     virtual void s2();
     virtual void s3();
     virtual void s4();
@@ -259,7 +259,7 @@ struct Owner {
 // Registers the owner's state blocks with the target.  src: reasoned name
 void MovementMessageJump_Read(Owner* self, Target* arStream)
 {
-    arStream->s1((char*)self + 0x18);
+    arStream->DoRead((char*)self + 0x18);
 
     if (arStream->s19() >= 0x13)
         arStream->s10((char*)self + 0x1c);
@@ -734,7 +734,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementMessageJump()
 
 // @f4 0x142c03200
 namespace ns_atexit_autoRegisterMovementMessageJump {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessageJump'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessageJump;

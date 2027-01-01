@@ -1,11 +1,11 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
 #include <functional>
 #include "types/ScrapHeap.h"
+#include "BSFixedString.h"
 
-
-class BSFixedString;
 
 template <class T>
 class BSTThreadScrapSTLAllocator
@@ -56,15 +56,6 @@ public:
 
 template <class T>
 class BSScrapArray;
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount
 {

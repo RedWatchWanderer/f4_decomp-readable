@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/NiTexture in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -14,6 +15,7 @@
 #include "Setting.h"
 #include "types/IRendererResourceManager.h"
 #include "layout/NiTexture.h"
+#include "BSFixedString.h"
 
 // @f4 0x141ba4af0  gamebryo/corelibs/nimain/NiTexture.cpp:182
 namespace ns_NiTexture_dtor {
@@ -104,17 +106,6 @@ public:
     uint32_t uiSaved;
 };
 
-// src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    BSFixedString() throw();
-    BSFixedString(const char* apString) throw();
-    ~BSFixedString() throw();
-    BSFixedString& operator=(const BSFixedString& arString) throw();
-
-    const char* pData;
-};
 
 // src: PC_PDB_2019 (NiObject, 0x10 bytes)
 class NiObject
@@ -303,7 +294,7 @@ struct NiTexture {
     void* GetMemorySize() const;
 };
 
-// src: reasoned; BSGraphics_Renderer_GetTextureDataSize in the global table for the object key, or null without a key. Name unknown.
+// src: reasoned; BSGraphics_Renderer_GetTextureDataSize in the global table for the object key, or null without a key.
 void* NiTexture::GetMemorySize() const
 {
     void* key = pRendererTexture;
@@ -326,7 +317,7 @@ struct NiTexture {
     void* GetTotalSize() const;
 };
 
-// src: reasoned; BSGraphics_Renderer_GetTextureTotalSize in the global table for the object key, or null without a key. Name unknown.
+// src: reasoned; BSGraphics_Renderer_GetTextureTotalSize in the global table for the object key, or null without a key.
 void* NiTexture::GetTotalSize() const
 {
     void* key = pRendererTexture;
@@ -338,6 +329,7 @@ void* NiTexture::GetTotalSize() const
 }   // namespace ns_NiTexture_GetTotalSize
 
 // @f4 0x141ba5350  gamebryo/corelibs/nimain/NiTexture.cpp:202
+// src: PDB 1.10.155 name NiTexture::GetFormatString.
 struct Renderer {
     virtual void v00();
     virtual void v08();
@@ -383,7 +375,7 @@ extern "C" {
 }
 
 // src: PC_PDB_2019 0x141ba5350
-const char* LocalFn(const void* tex) {
+const char* NiTexture_GetFormatString(const void* tex) {
     unsigned int eformat = IRendererResourceManager_pInstance->GetTextureFormat(tex);
     unsigned int idx;
     switch (eformat) {

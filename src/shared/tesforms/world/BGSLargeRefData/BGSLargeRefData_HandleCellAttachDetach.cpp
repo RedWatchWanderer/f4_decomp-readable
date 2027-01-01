@@ -213,8 +213,8 @@ public:
     virtual void RefrVirtual81();
     virtual void RefrVirtual82();
     virtual void RefrVirtual83();
-    virtual void DetachLargeRef(bool abFlag);
-    virtual void AttachLargeRef();
+    virtual void DetachHavok(bool abFlag);
+    virtual void InitHavok();
     virtual void RefrVirtual86();
     virtual void RefrVirtual87();
     virtual void RefrVirtual88();
@@ -374,16 +374,16 @@ void BGSLargeRefData::HandleCellAttachDetach(TESObjectCELL* apCell, bool abAttac
                             }
                             if (abAttach) {
                                 if (!spRef->IsLoaded3DAttached()) {
-                                    spRef->AttachLargeRef();
+                                    spRef->InitHavok();
                                 }
                             } else if (spRef->IsLoaded3DAttached() && !ShouldAttachLargeRef(spRef)) {
-                                spRef->DetachLargeRef(false);
+                                spRef->DetachHavok(false);
                             }
                         } else if (!abAttach) {
                             if (!ShouldAttachLargeRef(spRef)) {
                                 spRef->Get3D()->SetAppCulled(true);
                                 if (spRef->IsLoaded3DAttached()) {
-                                    spRef->DetachLargeRef(false);
+                                    spRef->DetachHavok(false);
                                 }
                             }
                         } else {
@@ -393,7 +393,7 @@ void BGSLargeRefData::HandleCellAttachDetach(TESObjectCELL* apCell, bool abAttac
                             }
                             spRef->Get3D()->SetAppCulled(bCull);
                             if (!spRef->IsLoaded3DAttached()) {
-                                spRef->AttachLargeRef();
+                                spRef->InitHavok();
                             }
                         }
                     }

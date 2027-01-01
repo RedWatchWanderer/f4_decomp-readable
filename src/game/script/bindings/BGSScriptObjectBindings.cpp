@@ -1394,6 +1394,75 @@ void BSScript_Object_dtor(ScriptObject* object);
 void GameScript_CombatEventHandler_UnregisterForAllHitEvents(CombatEventHandler* handler, ScriptObject** slot, void* handle);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* flags);
 
+namespace BSScript {
+struct IVirtualMachine {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual ScriptObject* GetObjectHandlePolicy();
+};
+}
+
+namespace BSScript {
+struct IObjectHandlePolicy {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void* EmptyHandle();
+};
+}
+
 // Papyrus native: removes this object's hit-event registrations for the target.
 void GameScript_mem_ScriptObject_UnregisterForAllHitEvents(BSScript::IVirtualMachine* apVM, uint32_t auiStackID, ScriptObject* self, ScriptObject* arg1)
 {
@@ -1401,8 +1470,8 @@ void GameScript_mem_ScriptObject_UnregisterForAllHitEvents(BSScript::IVirtualMac
     if (arg1 != 0) {
         handle = BSScript_Object_GetHandle(arg1);
     } else {
-        ScriptObject* noneTarget = reinterpret_cast<ScriptObject* (*)(BSScript::IVirtualMachine*)>(apVM->vtable[51])(apVM);
-        handle = reinterpret_cast<void* (*)(ScriptObject*)>(noneTarget->vtable[6])(noneTarget);
+        ScriptObject* noneTarget = reinterpret_cast<BSScript::IVirtualMachine*>(apVM)->GetObjectHandlePolicy();
+        handle = reinterpret_cast<BSScript::IObjectHandlePolicy*>(noneTarget)->EmptyHandle();
     }
     ScriptObject* previous = self;
     if (self != 0) {
@@ -1448,6 +1517,75 @@ void BSScript_Object_dtor(ScriptObject* object);
 void GameScript_CombatEventHandler_UnregisterForAllMagicEffectApplyEvents(CombatEventHandler* handler, ScriptObject** slot, void* handle);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* flags);
 
+namespace BSScript {
+struct IVirtualMachine {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual ScriptObject* GetObjectHandlePolicy();
+};
+}
+
+namespace BSScript {
+struct IObjectHandlePolicy {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void* EmptyHandle();
+};
+}
+
 // Papyrus native: removes this object's hit-event registrations for the target.
 void GameScript_mem_ScriptObject_UnregisterForAllMagicEffectApplyEvents(BSScript::IVirtualMachine* apVM, uint32_t auiStackID, ScriptObject* self, ScriptObject* arg1)
 {
@@ -1455,8 +1593,8 @@ void GameScript_mem_ScriptObject_UnregisterForAllMagicEffectApplyEvents(BSScript
     if (arg1 != 0) {
         handle = BSScript_Object_GetHandle(arg1);
     } else {
-        ScriptObject* noneTarget = reinterpret_cast<ScriptObject* (*)(BSScript::IVirtualMachine*)>(apVM->vtable[51])(apVM);
-        handle = reinterpret_cast<void* (*)(ScriptObject*)>(noneTarget->vtable[6])(noneTarget);
+        ScriptObject* noneTarget = reinterpret_cast<BSScript::IVirtualMachine*>(apVM)->GetObjectHandlePolicy();
+        handle = reinterpret_cast<BSScript::IObjectHandlePolicy*>(noneTarget)->EmptyHandle();
     }
     ScriptObject* previous = self;
     if (self != 0) {
@@ -6380,11 +6518,11 @@ Variable* BSScript_TypeTraits_CreateVarFromValue_BSTSmartPointer(Variable* out, 
 
 // @f4 0x1413e3160  bsscript/bsscripttypetraitsarray.inl:36
 namespace ns_BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper {
-void BSScript_ArrayWrapper_BSScript_Variable_ctor_IVirtualMachine(void* apThis);
+void BSScript_ArrayWrapper_BSScript_Variable_ctor_IVirtualMachine(void* apThis, const BSScript::Variable&, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper(void* apThis)
+void* BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper(void* apThis, const BSScript::Variable& akVar, BSScript::IVirtualMachine& arVM)
 {
-	BSScript_ArrayWrapper_BSScript_Variable_ctor_IVirtualMachine(apThis);
+	BSScript_ArrayWrapper_BSScript_Variable_ctor_IVirtualMachine(apThis, akVar, arVM);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper
@@ -9542,7 +9680,7 @@ extern "C" float vBS2HkScaleSC_BGSScriptObjectBindings;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSScriptObjectBindings;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSScriptObjectBindings;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void CopyFloatToComponents()
 {
     float v = fBS2HkScaleSC_BGSScriptObjectBindings;
@@ -9571,7 +9709,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSScriptObjectBindings()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScriptObjectBindings {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -9587,7 +9725,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf99e0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -9597,7 +9735,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSScriptObjectBindings() { BSFi
 
 // @f4 0x142bf99f0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -9607,7 +9745,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSScriptObjectBindings() { BSFi
 
 // @f4 0x142bf9a00
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -9617,7 +9755,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSScriptObjectBindings() { BSFixed
 
 // @f4 0x142bf9a10
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -9627,7 +9765,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSScriptObjectBindings() { BSFixe
 
 // @f4 0x142bf9a20
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);
@@ -9637,7 +9775,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSScriptObjectBindi
 
 // @f4 0x142bf9a30
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSScriptObjectBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSScriptObjectBindings;
 void BSFixedString_dtor(void *object);

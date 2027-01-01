@@ -149,11 +149,12 @@ struct BGSRefCollectionAlias
 	unsigned char ucMaxInitialCount;
 };
 extern void* BGSRefCollectionAlias_vftable[];
-void BGSRefAlias_ctor_BSFixedString(BGSRefCollectionAlias* apThis);
+void BGSRefAlias_ctor_BSFixedString(BGSRefCollectionAlias* apThis, TESQuest*, unsigned int, const BSFixedString&);
 
-BGSRefCollectionAlias* BGSRefCollectionAlias_ctor_BSFixedString(BGSRefCollectionAlias* apThis)
+BGSRefCollectionAlias* BGSRefCollectionAlias_ctor_BSFixedString(BGSRefCollectionAlias* apThis, TESQuest* apQuest, unsigned int aiID,
+    const BSFixedString& aName)
 {
-	BGSRefAlias_ctor_BSFixedString(apThis);
+	BGSRefAlias_ctor_BSFixedString(apThis, apQuest, aiID, aName);
 	apThis->pVtable = BGSRefCollectionAlias_vftable;
 	apThis->ucMaxInitialCount = 1;
 	return apThis;
@@ -850,7 +851,7 @@ struct VTable {
     void* pTraits;
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
-    void* (*getType)(void*);
+    void* (*QType)(void*);
 };
 
 struct BGSBaseAlias {
@@ -861,7 +862,7 @@ extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias(BGSBaseAlias* apBase
 {
     void* pretalias = nullptr;
     if (apBase != nullptr) {
-        void* type = apBase->vtable->getType(apBase);
+        void* type = apBase->vtable->QType(apBase);
         if (*reinterpret_cast<void**>(type) == BGSRefAlias_CollType) {
             pretalias = apBase;
         }
@@ -871,8 +872,8 @@ extern "C" void* BGSRefCollectionAlias_IsRefCollectionAlias(BGSBaseAlias* apBase
 }   // namespace ns_BGSRefCollectionAlias_IsRefCollectionAlias
 
 // @f4 0x1402ac9d0  bscore/BSTArray.inl:1478
-// src: REASONED moves the requested elements in the array’s allocated storage.
-void MoveHeapArrayItemsOfSize4(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
+// src: PDB 1.10.155 name BSTArray::MoveItems; description (ours): moves the requested elements in the array’s allocated storage.
+void BSTArray_BSPointerHandle_TESObjectREFR_BSScrapArrayAllocator_MoveItems(uint8_t* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount) {
     reinterpret_cast<BSTArrayBase*>(array + 0x18)->MoveItems(*reinterpret_cast<void**>(array + 8), aiDestIndex, aiSrcIndex, aiCount, 0x4);
 }
 
@@ -900,8 +901,8 @@ unsigned int BGSBaseAlias_QFillType(UnkObject* self) {
 }
 
 // @f4 0x1402aca50  shared/tesforms/character/BGSRefAlias.h:435
-// src: REASONED returns the field address only when the tag has the expected value.
-uint16_t* GetOffset28IfWordAt20Equals5(uint16_t* fields) {
+// src: PDB 1.10.155 name BGSRefAlias::QFromExternalFillData; description (ours): returns the field address only when the tag has the expected value.
+uint16_t* BGSRefAlias_QFromExternalFillData(uint16_t* fields) {
     if (fields[16] == 0x5) {
         return fields + 20;
     }
@@ -984,7 +985,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSRefCollectionAlias()
 
 // @f4 0x142b61eb0
 namespace ns_atexit_BGSRefAlias_CollType {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSRefAlias::CollType'
 
 extern char BGSRefAlias_CollType;
 void BSFixedString_dtor(void *object);
@@ -1009,7 +1010,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;

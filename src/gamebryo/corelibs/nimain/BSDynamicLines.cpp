@@ -30,7 +30,7 @@ public:
     void CopyMembers(BSDynamicLines * pkDest, NiCloningProcess & kCloning);
 };
 
-extern int64_t * IRendererResourceManager_pInstance;
+extern IRendererResourceManager* IRendererResourceManager_pInstance;
 
 uint8_t BSGeometry_SetRendererData(uint8_t *, uint64_t);
 
@@ -45,10 +45,10 @@ void BSDynamicLines::CopyMembers(BSDynamicLines * pkDest, NiCloningProcess & kCl
 
     ((BSGeometry *)(self))->CopyMembers((BSGeometry *)(a1), *(NiCloningProcess *)(a2));
     if (*(int64_t *)(a1 + 0x148) != 0) {
-        ((IRendererResourceManager *)IRendererResourceManager_pInstance)->DecRefDynamicTriShape((void *)(*(int64_t *)(a1 + 0x148)));
+        IRendererResourceManager_pInstance->DecRefDynamicTriShape((void *)(*(int64_t *)(a1 + 0x148)));
     }
     if (*(int64_t *)(self + 0x148) != 0) {
-        ((IRendererResourceManager *)IRendererResourceManager_pInstance)->IncRefDynamicTriShape((void *)(*(int64_t *)(self + 0x148)));
+        IRendererResourceManager_pInstance->IncRefDynamicTriShape((void *)(*(int64_t *)(self + 0x148)));
     }
     BSGeometry_SetRendererData(a1,*(uint64_t *)(self + 0x148));
     *(uint16_t *)(a1 + 0x160) = *(uint16_t *)(self + 0x160);

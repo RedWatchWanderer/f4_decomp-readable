@@ -11,48 +11,10 @@
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
+#include "NiPointer.h"
 
 
 // src: PC_PDB_2019 0x14000ab60 (GetSmartPointer, the non-const handle overload); src: PDB 1.10.155 (member, the default and copy constructors, the destructor, the assignment from a pointer, the dereference, getPtr, Acquire and Release)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject) { m_pObject = Acquire(arPtr.m_pObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    NiPointer& operator=(TObject* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            TObject* pOldObject = m_pObject;
-            m_pObject = Acquire(apObject);
-            Release(pOldObject);
-        }
-        return *this;
-    }
-
-    operator TObject*() const { return m_pObject; }
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (the base)
 template <class Manager>
@@ -140,7 +102,7 @@ namespace Workshop
     {
         bool bResult = true;
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spitem(Workshop_CurrentPlacementItemData);
-        if (spitem.getPtr())
+        if (spitem)
         {
         NiPoint3 rightVector = NiPoint3::UNIT_Z.UnitCross(arContext.LookDir);
         NiPoint3 upVector = !Workshop_bAdjustMode ? rightVector.UnitCross(arContext.LookDir) : NiPoint3::UNIT_Z;
@@ -178,7 +140,7 @@ namespace Workshop
         }
 
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spworkshopRef(Workshop_hCurrentWorkshop);
-        bResult = bValid && spworkshopRef.getPtr() && IsLocationWithinBuildableArea(*spworkshopRef, workshopItemLoc);
+        bResult = bValid && spworkshopRef && IsLocationWithinBuildableArea(*spworkshopRef, workshopItemLoc);
 
         }
         return bResult;

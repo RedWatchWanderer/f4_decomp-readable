@@ -113,7 +113,7 @@ public:
     virtual void unknown720();
     virtual void unknown728();
     virtual void unknown730();
-    virtual void unknown738(NiPoint3& origin, NiPoint3& direction, bool flag);
+    virtual void GetEyeVector(NiPoint3& origin, NiPoint3& direction, bool flag);
     NiMatrix3& GetActorOrientation(NiMatrix3& orientation) const;
 };
 
@@ -220,7 +220,7 @@ bool Script::SpawnFunction(const SCRIPT_PARAMETER* apParameters, const char* apC
         idistance = 0x100;
     NiPoint3 origin;
     NiPoint3 direction;
-    pPlayer->unknown738(origin, direction, true);
+    pPlayer->GetEyeVector(origin, direction, true);
     origin += direction * static_cast<float>(idistance);
     NiPoint3 angle;
     angle.x = pPlayer->data.Angle.x;

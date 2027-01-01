@@ -156,7 +156,7 @@ struct PathFollowerStateFollowPathToParameter {
 extern void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(PathIdleData* old);
 extern char BSPathingSolution_ComputeLocationFromParameter(void* a, float f, unsigned char* out);
 
-// src: reasoned name (config constructor with refcounted source assign)
+// src: PDB 1.10.155 (name) (config constructor with refcounted source assign)
 void PathFollowerStateFollowPathToParameter::Init(const PathFollowerStateUpdateData& arDataC, PathIdleData** aspAnimationAtEndParameterC, float afNextNodeSpeed, bool abNormalizedSpeed, float afNextNodeParameter, void* arCheckEndReachedFunctorC, bool abPassedParameterIsGoalC)
 {
     PathIdleData* n = *aspAnimationAtEndParameterC;
@@ -212,7 +212,7 @@ public:
 class Reader {
 public:
     virtual void unk00();
-    virtual int unk08(void* value);
+    virtual int GetCheckEndReachedFunctorIndex(void* value);
 };
 
 struct PathFollowerStateFollowPathToParameter {
@@ -235,7 +235,7 @@ void PathFollowerStateFollowPathToParameter_SaveGame(PathFollowerStateFollowPath
     arStream->unk08(self->fNextNodeSpeed);
     arStream->unk50(self->bNextNodeSpeedNormalized);
     arStream->unk08(self->fNextNodeParameter);
-    unsigned int uifunctorIndex = arFunctorMapper->unk08(self->pEndReachedFunctor);
+    unsigned int uifunctorIndex = arFunctorMapper->GetCheckEndReachedFunctorIndex(self->pEndReachedFunctor);
     arStream->unk20(uifunctorIndex);
     arStream->unk50(self->bActorVectorToPathContributing);
     arStream->unk50(self->bPassedParameterIsGoal);
@@ -250,7 +250,7 @@ namespace ns_PathFollowerStateFollowPathToParameter_LoadGame {
 // PathingStreamLoadGame::GetDynamicDataVersionNumber at vtable slot 0x98)
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool ReadFloat(float& arValue);
     virtual bool Unknown10();
     virtual bool Unknown18();
@@ -260,7 +260,7 @@ public:
     virtual bool Unknown38();
     virtual bool Unknown40();
     virtual bool Unknown48();
-    virtual bool ReadBool(bool& arValue);
+    virtual bool DoRead(bool& arValue);
     virtual bool Unknown58();
     virtual bool Unknown60();
     virtual bool DoReadPathingRequest();
@@ -359,7 +359,7 @@ void PathFollowerStateFollowPathToParameter::LoadGame(BSPathingStreamRead& arStr
 {
     arStream.ReadFloat(fNextNodeSpeed);
     if (arStream.GetDynamicDataVersionNumber() >= 28) {
-        arStream.ReadBool(bNextNodeSpeedNormalized);
+        arStream.DoRead(bNextNodeSpeedNormalized);
     } else {
         bNextNodeSpeedNormalized = false;
     }
@@ -367,8 +367,8 @@ void PathFollowerStateFollowPathToParameter::LoadGame(BSPathingStreamRead& arStr
     uint32_t uifunctorIndex = 0xffffffff;
     arStream.ReadUInt32(uifunctorIndex);
     pEndReachedFunctor = arFunctorMapper.GetCheckEndReachedFunctorFromIndex(uifunctorIndex);
-    arStream.ReadBool(bActorVectorToPathContributing);
-    arStream.ReadBool(bPassedParameterIsGoal);
+    arStream.DoRead(bActorVectorToPathContributing);
+    arStream.DoRead(bPassedParameterIsGoal);
     BSPathingStream::Trait<NiPoint3A>::Read(arStream, GoalPosition);
     spAnimationAtEndParameter = 0;
 }

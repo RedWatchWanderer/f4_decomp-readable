@@ -1,4 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiTransformInterpolator in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -298,19 +301,6 @@ bool NiTransformInterpolator::GetChannelPosed(unsigned short usChannel) const
 
 // @f4 0x141c206b0  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:368
 namespace ns_NiTransformInterpolator_Collapse {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  bool operator!=(const NiPoint3 &p) const {
-    return x != p.x || y != p.y || z != p.z;
-  }
-};
 struct NiQuaternion {
   float m_fW, m_fX, m_fY, m_fZ;
   NiQuaternion(const NiQuaternion &p)
@@ -529,11 +519,12 @@ bool NiQuaternion_operator_ne(const Vector4* first, const Vector4* second)
 }
 
 // @f4 0x141c20fa0  gamebryo/corelibs/nianimation/NiQuatTransform.inl:140
+// src: PDB 1.10.155 name NiQuatTransform::IsTransformInvalid.
 // name: compares to -FLT_MAX
 
 
-// src: reasoned name (compares three floats of an object against a constant)
-bool IsBoundUnset(const layout::NiQuatTransform* values)
+// description (ours): (compares three floats of an object against a constant)
+bool NiQuatTransform_IsTransformInvalid(const layout::NiQuatTransform* values)
 {
     float zero = -FLT_MAX;
     if (zero == values->m_fScale && zero == values->m_kRotate.m_fX && zero == values->m_kTranslate.x)

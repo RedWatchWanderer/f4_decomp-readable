@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/LockpickingMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -29,6 +30,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace LocksPicked { struct Event; }
@@ -179,7 +182,7 @@ struct EntryDB
 struct NiObjectVftable
 {
     void (*destructor)(void*);
-    void (*deleteThis)(void*);
+    void (*DeleteThis)(void*);
 };
 
 struct NiRefObject
@@ -226,7 +229,7 @@ LockpickingMenu::~LockpickingMenu()
         this->spLockRoot = nullptr;
         unsigned int newRefCount = _InterlockedDecrement(&lockRoot->m_uiRefCount);
         if (newRefCount == 0)
-            lockRoot->vftable->deleteThis(lockRoot);
+            lockRoot->vftable->DeleteThis(lockRoot);
     }
 
     LockpickingMenu_CleanupMenu(this);
@@ -246,7 +249,7 @@ LockpickingMenu::~LockpickingMenu()
     {
         unsigned int remainingRefCount = _InterlockedDecrement(&remainingRoot->m_uiRefCount);
         if (remainingRefCount == 0)
-            remainingRoot->vftable->deleteThis(remainingRoot);
+            remainingRoot->vftable->DeleteThis(remainingRoot);
     }
 
     void* pickEntry = this->hPickModel;
@@ -1392,7 +1395,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: LockpickingMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *LockpickingMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -1407,72 +1410,21 @@ void *ObjectStub::LockpickingMenu_scalar_deleting_dtor(unsigned int flag)
 }
 
 // @f4 0x14129f520  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
-
-// BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocksPicked_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkLocksPicked_Event* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkLocksPicked_EventPtrArray::Add(BSTEventSinkLocksPicked_Event* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkLocksPicked_Event*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkLocksPicked_Event**>(data)[iindex]) BSTEventSinkLocksPicked_Event*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Add
+namespace LocksPicked { struct Event; }
+template unsigned int BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<LocksPicked::Event>* const&);
 
 // @f4 0x14129f580  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_LocksPicked {
-struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
-
-// BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocksPicked_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkLocksPicked_EventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkLocksPicked_Event*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_LocksPicked
+namespace LocksPicked { struct Event; }
+template unsigned int BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14129f5c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
-
-// BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocksPicked_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkLocksPicked_EventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_Clear
+namespace LocksPicked { struct Event; }
+template void BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14129f670  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_LocksPicked {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_LocksPicked()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_LocksPicked
+namespace LocksPicked { struct Event; }
+template void BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14129f680  bsgraphics/BSGraphicsState.h:140
 
@@ -1485,20 +1437,8 @@ bool BSGraphics_State_GetWideScreen(uint64_t self)
 }
 
 // @f4 0x14129f6b0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_MoveItems {
-struct BSTEventSinkLocksPicked_Event;  // BSTEventSink<LocksPicked::Event>
-
-// BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkLocksPicked_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkLocksPicked_EventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkLocksPicked_Event*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_MoveItems
+namespace LocksPicked { struct Event; }
+template void BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14129f6e0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_LocksPicked_Event_Notify {
@@ -1645,163 +1585,16 @@ void BSTEventSource_LocksPicked_Event::BSTEventSource_LocksPicked_Event_Notify(c
 }   // namespace ns_BSTEventSource_LocksPicked_Event_Notify
 
 // @f4 0x14129fa00  bscore/bstevent.h:131
-namespace ns_BSTEventSource_LocksPicked_Event_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_LocksPicked_Event
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_LocksPicked_Event_RegisterSink(BSTEventSource_LocksPicked_Event* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	lists->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_LocksPicked_Event_RegisterSink
+namespace LocksPicked { struct Event; }
+template void BSTEventSource<LocksPicked::Event>::RegisterSink(BSTEventSink<LocksPicked::Event>*);
 
 // @f4 0x14129fbb0  bscore/BSTArray.inl:1146
-void BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= count;
-}
+namespace LocksPicked { struct Event; }
+template void BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14129fc30  bscore/bstevent.h:166
-namespace ns_BSTEventSource_LocksPicked_Event_UnregisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_LocksPicked_Event
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pPendingRegistersA;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_RemoveFast(SinkArray* list, uint32_t index, uint32_t count);
-
-// Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_LocksPicked_Event_UnregisterSink(BSTEventSource_LocksPicked_Event* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pPendingUnregistersA;
-        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(pSink);
-        if (found != 0xFFFFFFFF)
-            BSTArray_BSTEventSink_LocksPicked_Event_BSTArrayHeapAllocator_RemoveFast(list, found, 1);
-    }
-    uint32_t index = source->pPendingRegistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingRegistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_LocksPicked_Event_UnregisterSink
+namespace LocksPicked { struct Event; }
+template void BSTEventSource<LocksPicked::Event>::UnregisterSink(BSTEventSink<LocksPicked::Event>*);
 
 // @f4 0x142acce90  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_LockpickingMenu {
@@ -2114,7 +1907,7 @@ void init_bhkConvert_vHk2BSScaleSC_LockpickingMenu()
 // @f4 0x142bf4090
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2128,7 +1921,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bf40f0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu()
 {
@@ -2136,7 +1929,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Lockpicking
 
 // @f4 0x142bf4100
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu()
 {
@@ -2145,7 +1938,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Lockp
 
 // @f4 0x142bf4110
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu()
 {
@@ -2154,7 +1947,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingM
 
 // @f4 0x142bf4120
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu()
 {
@@ -2163,7 +1956,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu()
 
 // @f4 0x142bf4130
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu()
 {
@@ -2172,7 +1965,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMen
 
 // @f4 0x142bf4140
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu()
 {
@@ -2233,7 +2026,7 @@ void DestroyINISetting_fLockpickingBrightness_Interface()
 
 // @f4 0x142bf4780
 namespace ns_atexit_strDebugMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strDebugMode'
 
 extern char strDebugMode;
 void BSFixedString_dtor(void *object);
@@ -2242,7 +2035,7 @@ void atexit_strDebugMode() { BSFixedString_dtor(&strDebugMode); }
 }   // namespace ns_atexit_strDebugMode
 
 // @f4 0x142bf4790
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strForceLock'
 
 extern char strForceLock;
 void BSFixedString_dtor(void *object);
@@ -2251,7 +2044,7 @@ void atexit_strForceLock() { BSFixedString_dtor(&strForceLock); }
 
 // @f4 0x142bf47a0
 namespace ns_atexit_strRotateLock {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strRotateLock'
 
 extern char strRotateLock;
 void BSFixedString_dtor(void *object);
@@ -2261,7 +2054,7 @@ void atexit_strRotateLock() { BSFixedString_dtor(&strRotateLock); }
 
 // @f4 0x142bf47b0
 namespace ns_atexit_strRotatePick {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strRotatePick'
 
 extern char strRotatePick;
 void BSFixedString_dtor(void *object);

@@ -86,8 +86,8 @@ void ReverseByteOrderOf3Dwords(uint8_t* bytes) {
 }   // namespace ns_BSSystemMonitorMessageRequestScreenShot_DoEndianConvert
 
 // @f4 0x14292a3a0  bssystemmonitor/BSSystemMonitorMessage.cpp:305
-// src: REASONED reverses the byte order of each selected 32-bit word in place.
-void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
+// src: PDB 1.10.155 name BSSystemMonitorMessageReplyFPS::DoEndianConvert; description (ours): reverses the byte order of each selected 32-bit word in place.
+void BSSystemMonitorMessageReplyFPS_DoEndianConvert(uint8_t* bytes) {
     std::swap(bytes[0], bytes[3]);
     std::swap(bytes[1], bytes[2]);
     std::swap(bytes[4], bytes[7]);
@@ -198,8 +198,8 @@ void ReverseByteOrderOf4Dwords(uint8_t* bytes) {
 }   // namespace ns_BSSystemMonitorMessageVRAMFree_DoEndianConvert
 
 // @f4 0x14292a760  bssystemmonitor/BSSystemMonitorMessage.cpp:361
-// src: REASONED reverses the byte order of each selected 32-bit word in place.
-void ReverseByteOrderOf5Dwords(uint8_t* bytes) {
+// src: PDB 1.10.155 name BSSystemMonitorMessageVRAMWrite::DoEndianConvert; description (ours): reverses the byte order of each selected 32-bit word in place.
+void BSSystemMonitorMessageVRAMWrite_DoEndianConvert(uint8_t* bytes) {
     std::swap(bytes[0], bytes[3]);
     std::swap(bytes[1], bytes[2]);
     std::swap(bytes[4], bytes[7]);
@@ -213,8 +213,8 @@ void ReverseByteOrderOf5Dwords(uint8_t* bytes) {
 }
 
 // @f4 0x14292a820  bssystemmonitor/BSSystemMonitorMessage.cpp:372
-// src: REASONED reverses the byte order of each selected 32-bit word in place.
-void ReverseByteOrderOf6Dwords(uint8_t* bytes) {
+// src: PDB 1.10.155 name BSSystemMonitorMessageVRAMDefragment::DoEndianConvert; description (ours): reverses the byte order of each selected 32-bit word in place.
+void BSSystemMonitorMessageVRAMDefragment_DoEndianConvert(uint8_t* bytes) {
     std::swap(bytes[0], bytes[3]);
     std::swap(bytes[1], bytes[2]);
     std::swap(bytes[4], bytes[7]);
@@ -230,8 +230,8 @@ void ReverseByteOrderOf6Dwords(uint8_t* bytes) {
 }
 
 // @f4 0x14292a900  bssystemmonitor/BSSystemMonitorMessage.cpp:384
-// src: REASONED reverses the byte order of each selected 32-bit word in place.
-void ReverseByteOrderOf7Dwords(uint8_t* bytes) {
+// src: PDB 1.10.155 name BSSystemMonitorMessageVRAMDegrade::DoEndianConvert; description (ours): reverses the byte order of each selected 32-bit word in place.
+void BSSystemMonitorMessageVRAMDegrade_DoEndianConvert(uint8_t* bytes) {
     std::swap(bytes[0], bytes[3]);
     std::swap(bytes[1], bytes[2]);
     std::swap(bytes[4], bytes[7]);
@@ -249,6 +249,7 @@ void ReverseByteOrderOf7Dwords(uint8_t* bytes) {
 }
 
 // @f4 0x14292aa00  bssystemmonitor/BSSystemMonitorMessage.cpp:397
+// src: PDB 1.10.155 name BSSystemMonitorMessageFileOp::DoEndianConvert.
 namespace endian_record {
 struct Record {
     uint32_t prefix[3];
@@ -267,7 +268,7 @@ void ReverseBytes(T& field) {
 }
 
 // src: reasoned from reversing each 32- and 64-bit field around the byte payload.
-void SwapRecordEndianness(endian_record::Record* record) {
+void BSSystemMonitorMessageFileOp_DoEndianConvert(endian_record::Record* record) {
     using endian_record::ReverseBytes;
     ReverseBytes(record->prefix[0]);
     ReverseBytes(record->prefix[1]);

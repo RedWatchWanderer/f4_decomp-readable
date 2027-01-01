@@ -1,4 +1,5 @@
 // Functions of bspathfinding/VelocityObstacle in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -6,6 +7,7 @@
 #include <float.h>
 #include "types/ScrapHeap.h"
 #include "types/BSNavmesh.h"
+#include "NiPoint3.h"
 
 // @f4 0x142564d50  bscore/BSTArray.inl:219
 namespace ns_BSTArray_AppendTo_BSFastNavmeshVertHandle {
@@ -116,11 +118,6 @@ template bool BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>::AppendTo
 namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-};
-
 template <class T, unsigned Count>
 class BSTSmallArray {
     unsigned capacity;
@@ -166,11 +163,6 @@ void BSTArray<VelocityObstacle::ObstaclePolygon, BSScrapArrayAllocator>::Constru
 // @f4 0x1425671c0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_VelocityObstacle {
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-};
 
 template <class T, unsigned Count>
 class BSTSmallArray {

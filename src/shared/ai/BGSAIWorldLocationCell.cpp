@@ -1,4 +1,6 @@
 // Functions of shared/ai/BGSAIWorldLocationCell in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <emmintrin.h>
@@ -161,21 +163,6 @@ bool BGSAIWorldLocationInteriorCell_IsRefAt(SA* self, SB* other) {
 // @f4 0x1400073c0  shared/ai/BGSAIWorldLocationCell.cpp:95
 namespace ns_BGSAIWorldLocationInteriorCell_GetWorldLocation {
 
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
 class BGSWorldLocation
 {
 public:
@@ -205,9 +192,10 @@ bool BGSAIWorldLocationInteriorCell::GetWorldLocation(BGSWorldLocation& arWorldL
 }   // namespace ns_BGSAIWorldLocationInteriorCell_GetWorldLocation
 
 // @f4 0x140007400  shared/ai/BGSAIWorldLocationCell.cpp:102
+// src: PDB 1.10.155 name BGSAIWorldLocationInteriorCell::IsSpherical.
 // BGSAIWorldLocationInteriorCell virtual slot 17: returns false. // src: RTTI (owner in pack.json)
 
-bool AlwaysFalse()
+bool BGSAIWorldLocationInteriorCell_IsSpherical()
 {
     return false;
 }
@@ -527,14 +515,15 @@ IAIWorldLocation::IAIWorldLocation() {}
 }   // namespace ns_IAIWorldLocation_ctor
 
 // @f4 0x140007950  gamebryo/corelibs/nimain/NiPoint3.h:42
+// src: PDB 1.10.155 name NiPoint3::NiPoint3.
 struct ScalarTriple {
     float x;
     float y;
     float z;
 };
 
-// src: reasoned name from copying three scalar fields and returning the target.
-ScalarTriple* CopyScalarTriple(ScalarTriple* target, const ScalarTriple* arOther) {
+// description (ours): from copying three scalar fields and returning the target.
+ScalarTriple* NiPoint3_ctor(ScalarTriple* target, const ScalarTriple* arOther) {
     target->x = arOther->x;
     target->y = arOther->y;
     target->z = arOther->z;
@@ -774,7 +763,7 @@ bool BGSAIWorldLocationInteriorCell::IsMobile() const
 extern "C" __declspec(thread) int etMemContextS_global;  // src: TLS template + 0x9c0
 
 
-// AutoMemContext_Leave: publish the object's location index into thread-local storage.
+// AutoMemContext::Leave: publish the object's location index into thread-local storage.
 void AutoMemContext::Leave()
 {
     etMemContextS_global = iOldMemContext;
@@ -813,6 +802,7 @@ void* BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_QType()
 }
 
 // @f4 0x140007c30  game/savegame/buffers/BGSSaveGameBuffer.h:94
+// src: PDB 1.10.155 name BGSSaveGameBuffer::SaveData.
 extern "C" {
 void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
 void BGSSaveGameBuffer_SaveDataEndian(void* self, const void* source, uint32_t size,
@@ -820,7 +810,7 @@ void BGSSaveGameBuffer_SaveDataEndian(void* self, const void* source, uint32_t s
 }
 
 // src: Fallout 4 1.10.163 disassembly
-void AppendFloatTriple(layout::BGSSaveGameBuffer* self, const NiPoint3* apData, uint32_t auiSize,
+void BGSSaveGameBuffer_SaveData(layout::BGSSaveGameBuffer* self, const NiPoint3* apData, uint32_t auiSize,
                        uint32_t aiUnusuedMetaDataArg)
 {
     if (auiSize == 12) {

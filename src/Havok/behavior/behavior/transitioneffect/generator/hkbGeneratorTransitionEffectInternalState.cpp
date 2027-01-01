@@ -23,7 +23,7 @@ struct ThreadContext
 struct AllocatorVtable
 {
     void* unk00;
-    void* (*allocate)(void* allocator, uint32_t size);
+    void* (*blockAlloc)(void* allocator, uint32_t size);
 };
 
 struct State
@@ -37,7 +37,7 @@ void* hkbGeneratorTransitionEffect_createInternalState()
     void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     ThreadContext* context = (ThreadContext*)tls;
     AllocatorVtable* vtable = *(AllocatorVtable**)context->allocator;
-    State* state = (State*)vtable->allocate(context->allocator, 0x28);
+    State* state = (State*)vtable->blockAlloc(context->allocator, 0x28);
     if (state != 0)
     {
         state->flags = 0xffff0001;
@@ -120,7 +120,7 @@ void* hkbGeneratorTransitionEffectInternalState_dtor(hkbGeneratorTransitionEffec
 
 // @f4 0x1419bea20  Havok/behavior/behavior/transitioneffect/generator/hkbGeneratorTransitionEffectInternalState.h:24
 namespace ns_hkbGeneratorTransitionEffectInternalState_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -160,7 +160,7 @@ void hkbGeneratorTransitionEffectInternalState_operator_delete(GameObject* objec
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1419beaa0

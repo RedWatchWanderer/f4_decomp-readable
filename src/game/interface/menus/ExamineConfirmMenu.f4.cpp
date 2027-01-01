@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/ExamineConfirmMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "TESForm.h"
@@ -496,14 +497,6 @@ public:
 
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
-};
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    void* pData;
 };
 
 class BSFixedStringCS

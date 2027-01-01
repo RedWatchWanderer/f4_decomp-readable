@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatPathingRequest in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -928,8 +929,7 @@ void CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyMultiGoal_CombatPathing
 
 // @f4 0x1411f3f90  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel {
-struct NiPoint3 { float x, y, z; };
-struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
+struct LocalVt { void* f0; uint32_t (*QNavmeshID)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
 struct CombatNavmeshSearchNode {
@@ -973,7 +973,7 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
     node.pNavMesh = obj; node.usTriangle = w;
     node.fDistance = 0.0f;
     node.Flags = fl;
-    uint32_t hi = obj->vtbl->GetType(obj);
+    uint32_t hi = obj->vtbl->QNavmeshID(obj);
     uint32_t p = hi << 16;
     float dy = y - this->Goal_Location.y;
     float dx = x - this->Goal_Location.x;
@@ -987,8 +987,7 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
 
 // @f4 0x1411f40e0  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyStandard {
-struct NiPoint3 { float x, y, z; };
-struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
+struct LocalVt { void* f0; uint32_t (*QNavmeshID)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
 struct CombatNavmeshSearchNode {
@@ -1032,7 +1031,7 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
     node.pNavMesh = obj; node.usTriangle = w;
     node.fDistance = 0.0f;
     node.Flags = fl;
-    uint32_t hi = obj->vtbl->GetType(obj);
+    uint32_t hi = obj->vtbl->QNavmeshID(obj);
     uint32_t p = hi << 16;
     float dy = y - this->Goal_Location.y;
     float dx = x - this->Goal_Location.x;

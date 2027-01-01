@@ -174,6 +174,7 @@ void NiMemStream::Seek(int64_t iNumBytes)
 }   // namespace ns_NiMemStream_Seek
 
 // @f4 0x141b403c0  gamebryo/corelibs/nisystem/NiMemStream.cpp:117
+// src: PDB 1.10.155 name NiMemStream::Str.
 struct Record
 {
     unsigned __int64 field00, m_uiAbsoluteCurrentPos;
@@ -184,7 +185,7 @@ struct Record
 };
 
 // src: reasoned - returns the object pointer and marks the record as accessed.
-void* GetObjectAndMarkAccessed(Record* record)
+void* NiMemStream_Str(Record* record)
 {
     void* object = record->m_pBuffer;
     record->m_bFreeze = 1;

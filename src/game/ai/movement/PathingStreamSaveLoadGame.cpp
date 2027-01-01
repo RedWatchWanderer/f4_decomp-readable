@@ -185,10 +185,11 @@ bool PathingStreamLoadGame::PathingStreamLoadGame_DoRead_uchar(void* arRetByte)
 }   // namespace ns_PathingStreamLoadGame_DoRead_uchar
 
 // @f4 0x140f3fba0  game/ai/movement/PathingStreamSaveLoadGame.cpp:71
+// src: PDB 1.10.155 name PathingStreamLoadGame::DoRead.
 extern void BGSLoadGameBuffer_LoadDataEndian(void*, void*, uint32_t, uint32_t);
 
 // src: REASONED reads the fixed-width record from the bound stream and reports success.
-bool Read2BytesFromBoundStream(const PathingStreamLoadGame* stream, void* arRetShort) {
+bool PathingStreamLoadGame_DoRead(const PathingStreamLoadGame* stream, void* arRetShort) {
     BGSLoadGameBuffer_LoadDataEndian(stream->apLoadGameBuffer, arRetShort, 2, 2);
     return true;
 }
@@ -1007,7 +1008,7 @@ extern "C" void MemoryManager_Deallocate(void* manager, void* object, bool unk);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
-// A reference-counted object.  src: reasoned name
+// A reference-counted object.  src: PDB 1.10.155 (name)
 struct BSPathingSolution
 {
     volatile long uiRefCount;  // 0x00
@@ -2061,7 +2062,7 @@ bool BSTPathingFactoryManager_Read_BSPathingSolution(BSPathingStreamRead* arStre
 namespace ns_BSTPathingSmartPointerMap_SetAt_BSPathingRequest {
 extern "C" void BSTArray_Add_BSPathingRequest(void* self, void* key, void* value);
 
-// A reference-counted object.  src: reasoned name
+// A reference-counted object.  src: PDB 1.10.155 (name)
 struct BSPathingRequest
 {
     void (**m_pVtable)(void* self, int flags);  // 0x00
@@ -2388,7 +2389,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathingStreamSaveLoadGame()
 
 // @f4 0x142be57e0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSPathingSolution {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingSolution>,64,BSTSingletonImplicit> >::QInsta...'
 
 extern char instance_at_8_PathingStreamSaveLoadGame;
 void BSTScatterTableBase_dtor_BSPathingSolution(void *object);

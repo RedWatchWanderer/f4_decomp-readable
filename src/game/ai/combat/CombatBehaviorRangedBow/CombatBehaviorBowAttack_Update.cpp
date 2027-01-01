@@ -9,6 +9,7 @@
 #include "TESObjectREFR.h"
 #include "shared/BGSEquipIndex.h"
 #include "enums/ATTACK_STATE_ENUM.h"
+#include "NiPointer.h"
 
 class HandleManager;
 
@@ -26,36 +27,6 @@ public:
 template <class T, class H>
 class BSPointerHandle : public H {};
 
-// src: PC_PDB_2019 NiPointer<Actor>
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* const pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class Actor;
 
@@ -95,7 +66,7 @@ public:
         {
             aspObject = 0;
         }
-        return aspObject.m_pObject != 0;
+        return aspObject != 0;
     }
 };
 
@@ -400,7 +371,7 @@ public:
         if (arProxy.hUnknown08.iBits)
         {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arProxy.hUnknown08, spObject);
-            pObject = spObject.m_pObject;
+            pObject = spObject;
         }
         else
         {
@@ -436,7 +407,7 @@ public:
 void CombatBehaviorBowAttack::Update()
 {
     CombatController* const pAttackerController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-    CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(pAttackerController->spCachedAttacker.m_pObject,
+    CombatHandlePtr<Actor> spattacker(CombatHandlePtrProxy<Actor>(pAttackerController->spCachedAttacker,
                                                                 pAttackerController->hAttacker));
     const CombatBehaviorThread::ObjectPtr& rContextPtr = CombatBehaviorController_pCurrentThread->ContextPtr;
     const BSTSmallArray<BSTTuple<const CombatBehaviorTreeNode*, unsigned>, 16>& rFrames =
@@ -465,9 +436,9 @@ void CombatBehaviorBowAttack::Update()
         else if (AITimer_fTimer - HoldBowTimer.fStartTime >= HoldBowTimer.fTargetTime)
         {
             if (CombatBehaviorController_pCurrentThread->pController->pCombatController->pCombatState->bTargetKnown
-                && (!pcontext->spAimController.m_pObject
+                && (!pcontext->spAimController
                     || (pcontext->spAimController->CheckRange()
-                        && (!pcontext->spAimController.m_pObject
+                        && (!pcontext->spAimController
                             || pcontext->spAimController->CheckAim(fCombatRangedBowProjectileFiringArc.uValue.f)))))
             {
                 if (pcontext->ReleaseBow())
@@ -494,7 +465,7 @@ void CombatBehaviorBowAttack::Update()
     {
         pcontext->BowDrawn();
         CombatController* const pTargetController = CombatBehaviorController_pCurrentThread->pController->pCombatController;
-        CombatHandlePtr<Actor> sptarget(CombatHandlePtrProxy<Actor>(pTargetController->spCachedTarget.m_pObject,
+        CombatHandlePtr<Actor> sptarget(CombatHandlePtrProxy<Actor>(pTargetController->spCachedTarget,
                                                                   pTargetController->hTarget));
         const float fHoldTime = CombatAIFormulas::CalcRangedBowAttackHoldTime(
             spattacker.pObject, sptarget.pObject);

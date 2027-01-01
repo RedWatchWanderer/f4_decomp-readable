@@ -1,4 +1,7 @@
 // Functions of game/script/BGSGameScriptObjectBindPolicy in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSSpinLock.h"
@@ -12,10 +15,6 @@
 #include "BSScrapArray.h"
 #include "NiObject.h"
 #include <atomic>
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
-#include "shared/BSTScatterTableScrapAllocator.h"
 #include "shared/DatabaseHandles.h"
 #include "shared/EntryManager.h"
 #include "shared/FixedString.h"
@@ -51,6 +50,8 @@
 #include "layout/BSTSmartPointer_Object.h"
 #include "layout/BSTSmartPointer_StructTypeInfo.h"
 #include "layout/BoundScript_SimpleValue.h"
+#include "BSTArray.inl"
+#include "BSTScatterTable.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -275,14 +276,6 @@ extern void MemoryManager_Deallocate(void* a_manager, void* a_memory, bool a_fla
 extern void BSTArrayBase_ctor(void* a_base);
 extern void BSTArrayBase_dtor(void* a_base);
 
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-private:
-    void* pData;
-};
-
 class NamedEntryList {
 public:
     void Clear();
@@ -474,12 +467,6 @@ extern void BSScript_BoundScript_ClearProperties(void* self) throw();
 
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-    const char* data;
-};
 
 class BSScrapArrayAllocator {
 public:
@@ -747,12 +734,12 @@ extern "C" void* TESForm_SetFormRetainsID(void* self, uint8_t flag);
 
 struct VTable {
     uint64_t unk_field_1[12];
-    void* (__fastcall* func60)(void* self, uint32_t size, void* arg);
+    void* (__fastcall* GetObjectForHandle)(void* self, uint32_t size, void* arg);
 };
 
 struct VTable2 {
     uint64_t unk_field_2[51];
-    void* (__fastcall* func198)(void* self);
+    void* (__fastcall* GetObjectHandlePolicy)(void* self);
 };
 
 struct ObjectBindPolicy {
@@ -764,9 +751,9 @@ extern "C" void* GameScript_ObjectBindPolicy_PostBindObject(ObjectBindPolicy* se
 {
     void* inner = self->pVM;
     VTable2* vt2 = *reinterpret_cast<VTable2**>(inner);
-    void* robjHandlePolicy = vt2->func198(inner);
+    void* robjHandlePolicy = vt2->GetObjectHandlePolicy(inner);
     VTable* vt = *reinterpret_cast<VTable**>(robjHandlePolicy);
-    void* prefr = vt->func60(robjHandlePolicy, 0x40, aCObjHandle);
+    void* prefr = vt->GetObjectForHandle(robjHandlePolicy, 0x40, aCObjHandle);
     if (prefr != nullptr) {
         return TESForm_SetFormRetainsID(prefr, 1);
     }
@@ -1087,7 +1074,7 @@ struct IVMObjectBindInterface;
 struct DispatcherOperations
 {
     void (*reserved[10])();
-    void (*dispatch)(IVMObjectBindInterface*, ScriptContext*, const PreparedArguments*, uint32_t, bool);
+    void (*InitObjectProperties)(IVMObjectBindInterface*, ScriptContext*, const PreparedArguments*, uint32_t, bool);
 };
 
 struct IVMObjectBindInterface
@@ -1124,7 +1111,7 @@ void ObjectBindPolicy::GameScript_ObjectBindPolicy_ResolveProperties_MergedBound
     uint32_t uinonConvertedProperties = 0;
 
     operations->prepare(this, auiCObjTarget, akBoundScript, abPostSaveConstOnly, &kproperties, &uinonConvertedProperties);
-    pBindInterface->operations->dispatch(pBindInterface, akObject, &kproperties, uinonConvertedProperties, !abPostSaveConstOnly);
+    pBindInterface->operations->InitObjectProperties(pBindInterface, akObject, &kproperties, uinonConvertedProperties, !abPostSaveConstOnly);
     BSTScatterTableBase_dtor_Variable(&kproperties.table);
 }
 }   // namespace ns_GameScript_ObjectBindPolicy_ResolveProperties_MergedBoundScript
@@ -1504,13 +1491,6 @@ void FormatScriptArrayCreationBindingError(ScriptDiagnosticContext* context, voi
 // @f4 0x141320710  game/script/BGSGameScriptObjectBindPolicy.cpp:333
 namespace ns_BGSGameScriptObjectBindPolicy_lambda_172af002_operator_call {
 int FormatTextBuffer(char* buffer, size_t size, const char* format, ...) throw();
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string) throw();
-    const char* pData;
-};
 
 struct Name
 {
@@ -2183,6 +2163,7 @@ void BSTSmallSharedArray_Add_GameScript(BSTSmallSharedArray_GameScript_ObjectBin
 
 // @f4 0x141321510  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ObjectBindPolicy {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x141321510
 
 namespace GameScript {
@@ -3017,43 +2998,7 @@ int List::BSScript_BoundScript_ForEachProperty_GameScript_ConvertPropertyFunctor
 }   // namespace ns_BSScript_BoundScript_ForEachProperty_GameScript_ConvertPropertyFunctor
 
 // @f4 0x141321da0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptObjectBindPolicy {
-struct BSTScatterTableEntry_BSFixedString_unsigned_int {
-    void* Key;
-    uint32_t Value;
-    BSTScatterTableEntry_BSFixedString_unsigned_int* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint64_t field_08;
-    BSTScatterTableEntry_BSFixedString_unsigned_int* pTerminator;
-};
-
-// Looks up a key in a chained table and copies the found value out.
-bool BSTScatterTableKernel_GetAt_BGSGameScriptObjectBindPolicy(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_unsigned_int* apTable, uint32_t auiHashValue, BSFixedString* aKey, uint32_t* aValue)
-{
-    BSTScatterTableEntry_BSFixedString_unsigned_int* found = 0;
-    if (apTable) {
-        BSTScatterTableEntry_BSFixedString_unsigned_int* node = &apTable[(table->uiSize - 1) & auiHashValue];
-        if (node && node->pNext) {
-            do {
-                if (node->Key == reinterpret_cast<void*>(aKey->pData)) {
-                    found = node;
-                    break;
-                }
-                node = node->pNext;
-            } while (node && node != table->pTerminator);
-        }
-    }
-    bool hit = found != 0;
-    if (hit) {
-        *aValue = found->Value;
-    }
-    return hit;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptObjectBindPolicy
+template bool BSTDefaultScatterTable<BSFixedString, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, unsigned int>::TableEntry*, unsigned int, const BSFixedString&, unsigned int&) const;
 
 // @f4 0x141321e10  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BGSGameScriptObjectBindPolicy {
@@ -4289,6 +4234,8 @@ void IVirtualMachine::BSScript_IVirtualMachine_PostErrorToLogger_lambda_ed07b502
 
 // @f4 0x1413226d0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameScriptObjectBindPolicy {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> class BSTScatterTableScrapAllocator {};
 namespace BSCRC32
 {
 void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -4762,11 +4709,11 @@ BSTDefaultScrapScatterTable* BSTDefaultScrapScatterTable_ctor_BSScript_BoundScri
 
 // @f4 0x141322d60  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_BSFixedString_BSScript_Variable_ctor_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_BSFixedString_BSScript_Variable_ctor_uint(void* apThis)
+void* BSTDefaultScrapScatterTable_BSFixedString_BSScript_Variable_ctor_uint(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_BSFixedString_BSScript_Variable_ctor_uint
@@ -4836,12 +4783,12 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSScript_BoundScript_BGSGameScript
 
 // @f4 0x141322e40  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_BSScript_Variable_BSTDefaultScrapScatterTable_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_BSScript_Variable_BSTDefaultScrapScatterTable_uint(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_BSScript_Variable_BSTDefaultScrapScatterTable_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_BSScript_Variable_BSTDefaultScrapScatterTable_uint
@@ -5244,12 +5191,12 @@ InitObject* BSTScrapHashMap_BSFixedString_BSScript_BoundScript_SimpleValue_ctor_
 
 // @f4 0x141323330  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_BSScript_Variable_ctor_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BSScript_Variable_ctor_uint(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BSScript_Variable_ctor_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_Variable_BGSGameScriptObjectBindPolicy(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BSScript_Variable_ctor_uint
@@ -6276,6 +6223,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_Variable(BSTScatterTableEntry_BS
 
 // @f4 0x141324400
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ObjectBindPolicy {
+struct BSTScatterTableDefaultKVStorage {};
 // src: PC_PDB_2019 0x141324400
 // Game/Script/BGSGameScriptObjectBindPolicy.cpp
 // BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>,
@@ -6799,62 +6747,18 @@ uint32_t BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BGSGameSc
 }   // namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BGSGameScriptObjectBindPolicy
 
 // @f4 0x141324a50  bscore/BSTArray.inl:584
-namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_Add {
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-uint32_t BSTArray_unsigned_int64_BSTArrayHeapAllocator_Add(PointerArray* array, void** aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<unsigned __int64, BSTArrayHeapAllocator>::Add(const unsigned __int64&);
 
 // @f4 0x141324ab0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_MergedBoundScript {
-struct BSScript_MergedBoundScript;  // BSScript::MergedBoundScript
-class ScrapHeap;
-
-// BSTArray<BSScript::MergedBoundScript, BSScrapArrayAllocator>
-struct BSScript_MergedBoundScriptArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct MergedBoundScript {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSScript_MergedBoundScriptArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSScript::MergedBoundScript) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_MergedBoundScript
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_MergedBoundScript::MergedBoundScript, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141324af0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_AddUninitialized {
-struct UInt64;  // unsigned___int64
-
-// BSTArray<unsigned___int64, BSTArrayHeapAllocator>
-struct UInt64Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t UInt64Array::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(unsigned___int64) */);
-}
-}   // namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<unsigned __int64, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141324b30  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_ObjectBindPolicy {
@@ -7009,25 +6913,7 @@ void BSTArray_BSScript_BoundScript_SimpleValue_BSScrapArrayAllocator_Clear(BSTAr
 }   // namespace ns_BSTArray_BSScript_BoundScript_SimpleValue_BSScrapArrayAllocator_Clear
 
 // @f4 0x141324d50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_Clear {
-struct UInt64;  // unsigned___int64
-
-// BSTArray<unsigned___int64, BSTArrayHeapAllocator>
-struct UInt64Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void UInt64Array::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_Clear
+template void BSTArray<unsigned __int64, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141324da0  bscore/bstsmallsharedarray.h:297
 namespace ns_BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject_Clear {
@@ -7205,39 +7091,7 @@ void BSScript_BoundScript_SimpleValueArrayScrap::DestructItems(uint32_t aiStartI
 }   // namespace ns_BSTArray_DestructItems_SimpleValue
 
 // @f4 0x141325260  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptObjectBindPolicy_2 {
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    HashNode* pTerminator;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_BGSGameScriptObjectBindPolicy_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
-{
-    HashNode* presult = NULL;
-    if (apTable != NULL)
-    {
-        uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* pentry = &apTable[bucket];
-        if (pentry != NULL && pentry->next != NULL)
-        {
-            void* target = aKey->pointer;
-            do
-            {
-                if (pentry->key == target)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry != NULL && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptObjectBindPolicy_2
+template const BSTDefaultScatterTable<BSFixedString, unsigned int>::TableEntry* BSTDefaultScatterTable<BSFixedString, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, unsigned int>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x1413252c0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BGSGameScriptObjectBindPolicy_2 {
@@ -7283,55 +7137,7 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_B
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BGSGameScriptObjectBindPolicy_2
 
 // @f4 0x141325320  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_uint {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-struct BSTScatterTableEntry_BSFixedString_unsigned_int {
-    const void *Key;
-    uint64_t value;
-    BSTScatterTableEntry_BSFixedString_unsigned_int *pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t unk000;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_BSFixedString_unsigned_int *pTerminator;
-    uint64_t unk018;
-    BSTScatterTableEntry_BSFixedString_unsigned_int *pTable;
-};
-
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_uint(BSTScatterTableBase *table, const BSFixedString* aKey, uint32_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
-
-    BSTScatterTableEntry_BSFixedString_unsigned_int *found = 0;
-    BSTScatterTableEntry_BSFixedString_unsigned_int *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_BSFixedString_unsigned_int *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == reinterpret_cast<void*>(aKey->pData)) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = *(uint32_t *)((uint8_t *)found + 8);
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_uint
+template bool BSTDefaultScatterTable<BSFixedString, unsigned int>::TableBase::GetAtImpl(const BSFixedString&, unsigned int&) const;
 
 // @f4 0x1413253c0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_ObjectBindPolicy {
@@ -7450,12 +7256,6 @@ BSFixedString* NamedEntry::GetName(BSFixedString* arMessage)
 
 // @f4 0x1413254e0  bsscript/BSScriptErrorLogger.h:164
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_172af002_GetErrorMsg {
-// A script string: one handle to a reference-counted character buffer. // src: CommonLibF4
-class BSFixedString
-{
-public:
-	const char* pData;
-};
 
 extern BSFixedString BSFixedString_QEmptyString_empty;        // the shared empty script string
 extern const unsigned char str_empty[];// the "" literal the shared empty string is built from
@@ -7692,6 +7492,14 @@ BSTScatterTableEntry_BSFixedString_BSScript_Variable* BSTScatterTableKernel_GetN
 
 // @f4 0x1413258b0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_ObjectBindPolicy {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace GameScript {
 namespace ObjectBindPolicy {
 // src: PC_PDB_2019 (GameScript::ObjectBindPolicy::QueuedObject)
@@ -7821,6 +7629,14 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetOccupied_GameScript(BSTScatterTab
 
 // @f4 0x141325950  bsscript/BSScriptStructTypeInfo.h:118
 namespace ns_BSScript_StructTypeInfo_GetVariableIndex {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x141325950
 // Game/Script/BGSGameScriptObjectBindPolicy.cpp
 
@@ -8026,38 +7842,14 @@ unsigned int BSScript::StructTypeInfo::GetVariableIndex(const BSFixedString& asN
 
 // @f4 0x141325aa0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_InitialReserve {
-// BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 16-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_InitialReserve(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
+struct MergedBoundScript {
+    uint64_t f[2];   // size 0x10
 };
-
-void Array::BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
 }   // namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_InitialReserve::MergedBoundScript, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141325b20  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_unsigned_int64_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_unsigned_int64_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<unsigned __int64, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141325b50  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_SimpleValue {
@@ -8106,10 +7898,7 @@ bool MergedBoundScript::QHasData()
 }   // namespace ns_BSScript_MergedBoundScript_QHasData
 
 // @f4 0x141325ba0  bscore/BSTScatterTable.h:1615
-void* BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_QKey(void* value)
-{
-    return value;
-}
+template const BSFixedString& BSTScatterTableDefaultKVStorage<BSFixedString, unsigned int>::QKey() const;
 
 // @f4 0x141325bb0  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_QKey_SimpleValue(void* value)
@@ -8130,10 +7919,7 @@ void* BSTScatterTableDefaultKVStorage_QKey_ObjectBindPolicy(void* value)
 }
 
 // @f4 0x141325be0  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_BSFixedString_uint(void* value)
-{
-    return value;
-}
+template const BSFixedString& BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x141325bf0  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_SimpleValue(void* value)
@@ -8188,8 +7974,8 @@ int GameScript_ConvertPropertyFunctor_QNonConvertedProperties(const UnknownRecor
 }
 
 // @f4 0x141325c40  bsscript/BSScriptBoundScript.h:172
-// src: reasoned - returns a 32-byte record address after a 24-byte prefix.
-unsigned char* GetRecord32Address(unsigned char* base, unsigned int index)
+// src: PDB 1.10.155 name BSScript::BoundScript::QProperty; description (ours): returns a 32-byte record address after a 24-byte prefix.
+unsigned char* BSScript_BoundScript_QProperty(unsigned char* base, unsigned int index)
 {
     return base + (static_cast<unsigned __int64>(index) * 32 + 24);
 }
@@ -8318,16 +8104,7 @@ char* BSScript_TypeTraits_QTypeInfo_BSTSmartPointer(char* p0)
 }
 
 // @f4 0x141325d10  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_QValue {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_QValue
+template const unsigned int& BSTScatterTableDefaultKVStorage<BSFixedString, unsigned int>::QValue() const;
 
 // @f4 0x141325d20  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_SimpleValue {
@@ -8366,16 +8143,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_ObjectBindPolicy(UnkObject* self) {
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_ObjectBindPolicy
 
 // @f4 0x141325d50  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BSFixedString_uint {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableEntry_QValue_BSFixedString_uint(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BSFixedString_uint
+template const unsigned int& BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x141325d60  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_SimpleValue {
@@ -8616,23 +8384,7 @@ void ReleaseReferencedResourceStorage(Struct* apPtr)
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSScript_Struct_Release
 
 // @f4 0x141325ff0  bscore/BSTArray.inl:1040
-void BSTArray_unsigned_int64_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+template void BSTArray<unsigned __int64, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x141326050  bscore/bsthashmap.h:228
 namespace ns_BSTHashMapBase_RemoveAt_ObjectBindPolicy {
@@ -9031,7 +8783,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bf7500
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptObjectBindPolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);
@@ -9041,7 +8793,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptObjectBindPolicy() 
 
 // @f4 0x142bf7510
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptObjectBindPolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);
@@ -9051,7 +8803,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptObjectBindPolicy() 
 
 // @f4 0x142bf7520
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptObjectBindPolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);
@@ -9061,7 +8813,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptObjectBindPolicy() { B
 
 // @f4 0x142bf7530
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptObjectBindPolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);
@@ -9071,7 +8823,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptObjectBindPolicy() { 
 
 // @f4 0x142bf7540
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptObjectBindPolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptObjectBindPolicy;
 void BSFixedString_dtor(void *object);

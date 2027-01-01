@@ -665,6 +665,7 @@ void BGSDialogueBranch::CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apPare
 }   // namespace ns_BGSDialogueBranch_CreateGroupData
 
 // @f4 0x1405607a0  shared/tesforms/character/BGSDialogueBranch.cpp:188
+// src: PDB 1.10.155 name BGSDialogueBranch::GetContainsDialogueOfSubtype.
 struct IndexedEntry {
     uint8_t unk00[0x32];
     uint16_t index; // 32
@@ -677,7 +678,7 @@ struct IndexedEntryArray {
 
 class IndexedEntryOwner {
 public:
-    bool HasEntryWithIndex(uint32_t index);
+    bool GetContainsDialogueOfSubtype(uint32_t index);
 
     uint8_t unk00[0x28];
     void* pQuest; // 28
@@ -685,8 +686,8 @@ public:
 
 IndexedEntryArray* TESQuest_GetTopicArray(void* source, void* filter, IndexedEntryOwner* owner);
 
-// src: reasoned name (searches the owner's entry list for an entry with the given index)
-bool IndexedEntryOwner::HasEntryWithIndex(uint32_t index)
+// description (ours): (searches the owner's entry list for an entry with the given index)
+bool IndexedEntryOwner::GetContainsDialogueOfSubtype(uint32_t index)
 {
     bool found = false;
     IndexedEntryArray* entries = TESQuest_GetTopicArray(pQuest, 0, this);

@@ -1,4 +1,14 @@
 // Functions of game/interface/PipboyDataManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRINGCS_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRINGCS_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -26,6 +36,17 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
+#include "shared/BSTTuple.h"
+#include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
+#include "types/BSFixedStringCS.h"
+#include "TESObjectREFR.h"
+#include "ENUM_FORM_ID.h"
+#include "BSTSmartPointer.h"
+#include "BSTScatterTable.h"
+#include "BSTSet.h"
 
 // @f4 0x140c05ae0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PipboyDataManager_lambda_3917b636_operator_call {
@@ -373,7 +394,7 @@ struct PipboyObject;
 struct Sub8Vtbl
 {
     void* m_pad0;               // +0x00
-    void (*m_pfn8)(PipboyObject* self); // +0x08
+    void (*ClearDirtyToGame)(PipboyObject* self); // +0x08
 };
 
 // The sub-object at +8: a pod with a virtual table.  src: reasoned name
@@ -404,7 +425,7 @@ extern "C" void UI_EndMenuStateChange(void* manager);
 extern "C" void PipboyStatusData_Update(void* object);
 extern "C" void PipboyThrottleManager_Update(void* object);
 
-// Tears down the eleven slots and the owned subsystems.  src: reasoned name
+// Tears down the eleven slots and the owned subsystems.  src: PDB 1.10.155 (name)
 void PipboyDataManager::Update()
 {
     for (int i = 0; i < 11; ++i)
@@ -417,7 +438,7 @@ void PipboyDataManager::Update()
     for (int i = 0; i < 11; ++i)
         PipboyDataGroup_DispatchChanges(DataGroups[i]);
 
-    ((Sub8Vtbl*)RootObject.m_pVtbl)->m_pfn8(&RootObject);
+    ((Sub8Vtbl*)RootObject.m_pVtbl)->ClearDirtyToGame(&RootObject);
 
     UI_EndMenuStateChange(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer);
 
@@ -1288,299 +1309,30 @@ void PipboyDataManager_ForEachDataGroupReverse_lambda_9c385617(PipboyDataManager
 }   // namespace ns_PipboyDataManager_ForEachDataGroupReverse_lambda_9c385617
 
 // @f4 0x140c06bb0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_PipboyInventoryData {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_PipboyInventoryData(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_PipboyInventoryData
+namespace ns_BSTScatterTableBase_KillTable_PipboyInventoryData { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template void BSTDefaultScatterTable<int, ns_BSTScatterTableBase_KillTable_PipboyInventoryData::ItemEntry*>::TableBase::KillTable(void (&)(const int&, ns_BSTScatterTableBase_KillTable_PipboyInventoryData::ItemEntry* const&), bool);
 
 // @f4 0x140c06c70  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_uint_PipboyObject {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_uint_PipboyObject(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_uint_PipboyObject
+template void BSTDefaultScatterTable<unsigned int, PipboyObject*>::TableBase::KillTable(void (&)(const unsigned int&, PipboyObject* const&), bool);
 
 // @f4 0x140c06d30  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_MagicItem_PipboyObject {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_MagicItem_PipboyObject(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_MagicItem_PipboyObject
+template void BSTDefaultScatterTable<MagicItem*, PipboyObject*>::TableBase::KillTable(void (&)(MagicItem* const&, PipboyObject* const&), bool);
 
 // @f4 0x140c06df0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BGSComponent {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_BGSComponent(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSComponent
+class BGSComponent;
+template void BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableBase::KillTable(void (&)(const BGSComponent* const&, PipboyObject* const&), bool);
 
 // @f4 0x140c06eb0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_MapMarkerData {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_MapMarkerData(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_MapMarkerData
+class MapMarkerData;
+template void BSTDefaultScatterTable<MapMarkerData const*, PipboyObject*>::TableBase::KillTable(void (&)(const MapMarkerData* const&, PipboyObject* const&), bool);
 
 // @f4 0x140c06f70  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BGSInstancedQuestObjective {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
-}
-
-void BSTScatterTableBase_KillTable_BGSInstancedQuestObjective(layout::BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
-    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
-    if (table != nullptr) {
-        uint32_t uisize = self->uiSize;
-        while (uisize != 0) {
-            --uisize;
-            if (*reinterpret_cast<void* const*>(table + 24) != nullptr) {
-                aFunctor(table, table + 16);
-                *reinterpret_cast<void**>(table + 24) = nullptr;
-            }
-            table += 32;
-        }
-        if (abFreeMemory) {
-            HeapFree(self->pTable);
-            self->uiSize = 0;
-            self->pTable = nullptr;
-        }
-    } else {
-        self->uiSize = 0;
-    }
-    uint32_t cap = self->uiSize;
-    self->uiFree = cap;
-    self->uiLastFree = cap;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSInstancedQuestObjective
+class TESQuest;
+class BGSInstancedQuestObjective;
+template void BSTDefaultScatterTable<BSTTuple<TESQuest*, unsigned __int64>, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>*>::TableBase::KillTable(void (&)(const BSTTuple<TESQuest*, unsigned __int64>&, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>* const&), bool);
 
 // @f4 0x140c07030  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BSPointerHandle_PipboyObject {
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    uint32_t field_04;
-    uint64_t Value;
-    void* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    uint64_t pTerminator;
-    uint64_t field_18;
-    BSTScatterTableEntry* pTable;
-};
-
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-
-// Visits every occupied entry with a callback, optionally releases the storage, and resets the counters.
-void BSTScatterTableBase_KillTable_BSPointerHandle_PipboyObject(BSTScatterTableBase* table, void (*aFunctor)(uint32_t* key, void* value), bool abFreeMemory)
-{
-    BSTScatterTableEntry* pentry = table->pTable;
-    if (pentry) {
-        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
-            if (pentry->pNext) {
-                uint32_t key = pentry->Key;
-                aFunctor(&key, &pentry->Value);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            BSTScatterTableEntry* storage = table->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
-            table->uiSize = 0;
-            table->pTable = 0;
-        }
-    } else {
-        table->uiSize = 0;
-    }
-    table->uiFree = table->uiSize;
-    table->uiLastFree = table->uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSPointerHandle_PipboyObject
+template void BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject*>::TableBase::KillTable(void (&)(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&, PipboyObject* const&), bool);
 
 // @f4 0x140c070f0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_ActiveEffect {
@@ -1679,593 +1431,45 @@ void BSTScatterTableBase_KillTable_ActiveEffect(BSTScatterTableBase* table, void
 }   // namespace ns_BSTScatterTableBase_KillTable_ActiveEffect
 
 // @f4 0x140c071d0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BSFixedString_PipboyObject {
-struct Slot {
-    void* field_00;
-    void* field_08;
-    void* field_10;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    void* field_18;
-    Slot* pTable;
-};
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void BSFixedString_dtor(Slot* slot);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BSFixedString_PipboyObject(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
-{
-    Slot* pentry = container->pTable;
-    if (pentry) {
-        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
-                BSFixedString_dtor(pentry);
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            void* memory = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-            container->uiSize = 0;
-            container->pTable = 0;
-        }
-    } else {
-        container->uiSize = 0;
-    }
-    container->uiFree = container->uiSize;
-    container->uiLastFree = container->uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_PipboyObject
+template void BSTDefaultScatterTable<BSFixedString, PipboyObject*>::TableBase::KillTable(void (&)(const BSFixedString&, PipboyObject* const&), bool);
 
 // @f4 0x140c07290  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_int {
-struct Slot {
-    void* field_00;
-    void* field_08;
-    void* field_10;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    void* field_18;
-    Slot* pTable;
-};
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void BSFixedStringCS_dtor(Slot* slot);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BSFixedStringCS_int(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
-{
-    Slot* pentry = container->pTable;
-    if (pentry) {
-        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
-                BSFixedStringCS_dtor(pentry);
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            void* memory = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-            container->uiSize = 0;
-            container->pTable = 0;
-        }
-    } else {
-        container->uiSize = 0;
-    }
-    container->uiFree = container->uiSize;
-    container->uiLastFree = container->uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_int
+template void BSTDefaultScatterTable<BSFixedStringCS, int (__cdecl*)(TESObjectREFR const&)>::TableBase::KillTable(void (&)(const BSFixedStringCS&, int (* const&)(const TESObjectREFR&)), bool);
 
 // @f4 0x140c07350  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_TESObjectREFR {
-struct Slot {
-    void* field_00;
-    void* field_08;
-    void* field_10;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    void* field_18;
-    Slot* pTable;
-};
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void BSFixedStringCS_dtor(Slot* slot);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BSFixedStringCS_TESObjectREFR(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
-{
-    Slot* pentry = container->pTable;
-    if (pentry) {
-        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
-                BSFixedStringCS_dtor(pentry);
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            void* memory = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-            container->uiSize = 0;
-            container->pTable = 0;
-        }
-    } else {
-        container->uiSize = 0;
-    }
-    container->uiFree = container->uiSize;
-    container->uiLastFree = container->uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_TESObjectREFR
+template void BSTDefaultScatterTable<BSFixedStringCS, unsigned int (__cdecl*)(TESObjectREFR const&)>::TableBase::KillTable(void (&)(const BSFixedStringCS&, unsigned int (* const&)(const TESObjectREFR&)), bool);
 
 // @f4 0x140c07410  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_ENUM_FORM_ID_BSTSetKeyValuePolicy {
-struct BSTScatterTableEntry {
-    void* field_00;
-    void* pNext;
-};
-
-struct EntryTable {
-    uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    uint64_t EntryPages_Root_pVoidPrev;
-    uint64_t EntryPages_Root_pVoidNext;
-    BSTScatterTableEntry* entries;
-};
-
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Runs a callback on every occupied entry, clears it, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_ENUM_FORM_ID_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry*, BSTScatterTableEntry*), bool abFreeMemory)
-{
-    BSTScatterTableEntry* pentry = table->entries;
-    if (pentry) {
-        for (uint32_t uisize = table->count; uisize-- != 0;) {
-            if (pentry->pNext) {
-                aFunctor(pentry, pentry);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            void* memory = table->entries;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-            table->count = 0;
-            table->entries = 0;
-        }
-    } else {
-        table->count = 0;
-    }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_ENUM_FORM_ID_BSTSetKeyValuePolicy
+template void BSTSet<ENUM_FORM_ID>::TableBase::KillTable(void (&)(const ENUM_FORM_ID&, const ENUM_FORM_ID&), bool);
 
 // @f4 0x140c07510  bscore/BSTArray.inl:155
-namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_dtor {
-struct PipboyObject;  // PipboyObject
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<PipboyObject*, BSTArrayHeapAllocator>
-struct PipboyObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_PipboyObject_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void PipboyObjectPtrArray::BSTArray_PipboyObject_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_dtor
+template BSTArray<PipboyObject*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140c07a00  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_PipboyInventoryData {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_PipboyInventoryData(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_PipboyInventoryData(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_PipboyInventoryData(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_PipboyInventoryData
+namespace ns_BSTScatterTableBase_dtor_PipboyInventoryData { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template BSTDefaultScatterTable<int, ns_BSTScatterTableBase_dtor_PipboyInventoryData::ItemEntry*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140c07ac0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_uint_PipboyObject {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_uint_PipboyObject(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_uint_PipboyObject(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_uint_PipboyObject(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_uint_PipboyObject
+template BSTDefaultScatterTable<unsigned int, PipboyObject*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140c07b80  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_MagicItem_PipboyObject {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_MagicItem_PipboyObject(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_MagicItem_PipboyObject(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_MagicItem_PipboyObject(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_MagicItem_PipboyObject
+template BSTDefaultScatterTable<MagicItem*, PipboyObject*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140c07c40  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BGSComponent {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_BGSComponent(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BGSComponent(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_BGSComponent(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BGSComponent
+class BGSComponent;
+template BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140c07d00  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_MapMarkerData {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_MapMarkerData(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_MapMarkerData(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_MapMarkerData(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_MapMarkerData
+class MapMarkerData;
+template BSTDefaultScatterTable<MapMarkerData const*, PipboyObject*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140c07dc0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BGSInstancedQuestObjective {
-extern "C" {
-void BSTScatterTableKernel_NoOpFunctor_BGSInstancedQuestObjective(void* entry, void* val);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
-}
-
-void BSTScatterTableBase_dtor_BGSInstancedQuestObjective(layout::BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective* self)
-{
-    uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
-    if (entries) {
-        uint32_t count = self->uiSize;
-        while (count) {
-            --count;
-            if (*reinterpret_cast<void**>(entries + 24)) {
-                BSTScatterTableKernel_NoOpFunctor_BGSInstancedQuestObjective(entries, entries + 16);
-                *reinterpret_cast<void**>(entries + 24) = nullptr;
-            }
-            entries += 32;
-        }
-        void* buf = self->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buf, 0);
-        self->uiSize = 0;
-        self->uiFree = 0;
-        self->pTable = nullptr;
-        self->uiLastFree = 0;
-    } else {
-        self->uiSize = 0;
-        self->uiFree = 0;
-        self->uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BGSInstancedQuestObjective
+class TESQuest;
+class BGSInstancedQuestObjective;
+template BSTDefaultScatterTable<BSTTuple<TESQuest*, unsigned __int64>, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140c07e80  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject {
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    uint32_t field_04;
-    uint64_t Value;
-    void* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    uint8_t field_10[0x10];
-    BSTScatterTableEntry* pTable;
-};
-
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_PipboyObject(uint32_t* key, uint64_t* value);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-void MemoryManager_UpdateInitState(void* heap, void* flag);
-
-// Releases the owned pointer of every entry, frees the entry block and resets the table.
-void BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject(BSTScatterTableBase* table)
-{
-    BSTScatterTableEntry* entries = table->pTable;
-    if (entries) {
-        uint32_t remaining = table->uiSize;
-        while (remaining != 0) {
-            --remaining;
-            if (entries->pNext) {
-                uint32_t key = entries->Key;
-                BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_PipboyObject(&key, &entries->Value);
-                entries->pNext = 0;
-            }
-            ++entries;
-        }
-        void* block = table->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-        table->uiSize = 0;
-        table->uiFree = 0;
-        table->pTable = 0;
-        table->uiLastFree = 0;
-    } else {
-        table->uiSize = 0;
-        table->uiFree = 0;
-        table->uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BSPointerHandle_PipboyObject
+template BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140c07f50  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_ActiveEffect {
@@ -2341,258 +1545,16 @@ void BSTScatterTableBase_dtor_ActiveEffect(HashMap* map)
 }   // namespace ns_BSTScatterTableBase_dtor_ActiveEffect
 
 // @f4 0x140c08030  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BSFixedString_PipboyObject {
-struct TableEntry
-{
-    void* key;
-    void* value;
-    TableEntry* next;
-};
-
-struct BSTScatterTableBase
-{
-    uint32_t unknown000;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    uint8_t unknown010[0x10];
-    TableEntry* pTable;
-};
-
-struct MemoryPool;
-
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyObject(TableEntry* entry, void** value);
-void BSFixedString_dtor(TableEntry* entry);
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
-
-extern MemoryPool MemoryManager_Instance_cbuffer;  // g_mainHeap (src: F4SE 0.6.23 GameAPI.cpp)
-extern int MemoryManager_Instance_uiinitFence;
-
-inline void FreeMemory(void* memory)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-}
-
-// Releases every used entry, frees the entry block and leaves the table empty.
-void BSTScatterTableBase_dtor_BSFixedString_PipboyObject(BSTScatterTableBase* table)
-{
-    TableEntry* entry = table->pTable;
-    if (entry != NULL)
-    {
-        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
-        {
-            if (entry->next != NULL)
-            {
-                BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyObject(entry, &entry->value);
-                entry->next = NULL;
-                BSFixedString_dtor(entry);
-            }
-            ++entry;
-        }
-
-        FreeMemory(table->pTable);
-        table->uiSize = 0;
-        table->uiFree = 0;
-        table->pTable = NULL;
-        table->uiLastFree = 0;
-    }
-    else
-    {
-        table->uiSize = 0;
-        table->uiFree = 0;
-        table->uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BSFixedString_PipboyObject
+template BSTDefaultScatterTable<BSFixedString, PipboyObject*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140c08100  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_int {
-struct TableEntry
-{
-    void* key;
-    void* value;
-    TableEntry* next;
-};
-
-struct BSTScatterTableBase
-{
-    uint32_t unknown000;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    uint8_t unknown010[0x10];
-    TableEntry* pTable;
-};
-
-struct MemoryPool;
-
-void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_int(TableEntry* entry, void** value);
-void BSFixedStringCS_dtor(TableEntry* entry);
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
-
-extern MemoryPool MemoryManager_Instance_cbuffer;  // g_mainHeap (src: F4SE 0.6.23 GameAPI.cpp)
-extern int MemoryManager_Instance_uiinitFence;
-
-inline void FreeMemory(void* memory)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-}
-
-// Releases every used entry, frees the entry block and leaves the table empty.
-void BSTScatterTableBase_dtor_BSFixedStringCS_int(BSTScatterTableBase* table)
-{
-    TableEntry* entry = table->pTable;
-    if (entry != NULL)
-    {
-        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
-        {
-            if (entry->next != NULL)
-            {
-                BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_int(entry, &entry->value);
-                entry->next = NULL;
-                BSFixedStringCS_dtor(entry);
-            }
-            ++entry;
-        }
-
-        FreeMemory(table->pTable);
-        table->uiSize = 0;
-        table->uiFree = 0;
-        table->pTable = NULL;
-        table->uiLastFree = 0;
-    }
-    else
-    {
-        table->uiSize = 0;
-        table->uiFree = 0;
-        table->uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_int
+template BSTDefaultScatterTable<BSFixedStringCS, int (__cdecl*)(TESObjectREFR const&)>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140c081d0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_TESObjectREFR {
-struct TableEntry
-{
-    void* key;
-    void* value;
-    TableEntry* next;
-};
-
-struct BSTScatterTableBase
-{
-    uint32_t unknown000;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    uint8_t unknown010[0x10];
-    TableEntry* pTable;
-};
-
-struct MemoryPool;
-
-void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_TESObjectREFR(TableEntry* entry, void** value);
-void BSFixedStringCS_dtor(TableEntry* entry);
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
-
-extern MemoryPool MemoryManager_Instance_cbuffer;  // g_mainHeap (src: F4SE 0.6.23 GameAPI.cpp)
-extern int MemoryManager_Instance_uiinitFence;
-
-inline void FreeMemory(void* memory)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-}
-
-// Releases every used entry, frees the entry block and leaves the table empty.
-void BSTScatterTableBase_dtor_BSFixedStringCS_TESObjectREFR(BSTScatterTableBase* table)
-{
-    TableEntry* entry = table->pTable;
-    if (entry != NULL)
-    {
-        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
-        {
-            if (entry->next != NULL)
-            {
-                BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_TESObjectREFR(entry, &entry->value);
-                entry->next = NULL;
-                BSFixedStringCS_dtor(entry);
-            }
-            ++entry;
-        }
-
-        FreeMemory(table->pTable);
-        table->uiSize = 0;
-        table->uiFree = 0;
-        table->pTable = NULL;
-        table->uiLastFree = 0;
-    }
-    else
-    {
-        table->uiSize = 0;
-        table->uiFree = 0;
-        table->uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_TESObjectREFR
+template BSTDefaultScatterTable<BSFixedStringCS, unsigned int (__cdecl*)(TESObjectREFR const&)>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140c082a0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy {
-struct Entry {
-    uint64_t field_00;
-    void* resource;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    Counts counts;
-    uint32_t uiLastFree;
-    uint8_t field_10[16];
-    Entry* pTable;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_BSTSetKeyValuePolicy(Entry* entry, Entry* source);
-void MemoryManager_UpdateInitState(void* heap, void* guard);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-// Releases every entry's resource, frees the entry block and clears the counts.
-void BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy(BSTScatterTableBase* container)
-{
-    Entry* entries = container->pTable;
-    if (entries) {
-        Entry* entry = entries;
-        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
-            if (entry->resource) {
-                BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_BSTSetKeyValuePolicy(entry, entry);
-                entry->resource = 0;
-            }
-            ++entry;
-        }
-        void* block = container->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
-        container->counts.count = 0;
-        container->counts.field_08 = 0;
-        container->pTable = 0;
-        container->uiLastFree = 0;
-    } else {
-        container->counts.count = 0;
-        container->counts.field_08 = 0;
-        container->uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy
+template BSTSet<ENUM_FORM_ID>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140c086f0
 namespace ns_PipboyInventoryData_dtor {
@@ -4330,569 +3292,187 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ENUM_FORM_ID_BSTSetKeyValuePolic
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ENUM_FORM_ID_BSTSetKeyValuePolicy
 
 // @f4 0x140c09b50  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_Clear {
-struct PipboyObject;  // PipboyObject
-
-// BSTArray<PipboyObject*, BSTArrayHeapAllocator>
-struct PipboyObjectPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void PipboyObjectPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_Clear
+template void BSTArray<PipboyObject*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140c09b80  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyInventoryData {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_PipboyInventoryData(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyInventoryData
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyInventoryData { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, ns_BSTScatterTableHeapAllocator_Deallocate_PipboyInventoryData::ItemEntry*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<int, ns_BSTScatterTableHeapAllocator_Deallocate_PipboyInventoryData::ItemEntry*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140c09bc0  bscore/BSTScatterTable.h:1666
 class MemoryManager;
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_uint_PipboyObject(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, PipboyObject*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, PipboyObject*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140c09c00  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_MagicItem_PipboyObject {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_MagicItem_PipboyObject(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_MagicItem_PipboyObject
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<MagicItem*, PipboyObject*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<MagicItem*, PipboyObject*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140c09c40  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSComponent {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BGSComponent(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSComponent
+class BGSComponent;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSComponent const*, PipboyObject*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSComponent const*, PipboyObject*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140c09c80  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_MapMarkerData {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_MapMarkerData(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_MapMarkerData
+class MapMarkerData;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<MapMarkerData const*, PipboyObject*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<MapMarkerData const*, PipboyObject*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140c09cc0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSInstancedQuestObjective {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BGSInstancedQuestObjective(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSInstancedQuestObjective
+class TESQuest;
+class BGSInstancedQuestObjective;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSTTuple<TESQuest*, unsigned __int64>, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSTTuple<TESQuest*, unsigned __int64>, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140c09d00  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_PipboyObject {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_PipboyObject(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPointerHandle_PipboyObject
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140c09d40  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_ActiveEffect {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_ActiveEffect(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ActiveEffect
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, PipboyObject*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, PipboyObject*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140c09d80  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_PipboyObject {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_PipboyObject(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_PipboyObject
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, PipboyObject*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, PipboyObject*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140c09dc0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_int {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_int(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_int
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, int (__cdecl*)(TESObjectREFR const&), BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedStringCS, int (__cdecl*)(TESObjectREFR const&), BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140c09e00  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_TESObjectREFR {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_TESObjectREFR(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_TESObjectREFR
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, unsigned int (__cdecl*)(TESObjectREFR const&), BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedStringCS, unsigned int (__cdecl*)(TESObjectREFR const&), BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140c09e40  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_ENUM_FORM_ID_BSTSetKeyValuePolicy {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_ENUM_FORM_ID_BSTSetKeyValuePolicy(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ENUM_FORM_ID_BSTSetKeyValuePolicy
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, BSTSetKeyValuePolicy>*) const;
 
 // @f4 0x140c09f70  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyInventoryData {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_PipboyInventoryData()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyInventoryData
+namespace ns_BSTScatterTableKernel_NoOpFunctor_PipboyInventoryData { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template void BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_NoOpFunctor_PipboyInventoryData::ItemEntry*>::TableKernel::NoOpFunctor(const int&, ns_BSTScatterTableKernel_NoOpFunctor_PipboyInventoryData::ItemEntry* const&);
 
 // @f4 0x140c09f80  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_PipboyObject {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_uint_PipboyObject()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_PipboyObject
+template void BSTDefaultScatterTable<unsigned int, PipboyObject*>::TableKernel::NoOpFunctor(const unsigned int&, PipboyObject* const&);
 
 // @f4 0x140c09f90  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_MagicItem_PipboyObject {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_MagicItem_PipboyObject()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_MagicItem_PipboyObject
+template void BSTDefaultScatterTable<MagicItem*, PipboyObject*>::TableKernel::NoOpFunctor(MagicItem* const&, PipboyObject* const&);
 
 // @f4 0x140c09fa0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSComponent {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSComponent()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSComponent
+class BGSComponent;
+template void BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableKernel::NoOpFunctor(const BGSComponent* const&, PipboyObject* const&);
 
 // @f4 0x140c09fb0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_MapMarkerData {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_MapMarkerData()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_MapMarkerData
+class MapMarkerData;
+template void BSTDefaultScatterTable<MapMarkerData const*, PipboyObject*>::TableKernel::NoOpFunctor(const MapMarkerData* const&, PipboyObject* const&);
 
 // @f4 0x140c09fc0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSInstancedQuestObjective {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSInstancedQuestObjective()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSInstancedQuestObjective
+class TESQuest;
+class BGSInstancedQuestObjective;
+template void BSTDefaultScatterTable<BSTTuple<TESQuest*, unsigned __int64>, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>*>::TableKernel::NoOpFunctor(const BSTTuple<TESQuest*, unsigned __int64>&, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>* const&);
 
 // @f4 0x140c09fd0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_PipboyObject {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_PipboyObject()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_PipboyObject
+template void BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, PipboyObject*>::TableKernel::NoOpFunctor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&, PipboyObject* const&);
 
 // @f4 0x140c09fe0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ActiveEffect {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_ActiveEffect()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ActiveEffect
+template void BSTDefaultScatterTable<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, PipboyObject*>::TableKernel::NoOpFunctor(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>&, PipboyObject* const&);
 
 // @f4 0x140c09ff0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyObject {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyObject()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_PipboyObject
+template void BSTDefaultScatterTable<BSFixedString, PipboyObject*>::TableKernel::NoOpFunctor(const BSFixedString&, PipboyObject* const&);
 
 // @f4 0x140c0a000  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_int {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_int()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_int
+template void BSTDefaultScatterTable<BSFixedStringCS, int (__cdecl*)(TESObjectREFR const&)>::TableKernel::NoOpFunctor(const BSFixedStringCS&, int (* const&)(const TESObjectREFR&));
 
 // @f4 0x140c0a010  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_TESObjectREFR {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_TESObjectREFR()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_TESObjectREFR
+template void BSTDefaultScatterTable<BSFixedStringCS, unsigned int (__cdecl*)(TESObjectREFR const&)>::TableKernel::NoOpFunctor(const BSFixedStringCS&, unsigned int (* const&)(const TESObjectREFR&));
 
 // @f4 0x140c0a020  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_BSTSetKeyValuePolicy {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_BSTSetKeyValuePolicy()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ENUM_FORM_ID_BSTSetKeyValuePolicy
+template void BSTSet<ENUM_FORM_ID>::TableKernel::NoOpFunctor(const ENUM_FORM_ID&, const ENUM_FORM_ID&);
 
 // @f4 0x140c0a030  bscore/BSTScatterTable.h:1615
-// Returns the object pointer it is given.
-void* BSTScatterTableDefaultKVStorage_int_PipboyInventoryData_ItemEntry_QKey(void* object)
-{
-    return object;
-}
+namespace ns_BSTScatterTableDefaultKVStorage_140c0a030 { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template const int& BSTScatterTableDefaultKVStorage<int, ns_BSTScatterTableDefaultKVStorage_140c0a030::ItemEntry*>::QKey() const;
 
 // @f4 0x140c0a040  bscore/BSTScatterTable.h:1615
-// Returns the object pointer it is given.
-void* BSTScatterTableDefaultKVStorage_unsigned_int_PipboyObject_QKey(void* object)
-{
-    return object;
-}
+template const unsigned int& BSTScatterTableDefaultKVStorage<unsigned int, PipboyObject*>::QKey() const;
 
 // @f4 0x140c0a050  bscore/BSTScatterTable.h:1615
-// Returns the object pointer it is given.
-void* BSTScatterTableDefaultKVStorage_MagicItem_PipboyObject_QKey(void* object)
-{
-    return object;
-}
+template MagicItem* const& BSTScatterTableDefaultKVStorage<MagicItem*, PipboyObject*>::QKey() const;
 
 // @f4 0x140c0a060  bscore/BSTScatterTable.h:1615
-// Returns the object pointer it is given.
-void* BSTScatterTableDefaultKVStorage_BGSComponent_PipboyObject_QKey(void* object)
-{
-    return object;
-}
+class BGSComponent;
+template const BGSComponent* const& BSTScatterTableDefaultKVStorage<BGSComponent const*, PipboyObject*>::QKey() const;
 
 // @f4 0x140c0a070  bscore/BSTScatterTable.h:1615
-// Returns the object pointer it is given.
-void* BSTScatterTableDefaultKVStorage_QKey_TESQuest(void* object)
-{
-    return object;
-}
+class TESQuest;
+class BGSInstancedQuestObjective;
+template const BSTTuple<TESQuest*, unsigned __int64>& BSTScatterTableDefaultKVStorage<BSTTuple<TESQuest*, unsigned __int64>, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>*>::QKey() const;
 
 // @f4 0x140c0a080  bscore/BSTScatterTable.h:1615
-// Returns the object pointer it is given.
-void* BSTScatterTableDefaultKVStorage_QKey_ActiveEffect(void* object)
-{
-    return object;
-}
+template const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableDefaultKVStorage<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, PipboyObject*>::QKey() const;
 
 // @f4 0x140c0a090  bscore/BSTScatterTable.h:1615
-// Returns the object pointer it is given.
-void* BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_QKey(void* object)
-{
-    return object;
-}
+template const BSFixedString& BSTScatterTableDefaultKVStorage<BSFixedString, PipboyObject*>::QKey() const;
 
 // @f4 0x140c0a0a0  bscore/BSTScatterTable.h:1615
-// Returns the object it is given, unchanged.
-void* BSTScatterTableDefaultKVStorage_QKey_int(void* object)
-{
-    return object;
-}
+template const BSFixedStringCS& BSTScatterTableDefaultKVStorage<BSFixedStringCS, int (__cdecl*)(TESObjectREFR const&)>::QKey() const;
 
 // @f4 0x140c0a0b0  bscore/BSTScatterTable.h:1615
-// Returns the object it is given, unchanged.
-void* BSTScatterTableDefaultKVStorage_QKey_BSFixedStringCS_TESObjectREFR(void* object)
-{
-    return object;
-}
+template const BSFixedStringCS& BSTScatterTableDefaultKVStorage<BSFixedStringCS, unsigned int (__cdecl*)(TESObjectREFR const&)>::QKey() const;
 
 // @f4 0x140c0a0c0  bscore/BSTScatterTable.h:77
-// Returns the object pointer it is given.
-void* BSTScatterTableEntry_QKey_PipboyInventoryData(void* object)
-{
-    return object;
-}
+namespace ns_BSTScatterTableEntry_140c0a0c0 { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template const int& BSTScatterTableEntry<int, ns_BSTScatterTableEntry_140c0a0c0::ItemEntry*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140c0a0d0  bscore/BSTScatterTable.h:77
-// Returns the object it is given, unchanged.
-void* BSTScatterTableEntry_QKey_uint_PipboyObject(void* object)
-{
-    return object;
-}
+template const unsigned int& BSTScatterTableEntry<unsigned int, PipboyObject*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140c0a0e0  bscore/BSTScatterTable.h:77
-// Returns the object it is given, unchanged.
-void* BSTScatterTableEntry_QKey_MagicItem(void* object)
-{
-    return object;
-}
+template MagicItem* const& BSTScatterTableEntry<MagicItem*, PipboyObject*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140c0a0f0  bscore/BSTScatterTable.h:77
-// src: reasoned name: returns the identical pointer value.
-void *IdentityValue(void *value) { return value; }
+class BGSComponent;
+template const BGSComponent* const& BSTScatterTableEntry<BGSComponent const*, PipboyObject*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140c0a100  bscore/BSTScatterTable.h:77
-// Returns the object it is given, unchanged.
-void* BSTScatterTableEntry_QKey_BGSInstancedQuestObjective(void* object)
-{
-    return object;
-}
+class TESQuest;
+class BGSInstancedQuestObjective;
+template const BSTTuple<TESQuest*, unsigned __int64>& BSTScatterTableEntry<BSTTuple<TESQuest*, unsigned __int64>, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140c0a110  bscore/BSTScatterTable.h:77
-// Returns the object it is given, unchanged.
-void* BSTScatterTableEntry_QKey_ActiveEffect(void* object)
-{
-    return object;
-}
+template const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableEntry<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, PipboyObject*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140c0a120  bscore/BSTScatterTable.h:77
-// Returns the object it was given; no other state is read.
-void* BSTScatterTableEntry_QKey_BSFixedString_PipboyObject(void* object)
-{
-    return object;
-}
+template const BSFixedString& BSTScatterTableEntry<BSFixedString, PipboyObject*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140c0a130  bscore/BSTScatterTable.h:77
-// Returns its argument unchanged.
-void *BSTScatterTableEntry_QKey_BSFixedStringCS_int(void *value)
-{
-    return value;
-}
+template const BSFixedStringCS& BSTScatterTableEntry<BSFixedStringCS, int (__cdecl*)(TESObjectREFR const&), BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140c0a140  bscore/BSTScatterTable.h:77
-// Returns its argument unchanged.
-void *BSTScatterTableEntry_QKey_BSFixedStringCS_TESObjectREFR(void *value)
-{
-    return value;
-}
+template const BSFixedStringCS& BSTScatterTableEntry<BSFixedStringCS, unsigned int (__cdecl*)(TESObjectREFR const&), BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140c0a150  bscore/BSTScatterTable.h:77
-// Returns its argument unchanged.
-void *BSTScatterTableEntry_ENUM_FORM_ID_ENUM_FORM_ID_BSTSetKeyValuePolicy_QKey(void *value)
-{
-    return value;
-}
+template const ENUM_FORM_ID& BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, BSTSetKeyValuePolicy>::QKey() const;
 
 // @f4 0x140c0a160  bscore/bstset.h:32
-// Returns its argument unchanged.
-void *BSTSetKeyValuePolicy_ENUM_FORM_ID_ENUM_FORM_ID_QKey(void *value)
-{
-    return value;
-}
+template const ENUM_FORM_ID& BSTSetKeyValuePolicy<ENUM_FORM_ID, ENUM_FORM_ID>::QKey() const;
 
 // @f4 0x140c0a170  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_int_PipboyInventoryData_ItemEntry_QValue {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_int_PipboyInventoryData_ItemEntry_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_int_PipboyInventoryData_ItemEntry_QValue
+namespace ns_BSTScatterTableDefaultKVStorage_int_PipboyInventoryData_ItemEntry_QValue { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template ns_BSTScatterTableDefaultKVStorage_int_PipboyInventoryData_ItemEntry_QValue::ItemEntry* const& BSTScatterTableDefaultKVStorage<int, ns_BSTScatterTableDefaultKVStorage_int_PipboyInventoryData_ItemEntry_QValue::ItemEntry*>::QValue() const;
 
 // @f4 0x140c0a180  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_PipboyObject_QValue {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_unsigned_int_PipboyObject_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_PipboyObject_QValue
+template PipboyObject* const& BSTScatterTableDefaultKVStorage<unsigned int, PipboyObject*>::QValue() const;
 
 // @f4 0x140c0a190  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_MagicItem_PipboyObject_QValue {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_MagicItem_PipboyObject_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_MagicItem_PipboyObject_QValue
+template PipboyObject* const& BSTScatterTableDefaultKVStorage<MagicItem*, PipboyObject*>::QValue() const;
 
 // @f4 0x140c0a1a0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_BGSComponent_PipboyObject_QValue {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_BGSComponent_PipboyObject_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSComponent_PipboyObject_QValue
+class BGSComponent;
+template PipboyObject* const& BSTScatterTableDefaultKVStorage<BGSComponent const*, PipboyObject*>::QValue() const;
 
 // @f4 0x140c0a1b0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESQuest {
-struct UnkObject {
-    uint64_t Key_First;
-    uint64_t Key_Second;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_TESQuest(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESQuest
+class BGSInstancedQuestObjective;
+class TESQuest;
+template BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>* const& BSTScatterTableDefaultKVStorage<BSTTuple<TESQuest*, unsigned __int64>, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>*>::QValue() const;
 
 // @f4 0x140c0a1c0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_ActiveEffect {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_ActiveEffect(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_ActiveEffect
+template PipboyObject* const& BSTScatterTableDefaultKVStorage<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, PipboyObject*>::QValue() const;
 
 // @f4 0x140c0a1d0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_QValue {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_PipboyObject_QValue
+template PipboyObject* const& BSTScatterTableDefaultKVStorage<BSFixedString, PipboyObject*>::QValue() const;
 
 // @f4 0x140c0a1e0  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSFixedStringCS_int {
@@ -4919,89 +3499,29 @@ void* BSTScatterTableDefaultKVStorage_QValue_BSFixedStringCS_TESObjectREFR(UnkOb
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSFixedStringCS_TESObjectREFR
 
 // @f4 0x140c0a200  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_PipboyInventoryData {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_PipboyInventoryData(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_PipboyInventoryData
+namespace ns_BSTScatterTableEntry_QValue_PipboyInventoryData { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template ns_BSTScatterTableEntry_QValue_PipboyInventoryData::ItemEntry* const& BSTScatterTableEntry<int, ns_BSTScatterTableEntry_QValue_PipboyInventoryData::ItemEntry*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140c0a210  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_uint_PipboyObject {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_uint_PipboyObject(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_uint_PipboyObject
+template PipboyObject* const& BSTScatterTableEntry<unsigned int, PipboyObject*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140c0a220  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_MagicItem {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_MagicItem(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_MagicItem
+template PipboyObject* const& BSTScatterTableEntry<MagicItem*, PipboyObject*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140c0a230  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BGSComponent {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_BGSComponent(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSComponent
+class BGSComponent;
+template PipboyObject* const& BSTScatterTableEntry<BGSComponent const*, PipboyObject*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140c0a240  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BGSInstancedQuestObjective {
-struct UnkObject {
-    uint64_t Key_First;
-    uint64_t Key_Second;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_BGSInstancedQuestObjective(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSInstancedQuestObjective
+class BGSInstancedQuestObjective;
+class TESQuest;
+template BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>* const& BSTScatterTableEntry<BSTTuple<TESQuest*, unsigned __int64>, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140c0a250  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_ActiveEffect {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_ActiveEffect(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_ActiveEffect
+template PipboyObject* const& BSTScatterTableEntry<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, PipboyObject*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140c0a260  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BSFixedString_PipboyObject {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_BSFixedString_PipboyObject(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BSFixedString_PipboyObject
+template PipboyObject* const& BSTScatterTableEntry<BSFixedString, PipboyObject*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140c0a270  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_int {
@@ -5028,185 +3548,16 @@ void* BSTScatterTableEntry_QValue_BSFixedStringCS_TESObjectREFR(UnkObject* self)
 }   // namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_TESObjectREFR
 
 // @f4 0x140c0a290  bscore/BSTScatterTable.h:78
-// Returns its argument unchanged.
-void *BSTScatterTableEntry_QValue_ENUM_FORM_ID_BSTSetKeyValuePolicy(void *value)
-{
-    return value;
-}
+template const ENUM_FORM_ID& BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, BSTSetKeyValuePolicy>::QValue() const;
 
 // @f4 0x140c0a2a0  bscore/bstset.h:33
-// Returns its argument unchanged.
-void *BSTSetKeyValuePolicy_ENUM_FORM_ID_ENUM_FORM_ID_QValue(void *value)
-{
-    return value;
-}
+template const ENUM_FORM_ID& BSTSetKeyValuePolicy<ENUM_FORM_ID, ENUM_FORM_ID>::QValue() const;
 
 // @f4 0x140c0a2b0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_PipboyValueChangedEvent_RegisterSink {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource_PipboyValueChangedEvent
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_PipboyValueChangedEvent_RegisterSink(BSTEventSource_PipboyValueChangedEvent* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	uint32_t count = lists->mLock.lockCount;
-	if (count - 1 == 0)
-	{
-		lists->mLock.owningThread = 0;
-		_mm_mfence();
-		_InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, count);
-	}
-	else
-	{
-		_InterlockedDecrement((long*)&lists->mLock.lockCount);
-	}
-}
-}   // namespace ns_BSTEventSource_PipboyValueChangedEvent_RegisterSink
+template void BSTEventSource<PipboyValueChangedEvent>::RegisterSink(BSTEventSink<PipboyValueChangedEvent>*);
 
 // @f4 0x140c0a460  bscore/bstevent.h:166
-namespace ns_BSTEventSource_PipboyValueChangedEvent_UnregisterSink {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct BSTEventSource_PipboyValueChangedEvent {
-    BSSpinLock mLock;
-    ListedObjectArray pSinksA;
-    ListedObjectArray pPendingRegistersA;
-    ListedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_PipboyValueChangedEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_PipboyValueChangedEvent_UnregisterSink(BSTEventSource_PipboyValueChangedEvent* lists, ListedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->mLock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->cNotifying > 0) {
-        ListedObjectArray& deferred = lists->pPendingUnregistersA;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->pSinksA;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_PipboyValueChangedEvent(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pPendingRegistersA;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_PipboyValueChangedEvent_UnregisterSink
+template void BSTEventSource<PipboyValueChangedEvent>::UnregisterSink(BSTEventSink<PipboyValueChangedEvent>*);
 
 // @f4 0x142a8e8e0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyDataManager {
@@ -5240,7 +3591,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 // @f4 0x142a8e920  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -5546,7 +3897,7 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyDataManager()
 // @f4 0x142bd2420
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -5561,7 +3912,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd2480
 namespace ns_atexit_PipboyDataManager_LogObjectKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyDataManager::LogObjectKeySC'
 
 extern char PipboyDataManager_LogObjectKeySC;
 void BSFixedString_dtor(void *object);
@@ -5571,7 +3922,7 @@ void atexit_PipboyDataManager_LogObjectKeySC() { BSFixedString_dtor(&PipboyDataM
 
 // @f4 0x142bd2490
 namespace ns_atexit_PipboyDataManager_MapObjectKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyDataManager::MapObjectKeySC'
 
 extern char PipboyDataManager_MapObjectKeySC;
 void BSFixedString_dtor(void *object);
@@ -5581,7 +3932,7 @@ void atexit_PipboyDataManager_MapObjectKeySC() { BSFixedString_dtor(&PipboyDataM
 
 // @f4 0x142bd24d0
 namespace ns_atexit_PipboyDataManager_PerksObjectKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyDataManager::PerksObjectKeySC'
 
 extern char PipboyDataManager_PerksObjectKeySC;
 void BSFixedString_dtor(void *object);
@@ -5591,7 +3942,7 @@ void atexit_PipboyDataManager_PerksObjectKeySC() { BSFixedString_dtor(&PipboyDat
 
 // @f4 0x142bd24e0
 namespace ns_atexit_PipboyDataManager_PlayerInfoObjectKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyDataManager::PlayerInfoObjectKeySC'
 
 extern char PipboyDataManager_PlayerInfoObjectKeySC;
 void BSFixedString_dtor(void *object);
@@ -5601,7 +3952,7 @@ void atexit_PipboyDataManager_PlayerInfoObjectKeySC() { BSFixedString_dtor(&Pipb
 
 // @f4 0x142bd24f0
 namespace ns_atexit_PipboyDataManager_PlayerInventoryObjectKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyDataManager::PlayerInventoryObjectKeySC'
 
 extern char PipboyDataManager_PlayerInventoryObjectKeySC;
 void BSFixedString_dtor(void *object);
@@ -5611,7 +3962,7 @@ void atexit_PipboyDataManager_PlayerInventoryObjectKeySC() { BSFixedString_dtor(
 
 // @f4 0x142bd2500
 namespace ns_atexit_PipboyDataManager_QuestObjectKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyDataManager::QuestObjectKeySC'
 
 extern char PipboyDataManager_QuestObjectKeySC;
 void BSFixedString_dtor(void *object);
@@ -5621,7 +3972,7 @@ void atexit_PipboyDataManager_QuestObjectKeySC() { BSFixedString_dtor(&PipboyDat
 
 // @f4 0x142bd2510
 namespace ns_atexit_PipboyDataManager_RadioObjectKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyDataManager::RadioObjectKeySC'
 
 extern char PipboyDataManager_RadioObjectKeySC;
 void BSFixedString_dtor(void *object);
@@ -5631,7 +3982,7 @@ void atexit_PipboyDataManager_RadioObjectKeySC() { BSFixedString_dtor(&PipboyDat
 
 // @f4 0x142bd2520
 namespace ns_atexit_PipboyDataManager_SpecialObjectKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyDataManager::SpecialObjectKeySC'
 
 extern char PipboyDataManager_SpecialObjectKeySC;
 void BSFixedString_dtor(void *object);
@@ -5641,7 +3992,7 @@ void atexit_PipboyDataManager_SpecialObjectKeySC() { BSFixedString_dtor(&PipboyD
 
 // @f4 0x142bd2530
 namespace ns_atexit_PipboyDataManager_StatsObjectKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyDataManager::StatsObjectKeySC'
 
 extern char PipboyDataManager_StatsObjectKeySC;
 void BSFixedString_dtor(void *object);
@@ -5651,7 +4002,7 @@ void atexit_PipboyDataManager_StatsObjectKeySC() { BSFixedString_dtor(&PipboyDat
 
 // @f4 0x142bd2540
 namespace ns_atexit_PipboyDataManager_StatusObjectKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyDataManager::StatusObjectKeySC'
 
 extern char PipboyDataManager_StatusObjectKeySC;
 void BSFixedString_dtor(void *object);
@@ -5661,7 +4012,7 @@ void atexit_PipboyDataManager_StatusObjectKeySC() { BSFixedString_dtor(&PipboyDa
 
 // @f4 0x142bd2550
 namespace ns_atexit_PipboyDataManager_WorkshopObjectKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyDataManager::WorkshopObjectKeySC'
 
 extern char PipboyDataManager_WorkshopObjectKeySC;
 void BSFixedString_dtor(void *object);

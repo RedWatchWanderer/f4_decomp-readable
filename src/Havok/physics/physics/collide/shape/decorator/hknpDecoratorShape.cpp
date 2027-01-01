@@ -112,9 +112,9 @@ struct hknpDecoratorShape
 
 
 
-void hknpDecoratorShape_getMutationSignals(hknpDecoratorShape* apArg1)
+hknpShapeSignals* hknpDecoratorShape_getMutationSignals(hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->getMutationSignals();
+    return apArg1->m_coreShape->getMutationSignals();
 }
 }   // namespace ns_hknpDecoratorShape_getMutationSignals
 
@@ -123,9 +123,9 @@ void hknpDecoratorShape_getMutationSignals(hknpDecoratorShape* apArg1)
 
 
 
-void hknpDecoratorShape_getNumberOfSupportVertices(const hknpDecoratorShape* apArg1)
+int hknpDecoratorShape_getNumberOfSupportVertices(const hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->getNumberOfSupportVertices();
+    return apArg1->m_coreShape->getNumberOfSupportVertices();
 }
 
 // @f4 0x1418977a0  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:63
@@ -232,9 +232,9 @@ void hknpDecoratorShape_convertVertexIdsToVertices(hknpDecoratorShape* apArg1)
 
 
 
-void hknpDecoratorShape_getNumberOfFaces(const hknpDecoratorShape* apArg1)
+int hknpDecoratorShape_getNumberOfFaces(const hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->getNumberOfFaces();
+    return apArg1->m_coreShape->getNumberOfFaces();
 }
 
 // @f4 0x141897820  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:83
@@ -924,13 +924,13 @@ struct Target {
     virtual void vf21() = 0;
     virtual void vf22() = 0;
     virtual void vf23() = 0;
-    virtual void vf24(int,int,int,int,int) = 0;
+    virtual void queryAabbImpl(int,int,int,int,int) = 0;
 };
 struct DecoratorShape {
     long long unk00, unk08, unk10, unk18, unk20, unk28;
     Target* target;
 };
-void hknpDecoratorShape_queryAabbImpl_hknpCollisionQueryCollector(DecoratorShape* shape,int a,int b,int c,int d,int e) { shape->target->vf24(a,b,c,d,e); }
+void hknpDecoratorShape_queryAabbImpl_hknpCollisionQueryCollector(DecoratorShape* shape,int a,int b,int c,int d,int e) { shape->target->queryAabbImpl(a,b,c,d,e); }
 
 // @f4 0x1418979e0  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:160
 namespace ns_hknpDecoratorShape_buildMassProperties {
@@ -1044,7 +1044,7 @@ void hknpDecoratorShape_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141897a70

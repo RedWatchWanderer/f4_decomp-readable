@@ -1413,22 +1413,6 @@ void AIProcess::SetTarget_MiddleHigh(Actor* apActor, RefHandle ahRef)
 // @f4 0x140e70310  game/ai/AIProcess_MiddleHigh.cpp:2411
 namespace ns_AIProcess_ClearTarget_MiddleHigh {
 
-// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    uint32_t uiRefCount;
-};
 
 // A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -1520,7 +1504,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
             spSmartPointerOut = nullptr;
         }
@@ -1542,7 +1526,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
         }
     } else {
@@ -6480,7 +6464,7 @@ extern "C" void BSSimpleList_ObjectstoAcquire_Remove(BSSimpleList<ObjectstoAcqui
 extern "C" void BSSimpleList_TESObjectREFR_RemoveAll(BSSimpleList<TESObjectREFR*>*,
                              void (*)(BSSimpleList<TESObjectREFR*>*, void*), void*); // BSSimpleList::RemoveAll
 Owner* ReleaseOwner(Owner*, unsigned int);
-void SetByteBitAtDEMask20(unsigned char*, bool);
+void AIProcess_SetPackageDoneOnce(unsigned char*, bool);
 
 class AIProcess {
 public:
@@ -6724,7 +6708,7 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor)
         case kDone: {
             if (!IsPackageDoneOnce() && !pPack->GetIsCreated() && pPack->IsInterruptPackage()) {
                 PackageDone(apActor, pPack);
-                SetByteBitAtDEMask20(reinterpret_cast<unsigned char*>(this), true);
+                AIProcess_SetPackageDoneOnce(reinterpret_cast<unsigned char*>(this), true);
             }
             if (pPack->ePROCEDURE_TYPE == kUseWeaponProcedureType) {
                 const PackageSchedule* psched = pPack->GetSchedule();
@@ -7032,7 +7016,7 @@ typedef BSSimpleList<TESObjectREFR*> ReferenceList;
 extern "C" void BSSimpleList_ObjectstoAcquire_Remove(AcquireList*, ObjectstoAcquire* const&, void (*)(AcquireList*, void*), void*);
 extern "C" void BSSimpleList_TESObjectREFR_RemoveAll(ReferenceList*, void (*)(ReferenceList*, void*), void*);
 Owner* ReleaseOwner(Owner*, unsigned int);
-bool HasOptionalByteAt10Offset577(const uint8_t* const*);
+bool AIProcess_ContinuingPackageforPC(const uint8_t* const*);
 
 class AIProcess {
 public:
@@ -7292,7 +7276,7 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor, float afTimeDelta)
                         apActor->SetRunOnceExtraPackage(package, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
                     if (!package->packSched_PSData_iDuration) {
                         ClearTarget();
-                        if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this) && !HasOptionalByteAt10Offset577(reinterpret_cast<const uint8_t* const*>(this))) {
+                        if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this) && !AIProcess_ContinuingPackageforPC(reinterpret_cast<const uint8_t* const*>(this))) {
                             ClearRunOncePackage(*apActor);
                         } else if (CurrentPackage_pPackage->GetIsCreated()) {
                             if (CurrentPackage_pPackage->IsInterruptPackage())
@@ -7494,17 +7478,6 @@ public:
 // src: PDB 1.10.155 (base over the shared NiRefObject, IncRefCount, DecRefCount and QHandleEntryIndex): the
 // low ten bits of the count are the references, the bits from eleven up the object's handle entry; a private
 // stand-in because the shared header declares no QHandleEntryIndex
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
-            DeleteThis();
-    }
-    unsigned int QHandleEntryIndex() const { return m_uiRefCount >> 11; }
-};
 
 // src: PDB 1.10.155 (member, the default and copy constructors, the destructor, the assignment from a pointer,
 // the dereference, getPtr, the conversion, Acquire and Release); the bodies as the game's own copies of the

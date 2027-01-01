@@ -156,6 +156,7 @@ int BGSHazard_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, Ite
 }
 
 // @f4 0x1402ee580  shared/tesforms/objects/BGSHazard.cpp:283
+// src: PDB 1.10.155 name BGSHazardData::LoadFrom.
 namespace packed_record {
 struct Reader {
     uintptr_t BufferA;
@@ -179,7 +180,7 @@ struct Record {
 }
 
 // src: six leading words, four widened words and three trailing words in the stream.
-void ReadMixedWidthRecord(packed_record::Record* output, packed_record::Reader* reader) {
+void BGSHazardData_LoadFrom(packed_record::Record* output, packed_record::Reader* reader) {
     uint32_t first = 0;
     uint32_t second = 0;
     uint32_t third = 0;
@@ -634,13 +635,13 @@ void BGSHazard::BGSHazard_InitItemImpl(){if(IsDeleted())return;unsigned itempInt
 }   // namespace ns_BGSHazard_InitItemImpl
 
 // @f4 0x1402eeed0  shared/tesforms/objects/BGSHazard.cpp:256
-uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t);
+uint64_t BGSImpactDataSet_GetImpactData_uint(uint64_t, unsigned int);
 
-uint64_t BGSHazard_GetDecalTextureSet(uint64_t self)
+uint64_t BGSHazard_GetDecalTextureSet(uint64_t self, unsigned int aehkMatType)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xe8);
     if (!(value1 == 0)) {
-        const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(value1);
+        const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(value1, aehkMatType);
         if (!(callResult1 == 0)) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x68);
             return value3;

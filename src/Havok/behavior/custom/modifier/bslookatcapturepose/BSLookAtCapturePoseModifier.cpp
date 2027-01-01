@@ -88,19 +88,19 @@ void* AllocAndConstruct(void* arg) {
 
 // @f4 0x141f6c260  Havok/behavior/custom/modifier/bslookatcapturepose/BSLookAtCapturePoseModifier.cpp:66
 // Copies the byte at +0x5C into the byte at +0x5D.
-// src: reasoned name
+// src: PDB 1.10.155 name BSLookAtCapturePoseModifier::activate.
 
 class ByteLagCopy
 {
 public:
-    void Apply();
+    void activate();
 
     char pad00[0x5C];
     unsigned char m_source;   // +0x5C
     unsigned char m_target;   // +0x5D
 };
 
-void ByteLagCopy::Apply()
+void ByteLagCopy::activate()
 {
     m_target = m_source;
 }

@@ -5,7 +5,7 @@
 #include "hkPlanarPrelude.h"
 
 // @f4 0x141df0620  Havok/behavior/custom/classes/reflections/BSAssignVariablesModifierReflection.cpp:757
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSAssignVariablesModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -17,7 +17,7 @@ void finishLoadedObjectBSAssignVariablesModifier(void* apThis)
 
 // @f4 0x141df0640  Havok/behavior/custom/classes/reflections/BSAssignVariablesModifierReflection.cpp:763
 namespace ns_cleanupLoadedObjectBSAssignVariablesModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSAssignVariablesModifier;
 

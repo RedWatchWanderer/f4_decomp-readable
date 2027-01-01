@@ -1,4 +1,5 @@
 // Functions of bsanimation/BSAnimationGraphManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -177,15 +178,6 @@ namespace BSStringPool
     struct Entry;
 }
 
-// src: PC_PDB_2019
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-private:
-    BSStringPool::Entry* pData;
-};
 
 // src: PC_PDB_2019
 template <class First, class Second>
@@ -584,7 +576,7 @@ struct IAnimationStreamWrite {
     virtual void v48();
     virtual void v50();
     virtual void v58();
-    virtual void v60(uint32_t* pSize);
+    virtual void WriteImpl(uint32_t* pSize);
     virtual void v68();
     virtual void v70(uint64_t* pVal);
 };
@@ -612,7 +604,7 @@ uint8_t __fastcall LocalTarget(BSAnimationGraphManager* self, IAnimationStreamWr
     bool breturnVal = true;
     LockGuard guard(&self->slUpdateLock);
     uint32_t sz = self->spGraphA_iSize;
-    s->v60(&sz);
+    s->WriteImpl(&sz);
     for (uint32_t uigraph = 0; uigraph < self->spGraphA_iSize; ++uigraph) {
         uint64_t val = BSFixedString_QString(BShkbAnimationGraph_GetGraphTypeImpl(self->at(uigraph)));
         s->v70(&val);

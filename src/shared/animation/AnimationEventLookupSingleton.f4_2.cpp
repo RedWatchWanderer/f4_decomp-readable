@@ -1,9 +1,11 @@
 // Functions of shared/animation/AnimationEventLookupSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <new>
 #include "BSTEventSink.h"
+#include "BSFixedString.h"
 
 // @f4 0x14002d460  bscore/BSTGlobalEvent.h:112
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -75,17 +77,11 @@ BSTGlobalEvent::EventSource<AnimationDataCleanupEvent>::EventSource(void* manage
 
 // @f4 0x14002e8e0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_ImportantEventData_BSTArrayHeapAllocator_DestructItems {
-class BSFixedString;
 extern void BSFixedString_dtor(BSFixedString*);
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 class BSTSmallArrayHeapAllocatorCore;
 extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore* self);
 
-class BSFixedString {
-    const char* pData;
-public:
-    ~BSFixedString() { BSFixedString_dtor(this); }
-};
 class BSTSmallArrayHeapAllocatorCore {
 protected:
     unsigned capacity;

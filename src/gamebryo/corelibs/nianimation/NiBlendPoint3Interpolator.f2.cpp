@@ -9,16 +9,6 @@
 // @f4 0x141c32440  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:160
 namespace ns_NiBlendPoint3Interpolator_LoadBinary {
 // src: modding community (NiPoint3 with its inline equality)
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    bool operator==(const NiPoint3& other) const
-    {
-        return x == other.x && y == other.y && z == other.z;
-    }
-};
 
 extern NiPoint3 NiInterpolator_INVALID_POINT3;  // NiPoint3 INVALID_POINT3 (modding-community name)
 
@@ -143,7 +133,7 @@ extern const NiPoint3 NiPoint3_ZERO;
 struct NiInterpolator;
 struct InterpolatorMethods {
   void *objectMethods[42];
-  bool (*update)(NiInterpolator *, float, NiObjectNET *, NiPoint3 &);
+  bool (*Update)(NiInterpolator *, float, NiObjectNET *, NiPoint3 &);
 };
 struct NiInterpolator {
   InterpolatorMethods *methods;
@@ -197,7 +187,7 @@ bool NiBlendPoint3Interpolator::BlendValues(float fTime, NiObjectNET *pkInterpTa
         fTotalNormalizedWeight -= items[uc].m_fNormalizedWeight;
         continue;
       }
-      if (pkInterpolator->methods->update(pkInterpolator, fUpdateTime, pkInterpTarget, kvalue2)) {
+      if (pkInterpolator->methods->Update(pkInterpolator, fUpdateTime, pkInterpTarget, kvalue2)) {
         value += kvalue2 * items[uc].m_fNormalizedWeight;
         valid = true;
       } else {

@@ -75,7 +75,7 @@ void finishLoadedObjecthkpWheelFrictionConstraintData(uint64_t *p,int finishing)
 
 // @f4 0x141df3420  Havok/physics/constraint/classes/reflections/hkpWheelFrictionConstraintDataReflection.cpp:172
 namespace ns_cleanupLoadedObjecthkpWheelFrictionConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpWheelFrictionConstraintData;
 
@@ -214,7 +214,7 @@ void hkpWheelFrictionConstraintData_operator_delete(GameObject* object, uint64_t
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141df3560

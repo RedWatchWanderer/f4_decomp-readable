@@ -19,6 +19,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/_FILETIME.h"
+#include "shared/NiBinaryStream.h"
 
 // Q14: the engine's global deallocation over its memory manager
 inline void operator delete(void* apMemory)
@@ -36,28 +37,6 @@ namespace BSStringUtilities
     char* Rstrip(char* apString);
 }
 
-
-// src: PC_PDB_2019 (the absolute position after the vtable)
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();
-    virtual operator bool() const = 0;
-    virtual void Seek(int aiNumBytes) = 0;
-    virtual unsigned __int64 GetPosition() const = 0;
-    virtual void SetEndianSwap(bool abDoSwap) = 0;
-    virtual unsigned __int64 DoRead(void* apvBuffer, unsigned __int64 auiBytes) = 0;
-    virtual unsigned __int64 DoWrite(const void* apvBuffer, unsigned __int64 auiBytes) = 0;
-
-    unsigned __int64 Read(void* apvBuffer, unsigned __int64 auiBytes)
-    {
-        unsigned __int64 uiRead = DoRead(apvBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiRead;
-        return uiRead;
-    }
-
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-};
 
 // src: PC_PDB_2019 (class, the base and the members, 0x30)
 class BSResourceNiBinaryStream : public NiBinaryStream

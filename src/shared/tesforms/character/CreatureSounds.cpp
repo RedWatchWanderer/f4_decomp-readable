@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/CreatureSounds in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -15,6 +16,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/CREATURE_SOUND.h"
 #include "enums/BSContainer.h"
+#include "BSTArray.inl"
 
 // @f4 0x1405a1880  shared/tesforms/character/CreatureSounds.cpp:32
 namespace ns_CreatureSounds_LoadCreatureSoundV2 {
@@ -532,82 +534,16 @@ uint32_t KeywordEntryArray::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEac
 }   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEach_lambda_4031924e
 
 // @f4 0x1405a2170  bscore/BSTArray.inl:584
-namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add {
-// One element of the array: two words.  src: reasoned name
-
-// BSTArray<PairEntry, BSTArrayHeapAllocator>
-struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-// Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add(PairEntryArray* array, const CREATURE_SOUND& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-        ::new (static_cast<CREATURE_SOUND*>(array->data) + iindex) CREATURE_SOUND(aValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<CREATURE_SOUND, BSTArrayHeapAllocator>::Add(const CREATURE_SOUND&);
 
 // @f4 0x1405a21e0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_AddUninitialized {
-struct CREATURE_SOUND;  // CREATURE_SOUND
-
-// BSTArray<CREATURE_SOUND, BSTArrayHeapAllocator>
-struct CREATURE_SOUNDArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t CREATURE_SOUNDArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(CREATURE_SOUND) */);
-}
-}   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<CREATURE_SOUND, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1405a2220  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Clear {
-struct CREATURE_SOUND;  // CREATURE_SOUND
-
-// BSTArray<CREATURE_SOUND, BSTArrayHeapAllocator>
-struct CREATURE_SOUNDArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void CREATURE_SOUNDArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Clear
+template void BSTArray<CREATURE_SOUND, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405a22a0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
-}   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<CREATURE_SOUND, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1405a22e0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_SetSize {
@@ -724,7 +660,7 @@ void init_awakeTagC()
 }   // namespace ns_init_awakeTagC
 
 // @f4 0x142b6e160
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::awakeTagC'
 
 extern char awakeTagC;
 void BSFixedString_dtor(void *object);

@@ -242,17 +242,17 @@ void NiTimeController_SetAnimType(layout::NiTimeController* self, uint64_t eType
 // Merges bits into the 16-bit field at the start of the object: the masked-out
 // bits of the third argument keep their old value, the second argument is shifted
 // in by the fourth.
-// src: reasoned name
+// src: PDB 1.10.155 name NiTFlags::SetField.
 
 class BitFieldMerge
 {
 public:
-    BitFieldMerge* Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos);
+    BitFieldMerge* SetField(unsigned short aVal, unsigned short aMask, unsigned char aPos);
 
     unsigned short Flags;   // +0x00
 };
 
-BitFieldMerge* BitFieldMerge::Merge(unsigned short aVal, unsigned short aMask, unsigned char aPos)
+BitFieldMerge* BitFieldMerge::SetField(unsigned short aVal, unsigned short aMask, unsigned char aPos)
 {
     Flags = (unsigned short)((Flags & ~aMask) | (aVal << aPos));
     return this;
@@ -265,7 +265,7 @@ struct NiTimeController {
     NiTimeController* SetField(unsigned short uVal, unsigned short uMask, unsigned char uPos);
 };
 
-// src: reasoned; replaces the masked bits of the +0x10 flags with value << shift, returning the object. Name unknown.
+// src: reasoned; replaces the masked bits of the +0x10 flags with value << shift, returning the object.
 NiTimeController* NiTimeController::SetField(unsigned short uVal, unsigned short uMask, unsigned char uPos)
 {
     m_uFlags = (uVal << uPos) | (m_uFlags & ~uMask);

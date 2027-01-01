@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDEnemyHealthMeter in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -10,6 +11,7 @@
 #include "BSTEventSink.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "BSTSingletonSDM.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a2b780  game/interface/hud/HUDEnemyHealthMeter.cpp:32
 namespace ns_HUDEnemyHealthMeter_ctor {
@@ -358,19 +360,9 @@ void HUDEnemyHealthMeter::UpdateDisplayObject()
 namespace ns_BSTOptional_HUDEnemyHealthDisplayData_ctor_HUDEnemyHealthMeter {
 // BSTOptional<HUDEnemyHealthDisplayData> copy constructor.  src: PDB 1.10.155
 
-struct BSFixedString;  // src: PDB 1.10.155
+  // src: PDB 1.10.155
 
 void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString* rhs);
-
-struct BSFixedString
-{
-    void* pData;
-
-    BSFixedString(const BSFixedString& arRHS)
-    {
-        BSFixedString_ctor_2(this, &arRHS);
-    }
-};
 
 struct HUDEnemyHealthDisplayData  // src: PDB 1.10.155
 {
@@ -513,14 +505,6 @@ class HUDEnemyHealthDisplayEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* data;
-};
 
 // The value of HUDEnemyHealthDisplayEvent: a string, two 32-bit values and three bytes.  src: modding community
 // (Buffout 4 PDB, name); layout src: reasoned (copied as a BSFixedString, two dwords and three bytes)
@@ -588,14 +572,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
         UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Instance_cbuffer;
 }
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 template <class Event>
 class BSTEventSink

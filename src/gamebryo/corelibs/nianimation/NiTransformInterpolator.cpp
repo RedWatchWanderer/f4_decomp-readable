@@ -834,7 +834,7 @@ void NiTransformInterpolator::GuaranteeTimeRange(float fStartTime, float fEndTim
 }   // namespace ns_NiTransformInterpolator_GuaranteeTimeRange
 
 // @f4 0x141c20c00  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:542
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiTransformInterpolator::Create
 void NiTransformInterpolator_CreateObject();
 
 void CreateNS_NiTransformInterpolator_Create(void)
@@ -881,7 +881,7 @@ OwnedRef** NiPointer_NiTransformData_operator_assign_NiTransformInterpolator(Own
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -893,7 +893,7 @@ OwnedRef** NiPointer_NiTransformData_operator_assign_NiTransformInterpolator(Own
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -914,7 +914,7 @@ RefCell42a* NiPointer_NiTransformData_operator_assign_NiTransformInterpolator_2(
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

@@ -434,7 +434,7 @@ void NiSmallObjectAllocator_Allocate(unsigned __int64 auiArg0, unsigned __int64 
 
 // @f4 0x141b419a0  gamebryo/corelibs/nisystem/NiSmallObjectAllocator.cpp:475
 namespace ns_NiSmallObjectAllocator_Deallocate {
-// NiSmallObjectAllocator_Deallocate: 90 bytes.
+// NiSmallObjectAllocator::Deallocate: 90 bytes.
 // Real name (PC_PDB_2019): NiSmallObjectAllocator::Deallocate
 // Declaration: void NiSmallObjectAllocator::Deallocate(void* p, unsigned __int64 stNumBytes)
 // Decorated: ?Deallocate@NiSmallObjectAllocator@@QEAAXPEAX_K@Z

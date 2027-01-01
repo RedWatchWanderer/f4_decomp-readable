@@ -1,8 +1,10 @@
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "MemoryManager.h"
 #include "NiObject.h"
+#include "NiPoint3.h"
 
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -31,22 +33,6 @@ inline void* operator new(size_t auiSize)
 {
     return MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
-
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& kPoint)
-    {
-        x = kPoint.x;
-        y = kPoint.y;
-        z = kPoint.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // The point (1, 0, 0) in .data; likely the unit X axis constant (guess).
 extern const NiPoint3 NiPoint3_UNIT_X;

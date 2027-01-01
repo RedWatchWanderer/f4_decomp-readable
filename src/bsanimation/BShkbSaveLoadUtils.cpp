@@ -4097,12 +4097,6 @@ template class BSTObjectArena<BShkbUtils::SavedLayerData, BSTObjectArenaScrapAll
 namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_expandOne {
 class hkbTransitionEffect;
 class hkbNodeInternalStateInfo;
-
-class hkArrayUtil {
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elementSize);
-};
-
 class hkbStateMachine {
 public:
     struct TransitionInfoReference {
@@ -4125,38 +4119,11 @@ public:
         bool m_isReturnToPreviousState;                                     // 24
     };
 };
-
-template <class T>
-class hkArrayBase {
-public:
-    T& _expandOne(hkMemoryAllocator& alloc);
-
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-
-    T* m_data;               // 00
-    int m_size;              // 08
-    int m_capacityAndFlags;  // 0C
-};
-
-// src: PC_PDB_2019 0x1417346a0
-template <>
-hkbStateMachine::ActiveTransitionInfo& hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::_expandOne(hkMemoryAllocator& alloc)
-{
-    if (m_size == getCapacity()) {
-        hkArrayUtil::_reserveMore(alloc, this, sizeof(hkbStateMachine::ActiveTransitionInfo));
-    }
-    new (m_data + m_size) hkbStateMachine::ActiveTransitionInfo();
-    return m_data[m_size++];
-}
 }   // namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_expandOne
+template ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_expandOne::hkbStateMachine::ActiveTransitionInfo& hkArrayBase<ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_expandOne::hkbStateMachine::ActiveTransitionInfo>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141734780  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_clear {
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
-// Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl, Common/Base/Types/Traits/hkTraitIsPod.h
-// src: PC_PDB_2019 0x141734780 (hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::clear), 0x14189a230
-// (ActiveTransitionInfo's destructor)
-// src: PDB 1.10.155 (the size of ActiveTransitionInfo)
 class hkbStateMachine
 {
 public:
@@ -4167,101 +4134,13 @@ public:
         uint8_t unknown000[0x28];
     };
 };
-
-namespace hkTrait
-{
-    template <bool B>
-    struct TraitBool
-    {
-    };
-
-    typedef TraitBool<false> TypeIsClass;
-}
-
-struct hkArrayUtil
-{
-    template <typename T>
-    static void destruct(T* t, int n, hkTrait::TypeIsClass)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size, hkTrait::TypeIsClass());
-        m_size = 0;
-    }
-
-    T* m_data;
-    int m_size;
-};
-
-template void hkArrayBase<hkbStateMachine::ActiveTransitionInfo>::clear();
 }   // namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_clear
+template void hkArrayBase<ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_clear::hkbStateMachine::ActiveTransitionInfo>::clear();
 
 // @f4 0x1417347e0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_ActiveTransitionInfo {
-typedef unsigned short hkUint16;
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    // Default-constructs n elements (the non-POD path).
-    template<typename T>
-    static void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T();
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // Appends one default-constructed element and returns it.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline T& _expandOne(hkMemoryAllocator& alloc)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::construct(m_data + m_size, 1);
-        return m_data[m_size++];
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 class hkbTransitionEffect;
 class hkbNodeInternalStateInfo;
-
-
 class hkbStateMachine
 {
 public:
@@ -4287,37 +4166,8 @@ public:
         hkBool                    m_isReturnToPreviousState;
     };
 };
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    // src: PC_PDB_2019 0x1417347e0
-    T& expandOne()
-    {
-        return this->_expandOne(Allocator::get(this));
-    }
-};
-
-template hkbStateMachine::ActiveTransitionInfo& hkArray<hkbStateMachine::ActiveTransitionInfo, hkContainerHeapAllocator>::expandOne();
 }   // namespace ns_hkArray_expandOne_ActiveTransitionInfo
+template ns_hkArray_expandOne_ActiveTransitionInfo::hkbStateMachine::ActiveTransitionInfo& hkArray<ns_hkArray_expandOne_ActiveTransitionInfo::hkbStateMachine::ActiveTransitionInfo, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x1417348c0  Havok/behavior/behavior/statemachine/hkbStateMachine.inl:258
 namespace ns_hkbStateMachine_getStateInfoById_BShkbSaveLoadUtils {
@@ -4421,7 +4271,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BShkbSaveLoadUtils()
 
 // @f4 0x142bfca30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BShkbSaveLoadUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BShkbSaveLoadUtils()
 {

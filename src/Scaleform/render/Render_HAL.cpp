@@ -1753,6 +1753,45 @@ struct Scaleform_Render_HAL
 void* Scaleform_String_ctor_char_SF_String_2(ProfileScope* scope, const char* name);
 void Scaleform_Render_RenderQueueProcessor_BeginFrame(void* target);
 
+namespace Scaleform {
+namespace Render {
+struct MeshCache {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void BeginFrame();
+};
+}
+}
+
+namespace Scaleform {
+namespace Render {
+struct TextureManager {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void BeginFrame();
+};
+}
+}
+
+namespace Scaleform {
+namespace Render {
+struct RenderBufferManager {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void BeginFrame();
+};
+}
+}
+
 bool Scaleform_Render_HAL_BeginFrame(Scaleform_Render_HAL* object)
 {
     uint32_t flags = object->HALState;
@@ -1781,13 +1820,13 @@ bool Scaleform_Render_HAL_BeginFrame(Scaleform_Render_HAL* object)
     Scaleform_Render_RenderQueueProcessor_BeginFrame(handle);
 
     SubObject* stage = ((SubObject* (*)(Scaleform_Render_HAL*))object->vtable[0x1f0 / 8])(object);
-    ((void (*)(SubObject*))stage->vtable[0x18 / 8])(stage);
+    reinterpret_cast<Scaleform::Render::MeshCache*>(stage)->BeginFrame();
 
     SubObject* context = ((SubObject* (*)(Scaleform_Render_HAL*))object->vtable[0x1e8 / 8])(object);
-    ((void (*)(SubObject*))context->vtable[0x48 / 8])(context);
+    reinterpret_cast<Scaleform::Render::TextureManager*>(context)->BeginFrame();
 
     SubObject* tail = ((SubObject* (*)(Scaleform_Render_HAL*))object->vtable[0x98 / 8])(object);
-    ((void (*)(SubObject*))tail->vtable[0x18 / 8])(tail);
+    reinterpret_cast<Scaleform::Render::RenderBufferManager*>(tail)->BeginFrame();
 
     return true;
 }
@@ -2002,8 +2041,8 @@ void Scaleform_ArrayBase_Clear_RenderTargetEntry(void* apArg1)
 }
 
 // @f4 0x142331b90  Scaleform/render/Render_HAL.h:264
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields10And8And0(uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::Render::HAL::Stats::Clear; description (ours): initializes the selected object fields to their observed default values.
+void Scaleform_Render_HAL_Stats_Clear(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
@@ -2577,7 +2616,7 @@ public:
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
     virtual void ReservedSlot32() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Draw(uint64_t) = 0;
 };
 
 void Scaleform_Render_HAL_Draw(uint64_t self, uint64_t i, uint64_t data)
@@ -2590,7 +2629,7 @@ void Scaleform_Render_HAL_Draw(uint64_t self, uint64_t i, uint64_t data)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value1 = i;
     localState1.value2 = data;
-    reinterpret_cast<DispatchInterface_16*>(self)->Invoke(reinterpret_cast<uintptr_t>(&localState1));
+    reinterpret_cast<DispatchInterface_16*>(self)->Draw(reinterpret_cast<uintptr_t>(&localState1));
 }
 
 // @f4 0x142332870  Scaleform/render/Render_HAL.cpp:744
@@ -3375,14 +3414,14 @@ void* Scaleform_ArrayBase_GetSize_Matrix4x4(Getter* self) {
 }   // namespace ns_Scaleform_ArrayBase_GetSize_Matrix4x4
 
 // @f4 0x1423330c0  Scaleform/kernel/sf_array.h:451
-// src: reasoned from layout — trivial getter returning the 8-byte field at offset 8
+// src: PDB 1.10.155 name Scaleform::ArrayBase::GetSize; description (ours): from layout — trivial getter returning the 8-byte field at offset 8
 // (an object's link/owner pointer); neighbouring trivial getters share this shape.
 struct Link8 {
     uint64_t reserved;
     void*    Data_Size;   // offset 8
 };
 
-void* getLink8(Link8* self) {
+void* Scaleform_ArrayBase_ArrayData_HMatrix_GetSize(Link8* self) {
     return self->Data_Size;
 }
 
@@ -6645,16 +6684,17 @@ void Scaleform_Render_MatrixState_SetUserMatrix(MatrixState* apThis, unsigned __
 }   // namespace ns_Scaleform_Render_MatrixState_SetUserMatrix_Render_HAL_2
 
 // @f4 0x142335b00  Scaleform/render/Render_HAL.cpp:68
-// An eight-float transform block.  src: reasoned name
+// src: PDB 1.10.155 name Scaleform::Render::MatrixState::SetViewportMatrix.
+// An eight-float transform block.
 struct Transform32
 {
     float M[8];
 };
 
-// The transform product: fills the first block and returns it.  src: reasoned name
+// The transform product: fills the first block and returns it.
 extern "C" Transform32& Scaleform_Render_operator_mul_Matrix2x4(Transform32& rOut, const Transform32& rA, const Transform32& rB);
 
-// The object this initialiser fills in.  src: reasoned name
+// The object this initialiser fills in.
 struct TransformHolder
 {
     uint8_t m_uiUnk000[0x10];
@@ -6666,12 +6706,12 @@ struct TransformHolder
     uint8_t m_uiUnk180[0x1e0 - 0x180];
     Transform32 m_kMat1E0;  // 0x1E0
 
-    void Init(const Transform32* pMat);
+    void SetViewportMatrix(const Transform32* pMat);
 };
 
 // Copies the given transform in, then stores the product of the two later blocks
-// into the 0x1E0 block.  src: reasoned name
-void TransformHolder::Init(const Transform32* pMat)
+// into the 0x1E0 block.
+void TransformHolder::SetViewportMatrix(const Transform32* pMat)
 {
     m_kMat010 = *pMat;
 
@@ -7281,7 +7321,7 @@ struct StereoImplBase;
 struct TransformEvaluatorMethods
 {
     void (*precedingMethods[3])(StereoImplBase*);
-    void (*Evaluate)(StereoImplBase*, const Transform*, float, Transform*, Transform*, float);
+    void (*GetStereoProj)(StereoImplBase*, const Transform*, float, Transform*, Transform*, float);
 };
 
 struct StereoImplBase
@@ -7311,13 +7351,13 @@ Transform* MatrixState::updateStereoProjection(float factor)
         if (S3DDisplay == 1)
         {
             Transform* output = &Proj3DLeft;
-            evaluator->methods->Evaluate(evaluator, &Proj3D, offset, output, 0, factor);
+            evaluator->methods->GetStereoProj(evaluator, &Proj3D, offset, output, 0, factor);
             return output;
         }
         if (S3DDisplay == 2)
         {
             Transform* output = &Proj3DRight;
-            evaluator->methods->Evaluate(evaluator, &Proj3D, offset, 0, output, factor);
+            evaluator->methods->GetStereoProj(evaluator, &Proj3D, offset, 0, output, factor);
             return output;
         }
     }
@@ -7381,7 +7421,7 @@ void init_Scaleform_Render_HALEndDisplayItem_Instance()
 
 // @f4 0x142c01900
 namespace ns_atexit_Scaleform_Render_HALBeginDisplayItem_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::HALBeginDisplayItem::Instance'
 
 extern char Scaleform_Render_RenderQueueItem_Interface_vftable;
 extern void* Scaleform_Render_HALBeginDisplayItem_Instance;
@@ -7393,7 +7433,7 @@ void atexit_Scaleform_Render_HALBeginDisplayItem_Instance()
 }   // namespace ns_atexit_Scaleform_Render_HALBeginDisplayItem_Instance
 
 // @f4 0x142c01910
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::HALEndDisplayItem::Instance'
 
 extern char Scaleform_Render_RenderQueueItem_Interface_vftable;
 extern void* Scaleform_Render_HALEndDisplayItem_Instance;
@@ -7405,7 +7445,7 @@ void atexit_Scaleform_Render_HALEndDisplayItem_Instance()
 
 // @f4 0x142c01920
 namespace ns_atexit_Scaleform_Render_HAL_GetEvent_defaultEvent {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::HAL::GetEvent::defaultEvent'
 
 extern char Scaleform_Render_RenderEvent_vftable;
 extern void* defaultEvent;

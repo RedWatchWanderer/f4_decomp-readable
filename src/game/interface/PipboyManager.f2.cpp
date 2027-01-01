@@ -237,6 +237,7 @@ void PipboyManager::HandleEvent(const MouseMoveEvent* apEvent)
 #pragma pop_macro("NIPOINT2_SPECIAL_MEMBERS")
 
 // @f4 0x140c20420  game/interface/PipboyManager.cpp:787
+// src: PDB 1.10.155 name PipboyManager::Update.
 struct LockGuard {
     explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
     ~LockGuard() { if (target) target->Unlock(); }
@@ -309,7 +310,7 @@ extern "C" {
     extern uint64_t uiAutoSaveTime;
 }
 
-void match(PipboyManager* self) {
+void PipboyManager_Update(PipboyManager* self) {
     uint8_t flag;
     {
         LockGuard guard(&self->bPipboyActive_DataLock);

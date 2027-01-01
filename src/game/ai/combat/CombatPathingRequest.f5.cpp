@@ -9,6 +9,7 @@
 #include "shared/BSPathingActorAttributes.h"
 #include "shared/AStarSearchBase.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
+#include "NiPointer.h"
 
 // @f4 0x1411ee870  game/ai/combat/CombatPathingRequest.cpp:507
 namespace ns_CombatPathingRequestMultiGoal_StartSearch {
@@ -40,12 +41,6 @@ template <class T, class TRefCount = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
 public:
     T* pObject;
-};
-
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
 };
 
 template <class T, class TAllocator = BSTArrayHeapAllocator>

@@ -11,7 +11,7 @@
 
 // @f4 0x141de2330  Havok/behavior/behavior/classes/reflections/hkbEvaluateExpressionModifierInternalStateReflection.cpp:69
 namespace ns_finishLoadedObjecthkbEvaluateExpressionModifierInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbEvaluateExpressionModifierInternalState_vftable;
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkbEvaluateExpressionModifierInternalState(void* p)
 
 // @f4 0x141de2350  Havok/behavior/behavior/classes/reflections/hkbEvaluateExpressionModifierInternalStateReflection.cpp:75
 namespace ns_cleanupLoadedObjecthkbEvaluateExpressionModifierInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbEvaluateExpressionModifierInternalState;
 
@@ -219,119 +219,24 @@ void hkbEvaluateExpressionModifierInternalState_operator_delete(GameObject* obje
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141de2580  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkbEvaluateExpressionModifier {
-// src: PC_PDB_2019 0x141de2580
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
+struct InternalExpressionData {
+    uint16_t f[1];   // size 0x2
 };
-
-struct StandIn
-{
-	unsigned short m_value;
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x141de2580
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template class hkArrayBase<StandIn>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkbEvaluateExpressionModifier
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hkbEvaluateExpressionModifier::InternalExpressionData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141de25f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbEvaluateExpressionModifier {
-// src: PC_PDB_2019 0x141de25f0
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
+struct InternalExpressionData {
+    uint16_t f[1];   // size 0x2
 };
-
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-extern hkContainerTempAllocator hkContainerTempAllocator_s_alloc;
-
-namespace hkbEvaluateExpressionModifier
-{
-	class InternalExpressionData;
-}
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-	void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x141de25f0
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 2);
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-// src: PC_PDB_2019 0x141de25f0
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 2);
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template void hkArray<hkbEvaluateExpressionModifier::InternalExpressionData, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_hkbEvaluateExpressionModifier
+template void hkArray<ns_hkArray_clearAndDeallocate_hkbEvaluateExpressionModifier::InternalExpressionData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142afb910  Havok/behavior/behavior/classes/reflections/hkbEvaluateExpressionModifierInternalStateReflection.cpp:59
 namespace ns_init_hkbEvaluateExpressionModifierInternalStateClass {

@@ -14,7 +14,7 @@ struct Holder {
 // Reports entry 104 as "ImpactDataSet".  src: STRING "ImpactDataSet"
 void GameScript_BindBGSImpactDataSetTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(104, "ImpactDataSet");
+    holder->pPtr->RegisterObjectType(104, "ImpactDataSet");
 }
 
 // @f4 0x142ad6bf0  bsscript/bsscriptconstants.h:46
@@ -93,7 +93,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBin
 
 // @f4 0x142bf8920
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSImpactDataSetBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSImpactDataSetBindings;
 void BSFixedString_dtor(void *object);
@@ -103,7 +103,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSImpactDataSetBindings() { 
 
 // @f4 0x142bf8930
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSImpactDataSetBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSImpactDataSetBindings;
 void BSFixedString_dtor(void *object);
@@ -112,7 +112,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSImpactDataSetBindings() { 
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSImpactDataSetBindings
 
 // @f4 0x142bf8940
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSImpactDataSetBindings;
 void BSFixedString_dtor(void *object);
@@ -121,7 +121,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings() { BSF
 
 // @f4 0x142bf8950
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSImpactDataSetBindings;
 void BSFixedString_dtor(void *object);
@@ -131,7 +131,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings() { BS
 
 // @f4 0x142bf8960
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings;
 void BSFixedString_dtor(void *object);

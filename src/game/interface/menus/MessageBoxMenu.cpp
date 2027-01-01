@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/MessageBoxMenu in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -22,6 +23,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/WARNING_TYPES.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "BSTArray.inl"
 
 // @f4 0x1412ad040  game/interface/menus/MessageBoxMenu.cpp:53
 // src: modding community (BSReadWriteLock)
@@ -1431,7 +1433,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct MessageBoxMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: MessageBoxMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *MessageBoxMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -1447,64 +1449,16 @@ void *MessageBoxMenu::MessageBoxMenu_scalar_deleting_dtor(unsigned int flag)
 }   // namespace ns_MessageBoxMenu_scalar_deleting_dtor
 
 // @f4 0x1412af7c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_Clear {
-struct MessageBoxData;  // MessageBoxData
-
-// BSTArray<MessageBoxData*, BSTArrayHeapAllocator>
-struct MessageBoxDataPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void MessageBoxDataPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_Clear
+class MessageBoxData;
+template void BSTArray<MessageBoxData*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1412af890  bscore/BSTArray.inl:745
-namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_Insert {
-struct PtrArray : public BSTArrayHeapAllocator
-{
-    BSTArrayBase base;          // 0x10
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_MessageBoxData_BSTArrayHeapAllocator_Insert(PtrArray* array, uint32_t aiIndex, void** aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, array->data, array->capacity, aiIndex, sizeof(void*));
-    if (bres)
-        new (&((void**)array->data)[aiIndex]) (void*)(*aValue);
-    return bres;
-}
-}   // namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_Insert
+class MessageBoxData;
+template bool BSTArray<MessageBoxData*, BSTArrayHeapAllocator>::Insert(unsigned int, MessageBoxData* const&);
 
 // @f4 0x1412af900  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_InsertUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_MessageBoxData_BSTArrayHeapAllocator_InsertUninitialized(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_MessageBoxData_BSTArrayHeapAllocator_InsertUninitialized(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 8);
-}
-}   // namespace ns_BSTArray_MessageBoxData_BSTArrayHeapAllocator_InsertUninitialized
+class MessageBoxData;
+template bool BSTArray<MessageBoxData*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x142ace880  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MessageBoxMenu {
@@ -1540,7 +1494,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 // @f4 0x142ace8c0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1607,7 +1561,7 @@ void init_g_MessageBoxMenuFactory()
 // @f4 0x142bf51d0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1622,7 +1576,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf5230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu()
 {
@@ -1631,7 +1585,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxM
 
 // @f4 0x142bf5240
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu()
 {

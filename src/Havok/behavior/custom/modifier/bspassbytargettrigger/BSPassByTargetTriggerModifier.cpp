@@ -67,7 +67,7 @@ extern "C" char BSPassByTargetTriggerModifier_vftable[];
 // Initialises the base modifier.  src: reasoned name
 extern "C" void hkbNode_ctor_hkFinishLoadedObjectFlag(void* aSelf, int a2);
 
-// The mode passed by value.  src: reasoned name
+// The mode passed by value.  src: PDB 1.10.155 (name)
 struct hkFinishLoadedObjectFlag
 {
     int m_finishing;  // 0x00
@@ -125,8 +125,8 @@ void* AllocAndConstruct(void* arg) {
 }   // namespace ns_BSPassByTargetTriggerModifier_cloneNode
 
 // @f4 0x141f71760  Havok/behavior/custom/modifier/bspassbytargettrigger/BSPassByTargetTriggerModifier.cpp:72
-// src: REASONED sets the field to the observed constant.
-void SetByteAtA0To1(uint8_t* fields) {
+// src: PDB 1.10.155 name BSPassByTargetTriggerModifier::activate; description (ours): sets the field to the observed constant.
+void BSPassByTargetTriggerModifier_activate(uint8_t* fields) {
     fields[160] = 0x1;
 }
 

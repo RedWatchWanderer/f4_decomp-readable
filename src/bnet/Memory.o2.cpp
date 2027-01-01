@@ -5353,15 +5353,15 @@ struct Member : MemberBase
     unsigned long long d;
 };
 
-struct Elem : Base_bnet_impl_detail_FixedString_ctor_char_70
+struct MediaImage : Base_bnet_impl_detail_FixedString_ctor_char_70
 {
-    Elem(const Elem& src) : m68(src.m68) {}
+    MediaImage(const MediaImage& src) : m68(src.m68) {}
     Member m68;
 };
 
-Elem* bnet_impl_Memory_PlacementNew_bnet_MediaImage_bnet_MediaImage(void* where, const Elem& src)
+MediaImage* bnet_impl_Memory_PlacementNew_bnet_MediaImage_bnet_MediaImage(void* where, const MediaImage& src)
 {
-    return new (where) Elem(src);
+    return new (where) MediaImage(src);
 }
 }   // namespace ns_bnet_impl_Memory_PlacementNew_bnet_MediaImage_bnet_MediaImage
 

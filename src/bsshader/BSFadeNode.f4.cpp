@@ -1,4 +1,6 @@
 // Functions of bsshader/BSFadeNode in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "NiBound.h"
@@ -25,6 +27,7 @@
 #include "types/BSTriShape.h"
 #include "types/NiAlphaProperty.h"
 #include "types/NiSwitchNode.h"
+#include "NiPointer.h"
 
 // @f4 0x1427d04c0  bsshader/BSFadeNode.cpp:125
 namespace ns_BSFadeNode_ctor {
@@ -154,46 +157,6 @@ struct NiRTTI
 };
 
 
-// src: PC_PDB_2019 NiPointer<NiNode>
-template <class T> class NiPointer
-{
-  public:
-    NiPointer() : m_pObject(nullptr)
-    {
-    }
-    NiPointer(T *object) : m_pObject(object)
-    {
-        if (object)
-            object->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer &operator=(T *object)
-    {
-        T *old = m_pObject;
-        if (old != object)
-        {
-            if (object)
-                object->IncRefCount();
-            m_pObject = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-    T *operator->() const
-    {
-        return m_pObject;
-    }
-    T *get() const
-    {
-        return m_pObject;
-    }
-    T *m_pObject;
-};
 
 // src: PC_PDB_2019 NiObject
 class NiObject : public NiRefObject
@@ -345,7 +308,7 @@ class NiAVObject : public NiObjectNET
     void SetCollisionObject(NiCollisionObject *object)
     {
         m_spCollisionObject = object;
-        if (m_spCollisionObject.get() && m_spCollisionObject->m_pkSceneObject != this)
+        if (m_spCollisionObject.getPtr() && m_spCollisionObject->m_pkSceneObject != this)
             m_spCollisionObject->SetSceneGraphObject(this);
     }
     NiNode *m_pkParent;
@@ -397,7 +360,7 @@ class NiControllerManager : public NiTimeController
     {
         // The unshared manager layout places m_spObjectPalette at 0xc0.
         return reinterpret_cast<const NiPointer<NiAVObjectPalette> *>(reinterpret_cast<const char *>(this) + 0xc0)
-            ->get();
+            ->getPtr();
     }
 };
 
@@ -550,16 +513,16 @@ BSFadeNode::BSFadeNode(NiNode *apNode) : NiNode(0)
     {
         NiNode *pchild = apNode;
         sptmpnode = new NiNode(0);
-        apNode = sptmpnode.get();
+        apNode = sptmpnode.getPtr();
         apNode->AttachChild(pchild, true);
         NiObjectNET_SetName(pchild, *BSFadeNode_pFadeNodeAnimName);
     }
     else
     {
         NiTimeController *lastManager = nullptr;
-        for (NiTimeController *pcon = apNode->m_spControllers.get(); pcon;)
+        for (NiTimeController *pcon = apNode->m_spControllers.getPtr(); pcon;)
         {
-            NiTimeController *next = pcon->m_spNext.get();
+            NiTimeController *next = pcon->m_spNext.getPtr();
             NiControllerManager *pcontman = pcon->IsNiControllerManager();
             if (pcontman)
             {
@@ -579,12 +542,12 @@ BSFadeNode::BSFadeNode(NiNode *apNode) : NiNode(0)
         }
         if (lastManager)
             lastManager->NiTimeController::SetTarget(this);
-        SetCollisionObject(apNode->m_spCollisionObject.get());
+        SetCollisionObject(apNode->m_spCollisionObject.getPtr());
         apNode->SetCollisionObject(nullptr);
     }
     for (unsigned int n = 0; n < apNode->m_kChildren.m_usSize; ++n)
     {
-        NiAVObject *pobj = apNode->m_kChildren.m_pBase[n].get();
+        NiAVObject *pobj = apNode->m_kChildren.m_pBase[n].getPtr();
         if (pobj)
         {
             NiNode::AttachChild(pobj, true);
@@ -619,23 +582,6 @@ inline MemoryManager& GetMemoryManager() {
     return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-
-template <class T>
-class NiPointer {
-public:
-    NiPointer& operator=(T* apObject) {
-        if (m_pObject != apObject) {
-            T* pOld = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld) pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 class NiObjectNET : public NiRefObject {
 protected:
@@ -715,7 +661,7 @@ void BSFadeNode::InitSDM() {
     BSFadeNode_pFadeNodeAnimName = new BSFixedString("FadeNode Anim");
 
     BSFadeNode_spNullFadeNode = new BSFadeNode;
-    BSFadeNode* pFadeNode = BSFadeNode_spNullFadeNode.m_pObject;
+    BSFadeNode* pFadeNode = BSFadeNode_spNullFadeNode.getPtr();
     pFadeNode->m_uFlags |= 0x8000;
     pFadeNode->fCurrentFade = 1.0f;
     BSFadeNode_spNullFadeNode->fCurrentFade = 1.0f;
@@ -733,26 +679,15 @@ class BSShaderProperty;
 struct ObjectMethods {
   void *destroy;
   void (*deleteThis)(NiAVObject *);
-  const void *(*getRTTI)(NiAVObject *);
+  const void *(*GetRTTI)(NiAVObject *);
   void *typeTest;
   NiNode *(*asNode)(NiAVObject *);
   NiSwitchNode *(*asSwitch)(NiAVObject *);
   BSFadeNode *(*asFade)(NiAVObject *);
   void *moreTypeTests;
-  BSGeometry *(*asGeometry)(NiAVObject *);
+  BSGeometry *(*IsGeometry)(NiAVObject *);
   void *geometryOperations[55];
   BSMultiIndexTriShape *(*asMultiIndex)(NiAVObject *);
-};
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
 };
 struct NiBound {
   NiPoint3 m_kCenter;
@@ -857,7 +792,7 @@ public:
 void DoBuildGeomArray::Recurse(NiAVObject *apAVObject, unsigned aStates) {
 
   MemoryContext context(24);
-  if (BSGeometry *pgeom = apAVObject->methods->asGeometry(apAVObject)) {
+  if (BSGeometry *pgeom = apAVObject->methods->IsGeometry(apAVObject)) {
     pgeom->m_uFlags &= ~(1ull << 29);
     BSShaderProperty *pprop = pgeom->spProperties[1];
     if (pprop && pprop->fadeNode != pTopFadeNode) {
@@ -889,7 +824,7 @@ void DoBuildGeomArray::Recurse(NiAVObject *apAVObject, unsigned aStates) {
     if (NiSwitchNode *pswitch = apAVObject->methods->asSwitch(apAVObject))
       Recurse(NiSwitchNode_GetActiveChild(pswitch), newStates);
     else {
-      if (apAVObject->methods->getRTTI(apAVObject) == &BSOrderedNode_ms_RTTI) {
+      if (apAVObject->methods->GetRTTI(apAVObject) == &BSOrderedNode_ms_RTTI) {
         newStates |= 1;
         bOpenGroupedAlpha = true;
         bFirstGroupedAlpha = true;

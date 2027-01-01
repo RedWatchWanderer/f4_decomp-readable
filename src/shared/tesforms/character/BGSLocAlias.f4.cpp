@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSLocAlias in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <new>
@@ -6,6 +7,7 @@
 #include "types/BGSKeyword.h"
 #include "types/BGSLocation.h"
 #include "types/TESConditionItem.h"
+#include "BSFixedString.h"
 
 // @f4 0x14056a950  shared/tesforms/character/BGSLocAlias.cpp:97
 namespace ns_BGSLocAlias_dtor {
@@ -33,13 +35,6 @@ public:
 
 protected:
     static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
 };
 
 class TESCondition

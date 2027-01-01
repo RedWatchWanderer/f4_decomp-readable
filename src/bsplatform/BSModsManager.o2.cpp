@@ -5269,7 +5269,7 @@ const char* bnet_PlatformEnumToString(Platform platform)
 }   // namespace ns_bnet_PlatformEnumToString
 
 // @f4 0x1425970d0  bsplatform/BSUserContent.h:422
-// Same code as 0x14014c150 (matched). Original name unknown.
+// Same code as 0x14014c150 (matched). Original: BSPlatform::BSSearchParams::QSearchOrder
 
 int BSPlatform_BSSearchParams_QSearchOrder(int* record)
 {
@@ -5848,7 +5848,7 @@ struct UgcAuthorFilterInfo {
 
 void bnet_impl_detail_FixedString_Append_char_64(void* self, void* arg);
 
-// Resets the container and forwards to the assignment helper.  src: reasoned name
+// Resets the container and forwards to the assignment helper.  src: PDB 1.10.155 (name)
 void UgcAuthorFilterInfo::SetAuthorName(void* authorName)
 {
     void*& slot = m_authorName_m_length;

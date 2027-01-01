@@ -600,7 +600,7 @@ struct ResolverVtbl {
     void (*slot10)();
     void (*slot11)();
     void (*slot12)();
-    void (*get)(ResolverObj* self, ResultObj** out);
+    void (*DoReadPathingRequest)(ResolverObj* self, ResultObj** out);
 };
 
 struct ResolverObj {
@@ -628,7 +628,7 @@ void CombatPathingSearchPolicyStandard_LoadGame(OwnerObj* owner, BGSLoadGameBuff
     PathingStreamLoadGame_ctor(&resolver);
 
     ResultObj* result = nullptr;
-    resolver.vtbl->get(&resolver, &result);
+    resolver.vtbl->DoReadPathingRequest(&resolver, &result);
     owner->pRequest = result;
 
     BGSLoadGameBuffer_LoadDataEndian(sink, &owner->identifier[0], 1, 1);
@@ -902,7 +902,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPathingPolicy()
 // @f4 0x142bed910
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -916,7 +916,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bed970
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingPolicy()
 {
@@ -924,7 +924,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathi
 
 // @f4 0x142bed980
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingPolicy {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingPolicy()
 {
@@ -932,7 +932,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathin
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingPolicy
 
 // @f4 0x142bed990
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingPolicy()
 {

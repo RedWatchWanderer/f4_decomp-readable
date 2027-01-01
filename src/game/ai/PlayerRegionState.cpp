@@ -1,4 +1,5 @@
 // Functions of game/ai/PlayerRegionState in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -14,6 +15,7 @@
 #include "BSReadWriteLock.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x140f01870  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PlayerRegionState_lambda_3917b636_operator_call {
@@ -496,98 +498,16 @@ void* ScalarDeletingDestructor(PlayerRegionState* object, unsigned int flags)
 }   // namespace ns_PlayerRegionState_scalar_deleting_dtor
 
 // @f4 0x140f02aa0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESRegion_BSTArrayHeapAllocator_Add {
-// vftable of BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>  // src: PDB 1.10.155
-extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-
-struct TESRegion;  // src: PDB 1.10.155
-
-// BSTArray<TESRegion*, BSTArrayHeapAllocator>  // src: PDB 1.10.155
-struct RegionArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A manually built allocator functor: vftable pointer followed by the owning array.  // src: PDB 1.10.155
-struct AllocatorFunctorStorage {
-    const unsigned char* vftable;
-    RegionArray* allocator;
-};
-
-// BSTArray<TESRegion*, BSTArrayHeapAllocator>::Add  // src: PDB 1.10.155
-uint32_t BSTArray_TESRegion_BSTArrayHeapAllocator_Add(RegionArray* pArray, TESRegion* const* aValue)
-{
-    AllocatorFunctorStorage functor;
-    functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor.allocator = pArray;
-
-    uint32_t iindex = pArray->base.AddUninitialized(
-        reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor),
-        pArray->allocator.capacity, sizeof(TESRegion*));
-
-    if (iindex != 0xFFFFFFFFu) {
-        TESRegion** dest = reinterpret_cast<TESRegion**>(
-            reinterpret_cast<char*>(pArray->allocator.data) + iindex * sizeof(TESRegion*));
-        if (dest != nullptr) {
-            *dest = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESRegion_BSTArrayHeapAllocator_Add
+class TESRegion;
+template unsigned int BSTArray<TESRegion*, BSTArrayHeapAllocator>::Add(TESRegion* const&);
 
 // @f4 0x140f02b00  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESRegion_BSTArrayHeapAllocator_AddUninitialized {
-struct TESRegion;  // TESRegion
-
-// BSTArray<TESRegion*, BSTArrayHeapAllocator>
-struct TESRegionPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESRegionPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESRegion*));
-}
-}   // namespace ns_BSTArray_TESRegion_BSTArrayHeapAllocator_AddUninitialized
+class TESRegion;
+template unsigned int BSTArray<TESRegion*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140f02ba0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetSize
+struct TESRegionSound;
+template bool BSTArray<TESRegionSound*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x142aacf60  bsmain/bspointerhandlemanager.h:615
 extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
@@ -777,7 +697,7 @@ void init_bhkConvert_vHk2BSScaleSC_PlayerRegionState()
 // @f4 0x142be4400
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -792,7 +712,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be4460
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState()
 {
@@ -801,7 +721,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegio
 
 // @f4 0x142be4470
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerRegionState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerRegionState()
 {
@@ -810,7 +730,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Playe
 
 // @f4 0x142be4480
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegionState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegionState()
 {
@@ -819,7 +739,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegion
 
 // @f4 0x142be4490
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionState()
 {
@@ -828,7 +748,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionSt
 
 // @f4 0x142be44a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerRegionState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerRegionState()
 {

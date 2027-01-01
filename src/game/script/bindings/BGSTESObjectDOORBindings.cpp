@@ -16,7 +16,7 @@ struct Holder {
 // Reports entry 32 as "Door".  src: STRING "Door"
 void GameScript_BindTESObjectDOORTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(32, "Door");
+    holder->pPtr->RegisterObjectType(32, "Door");
 }
 
 // @f4 0x142adb910  bsscript/bsscriptconstants.h:46
@@ -95,7 +95,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectDOORBindin
 
 // @f4 0x142bfa600
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectDOORBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESObjectDOORBindings;
 void BSFixedString_dtor(void *object);
@@ -105,7 +105,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectDOORBindings() { BSF
 
 // @f4 0x142bfa610
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectDOORBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESObjectDOORBindings;
 void BSFixedString_dtor(void *object);
@@ -114,7 +114,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectDOORBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectDOORBindings
 
 // @f4 0x142bfa620
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESObjectDOORBindings;
 void BSFixedString_dtor(void *object);
@@ -123,7 +123,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectDOORBindings() { BSFixe
 
 // @f4 0x142bfa630
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectDOORBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESObjectDOORBindings;
 void BSFixedString_dtor(void *object);
@@ -133,7 +133,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectDOORBindings() { BSFix
 
 // @f4 0x142bfa640
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectDOORBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESObjectDOORBindings;
 void BSFixedString_dtor(void *object);

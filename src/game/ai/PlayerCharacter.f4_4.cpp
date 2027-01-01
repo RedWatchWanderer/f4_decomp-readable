@@ -1,4 +1,6 @@
 // Functions of game/ai/PlayerCharacter in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -31,6 +33,7 @@
 #include "types/MemoryManager.h"
 #include "enums/DEFAULT_OBJECT.h"
 #include "enums/DialogueQueuedControlsSwitch.h"
+#include "NiPoint3.h"
 
 // @f4 0x140e97440  game/ai/PlayerCharacter.cpp:963
 namespace ns_PlayerCharacter_ctor {
@@ -295,22 +298,6 @@ public:
     std::aligned_storage<0x50, 8>::type unk440;
 };
 
-// src: PC_PDB_2019 PlayerCharacter
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-    NiPoint3& operator=(const NiPoint3& point)
-    {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-};
 
 // src: PC_PDB_2019 PlayerCharacter
 struct NiPoint3A : NiPoint3 {
@@ -462,7 +449,7 @@ struct PLAYER_TARGET_LOC {
     }
 };
 
-// src: reasoned name (reference-counted scene object)
+// src: PDB 1.10.155 (name) (reference-counted scene object)
 class NiAVObject {
 public:
     virtual void Unk0();
@@ -634,7 +621,7 @@ void BSTEventSource_PerkValueEvents_PerkEntryUpdatedEvent_RegisterSink(void* sou
 extern InputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void BSInputEnableManager_RegisterForUserEventEnabled(InputEnableManager* manager, BSTEventSink<UserEventEnabledEvent>* sink);     // src: symbol map (BSInputEnableManager::RegisterForUserEventEnabled)
 void BSInputEnableManager_RegisterForOtherEventEnabled(InputEnableManager* manager, BSTEventSink<OtherEventEnabledEvent>* sink);    // src: symbol map (BSInputEnableManager::RegisterForOtherEventEnabled)
-extern PlayerCharacter* TESObjectREFR_pPlayerRefr;
+extern TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern SettingT<GameSettingCollection> fSortActorDistanceListTimer;   // src: symbol map (fSortActorDistanceListTimer)
 extern SettingT<GameSettingCollection> fDialogueChangeRateFOV;   // src: symbol map (fDialogueChangeRateFOV)
 extern SettingT<INISettingCollection> iPlayerCharacterImagespaceModifierAnimCount;    // src: symbol map (iPlayerCharacterImagespaceModifierAnimCount)

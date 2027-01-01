@@ -16,15 +16,24 @@
 // tree's units were matched with the calls). Do not define them yourself: a member defined inside the function's staging
 // namespace is refused by the compiler (C2888).
 #pragma once
+
+// opt-in (1 Jan 2027): the out-of-line members of the array base and of its heap allocator do not throw. None of the game's own copies of
+// BSTArray and BSTEventSource members has an exception handler in its unwind record, so a file compiled with /EHsc needs this to
+// get their code. Write #define BSTARRAYNOTHROW_SPECIAL_MEMBERS before the first #include.
+#if defined(BSTARRAYNOTHROW_SPECIAL_MEMBERS)
+#define BSTARRAY_NOTHROW throw()
+#else
+#define BSTARRAY_NOTHROW
+#endif
 #include "f4_common.h"
 
 // The heap block of a BSTArray.  src: RTTI (class key)
 class BSTArrayHeapAllocator {
 public:
-    void Deallocate();
+    void Deallocate() BSTARRAY_NOTHROW;
     // 29 Nov 2026 (RedWatchWanderer's count, checked against PC_PDB_2019 and the map): declared out of line in the game
-    bool Allocate(uint32_t count, uint32_t itemSize);                                                      // 0x141b10ff0
-    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);   // 0x141b11070
+    bool Allocate(uint32_t count, uint32_t itemSize) BSTARRAY_NOTHROW;                                     // 0x141b10ff0
+    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) BSTARRAY_NOTHROW;   // 0x141b11070
 #if defined(BSTARRAYHEAP_SPECIAL_MEMBERS)
     // opt-in inline accessors (3 Dec 2026): the bodies of the game's kept copies, which its code inlines; declared out of
     // line below, a call to them is a call in the bytes and the function is off by the call's size
@@ -37,9 +46,9 @@ public:
     uint32_t QAllocSize() const;                                                                            // 0x1400248d0
 #endif
 #if defined(BSTARRAY_SPECIAL_MEMBERS)
-    BSTArrayHeapAllocator();                                                                                // 0x141b10fd0
+    BSTArrayHeapAllocator() BSTARRAY_NOTHROW;                                                               // 0x141b10fd0
 protected:
-    ~BSTArrayHeapAllocator();                                                                               // 0x141b11250
+    ~BSTArrayHeapAllocator() BSTARRAY_NOTHROW;                                                              // 0x141b11250
 public:
 #endif
 
@@ -67,16 +76,16 @@ struct BSTArrayBase {
 #endif
     };
 
-    void MoveItems(void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
-    uint32_t AddUninitialized(IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-    bool InitialReserve(const IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);             // 0x141b10d50
-    bool InsertUninitialized(const IAllocatorFunctor& allocator, void* items, uint32_t index, uint32_t count, uint32_t itemSize);   // 0x141b10e10
-    bool SetAllocSize(const IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newCapacity, uint32_t itemSize);   // 0x141b10f40
+    void MoveItems(void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize) BSTARRAY_NOTHROW;
+    uint32_t AddUninitialized(IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize) BSTARRAY_NOTHROW;
+    bool InitialReserve(const IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize) BSTARRAY_NOTHROW;             // 0x141b10d50
+    bool InsertUninitialized(const IAllocatorFunctor& allocator, void* items, uint32_t index, uint32_t count, uint32_t itemSize) BSTARRAY_NOTHROW;   // 0x141b10e10
+    bool SetAllocSize(const IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newCapacity, uint32_t itemSize) BSTARRAY_NOTHROW;   // 0x141b10f40
 #if defined(BSTARRAY_SPECIAL_MEMBERS)
-    uint32_t AddUninitialized(const IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);   // the game's own spelling (const)
-    BSTArrayBase();                                                                                         // 0x141b10d00
+    uint32_t AddUninitialized(const IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize) BSTARRAY_NOTHROW;   // the game's own spelling (const)
+    BSTArrayBase() BSTARRAY_NOTHROW;                                                                        // 0x141b10d00
 protected:
-    ~BSTArrayBase();                                                                                        // 0x141b10fc0
+    ~BSTArrayBase() BSTARRAY_NOTHROW;                                                                       // 0x141b10fc0
 public:
 #endif
 
@@ -88,13 +97,13 @@ template <class Allocator>
 struct BSTArrayAllocatorFunctor : BSTArrayBase::IAllocatorFunctor {
     BSTArrayAllocatorFunctor(Allocator* allocator) : allocator(allocator) {}
 #if defined(BSTARRAY_SPECIAL_MEMBERS)
-    bool Allocate(uint32_t count, uint32_t itemSize) const;
-    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) const;
-    void Deallocate() const;
+    bool Allocate(uint32_t count, uint32_t itemSize) const BSTARRAY_NOTHROW;
+    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) const BSTARRAY_NOTHROW;
+    void Deallocate() const BSTARRAY_NOTHROW;
 #else
-    bool Allocate(uint32_t count, uint32_t itemSize);
-    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-    void Deallocate();
+    bool Allocate(uint32_t count, uint32_t itemSize) BSTARRAY_NOTHROW;
+    bool Reallocate(uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize) BSTARRAY_NOTHROW;
+    void Deallocate() BSTARRAY_NOTHROW;
 #endif
 
     Allocator* allocator;

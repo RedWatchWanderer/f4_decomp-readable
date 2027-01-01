@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/pathing/TeleportPath in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -16,6 +17,7 @@
 #include "types/ParentSpaceNode.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "BSTArray.inl"
 
 // @f4 0x14077ff40  shared/pathfinding/pathing/TeleportPath.cpp:18
 namespace ns_TeleportPath_ctor {
@@ -558,79 +560,19 @@ void TeleportLinkArray::BSTArray_TeleportLink_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x1407809c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetSize {
-struct ParentSpaceNode;  // ParentSpaceNode
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<ParentSpaceNode, BSTArrayHeapAllocator>
-struct ParentSpaceNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct ParentSpaceNode {
+    uint64_t f[3];   // size 0x18
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool ParentSpaceNodeArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(ParentSpaceNode) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(ParentSpaceNode) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetSize::ParentSpaceNode, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140780a50  bscore/BSTArray.inl:380
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_SetSize {
-struct TeleportLink;  // TeleportLink
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<TeleportLink, BSTArrayHeapAllocator>
-struct TeleportLinkArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct TeleportLink {
+    uint64_t f[3];   // size 0x18
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool TeleportLinkArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(TeleportLink) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(TeleportLink) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_SetSize::TeleportLink, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x142a65ba0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath {
@@ -665,7 +607,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TeleportPath()
 
 // @f4 0x142bbe320
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPath()
 {
@@ -674,7 +616,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TeleportPat
 
 // @f4 0x142bbe330
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TeleportPath()
 {

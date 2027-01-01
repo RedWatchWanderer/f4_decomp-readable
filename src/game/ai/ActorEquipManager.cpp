@@ -1,4 +1,9 @@
 // Functions of game/ai/ActorEquipManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSSpinLock.h"
@@ -47,6 +52,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTArray_BGSEquipSlot.h"
+#include "BSTEventSource.inl"
 
 // @f4 0x140e1b9b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorEquipManager_lambda_3917b636_operator_call {
@@ -1219,7 +1225,7 @@ namespace ns_ActorEquipManager_lambda_cc268e97_operator_call {
 struct lambda_cc268e97 { const layout::BGSObjectInstance* arObject; Actor** apActor; bool* abLocked; };   // the members used here
 
 typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
-uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint64_t);
+uint64_t BGSInventoryItem_IsEquipped(uint64_t, uint64_t);
 
 uint64_t ActorEquipManager_lambda_cc268e97_operator_call(lambda_cc268e97* self,BGSInventoryItem* arInventoryItem)
 
@@ -1227,7 +1233,7 @@ uint64_t ActorEquipManager_lambda_cc268e97_operator_call(lambda_cc268e97* self,B
   char uint;
 
   if (reinterpret_cast<int64_t>(arInventoryItem->pObject) == reinterpret_cast<int64_t>(self->arObject->pObject)) {
-    uint = (char)(BGSInventoryItem_IsEquipped_uint((uint64_t)(arInventoryItem),(uint64_t)(0)));
+    uint = (char)(BGSInventoryItem_IsEquipped((uint64_t)(arInventoryItem),(uint64_t)(0)));
     if (uint != '\0') {
       (*reinterpret_cast<const StoredCallback1*>((**(int64_t **)self->apActor + 0x390)))((uint64_t)(*(int64_t **)self->apActor), (uint64_t)(self->arObject->pObject), (uint64_t)(*(uint8_t *)self->abLocked));
       return BSContainer::Stop;
@@ -1258,12 +1264,6 @@ int32_t ActorEquipManager_lambda_bcb6ee27_operator_call(ActorEquipManager_lambda
 namespace ns_ActorEquipManager_lambda_3a54c598_operator_call {
 // addr: 0x140e1d4d0
 // src: public symbols PC_PDB_2019 0x140e1d4d0 (lambda operator() taking arEquippedItem)
-
-struct TESForm
-{
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;  // 0x1a
-};
 
 struct BGSObjectInstance
 {
@@ -2005,7 +2005,7 @@ struct Actor {
 };
 
 
-bool HasIndexedStackActivity(const void* apItem, unsigned int aiIndex);
+bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int aiIndex);
 
 struct Captures {
     void** arObject;
@@ -2015,7 +2015,7 @@ struct Captures {
     uint32_t operator()(BGSInventoryItem* apItem) const
     {
         uint32_t uiResult = 1;
-        if (apItem->pObject == *arObject && HasIndexedStackActivity(apItem, 0))
+        if (apItem->pObject == *arObject && BGSInventoryItem_IsEquipped(apItem, 0))
         {
             (*apActor)->SetEquipStateLocked(*arObject, *abLocked);
             uiResult = 0;
@@ -2128,10 +2128,10 @@ int ActorEquipManager_lambda_59e4fc32_helper_func_cdecl(void* arEquippedItem)
 
 // @f4 0x140e1e2e0  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_ActorEquipManager_lambda_66e60d31_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int UnequipFormTypeFunctor_operator_call(void*, void*);
 int ActorEquipManager_lambda_66e60d31_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return UnequipFormTypeFunctor_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -2433,11 +2433,11 @@ struct ElementList {
     Element* end() const { return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size; }
 };
 
-extern bool BGSInventoryItem_IsEquipped_uint(Element* element, int flags);
+extern bool BGSInventoryItem_IsEquipped(Element* element, int flags);
 extern int UnequipFormTypeFunctor_operator_call(void* context, Element* element);
 
 inline int Visit(Element* element, void** context) {
-    if (BGSInventoryItem_IsEquipped_uint(element, 0)) {
+    if (BGSInventoryItem_IsEquipped(element, 0)) {
         return UnequipFormTypeFunctor_operator_call(*context, element);
     }
     return 1;
@@ -2652,7 +2652,7 @@ int BSTArray_EquippedItem_BSScrapArrayAllocator_ForEach_lambda_bcb6ee27(BSTArray
 
 // @f4 0x140e1f7d0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e97 {
-bool HasIndexedStackActivity(const void* stack, uint32_t index);
+bool BGSInventoryItem_IsEquipped(const void* stack, uint32_t index);
 
 struct BGSInventoryItem {
     void* pObject;
@@ -2802,7 +2802,7 @@ int Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_cc268e
     int result = 1;
     for (; it != last; ++it) {
         int r = 1;
-        if (it->pObject == *functor->arObject && HasIndexedStackActivity(it, 0)) {
+        if (it->pObject == *functor->arObject && BGSInventoryItem_IsEquipped(it, 0)) {
             (*functor->apActor)->SetEquipStateLocked(*functor->arObject, *functor->abLocked);
             r = 0;
         }
@@ -3117,7 +3117,7 @@ public:
         unsigned int uiCount;
     };
 
-    bool BGSInventoryItem_IsEquipped_uint(unsigned int auiStackID) const;   // BGSInventoryItem::IsEquipped
+    bool BGSInventoryItem_IsEquipped(unsigned int auiStackID) const;   // BGSInventoryItem::IsEquipped
 
     TESBoundObject* pObject;
     Stack* spStackData;
@@ -3261,7 +3261,7 @@ struct LockEquipStateFunctor
     BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem) const
     {
         BSContainer::ForEachResult eResult = BSContainer::Continue;
-        if (arItem.pObject == rpObject && arItem.BGSInventoryItem_IsEquipped_uint(0))
+        if (arItem.pObject == rpObject && arItem.BGSInventoryItem_IsEquipped(0))
         {
             rpActor->SetEquipStateLocked(rpObject, rbLocked);
             eResult = BSContainer::Stop;
@@ -3392,7 +3392,7 @@ struct TESObjectREFR {
 
 struct UnequipFormTypeFunctor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t UnequipFormTypeFunctor_operator_call(UnequipFormTypeFunctor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -3406,7 +3406,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, UnequipFormTypeFunctor* arFun
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (UnequipFormTypeFunctor_operator_call(arFunctor, it.p) != BSContainer::Continue)
                 break;
         }
@@ -3537,148 +3537,8 @@ void* BGSObjectInstanceT_TESBoundObject_ctor_TBO_InstanceData(void* apThis)
 }   // namespace ns_BGSObjectInstanceT_TESBoundObject_ctor_TBO_InstanceData
 
 // @f4 0x140e20a60  bscore/bstevent.h:207
-namespace ns_BSTEventSource_ActorEquipManagerEvent_Event_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-namespace ActorEquipManagerEvent {
-class Event;
-}
-class BSTEventSource_ActorEquipManagerEvent_Event;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const ActorEquipManagerEvent::Event* event, BSTEventSource_ActorEquipManagerEvent_Event* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_ActorEquipManagerEvent_Event {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_ActorEquipManagerEvent_Event_Notify(const ActorEquipManagerEvent::Event* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ActorEquipManagerEvent_Event::BSTEventSource_ActorEquipManagerEvent_Event_Notify(const ActorEquipManagerEvent::Event* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_ActorEquipManagerEvent_Event_Notify
+namespace ActorEquipManagerEvent { struct Event; }
+template void BSTEventSource<ActorEquipManagerEvent::Event>::Notify(const ActorEquipManagerEvent::Event&);
 
 // @f4 0x142aa7400  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorEquipManager {
@@ -3719,7 +3579,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 // @f4 0x142aa7440  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -3945,7 +3805,7 @@ void init_bhkConvert_vHk2BSScaleSC_ActorEquipManager()
 // @f4 0x142bdf020
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3960,7 +3820,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bdf080
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorEquipManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorEquipManager()
 {
@@ -3969,7 +3829,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorEquipM
 
 // @f4 0x142bdf090
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorEquipManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorEquipManager()
 {
@@ -3977,7 +3837,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Actor
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ActorEquipManager
 
 // @f4 0x142bdf0a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorEquipManager()
 {
@@ -3985,7 +3845,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorEquipMa
 
 // @f4 0x142bdf0b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorEquipManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorEquipManager()
 {
@@ -3994,7 +3854,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_ActorEquipManager
 
 // @f4 0x142bdf0c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorEquipManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorEquipManager()
 {
@@ -4003,7 +3863,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorEquipManager
 
 // @f4 0x142bdf0d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorEquipManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorEquipManager()
 {
@@ -4011,7 +3871,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorEquipMana
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ActorEquipManager
 
 // @f4 0x142bdf0e0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorEquipManager()
 {
@@ -4019,7 +3879,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_ActorEquipMan
 
 // @f4 0x142bdf0f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorEquipManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_ActorEquipManager()
 {

@@ -7,6 +7,7 @@
 #include <stdint.h>
 
 // @f4 0x1426d3be0
+// src: PDB 1.10.155 name bnet::CMS::Converter::ConvertMessage.
 struct JsonObject;
 struct ErrorMessage;
 struct EscapedStringView {
@@ -52,7 +53,7 @@ unsigned bnet_LanguageStringToEnum(const char *);
 ErrorMessage *bnet_impl_detail_FixedString_format_512_0(ErrorMessage *, const char *, ...);
 
 // src: STRING "ConvertBalance"
-bool ConvertBalance(const JsonObject *object, BalanceMessage *output,
+bool bnet_CMS_Converter_ConvertMessage(const JsonObject *object, BalanceMessage *output,
                     unsigned __int64 *status, ErrorMessage *message) {
   Conversion conversion = {"ConvertBalance", object, status, message};
   auto missing = [message, status](const char *key) {

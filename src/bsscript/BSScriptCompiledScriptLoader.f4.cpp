@@ -1,4 +1,6 @@
 // Functions of bsscript/BSScriptCompiledScriptLoader in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -9,11 +11,11 @@
 #include <new>
 #include "BSTArray.h"
 #include <utility>
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableScrapAllocator.h"
 #include "types/ScrapHeap.h"
 #include "types/BSStorage.h"
 #include "BSScript_ErrorLogger.h"
+#include "BSFixedString.h"
+#include "BSTScrapHashMap.h"
 
 // @f4 0x14271da00  bsscript/BSScriptCompiledScriptLoader.cpp:42
 namespace ns_BSScript_CompiledScriptLoader_Clone {
@@ -136,15 +138,6 @@ struct AutoMemContext {
 namespace BSStringPool {
 class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;
-};
 
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -551,16 +544,8 @@ bool CompiledScriptLoader::ReadUserFlagInfo(Object *arUnlinkedClass)
 
 // @f4 0x142720760  bsscript/BSScriptCompiledScriptLoader.cpp:692
 namespace ns_BSScript_CompiledScriptLoader_FindObject {
-class BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
-
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString() { BSFixedString_ctor(this); }
-  ~BSFixedString() { BSFixedString_dtor(this); }
-};
 
 namespace BSScript {
 class ICachedErrorMessage;
@@ -727,16 +712,8 @@ bool CompiledScriptLoader::FindObject(UnlinkedTypes::Object &arUnlinkedClass,
 
 // @f4 0x142722d70  bsscript/BSScriptCompiledScriptLoader.cpp:1089
 namespace ns_BSScript_CompiledScriptLoader_ReadVariable {
-class BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_dtor(BSFixedString *);
-
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString() { BSFixedString_ctor(this); }
-  ~BSFixedString() { BSFixedString_dtor(this); }
-};
 
 namespace BSScript {
 class ICachedErrorMessage;
@@ -929,18 +906,6 @@ public:
 protected:
     static void UpdateInitState(char* apBuffer, uint32_t* apFence);
 };
-
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    const char* QString() const;
-
-    const char* pData;
-};
-
 
 template <class T>
 class BSTSmartPointer
@@ -1146,6 +1111,8 @@ bool CompiledScriptLoader::ReadFunctionData(const BSFixedString& asName, Unlinke
 
 // @f4 0x142723e00  bsscript/BSScriptCompiledScriptLoader.cpp:1383
 namespace ns_BSScript_CompiledScriptLoader_VerifyFunctionSignatures {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> class BSTScatterTableScrapAllocator {};
 // src: PC_PDB_2019 0x142723e00 BSScript::CompiledScriptLoader::VerifyFunctionSignatures (BSScript/BSScriptCompiledScriptLoader.cpp)
 
 class BSFixedString {
@@ -1646,13 +1613,6 @@ void CompiledScriptLoader::VerifyFunctionSignatures(UnlinkedTypes::Object& arUnl
 
 // @f4 0x14272ada0
 namespace ns_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
 
 // The scrap-heap block of a BSScrapArray.
 class BSScrapArrayAllocator
@@ -1712,109 +1672,19 @@ BSScript::UnlinkedTypes::PropertyGroupInfo::~PropertyGroupInfo()
 }   // namespace ns_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor
 
 // @f4 0x14272c3e0  bscore/BSTScatterTable.h:209
-namespace ns_BSTScatterTableKernel_ConstructEntry_Property {
-// Placement-constructs a named entry: a BSFixedString name, a copied 8-byte value and an owner pointer.
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& a_rhs);
-
-    const char* pData;
-};
-
-struct NamedEntry
-{
-    NamedEntry(void* a_owner, const BSFixedString& a_name, const uint64_t& a_value) :
-        name(a_name),
-        value(a_value),
-        owner(a_owner)
-    {
-    }
-
-    BSFixedString name;
-    uint64_t value;
-    void* owner;
-};
-
-void BSTScatterTableKernel_ConstructEntry_Property(void* apEntry, void* apNext, const BSFixedString& aKey, const uint64_t& aValue)
-{
-    new (apEntry) NamedEntry(apNext, aKey, aValue);
-}
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_Property
+namespace BSScript { namespace UnlinkedTypes { struct Property; } }
+template void BSTDefaultScrapScatterTable<BSFixedString, BSScript::UnlinkedTypes::Property*>::TableKernel::ConstructEntry(BSTDefaultScrapScatterTable<BSFixedString, BSScript::UnlinkedTypes::Property*>::TableEntry*, BSTDefaultScrapScatterTable<BSFixedString, BSScript::UnlinkedTypes::Property*>::TableEntry*, const BSFixedString&, BSScript::UnlinkedTypes::Property* const&);
 
 // @f4 0x14272c430  bscore/BSTScatterTable.h:209
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSTScrapHashMap_Function {
-// Placement-constructs a named entry: a BSFixedString name, a copied 8-byte value and an owner pointer.
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& a_rhs);
-
-    const char* pData;
-};
-
-struct NamedEntry
-{
-    NamedEntry(void* a_owner, const BSFixedString& a_name, const uint64_t& a_value) :
-        name(a_name),
-        value(a_value),
-        owner(a_owner)
-    {
-    }
-
-    BSFixedString name;
-    uint64_t value;
-    void* owner;
-};
-
-void BSTScatterTableKernel_ConstructEntry_BSTScrapHashMap_Function(void* apEntry, void* apNext, const BSFixedString& aKey, const uint64_t& aValue)
-{
-    new (apEntry) NamedEntry(apNext, aKey, aValue);
-}
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSTScrapHashMap_Function
+namespace BSScript { namespace UnlinkedTypes { class Function; } }
+template void BSTDefaultScrapScatterTable<BSFixedString, BSTScrapHashMap<BSFixedString, BSScript::UnlinkedTypes::Function*>*>::TableKernel::ConstructEntry(BSTDefaultScrapScatterTable<BSFixedString, BSTScrapHashMap<BSFixedString, BSScript::UnlinkedTypes::Function*>*>::TableEntry*, BSTDefaultScrapScatterTable<BSFixedString, BSTScrapHashMap<BSFixedString, BSScript::UnlinkedTypes::Function*>*>::TableEntry*, const BSFixedString&, BSTScrapHashMap<BSFixedString, BSScript::UnlinkedTypes::Function*>* const&);
 
 // @f4 0x14272c480  bscore/BSTScatterTable.h:209
-namespace ns_BSTScatterTableKernel_ConstructEntry_UnlinkedTypes_Function {
-// Placement-constructs a named entry: a BSFixedString name, a copied 8-byte value and an owner pointer.
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& a_rhs);
-
-    const char* pData;
-};
-
-struct NamedEntry
-{
-    NamedEntry(void* a_owner, const BSFixedString& a_name, const uint64_t& a_value) :
-        name(a_name),
-        value(a_value),
-        owner(a_owner)
-    {
-    }
-
-    BSFixedString name;
-    uint64_t value;
-    void* owner;
-};
-
-void BSTScatterTableKernel_ConstructEntry_UnlinkedTypes_Function(void* apEntry, void* apNext, const BSFixedString& aKey, const uint64_t& aValue)
-{
-    new (apEntry) NamedEntry(apNext, aKey, aValue);
-}
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_UnlinkedTypes_Function
+namespace BSScript { namespace UnlinkedTypes { class Function; } }
+template void BSTDefaultScrapScatterTable<BSFixedString, BSScript::UnlinkedTypes::Function*>::TableKernel::ConstructEntry(BSTDefaultScrapScatterTable<BSFixedString, BSScript::UnlinkedTypes::Function*>::TableEntry*, BSTDefaultScrapScatterTable<BSFixedString, BSScript::UnlinkedTypes::Function*>::TableEntry*, const BSFixedString&, BSScript::UnlinkedTypes::Function* const&);
 
 // @f4 0x14272c4d0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_ObjVariable {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arRhs);
-    const char* pData;
-};
 
 namespace BSScript { namespace UnlinkedTypes {
 struct ObjVariable

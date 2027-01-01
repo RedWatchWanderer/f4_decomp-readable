@@ -1,4 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -18,6 +21,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiBlendInterpolator.h"
 #include "BSFixedString.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c1a730  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:73
 void NiInterpController_LoadBinary();
@@ -386,29 +390,6 @@ uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_
 
 // @f4 0x141c1ac70  gamebryo/corelibs/nianimation/BSMultiTargetTreadTransfController.cpp:170
 namespace ns_BSMultiTargetTreadTransfController_Update {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 operator*(float v) const { return NiPoint3(x * v, y * v, z * v); }
-  NiPoint3 &operator*=(float s) {
-    x *= s;
-    y *= s;
-    z *= s;
-    return *this;
-  }
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  void operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-  }
-};
 extern const NiPoint3 NiQuatTransform_INVALID_TRANSLATE;
 extern const NiQuaternion NiQuatTransform_INVALID_ROTATE;
 extern const float NiQuatTransform_INVALID_SCALE;

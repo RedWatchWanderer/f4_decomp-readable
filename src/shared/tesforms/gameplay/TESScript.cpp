@@ -558,7 +558,7 @@ struct ScriptLocals {
     void InitializeData(Script* pArg);
 };
 
-// Initialises the object and stores the resolved argument.  src: reasoned name
+// Initialises the object and stores the resolved argument.  src: PDB 1.10.155 (name)
 void ScriptLocals::InitializeData(Script* apScript)
 {
     ScriptLocals_ClearActionList(this);
@@ -6247,7 +6247,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScript() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScript() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -6256,7 +6256,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScr
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScript);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScript);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESScript
 
@@ -6272,7 +6272,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_T
 // @f4 0x1429d1500  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -6456,10 +6456,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESScript {
 extern float fHk2BSScaleSC_TESScript;
 extern float fBS2HkScaleSC_TESScript;
 
-float init_bhkConvert_fBS2HkScaleSC_TESScript()
+void init_bhkConvert_fBS2HkScaleSC_TESScript()
 {
     fBS2HkScaleSC_TESScript = 1.0f / fHk2BSScaleSC_TESScript;
-    return 1.0f / fHk2BSScaleSC_TESScript;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESScript
 
@@ -6519,7 +6518,7 @@ extern "C" float vBS2HkScaleSC_TESScript;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESScript;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESScript;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESScript()
 {
     float v = fBS2HkScaleSC_TESScript;
@@ -6536,7 +6535,7 @@ extern "C" float vHk2BSScaleSC_TESScript;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESScript;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESScript;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESScript()
 {
     float v = fHk2BSScaleSC_TESScript;
@@ -6549,7 +6548,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESScript()
 // @f4 0x142b6c480
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -6564,7 +6563,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6c4e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScript {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScript()
 {
@@ -6573,7 +6572,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScript()
 
 // @f4 0x142b6c4f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScript {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScript()
 {
@@ -6582,7 +6581,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESSc
 
 // @f4 0x142b6c500
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScript {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScript()
 {
@@ -6591,7 +6590,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScript()
 
 // @f4 0x142b6c510
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScript {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScript()
 {
@@ -6600,7 +6599,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScript()
 
 // @f4 0x142b6c520
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScript {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScript()
 {
@@ -6609,7 +6608,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESScript()
 
 // @f4 0x142b6c530
 namespace ns_atexit_Script_ReferencesToDelete {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Script::ReferencesToDelete'
 
 extern char Script_ReferencesToDelete;
 void BSSimpleList_TESObjectREFR_dtor(void *object);
@@ -6619,7 +6618,7 @@ void atexit_Script_ReferencesToDelete() { BSSimpleList_TESObjectREFR_dtor(&Scrip
 
 // @f4 0x142b6c540
 namespace ns_atexit_Script_ReferencesToDisable {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Script::ReferencesToDisable'
 
 extern char Script_ReferencesToDisable;
 void BSSimpleList_TESObjectREFR_dtor(void *object);
@@ -6628,7 +6627,7 @@ void atexit_Script_ReferencesToDisable() { BSSimpleList_TESObjectREFR_dtor(&Scri
 }   // namespace ns_atexit_Script_ReferencesToDisable
 
 // @f4 0x142b6c550
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Script::ReferencesToEnable'
 
 extern char Script_ReferencesToEnable;
 void BSSimpleList_TESObjectREFR_dtor(void *object);
@@ -6637,7 +6636,7 @@ void atexit_Script_ReferencesToEnable() { BSSimpleList_TESObjectREFR_dtor(&Scrip
 
 // @f4 0x142b6c560
 namespace ns_atexit_Script_ReferencesToFadeDisable {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'Script::ReferencesToFadeDisable'
 
 extern char Script_ReferencesToFadeDisable;
 void BSSimpleList_TESObjectREFR_dtor(void *object);

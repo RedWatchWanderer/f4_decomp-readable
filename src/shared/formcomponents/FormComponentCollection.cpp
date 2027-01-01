@@ -211,6 +211,7 @@ extern "C" void FormComponentCollection_ClearDataAllComponents(Cls* self)
 }
 
 // @f4 0x140147b40  shared/formcomponents/FormComponentCollection.cpp:178
+// src: PDB 1.10.155 name FormComponentCollection::CopyAllComponents.
 struct LinkedComponent
 {
     virtual void Slot0();
@@ -225,11 +226,11 @@ struct LinkedComponent
 struct FormComponentCollection
 {
     LinkedComponent* pFCArray[46];
-    void CopyAndRelink(FormComponentCollection* source);
+    void CopyAllComponents(FormComponentCollection* source);
 };
 
-// src: reasoned name; copies 46 optional component slots and relinks each to the destination root.
-void FormComponentCollection::CopyAndRelink(FormComponentCollection* apFCC)
+// description (ours): copies 46 optional component slots and relinks each to the destination root.
+void FormComponentCollection::CopyAllComponents(FormComponentCollection* apFCC)
 {
     if (apFCC) {
         LinkedComponent** source = apFCC->pFCArray;

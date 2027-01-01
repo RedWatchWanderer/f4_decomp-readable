@@ -11,7 +11,7 @@
 
 // @f4 0x141de3230  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierInternalStateReflection.cpp:69
 namespace ns_finishLoadedObjecthkbEventsFromRangeModifierInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbEventsFromRangeModifierInternalState_vftable;
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkbEventsFromRangeModifierInternalState(void* p)
 
 // @f4 0x141de3250  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierInternalStateReflection.cpp:75
 namespace ns_cleanupLoadedObjecthkbEventsFromRangeModifierInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbEventsFromRangeModifierInternalState;
 
@@ -120,7 +120,7 @@ void hkbEventsFromRangeModifierInternalState_operator_delete(GameObject* object,
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x142afbf60  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierInternalStateReflection.cpp:59

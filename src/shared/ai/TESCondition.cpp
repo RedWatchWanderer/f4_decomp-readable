@@ -151,19 +151,6 @@ layout::ConditionCheckParams* InitializeFieldsFromArgumentAt0And8And10And18And20
 namespace ns_ConditionCheckParams_InitFromForm {
 // Finds the quest that owns a dialogue info, quest, package or scene, and caches it with one of its fields.
 
-struct TESForm
-{
-    void* vtable;
-    uint64_t SourceFiles_pArray;
-    uint32_t iFormFlags;
-    uint16_t unk14;
-    uint16_t unk16;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-    uint8_t unk1B;
-    uint32_t unk1C;
-};
-
 struct TESQuest : TESForm
 {
     uint64_t unk020;
@@ -358,8 +345,8 @@ void ConditionCheckParams::InitFromForm(TESForm* apScopeForm)
 }   // namespace ns_ConditionCheckParams_InitFromForm
 
 // @f4 0x14072a8d0  shared/ai/TESCondition.cpp:134
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields0And8And10And18And20And64And28And38And40And48And50And58And60(layout::ConditionCheckParams* fields) {
+// src: PDB 1.10.155 name ConditionCheckParams::Clear; description (ours): initializes the selected object fields to their observed default values.
+void ConditionCheckParams_Clear(layout::ConditionCheckParams* fields) {
     fields->pActionRef = nullptr;
     fields->pTargetRef = nullptr;
     fields->pScopeQuest = nullptr;
@@ -376,8 +363,8 @@ void InitializeFields0And8And10And18And20And64And28And38And40And48And50And58And6
 }
 
 // @f4 0x14072a910  shared/ai/TESCondition.cpp:147
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields38And40And48And50And58And60(layout::ConditionCheckParams* fields) {
+// src: PDB 1.10.155 name ConditionCheckParams::ClearExtraForms; description (ours): initializes the selected object fields to their observed default values.
+void ConditionCheckParams_ClearExtraForms(layout::ConditionCheckParams* fields) {
     fields->pExtraForms[0] = nullptr;
     fields->pExtraForms[1] = nullptr;
     fields->pExtraForms[2] = nullptr;
@@ -1855,7 +1842,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESCondition()
 // @f4 0x142bbcf30
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1870,7 +1857,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbcf90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESCondition {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESCondition()
 {
@@ -1879,7 +1866,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESConditio
 
 // @f4 0x142bbcfa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESCondition {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESCondition()
 {
@@ -1887,7 +1874,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESCo
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESCondition
 
 // @f4 0x142bbcfb0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESCondition()
 {
@@ -1895,7 +1882,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESCondition
 
 // @f4 0x142bbcfc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESCondition {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESCondition()
 {
@@ -1904,7 +1891,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESCondition()
 
 // @f4 0x142bbcfd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESCondition {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESCondition()
 {
@@ -1913,7 +1900,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESCondition()
 
 // @f4 0x142bbcfe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESCondition {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESCondition()
 {

@@ -33,7 +33,7 @@ void finishLoadedObjecthkpBallAndSocketConstraintData(uint64_t p)
 
 // @f4 0x141df1950  Havok/physics/constraint/classes/reflections/hkpBallAndSocketConstraintDataReflection.cpp:133
 namespace ns_cleanupLoadedObjecthkpBallAndSocketConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpBallAndSocketConstraintData;
 

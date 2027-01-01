@@ -18,6 +18,7 @@
 #include "types/NiRTTI.h"
 #include "BSFixedString.h"
 #include "types/NiSingleInterpController.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c647e0  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:89
 namespace ns_NiPSysModifierCtlr_CopyMembers {
@@ -61,23 +62,6 @@ void NiPSysModifierCtlr::CopyMembers(Arg1* pkDest)
 namespace ns_NiPSysModifierCtlr_LoadBinary {
 // NiPSysModifierCtlr::LoadBinary (vtable slot 27): loads the base
 // controller data, then the modifier name (old or new string format).
-
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 struct NiStream
 {
@@ -373,8 +357,9 @@ void NiPSysModifierCtlr_GetCtlrID(NiPSysModifierCtlr* apArg1)
 }   // namespace ns_NiPSysModifierCtlr_GetCtlrID
 
 // @f4 0x141c64a30  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:96
+// src: PDB 1.10.155 name NiPSysModifierCtlr::ProcessClone.
 // The hash table the lookup walks: the bucket count, the end of every chain and
-// the bucket array.  src: reasoned name
+// the bucket array.
 struct HashTable {
     uint32_t unknown00;     // 0x00
     uint32_t unknown04;     // 0x04
@@ -387,7 +372,7 @@ struct HashTable {
 };
 
 // The object looked up in the table; only the two pointer fields the function
-// touches are modelled.  src: reasoned name
+// touches are modelled.
 struct NiPSysModifierCtlr {
     unsigned char unknown00[0x38];  // 0x00
     NiPSysModifierCtlr* linked;            // 0x38
@@ -398,7 +383,7 @@ struct NiPSysModifierCtlr {
 extern "C" void NiSingleInterpController_ProcessClone(NiPSysModifierCtlr* object, HashTable* table);
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-// Finds the entry with the key inside the bucket the hash selects.  src: reasoned name
+// Finds the entry with the key inside the bucket the hash selects.
 static inline HashEntry* HashTable_Find(HashTable* table, uint64_t key, uint32_t hash)
 {
     HashEntry* result = 0;
@@ -419,7 +404,7 @@ static inline HashEntry* HashTable_Find(HashTable* table, uint64_t key, uint32_t
 
 // Points the object's owner at the object registered for it, or at itself.
 // src: RTTI (NiPSysModifierCtlr vtable slot 32), reasoned name
-void NiPSysModifierCtlr_ResolveOwner(NiPSysModifierCtlr* object, HashTable* table)
+void NiPSysModifierCtlr_ProcessClone(NiPSysModifierCtlr* object, HashTable* table)
 {
     NiSingleInterpController_ProcessClone(object, table);
 

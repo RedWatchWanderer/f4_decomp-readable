@@ -63,14 +63,14 @@ struct NiBlendQuaternionInterpolator {
     float m_kQuaternionValue_m_fX;
     float m_kQuaternionValue_m_fY;
     float m_kQuaternionValue_m_fZ;
-    void CopyMembers(NiBlendQuaternionInterpolator* destination) const;
+    void CopyMembers(NiBlendQuaternionInterpolator* destination, NiCloningProcess& kCloning) const;
 };
 
-extern "C" void NiBlendInterpolator_CopyMembers(const NiBlendQuaternionInterpolator*, NiBlendQuaternionInterpolator*);
+extern "C" void NiBlendInterpolator_CopyMembers(const NiBlendQuaternionInterpolator*, NiBlendQuaternionInterpolator*, NiCloningProcess&);
 
-void NiBlendQuaternionInterpolator::CopyMembers(NiBlendQuaternionInterpolator* pkDest) const
+void NiBlendQuaternionInterpolator::CopyMembers(NiBlendQuaternionInterpolator* pkDest, NiCloningProcess& kCloning) const
 {
-    NiBlendInterpolator_CopyMembers(this, pkDest);
+    NiBlendInterpolator_CopyMembers(this, pkDest, kCloning);
     pkDest->m_kQuaternionValue_m_fW = m_kQuaternionValue_m_fW;
     pkDest->m_kQuaternionValue_m_fX = m_kQuaternionValue_m_fX;
     pkDest->m_kQuaternionValue_m_fY = m_kQuaternionValue_m_fY;
@@ -248,17 +248,17 @@ namespace ns_NiBlendQuaternionInterpolator_InterpolatorIsCorrectType {
 struct NiBlendQuaternionInterpolator {
     uint64_t unk00;  // 00
 
-    void NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
+bool NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    pkInterpolator->IsQuaternionValueSupported();
+    return pkInterpolator->IsQuaternionValueSupported();
 }
 }   // namespace ns_NiBlendQuaternionInterpolator_InterpolatorIsCorrectType
 
 // @f4 0x141c33420  gamebryo/corelibs/nianimation/NiBlendQuaternionInterpolator.cpp:184
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBlendQuaternionInterpolator::Create
 void NiBlendQuaternionInterpolator_CreateObject();
 
 void CreateNS_NiBlendQuaternionInterpolator_Create(void)

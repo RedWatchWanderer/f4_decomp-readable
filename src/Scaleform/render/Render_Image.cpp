@@ -1627,7 +1627,7 @@ struct RefCountVImpl
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2(int);
+    virtual void Release(int);
 };
 
 struct MemoryHeap
@@ -1654,7 +1654,7 @@ void* Scaleform_Render_ImageUpdate_scalar_deleting_dtor(ImageUpdate* apArg1, int
 {
     if (apArg1->pImage != 0)
     {
-        apArg1->pImage->vf2(apArg2);
+        apArg1->pImage->Release(apArg2);
     }
     Scaleform_RefCountImplCore_dtor(apArg1);
     if ((apArg2 & 1) != 0)
@@ -2015,7 +2015,7 @@ class TextureManagerPart
 {
 public:
     virtual void V0(); virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4();
-    virtual void V5(Texture* texture);
+    virtual void TextureReference(Texture* texture);
 };
 
 class TextureManager
@@ -2054,7 +2054,7 @@ void Texture::ApplyTexture(unsigned int stage, const ImageFillMode& fillMode)
         V1();
     TextureManagerPart* part = GetManager()->pTextureCache;
     if (part)
-        part->V5(this);
+        part->TextureReference(this);
 }
 
 }}
@@ -2233,10 +2233,10 @@ struct MemoryHeap
     virtual void unknown040();
     virtual void unknown048();
     virtual void unknown050();
-    virtual void* unknown058(void* pointer, uint32_t size);
+    virtual void* Realloc(void* pointer, uint32_t size);
     virtual void unknown060();
     virtual void unknown068();
-    virtual void* unknown070(void* data, uint32_t size, uint32_t* policy);
+    virtual void* AllocAutoHeap(void* data, uint32_t size, uint32_t* policy);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -2259,12 +2259,12 @@ void Scaleform_ArrayBase_Clear_uint64_72(Scaleform_ArrayBase* object)
     void* result;
     if (pointer != NULL)
     {
-        result = Scaleform_Memory_pGlobalHeap->unknown058(pointer, 0x20u);
+        result = Scaleform_Memory_pGlobalHeap->Realloc(pointer, 0x20u);
     }
     else
     {
         uint32_t policy = 0x48u;
-        result = Scaleform_Memory_pGlobalHeap->unknown070(object, 0x20u, &policy);
+        result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(object, 0x20u, &policy);
     }
     object->Data_Data = result;
     object->Data_Policy = 4ull;
@@ -2530,7 +2530,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* vf10(int, int);
+    virtual void* Alloc(int, int);
 };
 
 void* Scaleform_Render_SubImage_ctor(void*, void*, void*);
@@ -2543,7 +2543,7 @@ struct Image
 // src: PC_PDB_2019 0x142139830
 void* Image::CreateSubImage(void* rect, MemoryHeap* pheap)
 {
-    void* result = pheap->vf10(0 + 0x40, 0);
+    void* result = pheap->Alloc(0 + 0x40, 0);
     if (result != 0)
     {
         return Scaleform_Render_SubImage_ctor(result, this, rect);
@@ -5004,13 +5004,13 @@ struct Image
     virtual void vf18();
     virtual void vf19();
     virtual void vf20();
-    virtual void vf21();
+    virtual void GetTexture();
 };
 
 
 void Scaleform_Render_SubImage_GetTexture(SubImage* apArg1)
 {
-    apArg1->pImage->vf21();
+    apArg1->pImage->GetTexture();
 }
 }   // namespace ns_Scaleform_Render_SubImage_GetTexture
 
@@ -5116,9 +5116,9 @@ struct Image
 };
 
 
-void Scaleform_Render_SubImage_GetUse(SubImage* apArg1)
+unsigned int Scaleform_Render_SubImage_GetUse(SubImage* apArg1)
 {
-    apArg1->pImage->GetUse();
+    return apArg1->pImage->GetUse();
 }
 }   // namespace ns_Scaleform_Render_SubImage_GetUse
 
@@ -5570,7 +5570,7 @@ struct InnerSubVTable
     void* unk00;
     void* unk08;
     void* unk10;
-    int (*unk18)(void* self, int value);
+    int (*GetTextureUseCaps)(void* self, int value);
 };
 
 struct TextureManager
@@ -5586,7 +5586,7 @@ struct OuterVTable
     void* unk08;
     void* unk10;
     void* unk18;
-    int (*unk20)(void* self);
+    int (*GetFormat)(void* self);
 };
 
 struct ImageSource
@@ -5608,8 +5608,8 @@ uint8_t Scaleform_Render_ImageSource_IsDecodeOnlyImageCompatible(ImageSource* ou
     if (inner != 0)
     {
         InnerSubVTable* sub = *(InnerSubVTable**)inner;
-        int value = outer->vtable->unk20(outer);
-        int result = sub->unk18(args->pManager, value);
+        int value = outer->vtable->GetFormat(outer);
+        int result = sub->GetTextureUseCaps(args->pManager, value);
         if (((~result) & args->Use & 0xc0) == 0 && (result & 0x100) != 0 && args->pManager->pTextureCache == 0)
             return false;
     }
@@ -6709,7 +6709,7 @@ struct Target {
 
 struct Vtable {
     void* pad0[6];
-    void (*unk30)(void* self, void* arg);
+    void (*TextureEvicted)(void* self, void* arg);
 };
 
 void Scaleform_Render_Texture_ReleaseHWTextures(Texture* self) {
@@ -6718,7 +6718,7 @@ void Scaleform_Render_Texture_ReleaseHWTextures(Texture* self) {
     void* target = ((Target*)inner)->unk40;
     if (target) {
         Vtable* vt = *(Vtable**)target;
-        vt->unk30(target, self);
+        vt->TextureEvicted(target, self);
     }
 }
 }   // namespace ns_Scaleform_Render_Texture_ReleaseHWTextures
@@ -6934,9 +6934,10 @@ void target(ArrData* self, void* pheapAddr, uint64_t newSize) {
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextureFormat
 
 // @f4 0x14213c480  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_72_4(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_unsigned_int64_AllocatorLH_unsigned_int64_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_72_4(self, heap, newSize);
@@ -7435,13 +7436,13 @@ struct Image
     virtual void vf21();
     virtual void vf22();
     virtual void vf23();
-    virtual void vf24();
+    virtual void TextureLost();
 };
 
 
 void Scaleform_Render_SubImage_TextureLost(SubImage* apArg1)
 {
-    apArg1->pImage->vf24();
+    apArg1->pImage->TextureLost();
 }
 }   // namespace ns_Scaleform_Render_SubImage_TextureLost
 
@@ -7738,9 +7739,9 @@ struct Texture
 };
 
 
-void Scaleform_Render_TextureImage_Unmap(TextureImage* apArg1)
+bool Scaleform_Render_TextureImage_Unmap(TextureImage* apArg1)
 {
-    apArg1->pTexture->Unmap();
+    return apArg1->pTexture->Unmap();
 }
 }   // namespace ns_Scaleform_Render_TextureImage_Unmap
 
@@ -8592,7 +8593,7 @@ void Scaleform_Render_TextureManager_unmapTexture(TextureManager* apArg1, Textur
 }   // namespace ns_Scaleform_Render_TextureManager_unmapTexture
 
 // @f4 0x142c016b0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::TextureManager::GetImageSwizzler::swizzler'
 
 extern char Scaleform_Render_ImageSwizzler_vftable;
 extern void* swizzler;

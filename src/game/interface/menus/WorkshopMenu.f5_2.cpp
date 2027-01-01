@@ -14,6 +14,7 @@
 #include "enums/IO_TASK_PRIORITY.h"
 #include "enums/Interface3D.h"
 #include "enums/UI_DEPTH_PRIORITY.h"
+#include "TESForm.h"
 
 // @f4 0x140bf3410  game/interface/menus/WorkshopMenu.cpp:2282
 namespace ns_WorkshopMenu_LoadDisplay3D {
@@ -72,11 +73,6 @@ public:
 } // namespace Scaleform
 using Scaleform::GFx::Value;
 
-class TESForm {
-public:
-  char pad00[0x14];
-  unsigned formID;
-};
 class TESBoundObject;
 
 extern void NiNode_DetachAllChildren(NiNode *self);
@@ -349,8 +345,8 @@ void WorkshopMenu::LoadDisplay3D(bool abLeft, bool) {
     unsigned loadIndex = 0xffffffff;
     for (unsigned j = 0; loadIndex == 0xffffffff && j < spLoadTaskA.size();
          ++j) {
-      if (spLoadTaskA[j].first->pForm->formID ==
-              DisplayItemModelsA[uiIndex].first.pForm->formID &&
+      if (spLoadTaskA[j].first->pForm->iFormID ==
+              DisplayItemModelsA[uiIndex].first.pForm->iFormID &&
           spLoadTaskA[j].first->uniqueID ==
               DisplayItemModelsA[uiIndex].first.uiUniqueID) {
         loadIndex = j;

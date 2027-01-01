@@ -467,272 +467,6 @@ struct TESPackage {
     uint8_t PackData_cPackType;   // 24
 };
 
-// src: RTTI (.?AVActor@@); fields from this function; slot 256 is called when +0x328 is set
-class Actor {
-public:
-    virtual void v000();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void v005();
-    virtual void v006();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void v050();
-    virtual void v051();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID();
-    virtual void GetObjectTypeName();
-    virtual void QAvailableInGame();
-    virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform();
-    virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots();
-    virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual void v076();
-    virtual void v077();
-    virtual void IsTalking();
-    virtual void ForceEditorLocation();
-    virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack();
-    virtual void SetDialoguewithPlayer();
-    virtual void AddDynamicIdleCRC();
-    virtual void GetPreviousDynamicIdleCRCS();
-    virtual void GetFullLODRef();
-    virtual void SetFullLODRef();
-    virtual void GetSequencer();
-    virtual void QCanUpdateSync();
-    virtual void GetAllowPromoteToPersistent();
-    virtual void DoesFloat();
-    virtual void CheckForCurrentAliasPackage();
-    virtual void GetCurrentScene();
-    virtual void SetCurrentScene();
-    virtual void UpdateInDialogue();
-    virtual void GetExclusiveBranch();
-    virtual void SetExclusiveBranch();
-    virtual void StopCurrentDialogue();
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause();
-    virtual void GetActorCause();
-    virtual void GetActorWidthOrRefDiameter();
-    virtual void GetActorHeightOrRefBound();
-    virtual void GetStartingAngle();
-    virtual void GetStartingLocation();
-    virtual void SetStartingPosition();
-    virtual void UpdateRefLight();
-    virtual void RemoveItem();
-    virtual void AddWornOutfitImpl();
-    virtual void AddWornItem();
-    virtual void v112();
-    virtual void v113();
-    virtual void SetEquipStateLocked();
-    virtual void SendContainerChangedEvent();
-    virtual void UnequipArmorFromSlot();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject();
-    virtual void Set3DUpdateFlag();
-    virtual void ClearAll3DUpdateFlags();
-    virtual void AdjustItemWeight();
-    virtual void AddObjecttoContainer();
-    virtual void GetLookingAtLocation();
-    virtual void GetMagicCaster();
-    virtual void GetMagicTarget();
-    virtual void IsChild();
-    virtual void GetTemplateActorBase();
-    virtual void SetTemplateActorBase();
-    virtual void GetFaceNodeSkinned();
-    virtual void GetFaceNode();
-    virtual void ClampToGround();
-    virtual void DetachHavok();
-    virtual void InitHavok();
-    virtual void Load3D();
-    virtual void Release3DRelatedData();
-    virtual void Set3D();
-    virtual void ShouldBackgroundClone();
-    virtual void IsReadyForAttach();
-    virtual void v139();
-    virtual void v140();
-    virtual void GetFullyLoaded3D();
-    virtual void Is3rdPersonVisible();
-    virtual void PopulateGraphProjectsToLoad();
-    virtual void GetTESModel();
-    virtual void GetVisualsRace();
-    virtual void GetPhysicsTransform();
-    virtual void GetBoundMin();
-    virtual void GetBoundMax();
-    virtual void GetBehaviorRootNameOverrides();
-    virtual void GetBehaviorRootNameReplacement();
-    virtual void GetBehaviorRootData();
-    virtual void OnHeadInitialized();
-    virtual void InitNonNPCAnimation();
-    virtual void CheckAndFixSkinAndBoneOrder();
-    virtual void ModifyAnimationUpdateData();
-    virtual void ShouldSaveAnimationOnUnloading();
-    virtual void ShouldSaveAnimationOnSaving();
-    virtual void ShouldPerformRevert();
-    virtual void UpdateAnimation();
-    virtual void CollectPickNodes();
-    virtual void v161();
-    virtual void v162();
-    virtual void GetCurrentBiped();
-    virtual void SetBiped();
-    virtual void AttachWeapon();
-    virtual void RemoveWeapon();
-    virtual void CreateInventoryList();
-    virtual void DestroyInventoryList();
-    virtual void SetRunsInLow();
-    virtual void SetObjectReference();
-    virtual void MoveHavok();
-    virtual void GetLinearVelocity();
-    virtual void ApplyMovementDelta();
-    virtual void SetActionComplete();
-    virtual void SetMovementComplete();
-    virtual void Disable();
-    virtual void ResetInventory();
-    virtual void GetCurrent3D();
-    virtual void v179();
-    virtual void v180();
-    virtual void v181();
-    virtual void v182();
-    virtual void OnAddCellPerformQueueReference();
-    virtual void DoMoveToHigh();
-    virtual void TryMoveToMiddleLow();
-    virtual void TryChangeSkyCellActorsProcessLevel();
-    virtual void SetDisplayGeometry();
-    virtual void TryUpdateActorLastSeenTime();
-    virtual void SaveGameTest();
-    virtual void GetSaveParentCell();
-    virtual void SetParentCell();
-    virtual void IsDead();
-    virtual void ProcessInWater();
-    virtual void ApplyCurrent();
-    virtual void GetDecalGroup();
-    virtual void InitDefaultWornImpl();
-    virtual void HasKeywordHelper();
-    virtual void PlayPickUpSound();
-    virtual void GetHeading();
-    virtual void SetAvoidanceDisabled();
-    virtual void DrawWeaponMagicHands();
-    virtual void SetPosition();
-    virtual void KillDying();
-    virtual void Resurrect();
-    virtual void PutActorInChairBedQuick();
-    virtual void PutActorOnMountQuick();
-    virtual void Update();
-    virtual void UpdateNoAI();
-    virtual void UpdateMotionDrivenState();
-    virtual void UpdateCharacterControllerSimulationSettings();
-    virtual void PotentiallyFixRagdollState();
-    virtual void UpdateNonRenderSafe();
-    virtual void ShouldHandleEquipNow();
-    virtual void SetCrimeGoldValue();
-    virtual void ModCrimeGoldValue();
-    virtual void RemoveCrimeGoldValue();
-    virtual void GetCrimeGoldValue();
-    virtual void GoToPrison();
-    virtual void ServePrisonTime();
-    virtual void PayFine();
-    virtual void GetCurrentEyeLevel();
-    virtual void SetInDialoguewithPlayer();
-    virtual void GetCannibal();
-    virtual void SetCannibal();
-    virtual void GetVampireFeed();
-    virtual void SetVampireFeed();
-    virtual void InitiateVampireFeedPackage();
-    virtual void InitiateCannibalPackage();
-    virtual void GetEyeHeading();
-    virtual void GetEyeAngles();
-    virtual void GetEyeVector();
-    virtual void SetRefraction();
-    virtual void GetAcrobatics();
-    virtual void Get3DUpdateFlag();
-    virtual void DropObject();
-    virtual void PickUpObject();
-    virtual void AttachArrow();
-    virtual void DetachArrow();
-    virtual void ReloadWeapon();
-    virtual void UseAmmo();
-    virtual void CalculateCachedOwnerIsInCombatantFaction();
-    virtual void GetCombatGroup();
-    virtual void SetCombatGroup();
-    virtual void CheckValidTarget();
-    virtual void InitiateDialogue();
-    virtual void EndDialogue();
-    virtual void SetUpTalkingActivatorActor();
-    virtual void InitiateFlee();
-    virtual void InitiateGetUpPackage();
-    virtual void PutCreatedPackage();
-    virtual void UpdateAlpha();
-    virtual void SetAlpha();
-    virtual void GetAlpha();
-    virtual void IsInCombat();
-    virtual void UpdateCombat();
-    virtual void StopCombat();
-
-    uint8_t unk008[0x2f8];
-    AIProcess* pCurrentProcess;   // 300
-    uint8_t unk308[0x20];
-    CombatController* pCombatController;   // 328
-};
 
 // src: RTTI (.?AVCalmEffect@@, an ActiveEffect); fields from this function
 struct CalmEffect {
@@ -801,7 +535,6 @@ extern "C" void FrenzyEffect_Start(FrenzyEffect* self)
 namespace ns_FrenzyEffect_Finish {
 class MagicTarget;
 class TESObjectREFR;
-class Actor;
 class CombatManager;
 class ProcessLists;
 
@@ -1112,13 +845,6 @@ public:
 };
 
 class CombatController;
-class Actor : public TESObjectREFR {
-public:
-    void RemoveFleeTarget(TESObjectREFR* apTarget);
-
-    uint8_t pad110[0x218];
-    CombatController* pCombatController;
-};
 
 class CombatManager {
 public:
@@ -1425,15 +1151,15 @@ extern const void* const BanishEffect_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* BanishEffect_ctor();
+    CombatInventoryItem* BanishEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ValueModifierEffect_ctor(CombatInventoryItem* item);
+void ValueModifierEffect_ctor(CombatInventoryItem* item, Actor*, MagicItem*, EffectItem*);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BanishEffect_ctor()
+CombatInventoryItem* CombatInventoryItem::BanishEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(this);
+    ValueModifierEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = BanishEffect_vftable;
     return this;
 }
@@ -1442,11 +1168,11 @@ CombatInventoryItem* CombatInventoryItem::BanishEffect_ctor()
 // @f4 0x140c88ab0  game/magic/TargetValueModifierEffect.h:137
 namespace ns_CalmEffect_ctor {
 extern const char CalmEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* CalmEffect_ctor(DispatchObject* self)
+DispatchObject* CalmEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = CalmEffect_vftable;
     return self;
 }
@@ -1455,11 +1181,11 @@ DispatchObject* CalmEffect_ctor(DispatchObject* self)
 // @f4 0x140c88ae0  game/magic/TargetValueModifierEffect.h:96
 namespace ns_DemoralizeEffect_ctor {
 extern const char DemoralizeEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* DemoralizeEffect_ctor(DispatchObject* self)
+DispatchObject* DemoralizeEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = DemoralizeEffect_vftable;
     return self;
 }
@@ -1468,11 +1194,11 @@ DispatchObject* DemoralizeEffect_ctor(DispatchObject* self)
 // @f4 0x140c88b30  game/magic/TargetValueModifierEffect.h:155
 namespace ns_FrenzyEffect_ctor {
 extern const char FrenzyEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* FrenzyEffect_ctor(DispatchObject* self)
+DispatchObject* FrenzyEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = FrenzyEffect_vftable;
     return self;
 }
@@ -1481,11 +1207,11 @@ DispatchObject* FrenzyEffect_ctor(DispatchObject* self)
 // @f4 0x140c88b60  game/magic/TargetValueModifierEffect.h:81
 namespace ns_RallyEffect_ctor {
 extern const char RallyEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* RallyEffect_ctor(DispatchObject* self)
+DispatchObject* RallyEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = RallyEffect_vftable;
     return self;
 }
@@ -1494,11 +1220,11 @@ DispatchObject* RallyEffect_ctor(DispatchObject* self)
 // @f4 0x140c88b90  game/magic/TargetValueModifierEffect.h:59
 namespace ns_TargetValueModifierEffect_ctor {
 extern const char TargetValueModifierEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* TargetValueModifierEffect_ctor(DispatchObject* self)
+DispatchObject* TargetValueModifierEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = TargetValueModifierEffect_vftable;
     return self;
 }
@@ -1507,11 +1233,11 @@ DispatchObject* TargetValueModifierEffect_ctor(DispatchObject* self)
 // @f4 0x140c88bc0  game/magic/TargetValueModifierEffect.h:109
 namespace ns_TurnUndeadEffect_ctor {
 extern const char TurnUndeadEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* TurnUndeadEffect_ctor(DispatchObject* self)
+DispatchObject* TurnUndeadEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = TurnUndeadEffect_vftable;
     return self;
 }
@@ -2028,7 +1754,7 @@ void init_bhkConvert_vHk2BSScaleSC_TargetValueModifierEffect()
 // @f4 0x142bd6330
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2043,7 +1769,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd6390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TargetValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TargetValueModifierEffect()
 {
@@ -2052,7 +1778,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TargetValue
 
 // @f4 0x142bd63a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TargetValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TargetValueModifierEffect()
 {
@@ -2061,7 +1787,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TargetValueM
 
 // @f4 0x142bd63b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TargetValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TargetValueModifierEffect()
 {
@@ -2070,7 +1796,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TargetValueModifi
 
 // @f4 0x142bd63c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TargetValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TargetValueModifierEffect()
 {

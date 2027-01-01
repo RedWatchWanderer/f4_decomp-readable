@@ -813,7 +813,7 @@ OwnedRef** NiPointer_BSFaceGenModel_operator_assign_BSFaceGenModelMap(OwnedRef**
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -831,7 +831,7 @@ OwnedRef** NiPointer_BSFaceGenModelMap_Entry_operator_assign(OwnedRef** destinat
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -852,7 +852,7 @@ struct BSTScatterTableEntry
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1(int);
+    virtual void* DeleteThis(int);
     int m_uiRefCount; // +0x8
 };
 
@@ -871,7 +871,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFaceGenModelMap(BSTScatterTabl
         NiRefObject* value = apArg1->Value;
         if (_InterlockedDecrement((long*)&apArg1->Value->m_uiRefCount) == 0)
         {
-            value->vf1(apArg2);
+            value->DeleteThis(apArg2);
         }
     }
     BSFixedString_dtor(apArg1);
@@ -1143,10 +1143,10 @@ uint32_t BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t value, uint32_t seed
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(BSTScatterTableBase* obj, void* table, uint32_t hash, void* key, void** value);
 }
 
-void BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap(BSTScatterTableBase* self, BSFixedString* aKey, void** aValue) {
+bool BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap(BSTScatterTableBase* self, BSFixedString* aKey, void** aValue) {
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
-    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(self, self->pTable, hash, aKey, aValue);
+    return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_BSFaceGenModelMap(self, self->pTable, hash, aKey, aValue);
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFaceGenModelMap
 

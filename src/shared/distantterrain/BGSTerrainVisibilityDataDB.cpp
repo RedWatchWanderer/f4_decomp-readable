@@ -26,6 +26,8 @@
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "types/BSSafeSleep.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x1407cbca0  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:92
 namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Destroy {
 extern int MemoryManager_Instance_uiinitFence;
@@ -288,7 +290,7 @@ struct REntryCache {
     uint32_t uiGrowThreshold;
     uint32_t uiTotalAllocated;
 
-    void LockRead(uint32_t& spins) {
+    void AcquireReadCtrl(uint32_t& spins) {
         int32_t cur = lock & 0x7FFFFFFF;
         VolInt expected(cur);
         VolInt desired(cur + 1);
@@ -359,7 +361,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
     struct { uint32_t n; } uiSpins = { 0 };
 
     do {
-        LockRead(uiSpins.n);
+        AcquireReadCtrl(uiSpins.n);
         Entry** ppresult = BSResource_REntryCache_Search_BGSTerrainVisibilityData(this, arID, &BSResource_REntryCache_deadbeef_BGSTerrainVisibilityData);
         if (ppresult) {
             Entry* pFound = *ppresult;
@@ -1243,7 +1245,7 @@ void* BSTObjectArena_ctor_BGSTerrainVisibilityData(void* apArg1)
 
 // @f4 0x1407cd000  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BGSTerrainVisibilityData {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -1253,9 +1255,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BGSTerrainVisibilityData(void* apArg1)
+void* BSResource_Entry_ctor_BGSTerrainVisibilityData(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -1373,11 +1375,12 @@ BSResource_EntryDBBase* BSResource_EntryDBBase::BSResource_EntryDBBase_ctor_BGST
 }   // namespace ns_BSResource_EntryDBBase_ctor_BGSTerrainVisibilityDataDB
 
 // @f4 0x1407cd1b0
+// src: PDB 1.10.155 name BSTLocklessQueue::ObjMultiProdCons::ObjMultiProdCons.
 // The callee initializes the object in place; this wrapper forwards it and returns the same object.
 void BSTLocklessQueue_ObjQueueBase_ctor_BGSTerrainVisibilityData(void* self);
 
-// src: reasoned name — forwards initialization to the callee and returns the same object.
-void* InitAndReturnSelf(void* self) {
+// description (ours): — forwards initialization to the callee and returns the same object.
+void* BSTLocklessQueue_ObjMultiProdCons_StreamRequest_ctor(void* self) {
     BSTLocklessQueue_ObjQueueBase_ctor_BGSTerrainVisibilityData(self);
     return self;
 }
@@ -2151,7 +2154,7 @@ extern "C" {
 struct Lock {
     VolInt lock;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = lock.v & 0x7FFFFFFF;
         long prev = Cas(&lock.v, cur + 1, cur);
@@ -2177,7 +2180,7 @@ struct Lock {
 };
 
 void Lock::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfExistImpl_BGSTerrainVisibilityData(this, arg);
     _InterlockedDecrement(&lock.v);
 }
@@ -2735,13 +2738,13 @@ BSResource_Entry* BSResource_REntryCache_Create_BGSTerrainVisibilityData(void* o
 }   // namespace ns_BSResource_REntryCache_Create_BGSTerrainVisibilityData
 
 // @f4 0x1407ce6c0  bsresource/BSResourceEntryDB.h:1624
+// src: PDB 1.10.155 name BSResource::EntryDB::Demand.
 extern "C" void* BSResource_ID_ctor_char_BSResourceID(void* p0);
 extern "C" void* BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(void* a0, void* a1, void* a2, void* a3, unsigned char a4, void* a5);
 
-// src: reasoned name
 // Forwards to the sub-object at offset 0x100, after a helper call
 // resolves an extra operand; byte and stack arguments pass through.
-void* forward_to_member(void* a0, void* a1, void* a2, unsigned char a3, void* a4)
+void* BSResource_EntryDB_DBTraits_Demand(void* a0, void* a1, void* a2, unsigned char a3, void* a4)
 {
     void* resolved[2];
     return BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData(static_cast<char*>(a0) + 0x100, a1,

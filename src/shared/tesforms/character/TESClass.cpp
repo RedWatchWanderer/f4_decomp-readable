@@ -1051,8 +1051,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESClass {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESClass;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESClass(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESClass);
+void init_BSResource_StreamerTraits_MaxKeyValue_TESClass(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESClass);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESClass
 
@@ -1084,7 +1084,7 @@ void init_sClassFactory()
 
 // @f4 0x142b6e210
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESClass {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_TESClass()
 {

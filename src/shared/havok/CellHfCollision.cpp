@@ -1,4 +1,5 @@
 // Functions of shared/havok/CellHfCollision in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include <xmmintrin.h>
@@ -32,6 +33,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "enums/BSContainer.h"
 #include "types/hkRefCountedProperties.h"
+#include "BSTArray.inl"
 
 // @f4 0x14005b720  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:889
 namespace ns_hkMath_clamp_int_int_int_CellHfCollision {
@@ -971,7 +973,7 @@ public:
     virtual void unknown160();
     virtual void unknown168();
     virtual void unknown170();
-    virtual void unknown178();
+    virtual void RemoveFromWorld();
 };
 
 class BSTArray_ForEach_lambda_c751aa84Target;
@@ -991,7 +993,7 @@ uint32_t BSTArray_ForEach_lambda_c751aa84(ObjectArray* object)
     for (; current != end; ++current)
     {
         Element* element = *current;
-        element->unknown178();
+        element->RemoveFromWorld();
     }
     return BSContainer::Continue;
 }
@@ -2737,7 +2739,7 @@ void Cls::hknpPhysicsSystemData_operator_delete(uint64_t nbytes)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -2758,7 +2760,7 @@ RefCell42a* NiPointer_NiCollisionObject_operator_assign(RefCell42a* self, RefCou
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -2811,7 +2813,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hkReferencedObject const >::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)
@@ -3073,151 +3075,16 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpPhysicsSystemData_scalar_deleting_dtor
 
 // @f4 0x14005f300  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_bhkNPCollisionObject(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+template unsigned int BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14005f340  bscore/BSTArray.inl:731
-namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_AddUninitialized {
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* self, void* functor, unsigned int n, unsigned int elem);
-extern "C" char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-
-struct Functor
-{
-    void* m_vtable;
-    void* m_owner;
-};
-
-class BSTArray
-{
-public:
-    unsigned int AddUninitialized();
-    char m_pad[8];
-    unsigned int iAllocSize;
-};
-
-// src: PC_PDB_2019 0x14005f340
-unsigned int BSTArray::AddUninitialized()
-{
-    unsigned int n = iAllocSize;
-    void* vt = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    Functor f;
-    f.m_vtable = vt;
-    f.m_owner = this;
-    return BSTArrayBase_AddUninitialized((char*)this + 0x10, &f, n, 8);
-}
-}   // namespace ns_BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<hkRefPtr<hknpShape const>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14005f380  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear {
-struct BSTArray_NiPointer_bhkNPCollisionObject;
-struct Object2;
-struct NiRefObject;
-
-struct BSTArray_NiPointer_bhkNPCollisionObject
-{
-    void* pBuffer; // +0x0
-    uint8_t pad8[0x8];
-    int iSize; // +0x10
-};
-
-struct Object2
-{
-    NiRefObject* m0; // +0x0
-};
-
-struct NiRefObject
-{
-    virtual void vf0();
-    virtual void DeleteThis();
-    int m_uiRefCount; // +0x8
-};
-
-
-void BSTArrayHeapAllocator_Deallocate(BSTArray_NiPointer_bhkNPCollisionObject*);
-
-void BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear(BSTArray_NiPointer_bhkNPCollisionObject* apArg1, unsigned char abFreeMemory)
-{
-    Object2* value7 = (Object2*)apArg1->pBuffer;
-    if (apArg1->pBuffer != 0)
-    {
-        Object2* value6 = (Object2*)apArg1->pBuffer;
-        if (apArg1->iSize != 0)
-        {
-            void* value = apArg1->pBuffer;
-            int value2 = apArg1->iSize;
-            Object2* cur = (Object2*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
-            do
-            {
-                if (cur->m0 != 0)
-                {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
-                    if (count0 == 0)
-                    {
-                        value5->DeleteThis();
-                    }
-                }
-                cur = (Object2*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
-            } while ((cur2) != 0);
-            value6 = cur;
-        }
-        if (abFreeMemory != 0)
-        {
-            BSTArrayHeapAllocator_Deallocate(apArg1);
-        }
-        apArg1->iSize = 0;
-        value7 = value6;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14005f400  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_CellHfCollision {
-// src: PC_PDB_2019 0x14005f400
-
-
-// The engine's dynamic array: the heap block first, then the element count.
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-private:
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
-
-template <class T, class Allocator>
-void BSTArray<T, Allocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
-{
-    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
-
-    if (aiCount == 0)
-        return;
-
-    size_t remaining = aiCount;
-    do
-    {
-        ploc->~T();
-        ++ploc;
-    } while (--remaining);
-}
-
-template class BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>;
-}   // namespace ns_BSTArray_DestructItems_CellHfCollision
+template void BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14005f450  gamebryo/corelibs/nimain/NiQuaternion.inl:184
 namespace ns_NiQuaternion_FromAngleAxisX {
@@ -3438,56 +3305,11 @@ void hkArrayBase<hknpMinMaxQuadTree::MinMaxLevel>::_clearAndDeallocate(hkMemoryA
 
 // @f4 0x14005f8e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpMotionCinfo_clearAndDeallocate {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-class hkMemoryAllocator
-{
-public:
-    virtual void unknown000();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* buffer, int32_t numBytes);
+struct hknpMotionCinfo {
+    uint64_t f[14];   // size 0x70
 };
-
-struct hknpMotionCinfo
-{
-    uint8_t unknown000[0x70];
-};
-
-class hkArrayBase
-{
-public:
-    enum
-    {
-        kCapacityMask = 0x3FFFFFFF,
-        kDontDeallocate = (int32_t)0x80000000
-    };
-
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    hknpMotionCinfo* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    int32_t capacity = m_capacityAndFlags;
-    m_size = 0;
-    if (capacity >= 0)
-    {
-        alloc.bufFree(m_data, (capacity & kCapacityMask) * sizeof(hknpMotionCinfo));
-        m_data = 0;
-        m_capacityAndFlags = kDontDeallocate;
-    }
-    else
-    {
-        m_data = 0;
-        m_capacityAndFlags = kDontDeallocate;
-    }
-}
 }   // namespace ns_hkArrayBase_hknpMotionCinfo_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hknpMotionCinfo_clearAndDeallocate::hknpMotionCinfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14005f940  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_clearAndDeallocate_CellHfCollision {
@@ -3611,69 +3433,15 @@ template class hkArrayBase<hknpConstraintCinfo>;
 }   // namespace ns_hkArrayBase_hknpConstraintCinfo_clearAndDeallocate
 
 // @f4 0x14005fae0  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hknpMaterial_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005fae0
-
-
-template <typename T>
-class hkArrayBase;
-
-template <>
-class hkArrayBase<hknpMaterial>
-{
-public:
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-    hknpMaterial* m_data;       // 0x00
-    int m_size;                 // 0x08
-    int m_capacityAndFlags;     // 0x0C
-};
-
-void hkArrayBase<hknpMaterial>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    hknpMaterial* data = m_data;
-    int i = m_size;
-    while (--i >= 0)
-    {
-        data[i].~hknpMaterial();
-    }
-    m_size = 0;
-    if (m_capacityAndFlags >= 0)
-    {
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(hknpMaterial));
-    }
-    m_data = 0;
-    m_capacityAndFlags = (int)0x80000000;
-}
-}   // namespace ns_hkArrayBase_hknpMaterial_clearAndDeallocate
+template void hkArrayBase<hknpMaterial>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14005fb70  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpMotionProperties_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x14005fb70)
-
-
-struct Elem {
+struct hknpMotionProperties {
     uint64_t f[8];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hknpMotionProperties_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hknpMotionProperties_clearAndDeallocate::hknpMotionProperties>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14005fbd0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hknpMaterial_expandOne {
@@ -3992,99 +3760,10 @@ void hkArrayBase<hknpConstraintCinfo>::clear() {
 }   // namespace ns_hkArrayBase_hknpConstraintCinfo_clear
 
 // @f4 0x1400600d0  Havok/common/base/container/array/hkarray.inl:90
-namespace ns_hkArrayBase_hknpMaterial_clear {
-
-namespace hkArrayUtil
-{
-    template<typename T>
-    inline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    // src: PC_PDB_2019 0x1400600d0
-    void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
 template void hkArrayBase<hknpMaterial>::clear();
-}   // namespace ns_hkArrayBase_hknpMaterial_clear
 
 // @f4 0x140060140  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x140060140
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-	void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x140060140
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 2);
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-// src: PC_PDB_2019 0x140060140
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 2);
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
 template void hkArray<unsigned short, hkContainerHeapAllocator>::clearAndDeallocate();
-}   // namespace ns_hkArray_unsigned_short_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x1400601a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_unsigned_int_hkContainerHeapAllocator_clearAndDeallocate {
@@ -4231,86 +3910,7 @@ void hkArray_hknpMotionCinfo_hkContainerHeapAllocator_clearAndDeallocate(hkArray
 }   // namespace ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x140060400  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_clearAndDeallocate_CellHfCollision {
-// Havok array of reference-counted pointers: releases every element, newest first, then frees the
-// buffer unless the array does not own it.
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-// The container heap allocator's shared instance.
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-
-
-namespace hkArrayUtil
-{
-// Destroys n elements, last first.
-template <class T>
-__forceinline void destruct(T* ptr, int numElements)
-{
-    for (int i = numElements - 1; i >= 0; --i)
-        ptr[i].~T();
-}
-}
-
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    ~hkArray();
-
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void clearAndDeallocate();
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class T, class Allocator>
-__forceinline void hkArray<T, Allocator>::clearAndDeallocate()
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-
-// src: PC_PDB_2019 0x140060400
-template <>
-void hkArray<hkRefPtr<const hkReferencedObject>, hkContainerHeapAllocator>::clearAndDeallocate()
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        hkContainerHeapAllocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(hkRefPtr<const hkReferencedObject>));
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-}   // namespace ns_hkArray_clearAndDeallocate_CellHfCollision
+template void hkArray<hkRefPtr<hkReferencedObject const >, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1400604d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_clearAndDeallocate {
@@ -4426,57 +4026,15 @@ template void hkArray<hknpConstraintCinfo, hkContainerHeapAllocator>::clearAndDe
 
 // @f4 0x1400605a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x1400605a0
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-struct Elem
+struct hknpMaterial
 {
 	hkStringPtr m_str;
 	char m_pad[0x48];
 
-	~Elem() {}
+	~hknpMaterial() {}
 };
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x1400605a0
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template void hkArray<Elem, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<ns_hkArray_hknpMaterial_hkContainerHeapAllocator_clearAndDeallocate::hknpMaterial, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x140060630  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpMotionProperties_hkContainerHeapAllocator_clearAndDeallocate {
@@ -4623,10 +4181,6 @@ hkHandle_unsigned_int_2147483647_hknpMotionIdBaseDiscriminant* hkHandle_unsigned
 
 // @f4 0x140060b60  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_pushBack {
-// hkArray<hkRefPtr<hkReferencedObject const>, hkContainerHeapAllocator>::pushBack
-// src: PDB 1.10.155 0x140060b60
-
-
 class hkReferencedObject : public hkBaseObject
 {
 public:
@@ -4635,7 +4189,6 @@ public:
     mutable int16_t m_referenceCount;   // +0x08
     uint16_t m_memSizeAndFlags;         // +0x0a
 };
-
 inline void hkReferencedObject::addReference() const
 {
     if (m_memSizeAndFlags == 0)
@@ -4653,44 +4206,8 @@ inline void hkReferencedObject::addReference() const
                static_cast<long>(newValue),
                static_cast<long>(oldValue))) != oldValue);
 }
-
-
-class hkMemoryAllocator;
-
-
-struct hkArrayUtil
-{
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int sizeElem);
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-template <class T, class Allocator>
-class hkArray
-{
-public:
-    void pushBack(const T& value);
-
-    T* m_data;                 // +0x00
-    int m_size;                // +0x08
-    int m_capacityAndFlags;    // +0x0c
-};
-
-typedef hkArray<hkRefPtr<const hkReferencedObject>, hkContainerHeapAllocator> hkRefPtrArray;
-
-template <>
-void hkRefPtrArray::pushBack(const hkRefPtr<const hkReferencedObject>& e)
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkRefPtr<const hkReferencedObject>));
-
-    hkRefPtr<const hkReferencedObject>* slot = &m_data[m_size];
-    if (slot)
-        new (slot) hkRefPtr<const hkReferencedObject>(e);
-
-    ++m_size;
-}
 }   // namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_pushBack
+template void hkArray<hkRefPtr<ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_pushBack::hkReferencedObject const >, hkContainerHeapAllocator>::pushBack(const hkRefPtr<ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_pushBack::hkReferencedObject const >&);
 
 // @f4 0x140060bf0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_pushBack {
@@ -4842,7 +4359,7 @@ extern "C" float vBS2HkScaleSC_CellHfCollision;
 extern "C" float vBS2HkScaleSC_m128_f32_1_CellHfCollision;
 extern "C" float vBS2HkScaleSC_m128_f32_2_CellHfCollision;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_CellHfCollision()
 {
     float v = fBS2HkScaleSC_CellHfCollision;
@@ -4859,7 +4376,7 @@ extern "C" float vHk2BSScaleSC_CellHfCollision;
 extern "C" float vHk2BSScaleSC_m128_f32_1_CellHfCollision;
 extern "C" float vHk2BSScaleSC_m128_f32_2_CellHfCollision;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_CellHfCollision()
 {
     float v = fHk2BSScaleSC_CellHfCollision;

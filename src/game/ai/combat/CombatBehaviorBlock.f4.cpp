@@ -24,6 +24,7 @@
 #include "shared/CombatBehaviorContextBase.h"
 #include "types/CombatAnimation.h"
 #include "NiPointer.h"
+#include "Actor.h"
 
 // @f4 0x1410f1860  game/ai/combat/CombatBehaviorBlock.cpp:82
 namespace ns_CombatBehaviorContextBlock_Enter {
@@ -1708,7 +1709,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -1731,8 +1732,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
 
         template <class T>
         T* Get() const;
@@ -1856,40 +1857,8 @@ template <class T, class Handle> class BSPointerHandle : public Handle
 };
 
 // Only what this function needs: an Actor is a reference.
-class Actor : public TESObjectREFR
-{
-};
 
 class HandleManager;
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pOld = m_pObject;
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 struct HandleEntry
 {
@@ -1965,8 +1934,8 @@ public:
 class CombatController
 {
 public:
-    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker.m_pObject, hAttacker); }
-    CombatHandlePtrProxy<Actor> GetTarget() const { return CombatHandlePtrProxy<Actor>(spCachedTarget.m_pObject, hTarget); }
+    CombatHandlePtrProxy<Actor> GetAttacker() const { return CombatHandlePtrProxy<Actor>(spCachedAttacker, hAttacker); }
+    CombatHandlePtrProxy<Actor> GetTarget() const { return CombatHandlePtrProxy<Actor>(spCachedTarget, hTarget); }
 
     unsigned char pad_0000[0x68];
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hAttacker;  // 0x68
@@ -2111,11 +2080,6 @@ void CombatBehaviorBlock::Update()
 
 // @f4 0x1410f2ae0  game/ai/combat/CombatBehaviorBlock.cpp:386
 namespace ns_CombatBehaviorBlock_Exit {
-class Actor : public TESObjectREFR
-{
-public:
-
-};
 
 template <class T>
 class NiPointer
@@ -2667,7 +2631,7 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;  // name inferred
+    char* pBuffer;  // src: PDB 1.10.155 (name)
     unsigned uiBufferSize;  // name inferred from buffer growth
     unsigned uiSize;  // name inferred from stack allocation
 };
@@ -2698,8 +2662,8 @@ public:
             return reinterpret_cast<T*>(pThread->Stack.pBuffer + pThread->StackFrameArray[uiStackIndex].second);
         }
 
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
     };
     enum STATUS : int;
     enum STATE : int;
@@ -2722,7 +2686,7 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-// src: reasoned name (the flag the bash behavior checks before it starts an attack); the rest of the layout is unknown
+// src: PDB 1.10.155 (name) (the flag the bash behavior checks before it starts an attack); the rest of the layout is unknown
 class CombatState
 {
 public:
@@ -3134,9 +3098,9 @@ public:
 class CombatBehaviorStack
 {
 public:
-    char* pBuffer;        // name inferred
-    unsigned uiBufferSize;  // name inferred
-    unsigned uiSize;      // name inferred
+    char* pBuffer;        // src: PDB 1.10.155 (name)
+    unsigned uiBufferSize;  // src: PDB 1.10.155 (name)
+    unsigned uiSize;      // src: PDB 1.10.155 (name)
 };
 
 template <class T, class U>
@@ -3157,8 +3121,8 @@ class CombatBehaviorThread
 public:
     struct ObjectPtr
     {
-        CombatBehaviorThread* pThread;  // name inferred
-        unsigned int uiStackIndex;   // name inferred
+        CombatBehaviorThread* pThread;  // src: PDB 1.10.155 (name)
+        unsigned int uiStackIndex;   // src: PDB 1.10.155 (name)
     };
     enum STATUS : int;
     enum STATE : int;

@@ -1,4 +1,5 @@
 // Functions of bsanimation/BSAnimationGraphManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
@@ -12,15 +13,7 @@
 
 // @f4 0x141608880  bsanimation/BSAnimationGraphManager.cpp:160
 namespace ns_BSAnimationGraphManager_SetActiveGraph {
-class BSFixedString;
 extern void BSFixedString_dtor(BSFixedString* self) throw();
-
-class BSFixedString {
-public:
-    ~BSFixedString() { BSFixedString_dtor(this); }
-private:
-    const char* pData;
-};
 
 template <class First, class Second>
 struct BSTTuple {

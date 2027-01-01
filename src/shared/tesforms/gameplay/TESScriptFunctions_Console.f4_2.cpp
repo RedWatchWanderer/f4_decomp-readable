@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions_Console in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
@@ -9,6 +10,7 @@
 #include "ScriptLocals.h"
 #include "types/ScrapHeap.h"
 #include "types/UIMessage.h"
+#include "BSFixedString.h"
 
 // @f4 0x140528520  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:15326
 namespace ns_Script_CallPapyrusFunction {
@@ -38,15 +40,6 @@ void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* apString);
-
-    const char* pData;
-};
 
 // A BSScrapArray<BSFixedString>.  src: PC_PDB_2019 BSScrapArray
 class Unknown_StringArray {
@@ -287,15 +280,6 @@ void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* apString);
-
-    const char* pData;
-};
 
 // A BSScrapArray<BSFixedString>.  src: PC_PDB_2019 BSScrapArray
 class Unknown_StringArray {
@@ -548,15 +532,6 @@ void BSTArrayBase_ctor(BSTArrayBase* base) throw();
 void BSTArrayBase_dtor(BSTArrayBase* base) throw();
 bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
 
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString members)
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    BSFixedString& operator=(const char* apString);
-
-    const char* pData;
-};
 
 // A BSScrapArray<BSFixedString>.  src: PC_PDB_2019 BSScrapArray
 class Unknown_StringArray {

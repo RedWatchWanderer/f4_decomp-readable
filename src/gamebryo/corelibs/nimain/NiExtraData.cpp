@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/NiExtraData in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -22,6 +23,7 @@
 #include "types/BSFadeNode.h"
 #include "types/BSDynamicTriShape.h"
 #include "types/BSGeometry.h"
+#include "BSTArray.inl"
 
 // @f4 0x141b963c0  gamebryo/corelibs/nimain/NiExtraData.cpp:311
 namespace ns_NiExtraData_CopyMembers {
@@ -33,7 +35,7 @@ extern "C" void NiObject_CopyMembers(void* key, void* value, void* container);
 extern "C" void* BSFixedString_operator_assign(void* dest, const void* source);
 
 
-// An entry with a reference-counted pointer at +0x10.  src: reasoned name
+// An entry with a reference-counted pointer at +0x10.  src: PDB 1.10.155 (name)
 struct NiExtraData
 {
     uint8_t unknown000[0x10];   // 0x00
@@ -41,7 +43,7 @@ struct NiExtraData
     void CopyMembers(NiExtraData* dest, void* container);
 };
 
-// Copies this entry's pointer into another entry.  src: reasoned name
+// Copies this entry's pointer into another entry.  src: PDB 1.10.155 (name)
 void NiExtraData::CopyMembers(NiExtraData* pDest, void* kCloning)
 {
     NiObject_CopyMembers(this, pDest, kCloning);
@@ -506,7 +508,7 @@ public:
     virtual void unknown0e8();
     virtual void unknown0f0();
     virtual void unknown0f8();
-    virtual void unknown100(Argument* source);
+    virtual void ProcessClone(Argument* source);
 };
 
 void ElementArray::NiExtraDataContainer_ProcessClone(Argument* source)
@@ -517,7 +519,7 @@ void ElementArray::NiExtraDataContainer_ProcessClone(Argument* source)
     {
         Element* element = *begin;
         if (element != 0)
-            element->unknown100(source);
+            element->ProcessClone(source);
     }
 }
 
@@ -773,43 +775,10 @@ extern "C" NiExtraData* NiExtraData_scalar_deleting_dtor(NiExtraData* self, uint
 }   // namespace ns_NiExtraData_scalar_deleting_dtor
 
 // @f4 0x141b97130  bscore/BSTArray.inl:584
-namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add {
-
-
-
-// BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>
-struct NiExtraDataNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const NiPointer<NiExtraData>& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item (one more reference) at the end; returns its index, or -1 when the block could not grow.
-uint32_t NiExtraDataNiPtrArray::Add(const NiPointer<NiExtraData>& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(NiPointer<NiExtraData>));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<NiPointer<NiExtraData>*>(data)[iindex]) NiPointer<NiExtraData>(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>::Add(const NiPointer<NiExtraData>&);
 
 // @f4 0x141b971a0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_MoveItems {
-struct NiPointerNiExtraData;  // NiPointer<NiExtraData>
-
-// BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>
-struct NiPointerNiExtraDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void NiPointerNiExtraDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(NiPointer<NiExtraData>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141b971e0  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast {
@@ -848,23 +817,7 @@ void PointerArray_141b971e0::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocato
 }   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x141b97280  bscore/BSTArray.inl:451
-namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142aee9d0  gamebryo/corelibs/nimain/NiExtraData.cpp:21
 struct TypeRegistration;

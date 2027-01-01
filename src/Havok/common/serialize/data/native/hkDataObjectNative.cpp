@@ -32,6 +32,8 @@
 #include "types/hkDataClassNative.h"
 #include "types/hkVtableClassRegistry.h"
 
+class Dummy;
+
 // @f4 0x1417d8c20  Havok/common/serialize/data/native/hkDataObjectNative.cpp:959
 namespace ns_hkDataWorldNative_getContents {
 struct Object;
@@ -309,7 +311,7 @@ struct AllocatorVtable {
     void (*unk08)();
     void (*getClassType)();
     void (*deleteThisReferencedObject)();
-    void (*unk20)(void* self, void* data, uint32_t sizeBytes);
+    void (*bufFree)(void* self, void* data, uint32_t sizeBytes);
 };
 
 struct AllocatorObject {
@@ -351,7 +353,7 @@ void hkDataWorldNative_findAllClasses(hkDataWorldNative* object, hkArray_hkDataC
     if (capacity >= 0) {
         AllocatorVtable* vtable = hkContainerHeapAllocator_s_alloc.vtable;
         int numBytes = (capacity & 0x3fffffff) * 8;
-        vtable->unk20(&hkContainerHeapAllocator_s_alloc, classes.m_data, numBytes);
+        vtable->bufFree(&hkContainerHeapAllocator_s_alloc, classes.m_data, numBytes);
     }
 }
 }   // namespace ns_hkDataWorldNative_findAllClasses
@@ -1077,7 +1079,7 @@ void hkDataWorldNative_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1417d9750  Havok/common/base/types/hkrefptr.inl:109
@@ -1313,7 +1315,7 @@ struct hkClassNameRegistry
     virtual void getClassType();
     virtual void deleteThisReferencedObject();
     virtual void getName();
-    virtual void* byName(void* name);
+    virtual void* getClassByName(void* name);
 };
 
 struct hkClassMember
@@ -1415,7 +1417,7 @@ void hkDataClassNative_fillMemberInfo_hkDataClassImpl(void* clsIn, hkDataWorldNa
             {
                 void* typed = hkClass_getName(object);
                 if (hkString_strCmp(typed, "hkpMaxSizeMotion") == 0)
-                    target = world->m_reg->byName((void*)"hkpMotion");
+                    target = world->m_reg->getClassByName((void*)"hkpMotion");
             }
         }
 
@@ -1463,51 +1465,7 @@ void hkDataClassNative_getAllMemberHandles(const hkDataClassNative* container, h
 }   // namespace ns_hkDataClassNative_getAllMemberHandles
 
 // @f4 0x1417d9cb0  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_hkDataClassImpl_pushBack {
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-class hkDataClassImpl;
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // src: PC_PDB_2019 0x1417d9cb0
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<hkDataClassImpl*>::_pushBack(hkMemoryAllocator& alloc, hkDataClassImpl* const& t);
-}   // namespace ns_hkArrayBase_hkDataClassImpl_pushBack
+template void hkArrayBase<hkDataClassImpl*>::_pushBack(hkMemoryAllocator&, hkDataClassImpl* const&);
 
 // @f4 0x1417d9d00  Havok/common/serialize/data/native/hkDataObjectNative.cpp:377
 namespace ns_hkDataArrayNative_setAll_hkClassMember {
@@ -3218,11 +3176,11 @@ uint8_t * hkDataClassNative_isSuperClass(int64_t *argument1,uint8_t *argument2,i
 }   // namespace ns_hkDataClassNative_isSuperClass
 
 // @f4 0x1417dafe0  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_hkDataClassNative_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_hkDataClassNative_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 
@@ -3255,11 +3213,11 @@ unsigned int hkDataObjectNative::isValid(int it) const
 }
 
 // @f4 0x1417db020  Havok/common/base/reflection/hkClassMemberAccessor.h:218
-void hkClassMemberAccessor_ctor_hkVariant(void*, void*);
+void hkClassMemberAccessor_ctor_hkVariant(void*, void*, const char*);
 
-void* hkClassAccessor_member_char(void* apArg1, void* apArg2)
+void* hkClassAccessor_member_char(void* apArg1, void* apArg2, const char* memberName)
 {
-    hkClassMemberAccessor_ctor_hkVariant(apArg2, apArg1);
+    hkClassMemberAccessor_ctor_hkVariant(apArg2, apArg1, memberName);
     return apArg2;
 }
 
@@ -3273,68 +3231,7 @@ uint64_t hkClassAccessor_member_hkClassMember(uint64_t *self,uint64_t mem)
 }
 
 // @f4 0x1417db060  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_pushBack {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerTempAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_hkDataClassImpl_hkContainerTempAllocator_pushBack
+template void hkArray<hkDataClassImpl*, hkContainerTempAllocator>::pushBack(hkDataClassImpl* const&);
 
 // @f4 0x1417db0c0  Havok/common/serialize/data/native/hkDataObjectNative.cpp:227
 namespace ns_hkDataArrayNative_reserve {
@@ -3623,7 +3520,7 @@ struct Vtable {
     void* unk08;
     void* unk10;
     void* unk18;
-    int (*unk20)(void* self, int count);
+    int (*setSize)(void* self, int count);
 };
 
 struct hkDataArrayNative {
@@ -3642,7 +3539,7 @@ void hkDataArrayNative_setAll_hkDataObjectNative(hkDataArrayNative* object, void
         return;
 
     Vtable* vtable = object->vtable;
-    vtable->unk20(object, n);
+    vtable->setSize(object, n);
 
     FormatInfo* info = (FormatInfo*)hkClassMember_getClassMemberTypeProperties(hkClassMember::TYPE_INT32);
     int size = info->elementSize * n;

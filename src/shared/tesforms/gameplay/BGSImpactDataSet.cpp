@@ -45,6 +45,8 @@
 #include "layout/BSTBTreePolicy_BGSImpactData.h"
 #include "layout/BSTBTreePolicy_BGSTextureSet.h"
 #include "layout/BSTScatterTableKernel_BGSMaterialType_BGSImpactData.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x1404ac700  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
@@ -609,7 +611,7 @@ public:
 
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // the data handler
 
-void SetDwordBitAt10Mask8(unsigned int* apFlags, bool abSet) throw();   // marks the form initialized
+void TESForm_SetInitialized(unsigned int* apFlags, bool abSet) throw();   // marks the form initialized
 
 // The impacts of a set by material type.
 class ImpactMap
@@ -652,7 +654,7 @@ void BGSImpactDataSet::InitItemImpl()
     TESDataHandler* pDataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     ImpactMaterialVisitor kVisitor = { &kImpacts };
     pDataHandler->kMaterialTypes.ForEach(kVisitor);
-    SetDwordBitAt10Mask8(reinterpret_cast<unsigned int*>(this), true);
+    TESForm_SetInitialized(reinterpret_cast<unsigned int*>(this), true);
 }
 }   // namespace ns_BGSImpactDataSet_InitItemImpl
 
@@ -1073,31 +1075,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 }   // namespace ns_TESDataHandler_ForEachFormOfType_ImpactDataSetUtilFunctor
 
 // @f4 0x1404ad6e0  bscore/BSTScatterTable.h:342
-bool BSTScatterTableKernel_GetAt_BGSImpactDataSet(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const unsigned long long* keyp, unsigned long long* outValue)
-{
-    BucketNode* hit = NULL;
-    if (table != NULL) {
-        unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & want);
-        BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
-        if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *keyp;
-            do {
-                if (nd->key == key) {
-                    hit = nd;
-                    break;
-                }
-                nd = nd->next;
-            } while (nd != NULL && nd != map->end);
-        }
-    }
-    bool found = (hit != NULL);
-    if (found) {
-        *outValue = hit->value;
-    }
-    return found;
-}
+template bool BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry*, unsigned int, const BGSMaterialType* const&, BGSImpactData*&) const;
 
 // @f4 0x1404ad750  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_BGSImpactData_PreviousValueInvokedDetect {
@@ -1529,121 +1507,11 @@ bool BSTBTreePolicy_InsertEntryAtRoot_BGSTextureSet(BSTBTreePolicy* pool, void* 
 
 // @f4 0x1404ae010  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_BGSImpactData {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-void BSTScatterTableBase_KillTable_BGSImpactData(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
-{
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
-    if (entries) {
-        unsigned char* entry = entries;
-        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
-            void*& next = *reinterpret_cast<void**>(entry + 16);
-            if (next) {
-                aFunctor(entry, entry + 8);
-                next = nullptr;
-            }
-        }
-        if (abFreeMemory) {
-            unsigned char* storage = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, storage, false);
-            counts.capacity = 0;
-            entries = nullptr;
-        }
-    } else {
-        counts.capacity = 0;
-    }
-    counts.freeCount = counts.capacity;
-    counts.freeOffset = counts.capacity;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSImpactData
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+template void BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableBase::KillTable(void (&)(const BGSMaterialType* const&, BGSImpactData* const&), bool);
 
 // @f4 0x1404ae0d0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor {
-struct BSTScatterTable;
-
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSImpactData(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTable {
-    uint32_t           flagsOrReserved;
-    uint32_t           capacity;
-    uint32_t           freeCount;
-    uint32_t           lastFreeIndex;
-    ScatterTableEntry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
-};
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
-    uint32_t           auiHashValue,
-    const uint64_t*    aKey,
-    const uint64_t*    aValue) {
-    bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            phead->Set(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterTableEntry* cur = phead;
-            do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
-                    result     = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSImpactData(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        freeEntry->Set(*aKey, *aValue, phead->next);
-                        phead->next = freeEntry;
-                    } else {
-                        while (pcoll->next != phead) {
-                            pcoll = pcoll->next;
-                        }
-                        memcpy_s(
-                            freeEntry,
-                            sizeof(ScatterTableEntry),
-                            phead,
-                            sizeof(ScatterTableEntry));
-                        pcoll->next = freeEntry;
-                        phead->Set(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableKernel::SetAt(BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry*, unsigned int, const BGSMaterialType* const&, BGSImpactData* const&, BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1404ae240  bscore/bstbtree.h:280
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_BGSImpactData_NoOpFunctor {
@@ -1666,22 +1534,7 @@ void BSTBTreePolicy_SetAtIfNotPresentImpl_BGSTextureSet_NoOpFunctor(void* first,
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_BGSTextureSet_NoOpFunctor
 
 // @f4 0x1404ae280  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSMaterialType_BGSImpactData_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_BGSImpactData(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSMaterialType_BGSImpactData_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_BGSImpactData(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSMaterialType_BGSImpactData_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableBase::SetAtImpl(const BGSMaterialType* const&, BGSImpactData* const&, BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1404ae310  bscore/bstbtree.h:1212
 namespace ns_BSTBTree_ctor_BGSImpactData {
@@ -2007,56 +1860,7 @@ void BSTBTreePolicy::BSTBTreePolicy_dtor_BGSTextureSet() {
 }   // namespace ns_BSTBTreePolicy_dtor_BGSTextureSet
 
 // @f4 0x1404ae9c0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BGSImpactData {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_BGSImpactData(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BGSImpactData(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_BGSImpactData(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BGSImpactData
+template BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1404aead0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSImpactDataSet_104_dtor {
@@ -2440,46 +2244,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSTextureSet(Output* output, BSTB
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BGSTextureSet
 
 // @f4 0x1404af230  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSImpactData {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-// BSTScatterTableEntry<BGSMaterialType*, BGSImpactData*>: one slot of the hash table.
-struct BGSMaterialTypeBGSImpactDataEntry {
-    void* key;
-    void* value;
-    BGSMaterialTypeBGSImpactDataEntry* next;
-};
-
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMaterialType*, BGSImpactData*>>
-struct BGSMaterialTypeBGSImpactDataEntryAllocator {
-    // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate_BGSImpactData(uint32_t count);
-};
-
-// Allocates the entry block for count entries.
-void* BGSMaterialTypeBGSImpactDataEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSImpactData(uint32_t auiCount)
-{
-    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(BGSMaterialTypeBGSImpactDataEntry), 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSImpactData
+template BSTScatterTableEntry<BGSMaterialType const*, BGSImpactData*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMaterialType const*, BGSImpactData*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1404af320  bscore/bstbtree.h:401
 namespace ns_BSTBTreePolicy_ClearImpl_BGSImpactData {
@@ -2525,20 +2290,11 @@ void BSTBTreePolicy_ClearImpl_BGSTextureSet(void* self, bool abFreeMemory)
 
 // @f4 0x1404af4a0  bscore/BSTScatterTable.h:1666
 class MemoryManager;
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BGSImpactData(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMaterialType const*, BGSImpactData*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSMaterialType const*, BGSImpactData*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1404af4e0  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_BGSImpactData {
@@ -2589,72 +2345,10 @@ void BSTBTreePolicy_DeleteNode_BGSTextureSet(layout::BSTBTreePolicy_BGSTextureSe
 }   // namespace ns_BSTBTreePolicy_DeleteNode_BGSTextureSet
 
 // @f4 0x1404af5e0  bscore/BSTScatterTable.h:301
-struct HashTable {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BGSImpactDataSet_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSImpactDataSet_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
-    TableEntry* presult = 0;
-    if (table) {
-        TableEntry* pentry = &table[hash & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = key;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
+template const BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry* BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry*, unsigned int, const BGSMaterialType* const&) const;
 
 // @f4 0x1404af640  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSImpactData {
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct BSTScatterTableBase
-{
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    HashEntry* pTerminator;
-    uint64_t unk18;
-    HashEntry* pTable;
-};
-
-bool BSTScatterTableBase_GetAtImpl_BGSImpactData(BSTScatterTableBase* map, const uint64_t* aKey, uint64_t* aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    HashEntry* found = nullptr;
-    if (map->pTable) {
-        HashEntry* entry = &map->pTable[hash & (map->uiSize - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != map->pTerminator);
-        }
-    }
-    bool result = found != nullptr;
-    if (result) {
-        *aValue = found->value;
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSImpactData
+template bool BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableBase::GetAtImpl(const BGSMaterialType* const&, BGSImpactData*&) const;
 
 // @f4 0x1404af6e0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSImpactDataSet_104_GetFormID {
@@ -2681,42 +2375,7 @@ void* ConcreteFormFactory_BGSImpactDataSet_104_GetFormName(ConcreteFormFactory_B
 }   // namespace ns_ConcreteFormFactory_BGSImpactDataSet_104_GetFormName
 
 // @f4 0x1404af700  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSImpactData {
-// BSTScatterTableEntry<BGSMaterialType*, BGSImpactData*>: one slot of the hash table.
-struct BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr {
-    void* Key;
-    void* Value;
-    BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr* pNext;
-};
-
-// BSTScatterTableKernel for keys BGSMaterialType* and values BGSImpactData*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr* BSTScatterTableKernel_GetNewEntry_BGSImpactData(BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BGSImpactData(BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr* apTable)
-{
-    BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSImpactData
+template BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry* BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry*);
 
 // @f4 0x1404af760  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_GetObjectCategory {
@@ -2762,113 +2421,25 @@ unsigned ConcreteObjectFormFactory<BGSImpactDataSet, 104, 45, 6>::GetObjectType(
 }   // namespace ns_ConcreteObjectFormFactory_BGSImpactDataSet_104_45_6_GetObjectType
 
 // @f4 0x1404af790  bscore/BSTScatterTable.h:171
-namespace ns_BSTScatterTableKernel_GetOccupied_BGSMaterialType {
-// addr: 0x140cd2190
-// src: reasoned name
-
-struct BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr {
-    char pad[0x10];
-    void* pNext;
-};
-
-BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr* BSTScatterTableKernel_GetOccupied_BGSMaterialType(BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr* apStart, BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr* apEnd)
-{
-    auto keepGoing = [](BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr* c, BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr* e) {
-        return c < e && c->pNext == nullptr;
-    };
-    while (keepGoing(apStart, apEnd))
-        apStart = (BSTScatterTableEntry_BGSMaterialType_ptr_BGSImpactData_ptr*)((char*)apStart + 0x18);
-    return apStart;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_BGSMaterialType
+template BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry* BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableKernel::GetOccupied(BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry*, const BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry*);
 
 // @f4 0x1404af7b0  bscore/bsthashmap.h:394
-namespace ns_BSTHashMapBase_GetValue_BGSMaterialType {
-struct StandInStruct {
-    uint64_t pCurr;
-    uint64_t pEnd;
-};
-
-void BSTHashMapBase_GetValue_BGSMaterialType(uint64_t* a, StandInStruct* aWhere, uint64_t* aValue)
-{
-    uint64_t* ptr = (uint64_t*)aWhere->pCurr;
-    if (ptr != 0)
-    {
-        *aValue = ptr[1];
-    }
-}
-}   // namespace ns_BSTHashMapBase_GetValue_BGSMaterialType
+template void BSTHashMap<BGSMaterialType const*, BGSImpactData*>::MapBase::GetValue(const BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableBase::ConstIterator&, BGSImpactData*&) const;
 
 // @f4 0x1404af7d0  bscore/BSTScatterTable.h:1369
-namespace ns_BSTScatterTableBase_GetValueImpl_BGSMaterialType {
-struct StandInStruct {
-    uint64_t pCurr;
-    uint64_t pEnd;
-};
-
-void BSTScatterTableBase_GetValueImpl_BGSMaterialType(uint64_t* a, StandInStruct* aWhere, uint64_t* aValue)
-{
-    uint64_t* ptr = (uint64_t*)aWhere->pCurr;
-    if (ptr != 0)
-    {
-        *aValue = ptr[1];
-    }
-}
-}   // namespace ns_BSTScatterTableBase_GetValueImpl_BGSMaterialType
+template void BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableBase::GetValueImpl(const BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableBase::ConstIterator&, BGSImpactData*&) const;
 
 // @f4 0x1404af7f0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSImpactDataSet(layout::BSTScatterTableKernel_BGSMaterialType_BGSImpactData* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = rcx->uiSize;
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+template BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry* BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableKernel::HashToEntry(BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry*, unsigned int);
 
 // @f4 0x1404af810  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSImpactDataSet_2(layout::BSTScatterTableKernel_BGSMaterialType_BGSImpactData* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = rcx->uiSize;
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+template const BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry* BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableKernel::HashToEntry(const BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry*, unsigned int) const;
 
 // @f4 0x1404af830  bscore/BSTScatterTable.h:213
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSImpactData(layout::BSTScatterTableKernel_BGSMaterialType_BGSImpactData* ring, unsigned int auiHashValue)
-{
-    return (ring->uiSize - 1) & auiHashValue;
-}
+template unsigned int BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x1404af840  bscore/BSTScatterTable.h:701
-struct ArrayObject
-{
-    int32_t unk0;
-    int32_t uiSize;
-};
-
-void BSTScatterTableKernel_InitializeTable_BGSImpactData(ArrayObject* obj, void** apTable)
-{
-    if (!apTable)
-        return;
-    if (obj->uiSize == 0)
-        return;
-
-    void** p = (void**)((uint8_t*)apTable + 0x10);
-    unsigned int uisize = obj->uiSize;
-    while (uisize--)
-    {
-        *p = nullptr;
-        p = (void**)((uint8_t*)p + 0x18);
-    }
-}
+template void BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableKernel::InitializeTable(BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry*);
 
 // @f4 0x1404af860  bscore/bstbtree.h:952
 namespace ns_BSTBTreePolicy_MoveToNode_BGSImpactData {
@@ -2982,19 +2553,13 @@ void* BSTBTreePolicy_NewNode_BGSTextureSet(layout::BSTBTreePolicy_BGSTextureSet*
 }   // namespace ns_BSTBTreePolicy_NewNode_BGSTextureSet
 
 // @f4 0x1404afa00  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSImpactData {
-void BSTScatterTableKernel_NoOpFunctor_BGSImpactData()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSImpactData
+template void BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableKernel::NoOpFunctor(const BGSMaterialType* const&, BGSImpactData* const&);
 
 // @f4 0x1404afa10  bscore/BSTScatterTable.h:1615
-// Returns the object itself.
-void* BSTScatterTableDefaultKVStorage_BGSMaterialType_BGSImpactData_QKey(void* self) { return self; }
+template const BGSMaterialType* const& BSTScatterTableDefaultKVStorage<BGSMaterialType const*, BGSImpactData*>::QKey() const;
 
 // @f4 0x1404afa20  bscore/BSTScatterTable.h:77
-// Returns the object itself.
-void* BSTScatterTableEntry_QKey_BGSImpactData(void* self) { return self; }
+template const BGSMaterialType* const& BSTScatterTableEntry<BGSMaterialType const*, BGSImpactData*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x1404afa30  bscore/bstscrapset.h:41
 // Returns the object itself.
@@ -3051,40 +2616,13 @@ void* Object::BSTBTreePolicy_Node_QRightEntryNode_BGSTextureSet(uint32_t auiInde
 }   // namespace ns_BSTBTreePolicy_Node_QRightEntryNode_BGSTextureSet
 
 // @f4 0x1404afa90  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSImpactData {
-// src: reasoned name
-
-extern unsigned char BSTScatterTableKernel_deadbeef_BGSImpactData[];
-
-void* BSTScatterTableKernel_QTerminatorAddr_BGSImpactData()
-{
-    return BSTScatterTableKernel_deadbeef_BGSImpactData;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSImpactData
+template BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry* BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x1404afaa0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_BGSMaterialType_BGSImpactData_QValue {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_BGSMaterialType_BGSImpactData_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSMaterialType_BGSImpactData_QValue
+template BGSImpactData* const& BSTScatterTableDefaultKVStorage<BGSMaterialType const*, BGSImpactData*>::QValue() const;
 
 // @f4 0x1404afab0  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BGSImpactData {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_BGSImpactData(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSImpactData
+template BGSImpactData* const& BSTScatterTableEntry<BGSMaterialType const*, BGSImpactData*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x1404afac0  bscore/bstscrapset.h:43
 // Returns the object itself.
@@ -3097,125 +2635,12 @@ void* BSTScrapSet_Entry_QValue_BGSTextureSet(void* self) { return self; }
 // @f4 0x1404afae0  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_BGSImpactData {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator(unsigned char* table, void* entries, uint32_t hash, const void* item);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-#ifndef F4_SCATTER_GROW_SLOT_DEFINED
-#define F4_SCATTER_GROW_SLOT_DEFINED
-#endif
-
-void BSTScatterTableBase_Rehash_BGSImpactData(unsigned char* table)
-{
-    typedef ScatterGrowSlot<uint64_t, 16> Slot;
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* poldTable = entries;
-    uint32_t oldCapacity = counts.capacity;
-    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
-    counts.capacity = uinewsize;
-    counts.freeCount = uinewsize;
-    entries = allocated;
-    counts.freeOffset = uinewsize;
-    if (allocated) {
-        Slot* slot = allocated;
-        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
-            slot->next = 0;
-        }
-    }
-    if (poldTable) {
-        Slot* slot = poldTable;
-        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
-            if (slot->next) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
-            }
-        }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSImpactData
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+template void BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableBase::Rehash();
 
 // @f4 0x1404afc20  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-class BSTScatterTable {
-public:
-    // src: modding community
-    struct Entry {
-        uint64_t Key;
-        uint64_t Value;
-        Entry* pNext;
-    };
-
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    Entry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertNoGrow instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator(Entry* entries, uint32_t hash, const Entry* entry);
-};
-
-extern "C" {
-// src: reasoned
-BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_BGSImpactData(BSTScatterTable* table, BSTScatterTable::Entry* entries);
-// src: reasoned
-void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
-    bool result = false;
-    if (entries) {
-        Entry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-            phead->pNext = sentinel;
-            --freeCount;
-        } else {
-            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_BGSImpactData(this, entries);
-            uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-            Entry* pcoll = &entries[existingHash & (capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(freeSlot, sizeof(Entry), apEntry, sizeof(Entry));
-                freeSlot->pNext = phead->pNext;
-                phead->pNext = freeSlot;
-            } else {
-                while (pcoll->pNext != phead) {
-                    pcoll = pcoll->pNext;
-                }
-                memcpy_s(freeSlot, sizeof(Entry), phead, sizeof(Entry));
-                pcoll->pNext = freeSlot;
-                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-                phead->pNext = sentinel;
-            }
-        }
-        result = true;
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableKernel::SetAt(BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry*, unsigned int, BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableEntry*);
 
 // @f4 0x1404afd90  bscore/bstbtree.h:291
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_BGSImpactData_BSTScrapSet {
@@ -3362,21 +2787,7 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_BGSTextureSet_BSTScrapSet(BSTBTreePoli
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_BGSTextureSet_BSTScrapSet
 
 // @f4 0x1404affd0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BGSImpactData(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSMaterialType_BGSImpactData_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_BGSImpactData(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSMaterialType_BGSImpactData_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BGSMaterialType const*, BGSImpactData*>::TableBase::SetAtImpl(const BGSMaterialType* const&, BGSImpactData* const&);
 
 // @f4 0x1404b0130  bscore/bstbtree.h:883
 namespace ns_BSTBTreePolicy_ShiftRight_BGSImpactData {

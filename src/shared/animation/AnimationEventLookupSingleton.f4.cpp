@@ -1,4 +1,5 @@
 // Functions of shared/animation/AnimationEventLookupSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -14,6 +15,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/NiBinaryStream.h"
 #include "types/ImportantEventData.h"
+#include "BSFixedString.h"
 
 // @f4 0x14002b110  shared/animation/AnimationEventLookupSingleton.cpp:215
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -21,13 +23,6 @@ namespace ns_BehaviorGraphSpecificDataLookupSingleton_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 namespace BSStringPool { class Entry; }
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    BSStringPool::Entry* pData;
-};
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -232,19 +227,6 @@ namespace BSStringPool
 	class Entry;
 }
 
-class BSFixedString
-{
-public:
-	BSFixedString();
-	BSFixedString(const char* apString);
-	~BSFixedString();
-	BSFixedString& operator=(const char* apString);
-	const char* QString() const;
-	uint32_t QLength() const;
-
-	BSStringPool::Entry* pData;   // 00
-};
-
 namespace BSStringUtilities
 {
 	char* Rstrip(char* apString);
@@ -373,13 +355,6 @@ bool ReadInformationForBehaviorHelper(BSResourceNiBinaryStream& arFileToReadFrom
 
 // @f4 0x14002cec0  bscore/BSTArray.inl:102
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_AnimationEventLookupSingleton {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* data;
-};
 
 // BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
@@ -500,13 +475,6 @@ Unknown_Array* Unknown_Array::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_
 
 // @f4 0x14002e3f0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_Add {
-// The engine's pooled string handle.  src: f4decomp_symbols.json (BSFixedString copy constructor)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-
-    const char* pData;
-};
 
 // The allocator of a BSTSmallArray with 8 bytes of local storage: the top bit of the capacity says the items sit in
 // the local storage.  src: RTTI (BSTSmallArrayHeapAllocator<8>)

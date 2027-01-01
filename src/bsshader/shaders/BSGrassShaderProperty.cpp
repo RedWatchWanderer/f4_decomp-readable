@@ -26,11 +26,11 @@ struct Arg1
 	unsigned int fWavePeriod;
 };
 
-void BSLightingShaderProperty_CopyMembers();
+void BSLightingShaderProperty_CopyMembers(Object*, Arg1*, NiCloningProcess&);
 
-void BSGrassShaderProperty_CopyMembers(Object* apThis, Arg1* pDest)
+void BSGrassShaderProperty_CopyMembers(Object* apThis, Arg1* pDest, NiCloningProcess& arCloneData)
 {
-	BSLightingShaderProperty_CopyMembers();
+	BSLightingShaderProperty_CopyMembers(apThis, pDest, arCloneData);
 	pDest->TextureClampMode = apThis->uf0;
 	unsigned int uf42 = apThis->uf4;
 	pDest->fWavePeriod = uf42;

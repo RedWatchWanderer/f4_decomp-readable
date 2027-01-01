@@ -42,205 +42,23 @@
 #include "layout/ASStringNode.h"
 #include "layout/fl_display_DisplayObject.h"
 #include "layout/fl_geom_Vector3D.h"
+#include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom { class Point; } } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom { class Vector3D; } } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class DisplayObject; } } } } }
 
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x1423bd4b0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_11 {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    char* unk10;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t StringManagerRef;
-    uint64_t GC;
-    uint64_t UI;
-    uint64_t unk28;
-    uint64_t MHeap;
-    uint64_t XMLSupport_;
-    uint64_t OpStack_pCurrent;
-    uint64_t OpStack_pStack;
-    uint64_t OpStack_pCurrentPage;
-    uint64_t OpStack_pReserved;
-    uint64_t unk60;
-    uint64_t RegisterFile_pRF;
-    uint64_t unk70;
-    uint64_t RegisterFile_pCurrentPage;
-    uint64_t RegisterFile_pReserved;
-    uint64_t ScopeStack_Data_Data;
-    uint64_t ScopeStack_Data_Size;
-    uint64_t ScopeStack_Data_Policy;
-    uint64_t ScopeStack_Data_pHeap;
-    bool HandleException;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_11(void* unused, VM* ctx, Value* holder, void* target, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_11_at_8, &l.obj);
-    if (!l.ctx->HandleException) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_11
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Vector3D, 11, SPtr<Instances::fl_geom::Vector3D> >; }}}
 
 // @f4 0x1423bd560  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_4 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_4;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_4)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_4
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Rectangle, 4, double>; }}}
 
 // @f4 0x1423bd5d0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Point_7 {
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7)(void* target, void* slot);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* target, void* slot);
-void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
-
-struct ASStringNode {
-    uint8_t pad0[0x18];
-    int32_t RefCount;
-
-    void Release() {
-        if (--RefCount == 0)
-            Scaleform_GFx_ASStringNode_ReleaseNode(this);
-    }
-};
-
-struct ASStringManager {
-    uint8_t pad0[0x40];
-    ASStringNode object;
-};
-
-struct StringManager {
-    uint8_t pad0[0x208];
-    ASStringManager* pStringManager;
-};
-
-struct VM {
-    uint8_t pad0[0x10];
-    StringManager* StringManagerRef;
-    uint8_t pad1[0x90];
-    bool HandleException;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
-    VM* Vm;
-    void* Result;
-    ASStringNode* r;
-};
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Point_7(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
-    const Scaleform::GFx::AS3::Value*) {
-    char* anchor = obj->anchor;
-    Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
-    args.Vm = vm;
-    args.Result = result;
-    args.r = &args.Vm->StringManagerRef->pStringManager->object;
-    ++args.r->RefCount;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_Point_7_at_8, &args.r);
-    if (!args.Vm->HandleException)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(args.Result, &args.r);
-    args.r->Release();
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Point_7
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Point, 7, Scaleform::GFx::ASString>; }}}
 
 // @f4 0x1423bd640  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_19 {
@@ -341,45 +159,7 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_geom_19(
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_19
 
 // @f4 0x1423bd8b0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_5 {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t base;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double amount;
-};
-
-double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_5_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_5)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_5(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    int64_t base = obj->base;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-
-    args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
-    }
-    if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_5(Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_5_at_8 + base, args.r, args.amount);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_5
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_geom::Rectangle, 5, const Value, double>; }}}
 
 // @f4 0x1423bd940  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:459
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix_MakeClassTraits {
@@ -559,187 +339,13 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_geom_20(
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_20
 
 // @f4 0x1423bdb50  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_6 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_6;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_6)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_6
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Rectangle, 6, double>; }}}
 
 // @f4 0x1423bdc70  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_7 {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t base;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double amount;
-};
-
-double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_7(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    int64_t base = obj->base;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-
-    args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
-    }
-    if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7(Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_7_at_8 + base, args.r, args.amount);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_7
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_geom::Rectangle, 7, const Value, double>; }}}
 
 // @f4 0x1423bdf10  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_8_Point {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t Bonus;
-    char* value_VNumber;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t StringManagerRef;
-    uint64_t GC;
-    uint64_t UI;
-    uint64_t unk28;
-    uint64_t MHeap;
-    uint64_t XMLSupport_;
-    uint64_t OpStack_pCurrent;
-    uint64_t OpStack_pStack;
-    uint64_t OpStack_pCurrentPage;
-    uint64_t OpStack_pReserved;
-    uint64_t unk60;
-    uint64_t RegisterFile_pRF;
-    uint64_t unk70;
-    uint64_t RegisterFile_pCurrentPage;
-    uint64_t RegisterFile_pReserved;
-    uint64_t ScopeStack_Data_Data;
-    uint64_t ScopeStack_Data_Size;
-    uint64_t ScopeStack_Data_Policy;
-    uint64_t ScopeStack_Data_pHeap;
-    bool HandleException;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_8_Point(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point(holder->value_VNumber + Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_8_Point_at_8, &l.obj);
-    if (!l.ctx->HandleException) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_8_Point
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Rectangle, 8, SPtr<Instances::fl_geom::Point> >; }}}
 
 // @f4 0x1423be2d0  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix3D_23 {
@@ -787,392 +393,31 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix3D(void* context, VM* vm, Value* ob
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix3D_23
 
 // @f4 0x1423be400  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_10 {
-struct Scaleform_GFx_AS3_VM;
-struct NumericCallArguments {
-    void* values;
-    uint32_t count;
-    void* receiver;
-};
-struct Scaleform_GFx_AS3_Value;
-// src: modding community; AS3 values use a number or a pair of object references.
-union NumericPayload {
-    double number;
-    struct { void* first; void* second; } objects;
-};
-struct Scaleform_GFx_AS3_Value {
-    uint32_t flags;
-    void* typeInfo;
-    NumericPayload payload;
-};
-
-extern double Scaleform_GFx_NumberUtil_NaN();
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10)(void* receiver, double* value);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10_at_8;
-
-struct NumericInvocation {
-    Scaleform_GFx_AS3_VM* context;
-    Scaleform_GFx_AS3_Value* output;
-    double value;
-    NumericInvocation(Scaleform_GFx_AS3_VM* context, Scaleform_GFx_AS3_Value* output)
-        : context(context), output(output), value(Scaleform_GFx_NumberUtil_NaN()) {}
-};
-
-// src: reasoned name; invokes a numeric binding and stores its result when the context allows it.
-void InvokeBoundNumericValue(void* environment, Scaleform_GFx_AS3_VM* vm,
-                            const NumericCallArguments* obj, Scaleform_GFx_AS3_Value* output, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-    (void)environment;
-    void* receiver = obj->receiver;
-    NumericInvocation invocation(vm, output);
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10(static_cast<char*>(receiver) + Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_10_at_8, &invocation.value);
-    if (!reinterpret_cast<const uint8_t*>(invocation.context)[0xa8]) {
-        Scaleform_GFx_AS3_Value* result = invocation.output;
-        NumericPayload payload;
-        payload.number = invocation.value;
-        result->flags = (result->flags & ~0x1bU) | 4U;
-        result->payload = payload;
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_10
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Rectangle, 10, double>; }}}
 
 // @f4 0x1423be470  Scaleform/gfx/as3/as3_marshalling.h:2626
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24)(void*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_24(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-	Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24_at_8, apD);
-}
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Matrix3D, 24, const Value>; }}}
 
 // @f4 0x1423be5f0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_11 {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t base;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double amount;
-};
-
-double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_11(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    int64_t base = obj->base;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-
-    args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
-    }
-    if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11(Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_11_at_8 + base, args.r, args.amount);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_11
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_geom::Rectangle, 11, const Value, double>; }}}
 
 // @f4 0x1423be680  Scaleform/gfx/as3/as3_marshalling.h:2626
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18)(void*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_18(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-	Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18_at_8, apD);
-}
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Vector3D, 18, const Value>; }}}
 
 // @f4 0x1423be6a0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_12_Point {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    char* unk10;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t StringManagerRef;
-    uint64_t GC;
-    uint64_t UI;
-    uint64_t unk28;
-    uint64_t MHeap;
-    uint64_t XMLSupport_;
-    uint64_t OpStack_pCurrent;
-    uint64_t OpStack_pStack;
-    uint64_t OpStack_pCurrentPage;
-    uint64_t OpStack_pReserved;
-    uint64_t unk60;
-    uint64_t RegisterFile_pRF;
-    uint64_t unk70;
-    uint64_t RegisterFile_pCurrentPage;
-    uint64_t RegisterFile_pReserved;
-    uint64_t ScopeStack_Data_Data;
-    uint64_t ScopeStack_Data_Size;
-    uint64_t ScopeStack_Data_Policy;
-    uint64_t ScopeStack_Data_pHeap;
-    bool HandleException;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_12_Point(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_12_Point_at_8, &l.obj);
-    if (!l.ctx->HandleException) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_12_Point
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Rectangle, 12, SPtr<Instances::fl_geom::Point> >; }}}
 
 // @f4 0x1423be750  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_19 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_19;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_19)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_19
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Vector3D, 19, double>; }}}
 
 // @f4 0x1423be930  Scaleform/gfx/as3/as3_marshalling.h:2626
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20)(void*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_20(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-	Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20_at_8, apD);
-}
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Vector3D, 20, const Value>; }}}
 
 // @f4 0x1423be950  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_14 {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t Bonus;
-    char* value_VNumber;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t StringManagerRef;
-    uint64_t GC;
-    uint64_t UI;
-    uint64_t unk28;
-    uint64_t MHeap;
-    uint64_t XMLSupport_;
-    uint64_t OpStack_pCurrent;
-    uint64_t OpStack_pStack;
-    uint64_t OpStack_pCurrentPage;
-    uint64_t OpStack_pReserved;
-    uint64_t unk60;
-    uint64_t RegisterFile_pRF;
-    uint64_t unk70;
-    uint64_t RegisterFile_pCurrentPage;
-    uint64_t RegisterFile_pReserved;
-    uint64_t ScopeStack_Data_Data;
-    uint64_t ScopeStack_Data_Size;
-    uint64_t ScopeStack_Data_Policy;
-    uint64_t ScopeStack_Data_pHeap;
-    bool HandleException;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_14(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14(holder->value_VNumber + Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_14_at_8, &l.obj);
-    if (!l.ctx->HandleException) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_14
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Rectangle, 14, SPtr<Instances::fl_geom::Rectangle> >; }}}
 
 // @f4 0x1423beb70  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_21 {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t base;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double amount;
-};
-
-double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_21_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_21)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_21(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    int64_t base = obj->base;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-
-    args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
-    }
-    if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_21(Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_21_at_8 + base, args.r, args.amount);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_21
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_geom::Vector3D, 21, const Value, double>; }}}
 
 // @f4 0x1423befe0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:544
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Transform_MakeClassTraits {
@@ -1352,136 +597,10 @@ ObjectHolder Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_MakeClassTraits(VM* vm)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Point_MakeClassTraits
 
 // @f4 0x1423bf2a0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_23 {
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23)(void* target, void* slot);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* target, void* slot);
-void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
-
-struct ASStringNode {
-    uint8_t pad0[0x18];
-    int32_t RefCount;
-
-    void Release() {
-        if (--RefCount == 0)
-            Scaleform_GFx_ASStringNode_ReleaseNode(this);
-    }
-};
-
-struct ASStringManager {
-    uint8_t pad0[0x40];
-    ASStringNode object;
-};
-
-struct StringManager {
-    uint8_t pad0[0x208];
-    ASStringManager* pStringManager;
-};
-
-struct VM {
-    uint8_t pad0[0x10];
-    StringManager* StringManagerRef;
-    uint8_t pad1[0x90];
-    bool HandleException;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
-    VM* Vm;
-    void* Result;
-    ASStringNode* r;
-};
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_23(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
-    const Scaleform::GFx::AS3::Value*) {
-    char* anchor = obj->anchor;
-    Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
-    args.Vm = vm;
-    args.Result = result;
-    args.r = &args.Vm->StringManagerRef->pStringManager->object;
-    ++args.r->RefCount;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_23_at_8, &args.r);
-    if (!args.Vm->HandleException)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(args.Result, &args.r);
-    args.r->Release();
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_23
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Vector3D, 23, Scaleform::GFx::ASString>; }}}
 
 // @f4 0x1423bf310  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_17 {
-struct Rectangle : NativeBaseA, NativeBaseB
-{
-};
-
-extern void (Rectangle::*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17)(bool& result, uint64_t handle);
-
-struct Value
-{
-    uint64_t unknown00;
-    uint64_t Bonus;
-    Rectangle* target;  // 0x10
-};
-
-// Temporary argument value; releases what it holds when it goes out of scope.
-struct Scaleform_GFx_AS3_Value;
-void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Scaleform_GFx_AS3_Value* value) throw();
-void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value* value) throw();
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint64_t data;
-    uint64_t handle;
-    uint64_t unknown18;
-
-    Scaleform_GFx_AS3_Value() : Flags(0), data(0) {}
-    ~Scaleform_GFx_AS3_Value()
-    {
-        const uint32_t flags = Flags;
-        if ((int)(flags & 0x1F) > 9)
-        {
-            if ((char)(flags >> 9) & 1)
-                Scaleform_GFx_AS3_Value_ReleaseWeakRef(this);
-            else
-                Scaleform_GFx_AS3_Value_ReleaseInternal(this);
-        }
-    }
-};
-
-extern const char Scaleform_GFx_AS3_fl_geom_RectangleTI[];
-void Scaleform_GFx_AS3_Impl_CoerceInternal(CallState* state, const char* name, Scaleform_GFx_AS3_Value* out, void* extra) throw();
-
-// The call keeps its inputs, the returned flag and the argument together.
-struct CallContext
-{
-    CallState* Vm;
-    ResultSlot* Result;
-    bool result;
-    uint64_t handle;
-};
-
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_17(void* self, CallState* vm, Value* obj, ResultSlot* out,
-                   uint32_t argc, void* argv)
-{
-    Rectangle* target = obj->target;
-    CallContext args = { vm, out, false, 0 };
-    if (argc > 0)
-    {
-        Scaleform_GFx_AS3_Value arg;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_geom_RectangleTI, &arg, argv);
-        args.handle = arg.handle;
-    }
-    if (!vm->failed)
-        (target->*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_17)(args.result, args.handle);
-    if (!args.Vm->failed)
-    {
-        ResultSlot* slot = args.Result;
-        bool flag = args.result;
-        slot->flags = (slot->flags & ~0x1Eu) | 1;
-        slot->value = ResultValue(flag);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_17
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_geom::Rectangle, 17, bool, Instances::fl_geom::Rectangle*>; }}}
 
 // @f4 0x1423bf4f0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_perspectiveprojection.cpp:289
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_MakeClassTraits {
@@ -1587,91 +706,7 @@ Pickable<ClassTraits::fl_geom::PerspectiveProjection> ClassTraits::fl_geom::Pers
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_PerspectiveProjection_MakeClassTraits
 
 // @f4 0x1423bf5d0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Transform_0_ColorTransform {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    char* unk10;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t StringManagerRef;
-    uint64_t GC;
-    uint64_t UI;
-    uint64_t unk28;
-    uint64_t MHeap;
-    uint64_t XMLSupport_;
-    uint64_t OpStack_pCurrent;
-    uint64_t OpStack_pStack;
-    uint64_t OpStack_pCurrentPage;
-    uint64_t OpStack_pReserved;
-    uint64_t unk60;
-    uint64_t RegisterFile_pRF;
-    uint64_t unk70;
-    uint64_t RegisterFile_pCurrentPage;
-    uint64_t RegisterFile_pReserved;
-    uint64_t ScopeStack_Data_Data;
-    uint64_t ScopeStack_Data_Size;
-    uint64_t ScopeStack_Data_Policy;
-    uint64_t ScopeStack_Data_pHeap;
-    bool HandleException;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Transform_ColorTransform(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_0_ColorTransform_at_8, &l.obj);
-    if (!l.ctx->HandleException) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Transform_0_ColorTransform
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Transform, 0, SPtr<Instances::fl_geom::ColorTransform> >; }}}
 
 // @f4 0x1423bf680  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_19 {
@@ -1743,639 +778,31 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_19(void* binding, VM* machine, 
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_19
 
 // @f4 0x1423bf800  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_20_Point {
-extern "C" void Scaleform_GFx_AS3_Impl_CoerceInternal(void* manager, void* table, void* out, void* arg);
-extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(void* handle);
-extern "C" void Scaleform_GFx_AS3_Value_ReleaseWeakRef(void* handle);
-
-extern "C" char Scaleform_GFx_AS3_fl_geom_PointTI[];
-extern "C" int Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point_at_8;
-extern "C" void (*Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point)(void*, void*, void*);
-
-// A value handle filled by the lookup: a type tag followed by object pointers.  src: layout of the released handle
-struct Scaleform_GFx_AS3_Value {
-    int Flags;       // 0x00
-    void* Bonus;    // 0x08
-    void* ptr10;    // 0x10
-    void* ptr18;    // 0x18
-};
-
-// The object that owns the lookup table and the dispatch flag.
-struct VM {
-    uint64_t f000, f008, StringManagerRef, GC, UI, f028, MHeap, XMLSupport_;
-    uint64_t OpStack_pCurrent, OpStack_pStack, OpStack_pCurrentPage, OpStack_pReserved, f060, RegisterFile_pRF, f070, RegisterFile_pCurrentPage;
-    uint64_t RegisterFile_pReserved, ScopeStack_Data_Data, ScopeStack_Data_Size, ScopeStack_Data_Policy, ScopeStack_Data_pHeap;
-    uint8_t HandleException;   // 0xa8
-};
-
-// The object holding a pointer to the dispatch table.
-struct Value {
-    uint64_t f00, Bonus;
-    void* tableBase;        // 0x10
-};
-
-// Looks up a handle, releases it when required, then dispatches to the callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_20_Point(void* unused, VM* vm, Value* obj, void* result,
-                   uint32_t argc, void* argv)
-{
-    void* base = obj->tableBase;
-    Scaleform_GFx_AS3_Value handle;
-    void* payload = 0;
-    if (argc > 0) {
-        handle.Flags = 0;
-        handle.Bonus = 0;
-        Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_geom_PointTI, &handle, argv);
-        int tag = handle.Flags;
-        payload = handle.ptr10;
-        if ((tag & 0x1f) > 9) {
-            uint8_t releaseFlag = (uint8_t)((uint32_t)tag >> 9);
-            if (releaseFlag & 1)
-                Scaleform_GFx_AS3_Value_ReleaseWeakRef(&handle);
-            else
-                Scaleform_GFx_AS3_Value_ReleaseInternal(&handle);
-        }
-    }
-    if (vm->HandleException == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point((char*)base + Scaleform_GFx_AS3_ThunkFunc1_Method_20_Point_at_8, result, payload);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_20_Point
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_geom::Rectangle, 20, const Value, Instances::fl_geom::Point*>; }}}
 
 // @f4 0x1423bf8b0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Point {
-struct ScriptObject
-{
-    const void* dispatch;
-    uintptr_t collector;
-    ScriptObject* next;
-    ScriptObject* previous;
-    volatile uint32_t RefCount;
-};
-
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ScriptObject* object);
-
-struct Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point
-{
-    ScriptObject* pObject;
-
-    void Release()
-    {
-        ScriptObject* target = pObject;
-        if (target && !(reinterpret_cast<uintptr_t>(target) & 1))
-        {
-            const uint32_t state = target->RefCount;
-            if (state & 0x3fffff)
-            {
-                target->RefCount = state - 1;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(target);
-            }
-        }
-    }
-
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point Copy() const
-    {
-        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point copy = { pObject };
-        if (copy.pObject)
-        {
-            ++copy.pObject->RefCount;
-            copy.pObject->RefCount &= 0x8fbfffff;
-        }
-        return copy;
-    }
-};
-
-struct VM
-{
-    std::aligned_storage<0xa8, 8>::type state;
-    bool HandleException;
-};
-
-struct ResultReceiver;
-
-struct Value
-{
-    const void* dispatch;
-    uint64_t flags;
-    char* object;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV0
-{
-    VM* Vm;
-    ResultReceiver* Result;
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point r;
-};
-
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point)(void* receiver, Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point* result);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(ResultReceiver* receiver, ScriptObject* object);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Point(void* unusedContext, VM* vm, const Value* obj, ResultReceiver* receiver,
-    unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_UnboxArgV0 args = { vm, receiver, { 0 } };
-    Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point(obj->object + Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Point_at_8, &args.r);
-    if (!args.Vm->HandleException)
-    {
-        ResultReceiver* destination = args.Result;
-        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point result = args.r.Copy();
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(destination, result.pObject);
-        result.Release();
-    }
-    args.r.Release();
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Point
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::PerspectiveProjection, 0, SPtr<Instances::fl_geom::Point> >; }}}
 
 // @f4 0x1423bf960  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Transform_2_ColorTransform {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t Bonus;
-    char* value_VNumber;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    bool unkA8;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_2_ColorTransform(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform(holder->value_VNumber + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Transform_2_ColorTransform_at_8, &l.obj);
-    if (!l.ctx->unkA8) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Transform_2_ColorTransform
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Transform, 2, SPtr<Instances::fl_geom::ColorTransform> >; }}}
 
 // @f4 0x1423bfc00  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_3_Matrix {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    char* unk10;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    bool unkA8;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_3_Matrix(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_3_Matrix_at_8, &l.obj);
-    if (!l.ctx->unkA8) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_3_Matrix
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Transform, 3, SPtr<Instances::fl_geom::Matrix> >; }}}
 
 // @f4 0x1423bfda0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_PerspectiveProjection {
-class __multiple_inheritance Listener;
-
-struct VM
-{
-    void* movieState[21];
-    bool HandleException;
-};
-
-struct CallbackTarget
-{
-    void* handler;
-    void* movie;
-    Listener* listener;
-};
-
-struct Value
-{
-    uint32_t type;
-    void* objectInterface;
-    double number;
-    double auxiliary;
-};
-
-union CallbackResult
-{
-    Value* value;
-    double storage;
-};
-
-struct CallbackArguments
-{
-    VM* Vm;
-    CallbackResult result;
-    double number;
-};
-
-double Scaleform_GFx_NumberUtil_NaN();
-extern void (Listener::*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_PerspectiveProjection)(double*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_double(void* handler, VM* vm, const CallbackTarget* obj,
-                  Value* result, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-    Listener* listener = obj->listener;
-    CallbackArguments args;
-    args.Vm = vm;
-    args.result.value = result;
-    args.number = Scaleform_GFx_NumberUtil_NaN();
-
-    (listener->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_PerspectiveProjection)(&args.number);
-    if (!args.Vm->HandleException)
-    {
-        Value* value = args.result.value;
-        const uint32_t type = value->type;
-        value->number = args.number;
-        value->type = (type & ~0x1bu) | 4;
-        value->auxiliary = args.result.storage;
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_PerspectiveProjection
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::PerspectiveProjection, 2, double>; }}}
 
 // @f4 0x1423bfe10  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_4_Matrix {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t Bonus;
-    char* value_VNumber;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    bool unkA8;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_4_Matrix(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix(holder->value_VNumber + Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_4_Matrix_at_8, &l.obj);
-    if (!l.ctx->unkA8) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_4_Matrix
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Transform, 4, SPtr<Instances::fl_geom::Matrix> >; }}}
 
 // @f4 0x1423bfec0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_23 {
-struct Rectangle : NativeBaseA, NativeBaseB
-{
-};
-
-extern void (Rectangle::*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23)(bool& result);
-
-struct Value
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    Rectangle* target;  // 0x10
-};
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_23(void* self, CallState* vm, Value* obj, ResultSlot* out, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    CallContext args = { vm, out, false };
-    (obj->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_23)(args.result);
-    if (!args.state->failed)
-    {
-        ResultSlot* slot = args.out;
-        bool flag = args.result;
-        slot->flags = (slot->flags & ~0x1Eu) | 1;
-        slot->value = ResultValue(flag);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_23
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Rectangle, 23, bool>; }}}
 
 // @f4 0x1423bff30  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_3 {
-// The object whose flag decides whether the value is passed on.  src: reasoned
-// name (call site; flag byte at +0xA8)
-struct Scaleform_GFx_AS3_VM {
-    uint8_t pad00[0xA8];  // 0x00
-    uint8_t HandleException;      // 0xA8
-};
-
-// The record that carries a byte offset into the hook block.  src: reasoned
-// name (call site; pointer-sized offset at +0x10)
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct Value {
-    uint8_t pad00[0x10];  // 0x00
-    intptr_t offset;      // 0x10
-};
-}
-}
-}
-
-extern "C" double Scaleform_GFx_NumberUtil_NaN(void* a, void* b, void* c, void* d);
-extern "C" void* Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* value);
-
-// Function hook used for the sampled value, with its base offset next to it.
-extern "C" void (*Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3)(intptr_t address, void* userData, double value);
-extern "C" int32_t Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3_at_8;
-
-// Samples a value and passes it to the engine hook when the target has not
-// disabled sampling.  src: reasoned name (call site; hook pair in .data)
-void Sample_InvokeHook(void* owner, Scaleform_GFx_AS3_VM* target, Scaleform::GFx::AS3::Value* obj,
-                       void* userData, uint32_t argc, void* argv)
-{
-    intptr_t offset = obj->offset;
-    double value = Scaleform_GFx_NumberUtil_NaN(owner, target, obj, userData);
-    struct SampleCall {
-        Scaleform_GFx_AS3_VM* target;  // 0x00
-        void* userData;        // 0x08
-        double value;          // 0x10
-    } call;
-    call.target = target;
-    call.userData = userData;
-    call.value = value;
-    if (argc > 0)
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &call.value);
-    if (target->HandleException == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3(offset + Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_3_at_8, call.userData, call.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_3
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_geom::PerspectiveProjection, 3, const Value, double>; }}}
 
 // @f4 0x1423bffc0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    char* unk10;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    bool unkA8;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix_at_8, &l.obj);
-    if (!l.ctx->unkA8) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Matrix, 0, SPtr<Instances::fl_geom::Matrix> >; }}}
 
 // @f4 0x1423c0120  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_24 {
@@ -2454,201 +881,13 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_24(const ThunkInfo& info, VM& v
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Rectangle_24
 
 // @f4 0x1423c01f0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_4 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_4;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_4)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_4
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::PerspectiveProjection, 4, double>; }}}
 
 // @f4 0x1423c0310  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix3D {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix3D;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Matrix3D)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Matrix3D
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Matrix3D, 0, double>; }}}
 
 // @f4 0x1423c0380  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Matrix3D {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t Bonus;
-    char* value_VNumber;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    bool unkA8;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Matrix3D(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D(holder->value_VNumber + Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Matrix3D_at_8, &l.obj);
-    if (!l.ctx->unkA8) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Matrix3D
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Transform, 6, SPtr<Instances::fl_geom::Matrix3D> >; }}}
 
 // @f4 0x1423c04e0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_vector3d.cpp:553
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_MakeClassTraits {
@@ -2754,132 +993,10 @@ Pickable<ClassTraits::fl_geom::Vector3D> ClassTraits::fl_geom::Vector3D::MakeCla
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_MakeClassTraits
 
 // @f4 0x1423c05c0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_5 {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t value_VNumber;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double amount;
-};
-
-double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_5(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    int64_t base = obj->value_VNumber;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-
-    args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
-    }
-    if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5(Scaleform_GFx_AS3_ThunkFunc1_Method_PerspectiveProjection_5_at_8 + base, args.r, args.amount);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PerspectiveProjection_5
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_geom::PerspectiveProjection, 5, const Value, double>; }}}
 
 // @f4 0x1423c0650  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector3D {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    char* unk10;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    bool unkA8;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector3D(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector3D_at_8, &l.obj);
-    if (!l.ctx->unkA8) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector3D
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Matrix3D, 1, SPtr<Instances::fl_geom::Vector3D> >; }}}
 
 // @f4 0x1423c07b0  Scaleform/gfx/as3/as3_marshalling.h:2710
 namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_Matrix_2 {
@@ -2995,243 +1112,16 @@ void ThunkInfo::Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value&
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_Matrix_2
 
 // @f4 0x1423c0940  Scaleform/gfx/as3/as3_marshalling.h:2626
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26)(void*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_26(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-	Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26_at_8, apD);
-}
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Rectangle, 26, const Value>; }}}
 
 // @f4 0x1423c0960  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Matrix3D {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    char* unk10;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t StringManagerRef;
-    uint64_t GC;
-    uint64_t UI;
-    uint64_t unk28;
-    uint64_t MHeap;
-    uint64_t XMLSupport_;
-    uint64_t OpStack_pCurrent;
-    uint64_t OpStack_pStack;
-    uint64_t OpStack_pCurrentPage;
-    uint64_t OpStack_pReserved;
-    uint64_t unk60;
-    uint64_t RegisterFile_pRF;
-    uint64_t unk70;
-    uint64_t RegisterFile_pCurrentPage;
-    uint64_t RegisterFile_pReserved;
-    uint64_t ScopeStack_Data_Data;
-    uint64_t ScopeStack_Data_Size;
-    uint64_t ScopeStack_Data_Policy;
-    uint64_t ScopeStack_Data_pHeap;
-    bool HandleException;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Matrix3D(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_PerspectiveProjection_Matrix3D_at_8, &l.obj);
-    if (!l.ctx->HandleException) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_PerspectiveProjection_Matrix3D
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::PerspectiveProjection, 6, SPtr<Instances::fl_geom::Matrix3D> >; }}}
 
 // @f4 0x1423c0ac0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_PerspectiveProjection {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    char* unk10;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    bool unkA8;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_PerspectiveProjection(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_PerspectiveProjection_at_8, &l.obj);
-    if (!l.ctx->unkA8) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_PerspectiveProjection
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Transform, 8, SPtr<Instances::fl_geom::PerspectiveProjection> >; }}}
 
 // @f4 0x1423c0b70  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_27 {
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27)(void* target, void* slot);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* target, void* slot);
-void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
-
-struct ASStringNode {
-    uint8_t pad0[0x18];
-    int32_t RefCount;
-
-    void Release() {
-        if (--RefCount == 0)
-            Scaleform_GFx_ASStringNode_ReleaseNode(this);
-    }
-};
-
-struct ASStringManager {
-    uint8_t pad0[0x40];
-    ASStringNode object;
-};
-
-struct StringManager {
-    uint8_t pad0[0x208];
-    ASStringManager* pStringManager;
-};
-
-struct VM {
-    uint8_t pad0[0x10];
-    StringManager* StringManagerRef;
-    uint8_t pad1[0x90];
-    bool HandleException;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
-    VM* Vm;
-    void* Result;
-    ASStringNode* r;
-};
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_27(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
-    const Scaleform::GFx::AS3::Value*) {
-    char* anchor = obj->anchor;
-    Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
-    args.Vm = vm;
-    args.Result = result;
-    args.r = &args.Vm->StringManagerRef->pStringManager->object;
-    ++args.r->RefCount;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_27_at_8, &args.r);
-    if (!args.Vm->HandleException)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(args.Result, &args.r);
-    args.r->Release();
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_27
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Rectangle, 27, Scaleform::GFx::ASString>; }}}
 
 // @f4 0x1423c0be0  Scaleform/gfx/as3/as3_marshalling.h:2710
 namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_Matrix_3 {
@@ -3317,255 +1207,34 @@ void InvokeFiveNumberThunk(const ThunkInfo&, VM& vm, const Value& obj, Value& re
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc5_Func_Matrix_3
 
 // @f4 0x1423c0d70  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector_double {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t Bonus;
-    char* value_VNumber;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    bool unkA8;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector_double(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double(holder->value_VNumber + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_Vector_double_at_8, &l.obj);
-    if (!l.ctx->unkA8) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_Vector_double
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Matrix3D, 3, SPtr<Instances::fl_vec::Vector_double> >; }}}
 
 // @f4 0x1423c1200  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Rectangle {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    char* unk10;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    bool unkA8;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Rectangle(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Transform_Rectangle_at_8, &l.obj);
-    if (!l.ctx->unkA8) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Rectangle
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Transform, 10, SPtr<Instances::fl_geom::Rectangle> >; }}}
 
 // @f4 0x1423c1370  Scaleform/gfx/as3/as3_marshalling.h:2626
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5)(void*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_5(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-	Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5_at_8, apD);
-}
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Matrix, 5, const Value>; }}}
 
 // @f4 0x1423c1640  Scaleform/gfx/as3/as3_marshalling.h:2626
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6)(void*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_6(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-	Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6_at_8, apD);
-}
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Matrix, 6, const Value>; }}}
 
 // @f4 0x1423c17c0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_7 {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t index;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double value;
-};
-
-extern double Scaleform_GFx_NumberUtil_NaN(void* a);
-extern void Scaleform_GFx_AS3_Value_Convert2Number(void* ctx, uint32_t* count, double* value);
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7)(int64_t index, void* key, double value);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7_at_8;
-
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_7(void* a, VM* vm, Value* obj, void* result, uint32_t argc, void* argv) {
-    int64_t index = obj->index;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-    args.value = Scaleform_GFx_NumberUtil_NaN(a);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.value);
-    }
-    if (!vm->HandleException) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7(Scaleform_GFx_AS3_ThunkFunc1_Method_Matrix_7_at_8 + index, args.r, args.value);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Matrix_7
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_geom::Matrix, 7, const Value, double>; }}}
 
 // @f4 0x1423c1850  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_7 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct Value {
+struct AS3Value {
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t ValLo;
     uint64_t ValHi;
 };
-}
-}
-}
 
 
 extern "C" {
 double Scaleform_GFx_NumberUtil_NaN();
-CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Scaleform::GFx::AS3::Value* self, CheckResult* out, double& v);
+CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const AS3Value* self, CheckResult* out, double& v);
 }
 
 struct Scaleform_GFx_AS3_VM {
@@ -3574,7 +1243,7 @@ struct Scaleform_GFx_AS3_VM {
 };
 
 struct MemberFnPtr {
-    void (*fn)(void*, Scaleform::GFx::AS3::Value&, double, double, double);
+    void (*fn)(void*, AS3Value&, double, double, double);
     int32_t adj;
 };
 
@@ -3582,15 +1251,15 @@ extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_7;
 
 struct UnboxArgV0 {
     Scaleform_GFx_AS3_VM* vm;
-    Scaleform::GFx::AS3::Value* result;
+    AS3Value* result;
 
-    UnboxArgV0(Scaleform_GFx_AS3_VM& v, Scaleform::GFx::AS3::Value& r) : vm(&v), result(&r) {}
+    UnboxArgV0(Scaleform_GFx_AS3_VM& v, AS3Value& r) : vm(&v), result(&r) {}
 };
 
 struct UnboxArgV1 : public UnboxArgV0 {
     double v1;
 
-    UnboxArgV1(Scaleform_GFx_AS3_VM& vm, Scaleform::GFx::AS3::Value& r, uint32_t argc, const Scaleform::GFx::AS3::Value* argv, double def)
+    UnboxArgV1(Scaleform_GFx_AS3_VM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def)
         : UnboxArgV0(vm, r), v1(def) {
         if (argc > 0) {
             CheckResult cr;
@@ -3602,7 +1271,7 @@ struct UnboxArgV1 : public UnboxArgV0 {
 struct UnboxArgV2 : public UnboxArgV1 {
     double v2;
 
-    UnboxArgV2(Scaleform_GFx_AS3_VM& vm, Scaleform::GFx::AS3::Value& r, uint32_t argc, const Scaleform::GFx::AS3::Value* argv, double def1, double def2)
+    UnboxArgV2(Scaleform_GFx_AS3_VM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2)
         : UnboxArgV1(vm, r, argc, argv, def1), v2(def2) {
         if (!vm.HandleException && argc > 1) {
             CheckResult cr;
@@ -3614,7 +1283,7 @@ struct UnboxArgV2 : public UnboxArgV1 {
 struct UnboxArgV3 : public UnboxArgV2 {
     double v3;
 
-    UnboxArgV3(Scaleform_GFx_AS3_VM& vm, Scaleform::GFx::AS3::Value& r, uint32_t argc, const Scaleform::GFx::AS3::Value* argv, double def1, double def2, double def3)
+    UnboxArgV3(Scaleform_GFx_AS3_VM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2, double def3)
         : UnboxArgV2(vm, r, argc, argv, def1, def2), v3(def3) {
         if (!vm.HandleException && argc > 2) {
             CheckResult cr;
@@ -3628,9 +1297,9 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_geom_7(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Scaleform::GFx::AS3::Value& result,
+    AS3Value& result,
     uint32_t argc,
-    const Scaleform::GFx::AS3::Value* argv
+    const AS3Value* argv
 ) {
     void* obj = ti.obj;
     double d3 = Scaleform_GFx_NumberUtil_NaN();
@@ -3674,13 +1343,7 @@ struct VM
     bool HandleException;
 };
 
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct ThunkInfo;
-}
-}
-}
+struct CallInfo;
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_8)(Value& result, double first, double second);
 
@@ -3716,7 +1379,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_8(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_8(const CallInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.object;
@@ -3728,24 +1391,18 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_8(const Scaleform::GFx::AS3::Thunk
 
 // @f4 0x1423c1a50  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_8 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct Value {
+struct AS3Value {
     uint32_t Flags;
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t ValLo;
     uint64_t ValHi;
 };
-}
-}
-}
 
 
 extern "C" {
 double Scaleform_GFx_NumberUtil_NaN();
-CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const Scaleform::GFx::AS3::Value* self, CheckResult* out, double& v);
+CheckResult* Scaleform_GFx_AS3_Value_Convert2Number(const AS3Value* self, CheckResult* out, double& v);
 }
 
 struct Scaleform_GFx_AS3_VM {
@@ -3754,7 +1411,7 @@ struct Scaleform_GFx_AS3_VM {
 };
 
 struct MemberFnPtr {
-    void (*fn)(void*, Scaleform::GFx::AS3::Value&, double, double, double);
+    void (*fn)(void*, AS3Value&, double, double, double);
     int32_t adj;
 };
 
@@ -3762,15 +1419,15 @@ extern "C" MemberFnPtr Scaleform_GFx_AS3_ThunkFunc3_Method_Matrix3D_8;
 
 struct UnboxArgV0 {
     Scaleform_GFx_AS3_VM* vm;
-    Scaleform::GFx::AS3::Value* result;
+    AS3Value* result;
 
-    UnboxArgV0(Scaleform_GFx_AS3_VM& v, Scaleform::GFx::AS3::Value& r) : vm(&v), result(&r) {}
+    UnboxArgV0(Scaleform_GFx_AS3_VM& v, AS3Value& r) : vm(&v), result(&r) {}
 };
 
 struct UnboxArgV1 : public UnboxArgV0 {
     double v1;
 
-    UnboxArgV1(Scaleform_GFx_AS3_VM& vm, Scaleform::GFx::AS3::Value& r, uint32_t argc, const Scaleform::GFx::AS3::Value* argv, double def)
+    UnboxArgV1(Scaleform_GFx_AS3_VM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def)
         : UnboxArgV0(vm, r), v1(def) {
         if (argc > 0) {
             CheckResult cr;
@@ -3782,7 +1439,7 @@ struct UnboxArgV1 : public UnboxArgV0 {
 struct UnboxArgV2 : public UnboxArgV1 {
     double v2;
 
-    UnboxArgV2(Scaleform_GFx_AS3_VM& vm, Scaleform::GFx::AS3::Value& r, uint32_t argc, const Scaleform::GFx::AS3::Value* argv, double def1, double def2)
+    UnboxArgV2(Scaleform_GFx_AS3_VM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2)
         : UnboxArgV1(vm, r, argc, argv, def1), v2(def2) {
         if (!vm.HandleException && argc > 1) {
             CheckResult cr;
@@ -3794,7 +1451,7 @@ struct UnboxArgV2 : public UnboxArgV1 {
 struct UnboxArgV3 : public UnboxArgV2 {
     double v3;
 
-    UnboxArgV3(Scaleform_GFx_AS3_VM& vm, Scaleform::GFx::AS3::Value& r, uint32_t argc, const Scaleform::GFx::AS3::Value* argv, double def1, double def2, double def3)
+    UnboxArgV3(Scaleform_GFx_AS3_VM& vm, AS3Value& r, uint32_t argc, const AS3Value* argv, double def1, double def2, double def3)
         : UnboxArgV2(vm, r, argc, argv, def1, def2), v3(def3) {
         if (!vm.HandleException && argc > 2) {
             CheckResult cr;
@@ -3808,9 +1465,9 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_geom_8(
     const void*,
     Scaleform_GFx_AS3_VM& vm,
     const ThunkInfo& ti,
-    Scaleform::GFx::AS3::Value& result,
+    AS3Value& result,
     uint32_t argc,
-    const Scaleform::GFx::AS3::Value* argv
+    const AS3Value* argv
 ) {
     void* obj = ti.obj;
     double d3 = Scaleform_GFx_NumberUtil_NaN();
@@ -3825,171 +1482,13 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_geom_8(
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Matrix3D_8
 
 // @f4 0x1423c1b80  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_9 {
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9)(void* target, void* slot);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* target, void* slot);
-void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
-
-struct ASStringNode {
-    uint8_t pad0[0x18];
-    int32_t RefCount;
-
-    void Release() {
-        if (--RefCount == 0)
-            Scaleform_GFx_ASStringNode_ReleaseNode(this);
-    }
-};
-
-struct ASStringManager {
-    uint8_t pad0[0x40];
-    ASStringNode object;
-};
-
-struct StringManager {
-    uint8_t pad0[0x208];
-    ASStringManager* pStringManager;
-};
-
-struct VM {
-    uint8_t pad0[0x10];
-    StringManager* StringManagerRef;
-    uint8_t pad1[0x90];
-    bool HandleException;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
-    VM* Vm;
-    void* Result;
-    ASStringNode* r;
-};
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_9(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
-    const Scaleform::GFx::AS3::Value*) {
-    char* anchor = obj->anchor;
-    Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
-    args.Vm = vm;
-    args.Result = result;
-    args.r = &args.Vm->StringManagerRef->pStringManager->object;
-    ++args.r->RefCount;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_9_at_8, &args.r);
-    if (!args.Vm->HandleException)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(args.Result, &args.r);
-    args.r->Release();
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_9
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Matrix, 9, Scaleform::GFx::ASString>; }}}
 
 // @f4 0x1423c1bf0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Vector3D {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Vector3D;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Vector3D)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Vector3D
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Vector3D, 0, double>; }}}
 
 // @f4 0x1423c1c60  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_ulong {
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong)(long long, unsigned int*);
-
-struct VM {
-    unsigned char field_00[0xa8];
-    unsigned char HandleException;
-};
-
-struct Source {
-    long long field_00;
-    long long field_08;
-    long long offset;
-};
-
-struct VU {
-    unsigned int code;
-    unsigned int field_04;
-    long long field_08;
-};
-
-struct Value {
-    unsigned int Flags;
-    unsigned int field_04;
-    long long Bonus;
-    VU value;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV0_unsigned_long {
-    VM* Vm;
-    Value* Result;
-    unsigned int r;
-};
-
-// Looks up a value through the global callback and stores it in the record unless the context is disabled.
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_ColorTransform(void* unused, VM* vm, Source* obj, Value* record, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_UnboxArgV0_unsigned_long args;
-    args.Vm = vm;
-    args.Result = record;
-    args.r = 0;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong(static_cast<long long>(Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_ulong_at_8) + obj->offset, &args.r);
-    if (args.Vm->HandleException == 0) {
-        Value* target = args.Result;
-        unsigned int code = args.r;
-        unsigned int flags = target->Flags;
-        target->Flags = (flags & 0xffffffe3) | 3;
-        VU result;
-        result.code = code;
-        target->value = result;
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_ulong
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::ColorTransform, 0, unsigned long>; }}}
 
 // @f4 0x1423c1cd0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:644
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_MakeClassTraits {
@@ -4064,186 +1563,13 @@ Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* Scaleform_GFx_AS3_Class
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Rectangle_MakeClassTraits
 
 // @f4 0x1423c1db0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_9 {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    char* unk10;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    bool unkA8;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_9(void* unused, VM* ctx, Value* holder, void* target, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_9_at_8, &l.obj);
-    if (!l.ctx->unkA8) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_9
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Matrix3D, 9, SPtr<Instances::fl_geom::Matrix3D> >; }}}
 
 // @f4 0x1423c1fa0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_1 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_1;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_1)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_1
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Vector3D, 1, double>; }}}
 
 // @f4 0x1423c2130  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_2 {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t base;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double amount;
-};
-
-double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_2_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_2)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_2(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    int64_t base = obj->base;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-
-    args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
-    }
-    if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_2(Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_2_at_8 + base, args.r, args.amount);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_2
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_geom::Vector3D, 2, const Value, double>; }}}
 
 // @f4 0x1423c21c0  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_11 {
@@ -4275,13 +1601,7 @@ struct VM
     bool HandleException;
 };
 
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct ThunkInfo;
-}
-}
-}
+struct CallInfo;
 
 extern void (ScriptObject::*Scaleform_GFx_AS3_ThunkFunc2_Method_Matrix_11)(Value& result, double first, double second);
 
@@ -4317,7 +1637,7 @@ struct TwoNumberArguments : OneNumberArgument
     double second;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_11(const Scaleform::GFx::AS3::ThunkInfo& info, VM& vm, const Value& obj, Value& result,
+void Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_11(const CallInfo& info, VM& vm, const Value& obj, Value& result,
                    uint32_t argc, const Value* argv)
 {
     ScriptObject* object = obj.value_VNumber;
@@ -4328,137 +1648,10 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_11(const Scaleform::GFx::AS3::Thun
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Matrix_11
 
 // @f4 0x1423c2290  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_ulong {
-
-struct ConvertResult
-{
-    bool Result;
-    ConvertResult() {}
-};
-
-struct Value
-{
-    ConvertResult Scaleform_GFx_AS3_Value_Convert2UInt32(uint32_t* out) const;
-};
-
-
-struct ColorTransform : public HandlerBaseA, public HandlerBaseB
-{
-};
-
-typedef void (ColorTransform::*HandlerMethod)(void* data, uint32_t value);
-
-extern HandlerMethod Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_ulong;
-
-struct Owner
-{
-    uint64_t unk00;
-    uint64_t Bonus;
-    ColorTransform* handler;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t StringManagerRef;
-    uint64_t GC;
-    uint64_t UI;
-    uint64_t unk28;
-    uint64_t MHeap;
-    uint64_t XMLSupport_;
-    uint64_t OpStack_pCurrent;
-    uint64_t OpStack_pStack;
-    uint64_t OpStack_pCurrentPage;
-    uint64_t OpStack_pReserved;
-    uint64_t unk60;
-    uint64_t RegisterFile_pRF;
-    uint64_t unk70;
-    uint64_t RegisterFile_pCurrentPage;
-    uint64_t RegisterFile_pReserved;
-    uint64_t ScopeStack_Data_Data;
-    uint64_t ScopeStack_Data_Size;
-    uint64_t ScopeStack_Data_Policy;
-    uint64_t ScopeStack_Data_pHeap;
-    bool HandleException;
-};
-
-struct CallArgs
-{
-    VM* Vm;
-    void* data;
-    uint32_t value;
-};
-
-void Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_ulong(void* self, VM* vm, Owner* obj, void* result, uint32_t argc, const Value* argv)
-{
-    ColorTransform* handler = obj->handler;
-    CallArgs args = { vm, result, 0 };
-    if (argc > 0)
-    {
-        argv->Scaleform_GFx_AS3_Value_Convert2UInt32(&args.value);
-    }
-    if (!vm->HandleException)
-    {
-        (handler->*Scaleform_GFx_AS3_ThunkFunc1_Method_ColorTransform_ulong)(args.data, args.value);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ColorTransform_ulong
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_geom::ColorTransform, 1, const Value, unsigned long>; }}}
 
 // @f4 0x1423c2440  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_3 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_3;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_3)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_3
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Vector3D, 3, double>; }}}
 
 // @f4 0x1423c2560  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:695
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_MakeClassTraits {
@@ -4537,220 +1730,19 @@ Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* Scaleform_GFx_AS3_Class
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_geom_Matrix3D_MakeClassTraits
 
 // @f4 0x1423c2640  Scaleform/gfx/as3/as3_marshalling.h:2626
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12)(void*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_12(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-	Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12_at_8, apD);
-}
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Matrix3D, 12, const Value>; }}}
 
 // @f4 0x1423c2660  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Point_0 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_0;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_0)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Point_0
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Point, 0, double>; }}}
 
 // @f4 0x1423c26d0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_4 {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t base;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double amount;
-};
-
-double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_4_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_4)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_4(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    int64_t base = obj->base;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-
-    args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
-    }
-    if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_4(Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_4_at_8 + base, args.r, args.amount);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_4
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_geom::Vector3D, 4, const Value, double>; }}}
 
 // @f4 0x1423c2760  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_3 {
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3)(void* target, void* slot);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* target, void* slot);
-void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
-
-struct ASStringNode {
-    uint8_t pad0[0x18];
-    int32_t RefCount;
-
-    void Release() {
-        if (--RefCount == 0)
-            Scaleform_GFx_ASStringNode_ReleaseNode(this);
-    }
-};
-
-struct ASStringManager {
-    uint8_t pad0[0x40];
-    ASStringNode object;
-};
-
-struct StringManager {
-    uint8_t pad0[0x208];
-    ASStringManager* pStringManager;
-};
-
-struct VM {
-    uint8_t pad0[0x10];
-    StringManager* StringManagerRef;
-    uint8_t pad1[0x90];
-    bool HandleException;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
-    VM* Vm;
-    void* Result;
-    ASStringNode* r;
-};
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_3(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
-    const Scaleform::GFx::AS3::Value*) {
-    char* anchor = obj->anchor;
-    Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
-    args.Vm = vm;
-    args.Result = result;
-    args.r = &args.Vm->StringManagerRef->pStringManager->object;
-    ++args.r->RefCount;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_ColorTransform_3_at_8, &args.r);
-    if (!args.Vm->HandleException)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(args.Result, &args.r);
-    args.r->Release();
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_3
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::ColorTransform, 3, Scaleform::GFx::ASString>; }}}
 
 // @f4 0x1423c2910  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_5 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_5;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_5)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_5
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Vector3D, 5, double>; }}}
 
 // @f4 0x1423c2980  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_13_SPtr {
@@ -4851,406 +1843,28 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_SPtr(void* context, VM* target, Value* ob
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_13_SPtr
 
 // @f4 0x1423c2af0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Point_2 {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    char* unk10;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    bool unkA8;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Point_2(void* unused, VM* ctx, Value* holder, void* target, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Point_2_at_8, &l.obj);
-    if (!l.ctx->unkA8) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Point_2
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Point, 2, SPtr<Instances::fl_geom::Point> >; }}}
 
 // @f4 0x1423c2ba0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_6 {
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-struct Value;
-}
-}
-}
-struct ScriptValue;
-struct NativeCallback;
-
-struct Scaleform_GFx_AS3_VM
-{
-    uint8_t movieState[0xa8];
-    bool HandleException;
-};
-
-struct CallbackTarget
-{
-    void* dispatch;
-    void* Bonus;
-    char* object;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double
-{
-    Scaleform_GFx_AS3_VM* Vm;
-    Scaleform::GFx::AS3::Value* r;
-    double number;
-};
-
-double Scaleform_GFx_NumberUtil_NaN();
-bool* Scaleform_GFx_AS3_Value_Convert2Number(const ScriptValue* value, bool* converted, double* number);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_6_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_6)(void* receiver, Scaleform::GFx::AS3::Value* callback, double number);
-
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_6(NativeCallback*, Scaleform_GFx_AS3_VM* vm, const CallbackTarget* obj,
-                   Scaleform::GFx::AS3::Value* result, uint32_t argumentCount, const ScriptValue* argv)
-{
-    char* receiver = obj->object;
-    double defaultNumber = Scaleform_GFx_NumberUtil_NaN();
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args = {vm, result, defaultNumber};
-    if (argumentCount > 0)
-    {
-        bool converted;
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &converted, &args.number);
-    }
-    if (!vm->HandleException)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_6(receiver + Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_6_at_8, args.r, args.number);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_6
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_geom::Vector3D, 6, const Value, double>; }}}
 
 // @f4 0x1423c2e30  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_7 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_7;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_7)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_7
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Vector3D, 7, double>; }}}
 
 // @f4 0x1423c2ea0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Rectangle {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Rectangle
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Rectangle, 0, double>; }}}
 
 // @f4 0x1423c2f10  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_15 {
-struct Matrix3D : NativeBaseA, NativeBaseB
-{
-};
-
-extern void (Matrix3D::*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15)(bool& result);
-
-struct Value
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    Matrix3D* target;  // 0x10
-};
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_15(void* self, CallState* vm, Value* obj, ResultSlot* out, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    CallContext args = { vm, out, false };
-    (obj->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_15)(args.result);
-    if (!args.state->failed)
-    {
-        ResultSlot* slot = args.out;
-        bool flag = args.result;
-        slot->flags = (slot->flags & ~0x1Eu) | 1;
-        slot->value = ResultValue(flag);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_15
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Matrix3D, 15, bool>; }}}
 
 // @f4 0x1423c2f80  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Point_4 {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t base;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double amount;
-};
-
-double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Point_4(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    int64_t base = obj->base;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-
-    args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
-    }
-    if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4(Scaleform_GFx_AS3_ThunkFunc1_Method_Point_4_at_8 + base, args.r, args.amount);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Point_4
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_geom::Point, 4, const Value, double>; }}}
 
 // @f4 0x1423c3010  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_8 {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t base;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double amount;
-};
-
-double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_8_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_8)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_8(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    int64_t base = obj->base;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-
-    args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
-    }
-    if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_8(Scaleform_GFx_AS3_ThunkFunc1_Method_Vector3D_8_at_8 + base, args.r, args.amount);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Vector3D_8
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_geom::Vector3D, 8, const Value, double>; }}}
 
 // @f4 0x1423c30a0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_1 {
-struct VM {
-    char pad[0xa8];
-    uint8_t HandleException;
-};
-
-struct Value {
-    char pad[0x10];
-    int64_t base;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double {
-    VM* Vm;
-    void* r;
-    double amount;
-};
-
-double Scaleform_GFx_NumberUtil_NaN(void* first, VM* object, Value* source);
-void Scaleform_GFx_AS3_Value_Convert2Number(void* context, uint32_t* count, double* amount);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1)(int64_t base, void* target, double amount);
-
-// Builds a request, optionally notifies a context, then dispatches through a global callback.
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_geom_Rectangle(void* first, VM* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    int64_t base = obj->base;
-    Scaleform_GFx_AS3_UnboxArgV1_Scaleform_GFx_AS3_Value_double args;
-
-    args.amount = Scaleform_GFx_NumberUtil_NaN(first, vm, obj);
-    args.Vm = vm;
-    args.r = result;
-    if (argc > 0) {
-        Scaleform_GFx_AS3_Value_Convert2Number(argv, &argc, &args.amount);
-    }
-    if (vm->HandleException == 0) {
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1(Scaleform_GFx_AS3_ThunkFunc1_Method_Rectangle_1_at_8 + base, args.r, args.amount);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_1
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_geom::Rectangle, 1, const Value, double>; }}}
 
 // @f4 0x1423c3130  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_16_Vector3D {
@@ -5375,146 +1989,10 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_Vector3D(const void* formal, VM* vm, cons
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_16_Vector3D
 
 // @f4 0x1423c3230  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_9 {
-union ScaleformValueData
-{
-    double number;
-    struct
-    {
-        void* first;
-        void* second;
-    };
-};
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint32_t Flags;
-    uint32_t unk04;
-    void* Bonus;
-    ScaleformValueData data;
-
-    void SetNumber(double value)
-    {
-        ScaleformValueData temp;
-        temp.number = value;
-        Flags = (Flags & ~0x1bu) | 4;
-        data = temp;
-    }
-};
-
-class __multiple_inheritance ScaleformNumberSetter;
-typedef void (ScaleformNumberSetter::*NumberSetterMethod)(double* value);
-
-extern NumberSetterMethod Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_9;
-double Scaleform_GFx_NumberUtil_NaN(void* context);
-
-struct ScaleformNumberResult
-{
-    ScaleformVMState* Vm;
-    Scaleform_GFx_AS3_Value* result;
-    double value;
-};
-
-// src: reasoned name (thunk: reads a number argument and passes it to a bound member, then returns it)
-void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS3_Value* obj, Scaleform_GFx_AS3_Value* result)
-{
-    ScaleformNumberSetter* object = (ScaleformNumberSetter*)obj->data.first;
-    ScaleformNumberResult args;
-    args.Vm = vm;
-    args.result = result;
-    args.value = Scaleform_GFx_NumberUtil_NaN(context);
-    (object->*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_9)(&args.value);
-    if (!args.Vm->exceptionRaised)
-        args.result->SetNumber(args.value);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_9
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Vector3D, 9, double>; }}}
 
 // @f4 0x1423c32a0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Rectangle_Point {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    char* unk10;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    bool unkA8;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_2_Point(void* unused, VM* ctx, Value* holder, void* target, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_geom_Rectangle_Point_at_8, &l.obj);
-    if (!l.ctx->unkA8) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_geom_Rectangle_Point
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_geom::Rectangle, 2, SPtr<Instances::fl_geom::Point> >; }}}
 
 // @f4 0x1423c3350  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Point_5 {
@@ -6424,17 +2902,17 @@ public:
 class Object;
 extern const char Scaleform_GFx_AS3_fl_geom_Matrix3DTI[];
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Object* object, const char* name, Value& result) throw();
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Object* object, const char* name, Value& result, const Scaleform::GFx::AS3::Value&) throw();
 
 struct ObjectSlot
 {
-    ObjectSlot& Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D(Object* object, void** result);
+    ObjectSlot& Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D(Object* object, void** result, const Scaleform::GFx::AS3::Value& from);
 };
 
-ObjectSlot& ObjectSlot::Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D(Object* vm, void** to)
+ObjectSlot& ObjectSlot::Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D(Object* vm, void** to, const Scaleform::GFx::AS3::Value& from)
 {
     Value r;
-    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_geom_Matrix3DTI, r);
+    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_geom_Matrix3DTI, r, from);
     *to = r.value;
     return *this;
 }
@@ -6471,12 +2949,12 @@ struct Scaleform_GFx_AS3_Value
 };
 
 extern const char Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI[];
-void Scaleform_GFx_AS3_Impl_CoerceInternal(void* source, const char* name, Scaleform_GFx_AS3_Value* out) throw();
+void Scaleform_GFx_AS3_Impl_CoerceInternal(void* source, const char* name, Scaleform_GFx_AS3_Value* out, const Scaleform::GFx::AS3::Value&) throw();
 
-void* Scaleform_GFx_AS3_Impl_Coerce_ctor_PerspectiveProjection(void* self, void* vm, unsigned __int64* to)
+void* Scaleform_GFx_AS3_Impl_Coerce_ctor_PerspectiveProjection(void* self, void* vm, unsigned __int64* to, const Scaleform::GFx::AS3::Value& from)
 {
     Scaleform_GFx_AS3_Value r;
-    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI, &r);
+    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI, &r, from);
     *to = r.aux;
     return self;
 }
@@ -8386,15 +4864,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_geom_Point_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_geom_Point_vftable;
     return this;
 }
@@ -10880,7 +7358,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_geom::ColorTransform::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -11035,7 +7513,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_geom::Matrix3D::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -11154,7 +7632,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_geom::Matrix::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -11273,7 +7751,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_geom::PerspectiveProjection::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -11424,7 +7902,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_geom::Point::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -11543,7 +8021,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_geom::Rectangle::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -11662,7 +8140,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_geom::Transform::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -11820,7 +8298,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_geom::Vector3D::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -12288,7 +8766,7 @@ struct PerspectiveProjection
 };
 
 // Reports the angle in degrees from the ratio.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 double PerspectiveProjection::CalculateFOV(float stageWidth)
 {
     return atan((double)stageWidth / (focalLength * 2.0)) * 114.59155902616465;
@@ -15381,22 +11859,25 @@ void Vector3D::decrementBy(void* unused, Vector3D* v)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_decrementBy
 
 // @f4 0x1423cf170  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:273
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr(void* apThis, void** apOut);
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr(void* apThis, void** apOut, Scaleform::GFx::AS3::Instances::fl_geom::Point*);
 
-void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_AS3_Obj_Geom_All(void* apThis, void** apOut)
+void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_AS3_Obj_Geom_All(void* apThis, void** apOut,
+    Scaleform::GFx::AS3::Instances::fl_geom::Point* point)
 {
 	*apOut = 0;
-	Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr(apThis, apOut);
+	Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr(apThis, apOut, point);
 	return apOut;
 }
 
 // @f4 0x1423cf2c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:541
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr(void* apThis, void** apOut);
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr(void* apThis, void** apOut,
+    Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*);
 
-void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj_Geom_All(void* apThis, void** apOut)
+void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj_Geom_All(void* apThis, void** apOut,
+    Scaleform::GFx::AS3::Instances::fl_geom::Vector3D* v)
 {
 	*apOut = 0;
-	Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr(apThis, apOut);
+	Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr(apThis, apOut, v);
 	return apOut;
 }
 
@@ -15972,12 +12453,14 @@ void PerspectiveProjection::focalLengthGet(unsigned __int64* result) const
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_focalLengthGet
 
 // @f4 0x1423cfa30  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:465
-void Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr(void* apThis, void** apOut);
+void Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr(void* apThis, void** apOut,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject*);
 
-void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_AS3_Obj_Geom_All(void* apThis, void** apOut)
+void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_AS3_Obj_Geom_All(void* apThis, void** apOut,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject* relativeTo)
 {
 	*apOut = 0;
-	Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr(apThis, apOut);
+	Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr(apThis, apOut, relativeTo);
 	return apOut;
 }
 
@@ -16198,7 +12681,7 @@ extern "C" void Scaleform_GFx_AS3_VM_ThrowError(void* owner, Scaleform_GFx_AS3_V
 extern "C" void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode* object);
 
 // Resolves the table's entry 1001, stores it and releases the temporary
-// reference.  src: reasoned name
+// reference.  src: PDB 1.10.155 (name)
 void Matrix3D::interpolate()
 {
     void* owner = pTraits->owner;
@@ -16371,7 +12854,7 @@ struct Point
 };
 
 // Reports the length of the two components.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void Point::lengthGet(double* result)
 {
     *result = sqrt(x * x + y * y);
@@ -17350,7 +13833,7 @@ void Vector3D::scaleBy(const Value&, double s)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_scaleBy
 
 // @f4 0x1423d3c30  Scaleform/gfx/as3/obj/geom/as3_obj_geom_rectangle.cpp:418
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_geom::Rectangle::setEmpty
 
 void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_setEmpty()
 {
@@ -18431,13 +14914,14 @@ struct Matrix;
 }
 }
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(Scaleform::GFx::AS3::Instances::fl_geom::Matrix* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(Scaleform::GFx::AS3::Instances::fl_geom::Matrix* self, Result** out, Scaleform::GFx::AS3::Instances::fl_geom::Point*);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All(Scaleform::GFx::AS3::Instances::fl_geom::Matrix* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All(Scaleform::GFx::AS3::Instances::fl_geom::Matrix* self, Result** out,
+    Scaleform::GFx::AS3::Instances::fl_geom::Point* point)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(self, out, point);
     return out;
 }
 
@@ -18573,13 +15057,14 @@ struct Matrix3D;
 }
 }
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D* self, Result** out, Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_All(Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_All(Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D* self, Result** out,
+    Scaleform::GFx::AS3::Instances::fl_geom::Vector3D* v)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(self, out, v);
     return out;
 }
 
@@ -19105,7 +15590,7 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_zSet(Scaleform_GFx_AS3_Instanc
 // @f4 0x142b33b00  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

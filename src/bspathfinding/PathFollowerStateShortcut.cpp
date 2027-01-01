@@ -37,6 +37,7 @@ extern "C" PathFollowerStateShortcut* PathFollowerStateShortcut_ctor(PathFollowe
 }   // namespace ns_PathFollowerStateShortcut_ctor
 
 // @f4 0x142569840  bspathfinding/PathFollowerStateShortcut.cpp:301
+// src: PDB 1.10.155 name PathFollowerStateShortcut::SaveGame.
 class BSPathingStreamWrite
 {
 public:
@@ -50,7 +51,7 @@ public:
     virtual void Unknown07();
     virtual void Unknown08();
     virtual void Unknown09();
-    virtual void WriteBool(bool value);
+    virtual void DoWrite(bool value);
 };
 
 struct SavedStateRecord {
@@ -59,15 +60,15 @@ struct SavedStateRecord {
     uint32_t valueB;
     bool flag;
 
-    void Save(BSPathingStreamWrite* arStream) const;
+    void SaveGame(BSPathingStreamWrite* arStream) const;
 };
 
-// src: reasoned name (writes two 32-bit fields and a flag to the save stream)
-void SavedStateRecord::Save(BSPathingStreamWrite* arStream) const
+// description (ours): (writes two 32-bit fields and a flag to the save stream)
+void SavedStateRecord::SaveGame(BSPathingStreamWrite* arStream) const
 {
     arStream->WriteUInt32(valueA);
     arStream->WriteUInt32(valueB);
-    arStream->WriteBool(flag);
+    arStream->DoWrite(flag);
 }
 
 // @f4 0x142569890  bspathfinding/PathFollowerStateShortcut.cpp:311
@@ -78,12 +79,20 @@ struct Target {
     uint32_t unk24;
 };
 
+struct BSPathingStreamRead {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void DoRead(uint32_t*);
+};
+
 extern "C" void PathFollowerStateShortcut_LoadGame(Target* self, void* arStream)
 {
     void** vtable = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<void(*)(void*, uint32_t*)>(vtable[4])(arStream, &self->unk1c);
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(&self->unk1c);
     vtable = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<void(*)(void*, uint32_t*)>(vtable[4])(arStream, &self->unk20);
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(&self->unk20);
     vtable = *reinterpret_cast<void***>(arStream);
     reinterpret_cast<void(*)(void*, uint32_t*)>(vtable[10])(arStream, &self->unk24);
 }

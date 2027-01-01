@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
@@ -223,13 +224,13 @@ extern "C" void BGSObjectInstance_ctor_TESForm(void* payload, void* node, void* 
 // Runs the secondary event step.  src: reasoned name
 extern "C" void TESObjectREFR_RemoveAmmo(void* object, uint32_t value);
 
-// A reference-counted object with a deleting slot.  src: reasoned name
+// A reference-counted object with a deleting slot.  src: PDB 1.10.155 (name)
 struct TBO_InstanceData {
     virtual void Delete(uint32_t flags);  // 0x00
     volatile long uiRefCount;               // 0x08
 };
 
-// The node payload built for the complex case.  src: reasoned name
+// The node payload built for the complex case.  src: PDB 1.10.155 (name)
 struct BGSObjectInstance {
     void* pObject;        // 0x00
     TBO_InstanceData* spInstanceData;    // 0x08
@@ -246,11 +247,6 @@ struct Object {
     ObjectVTable* vtable;  // 0x00
 };
 
-// The event node: its kind byte sits at 0x1a.  src: reasoned name
-struct TESForm {
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;  // 0x1a
-};
 
 // The event being handled.  src: reasoned name
 struct EquippedItem {
@@ -746,11 +742,12 @@ int Actor_lambda_770c739d_helper_func_cdecl(void* apGeometry)
 }   // namespace ns_Actor_lambda_770c739d_helper_func_cdecl
 
 // @f4 0x140dca980  game/ai/Actor.cpp:23414
+// src: PDB 1.10.155 name UpdateFightReaction.
 extern int TESReactionForm_GetFactionCombatRelation(void* object, void* data);
 
-// src: reasoned name; resolves the lookup value for a selector, falling back to the selector itself.
+// description (ours): resolves the lookup value for a selector, falling back to the selector itself.
 // The lookup operates on the field at offset 0x30 of the object.
-int ResolveSelectorValue(unsigned int selector, void* object, void* data)
+int UpdateFightReaction(unsigned int selector, void* object, void* data)
 {
     int etempReaction = TESReactionForm_GetFactionCombatRelation(&((unsigned char*)object)[0x30], data);
     switch (selector) {
@@ -767,12 +764,6 @@ int ResolveSelectorValue(unsigned int selector, void* object, void* data)
 
 // @f4 0x140dcac70  game/ai/Actor.cpp:24576
 namespace ns_GetVATSPickFilter {
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    void* pData;
-};
 
 extern uint32_t eFXColliderLayer;
 extern void* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
@@ -812,7 +803,7 @@ struct BSPointerHandleSmartPointer {
     Actor* m_pObject;   // +0x00
 };
 
-// Tests whether the object may be used.  src: reasoned name
+// Tests whether the object may be used.  src: PDB 1.10.155 (name)
 bool IsCriminalValid(BSPointerHandleSmartPointer* aspCriminal)
 {
     Actor* pObject = aspCriminal->m_pObject;
@@ -1831,7 +1822,7 @@ extern "C" int Actor_lambda_f2f103e8_operator_call(Cls* self, Ref** handle)
 
 // @f4 0x140dccd10  game/ai/Actor.cpp:30663
 namespace ns_Actor_lambda_866ea7a0_operator_call {
-// The global state the scale is checked against.  src: reasoned name
+// The global state the scale is checked against.  src: PDB 1.10.155 (name)
 struct VATS
 {
     char pad0[0x40];
@@ -2011,11 +2002,6 @@ extern "C" uint32_t Actor_lambda_3c5f421d_operator_call(FindFunctor* self, const
 
 // @f4 0x140dcd220  game/ai/Actor.cpp:34226
 namespace ns_Actor_lambda_3c472706_operator_call {
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType;               // 0x1a
-};
 
 struct Inner;
 
@@ -3091,12 +3077,6 @@ uint32_t Actor_lambda_377511b3_operator_call(char* self, char* arEquippedWeapon)
 
 // @f4 0x140dce350  game/misc/ActorUtils.h:61
 namespace ns_Actor_lambda_ca9b9bcf_operator_call {
-class TESForm
-{
-public:
-    char pad00[0x1A];
-    uint8_t cFormType;           // 0x1A
-};
 
 // The actor's inventory-change listener interface (slot 6 takes the signed count).
 class Actor
@@ -3453,10 +3433,10 @@ uint32_t Actor_lambda_f6a63d52_operator_call(char* self, char* arEquippedItem)
 
 // @f4 0x140dce780  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_Actor_lambda_01f7d51f_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int TESObjectREFR_IsObjectStackEquippedFunctor_operator_call(void*, void*);
 int Actor_lambda_01f7d51f_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return TESObjectREFR_IsObjectStackEquippedFunctor_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -3716,10 +3696,10 @@ int32_t Actor_lambda_db9b5a7e_operator_call(void* self, layout::EquippedItem* ar
 namespace ns_Actor_lambda_346f0c03_operator_call {
 struct lambda_346f0c03 { CalcEquippedWeightFunctor* arFunctor; };   // the members used here
 
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int CalcEquippedWeightFunctor_operator_call(void*, void*);
 int Actor_lambda_346f0c03_operator_call(lambda_346f0c03* self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return CalcEquippedWeightFunctor_operator_call(self->arFunctor, arItem);
     }
     return BSContainer::Continue;
@@ -4052,7 +4032,7 @@ int Owner::Actor_lambda_90a2a01d_operator_call(Target* apForm)
 namespace ns_Actor_lambda_a0726c5a_operator_call {
 struct Context;
 
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ActorKnowledge {
     char unknown000[0x18];
     uint32_t eFactionFightReaction;
@@ -4152,13 +4132,13 @@ int Actor_lambda_299ca26b_operator_call(Source* source, Actor* arEquippedWeapon)
 
 // @f4 0x140dcef30  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_Actor_lambda_3d1c463c_operator_call {
-uint8_t BGSInventoryItem_IsEquipped_uint(char*, uint32_t);
+uint8_t BGSInventoryItem_IsEquipped(char*, uint32_t);
 uint32_t ActorUtils_ArmorRatingVisitorBase_operator_call(char*, char*, uint32_t);
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_3d1c463c_operator_call(char* self, char* arItem, uint32_t arg2)
 {
-    uint8_t result1 = BGSInventoryItem_IsEquipped_uint(arItem, 0);
+    uint8_t result1 = BGSInventoryItem_IsEquipped(arItem, 0);
     if (result1 != 0) {
         char* value2 = *reinterpret_cast<char**>(self);
         uint32_t value3 = arg2 | 0xffffffff;
@@ -4170,10 +4150,10 @@ uint32_t Actor_lambda_3d1c463c_operator_call(char* self, char* arItem, uint32_t 
 
 // @f4 0x140dcef90  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_Actor_lambda_982407ef_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int GetClothingValueVisitor_operator_call(void*, void*);
 int Actor_lambda_982407ef_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return GetClothingValueVisitor_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -4182,10 +4162,10 @@ int Actor_lambda_982407ef_operator_call(void** self, void* arItem) {
 
 // @f4 0x140dceff0  shared/tesforms/world/TESObjectREFR.h:1072
 namespace ns_Actor_lambda_47a53347_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int Actor_lambda_ce679d6a_operator_call(void*, void*);
 int Actor_lambda_47a53347_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return Actor_lambda_ce679d6a_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -6047,11 +6027,11 @@ struct ElementList {
     Element* end() const { return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size; }
 };
 
-extern bool BGSInventoryItem_IsEquipped_uint(Element* element, int flags);
+extern bool BGSInventoryItem_IsEquipped(Element* element, int flags);
 extern int TESObjectREFR_IsObjectStackEquippedFunctor_operator_call(void* context, Element* element);
 
 inline int Visit(Element* element, void** context) {
-    if (BGSInventoryItem_IsEquipped_uint(element, 0)) {
+    if (BGSInventoryItem_IsEquipped(element, 0)) {
         return TESObjectREFR_IsObjectStackEquippedFunctor_operator_call(*context, element);
     }
     return 1;
@@ -6218,7 +6198,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_0b4ea719(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -6229,10 +6209,6 @@ void ExtraInteraction::ForEach(void* arFunctor)
 
 // @f4 0x140dd1cc0  bscore/BSTArray.h:712
 namespace ns_BSTArray_TESBoundObject_BSTArrayHeapAllocator_ForEach_lambda_168a5c8f {
-struct TESForm {
-    uint8_t pad0[0x1a];
-    uint8_t cFormType;
-};
 
 struct TBO_InstanceData {
     virtual ~TBO_InstanceData();
@@ -6280,11 +6256,6 @@ int BSTArray_TESBoundObject_BSTArrayHeapAllocator_ForEach_lambda_168a5c8f(const 
 
 // @f4 0x140dd1dc0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_16bf7479 {
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem
 {
@@ -7022,7 +6993,7 @@ int IdArray::BSTArray_ForEach_lambda_23c36457(Visitor* functor)
 
 // @f4 0x140dd2380  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_2a1e788c {
-bool HasIndexedStackActivity(const void* stack, uint32_t index);
+bool BGSInventoryItem_IsEquipped(const void* stack, uint32_t index);
 int BGSInventoryItem_SumStackCounts(void* p);
 
 struct BGSInventoryItem {
@@ -7040,7 +7011,7 @@ struct Ctx {
     {
         if (e->pObject == *apObj) {
             *bhasObject = true;
-            *bobjectIsEquipped = HasIndexedStackActivity(e, 0);
+            *bobjectIsEquipped = BGSInventoryItem_IsEquipped(e, 0);
             *uscount = (uint16_t)BGSInventoryItem_SumStackCounts(e);
             return 0;
         }
@@ -7069,7 +7040,7 @@ int Array::BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_2a1e78
         int r = 1;
         if (it->pObject == *functor->apObj) {
             *functor->bhasObject = true;
-            *functor->bobjectIsEquipped = HasIndexedStackActivity(it, 0);
+            *functor->bobjectIsEquipped = BGSInventoryItem_IsEquipped(it, 0);
             *functor->uscount = (uint16_t)BGSInventoryItem_SumStackCounts(it);
             r = 0;
         }
@@ -7597,11 +7568,11 @@ struct ElementList {
     Element* end() const { return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size; }
 };
 
-extern bool BGSInventoryItem_IsEquipped_uint(Element* element, int flags);
+extern bool BGSInventoryItem_IsEquipped(Element* element, int flags);
 extern int CalcEquippedWeightFunctor_operator_call(void* context, Element* element);
 
 inline int Visit(Element* element, void** context) {
-    if (BGSInventoryItem_IsEquipped_uint(element, 0)) {
+    if (BGSInventoryItem_IsEquipped(element, 0)) {
         return CalcEquippedWeightFunctor_operator_call(*context, element);
     }
     return 1;
@@ -7698,7 +7669,6 @@ struct Object;
 struct Object2;
 struct Object3;
 struct Object4;
-struct TESForm;
 struct Object6;
 struct Object7;
 struct EquippedWeapon;
@@ -7711,12 +7681,6 @@ struct Object3
 struct Object4
 {
     unsigned char m0; // +0x0
-};
-
-struct TESForm
-{
-    uint8_t pad0[0x1a];
-    unsigned char cFormType; // +0x1a
 };
 
 struct Object6
@@ -7836,7 +7800,7 @@ public:
     void* spStackData;   // 0x08
 };
 
-bool BGSInventoryItem_IsEquipped_uint(const void* apItem, uint32_t auiStackIndex);
+bool BGSInventoryItem_IsEquipped(const void* apItem, uint32_t auiStackIndex);
 
 class ArmorRatingVisitor
 {
@@ -7850,7 +7814,7 @@ struct ArmorRatingFunctor
 
     ForEachResult operator()(const LocalBGSInventoryItem& arItem) const
     {
-        if (BGSInventoryItem_IsEquipped_uint(&arItem, 0))
+        if (BGSInventoryItem_IsEquipped(&arItem, 0))
             return pVisitor->ActorUtils_ArmorRatingVisitorBase_operator_call(arItem, 0xFFFFFFFF);
         return Continue;
     }
@@ -8000,12 +7964,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_4512e3f0
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
 
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
-
 struct EquippedWeapon
 {
     TESForm* Item_pObject;
@@ -8149,11 +8107,6 @@ int TrackedItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda
 // @f4 0x140dd2e80  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_5231fff4 {
 
-// A form's type byte.  src: F4SE (GameForms.h, formType at 0x1A)
-struct TESForm {
-    char pad00[0x1A];
-    unsigned char cFormType;  // +0x1A
-};
 
 
 // A form together with its instance data.  src: PDB 1.10.155
@@ -8264,7 +8217,7 @@ struct Item
     void* spStackData;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(Item* item, void* arg);
+bool BGSInventoryItem_IsEquipped(Item* item, void* arg);
 int GetClothingValueVisitor_operator_call(void* visitor, Item* item);
 
 struct BSTArray_BGSInventoryItem
@@ -8285,7 +8238,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_982407ef(BSTA
     int result = 1;
     for (; it != last; ++it)
     {
-        if (BGSInventoryItem_IsEquipped_uint(it, 0))
+        if (BGSInventoryItem_IsEquipped(it, 0))
         {
             result = GetClothingValueVisitor_operator_call(*functor, it);
             if (result != 1)
@@ -8495,7 +8448,7 @@ struct Actor {
     virtual void s159();
     virtual void s160();
     virtual void s161();
-    virtual __int64 s162(int, __int64);
+    virtual __int64 GetBiped(int, __int64);
 };
 
 __declspec(noalias) void Actor_AdjustArrowsInQuiver(__int64, __int64, int, int);
@@ -8566,7 +8519,7 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
                     v1025 = (__int64)(*(__int64*)((char*)(v1018) + 16));
                     v1026.rz_v = (unsigned int)(*(int*)((char*)(v1010.rz_v) + 24));
                     v1027 = (__int64)(*(__int64*)((char*)(v1025)));
-                    v1032 = (__int64)((Actor*)(v1025))->s162((int)((int)(v1023)), (__int64)(v1017));
+                    v1032 = (__int64)((Actor*)(v1025))->GetBiped((int)((int)(v1023)), (__int64)(v1017));
                     v1041 = (__int64)(*(__int64*)((char*)(v1018) + 16));
 
                     v1043 = (__int64)(v1032);
@@ -8692,11 +8645,6 @@ uint32_t EntryArray::BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lamb
 
 // @f4 0x140dd3220  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_800ab743 {
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType;               // 0x1a
-};
 
 struct EquippedItem
 {
@@ -8792,12 +8740,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_8f566b79
 // BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_8f566b79: hands each item of an array whose object has the filter's type to Actor_lambda_a33f43eb_operator_call with the filter's
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
-
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedWeapon
 {
@@ -8924,12 +8866,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_98ac00c4
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
 
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
-
 struct EquippedWeapon
 {
     TESForm* Item_pObject;
@@ -9013,7 +8949,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_9a100de1(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -9024,11 +8960,6 @@ void ExtraInteraction::ForEach(void* arFunctor)
 
 // @f4 0x140dd3730  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a1711b5a {
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType;               // 0x1a
-};
 
 struct EquippedItem
 {
@@ -9390,12 +9321,6 @@ struct ArrayElementDeleter {
 }
 
 
-// A form.  src: RTTI; layout src: modding community (TESForm, form type at +0x1a)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t formType;
-};
 
 // The instance data of a base object (its mods).  src: RTTI
 
@@ -9453,7 +9378,7 @@ public:
 struct ReleaseSoundsBa68b3c5 {
     BSContainer::ForEachResult operator()(EquippedItem& item)
     {
-        if (item.item.object->formType == formType) {
+        if (item.item.object->cFormType == formType) {
             static_cast<EquippedWeaponData*>(item.data.get())->EquippedWeaponData_ReleaseSounds(false);
         }
         return BSContainer::Continue;
@@ -9512,15 +9437,6 @@ uint32_t BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_c535e4f1
 // @f4 0x140dd3be0  bscore/BSTArray.h:712
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_db719a40 {
 
-class TESForm {
-public:
-    uint64_t unk00;
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint16_t sInGameFormFlags;
-    uint8_t formType;
-};
-
 class TESObjectWEAP : public TESForm {};
 
 
@@ -9553,7 +9469,7 @@ struct ReparentWeaponsFunctor {
     ActorOwner* const& owner;
 
     BSContainer::ForEachResult operator()(const EquippedItem& item) const {
-        TESObjectWEAP* weapon = item.object->formType == formType ? static_cast<TESObjectWEAP*>(item.object) : 0;
+        TESObjectWEAP* weapon = item.object->cFormType == formType ? static_cast<TESObjectWEAP*>(item.object) : 0;
         if (weapon) {
             TaskQueueInterface_pInstance->QueueReparentWeapon(owner->actor, weapon, item.equipIndex, false);
         }
@@ -9599,7 +9515,6 @@ BSContainer::ForEachResult EquippedItemArray::BSTArray_EquippedItem_BSTArrayHeap
 namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dee7d91d {
 namespace BSContainer{enum ForEachResult{Stop,Continue};}
 class ActorValueInfo;class TESBoundObject:public TESForm{};
-template<class T>class NiPointer{public:T* m_pObject;};
 template<class T>class BSTArrayConstIterator{const T* item;public:BSTArrayConstIterator():item(0){}explicit BSTArrayConstIterator(const T* p):item(p){}const T& operator*()const{return *item;}bool operator!=(const T* end)const{return item!=end;}BSTArrayConstIterator& operator++(){++item;return *this;}};
 template<class T,class A>class BSTArray:public A,public BSTArrayBase{public:BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIterator<T>();return BSTArrayConstIterator<T>(static_cast<const T*>(this->data));}const T* end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}template<class F>BSContainer::ForEachResult ForEach(const F& functor)const{BSTArrayConstIterator<T> current=begin();const T* finish=end();BSContainer::ForEachResult result=BSContainer::Continue;for(;current!=finish;++current){result=functor(*current);if(result!=BSContainer::Continue)break;}return result;}};
 class BGSObjectInstance{public:TESBoundObject* pObject;TBO_InstanceData* spInstanceData;};class EquippedItem{public:BGSObjectInstance Item;const BGSEquipSlot* pEquipSlot;BGSEquipIndex EquipIndex;NiPointer<EquippedItemData> spData;};
@@ -9611,7 +9526,7 @@ struct WeaponSetupAction{Actor* actor;const bool& playIdle;
  void operator()(const EquippedItem& entry,BGSEquipIndex index)const{
  const BGSObjectInstance& item=entry.Item;
  const BGSObjectInstanceT<TESObjectWEAP>& instance=static_cast<const BGSObjectInstanceT<TESObjectWEAP>&>(item);
- static_cast<EquippedWeaponData*>(entry.spData.m_pObject)->PreloadWeapon(actor,instance);static_cast<EquippedWeaponData*>(entry.spData.m_pObject)->SetupFireSounds(*actor,instance);
+ static_cast<EquippedWeaponData*>(entry.spData.getPtr())->PreloadWeapon(actor,instance);static_cast<EquippedWeaponData*>(entry.spData.getPtr())->SetupFireSounds(*actor,instance);
  if(playIdle){const TESObjectWEAP::InstanceData* data=static_cast<const TESObjectWEAP::InstanceData*>(static_cast<const void*>(item.spInstanceData));BGSSoundDescriptorForm* sound=data?data->pIdleSound:static_cast<const TESObjectWEAP*>(item.pObject)->GetIdleSound();if(sound)ActorSounds::PlayWeaponIdleSound(*actor,index,*sound);}
  }
 };
@@ -9630,12 +9545,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_f00d9f8d
 // BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_f00d9f8d: hands each item of an array whose object has the filter's type to Actor_lambda_05b5fd17_operator_call with the filter's
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
-
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedWeapon
 {
@@ -9831,7 +9740,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_f2f103e8(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -10001,7 +9910,7 @@ void BGSInventoryList::BGSInventoryList_ForEach_EquipActorOutfitItemsFunctor(voi
 // @f4 0x140dd4290  bscore/BSTArray.h:688
 namespace ns_BSTArray_ForEach_FindObjRefIDFunctor {
 // The search arguments: the key to look for, an optional comparison function
-// and the flag it or the caller sets on a match.  src: reasoned name
+// and the flag it or the caller sets on a match.  src: PDB 1.10.155 (name)
 struct FindObjRefIDFunctor {
     uint64_t pObject;     // 0x00
     int32_t iID;  // 0x08
@@ -12360,7 +12269,7 @@ struct BGSInventoryItem
     Stack* spStackData;
 };
 
-extern "C" bool BGSInventoryItem_IsEquipped_uint(const void* apItem, unsigned int auiIndex);
+extern "C" bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int auiIndex);
 extern "C" unsigned int BGSInventoryItem_SumStackCounts(const BGSInventoryItem* apItem);
 
 class TESBoundObject;
@@ -12408,7 +12317,7 @@ struct Lambda
             if (pCur->pObject == *pO->ppTarget)
             {
                 *pO->pbFound = true;
-                *pO->pbActive = BGSInventoryItem_IsEquipped_uint(pCur, 0);
+                *pO->pbActive = BGSInventoryItem_IsEquipped(pCur, 0);
                 *pO->pusTotal = (unsigned short)BGSInventoryItem_SumStackCounts(pCur);
                 eResult = Stop;
             }
@@ -13055,14 +12964,6 @@ enum ForEachResult : __int32 {
 
 struct AIProcess;
 
-struct TESForm {
-	__int64 pad0;
-	__int64 pad8;
-	__int64 pad10;
-	unsigned __int16 pad18;
-	unsigned char cFormType;
-};
-
 struct EquippedItem {
 	TESForm* pObject;
 	__int64 pad8;
@@ -13146,14 +13047,6 @@ enum ForEachResult : __int32 {
 }
 
 struct LocalAIProcess;
-
-struct TESForm {
-	__int64 pad0;
-	__int64 pad8;
-	__int64 pad10;
-	unsigned __int16 pad18;
-	unsigned char cFormType;
-};
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -13239,14 +13132,6 @@ enum ForEachResult : __int32 {
 
 struct LocalAIProcess;
 
-struct TESForm {
-	__int64 pad0;
-	__int64 pad8;
-	__int64 pad10;
-	unsigned __int16 pad18;
-	unsigned char cFormType;
-};
-
 struct EquippedItem {
 	TESForm* pObject;
 	__int64 pad8;
@@ -13316,10 +13201,6 @@ BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_55818
 
 // @f4 0x140dd7370  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_5a7c05b1 {
-struct TESForm {
-    char field_00[0x1a];
-    uint8_t cFormType;
-};
 
 struct EquippedItem {
     TESForm* Item_pObject;
@@ -13398,14 +13279,6 @@ public:
     T* end() const { return size ? data + size : 0; }
 };
 
-// src: PC_PDB_2019 (TESForm, reduced)
-class TESForm
-{
-public:
-    void* vtable;                 // 00
-    char pad08[0x12];             // 08
-    unsigned char cFormType;       // 1a
-};
 
 
 struct RemoveTorchFunctor;
@@ -13608,12 +13481,6 @@ extern float appTimer_fDelta;
 struct Target;
 void AimModel_Update(Target* target, float value) throw();
 
-struct TESForm
-{
-	char pad00[0x1a];
-	uint8_t cFormType;           // 0x1a
-};
-
 struct EntryTarget
 {
 	char pad00[0x20];
@@ -13728,11 +13595,6 @@ struct BSAutoLock {
     BSSpinLock* lock;
 };
 
-struct TESForm {
-    uint8_t unknown00[0x1a];
-    uint8_t cFormType;
-};
-
 struct EquippedWeapon {
     TESForm* Item_pObject;
     uint8_t unknown08[0x20];
@@ -13832,14 +13694,6 @@ enum ForEachResult : __int32 {
 }
 
 struct AIProcess;
-
-struct TESForm {
-	__int64 pad0;
-	__int64 pad8;
-	__int64 pad10;
-	unsigned __int16 pad18;
-	unsigned char cFormType;
-};
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -13988,14 +13842,6 @@ enum ForEachResult : __int32 {
 
 struct AIProcess;
 
-struct TESForm {
-	__int64 pad0;
-	__int64 pad8;
-	__int64 pad10;
-	unsigned __int16 pad18;
-	unsigned char cFormType;
-};
-
 struct EquippedItem {
 	TESForm* pObject;
 	__int64 pad8;
@@ -14080,12 +13926,6 @@ struct BSAutoLock
     }
 
     BSSpinLock* lock;
-};
-
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType;                   // 0x1a
 };
 
 struct Handler
@@ -14286,7 +14126,7 @@ struct EntryOwner {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(Entry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(Entry* entry, void* filter) throw();
 uint32_t ActorUtils_ArmorRatingVisitorBase_operator_call(EntryVisitor* visitor, Entry* entry, uint32_t index) throw();
 
 class TESObjectREFR
@@ -14324,7 +14164,7 @@ template <class F> void TESObjectREFR::ForEachEquippedItem(F& arFunctor) const
     it.p = list->Begin();
     Entry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (ActorUtils_ArmorRatingVisitorBase_operator_call((EntryVisitor*)&arFunctor, it.p, (uint32_t)-1) != ::BSContainer::Continue)
                 break;
         }
@@ -14381,7 +14221,7 @@ struct TESObjectREFR {
 
 struct CalcEquippedWeightFunctor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t CalcEquippedWeightFunctor_operator_call(CalcEquippedWeightFunctor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -14395,7 +14235,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, CalcEquippedWeightFunctor* ar
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (CalcEquippedWeightFunctor_operator_call(arFunctor, it.p) != BSContainer::Continue)
                 break;
         }
@@ -14450,7 +14290,7 @@ struct TESObjectREFR {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t GetClothingValueVisitor_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -14464,7 +14304,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (GetClothingValueVisitor_operator_call(arFunctor, it.p) != BSContainer::Continue)
                 break;
         }
@@ -15599,12 +15439,6 @@ struct Context
 {
     Actor* __this;
     uint8_t* btransacts;
-};
-
-struct TESForm
-{
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
 };
 
 struct BSTTuple_TESForm_ptr_BGSTypedFormValuePair_SharedVal
@@ -20500,9 +20334,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -20524,13 +20358,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_0b9c2137(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = Actor_lambda_0b9c2137_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -20551,9 +20385,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -20575,13 +20409,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_4a732a31(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = Actor_lambda_4a732a31_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {

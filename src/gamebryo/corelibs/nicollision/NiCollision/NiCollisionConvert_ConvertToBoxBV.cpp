@@ -1,8 +1,11 @@
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "MemoryManager.h"
 #include "shared/NiBoundingVolume.h"
 #include "types/NiStream.h"
+#include "NiPoint3.h"
 
 // src: PC_PDB_2019 0x141bf3380 (function name)
 // src: PDB 1.10.155 (class, member, method, parameter and local names, layouts)
@@ -18,26 +21,6 @@ inline void* operator new(unsigned __int64 aSize)
     return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
-// src: PDB 1.10.155 (members, constructors, assignment)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // NiPoint3::ZERO, UNIT_X, UNIT_Y, UNIT_Z and UNIT_ALL (src: PDB 1.10.155), static members the shared map does not name
 extern const NiPoint3 NiPoint3_ZERO;

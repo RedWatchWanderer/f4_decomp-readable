@@ -1220,7 +1220,7 @@ struct MemoryHeap
     virtual void unk58() = 0;
     virtual void unk60() = 0;
     virtual void unk68() = 0;
-    virtual void* unk70(void* context, uint32_t size, uint32_t* info) = 0;
+    virtual void* AllocAutoHeap(void* context, uint32_t size, uint32_t* info) = 0;
     virtual void* GetAllocHeap(void* context) = 0;
 };
 
@@ -1262,7 +1262,7 @@ void TreeText::Init(Allocator* pallocator,
     ParagraphFormat pfmt;
     TextFormat tfmt;
 
-    void* memory = Scaleform_Memory_pGlobalHeap->unk70(this, 0x150, &allocationInfo);
+    void* memory = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(this, 0x150, &allocationInfo);
     DocView* newView = memory != 0 ? Scaleform_Render_Text_DocView_ctor(memory, pallocator, fntMgr, log) : 0;
 
     DocView* previousView = data->docView;
@@ -1698,7 +1698,7 @@ public:
 	virtual void V11();
 	virtual void V12();
 	virtual void V13();
-	virtual unsigned __int64 V14(TreeText*, unsigned int, void*);
+	virtual unsigned __int64 AllocAutoHeap(TreeText*, unsigned int, void*);
 };
 
 struct Result0
@@ -1726,7 +1726,7 @@ void TreeText::SetLayout(unsigned __int64 b)
 	Result0* writableData = Scaleform_Render_ContextImpl_Entry_getWritableData(this, 0x400);
 	MemoryHeap* v0 = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x4a;
-	unsigned __int64 r1 = v0->V14(this, 0xc0, &kLocal8);
+	unsigned __int64 r1 = v0->AllocAutoHeap(this, 0xc0, &kLocal8);
 	unsigned __int64 v1;
 	if (r1)
 	{
@@ -2445,7 +2445,7 @@ extern "C" void Scaleform_Render_TreeText_UpdateDefaultTextFormat(void* self, Do
 // @f4 0x142b364f0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

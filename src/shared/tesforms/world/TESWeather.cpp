@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESWeather in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <intrin.h>
@@ -30,6 +31,7 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "BSTArray.inl"
 
 // @f4 0x14048bd70  shared/tesforms/world/TESWeather.cpp:412
 uint32_t WeatherUtils_AverageColors(uint32_t auiColor1, uint32_t auiColor2)
@@ -859,8 +861,9 @@ void TESWeather::MakeDefault()
 }   // namespace ns_TESWeather_MakeDefault
 
 // @f4 0x14048dde0  shared/tesforms/world/TESWeather.cpp:395
+// src: PDB 1.10.155 name AverageDataColors.
 // src: the weather loader interpolates two time-of-day color slots in each row.
-void BlendWeatherColorRows(uint32_t* apData, uint32_t auiNumRows, uint32_t auiNumColumns,
+void AverageDataColors(uint32_t* apData, uint32_t auiNumRows, uint32_t auiNumColumns,
                            uint32_t auiDstCol, uint32_t auiSrcCol1, uint32_t auiSrcCol2) {
     for (uint32_t i = 0; i < auiNumRows; ++i, apData += auiNumColumns) {
         apData[auiDstCol] = 0;
@@ -995,8 +998,9 @@ bool TESWeather_lambda_217fefff_helper_func_cdecl(Record* const& aHandle)
 }   // namespace ns_TESWeather_lambda_217fefff_helper_func_cdecl
 
 // @f4 0x14048e170  shared/tesforms/world/TESWeather.cpp:386
+// src: PDB 1.10.155 name AverageData.
 // src: the weather loader fills intermediate time-of-day slots in cloud alpha rows.
-void BlendWeatherAlphaRows(float* apData, uint32_t auiNumRows, uint32_t auiNumColumns,
+void AverageData_float(float* apData, uint32_t auiNumRows, uint32_t auiNumColumns,
                            uint32_t auiDstCol, uint32_t auiSrcCol1, uint32_t auiSrcCol2) {
     for (uint32_t i = 0; i < auiNumRows; ++i, apData += auiNumColumns)
         apData[auiDstCol] = (apData[auiSrcCol1] + apData[auiSrcCol2]) * 0.5f;
@@ -1287,8 +1291,9 @@ void ShuffleData_unsigned_int(const uint32_t* apSrc, uint32_t auiCount, uint32_t
 }
 
 // @f4 0x14048e6e0  shared/tesforms/world/TESWeather.cpp:370
+// src: PDB 1.10.155 name ShuffleData.
 // src: the weather loader expands compact cloud alpha rows to their in-memory stride.
-void ExpandWeatherAlphaRows(const float* apSrc, uint32_t auiCount, float* apDest,
+void ShuffleData_float(const float* apSrc, uint32_t auiCount, float* apDest,
                             uint32_t auiOldWidth, uint32_t auiNewWidth) {
     const float* pend = apSrc + auiCount;
     while (apSrc != pend) {
@@ -1479,7 +1484,7 @@ extern uint8_t TESObjectSTAT_RTTI_Type_Descriptor[];
 
 struct FormVtbl {
     uint8_t unk00[0x1c8];
-    void (*slot1c8)(void* self);
+    void (*GetFormEditorIDLength)(void* self);
 };
 
 struct FormObj {
@@ -1510,7 +1515,7 @@ int SkyStaticFunctors_InitSkyStaticFunctor_operator_call(SkyStaticFunctors_InitS
         void* rec = TESForm_GetFormByNumericID(tempint);
         apSkyStatic->object = __RTDynamicCast(rec, 0, TESForm_RTTI_Type_Descriptor, TESObjectSTAT_RTTI_Type_Descriptor, 0);
         if (apSkyStatic->object == 0) {
-            holder->pOwner->vtbl->slot1c8(holder->pOwner);
+            holder->pOwner->vtbl->GetFormEditorIDLength(holder->pOwner);
             return BSContainer::Continue;
         }
     }
@@ -1673,25 +1678,8 @@ void* TESWeather_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESWeather_scalar_deleting_dtor
 
 // @f4 0x14048ee80  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+class TESObjectSTAT;
+template unsigned int BSTArray<TESObjectSTAT*, BSTArrayHeapAllocator>::Add(TESObjectSTAT*&&);
 
 // @f4 0x14048eee0  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_TESWeather_WeatherSound_AddTail {
@@ -1748,43 +1736,12 @@ void BSSimpleList_TESWeather_WeatherSound_ptr::BSSimpleList_TESWeather_WeatherSo
 }   // namespace ns_BSSimpleList_TESWeather_WeatherSound_AddTail
 
 // @f4 0x14048efb0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_AddUninitialized(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+class TESObjectSTAT;
+template unsigned int BSTArray<TESObjectSTAT*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14048eff0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_Clear {
-struct TESObjectSTAT;  // TESObjectSTAT
-
-// BSTArray<TESObjectSTAT*, BSTArrayHeapAllocator>
-struct TESObjectSTATPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESObjectSTATPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_Clear
+class TESObjectSTAT;
+template void BSTArray<TESObjectSTAT*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14048f030  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESWeather_57_Create {
@@ -1918,39 +1875,12 @@ OBJECT_TYPE GetTESWeatherFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_TESWeather_57_55_7_GetObjectType
 
 // @f4 0x14048f120  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_MoveItems {
-struct TESObjectSTAT;  // TESObjectSTAT
-
-// BSTArray<TESObjectSTAT*, BSTArrayHeapAllocator>
-struct TESObjectSTATPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void TESObjectSTATPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESObjectSTAT*));
-}
-}   // namespace ns_BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_MoveItems
+class TESObjectSTAT;
+template void BSTArray<TESObjectSTAT*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14048f150  bscore/BSTArray.inl:1040
-void BSTArray_TESObjectSTAT_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+class TESObjectSTAT;
+template void BSTArray<TESObjectSTAT*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x14048f1b0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_TESWeather_WeatherSound_RemoveAll {

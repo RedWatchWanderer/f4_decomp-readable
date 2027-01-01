@@ -212,7 +212,7 @@ BSPathingNode* BSPathingNode::BSPathingNode_ctor_MovementMessage(const BSPathing
 
 // @f4 0x1424cae30  bspathfinding/BSPathingNode.cpp:87
 namespace ns_BSPathingNode_dtor {
-// An object holding a counted pointer at +0x30.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSPathingNode {
     char unknown000[0x30];
     RefObject* spActionAtNode;
@@ -290,7 +290,7 @@ class SavedChild {
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual uint32_t GetSaveType();
+    virtual uint32_t GetType();
     virtual void Save(BSPathingStreamWrite* stream);
 };
 
@@ -313,7 +313,7 @@ void SavedVector::BSPathingNode_Write(BSPathingStreamWrite* stream) {
     stream->WriteFloat(y);
     stream->WriteFloat(z);
     if (child) {
-        uint32_t type = child->GetSaveType();
+        uint32_t type = child->GetType();
         stream->WriteUInt32(type);
         child->Save(stream);
     } else {

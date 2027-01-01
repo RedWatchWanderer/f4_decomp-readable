@@ -15,6 +15,7 @@
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include <intrin.h>
+#include "NiPointer.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -37,40 +38,6 @@ public:
     }
 };
 
-// src: PC_PDB_2019 NiPointer<T>  (gamebryo/corelibs/nimain/nismartpointer.h)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) { }
-
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOldObject = m_pObject;
-        if (pOldObject != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-
-            m_pObject = apObject;
-
-            if (pOldObject)
-                pOldObject->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-
-private:
-    NiPointer(NiPointer&);
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -676,13 +643,13 @@ CombatBehaviorContextThrow::CombatBehaviorContextThrow(const CombatInventoryItem
     CombatController* const pCombatController = CombatBehaviorAccessors::GetCombatController();
     const ActorHandle hContext = pCombatController->hAttacker;
     CombatActorRef kRef;
-    kRef.pActor = pCombatController->spCachedAttacker.m_pObject;
+    kRef.pActor = pCombatController->spCachedAttacker;
     kRef.hActor = kRef.pActor ? BSUntypedPointerHandle_21_5_hNull : hContext;
     CombatActorPtr spattacker;
     if (kRef.hActor.iBits)
     {
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(kRef.hActor, spattacker.spObject);
-        spattacker.pObject = spattacker.spObject.m_pObject;
+        spattacker.pObject = spattacker.spObject;
     }
     else
     {
@@ -718,7 +685,7 @@ CombatBehaviorContextThrow::CombatBehaviorContextThrow(const CombatInventoryItem
 
         spAimController = pAimController;
 
-        CombatProjectileAimController* const pAimOwner = spAimController.m_pObject;
+        CombatProjectileAimController* const pAimOwner = spAimController;
         const BGSEquipIndex kOwnerIndex = EquipIndex;
         unsigned int uiOwnerID;
         if (Weapon.pObject != 0)
@@ -727,9 +694,9 @@ CombatBehaviorContextThrow::CombatBehaviorContextThrow(const CombatInventoryItem
             uiOwnerID = 0;
         pAimOwner->uiOwnerID = uiOwnerID | kOwnerIndex.uiIndex;
         if ((reinterpret_cast<uintptr_t>(&Weapon) & 1) != 0)
-            spAimController.m_pObject->Flags.SetMask(0x1000);
+            spAimController->Flags.SetMask(0x1000);
         else
-            spAimController.m_pObject->Flags.SetMask(0x1000);
+            spAimController->Flags.SetMask(0x1000);
 
         WeaponInstanceData* const pInstanceData =
             static_cast<WeaponInstanceData*>(Weapon.spInstanceData.pPtr);
@@ -743,14 +710,14 @@ CombatBehaviorContextThrow::CombatBehaviorContextThrow(const CombatInventoryItem
 
         const float fAttackSpeed =
             pInstanceData != 0 ? pInstanceData->fAttackSpeed : pWeapon->Data.fAttackSpeed;
-        spAimController.m_pObject->fFireTime = fFireSeconds / fAttackSpeed;
+        spAimController->fFireTime = fFireSeconds / fAttackSpeed;
 
         const float fShortestRange = fCombatRangedThrowMinimumRange_uValue_str;
         const float fMinRange = apEquippedItem->GetMinRange();
-        spAimController.m_pObject->Range.fMinRange =
+        spAimController->Range.fMinRange =
             fMinRange > fShortestRange ? fMinRange : fShortestRange;
 
-        CombatProjectileAimController* const pAim = spAimController.m_pObject;
+        CombatProjectileAimController* const pAim = spAimController;
         if (pAim->UpdateTimer.IsTimeElapsed() && pAim->Flags.IsBitClear(1))
             pAim->UpdateAim();
     }

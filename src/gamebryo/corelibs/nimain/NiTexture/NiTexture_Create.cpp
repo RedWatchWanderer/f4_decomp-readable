@@ -1,6 +1,7 @@
 // Source: disassembly of 0x141ba4d20 and of its same-unit callee 0x141ba4e70; PDB function facts (NiTexture::Create both
 // overloads, params and the local kFileName); PDB class layouts of BSResourceNiBinaryStream, BSResource::StreamBase,
 // NiTexture; PDB function facts of BSResource::StreamBase::IncRef / DecRef; shared MemoryManager.h, NiRefObject.h.
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "NiObject.h"
@@ -11,6 +12,7 @@
 #include "NiPoint3.h"
 #include "NiPoint2.h"
 #include "shared/NiColorA.h"
+#include "BSFixedString.h"
 
 namespace BSResource {
     // src: PC_PDB_2019 BSResource::StreamBase (size 0x10, vtable pointer at 0x0)
@@ -104,14 +106,6 @@ public:
 
 namespace BSStringPool { class Entry; }
 // Q5: private copy of the layout-only shared BSFixedString (the shared header declares no members yet)
-class BSFixedString {
-public:
-    BSFixedString();   // src: map (exe symbol name)
-    BSFixedString(const char* apString);   // src: map (exe symbol name)
-    ~BSFixedString();   // src: map (exe symbol name)
-    BSFixedString& operator=(const BSFixedString& arString);   // src: map (exe symbol name)
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PC_PDB_2019 NiObject (base NiRefObject, 0x10 bytes)
 namespace BSGraphics { class Texture; }

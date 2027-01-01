@@ -10,6 +10,8 @@
 #include "layout/Ptr_Font.h"
 #include "layout/StringLH.h"
 
+namespace Scaleform { namespace GFx { class FontHandle; } }
+
 // @f4 0x1422dd480  Scaleform/kernel/sf_hash.h:283
 namespace ns_Scaleform_HashSetBase_Add_FontHandle {
 struct TaggedStringData
@@ -130,11 +132,11 @@ struct Object
     NodePtr* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndex_FontHandle(Object* object);
+int64_t Scaleform_HashSetBase_findIndex_FontHandle(Object* object, Scaleform::GFx::FontHandle* const&);
 
-NodePtr* Scaleform_HashSetBase_Get_FontHandle(Object* object)
+NodePtr* Scaleform_HashSetBase_Get_FontHandle(Object* object, Scaleform::GFx::FontHandle* const& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndex_FontHandle(object);
+    int64_t index = Scaleform_HashSetBase_findIndex_FontHandle(object, key);
     if (index >= 0)
         return &object->unknown000[index + 1];
     return nullptr;
@@ -947,7 +949,7 @@ struct Font;
 
 struct VTableObjVtbl {
     void* unk00;
-    const char* (*unk08)(Font* self);
+    const char* (*GetName)(Font* self);
 };
 
 struct Font {
@@ -997,7 +999,7 @@ uint64_t Scaleform_HashSetBase_findIndex_FontHandle(Scaleform_HashSetBase* table
     const char* text;
     if ((strObj->unk00 & 0x7fffffffffffffffULL) == 0) {
         Font* obj = node->pFont;
-        text = obj->vtbl->unk08(obj);
+        text = obj->vtbl->GetName(obj);
     } else {
         text = strObj->text;
     }

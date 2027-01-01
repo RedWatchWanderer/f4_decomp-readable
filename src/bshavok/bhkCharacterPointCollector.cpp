@@ -316,7 +316,7 @@ struct Member {
     char unknown000[1];
 };
 
-// An object with a member at +0x408.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct bhkCharacterPointCollector {
     char unknown000[0x408];
     Member CollisionA;
@@ -423,13 +423,6 @@ enum ForEachResult
 };
 }
 
-template <class T>
-class NiPointer  // src: PC_PDB_2019 0x141e1be40
-{
-public:
-    T* m_pObject;  // src: reasoned intrusive pointer storage
-};
-
 struct __declspec(align(16)) hknpCollisionResult  // src: PC_PDB_2019 0x141e1be40
 {
     std::aligned_storage<0x60, 16>::type resultData;
@@ -505,7 +498,7 @@ inline bool HasAddress(T* pointer)
 // src: PC_PDB_2019 0x141e1be40
 BSContainer::ForEachResult bhkCharacterPointCollector::CollisionHandlerFunc::operator()(CollisionData& arData)
 {
-    hknpBSWorld* pworld = bhkNPCollisionObject_GetWorld(arData.spColObj.m_pObject);
+    hknpBSWorld* pworld = bhkNPCollisionObject_GetWorld(arData.spColObj);
     bhkWorld* missingWorld;
     // Q14: Share the null representation between the world and listener lookups.
     memset(&missingWorld, 0, sizeof(missingWorld));
@@ -513,7 +506,7 @@ BSContainer::ForEachResult bhkCharacterPointCollector::CollisionHandlerFunc::ope
     bhkWorld* pbhkWorld = pworld ? pworld->m_userData : missingWorld;
 
     if (HasAddress(pbhkWorld)) {
-        const CFilter filter = arData.spColObj.m_pObject->GetCollisionFilterInfo();
+        const CFilter filter = arData.spColObj->GetCollisionFilterInfo();
         const unsigned int elayer = filter.uiFilter & 0x7f;
         // src: modding community collision layer names
         const unsigned int trapLayer = 14;
@@ -1029,11 +1022,12 @@ void* bhkCharacterPointCollector_scalar_deleting_dtor(void* p, uint32_t flags) {
 }   // namespace ns_bhkCharacterPointCollector_scalar_deleting_dtor
 
 // @f4 0x141e1c780  bscore/BSTArray.inl:584
+// src: PDB 1.10.155 name BSTArray::Add.
 extern void BSTArray_ConstructItems_bhkCharacterPointCollector(uint8_t*, uint32_t, uint32_t, const void*);
 extern const void* const BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable[];
 
 // src: REASONED adds a slot, copies one entry into it on success, and returns the index.
-uint32_t InsertAlignedArrayValueOfSize80(uint8_t* fields, const void* value) {
+uint32_t BSTArray_CollisionData_Allocator_Add(uint8_t* fields, const void* value) {
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields + 8);
     const void* callback[] = {BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable, fields};
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);

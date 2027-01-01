@@ -1,4 +1,5 @@
 // Functions of shared/fileio/TESFile in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "BSSimpleList.h"
@@ -16,6 +17,7 @@
 #include "types/TESObjectCELL.h"
 #include "enums/TES_RETURN_CODE.h"
 #include "shared/BSSystemFile.h"
+#include "BSFixedString.h"
 
 // @f4 0x14012d740  shared/fileio/TESFile.cpp:226
 namespace ns_TESFile_ctor {
@@ -1250,13 +1252,6 @@ void TESFile::AddToDataHandler(){MemoryContext context(0x56);BSSimpleList<TESFil
 
 // @f4 0x140131a60  shared/fileio/TESFile.cpp:2394
 namespace ns_TESFile_GetChunkString {
-class BSFixedString  // src: RTTI
-{
-public:
-	BSFixedString& operator=(const char* a_string);
-
-	const char* pData;  // 00
-};
 
 class MemoryManager  // src: RTTI
 {

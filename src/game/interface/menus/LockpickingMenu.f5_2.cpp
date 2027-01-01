@@ -23,6 +23,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "ActorValueOwner.h"
 #include "shared/BSTOptional.h"
+#include "NiPointer.h"
 
 // @f4 0x14129d520  game/interface/menus/LockpickingMenu.cpp:926
 namespace ns_LockpickingMenu_CreateSweetSpot {
@@ -35,14 +36,6 @@ class NiControllerSequence;
 class NiNode;
 class TESObjectREFR;
 struct UIShaderFXInfo;
-
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-
 
 template <class T>
 struct BSTSingletonImplicit {

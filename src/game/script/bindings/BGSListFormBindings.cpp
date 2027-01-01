@@ -80,7 +80,7 @@ extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(Na
 struct PapyrusVM;
 struct VMDispatch {
     void (*precedingMethods[27])();
-    void (*bindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
+    void (*BindNativeMethod)(PapyrusVM*, NativeFunctionBase*);
 };
 struct PapyrusVM {
     const VMDispatch* methods;
@@ -196,30 +196,30 @@ void GameScript_BindListFormToScript(PapyrusVM** apVM) {
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction1_BGSListForm_void_TESForm_ctor(storage, "AddForm", object, GameScript_BindListFormToScript_mem_FormList_AddForm_FormList_AddForm, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction1_BGSListForm_int_TESForm_ctor(storage, "Find", object, GameScript_mem_FormList_Find, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction1_BGSListForm_TESForm_unsigned_int_ctor(storage, "GetAt", object, GameScript_BindListFormToScript_mem_FormList_GetAt_FormList_GetAt, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
-    (*apVM)->methods->bindNativeMethod(*apVM, new SizeGetter("GetSize", object, GameScript_mem_FormList_GetSize, BSScript_NativeFunction0_BGSListForm_unsigned_int_vftable));
+    (*apVM)->methods->BindNativeMethod(*apVM, new SizeGetter("GetSize", object, GameScript_mem_FormList_GetSize, BSScript_NativeFunction0_BGSListForm_unsigned_int_vftable));
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction1_BGSListForm_bool_TESForm_ctor(storage, "HasForm", object, GameScript_BindListFormToScript_mem_FormList_HasForm_FormList_HasForm, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
     {
         void* storage = NativeFunctionBase::operator new(sizeof(Command));
         NativeFunctionBase* method = storage ? BSScript_NativeFunction1_BGSListForm_void_TESForm_ctor(storage, "RemoveAddedForm", object, GameScript_BindListFormToScript_mem_FormList_RemoveAddedForm_FormList_RemoveAddedForm, apVM) : 0;
-        (*apVM)->methods->bindNativeMethod(*apVM, method);
+        (*apVM)->methods->BindNativeMethod(*apVM, method);
     }
-    (*apVM)->methods->bindNativeMethod(*apVM, new Command("Revert", object, GameScript_BindListFormToScript_mem_FormList_Revert_FormList_Revert, BSScript_NativeFunction0_BGSListForm_void_vftable));
+    (*apVM)->methods->BindNativeMethod(*apVM, new Command("Revert", object, GameScript_BindListFormToScript_mem_FormList_Revert_FormList_Revert, BSScript_NativeFunction0_BGSListForm_void_vftable));
     registration.restore();
 }
 }   // namespace ns_GameScript_BindListFormToScript
@@ -281,7 +281,7 @@ void GameScript_BindListFormToScript_mem_FormList_RemoveAddedForm_FormList_Remov
 // @f4 0x1413d3aa0  game/script/bindings/BGSListFormBindings.cpp:66
 namespace ns_GameScript_BindListFormToScript_mem_FormList_Revert_FormList_Revert {
 class BGSListForm;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindListFormToScript::mem_FormList_Revert::FormList_Revert
 
 void BGSListForm_RemoveAllScriptAddedForms(void*, void*, void*);
 
@@ -1427,7 +1427,7 @@ void init_ScriptShared_sUserFlagConditional_BGSListFormBindings()
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSListFormBindings
 
 // @f4 0x142bf98a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSListFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1436,7 +1436,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSListFormBindings() { BSFixedS
 
 // @f4 0x142bf98b0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSListFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSListFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1446,7 +1446,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSListFormBindings() { BSFixedS
 
 // @f4 0x142bf98c0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSListFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSListFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1456,7 +1456,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSListFormBindings() { BSFixedStri
 
 // @f4 0x142bf98d0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSListFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSListFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1465,7 +1465,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSListFormBindings() { BSFixedStr
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSListFormBindings
 
 // @f4 0x142bf98e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSListFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1474,7 +1474,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSListFormBindings(
 
 // @f4 0x142bf98f0
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSListFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSListFormBindings;
 void BSFixedString_dtor(void *object);

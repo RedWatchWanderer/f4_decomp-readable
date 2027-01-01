@@ -1,9 +1,11 @@
 // Functions of game/interface/menus/PipboyMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include "shared/IMenu.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/UserEvents.h"
+#include "BSFixedString.h"
 
 // @f4 0x140b935c0  game/interface/menus/PipboyMenu.cpp:993
 namespace ns_PipboyMenu_ProcessMessage {
@@ -18,15 +20,6 @@ struct ContextScope
     explicit ContextScope(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
     ~ContextScope() { etMemContextS = old; }
     uint32_t old;
-};
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-
-    const char* pData;
 };
 
 struct Inventory3DManager
@@ -148,7 +141,7 @@ struct BSGamepadDevice
     virtual ~BSGamepadDevice();
     virtual void Enter();
     virtual void Leave();
-    virtual bool Active();
+    virtual bool IsConnected();
 };
 
 struct Actor
@@ -349,7 +342,7 @@ uint32_t PipboyMenu_ProcessMessage(PipboyMenu* menu, Message* message)
         break;
     }
     case 11:
-        if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->Active()) {
+        if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) && BSInputDeviceManager_QGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->IsConnected()) {
             menu->uiMenuFlags |= 0x10000;
             if (CurrPage == 3)
                 ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_LTHUMB_CURSOR);

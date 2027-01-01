@@ -770,11 +770,12 @@ bool NiParticles_ShouldSort_Object::NiParticles_ShouldSort() const
 }
 
 // @f4 0x141bb70a0  gamebryo/corelibs/nimain/NiParticles.cpp:207
+// src: PDB 1.10.155 name NiParticles::UpdateGlobalEmissionScale.
 extern long NiParticles_uiParticlesUpdatedThisFrameS;
 extern float NiParticles_fGlobalEmissionScaleS;
 
-// src: reasoned name from the atomic reset and squared count ratio.
-void UpdateSquaredCountRatio(uint32_t uiMaxDesiredParticles)
+// description (ours): from the atomic reset and squared count ratio.
+void NiParticles_UpdateGlobalEmissionScale(uint32_t uiMaxDesiredParticles)
 {
     const uint32_t uiTotalUpdated = static_cast<uint32_t>(_InterlockedExchange(&NiParticles_uiParticlesUpdatedThisFrameS, 0));
     if (uiTotalUpdated > uiMaxDesiredParticles) {

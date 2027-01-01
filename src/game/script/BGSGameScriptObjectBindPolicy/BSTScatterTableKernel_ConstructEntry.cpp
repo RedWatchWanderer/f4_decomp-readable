@@ -1,12 +1,7 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other) throw();
-    const char* pData;
-};
+#include "BSFixedString.h"
 
 struct ScatterEntry;
 

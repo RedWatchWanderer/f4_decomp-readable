@@ -12,7 +12,7 @@ struct Setting {
 float BSAudioUtil_DecibelsToAmplitudeRatio(float decibels);  // converts the clamped value
 extern float fSidechainThresholdMinAmp;  // the converted value
 
-// src: reasoned name. Clamps the setting's value to [-100, 0] and stores its conversion.
+// src: PDB 1.10.155 (name). Clamps the setting's value to [-100, 0] and stores its conversion.
 void HandleThresholdMinChange(Setting* arSetting)
 {
     float value = arSetting->value;
@@ -31,7 +31,7 @@ struct Setting {
 float BSAudioUtil_DecibelsToAmplitudeRatio(float decibels);  // converts the clamped value
 extern float fSidechainThresholdMaxAmp;  // the converted value
 
-// src: reasoned name. Clamps the setting's value to [-100, 0] and stores its conversion.
+// src: PDB 1.10.155 (name). Clamps the setting's value to [-100, 0] and stores its conversion.
 void HandleThresholdMaxChange(Setting* arSetting)
 {
     float value = arSetting->value;

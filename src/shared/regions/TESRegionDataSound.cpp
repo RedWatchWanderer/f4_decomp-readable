@@ -1,4 +1,5 @@
 // Functions of shared/regions/TESRegionDataSound in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -9,6 +10,7 @@
 #include "shared/PoolState.h"
 #include "types/BGSMusicType.h"
 #include "enums/REGION_DATA_ID.h"
+#include "BSTArray.inl"
 
 // @f4 0x14028f6b0  shared/regions/TESRegionDataSound.cpp:33
 struct S {
@@ -398,9 +400,9 @@ struct TESRegionDataGrass_Blend_Vtable {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    TESRegionDataGrass_Blend_Vfunc20 func20;
+    TESRegionDataGrass_Blend_Vfunc20 Copy;
     uint64_t unk28;
-    TESRegionDataGrass_Blend_Vfunc30 func30;
+    TESRegionDataGrass_Blend_Vfunc30 BlendInto;
 };
 
 struct TESRegionDataGrass_Blend_Object {
@@ -409,9 +411,9 @@ struct TESRegionDataGrass_Blend_Object {
 
 extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataSound_Blend(TESRegionDataGrass_Blend_Object* self, void* apRegionData)
 {
-    TESRegionDataGrass_Blend_Object* pdata = self->vtable->func20(self);
+    TESRegionDataGrass_Blend_Object* pdata = self->vtable->Copy(self);
     TESRegionDataGrass_Blend_Vtable* vt = pdata->vtable;
-    vt->func30(pdata, apRegionData, 2);
+    vt->BlendInto(pdata, apRegionData, 2);
     return pdata;
 }
 
@@ -685,99 +687,24 @@ TESRegionDataSound* TESRegionDataSound::TESRegionDataSound_scalar_deleting_dtor(
 }   // namespace ns_TESRegionDataSound_scalar_deleting_dtor
 
 // @f4 0x140290540  bscore/BSTArray.inl:584
-namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_Add {
-struct TESRegionSound;  // TESRegionSound
-
-// BSTArray<TESRegionSound*, BSTArrayHeapAllocator>
-struct TESRegionSoundPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_TESRegionSound_BSTArrayHeapAllocator_Add(TESRegionSound* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t TESRegionSoundPtrArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_Add(TESRegionSound* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(TESRegionSound*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<TESRegionSound**>(data)[iindex]) TESRegionSound*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_Add
+struct TESRegionSound;
+template unsigned int BSTArray<TESRegionSound*, BSTArrayHeapAllocator>::Add(TESRegionSound* const&);
 
 // @f4 0x1402905a0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_AddUninitialized {
-struct TESRegionSound;  // TESRegionSound
-
-// BSTArray<TESRegionSound*, BSTArrayHeapAllocator>
-struct TESRegionSoundPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESRegionSoundPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESRegionSound*));
-}
-}   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_AddUninitialized
+struct TESRegionSound;
+template unsigned int BSTArray<TESRegionSound*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402905e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_Clear {
-struct TESRegionSound;  // TESRegionSound
-
-// BSTArray<TESRegionSound*, BSTArrayHeapAllocator>
-struct TESRegionSoundPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void TESRegionSoundPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_Clear
+struct TESRegionSound;
+template void BSTArray<TESRegionSound*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140290640  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_MoveItems {
-struct TESRegionSound;  // TESRegionSound
-
-// BSTArray<TESRegionSound*, BSTArrayHeapAllocator>
-struct TESRegionSoundPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void TESRegionSoundPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(TESRegionSound*));
-}
-}   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_MoveItems
+struct TESRegionSound;
+template void BSTArray<TESRegionSound*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140290680  bscore/BSTArray.inl:1040
-void BSTArray_TESRegionSound_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (count == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, first, first + count,
-                                  array->elements.size - first - count, 8);
-        array->elements.size -= count;
-    }
-}
+struct TESRegionSound;
+template void BSTArray<TESRegionSound*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1402906e0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveAt {
@@ -864,39 +791,9 @@ BSTArrayIterator_TESRegionSound_ptr PointerArray::BSTArray_TESRegionSound_BSTArr
 }   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator
 
 // @f4 0x140290810  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_uint {
-struct TESRegionSound;  // TESRegionSound
-
-// BSTArray<TESRegionSound*, BSTArrayHeapAllocator>
-struct TESRegionSoundPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void TESRegionSoundPtrArray::BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_uint(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(TESRegionSound*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_RemoveFast_uint
+struct TESRegionSound;
+template void BSTArray<TESRegionSound*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140290870  bscore/BSTArray.inl:451
-namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_TESRegionSound_BSTArrayHeapAllocator_SetAllocSize
+struct TESRegionSound;
+template bool BSTArray<TESRegionSound*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);

@@ -8,7 +8,7 @@
 
 // @f4 0x141de4140  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectInternalStateReflection.cpp:80
 namespace ns_finishLoadedObjecthkbGeneratorTransitionEffectInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbGeneratorTransitionEffectInternalState_vftable;
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbGeneratorTransitionEffectInternalState(void* p)
 
 // @f4 0x141de4160  Havok/behavior/behavior/classes/reflections/hkbGeneratorTransitionEffectInternalStateReflection.cpp:86
 namespace ns_cleanupLoadedObjecthkbGeneratorTransitionEffectInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbGeneratorTransitionEffectInternalState;
 

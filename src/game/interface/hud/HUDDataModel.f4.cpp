@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDDataModel in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
@@ -1852,19 +1853,6 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
-
-    // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
-
-    void* data;
-};
 
 // The value of HUDEnemyHealthDisplayEvent: a string and 16 bytes of plain data.  src: modding community (Buffout 4
 // PDB, name); layout src: reasoned (one BSFixedString destroyed, 24 bytes before the flag)
@@ -2271,14 +2259,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
     return MemoryManager_Instance_cbuffer;
 }
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
-
 template <class Event>
 class BSTEventSink
 {
@@ -2475,14 +2455,6 @@ void BSTValueEventSource<ConditionBoyEvent>::BroadcastEvent()
 
 // @f4 0x140a5c390  bscore/BSTValueEvent.h:412
 namespace ns_BSTValueEventSource_SaveLoadMessageStringEvent_BroadcastEvent {
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    void* data;
-};
 
 struct SDMName;
 SDMName* BSFixedStringCS_ctor_2(SDMName* name, const SDMName& other);
@@ -2675,19 +2647,6 @@ class SaveLoadMessageStringEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
-
-    // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
-
-    void* data;
-};
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
@@ -2754,12 +2713,6 @@ void BSTValueEventSource<SaveLoadMessageStringEvent>::ClearValue()
 
 // @f4 0x140a5cb00  bscore/BSTOptional.h:348
 namespace ns_BSTOptional_SaveLoadMessageStringData_Create {
-// src: symbol map - BSFixedString (its copy constructor is in the map).
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    const char* data;
-};
 
 struct BSFixedStringCS;
 // Copy constructor of the first name's string type.
@@ -2861,19 +2814,6 @@ struct BSTValueRequestEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
-
-    // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
-
-    void* data;
-};
 
 // The value of HUDEnemyHealthDisplayEvent: a string, two floats and three bytes.  src: modding community (Buffout 4
 // PDB, name); layout src: reasoned (copied as a BSFixedString, two floats and three bytes)
@@ -3020,19 +2960,6 @@ struct BSTValueRequestEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
-
-    // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
-
-    void* data;
-};
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:
@@ -3192,19 +3119,6 @@ class SaveLoadMessageStringEvent;
 // The value type an event carries.  src: modding community (Buffout 4 PDB)
 template <class Event>
 struct BSTValueEventValue;
-// A shared, reference-counted string.  src: modding community (Buffout 4 PDB)
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& other) { return BSFixedString_operator_assign(other); }
-
-    // BSFixedString::operator=(BSFixedString&)  // src: modding community (Buffout 4 PDB)
-    BSFixedString& BSFixedString_operator_assign(const BSFixedString& other);
-
-    void* data;
-};
 // A case-sensitive shared string.  src: modding community (Buffout 4 PDB)
 class BSFixedStringCS {
 public:

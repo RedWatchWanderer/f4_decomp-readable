@@ -7,6 +7,7 @@
 #include "shared/HandleManager.h"
 #include "types/BGSKeyword.h"
 #include "types/TBO_InstanceData.h"
+#include "NiPointer.h"
 
 class PlayerCharacter;
 
@@ -22,34 +23,6 @@ enum SIT_SLEEP_STATE
     SIT_SLEEP_STATE_WANT_TO_SIT = 3
 };
 
-// src: PC_PDB_2019 (NiPointer)
-template <class T> class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 // src: PC_PDB_2019 (SyncQueueObj)
 class SyncQueueObj
@@ -123,9 +96,9 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(BSPointerHandle<T, B
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        arSmartPointer = static_cast<T*>(rEntry.spPointer.m_pObject);
+        arSmartPointer = static_cast<T*>(rEntry.spPointer.getPtr());
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-            (arSmartPointer.m_pObject->m_uiRefCount >> 11) != iIndex)
+            (arSmartPointer->m_uiRefCount >> 11) != iIndex)
         {
             arHandle.iBits = 0;
             arSmartPointer = 0;
@@ -135,7 +108,7 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(BSPointerHandle<T, B
     {
         arSmartPointer = 0;
     }
-    return arSmartPointer.m_pObject != 0;
+    return arSmartPointer != 0;
 }
 
 // src: PC_PDB_2019 (AIProcess)
@@ -199,7 +172,7 @@ public:
     virtual void FinishLoadGame();  // 0xa0
     virtual void Revert();  // 0xa8
     virtual void InitItemImpl();  // 0xb0
-    virtual void TESForm_GetLastSourceFile();  // 0xb8
+    virtual void TESForm_GetRevertFile();  // 0xb8
     virtual void GetFile();  // 0xc0
     virtual void GetSavedFormType();  // 0xc8
     virtual void GetFormDetailedString();  // 0xd0
@@ -282,13 +255,13 @@ public:
     virtual void GetActorWidthOrRefDiameter();  // 0x338
     virtual void GetActorHeightOrRefBound();  // 0x340
     virtual void GetStartingAngle();  // 0x348
-    virtual void CopyDword2D8To0And2DCTo4And2E0To8();  // 0x350
+    virtual void Actor_GetStartingLocation();  // 0x350
     virtual void SetStartingPosition();  // 0x358
     virtual void UpdateRefLight();  // 0x360
     virtual void RemoveItem();  // 0x368
     virtual void AddWornOutfitImpl();  // 0x370
     virtual void AddWornItem();  // 0x378
-    virtual void ApplyBuildData();  // 0x380
+    virtual void Actor_DoTrap();  // 0x380
     virtual void DoTrap();  // 0x388
     virtual void SetEquipStateLocked();  // 0x390
     virtual void SendContainerChangedEvent();  // 0x398

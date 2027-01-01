@@ -1,4 +1,8 @@
 // Functions of game/misc/JobListManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
@@ -28,6 +32,7 @@
 #include "types/Main.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/TES.h"
+#include "BSTArray.inl"
 
 // @f4 0x140cbc160  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_JobListManager_lambda_3917b636_operator_call {
@@ -1812,18 +1817,8 @@ void BSResource_EntryBucketQueue_Process_lambda_8478b32b(BSResource_EntryBucketQ
 }   // namespace ns_BSResource_EntryBucketQueue_Process_lambda_8478b32b
 
 // @f4 0x140cbf4a0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_ctor
+namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_ctor { class ManagerJL; }   // JobListManager::ManagerJL
+template BSTArray<ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_ctor::ManagerJL*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140cbf580  game/misc/JobListManager.cpp:478
 namespace ns_JobListManager_ManagerJL_ctor {
@@ -1881,29 +1876,8 @@ namespace JobListManager
 }   // namespace ns_JobListManager_ManagerJL_ctor
 
 // @f4 0x140cbf6c0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_dtor {
-struct JobListManager_ManagerJL;  // JobListManager::ManagerJL
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<JobListManager::ManagerJL*, BSTArrayHeapAllocator>
-struct JobListManager_ManagerJLPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void JobListManager_ManagerJLPtrArray::BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_dtor
+namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_dtor { class ManagerJL; }   // JobListManager::ManagerJL
+template BSTArray<ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_dtor::ManagerJL*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140cbf760  VC/Memory:1398
 namespace ns_std_unique_ptr_dtor_JobListManager {
@@ -2256,27 +2230,8 @@ void* JobListManager_ServingThread_scalar_deleting_dtor(ServingThread* apArg1, i
 }   // namespace ns_JobListManager_ServingThread_scalar_deleting_dtor
 
 // @f4 0x140cbfc20  bscore/BSTArray.inl:602
-namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add {
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& amValue)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add { class ManagerJL; }   // JobListManager::ManagerJL
+template unsigned int BSTArray<ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add::ManagerJL*, BSTArrayHeapAllocator>::Add(ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add::ManagerJL*&&);
 
 // @f4 0x140cbfc80  bscore/BSTArray.inl:584
 // Array object: the heap block (data and capacity) followed by the element count.
@@ -2300,43 +2255,12 @@ uint32_t BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Add_2(PointerAr
 }
 
 // @f4 0x140cbfce0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_AddUninitialized {
-struct JobListManager_ManagerJL;  // JobListManager::ManagerJL
-
-// BSTArray<JobListManager::ManagerJL*, BSTArrayHeapAllocator>
-struct JobListManager_ManagerJLPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t JobListManager_ManagerJLPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(JobListManager_ManagerJL*));
-}
-}   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_AddUninitialized
+namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_AddUninitialized { class ManagerJL; }   // JobListManager::ManagerJL
+template unsigned int BSTArray<ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_AddUninitialized::ManagerJL*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140cbfd80  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Clear {
-struct JobListManager_ManagerJL;  // JobListManager::ManagerJL
-
-// BSTArray<JobListManager::ManagerJL*, BSTArrayHeapAllocator>
-struct JobListManager_ManagerJLPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void JobListManager_ManagerJLPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Clear { class ManagerJL; }   // JobListManager::ManagerJL
+template void BSTArray<ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_Clear::ManagerJL*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cbfdd0  bsresource/bsresourceentrycache.h:796
 namespace ns_BSResource_REntryCache_Destroy_BSShaderData {
@@ -2366,12 +2290,8 @@ void BSResource_REntryCache_Destroy_BSShaderData(void* unused, void* apEntry)
 }   // namespace ns_BSResource_REntryCache_Destroy_BSShaderData
 
 // @f4 0x140cbfe20  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_DestructItems {
-// Does nothing (an empty override or callback).
-void BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_DestructItems
+namespace ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_DestructItems { class ManagerJL; }   // JobListManager::ManagerJL
+template void BSTArray<ns_BSTArray_JobListManager_ManagerJL_BSTArrayHeapAllocator_DestructItems::ManagerJL*, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140cc0000  bsresource/BSResourceEntryDB.h:966
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BSMaterialDB {
@@ -2669,7 +2589,7 @@ void ManagerJL::JobListManager_ManagerJL_Run()
 
 // @f4 0x140cc06a0  game/misc/JobListManager.cpp:460
 namespace ns_JobListManager_JOBFUNC_SigSync {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: JobListManager::JOBFUNC::SigSync
 
 void JobListManager_JOBFUNC_SigSync()
 {
@@ -2886,7 +2806,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_J
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_JobListManager {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -3525,7 +3445,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Job
 
 // @f4 0x142bd7690
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JobListManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JobListManager()
 {
@@ -3534,7 +3454,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_JobListMana
 
 // @f4 0x142bd76a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_JobListManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *,BSResource::EntryDBTrait...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_JobListManager()
 {
@@ -3542,7 +3462,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_JobListM
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantObjectBlock_JobListManager
 
 // @f4 0x142bd76b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_JobListManager()
 {
@@ -3550,7 +3470,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock_JobListMan
 
 // @f4 0x142bd76c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_JobListManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSB...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_JobListManager()
 {
@@ -3559,7 +3479,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainChunk_JobListManager
 
 // @f4 0x142bd76d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_JobListManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_JobListManager()
 {
@@ -3568,7 +3488,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_JobLi
 
 // @f4 0x142bd76e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JobListManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JobListManager()
 {
@@ -3577,7 +3497,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_JobListManag
 
 // @f4 0x142bd76f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_JobListManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_JobListManager()
 {
@@ -3586,7 +3506,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_JobListManager()
 
 // @f4 0x142bd7700
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_JobListManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::En...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_JobListManager()
 {
@@ -3595,7 +3515,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data
 
 // @f4 0x142bd7710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_JobListManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_JobListManager()
 {
@@ -3604,7 +3524,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_JobListManager()
 
 // @f4 0x142bd7720
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_JobListManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::St...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_JobListManager()
 {
@@ -3612,7 +3532,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Mode
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_JobListManager
 
 // @f4 0x142bd7730
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedVisibility_JobListManager()
 {
@@ -3620,7 +3540,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSPrecomputedV
 
 // @f4 0x142bd7740
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_JobListManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData,BSTSm...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_JobListManager()
 {
@@ -3629,7 +3549,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG
 
 // @f4 0x142bd7750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_JobListManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData,BSTSma...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_JobListManager()
 {
@@ -3638,7 +3558,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TR
 
 // @f4 0x142bd7760
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_JobListManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_JobListManager()
 {
@@ -3647,7 +3567,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_JobListManage
 
 // @f4 0x142bd7770
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_JobListManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_JobListManager()
 {
@@ -3656,7 +3576,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_JobListMan
 
 // @f4 0x142bd7780
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_JobListManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
 void BSFixedString_dtor(void *object);
@@ -3666,7 +3586,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_JobList
 
 // @f4 0x142bd7790
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_JobListManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureRangeParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes;
 void BSFixedString_dtor(void *object);
@@ -3676,7 +3596,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureRangeParamTypes_JobLis
 
 // @f4 0x142bd77a0
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_JobListManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3685,7 +3605,7 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 }   // namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_JobListManager
 
 // @f4 0x142bd77b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureRangeExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3694,7 +3614,7 @@ void atexit_BGSTypedItem_BGSProcedureRangeExecState_IProcedureTreeExecState_Type
 
 // @f4 0x142bd77c0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_JobListManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 void BSFixedString_dtor(void *object);
@@ -3704,7 +3624,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_JobListManager() { B
 
 // @f4 0x142bd77d0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_JobListManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandom,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3714,7 +3634,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 
 // @f4 0x142bd77e0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_JobListManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandomExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
@@ -3724,7 +3644,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_JobListManager
 
 // @f4 0x142bd77f0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_JobListManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequence,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3734,7 +3654,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 
 // @f4 0x142bd7800
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_JobListManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequenceExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState;
 void BSFixedString_dtor(void *object);
@@ -3744,7 +3664,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_JobListManag
 
 // @f4 0x142bd7810
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_JobListManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneous,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
 void BSFixedString_dtor(void *object);
@@ -3754,7 +3674,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_JobListManager() 
 
 // @f4 0x142bd7820
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_JobListManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
@@ -3763,7 +3683,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_JobListM
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_JobListManager
 
 // @f4 0x142bd7830
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStacked,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3772,7 +3692,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 
 // @f4 0x142bd7840
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_JobListManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStackedExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 void BSFixedString_dtor(void *object);
@@ -3895,7 +3815,7 @@ namespace ns_atexit_JobListManager_pPostPhysicsUpdateJobList {
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 
-// The session singleton; its second member is the OS handle.  src: reasoned name
+// The session singleton; its second member is the OS handle.  Original: dynamic atexit destructor for 'JobListManager::pPostPhysicsUpdateJobList'. src: reasoned name
 struct Session {
     uint8_t m_pad00[8];
     void* m_handle;  // +0x08
@@ -3928,7 +3848,7 @@ void DestroySession()
 
 // @f4 0x142bd79b0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_JobListManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_JobListManager;
 void BSFixedString_dtor(void *object);
@@ -3938,7 +3858,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_JobListManager() { BSFixedString
 
 // @f4 0x142bd79c0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_JobListManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_JobListManager;
 void BSFixedString_dtor(void *object);
@@ -3948,7 +3868,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_JobListManager() { BSFixedString
 
 // @f4 0x142bd79d0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_JobListManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_JobListManager;
 void BSFixedString_dtor(void *object);
@@ -3958,7 +3878,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_JobListManager() { BSFixedString_dt
 
 // @f4 0x142bd79e0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_JobListManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_JobListManager;
 void BSFixedString_dtor(void *object);
@@ -3968,7 +3888,7 @@ void atexit_BSScript_Constants_sStateVarNameC_JobListManager() { BSFixedString_d
 
 // @f4 0x142bd79f0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_JobListManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_JobListManager;
 void BSFixedString_dtor(void *object);

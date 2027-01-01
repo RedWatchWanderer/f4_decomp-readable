@@ -1,4 +1,5 @@
 // Functions of bsshader/BSResourceReloadManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -22,17 +23,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (class and its member); a private stand-in until include/ has the constructors and destructor
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;   // 00
-};
 
 // src: PDB 1.10.155 (operator== over two BSFixedString, the free function), with the body of the game's own copy
 inline bool operator==(const BSFixedString& aLhs, const BSFixedString& aRhs)
@@ -239,14 +229,6 @@ void BSResourceReloadManager::RegisterTextureForReload(const char* apTexturePath
 
 // @f4 0x14289aaf0  bsshader/BSResourceReloadManager.cpp:164
 namespace ns_BSResourceReloadManager_RegisterMaterialForReload {
-class BSFixedString {
-public:
-  void *pData;
-  BSFixedString(const char *);
-  BSFixedString(const BSFixedString &);
-  ~BSFixedString();
-  const char *QString() const;
-};
 namespace BSResource {
 struct FileID {
   unsigned uiFile, uiExt;
@@ -342,9 +324,9 @@ class NiAVObject {
 public:
   struct Dispatch {
     void *objectMethods[4];
-    NiNode *(*asNode)(NiAVObject *);
+    NiNode *(*IsNode)(NiAVObject *);
     void *geometryMethods[3];
-    BSGeometry *(*asGeometry)(NiAVObject *);
+    BSGeometry *(*IsGeometry)(NiAVObject *);
   } *vt;
 };
 class NiNode : public NiAVObject {
@@ -483,7 +465,7 @@ void BSResourceReloadManager::ApplyMaterial(NiAVObject *apObject) {
   BSTList_NiAVObject_BSTListHeapAllocator_AddFront(&stack, apObject);
   NiAVObject *pobject;
   while (stack.PopFront(pobject)) {
-    NiNode *node = pobject->vt->asNode(pobject);
+    NiNode *node = pobject->vt->IsNode(pobject);
     if (node) {
       for (unsigned i = 0; node && i < node->firstAvailable; ++i) {
         NiAVObject *child = node->children[i];
@@ -493,7 +475,7 @@ void BSResourceReloadManager::ApplyMaterial(NiAVObject *apObject) {
         }
       }
     } else {
-      BSGeometry *geom = pobject->vt->asGeometry(pobject);
+      BSGeometry *geom = pobject->vt->IsGeometry(pobject);
       if (!geom)
         continue;
       BSShaderProperty *pshaderProperty = geom->spProperties[1];
@@ -537,12 +519,6 @@ protected:
     static void UpdateInitState(char*, unsigned int*);
 };
 namespace BSStringPool { struct Entry; }
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString&);
-private:
-    BSStringPool::Entry* pData;
-};
 template<class T> struct BSTListNode {
     BSTListNode* next;
     BSTListNode* previous;

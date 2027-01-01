@@ -458,7 +458,7 @@ struct UserPoolBase {
     void* BaseAllocate();
 };
 
-// src: reasoned; BSSmallBlockAllocator_AllocateFromPool on the owner with the +8 part and true. Name unknown.
+// src: reasoned; BSSmallBlockAllocator_AllocateFromPool on the owner with the +8 part and true.
 void* UserPoolBase::BaseAllocate()
 {
     return BSSmallBlockAllocator_AllocateFromPool(pOwner, MyPool, true);
@@ -476,7 +476,7 @@ struct UserPoolBase {
     void BaseDeallocate(void* value);
 };
 
-// src: reasoned; BSSmallBlockAllocator_DeallocateToUserPool on the owner with this object and the value. Name unknown.
+// src: reasoned; BSSmallBlockAllocator_DeallocateToUserPool on the owner with this object and the value.
 void UserPoolBase::BaseDeallocate(void* apPtr)
 {
     BSSmallBlockAllocator_DeallocateToUserPool(pOwner, this, apPtr);

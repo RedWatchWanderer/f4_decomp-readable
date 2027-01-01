@@ -33,7 +33,7 @@ void InitializeShadowBufferDefinition(ShadowBufferDefinitionStorage* p)
 
 // @f4 0x141dffdb0  Havok/cloth/cloth/classes/reflections/hclShadowBufferDefinitionReflection.cpp:77
 namespace ns_cleanupLoadedObjecthclShadowBufferDefinition {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclShadowBufferDefinition;
 

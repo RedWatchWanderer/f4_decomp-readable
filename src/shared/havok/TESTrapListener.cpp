@@ -1,4 +1,6 @@
 // Functions of shared/havok/TESTrapListener in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include <intrin.h>
@@ -39,6 +41,7 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -237,13 +240,14 @@ extern "C" void* TESTrapListener_GetListener(Cell* self)
 }
 
 // @f4 0x140641050  shared/havok/TESTrapListener.cpp:899
-// The state object reached through the owner's slot at 0xe0.  src: reasoned name
+// src: PDB 1.10.155 name TESTrapListener::CheckTargetValid.
+// The state object reached through the owner's slot at 0xe0.
 struct TargetState {
     char pad00[0x1a];
     uint8_t cFormType;  // 0x1a
 };
 
-// The owner of one target state.  src: reasoned name
+// The owner of one target state.
 struct TargetOwner {
     char pad00[0xe0];
     TargetState* data_pObjectReference;  // 0xe0
@@ -251,8 +255,8 @@ struct TargetOwner {
 
 extern "C" bool TESObjectACTI_GetCanInteract(void* arg, TargetOwner* owner);
 
-// Hands the check to the target's own handler for the interactive kind, otherwise succeeds.  src: reasoned name
-bool TargetOwner_Check(TargetOwner* owner, void* arg)
+// Hands the check to the target's own handler for the interactive kind, otherwise succeeds.
+bool TESTrapListener_CheckTargetValid(TargetOwner* owner, void* arg)
 {
     if (owner->data_pObjectReference->cFormType == 0x1b)
         return TESObjectACTI_GetCanInteract(arg, owner);
@@ -1819,9 +1823,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -1843,13 +1847,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(Node* apAVObject, Cont
     int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
-        if (pcolObj && pcolObj->vtable->queryChild(pcolObj)) {
+        if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
             econtrol = TESTrapListener_lambda_aa2890f4_operator_call(visitor, pcolObj);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            Node* pnode = apAVObject->vtable->getOwner(apAVObject);
+            Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {
@@ -2825,21 +2829,11 @@ uint32_t SmallArray::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add(const 
 
 // @f4 0x140643b00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ActiveTriggers {
-struct ActiveTriggers_TrapTriggerInfo;  // ActiveTriggers::TrapTriggerInfo
-
-// BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>
-struct ActiveTriggers_TrapTriggerInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct TrapTriggerInfo {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ActiveTriggers_TrapTriggerInfoArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(ActiveTriggers::TrapTriggerInfo) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_ActiveTriggers
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140643b40  bscore/BSTArray.inl:731
 namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_AddUninitialized {
@@ -3245,19 +3239,11 @@ bool ReserveInlineArrayFor4ByteEntries(uint8_t* fields, uint32_t aiReserveSize) 
 
 // @f4 0x140644110  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_MoveItems {
-struct ActiveTriggers_TrapTriggerInfo;  // ActiveTriggers::TrapTriggerInfo
-
-// BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>
-struct ActiveTriggers_TrapTriggerInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct TrapTriggerInfo {
+    uint64_t f[5];   // size 0x28
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void ActiveTriggers_TrapTriggerInfoArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 40  /* sizeof(ActiveTriggers::TrapTriggerInfo) */);
-}
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_MoveItems::TrapTriggerInfo, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140644140  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_MoveItems {
@@ -3417,8 +3403,8 @@ void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_ui
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_uint
 
 // @f4 0x140644480  bscore/BSTArray.inl:1146
-// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
-void EraseInlineRangeByMovingTailOfItemSize4(uint8_t* fields, uint32_t first, uint32_t count) {
+// src: PDB 1.10.155 name BSTArray::RemoveFast; description (ours): chooses inline or heap data, fills the removed range, and updates the element count.
+void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_RemoveFast(uint8_t* fields, uint32_t first, uint32_t count) {
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
     uint32_t oldCount = entries->size;
     uint32_t remaining = oldCount - first - count;
@@ -3539,32 +3525,11 @@ bool bhkTrapListener_contactPointRemovedCallback(const bhkTrapListener*)
 
 // @f4 0x140644680  bscore/BSTArray.inl:308
 namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end {
-struct BSTArray_ActiveTriggers_TrapTriggerInfo;
-struct Arg1;
-
-struct BSTArray_ActiveTriggers_TrapTriggerInfo
-{
-	unsigned __int64 pBuffer;
-	char pad08[0x8];
-	unsigned int iSize;
+struct TrapTriggerInfo {
+    uint64_t f[5];   // size 0x28
 };
-
-struct Arg1
-{
-	unsigned __int64 pCurrent;
-};
-
-Arg1* BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end(BSTArray_ActiveTriggers_TrapTriggerInfo* apThis, Arg1* apArg1)
-{
-	if (!apThis->iSize)
-	{
-	apArg1->pCurrent = 0;
-	return apArg1;
-	}
-	apArg1->pCurrent = apThis->pBuffer + (((unsigned __int64)apThis->iSize * 5) * 8);
-	return apArg1;
-}
 }   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end
+template BSTArrayIterator<ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end::TrapTriggerInfo> BSTArray<ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end::TrapTriggerInfo, BSTArrayHeapAllocator>::end();
 
 // @f4 0x1406446b0  bscore/BSTArray.inl:297
 struct Cls {
@@ -3897,7 +3862,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b706f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrapListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrapListener()
 {
@@ -3906,7 +3871,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTrapList
 
 // @f4 0x142b70700
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrapListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTrapListener()
 {
@@ -3915,7 +3880,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTr
 
 // @f4 0x142b70710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrapListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrapListener()
 {
@@ -3924,7 +3889,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTrapListe
 
 // @f4 0x142b70720
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrapListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrapListener()
 {
@@ -3933,7 +3898,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTrapListene
 
 // @f4 0x142b70730
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrapListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrapListener()
 {
@@ -3942,7 +3907,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTrapListener()
 
 // @f4 0x142b70740
 namespace ns_atexit_ActiveTriggers_ActiveTriggersA {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ActiveTriggers::ActiveTriggersA'
 
 extern char ActiveTriggers_ActiveTriggersA;
 void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_dtor(void *object);
@@ -3952,7 +3917,7 @@ void atexit_ActiveTriggers_ActiveTriggersA() { BSTArray_ActiveTriggers_TrapTrigg
 
 // @f4 0x142b70750
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_TESTrapListener {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_TESTrapListener;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

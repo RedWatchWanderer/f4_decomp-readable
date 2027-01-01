@@ -431,7 +431,7 @@ struct TESBoundObject
     float GetBoundXYSize();
 };
 
-// src: reasoned name — the length of the 2-D difference, scaled.
+// src: PDB 1.10.155 (name) — the length of the 2-D difference, scaled.
 float TESBoundObject::GetBoundXYSize()
 {
     int16_t dx = (int16_t)(BoundData_BoundMin_x - BoundData_BoundMax_x);

@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorSearch in the original source (src: PDB 1.10.155).
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -848,58 +849,6 @@ public:
 
 };
 
-template <class T>
-
-class NiPointer {
-
-public:
-
-    NiPointer() : m_pObject(nullptr) {}
-
-    ~NiPointer()
-
-    {
-
-        if (m_pObject) {
-
-            m_pObject->DecRefCount();
-
-        }
-
-    }
-
-    NiPointer& operator=(T* apObject)
-
-    {
-
-        T* pOld = m_pObject;
-
-        if (pOld != apObject) {
-
-            if (apObject) {
-
-                apObject->IncRefCount();
-
-            }
-
-            m_pObject = apObject;
-
-            if (pOld) {
-
-                pOld->DecRefCount();
-
-            }
-
-        }
-
-        return *this;
-
-    }
-
-    T* m_pObject;
-
-};
-
 template <int I, int J>
 
 class BSUntypedPointerHandle {
@@ -983,11 +932,11 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
 
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
 
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
 
-            || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->uiRefCount) >> 11) != iIndex) {
+            || (static_cast<unsigned int>(spSmartPointerOut->uiRefCount) >> 11) != iIndex) {
 
             spSmartPointerOut = nullptr;
 
@@ -999,7 +948,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
 
     }
 
-    return spSmartPointerOut.m_pObject != nullptr;
+    return spSmartPointerOut != nullptr;
 
 }
 
@@ -1039,7 +988,7 @@ public:
 
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(aProxy.handle, spObject);
 
-            pObject = spObject.m_pObject;
+            pObject = spObject;
 
         } else {
 
@@ -2453,28 +2402,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation, CombatPathingSe
 
 // @f4 0x1411a9a70  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyTunnel {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-    __forceinline NiPoint3 operator-(const NiPoint3& o) const {
-        NiPoint3 r = { x - o.x, y - o.y, z - o.z };
-        return r;
-    }
-    __forceinline float Length() const {
-        return sqrtf(y * y + x * x + z * z);
-    }
-    __forceinline float LengthSq() const {
-        return y * y + x * x + z * z;
-    }
-    __forceinline bool operator==(const NiPoint3& o) const {
-        return x == o.x && y == o.y && z == o.z;
-    }
-    __forceinline bool operator!=(const NiPoint3& o) const {
-        return !(*this == o);
-    }
-};
 
 class BSNavmesh {
 public:
@@ -2605,28 +2532,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearch, CombatPathingSearchPolicyTun
 
 // @f4 0x1411a9c10  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyStandard {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-    __forceinline NiPoint3 operator-(const NiPoint3& o) const {
-        NiPoint3 r = { x - o.x, y - o.y, z - o.z };
-        return r;
-    }
-    __forceinline float Length() const {
-        return sqrtf(y * y + x * x + z * z);
-    }
-    __forceinline float LengthSq() const {
-        return y * y + x * x + z * z;
-    }
-    __forceinline bool operator==(const NiPoint3& o) const {
-        return x == o.x && y == o.y && z == o.z;
-    }
-    __forceinline bool operator!=(const NiPoint3& o) const {
-        return !(*this == o);
-    }
-};
 
 class BSNavmesh {
 public:
@@ -2751,19 +2656,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearch, CombatPathingSearchPolicySta
 
 // @f4 0x1411a9d90  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3 operator-(const NiPoint3& other) const {
-        NiPoint3 result = {x - other.x, y - other.y, z - other.z};
-        return result;
-    }
-    float Length() const {
-        return sqrtf(x * x + y * y + z * z);
-    }
-};
 
 struct BSNavmesh {
     virtual void Unknown0();
@@ -2859,28 +2751,6 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle* CombatNavmeshSearchT_
 
 // @f4 0x1411a9ef0  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStandard {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-    __forceinline NiPoint3 operator-(const NiPoint3& o) const {
-        NiPoint3 r = { x - o.x, y - o.y, z - o.z };
-        return r;
-    }
-    __forceinline float Length() const {
-        return sqrtf(y * y + x * x + z * z);
-    }
-    __forceinline float LengthSq() const {
-        return y * y + x * x + z * z;
-    }
-    __forceinline bool operator==(const NiPoint3& o) const {
-        return x == o.x && y == o.y && z == o.z;
-    }
-    __forceinline bool operator!=(const NiPoint3& o) const {
-        return !(*this == o);
-    }
-};
 
 class BSNavmesh {
 public:
@@ -2999,7 +2869,6 @@ CombatNavmeshSearchT<CombatPathingGoalPolicySearchWander, CombatPathingSearchPol
 
 // @f4 0x1411aa040  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel {
-struct NiPoint3 { float x, y, z; };
 struct NavVt { void* f0; uint32_t (*GetType)(void*); };
 struct BSNavmesh { NavVt* vtbl; };
 struct BSFastNavmeshTriLocation { BSNavmesh* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
@@ -3154,7 +3023,6 @@ void* CombatNavmeshSearchT::CombatNavmeshSearchT_AddStartNode_CombatPathingGoalP
 
 // @f4 0x1411aa380  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyTunnel {
-struct NiPoint3 { float x, y, z; };
 struct NavVt { void* f0; uint32_t (*GetType)(void*); };
 struct NavObj { NavVt* vtbl; };
 struct BSFastNavmeshTriLocation { NavObj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
@@ -3226,7 +3094,6 @@ void* CombatNavmeshSearchT::AddStartNode(const BSFastNavmeshTriLocation* arStart
 
 // @f4 0x1411aa500  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicySearch_CombatPathingSearchPolicyStandard {
-struct NiPoint3 { float x, y, z; };
 struct NavVt { void* f0; uint32_t (*GetType)(void*); };
 struct NavObj { NavVt* vtbl; };
 struct BSFastNavmeshTriLocation { NavObj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
@@ -3298,8 +3165,7 @@ void* CombatNavmeshSearchT::AddStartNode(const BSFastNavmeshTriLocation* arStart
 
 // @f4 0x1411aa680  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyTunnel {
-struct NiPoint3 { float x, y, z; };
-struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
+struct LocalVt { void* f0; uint32_t (*QNavmeshID)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
 struct CombatNavmeshSearchNode {
@@ -3343,7 +3209,7 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
     node.pNavMesh = obj; node.usTriangle = w;
     node.fDistance = 0.0f;
     node.Flags = fl;
-    uint32_t hi = obj->vtbl->GetType(obj);
+    uint32_t hi = obj->vtbl->QNavmeshID(obj);
     uint32_t p = hi << 16;
     float dy = y - this->WanderLocation.y;
     float dx = x - this->WanderLocation.x;
@@ -3357,8 +3223,7 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
 
 // @f4 0x1411aa7d0  game/ai/combat/CombatPathBuilder.inl:219
 namespace ns_CombatNavmeshSearchT_AddStartNode_CombatPathingGoalPolicySearchWander_CombatPathingSearchPolicyStandard {
-struct NiPoint3 { float x, y, z; };
-struct LocalVt { void* f0; uint32_t (*GetType)(void*); };
+struct LocalVt { void* f0; uint32_t (*QNavmeshID)(void*); };
 struct Obj { LocalVt* vtbl; };
 struct BSFastNavmeshTriLocation { Obj* pNavMesh; uint16_t usTriangle; uint8_t pad0a[6]; NiPoint3 Location; };
 struct CombatNavmeshSearchNode {
@@ -3402,7 +3267,7 @@ void CombatNavmeshSearchT::InitStartNode(BSFastNavmeshTriLocation* arStartNode, 
     node.pNavMesh = obj; node.usTriangle = w;
     node.fDistance = 0.0f;
     node.Flags = fl;
-    uint32_t hi = obj->vtbl->GetType(obj);
+    uint32_t hi = obj->vtbl->QNavmeshID(obj);
     uint32_t p = hi << 16;
     float dy = y - this->WanderLocation.y;
     float dx = x - this->WanderLocation.x;
@@ -7018,7 +6883,7 @@ VisitResult CombatPathingGoalPolicySearch_IsGoal(CombatPathingGoalPolicySearch *
 
 // @f4 0x1411b3ee0  game/ai/combat/CombatPathBuilder.inl:465
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyInvestigateLocation_CombatPathingSearchPolicyTunnel {
-// CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyInvestigateLocation: 201 bytes, ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyInvestigateLocation@@V?$CombatPathingSearchPolicyTunnel@VCombatPathingSearchPolicyStandard@@, virtual function slot 2.
+// CombatNavmeshSearchT::IsGoalNode: 201 bytes, ?$CombatNavmeshSearchT@VCombatPathingGoalPolicyInvestigateLocation@@V?$CombatPathingSearchPolicyTunnel@VCombatPathingSearchPolicyStandard@@, virtual function slot 2.
 // Real name (PC_PDB_2019): CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::IsGoalNode
 // Declaration: virtual bool CombatNavmeshSearchT<CombatPathingGoalPolicyInvestigateLocation,CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::IsGoalNode(AStarNode<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle> const* apNode)
 // Decorated: ?IsGoalNode@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyInvestigateLocation@@V?$CombatPathingSearchPolicyTunnel@VCombatPathingSearchPolicyStandard@@@@@@MEAA_NPEBV?$AStarNode@VCombatNavmeshSearchNode@@UBSFastNavmeshEdgeHandle@@@@@Z
@@ -7160,13 +7025,6 @@ class BSTSmartPointer {
 public:
     T* p;
 };
-
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
 
 template <class T>
 class CombatFlagsT {
@@ -7472,8 +7330,8 @@ public:
     NiPointer<CombatChargingSearchData> spSearchData;
     __forceinline RESULT IsGoal(const CombatNavmeshSearchNode& arNode) {
         RESULT res = NONE;
-        if (spTargetLocationSearch.m_pObject) {
-            if (spTargetLocationSearch.m_pObject->eState != 3) {
+        if (spTargetLocationSearch) {
+            if (spTargetLocationSearch->eState != 3) {
                 return NONE;
             }
             res = GOAL;
@@ -7481,7 +7339,7 @@ public:
             res = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? GOAL : NONE;
         }
         if (res == GOAL) {
-            spSearchData.m_pObject->uiGoalIndex = static_cast<uint32_t>(pSearch->pLastSearchedNode->iKey) & 0xFU;
+            spSearchData->uiGoalIndex = static_cast<uint32_t>(pSearch->pLastSearchedNode->iKey) & 0xFU;
         }
         return res;
     }
@@ -7492,8 +7350,8 @@ public:
     NiPointer<CombatFlankingSearchData> spSearchData;
     __forceinline RESULT IsGoal(const CombatNavmeshSearchNode& arNode) {
         RESULT res = NONE;
-        if (spTargetLocationSearch.m_pObject) {
-            if (spTargetLocationSearch.m_pObject->eState != 3) {
+        if (spTargetLocationSearch) {
+            if (spTargetLocationSearch->eState != 3) {
                 return NONE;
             }
             res = GOAL;
@@ -7501,7 +7359,7 @@ public:
             res = CombatPathingGoalPolicyFindTargetLocation::IsGoal(arNode) ? GOAL : NONE;
         }
         if (res == GOAL) {
-            spSearchData.m_pObject->uiGoalIndex = static_cast<uint32_t>(pSearch->pLastSearchedNode->iKey) & 0xFU;
+            spSearchData->uiGoalIndex = static_cast<uint32_t>(pSearch->pLastSearchedNode->iKey) & 0xFU;
         }
         return res;
     }

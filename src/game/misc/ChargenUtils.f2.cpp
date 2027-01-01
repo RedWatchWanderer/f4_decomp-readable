@@ -18,6 +18,7 @@
 #include "enums/BGSCharacterTint_EntryType.h"
 
 // @f4 0x140cacea0  game/misc/ChargenUtils.cpp:258
+// src: PDB 1.10.155 name BGSChargenUtils::ConvertTriangleCoordToWeight.
 struct TrianglePoint {
     float x, y;
     TrianglePoint(float x, float y) : x(x), y(y) {}
@@ -46,7 +47,7 @@ extern float fdot11;  // up squared
 extern float finvDenom;  // inverse determinant
 
 // src: reasoned from the three barycentric weights and the fixed triangle vertices
-bool ComputeEquilateralTriangleWeights(BarycentricWeights &arkOutWeight, const TrianglePoint &arkInCoords) {
+bool BGSChargenUtils_ConvertTriangleCoordToWeight(BarycentricWeights &arkOutWeight, const TrianglePoint &arkInCoords) {
     // The first call initializes the vertices, edge vectors, and their dot products.
     if (!(S2_ChargenUtils & (1u << 0))) {
         S2_ChargenUtils |= 1u << 0;
@@ -716,7 +717,7 @@ class TESNPC {
   public:
     struct Operations {
         void *formOperations[13];
-        void (*addChange)(TESNPC *, unsigned);
+        void (*AddChange)(TESNPC *, unsigned);
     } *methods;
     float GetMorphSliderValue(unsigned) const;
     void SetMorphSliderValue(unsigned, float);
@@ -782,7 +783,7 @@ void BGSChargenUtils::SetFacialMorphPresetValue(unsigned auiRegionID, unsigned a
         fvalue += (afValue - activePresetValue);
         MorphSliderDeltas.kernel.SetAt(active->morph, fvalue);
         pTargetNPC->SetMorphSliderValue(active->id, afValue);
-        pTargetNPC->methods->addChange(pTargetNPC, 0x800);
+        pTargetNPC->methods->AddChange(pTargetNPC, 0x800);
         bNeedsMorphUpdate = true;
         bNeedsCustomizationUpdate = true;
     } else {
@@ -793,7 +794,7 @@ void BGSChargenUtils::SetFacialMorphPresetValue(unsigned auiRegionID, unsigned a
             fvalue -= activePresetValue;
             MorphSliderDeltas.kernel.SetAt(active->morph, fvalue);
             pTargetNPC->SetMorphSliderValue(active->id, 0.0f);
-            pTargetNPC->methods->addChange(pTargetNPC, 0x800);
+            pTargetNPC->methods->AddChange(pTargetNPC, 0x800);
         }
         if (selected) {
             fvalue = 0;
@@ -801,7 +802,7 @@ void BGSChargenUtils::SetFacialMorphPresetValue(unsigned auiRegionID, unsigned a
             fvalue += afValue;
             MorphSliderDeltas.kernel.SetAt(selected->morph, fvalue);
             pTargetNPC->SetMorphSliderValue(selected->id, afValue);
-            pTargetNPC->methods->addChange(pTargetNPC, 0x800);
+            pTargetNPC->methods->AddChange(pTargetNPC, 0x800);
         }
         bNeedsMorphUpdate = true;
         bNeedsCustomizationUpdate = !active || !selected || active->textureSet != selected->textureSet;

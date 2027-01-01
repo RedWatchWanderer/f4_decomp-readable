@@ -572,7 +572,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x141ef0b40  Havok/behavior/behavior/modifier/list/hkbModifierList.h:26
 namespace ns_hkbModifierList_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -612,45 +612,12 @@ void hkbModifierList_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ef0bc0  Havok/common/base/container/array/hkarray.inl:583
-namespace ns_hkArray_hkbModifier_hkContainerHeapAllocator_operator_assign {
-
-extern "C" {
-    extern char hkContainerHeapAllocator_s_alloc[];
-}
-
-struct hkArray {
-    void** m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    hkArray& operator=(const hkArray& a);
-};
-
-// src: PC_PDB_2019 0x141ef0bc0
-hkArray& hkArray::operator=(const hkArray& a) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < a.m_size) {
-        if (m_capacityAndFlags >= 0) {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, cap * (int)sizeof(void*));
-        }
-        int req = a.m_size * (int)sizeof(void*);
-        m_data = (void**)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(req);
-        m_capacityAndFlags = req / (int)sizeof(void*);
-    }
-    int n = a.m_size;
-    m_size = n;
-    void** dst = m_data;
-    void** src = a.m_data;
-    for (int i = 0; i < n; ++i) {
-        dst[i] = src[i];
-    }
-    return *this;
-}
-}   // namespace ns_hkArray_hkbModifier_hkContainerHeapAllocator_operator_assign
+class hkbModifier;
+template hkArray<hkbModifier*,hkContainerHeapAllocator>& hkArray<hkbModifier*, hkContainerHeapAllocator>::operator=(const hkArray<hkbModifier*,hkContainerHeapAllocator>&);
 
 // @f4 0x141ef0c90
 namespace ns_hkbModifierList_scalar_deleting_dtor {
@@ -710,181 +677,17 @@ void hkArrayBase_hkbModifier_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAll
 }   // namespace ns_hkArrayBase_hkbModifier_clearAndDeallocate
 
 // @f4 0x141ef0d50  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_hkbModifier_pushBack {
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
 class hkbModifier;
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // src: PC_PDB_2019 0x141ef0d50
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<hkbModifier*>::_pushBack(hkMemoryAllocator& alloc, hkbModifier* const& t);
-}   // namespace ns_hkArrayBase_hkbModifier_pushBack
+template void hkArrayBase<hkbModifier*>::_pushBack(hkMemoryAllocator&, hkbModifier* const&);
 
 // @f4 0x141ef0db0  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hkbModifier_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x141ef0db0
-
-extern char hkContainerHeapAllocator_s_alloc[];
-
-
-class hkArray_hkbModifier_ptr {
-public:
-    void** m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArray_hkbModifier_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hkbModifier_ptr* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        HeapAllocator* allocator = reinterpret_cast<HeapAllocator*>(hkContainerHeapAllocator_s_alloc);
-        allocator->Free(self->m_data,
-            (self->m_capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(void*)));
-        self->m_data = 0;
-        self->m_capacityAndFlags = 0x80000000;
-        return;
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
-}   // namespace ns_hkArray_hkbModifier_hkContainerHeapAllocator_clearAndDeallocate
+class hkbModifier;
+template void hkArray<hkbModifier*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ef0e40  Havok/common/base/container/array/hkarray.inl:119
-namespace ns_hkArrayBase_hkbModifier_copyFromArray {
-// src: PC_PDB_2019 0x141ef0e40
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut);
-    virtual void bufFree(void* p, int32_t numBytes);
-};
-
-struct hkArrayBase {
-    void** m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& a) {
-    uint32_t capFlags = self->m_capacityAndFlags;
-    int32_t cap = static_cast<int32_t>(capFlags & 0x3FFFFFFFu);
-    if (cap < a.m_size) {
-        if (static_cast<int32_t>(capFlags) >= 0) {
-            alloc.bufFree(self->m_data, cap * 8);
-        }
-        int32_t req = a.m_size * 8;
-        self->m_data = static_cast<void**>(alloc.bufAlloc(req));
-        self->m_capacityAndFlags = static_cast<uint32_t>(req / 8);
-    }
-    int32_t n = a.m_size;
-    self->m_size = n;
-    void** dst = self->m_data;
-    void* const* src = a.m_data;
-    for (int32_t i = 0; i < n; ++i) {
-        dst[i] = src[i];
-    }
-    return self;
-}
-}   // namespace ns_hkArrayBase_hkbModifier_copyFromArray
+class hkbModifier;
+template hkArrayBase<hkbModifier*>& hkArrayBase<hkbModifier*>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<hkbModifier*>&, hkTrait::TraitBool<1>);
 
 // @f4 0x141ef0f20  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkbModifier_hkContainerHeapAllocator_pushBack {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_hkbModifier_hkContainerHeapAllocator_pushBack
+class hkbModifier;
+template void hkArray<hkbModifier*, hkContainerHeapAllocator>::pushBack(hkbModifier* const&);

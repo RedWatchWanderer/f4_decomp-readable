@@ -7,6 +7,7 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 #include "types/LOADED_CELL_DATA.h"
+#include "NiPointer.h"
 
 // @f4 0x1403e2d30  shared/tesforms/world/TESObjectCELL_Reference.cpp:2539
 namespace ns_TESObjectCELL_FindParentMultiBoundNode {
@@ -176,7 +177,6 @@ public:
     char beforeMultiBound[0x130];
     BSMultiBound* spMultiBound;
 };
-template<class T> class NiPointer { public: T* m_pObject; };
 template<class K,class V,template<class,class> class Table> class BSTHashMap {
 public:
     struct Entry { K Key; V Value; Entry* pNext; };
@@ -229,8 +229,8 @@ BSMultiBoundNode* TESObjectCELL::FindParentMultiBoundNode(TESObjectREFR* apRef) 
             float smallest = FLT_MAX;
             while (iter.current != end) {
                 BSMultiBoundNode* node = 0;
-                if (iter.current && iter.current->Value.m_pObject) {
-                    node = iter.current->Value.m_pObject;
+                if (iter.current && iter.current->Value) {
+                    node = iter.current->Value;
                     node->IncRefCount();
                 }
                 iter.advance();

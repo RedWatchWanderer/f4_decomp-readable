@@ -1,4 +1,5 @@
 // Functions of bsanimation/BSAnimationGraphManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -37,6 +38,8 @@
 #include "shared/RefObject.h"
 #include "enums/BSContainer.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x141607a50  bsanimation/BSAnimationGraphManager.cpp:60
 namespace ns_BSAnimationGraphManager_ctor {
@@ -443,8 +446,8 @@ bool BSAnimationGraphManager::AddDependentManager(void* const* aspGraphManager, 
 }   // namespace ns_BSAnimationGraphManager_AddDependentManager_bool
 
 // @f4 0x141608c80  bsanimation/BSAnimationGraphManager.cpp:516
-// src: REASONED searches for the key after clearing the tag bit on each stored value.
-bool ContainsUntaggedKeyAt58(const uintptr_t* fields, const uintptr_t* key) {
+// src: PDB 1.10.155 name BSAnimationGraphManager::IsAlreadyDependentManager; description (ours): searches for the key after clearing the tag bit on each stored value.
+bool BSAnimationGraphManager_IsAlreadyDependentManager(const uintptr_t* fields, const uintptr_t* key) {
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < static_cast<uint32_t>(fields[13]) && result == UINT32_MAX; ++i) {
         const uintptr_t* data = reinterpret_cast<const uintptr_t*>(fields[11]);
@@ -830,7 +833,7 @@ struct BSAnimationGraphChannel
 };
 
 // Compares the held object's identity with the given value and drops the
-// temporary reference.  src: reasoned name
+// temporary reference.  src: PDB 1.10.155 (name)
 bool ChannelFindFunctor(BSAnimationGraphChannel** aspAnimGraphChannel, const BSFixedString* arChannelName)
 {
     BSAnimationGraphChannel* pObject = *aspAnimGraphChannel;
@@ -1619,17 +1622,18 @@ template unsigned int ReverseFind<ChannelPtr, ChannelPredicate, BSTArrayHeapAllo
 }   // namespace ns_ReverseFind
 
 // @f4 0x14160bbc0  bsanimation/bsanimationstream.h:69
+// src: PDB 1.10.155 name IAnimationStreamWrite::Write.
 // A script variable: the runtime value handle.  BSFixedString_QString returns the
-// payload pointer for one.  src: reasoned name (BSScript variable layout)
+// payload pointer for one.  description (ours): (BSScript variable layout)
 struct BSScriptVariable {
     void* pData;  // 0x00
 };
 
 // The first virtual function table slots of the reporting target.  The slot
-// used here is at +0x70.  src: reasoned name (call site)
+// used here is at +0x70.  description (ours): (call site)
 struct BSScriptReporterVtbl {
     uint8_t pad00[0x70];                                          // 0x00
-    void (__fastcall* reportValue)(void* self, void** value);      // 0x70
+    void (__fastcall* WriteImpl)(void* self, void** value);      // 0x70
 };
 
 // The object that receives the reported value; only its vtable pointer is used.
@@ -1641,11 +1645,11 @@ struct BSScriptReporter {
 extern "C" void* BSFixedString_QString(BSScriptVariable* variable);
 
 // Resolves a script variable and reports the resulting value through the
-// receiver's virtual at vtable+0x70.  src: reasoned name (call site)
-void BSScript_ReportVariableValue(BSScriptReporter* self, BSScriptVariable* arWriteMe)
+// receiver's virtual at vtable+0x70.  description (ours): (call site)
+void IAnimationStreamWrite_Write_BSFixedString(BSScriptReporter* self, BSScriptVariable* arWriteMe)
 {
     void* value = BSFixedString_QString(arWriteMe);
-    self->vtbl->reportValue(self, &value);
+    self->vtbl->WriteImpl(self, &value);
 }
 
 // @f4 0x14160bbf0  bscore/BSScrapArray.inl:35
@@ -2456,29 +2460,7 @@ uint32_t EntryPointerSmallArray::BSTArray_Add_BShkbAnimationGraph_8(const BSTSma
 }   // namespace ns_BSTArray_Add_BShkbAnimationGraph_8
 
 // @f4 0x14160ca80  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTTuple_BSFixedString_BSScrapArrayAllocator {
-class BGSKeyword;
-class ScrapHeap;
-
-// BSTTuple<BGSKeyword*, uint>
-struct BSTTupleBGSKeywordUint {
-    BGSKeyword* first;   // 0x00
-    uint32_t second;     // 0x08
-};
-
-// BSTArray<BSTTuple<BGSKeyword*,uint>, BSScrapArrayAllocator>
-struct BSTTupleBGSKeywordUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-};
-
-// Makes room for one more item at the end, growing the block when needed;
-// returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSFixedString_BSScrapArrayAllocator(BSTTupleBGSKeywordUintArrayScrap* array)
-{
-    uint32_t currentCapacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    return array->AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleBGSKeywordUint));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTTuple_BSFixedString_BSScrapArrayAllocator
+template unsigned int BSTArray<BSTTuple<BSFixedString,BSFixedString>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14160cac0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BShkbAnimationGraph_8 {
@@ -2509,21 +2491,11 @@ uint32_t BSTArray_AddUninitialized_BShkbAnimationGraph_8(SmallPtrArray* self)
 
 // @f4 0x14160cb00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSAnimationGraphManager {
-struct BSAnimationGraphManager_DependentManagerSmartPtr;  // BSAnimationGraphManager::DependentManagerSmartPtr
-
-// BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>
-struct BSAnimationGraphManager_DependentManagerSmartPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct DependentManagerSmartPtr {
+    uint64_t f[1];   // size 0x8
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSAnimationGraphManager_DependentManagerSmartPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSAnimationGraphManager::DependentManagerSmartPtr) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BSAnimationGraphManager
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14160cb40  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_BShkbAnimationGraph {
@@ -2557,25 +2529,8 @@ Cursor* BSTObjectArena_Begin_BShkbAnimationGraph(Container* container, Cursor* r
 }   // namespace ns_BSTObjectArena_Begin_BShkbAnimationGraph
 
 // @f4 0x14160cbc0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSActiveGraphIfInactiveEvent {
-struct BSTEventSinkBSActiveGraphIfInactiveEvent;  // BSTEventSink<BSActiveGraphIfInactiveEvent>
-
-// BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSActiveGraphIfInactiveEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBSActiveGraphIfInactiveEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSActiveGraphIfInactiveEvent
+struct BSActiveGraphIfInactiveEvent;
+template void BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14160cbf0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTTuple_BSFixedString {
@@ -3112,25 +3067,7 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 }   // namespace ns_BSTFactoryManager_GetFactory_BSAnimationGraphLoadScrapper
 
 // @f4 0x14160d230  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BSTTuple_BSFixedString {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_BSTTuple_BSFixedString(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BSTTuple_BSFixedString(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
-}   // namespace ns_BSTArray_InitialReserve_BSTTuple_BSFixedString
+template bool BSTArray<BSTTuple<BSFixedString,BSFixedString>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14160d270  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSTObjectArena {
@@ -3210,19 +3147,11 @@ void BSTSmartPointerBSAnimationGraphChannelBSTSmartPointerIntrusiveRefCountArray
 
 // @f4 0x14160d380  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BSAnimationGraphManager {
-struct BSAnimationGraphManager_DependentManagerSmartPtr;  // BSAnimationGraphManager::DependentManagerSmartPtr
-
-// BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>
-struct BSAnimationGraphManager_DependentManagerSmartPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct DependentManagerSmartPtr {
+    uint64_t f[1];   // size 0x8
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSAnimationGraphManager_DependentManagerSmartPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 8  /* sizeof(BSAnimationGraphManager::DependentManagerSmartPtr) */);
-}
 }   // namespace ns_BSTArray_MoveItems_BSAnimationGraphManager
+template void BSTArray<ns_BSTArray_MoveItems_BSAnimationGraphManager::DependentManagerSmartPtr, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14160d3b0  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
@@ -3620,41 +3549,10 @@ void __fastcall Arr::RemoveRange(uint32_t aiIndex, uint32_t aiHowMany) {
 }   // namespace ns_BSTArray_RemoveFast_BSAnimationGraphChannel
 
 // @f4 0x14160db90  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_BSTTuple_BSFixedString_BSScrapArrayAllocator {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_BSFixedString(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSFixedString(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
-}   // namespace ns_BSTArray_SetAllocSize_BSTTuple_BSFixedString_BSScrapArrayAllocator
+template bool BSTArray<BSTTuple<BSFixedString,BSFixedString>, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14160dbd0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_BSTTuple_BSFixedString {
-struct ArrayReserveStorage : BSTArrayHeapAllocator, BSTArrayBase {
-    bool ReserveItems16(uint32_t minimumCount);
-};
-
-bool BSTArrayBase_SetAllocSize(BSTArrayBase* elements, BSTArrayBase::IAllocatorFunctor& allocator,
-                   uint32_t capacity, uint32_t minimumCount, uint32_t itemSize);
-
-// src: REASONED reserves capacity for an array with 16-byte elements.
-bool ArrayReserveStorage::ReserveItems16(uint32_t aiAllocSize) {
-    const uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase_SetAllocSize(this, allocator, currentCapacity, aiAllocSize, 16);
-}
-}   // namespace ns_BSTArray_SetAllocSize_BSTTuple_BSFixedString
+template bool BSTArray<BSTTuple<BSFixedString,BSFixedString>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14160dc10  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BShkbAnimationGraph_8 {
@@ -3804,7 +3702,7 @@ void SubgraphIdentifier_ctor_uint64(void *object, int value);
 void init_SubgraphDataUtils_EmptyIdentifierSC_BSAnimationGraphManager() { SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_BSAnimationGraphManager, 0); }
 
 // @f4 0x142bfc090
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationGraphManager()
 {
@@ -3812,7 +3710,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationGraphManager()
 
 // @f4 0x142bfc0a0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSAnimationGraphLoadScrapper {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,BSAnimationGraphLoadScrapper,2,BSTSingletonImplicit> >::QInstanc...'
 
 extern char instance_at_8_BSAnimationGraphManager;
 void BSTScatterTableBase_dtor_BSAnimationGraphLoadScrapper(void *object);

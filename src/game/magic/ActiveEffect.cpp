@@ -1,4 +1,9 @@
 // Functions of game/magic/ActiveEffect in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSSoundHandle.h"
@@ -57,6 +62,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x140c4e190  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActiveEffect_lambda_3917b636_operator_call {
@@ -527,7 +534,7 @@ struct MagicTarget {
     virtual void* GetTargetStatsObject() = 0;  // vtable +0x10
 };
 
-// An object with an optional part at +0x58.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct ActiveEffect {
     char unknown000[0x58];
     MagicTarget* pTarget;
@@ -545,7 +552,7 @@ void* ActiveEffect::ActiveEffect_GetVisualsTarget()
 // @f4 0x140c4eb80  game/magic/ActiveEffect.cpp:255
 namespace ns_ActiveEffect_QEffectSetting {
 // ActiveEffect_QEffectSetting: returns the pointer at +0x10 of the object held at +0x50.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct EffectItem {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -1627,23 +1634,6 @@ class BSUntypedPointerHandle {
 };
 
 
-template <class T>
-class NiPointer {
-public:
-    NiPointer() : object(nullptr) {}
-
-    ~NiPointer()
-    {
-        if (object)
-            object->DecRefCount();
-    }
-
-    T* get() const { return object; }
-
-private:
-    T* object;
-};
-
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -1708,7 +1698,7 @@ private:
             NiPointer<Actor> spcaster;
             BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
                 decltype(hCaster)(hCaster), spcaster);
-            caster = spcaster.get();
+            caster = spcaster;
         }
         return caster;
     }
@@ -2033,6 +2023,11 @@ struct ActiveEffect {
     float fMagnitude;
 };
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification(ActiveEffect* self, float afResistance, void* r8, void* apCallback)
 {
     float f = EffectItem_GetMagnitude(self->pEffect);
@@ -2054,8 +2049,7 @@ extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModificatio
             long old = _InterlockedExchangeAdd(&rc->refCount, -1);
             long val = old - 1;
             if ((val & 0x3ff) == 0) {
-                void** vtbl2 = *reinterpret_cast<void***>(rc);
-                reinterpret_cast<void(*)(void*)>(vtbl2[1])(rc);
+                reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
             }
         }
     }
@@ -2542,7 +2536,7 @@ struct MagicTarget
     void ForEachActiveEffect(void* argument);
 };
 
-// src: reasoned name — calls the getter and applies the argument to a live result.
+// src: PDB 1.10.155 (name) — calls the getter and applies the argument to a live result.
 void MagicTarget::ForEachActiveEffect(void* arFunc)
 {
     ActiveEffectList* plist = m_pVtable->m_pfnGet(this);
@@ -2720,62 +2714,10 @@ void ReplaceTagsWithText<ActiveEffectReplaceTagsFunc>(BSString& aInOutText, Acti
 }   // namespace ns_ReplaceTagsWithText_ActiveEffectReplaceTagsFunc
 
 // @f4 0x140c51790  bscore/BSScrapArray.inl:35
-namespace ns_BSScrapArray_unsigned_short_ctor_uint {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSScrapArray<ushort>: a BSTArray<ushort, BSScrapArrayAllocator>.
-class UshortScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSScrapArray::BSScrapArray(uint)  // src: modding community (Buffout 4 PDB)
-    UshortScrapArray* BSScrapArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-UshortScrapArray* UshortScrapArray::BSScrapArray(uint32_t auiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, sizeof(uint16_t));
-    return this;
-}
-}   // namespace ns_BSScrapArray_unsigned_short_ctor_uint
+template BSScrapArray<unsigned short>::BSScrapArray(unsigned int);
 
 // @f4 0x140c51820  bscore/BSTArray.inl:56
-namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_ctor_uint {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<ushort, BSScrapArrayAllocator>
-class UshortScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    UshortScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-UshortScrapBSTArray* UshortScrapBSTArray::BSTArray(uint32_t aiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, sizeof(uint16_t));
-    return this;
-}
-}   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_ctor_uint
+template BSTArray<unsigned short, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140c518f0  game/magic/ActiveEffect.cpp:62
 namespace ns_CollectUsedUniqueIDsFunctor_ctor {
@@ -3304,40 +3246,7 @@ void* ScalarDeletingDestructor(StopHitEffectsVisitor* object, unsigned int flags
 }   // namespace ns_StopHitEffectsVisitor_scalar_deleting_dtor
 
 // @f4 0x140c51f70  bscore/BSTArray.inl:602
-namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect {
-struct Object;
-struct Arg1;
-struct Elem2_8;
-
-struct Object
-{
-	BSScrapArrayAllocator k0;
-	BSTArrayBase k18;
-};
-
-struct Arg1
-{
-	unsigned short u0;
-};
-
-struct Elem2_8
-{
-	unsigned short u0;
-};
-
-unsigned int BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect(Object* apThis, Arg1* amValue)
-{
-	unsigned int capacity2 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 2);
-	Elem2_8* ploc = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
-	if (ploc)
-	{
-	ploc->u0 = (unsigned short)amValue->u0;
-	}
-	return iindex;
-}
-}   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_Add_ActiveEffect
+template unsigned int BSTArray<unsigned short, BSScrapArrayAllocator>::Add(unsigned short&&);
 
 // @f4 0x140c51fd0  bscore/BSSimpleList.inl:93
 extern char MemoryManager_Instance_cbuffer;
@@ -3495,7 +3404,7 @@ struct CollectUsedUniqueIDsFunctor
     uint16_t GetUnusedID();
 };
 
-// src: reasoned name — returns the first id that the table does not contain.
+// src: PDB 1.10.155 (name) — returns the first id that the table does not contain.
 uint16_t CollectUsedUniqueIDsFunctor::GetUnusedID()
 {
     QuickSort_unsigned_short_BSScrapArrayAllocator(this);
@@ -3522,26 +3431,7 @@ uint16_t CollectUsedUniqueIDsFunctor::GetUnusedID()
 }   // namespace ns_CollectUsedUniqueIDsFunctor_GetUnusedID
 
 // @f4 0x140c52170  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve {
-// BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 2-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
-};
-
-void Array::BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 2);
-}
-}   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<unsigned short, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140c522f0  game/magic/ActiveEffect.h:329
 
@@ -3772,7 +3662,7 @@ void init_bhkConvert_vHk2BSScaleSC_ActiveEffect()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActiveEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3788,7 +3678,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd4800
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActiveEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActiveEffect()
 {
@@ -3797,7 +3687,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActiveEffec
 
 // @f4 0x142bd4810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActiveEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActiveEffect()
 {
@@ -3806,7 +3696,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActiveEffect
 
 // @f4 0x142bd4820
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect()
 {
@@ -3814,7 +3704,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect
 
 // @f4 0x142bd4830
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActiveEffect()
 {
@@ -3822,7 +3712,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActiveEffect()
 
 // @f4 0x142bd4840
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_ActiveEffect {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_ActiveEffect;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

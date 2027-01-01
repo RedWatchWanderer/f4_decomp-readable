@@ -32,6 +32,8 @@
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x141c95c20  bsmain/BSTextureDB.cpp:143
 namespace ns_BSTextureDB_DBTraits_IsReleasable {
 struct NiPointer_NiTexture;
@@ -2239,7 +2241,7 @@ extern "C" {
 struct _141c98c00_Lock {
     _141c98c00_VolInt lock;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = lock.Value & 0x7FFFFFFF;
         long prev = _141c98c00_Cas(&lock.Value, cur + 1, cur);
@@ -2266,7 +2268,7 @@ struct _141c98c00_Lock {
 
 
 void _141c98c00_Lock::WithReadLock_141c98c00(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_NiTexture(this, arg);
     _InterlockedDecrement(&lock.Value);
 }
@@ -2718,7 +2720,7 @@ void* BSTSmallArray_ctor_BSTextureDB_2(Object* obj)
 
 // @f4 0x141c993a0  bsresource/bsresourceentry.h:146
 namespace ns_BSResource_Entry_ctor_NiTexture_BSTextureDB_uint {
-void BSResource_EntryBase_ctor_uint(void*);
+void BSResource_EntryBase_ctor_uint(void*, const BSResource::ID&, unsigned int);
 
 struct Object
 {
@@ -2728,9 +2730,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_NiTexture_BSTextureDB_uint(void* apArg1)
+void* BSResource_Entry_ctor_NiTexture_BSTextureDB_uint(void* apArg1, const BSResource::ID& arNameID, unsigned int aInitialCtrl)
 {
-    BSResource_EntryBase_ctor_uint(apArg1);
+    BSResource_EntryBase_ctor_uint(apArg1, arNameID, aInitialCtrl);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -3515,7 +3517,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -3546,14 +3548,14 @@ struct BSResource_REntryCache {
 
 #ifdef __clang__
 void* BSResource_REntryCache::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     void* entry = BSResource_REntryCache_AcquireIfAvailImpl_NiTexture(this, arg);
     _InterlockedDecrement(&Ctrl.v);
     return entry;
 }
 #else
 void BSResource_REntryCache::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfAvailImpl_NiTexture(this, arg);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -3622,7 +3624,7 @@ extern "C" {
 struct Lock {
     VolInt lock;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = lock.v & 0x7FFFFFFF;
         long prev = Cas(&lock.v, cur + 1, cur);
@@ -3653,14 +3655,14 @@ struct Lock {
 
 #ifdef __clang__
 void* Lock::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     void* entry = BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiTexture(this, arg);
     _InterlockedDecrement(&lock.v);
     return entry;
 }
 #else
 void Lock::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiTexture(this, arg);
     _InterlockedDecrement(&lock.v);
 }
@@ -4623,7 +4625,7 @@ extern "C" {
 struct Lock {
     VolInt lock;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = lock.v & 0x7FFFFFFF;
         long prev = Cas(&lock.v, cur + 1, cur);
@@ -4649,7 +4651,7 @@ struct Lock {
 };
 
 void Lock::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_PollStateImpl(this, arg);
     _InterlockedDecrement(&lock.v);
 }
@@ -5087,7 +5089,7 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void* vf1(void*);
+    virtual void* DeleteThis(void*);
     unsigned int m_uiRefCount; // +0x8
 };
 
@@ -5118,7 +5120,7 @@ int BSResource_EntryDBBase_RegisterAt_BSTextureDB(Object* arNameID, void* arData
             long count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
             if (count0 == 0)
             {
-                value6->vf1(value5);
+                value6->DeleteThis(value5);
             }
         }
     }
@@ -5505,7 +5507,7 @@ extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_NiTexture;
 extern StreamRequest* BSTIntrusiveRBTree_Search_NiTexture(StreamRequest*, const StreamRequestKey&);
 extern void BSTIntrusiveRBTree_Remove_NiTexture(StreamRequest*);
 extern void BSTIntrusiveRBTree_Insert_NiTexture(StreamRequest**, StreamRequest*, StreamRequest**);
-extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(IncomingQueue*);
+extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_2(IncomingQueue*);
 extern void BSResource_Streamer_ReleaseRequestList_NiTexture(Streamer*, StreamRequest**);
 
 struct Streamer {
@@ -5593,7 +5595,7 @@ void BSResource_Streamer_Reschedule_NiTexture(Streamer* queue, unsigned aOld, un
             queue->insert(node);
             node = next;
         }
-        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_NiTexture(&queue->incoming)) {
+        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_2(&queue->incoming)) {
             _mm_mfence();
             if (entry->active()) {
                 unsigned priority = entry->priority();

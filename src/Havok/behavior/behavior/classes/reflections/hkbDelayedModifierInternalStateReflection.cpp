@@ -8,7 +8,7 @@
 
 // @f4 0x141de18c0  Havok/behavior/behavior/classes/reflections/hkbDelayedModifierInternalStateReflection.cpp:67
 namespace ns_finishLoadedObjecthkbDelayedModifierInternalState {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbDelayedModifierInternalState_vftable;
 
@@ -23,7 +23,7 @@ void finishLoadedObjecthkbDelayedModifierInternalState(void* p)
 
 // @f4 0x141de18e0  Havok/behavior/behavior/classes/reflections/hkbDelayedModifierInternalStateReflection.cpp:73
 namespace ns_cleanupLoadedObjecthkbDelayedModifierInternalState {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbDelayedModifierInternalState;
 
@@ -106,7 +106,7 @@ void hkbDelayedModifierInternalState_operator_delete(GameObject* p, uint64_t nby
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbDelayedModifierInternalState_operator_delete
 

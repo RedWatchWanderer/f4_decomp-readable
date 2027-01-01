@@ -2482,7 +2482,7 @@ namespace ns_AttachReferenceHandler_executeHandler {
 class Actor;
 class TESObjectREFR;
 class TESForm;
-struct FormVirtuals { void* entries[51]; TESObjectREFR* (*asReference)(TESForm*); void* referenceEntries[88]; NiAVObject* (*get3D)(TESObjectREFR*); };
+struct FormVirtuals { void* entries[51]; TESObjectREFR* (*IsReference)(TESForm*); void* referenceEntries[88]; NiAVObject* (*Get3D)(TESObjectREFR*); };
 class TESForm { public: FormVirtuals* methods; };
 class TESBoundObject : public TESForm {};
 class TBO_InstanceData { public: virtual ~TBO_InstanceData(); long uiRefCount; };
@@ -2508,7 +2508,7 @@ bool AttachReferenceHandler::executeHandler(Actor& arActor,const BSFixedString&)
     AIProcess* pproc=*reinterpret_cast<AIProcess**>(reinterpret_cast<char*>(&arActor)+0x300);
     if (pproc && pproc->GetCurrentRetrieveTarget()) {
         TESForm* target=pproc->GetCurrentRetrieveTarget();
-        TESObjectREFR* pref=target->methods->asReference(target);
+        TESObjectREFR* pref=target->methods->IsReference(target);
         if (pref) {
             BGSKeyword* keyword=DogmeatCanNotCarryKeyword_pForm;
             BGSKeywordForm* pkeywordForm=BGSKeywordForm::GetFormAsKeywordForm(pref->Base());
@@ -2519,7 +2519,7 @@ bool AttachReferenceHandler::executeHandler(Actor& arActor,const BSFixedString&)
                 if (pkeywordForm->Keywords()->HasKeyword(keyword,data)) return true;
             }
             {
-                NiAVObject* pobj=pref->methods->get3D(pref);
+                NiAVObject* pobj=pref->methods->Get3D(pref);
                 unsigned int icount=static_cast<short>(GetExtraDataStackCount(pref->Extras()));
                 if (pobj) {
                     TESBoundObject* base=pref->Base();
@@ -2739,7 +2739,6 @@ namespace ns_FurnitureExitHelper {
 // (Actor) and the TESObjectREFR base list seen in the vtable symbols. Names marked "guess" are reasoned.
 
 class TBO_InstanceData;
-class TESForm;
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <int INDEX_BITS, int AGE_BITS>
@@ -2852,17 +2851,6 @@ public:
 };
 
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    TESFileArray* SourceFiles;  // +08 a TESFileContainer, not used here
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -3801,7 +3789,6 @@ struct BGSObjectInstance {TESBoundObject* object;TBO_InstanceData* instanceData;
 class EquippedWeaponData {
 public:unsigned int AttackState()const{return *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this)+56);}
 };
-template<class T>class NiPointer {public:T* m_pObject;};
 class EquippedItem {public:BGSObjectInstance Item;const BGSEquipSlot* pEquipSlot;BGSEquipIndex EquipIndex;NiPointer<EquippedItemData> spData;};
 template<class T>class BSTArrayConstIterator {
  const T* item;
@@ -3823,7 +3810,7 @@ struct AttackStateResult {
 };
 struct EquippedAttackVisitor {
  AttackStateResult& result;
- BSContainer::ForEachResult operator()(const EquippedItem& item)const{return result(item.spData.m_pObject);}
+ BSContainer::ForEachResult operator()(const EquippedItem& item)const{return result(item.spData);}
 };
 class AIProcess {public:template<class F>BSContainer::ForEachResult ForEachEquippedItem(unsigned char,const F&)const;};
 BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess*);

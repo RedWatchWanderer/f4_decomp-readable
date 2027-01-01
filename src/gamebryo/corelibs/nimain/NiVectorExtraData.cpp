@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include "types/NiRTTI.h"
+#include "NiPoint3.h"
 #include "shared/NiBinaryStream.h"
 
 // @f4 0x141bd7ea0  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:62
@@ -204,7 +205,6 @@ extern "C" NiVectorExtraData* NiVectorExtraData_ctor_float(NiVectorExtraData* se
 // @f4 0x141bd81a0  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:33
 namespace ns_NiVectorExtraData_ctor_NiPoint3 {
 struct NiVectorExtraData;
-struct NiPoint3;
 
 struct NiVectorExtraData
 {
@@ -214,13 +214,6 @@ struct NiVectorExtraData
 	float f1c;
 	float f20;
 	unsigned int u24;
-};
-
-struct NiPoint3
-{
-	float x;
-	float y;
-	float z;
 };
 
 extern void* NiVectorExtraData_vftable[];

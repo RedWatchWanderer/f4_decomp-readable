@@ -118,7 +118,7 @@ void NiBoolKey_LoadBinary(NiBoolKey* self, NiStream* stream)
 }
 
 // @f4 0x141c4d120  gamebryo/corelibs/nianimation/NiBoolKey.cpp:157
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiBoolKey::SaveToStream
 
 void NiBoolKey_SaveToStream()
 {
@@ -230,7 +230,7 @@ void* NiBoolKeyautoloader_ctor(NiBoolKeyautoloader* apArg1)
 }   // namespace ns_NiBoolKeyautoloader_ctor
 
 // @f4 0x141c4d440  gamebryo/corelibs/nianimation/NiBoolKey.inl:72
-// Same code as 0x14104dbb0 (matched). Original name unknown.
+// Same code as 0x14104dbb0 (matched). Original: NiBoolKey::ComputeMaxCurvature
 float NiBoolKey_ComputeMaxCurvature()
 {
     return 0.0f;
@@ -238,7 +238,7 @@ float NiBoolKey_ComputeMaxCurvature()
 
 // @f4 0x141c4d450  gamebryo/corelibs/nianimation/NiBoolKey.inl:79
 namespace ns_NiBoolKey_Copy {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiBoolKey::Copy
 
 void NiBoolKey_Copy()
 {
@@ -246,7 +246,7 @@ void NiBoolKey_Copy()
 }   // namespace ns_NiBoolKey_Copy
 
 // @f4 0x141c4d460  gamebryo/corelibs/nianimation/NiBoolKey.inl:85
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
+// Same code as 0x1416dcfd0 (matched). Original: NiBoolKey::CreateArray
 int NiBoolKey_CreateArray()
 {
     return 0;
@@ -254,7 +254,7 @@ int NiBoolKey_CreateArray()
 
 // @f4 0x141c4d470  gamebryo/corelibs/nianimation/NiBoolKey.inl:92
 namespace ns_NiBoolKey_DeleteArray {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiBoolKey::DeleteArray
 
 void NiBoolKey_DeleteArray()
 {
@@ -262,7 +262,7 @@ void NiBoolKey_DeleteArray()
 }   // namespace ns_NiBoolKey_DeleteArray
 
 // @f4 0x141c4d480  gamebryo/corelibs/nianimation/NiBoolKey.inl:66
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiBoolKey::FillDerivedVals
 
 void NiBoolKey_FillDerivedVals()
 {

@@ -1388,7 +1388,7 @@ struct NiAVObject;
 struct AnimationDispatch
 {
     void (*baseMethods[48])();
-    void (*update)(NiAVObject*, const NiUpdateData*, bool);
+    void (*UpdateDownwardPass)(NiAVObject*, const NiUpdateData*, bool);
 };
 
 struct NiAVObject
@@ -1437,7 +1437,7 @@ void NiSwitchNode_OnVisible(NiSwitchNode* controller, NiCullingProcess* kCuller)
         UpdateData.Flags = (controller->m_uFlags & 2) ? true : false;
         UpdateData.RenderObjects = 0;
         UpdateData.FadeNodeDepth = 0;
-        pkChild->dispatch->update(pkChild, &UpdateData, false);
+        pkChild->dispatch->UpdateDownwardPass(pkChild, &UpdateData, false);
     }
     NiAVObject_Cull(pkChild, kCuller);
 }
@@ -1570,24 +1570,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiSwitchNode>>(NiBinaryStream& os, Ni
 
 // @f4 0x141ba80f0  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_int_NiStream {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -1605,24 +1588,7 @@ void NiStream::NiStreamLoadBinary_int_NiStream(void* value)
 
 // @f4 0x141ba8120  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -1640,25 +1606,7 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode(void* val
 
 // @f4 0x141ba8150  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_int_NiSwitchNode {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -1676,25 +1624,7 @@ void NiStream::NiStreamSaveBinary_int(void* value)
 
 // @f4 0x141ba8180  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiSwitchNode {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -1791,7 +1721,7 @@ unsigned int NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_GetSize(UnkOb
 
 // @f4 0x141ba82c0  gamebryo/corelibs/nimain/NiSwitchNode.inl:63
 namespace ns_NiSwitchNode_GetUpdateControllers {
-// An object with packed flags at +0x140.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiSwitchNode {
     char unknown000[0x140];
     uint16_t m_uFlags;
@@ -1807,8 +1737,8 @@ uint32_t NiSwitchNode::NiSwitchNode_GetUpdateControllers() const
 }   // namespace ns_NiSwitchNode_GetUpdateControllers
 
 // @f4 0x141ba82d0  gamebryo/corelibs/nimain/NiSwitchNode.inl:52
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskWordAt140By1(const uint16_t* fields) {
+// src: PDB 1.10.155 name NiSwitchNode::GetUpdateOnlyActiveChild; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t NiSwitchNode_GetUpdateOnlyActiveChild(const uint16_t* fields) {
     return static_cast<uint32_t>(fields[160]) & 0x1;
 }
 
@@ -1860,8 +1790,8 @@ template unsigned int NiTArray<unsigned int, NiTMallocInterface<unsigned int> >:
 }   // namespace ns_NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_RemoveAt
 
 // @f4 0x141ba8340  gamebryo/corelibs/nimain/niflags.h:43
-// src: REASONED sets or clears the bits selected by the caller.
-void UpdateWordBitsAt0(uint16_t* fields, bool abTF, uint16_t aMask) {
+// src: PDB 1.10.155 name NiTFlags::SetBit; description (ours): sets or clears the bits selected by the caller.
+void NiTFlags_unsigned_short_NiSwitchNode_SetBit(uint16_t* fields, bool abTF, uint16_t aMask) {
     if (abTF) {
         fields[0] |= aMask;
     } else {
@@ -1870,8 +1800,8 @@ void UpdateWordBitsAt0(uint16_t* fields, bool abTF, uint16_t aMask) {
 }
 
 // @f4 0x141ba8360  gamebryo/corelibs/nimain/NiSwitchNode.h:30
-// src: REASONED sets or clears the bits selected by the caller.
-void UpdateWordBitsAt140(uint16_t* fields, bool bVal, uint16_t uMask) {
+// src: PDB 1.10.155 name NiSwitchNode::SetBit; description (ours): sets or clears the bits selected by the caller.
+void NiSwitchNode_SetBit(uint16_t* fields, bool bVal, uint16_t uMask) {
     if (bVal) {
         fields[160] |= uMask;
     } else {
@@ -1881,7 +1811,7 @@ void UpdateWordBitsAt140(uint16_t* fields, bool bVal, uint16_t uMask) {
 
 // @f4 0x141ba8380  gamebryo/corelibs/nimain/NiSwitchNode.inl:58
 namespace ns_NiSwitchNode_SetUpdateControllers {
-// An object with 16-bit flags at +0x140.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiSwitchNode {
     char unknown000[0x140];
     uint16_t m_uFlags;
@@ -1901,7 +1831,7 @@ void NiSwitchNode::NiSwitchNode_SetUpdateControllers(bool bUpdateControllers)
 
 // @f4 0x141ba83a0  gamebryo/corelibs/nimain/NiSwitchNode.inl:47
 namespace ns_NiSwitchNode_UpdateOnlyActiveChild {
-// An object with 16-bit flags at +0x140.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiSwitchNode {
     char unknown000[0x140];
     uint16_t m_uFlags;

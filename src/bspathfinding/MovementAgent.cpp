@@ -1,4 +1,6 @@
 // Functions of bspathfinding/MovementAgent in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -16,6 +18,7 @@
 #include "MemoryManager.h"
 #include "shared/ScatterEntry.h"
 #include "types/MovementAgent.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x1424e6cc0  bspathfinding/MovementAgent.cpp:23
 namespace ns_MovementAgent_ctor {
@@ -505,49 +508,13 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_Mov
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_MovementAgent
 
 // @f4 0x1424e7320  bscore/BSTScatterTable.h:1611
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_char_BSFixedString_ctor {
-uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
-
-uint64_t BSTScatterTableDefaultKVStorage_unsigned_char_BSFixedString_ctor(uint64_t self, uint64_t aKey, uint64_t aValue)
-{
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(aKey);
-    *reinterpret_cast<uint8_t*>((self + 8) - 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
-    BSFixedString_ctor_2((self + 8), aValue);
-    return self;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_char_BSFixedString_ctor
+template BSTScatterTableDefaultKVStorage<unsigned char, BSFixedString>::BSTScatterTableDefaultKVStorage(const unsigned char&, const BSFixedString&);
 
 // @f4 0x1424e7350  bscore/BSTScatterTable.h:70
-namespace ns_BSTScatterTableEntry_ctor_uchar_BSFixedString {
-extern "C" void BSFixedString_ctor_2(void* self, const void* other);
-
-struct Result {
-    uint8_t unk00;
-    uint32_t unk_field_1;
-    uint16_t unk_field_2;
-    uint8_t unk_field_3;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
-extern "C" Result* BSTScatterTableEntry_ctor_uchar_BSFixedString(Result* self, uint64_t apNext, const uint8_t* aKey, const void* aValue)
-{
-    self->unk00 = *aKey;
-    BSFixedString_ctor_2(reinterpret_cast<uint8_t*>(self) + 8, aValue);
-    self->unk08 = apNext;
-    return self;
-}
-}   // namespace ns_BSTScatterTableEntry_ctor_uchar_BSFixedString
+template BSTScatterTableEntry<unsigned char, BSFixedString, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const unsigned char&, const BSFixedString&);
 
 // @f4 0x1424e7440  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_uchar_64 {
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	const char* pData;
-};
 
 template <class Key, class Value>
 struct BSTScatterTableDefaultKVStorage
@@ -891,14 +858,7 @@ UcharBSFixedStringEntry* UcharBSFixedStringEntryKernel::GetNewEntry(UcharBSFixed
 
 // @f4 0x1424e78b0  bscore/BSTScatterTable.h:1634
 void BSCRC32_GenerateCRC(uint32_t* result, void* source, uint32_t first, uint32_t second);
-
-// Runs BSCRC32_GenerateCRC on the source with the arguments 1 and 0 and returns the 32-bit result it writes.
-uint32_t BSTScatterTableDefaultHashPolicy_unsigned_char_Hash(void* object, void* aKey)
-{
-    uint32_t result;
-    BSCRC32_GenerateCRC(&result, aKey, 1, 0);
-    return result;
-}
+template unsigned int BSTScatterTableDefaultHashPolicy<unsigned char>::Hash(const unsigned char&) const;
 
 // @f4 0x1424e7940  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
@@ -1125,7 +1085,7 @@ void atexit_BSTSingletonImplicit_instance_NullMovementState()
 
 // @f4 0x142c02290
 namespace ns_atexit_anonymous_namespace_QRegisteredAgentTypesMap_kRegisteredTypes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QRegisteredAgentTypesMap::kRegisteredTypes'
 
 extern char kRegisteredTypes_at_8_MovementAgent;
 void BSTScatterTableBase_dtor_uchar_64(void *object);

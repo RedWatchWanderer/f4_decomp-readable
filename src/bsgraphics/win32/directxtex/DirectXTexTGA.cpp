@@ -522,8 +522,9 @@ HRESULT DirectX_DecodeTGAHeader(const void* pSource, size_t size, TexMetadata& m
 }   // namespace ns_DirectX_DecodeTGAHeader
 
 // @f4 0x141d3c2d0  bsgraphics/win32/directxtex/DirectXTexTGA.cpp:240
+// src: PDB 1.10.155 name DirectX::_SetAlphaChannelToOpaque.
 // Clears each element of a typed array in place, using the element-type
-// descriptor to choose the fill pattern.  src: reasoned name (in-place reset).
+// descriptor to choose the fill pattern.  description (ours): (in-place reset).
 struct TypedArrayStorage {
     void* width;
     uint64_t height;
@@ -538,7 +539,7 @@ extern "C" void DirectX_CopyScanline(void* dest, uint64_t byteCount, void* src,
                               uint64_t srcByteCount, uint32_t elementType,
                               uint32_t fill);
 
-extern "C" int32_t ResetTypedArrayElements(TypedArrayStorage* image)
+extern "C" int32_t DirectX_SetAlphaChannelToOpaque(TypedArrayStorage* image)
 {
     void* pPixels = image->pixels;
     if (!pPixels)

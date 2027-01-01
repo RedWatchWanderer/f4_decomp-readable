@@ -21,6 +21,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "TESForm.h"
 
 // @f4 0x140c772b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_NonActorMagicCaster_lambda_3917b636_operator_call {
@@ -480,11 +481,6 @@ template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle {};
 
 class MagicItem;
-class TESForm
-{
-public:
-    static ::TESForm* GetFormByNumericID(unsigned int aiSearchID);
-};
 
 class BGSLoadGameBuffer
 {
@@ -759,9 +755,9 @@ void NonActorMagicCaster::FinishCastImpl()
 // @f4 0x140c77b10  game/magic/NonActorMagicCaster.cpp:43
 struct Vtbl {
     uint8_t unk00[0x348];
-    int (__fastcall* fn348)(void* self);
+    int (__fastcall* GetCastingType)(void* self);
     uint8_t unk350[0x8];
-    int (__fastcall* fn358)(void* self);
+    int (__fastcall* GetDelivery)(void* self);
 };
 
 struct Obj {
@@ -770,8 +766,8 @@ struct Obj {
 
 extern "C" bool SpellRequiresUpdate(Obj* self)
 {
-    if (self->vtable->fn358(self) == 2) {
-        if (self->vtable->fn348(self) == 2) {
+    if (self->vtable->GetDelivery(self) == 2) {
+        if (self->vtable->GetCastingType(self) == 2) {
             return true;
         }
     }

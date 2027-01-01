@@ -1,4 +1,5 @@
 // Functions of bshavok/BSClothUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 #include "BSFixedString.h"
@@ -477,15 +478,6 @@ class Entry;
 // src: PDB 1.10.155 (class BSFixedString: the member pData, the copy and assignment, QString and the destructor)
 // The interned-string handle: the shared header gives only the entry pointer, so the copy, assignment, text and
 // destruction used here are declared on this stand-in, at the same layout.
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& rhs);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& rhs);
-    const char* QString() const;
-
-    BSStringPool::Entry* pData;
-};
 
 class BSTriShape;
 

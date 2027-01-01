@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorFlankingMovement in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -86,7 +87,7 @@ extern SettingT<GameSettingCollection> fCombatFlankingGoalAngleFarMinDistance;
 extern SettingT<GameSettingCollection> fCombatFlankingGoalAngleFarMaxDistance;
 extern SettingT<GameSettingCollection> fCombatFlankingGoalAngleFarMin;
 extern SettingT<GameSettingCollection> fCombatFlankingGoalAngleFarMax;
-float MapRangeClamped(float value, float fromLow, float fromHigh, float toLow, float toHigh);
+float CombatAIFormulas_Interpolate(float value, float fromLow, float fromHigh, float toLow, float toHigh);
 
 // src: PC_PDB_2019 0x14111a9d0
 void CombatFlankingSearchData::Setup(const NiPoint3& arStartLocation, const NiPoint3& arGoalLocation)
@@ -100,7 +101,7 @@ void CombatFlankingSearchData::Setup(const NiPoint3& arStartLocation, const NiPo
     fCurrentAngle = 0.0f;
     if (fStartDistance > fCombatFlankingNearDistance.uValue.f + fRange) {
         fFlankDistance = fFlankDistance >= fStartDistance ? fStartDistance : fFlankDistance;
-        fGoalAngle = MapRangeClamped(fStartDistance, fCombatFlankingGoalAngleFarMinDistance.uValue.f,
+        fGoalAngle = CombatAIFormulas_Interpolate(fStartDistance, fCombatFlankingGoalAngleFarMinDistance.uValue.f,
             fCombatFlankingGoalAngleFarMaxDistance.uValue.f, fCombatFlankingGoalAngleFarMin.uValue.f,
             fCombatFlankingGoalAngleFarMax.uValue.f);
     }
@@ -1742,22 +1743,6 @@ SearchNode* CombatNavmeshSearchT<CombatPathingGoalPolicyFlank, CombatPathingSear
 
 // @f4 0x14112a500  game/ai/combat/CombatPathBuilder.inl:242
 namespace ns_CombatNavmeshSearchT_AddNode_CombatPathingGoalPolicyFlankDistant_CombatPathingSearchPolicyTunnel {
-class NiPoint3
-{
-public:
-    float x, y, z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator-(const NiPoint3& pt) const
-    {
-        return NiPoint3(x - pt.x, y - pt.y, z - pt.z);
-    }
-    float Length() const
-    {
-        return sqrtf(x * x + y * y + z * z);
-    }
-};
 
 class BSNavmesh
 {

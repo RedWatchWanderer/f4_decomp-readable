@@ -1,4 +1,7 @@
 // Functions of bsshader/BSFadeNode in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "NiTransform.h"
@@ -28,6 +31,7 @@
 #include "types/NiTimeController.h"
 #include "types/ShadowSceneNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
 
 // @f4 0x1427d0380  bsshader/BSFadeNode.cpp:375
 namespace ns_BSFadeNode_CreateClone {
@@ -112,7 +116,7 @@ void BSFadeNode_ClearGeomArray(void* node) throw();
 void BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_dtor(void* array) throw();
 
 // The 16-byte-aligned heap block of a BSTArray (Deallocate and destructor differ from the plain heap allocator).
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSTAlignedHeapArrayAllocatorBase {
     void* pBuffer;
     uint32_t iAllocSize;
@@ -559,7 +563,7 @@ public:
     virtual void vf03() = 0;
     virtual void vf04() = 0;
     virtual void vf05() = 0;
-    virtual BSFlagObject* getRelated() = 0;
+    virtual BSFlagObject* IsFadeNode() = 0;
 
     uint64_t unk08, m_kName, m_spControllers, pExtra, m_pkParent, unk30, unk38, unk40;
     uint64_t unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80;
@@ -572,7 +576,7 @@ void BSFadeNode_AddMovingSoundCallback(BSFlagObject* apObj) {
     if (!apObj)
         return;
     if (((uint32_t)(apObj->m_uFlags >> 14) & 1) == 0) return;
-    BSFlagObject* pfadenode = apObj->getRelated();
+    BSFlagObject* pfadenode = apObj->IsFadeNode();
     if (pfadenode)
         pfadenode->m_uFlags |= (1ULL << 49);
 }
@@ -1288,7 +1292,7 @@ struct BSTArray_BSFadeNode_FlattenedGeometryData {
 struct DoBuildGeomArray;
 void DoBuildGeomArray_Recurse(DoBuildGeomArray* builder, Node* node, void* a);
 
-// Walks a node while it is marked busy, flagging the last entry when asked.  src: reasoned name
+// Walks a node while it is marked busy, flagging the last entry when asked.  src: PDB 1.10.155 (name)
 struct DoBuildGeomArray {
     Node* pTopFadeNode;
     BSTArray_BSFadeNode_FlattenedGeometryData* pGeomArray;
@@ -1553,21 +1557,11 @@ unsigned int BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Add
 
 // @f4 0x1427d3090  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSFadeNode {
-struct BSFadeNode_FlattenedGeometryData;  // BSFadeNode::FlattenedGeometryData
-
-// BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>
-struct BSFadeNode_FlattenedGeometryDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct FlattenedGeometryData {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSFadeNode_FlattenedGeometryDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BSFadeNode::FlattenedGeometryData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BSFadeNode
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1427d30d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFadeNode_FlattenedGeometryData_BSTArrayHeapAllocator_Clear {
@@ -1631,10 +1625,6 @@ void BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_Clear(void* arra
 
 // @f4 0x1427d3190  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSFadeNode {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 
 extern const NiPoint3 NiPoint3_ZERO;
 

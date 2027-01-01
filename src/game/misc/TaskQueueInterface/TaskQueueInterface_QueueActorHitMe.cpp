@@ -4,6 +4,7 @@
 #include <string.h>
 #include "shared/BGSObjectInstance.h"
 #include "shared/BGSObjectInstanceT.h"
+#include "NiPointer.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -124,13 +125,6 @@ class BGSAttackData;
 class SpellItem;
 class VATSCommand;
 class TESAmmo;
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
 
 template <class T>
 class BSTSmartPointer

@@ -1,4 +1,8 @@
 // Functions of shared/tesforms/character/BGSSceneActionStartScene in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "TESForm.h"
@@ -17,6 +21,8 @@
 #include "types/BGSLoadFormBuffer.h"
 #include "enums/BSContainer.h"
 #include "enums/SCENE_ACTION_TYPE.h"
+#include "BSTArray.inl"
+#include "BSTScatterTable.h"
 
 // @f4 0x1402c8390  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionStartScene_lambda_3917b636_operator_call {
@@ -662,16 +668,7 @@ bool TESForm_InitItemTT_TESQuest_TESForm_DefaultFormIDResolver_TESQuest(FormRefe
 #pragma pop_macro("F4_FORM_REFERENCE_TESQuest_DEFINED")
 
 // @f4 0x1402c9420  bscore/BSTArray.inl:43
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+template BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1402c9460  shared/tesforms/character/BGSSceneActionStartScene.h:33
 namespace ns_STARTSCENEACTIONDATA_ctor {
@@ -699,29 +696,7 @@ STARTSCENEACTIONDATA* STARTSCENEACTIONDATA_ctor(STARTSCENEACTIONDATA* apThis, un
 }   // namespace ns_STARTSCENEACTIONDATA_ctor
 
 // @f4 0x1402c94a0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_dtor {
-struct STARTSCENEACTIONDATA;  // STARTSCENEACTIONDATA
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>
-struct STARTSCENEACTIONDATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void STARTSCENEACTIONDATAPtrArray::BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_dtor
+template BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1402c9560  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_STARTSCENEACTIONDATA_operator_call {
@@ -831,141 +806,19 @@ extern "C" void* STARTSCENEACTIONDATA_scalar_deleting_dtor(void* self, uint32_t 
 }   // namespace ns_STARTSCENEACTIONDATA_scalar_deleting_dtor
 
 // @f4 0x1402c96f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Add {
-struct STARTSCENEACTIONDATA;  // STARTSCENEACTIONDATA
-
-// BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>
-struct STARTSCENEACTIONDATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Add(STARTSCENEACTIONDATA* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t STARTSCENEACTIONDATAPtrArray::BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Add(STARTSCENEACTIONDATA* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(STARTSCENEACTIONDATA*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<STARTSCENEACTIONDATA**>(data)[iindex]) STARTSCENEACTIONDATA*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>::Add(STARTSCENEACTIONDATA* const&);
 
 // @f4 0x1402c9750  bscore/BSTArray.inl:731
-namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_AddUninitialized {
-struct STARTSCENEACTIONDATA;  // STARTSCENEACTIONDATA
-
-// BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>
-struct STARTSCENEACTIONDATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t STARTSCENEACTIONDATAPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(STARTSCENEACTIONDATA*));
-}
-}   // namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402c9790  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Clear {
-struct STARTSCENEACTIONDATA;  // STARTSCENEACTIONDATA
-
-// BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>
-struct STARTSCENEACTIONDATAPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void STARTSCENEACTIONDATAPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator_Clear
+template void BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402c97e0  bscore/BSTScatterTable.h:301
-struct HashTable {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTableHeapAllocator(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTableHeapAllocator(TableEntry* table, uint32_t hash, const uint64_t& key) const {
-    TableEntry* presult = 0;
-    if (table) {
-        TableEntry* pentry = &table[hash & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = key;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
+template const BSTDefaultScatterTable<BGSScene*, float>::TableEntry* BSTDefaultScatterTable<BGSScene*, float>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSScene*, float>::TableEntry*, unsigned int, BGSScene* const&) const;
 
 // @f4 0x1402c9840  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSScene_float_BSTScatterTableHeapAllocator {
-struct BGSScene;
-
-struct BSTScatterTableEntry_BGSScene_ptr_float
-{
-    BGSScene* Key;
-    float Value;
-    BSTScatterTableEntry_BGSScene_ptr_float* pNext;
-};
-
-struct BSTScatterTableBase
-{
-    uint32_t pad00;
-    uint32_t uiSize;
-    uint8_t pad08[0x8];
-    BSTScatterTableEntry_BGSScene_ptr_float* pTerminator;
-    uint8_t pad18[0x8];
-    BSTScatterTableEntry_BGSScene_ptr_float* pTable;
-};
-
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-
-// src: PC_PDB_2019 0x1402c9840
-bool BSTScatterTableBase_GetAtImpl_BGSScene_float(const BSTScatterTableBase* table, BGSScene* const& aKey, float& aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)aKey, 0);
-    BSTScatterTableEntry_BGSScene_ptr_float* result = 0;
-    BSTScatterTableEntry_BGSScene_ptr_float* buckets = table->pTable;
-    if (buckets) {
-        BSTScatterTableEntry_BGSScene_ptr_float* entry = &buckets[hash & (table->uiSize - 1)];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == aKey) {
-                    result = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
-        }
-    }
-    bool found = result != 0;
-    if (found)
-        aValue = result->Value;
-    return found;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSScene_float_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BGSScene*, float>::TableBase::GetAtImpl(BGSScene* const&, float&) const;
 
 // @f4 0x1402c9910  shared/tesforms/character/BGSScene.h:475
 namespace ns_BGSScene_GetMaxDialogueDistanceRaw {
@@ -1041,16 +894,8 @@ float BGSScene::GetMaxDialogueDistanceRaw() const
 }   // namespace ns_BGSScene_GetMaxDialogueDistanceRaw
 
 // @f4 0x1402c9990  bscore/BSTScatterTable.h:1634
-// Hashes one 64-bit value and stores the result through the first pointer.
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-// Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_BGSScene_Hash_BGSSceneActionStartScene(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
+template unsigned int BSTScatterTableDefaultHashPolicy<BGSScene*>::Hash(BGSScene* const&) const;
 
 // @f4 0x1429c0630  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene {
@@ -1059,7 +904,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1068,7 +913,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene
 
@@ -1076,8 +921,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionStartScene(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionStartScene(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429c0670  bsresource/bsresourcestreamer.h:162
@@ -1085,8 +930,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSc
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene
 
@@ -1095,8 +940,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSce
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene
 
@@ -1105,8 +950,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneAction
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene
 
@@ -1146,10 +991,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionStartScene {
 extern float fHk2BSScaleSC_BGSSceneActionStartScene;
 extern float fBS2HkScaleSC_BGSSceneActionStartScene;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSSceneActionStartScene()
+void init_bhkConvert_fBS2HkScaleSC_BGSSceneActionStartScene()
 {
     fBS2HkScaleSC_BGSSceneActionStartScene = 1.0f / fHk2BSScaleSC_BGSSceneActionStartScene;
-    return 1.0f / fHk2BSScaleSC_BGSSceneActionStartScene;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionStartScene
 
@@ -1193,7 +1037,7 @@ extern "C" float vBS2HkScaleSC_BGSSceneActionStartScene;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSSceneActionStartScene;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSSceneActionStartScene;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSSceneActionStartScene()
 {
     float v = fBS2HkScaleSC_BGSSceneActionStartScene;
@@ -1210,7 +1054,7 @@ extern "C" float vHk2BSScaleSC_BGSSceneActionStartScene;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSSceneActionStartScene;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSSceneActionStartScene;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionStartScene()
 {
     float v = fHk2BSScaleSC_BGSSceneActionStartScene;
@@ -1223,7 +1067,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionStartScene()
 // @f4 0x142b62360
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1237,7 +1081,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b623c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene()
 {
@@ -1245,7 +1089,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAct
 
 // @f4 0x142b623d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene()
 {
@@ -1254,7 +1098,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActi
 
 // @f4 0x142b623e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene()
 {

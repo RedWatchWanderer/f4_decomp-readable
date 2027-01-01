@@ -330,14 +330,14 @@ extern float CombatUtilities_fWorldGravity;
 float CombatUtilities_FindAngleOfProjectile(float length, float height, float angle, float scale, bool flag);
 }
 
-void CombatUtilities_FindAngleOfProjectile_NiPoint3(NiPoint3* akToTarget, float afSpeed, float afProjectileGravity, bool abHighArc)
+float CombatUtilities_FindAngleOfProjectile_NiPoint3(NiPoint3* akToTarget, float afSpeed, float afProjectileGravity, bool abHighArc)
 {
     float y = akToTarget->y;
     float x = akToTarget->x;
     float fVDistance = akToTarget->z;
     akToTarget->z = 0.0f;
     float length = sqrtf(x * x + y * y);
-    CombatUtilities_FindAngleOfProjectile(length, fVDistance, afSpeed, CombatUtilities_fWorldGravity * afProjectileGravity, abHighArc);
+    return CombatUtilities_FindAngleOfProjectile(length, fVDistance, afSpeed, CombatUtilities_fWorldGravity * afProjectileGravity, abHighArc);
 }
 }   // namespace ns_CombatUtilities_FindAngleOfProjectile_NiPoint3
 
@@ -1907,15 +1907,6 @@ float CombatUtilities::CalculateAnticipatedDistanceSquared(TESObjectREFR* apRef1
 
 // @f4 0x1410b6b90  game/ai/combat/CombatUtilities.cpp:2667
 namespace ns_CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3 {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  float squaredLength() const { return x * x + y * y + z * z; }
-};
 struct PathActor;
 struct PathSetting {
   const void *vtable;
@@ -1954,7 +1945,7 @@ float CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(PathActor *apAttack
   else
     delta.z = 0.0f;
   delta.z = delta.z * fCombatPathingHeightOffsetMult.value;
-  return delta.squaredLength();
+  return delta.SqrLength();
 }
 }   // namespace ns_CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3
 
@@ -2152,8 +2143,8 @@ float CombatUtilities::CalculateVelocityAngle(TESObjectREFR* apRef, NiPoint3 con
 {
     float fangle = -FLT_MAX;
     if (apRef != 0) {
-        NiPoint3 velocity;
-        NiPoint3 locationVec;
+        NiPoint3A velocity;
+        NiPoint3A locationVec;
         apRef->GetLinearVelocity(velocity);
         if (velocity.y * velocity.y + velocity.x * velocity.x > 9.99999905104687e-9f) {
             locationVec.x = arLocation.x - apRef->position.x;

@@ -109,7 +109,7 @@ extern "C" uint8_t fStaticPathTangentSmoothingFactorC[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fStaticPathTangentSmoothingFactorC'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

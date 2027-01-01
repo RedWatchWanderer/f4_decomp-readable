@@ -875,65 +875,6 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_Cone_HalfSpace_6(const Sha
 
 // @f4 0x140963660  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Cone_Point_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 product(*this);
-    product *= scale;
-    return product;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                 x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3& right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void normalize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      *this = NiPoint3(0, 0, 0);
-    }
-  }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -950,11 +891,11 @@ public:
     float fRadius1, fRadius2;
 };
 inline NiPoint3 CalculateSupport(const Cone& cone, const NiPoint3& direction) {
-    NiPoint3 radial = cone.Segment.Vector.cross(direction).cross(cone.Segment.Vector);
-    radial.normalize();
+    NiPoint3 radial = cone.Segment.Vector.Cross(direction).Cross(cone.Segment.Vector);
+    radial.Unitize();
     const NiPoint3 base = cone.Segment.Start + radial * cone.fRadius1;
     const NiPoint3 top = radial * cone.fRadius2 + (cone.Segment.Start + cone.Segment.Vector);
-    return direction.dot(top - base) < 0.0f ? base : top;
+    return direction.Dot(top - base) < 0.0f ? base : top;
 }
 class Point : public Shape {
 public:
@@ -967,7 +908,7 @@ public:
     NiPoint3 Translation;
     NiPoint3 Support(const NiPoint3& dir) const {
         NiPoint3 v = CalculateSupport(mShape, dir);
-        if (Translation.dot(dir) > 0.0f)
+        if (Translation.Dot(dir) > 0.0f)
             v += Translation;
         return v;
     }
@@ -1039,7 +980,7 @@ bool CheckIntersection<SweptShape<Cone>, Point>(const SweptShape<Cone> &arShape1
     if (uiiterations >= 20) break;
     NiPoint3 sup1 = arShape1.Support(dir);
     simplex.Push(sup1 - arShape2.Support(-dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
@@ -1574,70 +1515,6 @@ bool CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_6(const Shape1& 
 
 // @f4 0x140966800  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_HalfSpace_Point_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  NiPoint3 UnitCross(const NiPoint3& pt) const {
-    NiPoint3 result = cross(pt);
-    result.normalize();
-    return result;
-  }
-
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 product(*this);
-    product *= scale;
-    return product;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                 x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3& right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void normalize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      *this = NiPoint3(0, 0, 0);
-    }
-  }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -1657,17 +1534,17 @@ extern const float real_46200000;
 extern const NiPoint3 NiPoint3_UNIT_Z;
 inline NiPoint3 CalculateSupport(const HalfSpace &plane, const NiPoint3 &direction) {
     NiPoint3 d = direction;
-    if (d.dot(plane.m_Plane.Normal) < 0.0f) {
+    if (d.Dot(plane.m_Plane.Normal) < 0.0f) {
         NiPoint3 center = plane.Point;
-        center += d * (real_46200000 / sqrtf(d.dot(d)));
+        center += d * (real_46200000 / sqrtf(d.Dot(d)));
         return center;
     } else {
         NiPoint3 right = plane.m_Plane.Normal.UnitCross(NiPoint3_UNIT_Z);
-        NiPoint3 forward = plane.m_Plane.Normal.cross(right);
-        forward.normalize();
-        const float rightProjection = d.dot(right);
+        NiPoint3 forward = plane.m_Plane.Normal.Cross(right);
+        forward.Unitize();
+        const float rightProjection = d.Dot(right);
         right *= real_46200000 * (rightProjection > 0.0f ? 1.0f : rightProjection < 0.0f ? -1.0f : 0.0f);
-        const float forwardProjection = d.dot(forward);
+        const float forwardProjection = d.Dot(forward);
         forward *= real_46200000 * (forwardProjection > 0.0f ? 1.0f : forwardProjection < 0.0f ? -1.0f : 0.0f);
         return plane.Point + right + forward;
     }
@@ -1684,7 +1561,7 @@ public:
     NiPoint3 Translation;
     NiPoint3 Support(const NiPoint3& dir) const {
         NiPoint3 v = CalculateSupport(mShape, dir);
-        if (Translation.dot(dir) > 0.0f)
+        if (Translation.Dot(dir) > 0.0f)
             v += Translation;
         return v;
     }
@@ -1756,7 +1633,7 @@ bool CheckIntersection<SweptShape<HalfSpace>, Point>(const SweptShape<HalfSpace>
     if (uiiterations >= 20) break;
     NiPoint3 sup1 = arShape1.Support(dir);
     simplex.Push(sup1 - arShape2.Support(-dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
@@ -2561,70 +2438,6 @@ bool CheckIntersection<SweptShape<Point>, HalfSpace>(
 
 // @f4 0x14096a0b0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_SweptShape_Point_6 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  NiPoint3 UnitCross(const NiPoint3& pt) const {
-    NiPoint3 result = cross(pt);
-    result.normalize();
-    return result;
-  }
-
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 product(*this);
-    product *= scale;
-    return product;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                 x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3& right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void normalize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      *this = NiPoint3(0, 0, 0);
-    }
-  }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -2642,7 +2455,7 @@ public:
     NiPoint3 Translation;
     NiPoint3 Support(const NiPoint3& dir) const {
         NiPoint3 v = mShape.Support(dir);
-        if (Translation.dot(dir) > 0.0f)
+        if (Translation.Dot(dir) > 0.0f)
             v += Translation;
         return v;
     }
@@ -2714,7 +2527,7 @@ bool CheckIntersection<SweptShape<Point>, Point>(const SweptShape<Point> &arShap
     if (uiiterations >= 20) break;
     NiPoint3 sup1 = arShape1.Support(dir);
     simplex.Push(sup1 - arShape2.Support(-dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
@@ -3336,70 +3149,6 @@ bool CombatMathUtilities_CheckIntersection_AABB_SweptShape_HalfSpace_2(const Sha
 
 // @f4 0x14096c5d0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_AABB_SweptShape_Point_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  NiPoint3 UnitCross(const NiPoint3& pt) const {
-    NiPoint3 result = cross(pt);
-    result.normalize();
-    return result;
-  }
-
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 product(*this);
-    product *= scale;
-    return product;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                 x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3& right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void normalize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      *this = NiPoint3(0, 0, 0);
-    }
-  }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -3426,7 +3175,7 @@ public:
     NiPoint3 Translation;
     NiPoint3 Support(const NiPoint3& dir) const {
         NiPoint3 v = mShape.Support(dir);
-        if (Translation.dot(dir) > 0.0f)
+        if (Translation.Dot(dir) > 0.0f)
             v += Translation;
         return v;
     }
@@ -3497,7 +3246,7 @@ bool CheckIntersection<AABB, SweptShape<Point> >(const AABB &arShape1, const Swe
     if (uiiterations >= 20) break;
     NiPoint3 sup1 = arShape1.Support(dir);
     simplex.Push(sup1 - arShape2.Support(-dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
@@ -3701,65 +3450,6 @@ bool CombatMathUtilities_CheckIntersection_AABB_Box(const CombatMathUtilities::A
 
 // @f4 0x14096d1b0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_AABB_Cone {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 product(*this);
-    product *= scale;
-    return product;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                 x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3& right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void normalize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      *this = NiPoint3(0, 0, 0);
-    }
-  }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -3776,11 +3466,11 @@ public:
     float fRadius1, fRadius2;
 };
 inline NiPoint3 CalculateSupport(const Cone& cone, const NiPoint3& direction) {
-    NiPoint3 radial = cone.Segment.Vector.cross(direction).cross(cone.Segment.Vector);
-    radial.normalize();
+    NiPoint3 radial = cone.Segment.Vector.Cross(direction).Cross(cone.Segment.Vector);
+    radial.Unitize();
     const NiPoint3 base = cone.Segment.Start + radial * cone.fRadius1;
     const NiPoint3 top = radial * cone.fRadius2 + (cone.Segment.Start + cone.Segment.Vector);
-    return direction.dot(top - base) < 0.0f ? base : top;
+    return direction.Dot(top - base) < 0.0f ? base : top;
 }
 class AABB : public Shape {
 public:
@@ -3860,7 +3550,7 @@ bool CheckIntersection<AABB, Cone>(const AABB &arShape1, const Cone &arShape2) {
   do {
     if (uiiterations >= 20) break;
     simplex.Push(CalculateSupport(arShape1, arShape2, dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
@@ -3873,70 +3563,6 @@ bool CheckIntersection<AABB, Cone>(const AABB &arShape1, const Cone &arShape2) {
 
 // @f4 0x14096d520  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_AABB_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  NiPoint3 UnitCross(const NiPoint3& pt) const {
-    NiPoint3 result = cross(pt);
-    result.normalize();
-    return result;
-  }
-
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 product(*this);
-    product *= scale;
-    return product;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                 x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3& right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void normalize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      *this = NiPoint3(0, 0, 0);
-    }
-  }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -3956,17 +3582,17 @@ extern const float real_46200000;
 extern const NiPoint3 NiPoint3_UNIT_Z;
 inline NiPoint3 CalculateSupport(const HalfSpace &plane, const NiPoint3 &direction) {
     NiPoint3 d = direction;
-    if (d.dot(plane.m_Plane.Normal) < 0.0f) {
+    if (d.Dot(plane.m_Plane.Normal) < 0.0f) {
         NiPoint3 center = plane.Point;
-        center += d * (real_46200000 / sqrtf(d.dot(d)));
+        center += d * (real_46200000 / sqrtf(d.Dot(d)));
         return center;
     } else {
         NiPoint3 right = plane.m_Plane.Normal.UnitCross(NiPoint3_UNIT_Z);
-        NiPoint3 forward = plane.m_Plane.Normal.cross(right);
-        forward.normalize();
-        const float rightProjection = d.dot(right);
+        NiPoint3 forward = plane.m_Plane.Normal.Cross(right);
+        forward.Unitize();
+        const float rightProjection = d.Dot(right);
         right *= real_46200000 * (rightProjection > 0.0f ? 1.0f : rightProjection < 0.0f ? -1.0f : 0.0f);
-        const float forwardProjection = d.dot(forward);
+        const float forwardProjection = d.Dot(forward);
         forward *= real_46200000 * (forwardProjection > 0.0f ? 1.0f : forwardProjection < 0.0f ? -1.0f : 0.0f);
         return plane.Point + right + forward;
     }
@@ -4050,7 +3676,7 @@ bool CheckIntersection<AABB, HalfSpace>(const AABB &arShape1, const HalfSpace &a
   do {
     if (uiiterations >= 20) break;
     simplex.Push(CalculateSupport(arShape1, arShape2, dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
@@ -4785,65 +4411,6 @@ bool CombatMathUtilities_CheckIntersection_Box_SweptShape_HalfSpace_2(const Shap
 
 // @f4 0x14096fac0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Box_SweptShape_Point_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 product(*this);
-    product *= scale;
-    return product;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                    x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void normalize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      *this = NiPoint3(0, 0, 0);
-    }
-  }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -4861,12 +4428,12 @@ public:
 };
 inline NiPoint3 CalculateSupport(const Cone &cone, const NiPoint3 &direction) {
   NiPoint3 radial =
-      cone.Segment.Vector.cross(direction).cross(cone.Segment.Vector);
-  radial.normalize();
+      cone.Segment.Vector.Cross(direction).Cross(cone.Segment.Vector);
+  radial.Unitize();
   const NiPoint3 base = cone.Segment.Start + radial * cone.fRadius1;
   const NiPoint3 top =
       radial * cone.fRadius2 + (cone.Segment.Start + cone.Segment.Vector);
-  return direction.dot(top - base) < 0.0f ? base : top;
+  return direction.Dot(top - base) < 0.0f ? base : top;
 }
 class __declspec(align(16)) NiMatrix3 {
 public:
@@ -4882,7 +4449,7 @@ inline NiPoint3 CalculateSupport(const Box& box, const NiPoint3& direction) {
     for (int i = 0; i < 3; ++i) {
         const float* row = box.Orientation.m_pEntry[i];
         const NiPoint3 axis(row[0], row[1], row[2]);
-        float projection = direction.dot(axis);
+        float projection = direction.Dot(axis);
         float sign = projection > 0.0f ? 1.0f : projection < 0.0f ? -1.0f : 0.0f;
         result += axis * (&box.HalfExtents.x)[i] * sign;
     }
@@ -4899,7 +4466,7 @@ public:
   NiPoint3 Translation;
   NiPoint3 Support(const NiPoint3 &dir) const {
     NiPoint3 v = mShape.Support(dir);
-    if (Translation.dot(dir) > 0.0f)
+    if (Translation.Dot(dir) > 0.0f)
       v += Translation;
     return v;
   }
@@ -4986,7 +4553,7 @@ bool CheckIntersection<Box, SweptShape<Point>>(
     if (uiiterations >= 20)
       break;
     simplex.Push(CalculateSupport(arShape1, arShape2, dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
@@ -5576,65 +5143,6 @@ bool CheckIntersection<Box, HalfSpace>(const Box &arShape1, const HalfSpace &arS
 
 // @f4 0x140974d50  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Cone {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 product(*this);
-    product *= scale;
-    return product;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                 x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3& right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void normalize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      *this = NiPoint3(0, 0, 0);
-    }
-  }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -5651,11 +5159,11 @@ public:
     float fRadius1, fRadius2;
 };
 inline NiPoint3 CalculateSupport(const Cone& cone, const NiPoint3& direction) {
-    NiPoint3 radial = cone.Segment.Vector.cross(direction).cross(cone.Segment.Vector);
-    radial.normalize();
+    NiPoint3 radial = cone.Segment.Vector.Cross(direction).Cross(cone.Segment.Vector);
+    radial.Unitize();
     const NiPoint3 base = cone.Segment.Start + radial * cone.fRadius1;
     const NiPoint3 top = radial * cone.fRadius2 + (cone.Segment.Start + cone.Segment.Vector);
-    return direction.dot(top - base) < 0.0f ? base : top;
+    return direction.Dot(top - base) < 0.0f ? base : top;
 }
 }
 
@@ -5726,7 +5234,7 @@ bool CheckIntersection<Cone, Cone>(const Cone &arShape1, const Cone &arShape2) {
   do {
     if (uiiterations >= 20) break;
     simplex.Push(CalculateSupport(arShape1, arShape2, dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
@@ -6261,65 +5769,6 @@ bool CombatMathUtilities_CheckIntersection_Cone_SweptShape_HalfSpace_2(const Sha
 
 // @f4 0x140976f80  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Cone_SweptShape_Point_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 product(*this);
-    product *= scale;
-    return product;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                    x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void normalize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      *this = NiPoint3(0, 0, 0);
-    }
-  }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -6337,12 +5786,12 @@ public:
 };
 inline NiPoint3 CalculateSupport(const Cone &cone, const NiPoint3 &direction) {
   NiPoint3 radial =
-      cone.Segment.Vector.cross(direction).cross(cone.Segment.Vector);
-  radial.normalize();
+      cone.Segment.Vector.Cross(direction).Cross(cone.Segment.Vector);
+  radial.Unitize();
   const NiPoint3 base = cone.Segment.Start + radial * cone.fRadius1;
   const NiPoint3 top =
       radial * cone.fRadius2 + (cone.Segment.Start + cone.Segment.Vector);
-  return direction.dot(top - base) < 0.0f ? base : top;
+  return direction.Dot(top - base) < 0.0f ? base : top;
 }
 class Point : public Shape {
 public:
@@ -6355,7 +5804,7 @@ public:
   NiPoint3 Translation;
   NiPoint3 Support(const NiPoint3 &dir) const {
     NiPoint3 v = mShape.Support(dir);
-    if (Translation.dot(dir) > 0.0f)
+    if (Translation.Dot(dir) > 0.0f)
       v += Translation;
     return v;
   }
@@ -6442,7 +5891,7 @@ bool CheckIntersection<Cone, SweptShape<Point>>(
     if (uiiterations >= 20)
       break;
     simplex.Push(CalculateSupport(arShape1, arShape2, dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
@@ -6455,65 +5904,6 @@ bool CheckIntersection<Cone, SweptShape<Point>>(
 
 // @f4 0x140977340  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Cone_AABB {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 product(*this);
-    product *= scale;
-    return product;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                 x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3& right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void normalize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      *this = NiPoint3(0, 0, 0);
-    }
-  }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -6530,11 +5920,11 @@ public:
     float fRadius1, fRadius2;
 };
 inline NiPoint3 CalculateSupport(const Cone& cone, const NiPoint3& direction) {
-    NiPoint3 radial = cone.Segment.Vector.cross(direction).cross(cone.Segment.Vector);
-    radial.normalize();
+    NiPoint3 radial = cone.Segment.Vector.Cross(direction).Cross(cone.Segment.Vector);
+    radial.Unitize();
     const NiPoint3 base = cone.Segment.Start + radial * cone.fRadius1;
     const NiPoint3 top = radial * cone.fRadius2 + (cone.Segment.Start + cone.Segment.Vector);
-    return direction.dot(top - base) < 0.0f ? base : top;
+    return direction.Dot(top - base) < 0.0f ? base : top;
 }
 class AABB : public Shape {
 public:
@@ -6612,7 +6002,7 @@ bool CheckIntersection<Cone, AABB>(const Cone &arShape1, const AABB &arShape2) {
     if (uiiterations >= 20) break;
     NiPoint3 sup1 = CalculateSupport(arShape1, dir);
     simplex.Push(sup1 - arShape2.Support(-dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
@@ -6815,70 +6205,6 @@ bool CheckIntersection<Cone, Box>(const Cone &arShape1, const Box &arShape2) {
 
 // @f4 0x140977ef0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Cone_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  NiPoint3 UnitCross(const NiPoint3& pt) const {
-    NiPoint3 result = cross(pt);
-    result.normalize();
-    return result;
-  }
-
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 product(*this);
-    product *= scale;
-    return product;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                 x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3& right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void normalize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      *this = NiPoint3(0, 0, 0);
-    }
-  }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -6895,11 +6221,11 @@ public:
     float fRadius1, fRadius2;
 };
 inline NiPoint3 CalculateSupport(const Cone& cone, const NiPoint3& direction) {
-    NiPoint3 radial = cone.Segment.Vector.cross(direction).cross(cone.Segment.Vector);
-    radial.normalize();
+    NiPoint3 radial = cone.Segment.Vector.Cross(direction).Cross(cone.Segment.Vector);
+    radial.Unitize();
     const NiPoint3 base = cone.Segment.Start + radial * cone.fRadius1;
     const NiPoint3 top = radial * cone.fRadius2 + (cone.Segment.Start + cone.Segment.Vector);
-    return direction.dot(top - base) < 0.0f ? base : top;
+    return direction.Dot(top - base) < 0.0f ? base : top;
 }
 struct PlaneEquation {
     NiPoint3 Normal;
@@ -6914,17 +6240,17 @@ extern const float real_46200000;
 extern const NiPoint3 NiPoint3_UNIT_Z;
 inline NiPoint3 CalculateSupport(const HalfSpace &plane, const NiPoint3 &direction) {
     NiPoint3 d = direction;
-    if (d.dot(plane.m_Plane.Normal) < 0.0f) {
+    if (d.Dot(plane.m_Plane.Normal) < 0.0f) {
         NiPoint3 center = plane.Point;
-        center += d * (real_46200000 / sqrtf(d.dot(d)));
+        center += d * (real_46200000 / sqrtf(d.Dot(d)));
         return center;
     } else {
         NiPoint3 right = plane.m_Plane.Normal.UnitCross(NiPoint3_UNIT_Z);
-        NiPoint3 forward = plane.m_Plane.Normal.cross(right);
-        forward.normalize();
-        const float rightProjection = d.dot(right);
+        NiPoint3 forward = plane.m_Plane.Normal.Cross(right);
+        forward.Unitize();
+        const float rightProjection = d.Dot(right);
         right *= real_46200000 * (rightProjection > 0.0f ? 1.0f : rightProjection < 0.0f ? -1.0f : 0.0f);
-        const float forwardProjection = d.dot(forward);
+        const float forwardProjection = d.Dot(forward);
         forward *= real_46200000 * (forwardProjection > 0.0f ? 1.0f : forwardProjection < 0.0f ? -1.0f : 0.0f);
         return plane.Point + right + forward;
     }
@@ -6999,7 +6325,7 @@ bool CheckIntersection<Cone, HalfSpace>(const Cone &arShape1, const HalfSpace &a
   do {
     if (uiiterations >= 20) break;
     simplex.Push(CalculateSupport(arShape1, arShape2, dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
@@ -7012,70 +6338,6 @@ bool CheckIntersection<Cone, HalfSpace>(const Cone &arShape1, const HalfSpace &a
 
 // @f4 0x140978640  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  NiPoint3 UnitCross(const NiPoint3& pt) const {
-    NiPoint3 result = cross(pt);
-    result.normalize();
-    return result;
-  }
-
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 product(*this);
-    product *= scale;
-    return product;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                 x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3& right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void normalize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      *this = NiPoint3(0, 0, 0);
-    }
-  }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -7095,17 +6357,17 @@ extern const float real_46200000;
 extern const NiPoint3 NiPoint3_UNIT_Z;
 inline NiPoint3 CalculateSupport(const HalfSpace &plane, const NiPoint3 &direction) {
     NiPoint3 d = direction;
-    if (d.dot(plane.m_Plane.Normal) < 0.0f) {
+    if (d.Dot(plane.m_Plane.Normal) < 0.0f) {
         NiPoint3 center = plane.Point;
-        center += d * (real_46200000 / sqrtf(d.dot(d)));
+        center += d * (real_46200000 / sqrtf(d.Dot(d)));
         return center;
     } else {
         NiPoint3 right = plane.m_Plane.Normal.UnitCross(NiPoint3_UNIT_Z);
-        NiPoint3 forward = plane.m_Plane.Normal.cross(right);
-        forward.normalize();
-        const float rightProjection = d.dot(right);
+        NiPoint3 forward = plane.m_Plane.Normal.Cross(right);
+        forward.Unitize();
+        const float rightProjection = d.Dot(right);
         right *= real_46200000 * (rightProjection > 0.0f ? 1.0f : rightProjection < 0.0f ? -1.0f : 0.0f);
-        const float forwardProjection = d.dot(forward);
+        const float forwardProjection = d.Dot(forward);
         forward *= real_46200000 * (forwardProjection > 0.0f ? 1.0f : forwardProjection < 0.0f ? -1.0f : 0.0f);
         return plane.Point + right + forward;
     }
@@ -7182,7 +6444,7 @@ bool CheckIntersection<HalfSpace, HalfSpace>(const HalfSpace &arShape1, const Ha
   do {
     if (uiiterations >= 20) break;
     simplex.Push(CalculateSupport(arShape1, arShape2, dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
@@ -7717,65 +6979,6 @@ bool CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_2(const Shape1& 
 
 // @f4 0x14097a870  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_SweptShape_Point_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 product(*this);
-    product *= scale;
-    return product;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                    x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void normalize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      *this = NiPoint3(0, 0, 0);
-    }
-  }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -7793,12 +6996,12 @@ public:
 };
 inline NiPoint3 CalculateSupport(const Cone &cone, const NiPoint3 &direction) {
   NiPoint3 radial =
-      cone.Segment.Vector.cross(direction).cross(cone.Segment.Vector);
-  radial.normalize();
+      cone.Segment.Vector.Cross(direction).Cross(cone.Segment.Vector);
+  radial.Unitize();
   const NiPoint3 base = cone.Segment.Start + radial * cone.fRadius1;
   const NiPoint3 top =
       radial * cone.fRadius2 + (cone.Segment.Start + cone.Segment.Vector);
-  return direction.dot(top - base) < 0.0f ? base : top;
+  return direction.Dot(top - base) < 0.0f ? base : top;
 }
 struct PlaneEquation {
     NiPoint3 Normal;
@@ -7812,23 +7015,23 @@ public:
 extern const float real_46200000;
 extern const NiPoint3 NiPoint3_UNIT_Z;
 inline NiPoint3 UnitCross(const NiPoint3& a, const NiPoint3& b) {
-    NiPoint3 result = a.cross(b);
-    result.normalize();
+    NiPoint3 result = a.Cross(b);
+    result.Unitize();
     return result;
 }
 inline NiPoint3 CalculateSupport(const HalfSpace &plane, const NiPoint3 &direction) {
     NiPoint3 d = direction;
-    if (d.dot(plane.m_Plane.Normal) < 0.0f) {
+    if (d.Dot(plane.m_Plane.Normal) < 0.0f) {
         NiPoint3 center = plane.Point;
-        center += d * (real_46200000 / sqrtf(d.dot(d)));
+        center += d * (real_46200000 / sqrtf(d.Dot(d)));
         return center;
     } else {
         NiPoint3 right = UnitCross(plane.m_Plane.Normal, NiPoint3_UNIT_Z);
-        NiPoint3 forward = plane.m_Plane.Normal.cross(right);
-        forward.normalize();
-        const float rightProjection = d.dot(right);
+        NiPoint3 forward = plane.m_Plane.Normal.Cross(right);
+        forward.Unitize();
+        const float rightProjection = d.Dot(right);
         right *= real_46200000 * (rightProjection > 0.0f ? 1.0f : rightProjection < 0.0f ? -1.0f : 0.0f);
-        const float forwardProjection = d.dot(forward);
+        const float forwardProjection = d.Dot(forward);
         forward *= real_46200000 * (forwardProjection > 0.0f ? 1.0f : forwardProjection < 0.0f ? -1.0f : 0.0f);
         return plane.Point + right + forward;
     }
@@ -7844,7 +7047,7 @@ public:
   NiPoint3 Translation;
   NiPoint3 Support(const NiPoint3 &dir) const {
     NiPoint3 v = mShape.Support(dir);
-    if (Translation.dot(dir) > 0.0f)
+    if (Translation.Dot(dir) > 0.0f)
       v += Translation;
     return v;
   }
@@ -7931,7 +7134,7 @@ bool CheckIntersection<HalfSpace, SweptShape<Point>>(
     if (uiiterations >= 20)
       break;
     simplex.Push(CalculateSupport(arShape1, arShape2, dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
@@ -7944,70 +7147,6 @@ bool CheckIntersection<HalfSpace, SweptShape<Point>>(
 
 // @f4 0x14097ac30  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_HalfSpace_AABB {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  NiPoint3 UnitCross(const NiPoint3& pt) const {
-    NiPoint3 result = cross(pt);
-    result.normalize();
-    return result;
-  }
-
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 product(*this);
-    product *= scale;
-    return product;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                 x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3& right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void normalize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      *this = NiPoint3(0, 0, 0);
-    }
-  }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -8027,17 +7166,17 @@ extern const float real_46200000;
 extern const NiPoint3 NiPoint3_UNIT_Z;
 inline NiPoint3 CalculateSupport(const HalfSpace &plane, const NiPoint3 &direction) {
     NiPoint3 d = direction;
-    if (d.dot(plane.m_Plane.Normal) < 0.0f) {
+    if (d.Dot(plane.m_Plane.Normal) < 0.0f) {
         NiPoint3 center = plane.Point;
-        center += d * (real_46200000 / sqrtf(d.dot(d)));
+        center += d * (real_46200000 / sqrtf(d.Dot(d)));
         return center;
     } else {
         NiPoint3 right = plane.m_Plane.Normal.UnitCross(NiPoint3_UNIT_Z);
-        NiPoint3 forward = plane.m_Plane.Normal.cross(right);
-        forward.normalize();
-        const float rightProjection = d.dot(right);
+        NiPoint3 forward = plane.m_Plane.Normal.Cross(right);
+        forward.Unitize();
+        const float rightProjection = d.Dot(right);
         right *= real_46200000 * (rightProjection > 0.0f ? 1.0f : rightProjection < 0.0f ? -1.0f : 0.0f);
-        const float forwardProjection = d.dot(forward);
+        const float forwardProjection = d.Dot(forward);
         forward *= real_46200000 * (forwardProjection > 0.0f ? 1.0f : forwardProjection < 0.0f ? -1.0f : 0.0f);
         return plane.Point + right + forward;
     }
@@ -8119,7 +7258,7 @@ bool CheckIntersection<HalfSpace, AABB>(const HalfSpace &arShape1, const AABB &a
     if (uiiterations >= 20) break;
     NiPoint3 sup1 = CalculateSupport(arShape1, dir);
     simplex.Push(sup1 - arShape2.Support(-dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
@@ -8548,24 +7687,6 @@ bool CombatMathUtilities_CheckIntersection_HalfSpace_Cone(const CombatMathUtilit
 
 // @f4 0x14097bb50  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Point {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator-(const NiPoint3 &right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -8650,7 +7771,7 @@ bool CheckIntersection<Point, Point>(const Point &arShape1,
       break;
     NiPoint3 sup1 = arShape1.Support(dir);
     simplex.Push(sup1 - arShape2.Support(-dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;
@@ -9097,70 +8218,6 @@ bool CombatMathUtilities_CheckIntersection_Point_SweptShape_HalfSpace_2(const Sh
 
 // @f4 0x14097dca0  game/ai/combat/CombatMathUtilities.cpp:1848
 namespace ns_CombatMathUtilities_CheckIntersection_Point_SweptShape_2 {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-  NiPoint3 UnitCross(const NiPoint3& pt) const {
-    NiPoint3 result = cross(pt);
-    result.normalize();
-    return result;
-  }
-
-  NiPoint3 &operator+=(const NiPoint3 &p) {
-    x += p.x;
-    y += p.y;
-    z += p.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float scale) {
-    x *= scale;
-    y *= scale;
-    z *= scale;
-    return *this;
-  }
-  float dot(const NiPoint3 &rhs) const {
-    return x * rhs.x + y * rhs.y + z * rhs.z;
-  }
-  NiPoint3 operator*(float scale) const {
-    NiPoint3 product(*this);
-    product *= scale;
-    return product;
-  }
-  NiPoint3 operator+(const NiPoint3 &rhs) const {
-    return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-  }
-  NiPoint3 cross(const NiPoint3 &rhs) const {
-    return NiPoint3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z,
-                 x * rhs.y - y * rhs.x);
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3& right) const {
-    NiPoint3 result(*this);
-    result.x -= right.x;
-    result.y -= right.y;
-    result.z -= right.z;
-    return result;
-  }
-  NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-  void normalize() {
-    float length = sqrtf(dot(*this));
-    if (length > 0.000001f) {
-      float inv = 1.0f / length;
-      x *= inv;
-      y *= inv;
-      z *= inv;
-    } else {
-      *this = NiPoint3(0, 0, 0);
-    }
-  }
-};
 namespace CombatMathUtilities {
 class Shape {
 public:
@@ -9178,7 +8235,7 @@ public:
     NiPoint3 Translation;
     NiPoint3 Support(const NiPoint3& dir) const {
         NiPoint3 v = mShape.Support(dir);
-        if (Translation.dot(dir) > 0.0f)
+        if (Translation.Dot(dir) > 0.0f)
             v += Translation;
         return v;
     }
@@ -9249,7 +8306,7 @@ bool CheckIntersection<Point, SweptShape<Point> >(const Point &arShape1, const S
     if (uiiterations >= 20) break;
     NiPoint3 sup1 = arShape1.Support(dir);
     simplex.Push(sup1 - arShape2.Support(-dir));
-    if (!(simplex.Back().dot(dir) >= 0.0f))
+    if (!(simplex.Back().Dot(dir) >= 0.0f))
       result = 0;
     else if (CombatMathUtilities_UpdateSimplex(simplex, dir))
       result = 1;

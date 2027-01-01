@@ -1,4 +1,7 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -69,6 +72,9 @@
 #include "enums/TESWorldSpace_PARENT_USE_FLAG.h"
 #include "types/BSMsgDialogSystemUtility.h"
 #include "layout/BSEventFlag.h"
+#include "BSTArray.inl"
+#include "BSPointerHandle.h"
+#include "BSTScatterTable.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct BGSFootstepEvent;
@@ -918,7 +924,7 @@ struct PlayerVTable {
     void *pad2[(0x600 - 0x500) / 8];
     bool (*IsDead)(PlayerCharacter *, bool);
     void *pad3[(0x678 - 0x608) / 8];
-    void (*UpdateCamera)(PlayerCharacter *, float);
+    void (*Update)(PlayerCharacter *, float);
 };
 
 class PlayerCharacter {
@@ -993,7 +999,7 @@ void Main::OnIdle_UpdatePlayer() {
         if (pPlayer_2->vtable->Get3D(pPlayer_2) && !bFreezeTime) {
             PlayerCharacter *pPlayer = pPlayer_2;
             float fDelta = appTimer_fDelta;
-            pPlayer->vtable->UpdateCamera(pPlayer, VATS_GetPlayerUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS) * fDelta);
+            pPlayer->vtable->Update(pPlayer, VATS_GetPlayerUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS) * fDelta);
         }
         PlayerCharacter_Update3rdPSceneGraph(pPlayer_2);
     }
@@ -1282,7 +1288,7 @@ extern "C" void Main_UpdateNonRenderSafeAITasks(Main* self)
 
 // @f4 0x140d3b5c0  game/misc/Main.cpp:11057
 namespace ns_Main_RequestQuitGame {
-// An object with a byte flag at +0x24.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct Main {
     char unknown000[0x24];
     uint8_t bQuitGame;
@@ -2610,7 +2616,7 @@ void SystemUtilitySaveDataEventCallback(int32_t aeSaveDataEvent)
 }   // namespace ns_SystemUtilitySaveDataEventCallback
 
 // @f4 0x140d40170  game/misc/Main.cpp:2378
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
+// Same code as 0x1416dcfd0 (matched).
 int SystemUtilityDialogIdleCallback()
 {
     return BSMsgDialogSystemUtility::USER_RESPONSE_NONE;
@@ -2777,7 +2783,7 @@ bool InitCopyProtection()
 }   // namespace ns_InitCopyProtection
 
 // @f4 0x140d40c00  game/misc/Main.cpp:3064
-// Same code as 0x142302720 (matched). Original name unknown.
+// Same code as 0x142302720 (matched).
 int NoWin32FaultHandler(void* self) { return 1; }
 
 // @f4 0x140d40c10  game/misc/Main.cpp:3069
@@ -3552,7 +3558,7 @@ void ThreadEntryFunc()
 
 // @f4 0x140d42520  game/misc/Main.cpp:9839
 namespace ns_Main_lambda_ae04aed5_helper_func_cdecl {
-// Same code as 0x1400e33f0 (matched). Original name unknown.
+// Same code as 0x1400e33f0 (matched). Original: <lambda>::<helper_func_cdecl>
 
 class TaskQueueInterface;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
@@ -3862,7 +3868,7 @@ struct Entry {
 
 extern EntryManager* BSTSingletonSDMBase_pinstanceS_ModelDB;
 // Queue an entry on the manager's pending list.
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, Entry* entry);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, Entry* entry);
 
 // Visitor: queue entries in state 1 or 2; always continue.
 bool Main_lambda_4f38cc69_operator_call(void* context, Entry** aHandle)
@@ -3872,7 +3878,7 @@ bool Main_lambda_4f38cc69_operator_call(void* context, Entry** aHandle)
     uint32_t state = entry->Ctrl & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000)
     {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager->pending, entry);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager->pending, entry);
         entry->Ctrl;
     }
     return true;
@@ -3883,7 +3889,7 @@ bool Main_lambda_4f38cc69_operator_call(void* context, Entry** aHandle)
 namespace ns_Main_lambda_4f38cc69_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool Main_lambda_4f38cc69_helper_func_cdecl(ManagedObject* const& aHandle)
@@ -3892,7 +3898,7 @@ bool Main_lambda_4f38cc69_helper_func_cdecl(ManagedObject* const& aHandle)
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -4826,110 +4832,10 @@ bool IsInArray_BSTPoint2_int_BSTPointDefaultOps_BSScrapArrayAllocator(BSTArray* 
 }   // namespace ns_IsInArray_BSTPoint2_int_BSTPointDefaultOps_BSScrapArrayAllocator
 
 // @f4 0x140d43e60  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_Main {
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    uint32_t field_04;
-    uint64_t Value;
-    void* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    uint64_t pTerminator;
-    uint64_t field_18;
-    BSTScatterTableEntry* pTable;
-};
-
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-
-// Visits every occupied entry with a callback, optionally releases the storage, and resets the counters.
-void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_Main(BSTScatterTableBase* table, void (*aFunctor)(uint32_t* key, void* value), bool abFreeMemory)
-{
-    BSTScatterTableEntry* pentry = table->pTable;
-    if (pentry) {
-        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
-            if (pentry->pNext) {
-                uint32_t key = pentry->Key;
-                aFunctor(&key, &pentry->Value);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            BSTScatterTableEntry* storage = table->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
-            table->uiSize = 0;
-            table->pTable = 0;
-        }
-    } else {
-        table->uiSize = 0;
-    }
-    table->uiFree = table->uiSize;
-    table->uiLastFree = table->uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_Main
+template void BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableBase::KillTable(void (&)(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeFollowerInfo* const&), bool);
 
 // @f4 0x140d43f20  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_Main_2 {
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    uint32_t field_04;
-    uint64_t Value;
-    void* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    uint64_t pTerminator;
-    uint64_t field_18;
-    BSTScatterTableEntry* pTable;
-};
-
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-
-// Visits every occupied entry with a callback, optionally releases the storage, and resets the counters.
-void BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_Main_2(BSTScatterTableBase* table, void (*aFunctor)(uint32_t* key, void* value), bool abFreeMemory)
-{
-    BSTScatterTableEntry* pentry = table->pTable;
-    if (pentry) {
-        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
-            if (pentry->pNext) {
-                uint32_t key = pentry->Key;
-                aFunctor(&key, &pentry->Value);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            BSTScatterTableEntry* storage = table->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
-            table->uiSize = 0;
-            table->pTable = 0;
-        }
-    } else {
-        table->uiSize = 0;
-    }
-    table->uiFree = table->uiSize;
-    table->uiLastFree = table->uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_BSPointerHandle_Actor_Main_2
+template void BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::KillTable(void (&)(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeLeaderInfo* const&), bool);
 
 // @f4 0x140d43fe0  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_DoBeforeNewOrLoadCompletedEvent {
@@ -8030,7 +7936,7 @@ struct BSTObjectArena {
 };
 
 // Drains remaining uint32 items and releases all active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         Page* cur = pHead;
@@ -8057,114 +7963,10 @@ BSTObjectArena::~BSTObjectArena() {
 }   // namespace ns_BSTObjectArena_dtor_BSPointerHandle_Actor
 
 // @f4 0x140d471b0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_RangeFollowerInfo {
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    uint32_t field_04;
-    uint64_t Value;
-    void* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    uint8_t field_10[0x10];
-    BSTScatterTableEntry* pTable;
-};
-
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void BSTScatterTableKernel_NoOpFunctor_RangeFollowerInfo(uint32_t* key, uint64_t* value);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-void MemoryManager_UpdateInitState(void* heap, void* flag);
-
-// Releases the owned pointer of every entry, frees the entry block and resets the table.
-void BSTScatterTableBase_dtor_RangeFollowerInfo(BSTScatterTableBase* table)
-{
-    BSTScatterTableEntry* entries = table->pTable;
-    if (entries) {
-        uint32_t remaining = table->uiSize;
-        while (remaining != 0) {
-            --remaining;
-            if (entries->pNext) {
-                uint32_t key = entries->Key;
-                BSTScatterTableKernel_NoOpFunctor_RangeFollowerInfo(&key, &entries->Value);
-                entries->pNext = 0;
-            }
-            ++entries;
-        }
-        void* block = table->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-        table->uiSize = 0;
-        table->uiFree = 0;
-        table->pTable = 0;
-        table->uiLastFree = 0;
-    } else {
-        table->uiSize = 0;
-        table->uiFree = 0;
-        table->uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_RangeFollowerInfo
+template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140d47280  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_RangeLeaderInfo {
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    uint32_t field_04;
-    uint64_t Value;
-    void* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    uint8_t field_10[0x10];
-    BSTScatterTableEntry* pTable;
-};
-
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void BSTScatterTableKernel_NoOpFunctor_RangeLeaderInfo(uint32_t* key, uint64_t* value);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-void MemoryManager_UpdateInitState(void* heap, void* flag);
-
-// Releases the owned pointer of every entry, frees the entry block and resets the table.
-void BSTScatterTableBase_dtor_RangeLeaderInfo(BSTScatterTableBase* table)
-{
-    BSTScatterTableEntry* entries = table->pTable;
-    if (entries) {
-        uint32_t remaining = table->uiSize;
-        while (remaining != 0) {
-            --remaining;
-            if (entries->pNext) {
-                uint32_t key = entries->Key;
-                BSTScatterTableKernel_NoOpFunctor_RangeLeaderInfo(&key, &entries->Value);
-                entries->pNext = 0;
-            }
-            ++entries;
-        }
-        void* block = table->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-        table->uiSize = 0;
-        table->uiFree = 0;
-        table->pTable = 0;
-        table->uiLastFree = 0;
-    } else {
-        table->uiSize = 0;
-        table->uiFree = 0;
-        table->uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_RangeLeaderInfo
+template BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140d47880
 namespace ns_BSTValueEvent_HUDSubtitleDisplayData_dtor {
@@ -8761,7 +8563,7 @@ struct Second {
     char unknown000[1];
 };
 
-// An object with members at +0x18 and +0x20.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSAudioInit {
     char unknown000[0x18];
     BSFixedString SystemName;
@@ -8898,7 +8700,7 @@ struct BSPackedTaskQueue
     virtual void Push();
     virtual void TryPush();
     virtual void Pop();
-    virtual bool ReadLine(char* buffer); // slot 4
+    virtual bool Umbra_StreamReader_readLineAppend(char* buffer); // slot 4
 
     void BSPackedTaskQueue_dtor(); // skip to the end
 };
@@ -8908,7 +8710,7 @@ void BSPackedTaskQueue::BSPackedTaskQueue_dtor()
     {
         char buffer[0x80];
         memset_2(buffer, 0, sizeof(buffer));
-        while (ReadLine(buffer))
+        while (Umbra_StreamReader_readLineAppend(buffer))
         {
         }
     }
@@ -9556,7 +9358,7 @@ namespace ns_NiPointer_BSParticleSystemManager_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -9577,7 +9379,7 @@ NiPointer_BSParticleSystemManager* NiPointer_BSParticleSystemManager_operator_as
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -9593,7 +9395,7 @@ namespace ns_NiPointer_SceneGraph_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -9614,7 +9416,7 @@ NiPointer_SceneGraph* NiPointer_SceneGraph_operator_assign(NiPointer_SceneGraph*
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -11218,7 +11020,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char BSTreeManager_IQueryCullingCamera_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_MainCullingCamera;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// Original: (anonymous namespace)::MainCullingCamera::scalar deleting destructor. src: reasoned name (a short helper written out from its behaviour).
 char* MainCullingCamera_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     BSTSingletonSDMBase_pinstanceS_MainCullingCamera = 0;
@@ -12061,50 +11863,11 @@ VMInitThread* VMInitThread_scalar_deleting_dtor(VMInitThread* worker, uint32_t d
 }   // namespace ns_VMInitThread_scalar_deleting_dtor
 
 // @f4 0x140d4ace0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BGSFootstepEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<BGSFootstepEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BGSFootstepEvent>* const&);
 
 // @f4 0x140d4ad40  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_MainStatus_StageEvent_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSTEventSink_MainStatus_StageEvent_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_MainStatus_StageEvent_BSTArrayHeapAllocator_Add
+namespace MainStatus { struct StageEvent; }
+template unsigned int BSTArray<BSTEventSink<MainStatus::StageEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MainStatus::StageEvent>* const&);
 
 // @f4 0x140d4ada0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSTPoint2_int_BSTPointDefaultOps_int_BSScrapArrayAllocator_Add {
@@ -12174,19 +11937,4 @@ int BSTObjectArena_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_Main_2(void*
 }
 
 // @f4 0x140d4ae90  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSFootstepEvent {
-struct BSTEventSinkBGSFootstepEvent;  // BSTEventSink<BGSFootstepEvent>
-
-// BSTArray<BSTEventSink<BGSFootstepEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSFootstepEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBGSFootstepEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSFootstepEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSFootstepEvent
+template unsigned int BSTArray<BSTEventSink<BGSFootstepEvent>*, BSTArrayHeapAllocator>::AddUninitialized();

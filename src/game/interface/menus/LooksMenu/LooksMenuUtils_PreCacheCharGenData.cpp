@@ -22,7 +22,7 @@ protected:
 extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t * LooksMenuUtils_pTarget1;
-extern uint8_t * LooksMenuUtils_pVendor;
+extern TESObjectREFR* LooksMenuUtils_pVendor;
 extern uint8_t * LooksMenuUtils_pChargenUtils;
 extern uint32_t LooksMenuUtils_EditMode;
 extern uint8_t * pPlayer;

@@ -51,9 +51,10 @@ const char* bnet_EndpointRootPath(int server, bool useServicePath)
 }
 
 // @f4 0x1425e6b60
+// src: PDB 1.10.155 name bnet::GetDependencies.
 namespace BSPlatform {
-    // src: reasoned name from neighboring BSPlatform::BNetResult async request handlers
-    std::bitset<32> ClassifyBNetResult(int aiResult)
+    // description (ours): from neighboring BSPlatform::BNetResult async request handlers
+    std::bitset<32> bnet_GetDependencies(int aiResult)
     {
         std::bitset<32> flags;
 

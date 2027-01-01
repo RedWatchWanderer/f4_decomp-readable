@@ -467,7 +467,7 @@ void init_registerVisController()
 }   // namespace ns_init_registerVisController
 
 // @f4 0x142bfc9c0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerVisController'
 
 extern char IBSTCreator_BShkNonTransformController_vftable;
 extern void* registerVisController;

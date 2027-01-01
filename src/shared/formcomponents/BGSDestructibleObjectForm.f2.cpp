@@ -289,32 +289,6 @@ namespace ActorValueEvents { class ActorValueChangedEvent; }
 class BaseFormComponent { public: virtual ~BaseFormComponent(); };
 struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
-class TESForm : public BaseFormComponent
-{
-public:
-    virtual ~TESForm();
-    // Placeholders for TESForm virtual slots this function does not use (keep the slot offsets).
-    virtual void UnknownVirtual008(), UnknownVirtual010(), UnknownVirtual018(), UnknownVirtual020(), UnknownVirtual028(), UnknownVirtual030();
-    virtual void UnknownVirtual038(), UnknownVirtual040(), UnknownVirtual048(), UnknownVirtual050(), UnknownVirtual058(), UnknownVirtual060();
-    virtual void UnknownVirtual068(), UnknownVirtual070(), UnknownVirtual078(), UnknownVirtual080(), UnknownVirtual088(), UnknownVirtual090();
-    virtual void UnknownVirtual098(), UnknownVirtual0A0(), UnknownVirtual0A8(), UnknownVirtual0B0(), UnknownVirtual0B8(), UnknownVirtual0C0();
-    virtual void UnknownVirtual0C8(), UnknownVirtual0D0(), UnknownVirtual0D8(), UnknownVirtual0E0(), UnknownVirtual0E8(), UnknownVirtual0F0();
-    virtual void UnknownVirtual0F8(), UnknownVirtual100(), UnknownVirtual108(), UnknownVirtual110(), UnknownVirtual118(), UnknownVirtual120();
-    virtual void UnknownVirtual128(), UnknownVirtual130(), UnknownVirtual138(), UnknownVirtual140(), UnknownVirtual148(), UnknownVirtual150();
-    virtual void UnknownVirtual158(), UnknownVirtual160(), UnknownVirtual168(), UnknownVirtual170(), UnknownVirtual178(), UnknownVirtual180();
-    virtual void UnknownVirtual188(), UnknownVirtual190(), UnknownVirtual198(), UnknownVirtual1A0(), UnknownVirtual1A8(), UnknownVirtual1B0();
-    virtual void UnknownVirtual1B8(), UnknownVirtual1C0(), UnknownVirtual1C8(), UnknownVirtual1D0(), UnknownVirtual1D8(), UnknownVirtual1E0();
-    virtual void UnknownVirtual1E8(), UnknownVirtual1F0(), UnknownVirtual1F8(), UnknownVirtual200(), UnknownVirtual208(), UnknownVirtual210();
-    virtual void UnknownVirtual218(), UnknownVirtual220(), UnknownVirtual228(), UnknownVirtual230(), UnknownVirtual238(), UnknownVirtual240();
-    virtual void UnknownVirtual248();
-
-    TESFileContainer SourceFiles;     // +08
-    unsigned int iFormFlags;          // +10
-    unsigned int iFormID;             // +14
-    unsigned short sInGameFormFlags;  // +18
-    unsigned char cFormType;          // +1A
-};
-
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {};
 class TESBoundObject : public TESForm {};
 struct OBJ_REFR { NiPoint3A Angle, Location; TESBoundObject* pObjectReference; }; // inferred from reference transform and base-form uses
@@ -401,7 +375,7 @@ public:
     DestructibleObjectData* pData;
 };
 
-inline float RoundUpToWholeFloat(float value)
+inline float FloatCeil(float value)
 {
     float whole = static_cast<float>(static_cast<int>(value));
     if (whole - value < 0.0f)
@@ -417,7 +391,7 @@ void BGSDestructibleObjectForm::ApplyTerminalDamage(TESObjectREFR* apRef)
         return;
 
     unsigned char healthPercent = static_cast<unsigned char>(
-        RoundUpToWholeFloat(fcurrentHealth * 100.0f / pData->iHealth));
+        FloatCeil(fcurrentHealth * 100.0f / pData->iHealth));
     unsigned char clastStageHealthPercent = 100;
     unsigned int selfDamage = 0;
     TESModel* model = 0;
@@ -542,6 +516,7 @@ int BGSDestructibleObjectForm::CalcDestructionStage(TESObjectREFR* apRef)
 }   // namespace ns_BGSDestructibleObjectForm_CalcDestructionStage
 
 // @f4 0x14013cb10  shared/formcomponents/BGSDestructibleObjectForm.cpp:1307
+// src: PDB 1.10.155 name BGSDestructibleObjectForm::IsDangerousObject.
 extern "C" {
 extern float fDangerousObjectExplosionRadius_uValue_str;
 extern float fDangerousObjectExplosionDamage_uValue_str;
@@ -573,7 +548,7 @@ struct DestructibleData {
 };
 
 // src: PC_PDB_2019 0x14013cb10
-bool LocalFn(void* self) {
+bool BGSDestructibleObjectForm_IsDangerousObject(void* self) {
     DestructibleData* pdestructionForm = BGSDestructibleObjectForm_GetDestructionForm(self);
     if (pdestructionForm && pdestructionForm->pData) {
         uint32_t count = pdestructionForm->pData->cNumStages;
@@ -1038,7 +1013,7 @@ public:
     virtual void InitHavok();
     virtual void v086();
     virtual void v087();
-    virtual void v088(uint32_t a, uint32_t b);
+    virtual void Set3D(uint32_t a, uint32_t b);
     virtual void v089();
     virtual void v08a();
     virtual void v08b();
@@ -1158,7 +1133,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
                     apRef->DetachFromParentRef3D();
                     apRef->DetachAllChildRef3D();
                 }
-                apRef->v088(0, 0);
+                apRef->Set3D(0, 0);
                 pSaveLoadGame->SetThreadAllowChanges(bAllow);
                 tes->AttachModel(apRef, apRef->pParentCell, 0, false, 0);
                 if (apRef->Get3D())
@@ -1212,8 +1187,9 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
 }   // namespace ns_BGSDestructibleObjectForm_ClearDestruction
 
 // @f4 0x14013e930  bsmain/BSUtilities.h:125
+// src: PDB 1.10.155 name FloatCeil.
 // src: rounds a fractional value up from its integer part.
-float RoundUpToWholeFloat(float aIn)
+float FloatCeil(float aIn)
 {
     float whole = static_cast<float>(static_cast<int>(aIn));
     if (whole - aIn < 0.0f)

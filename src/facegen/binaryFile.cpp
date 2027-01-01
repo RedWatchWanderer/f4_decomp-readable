@@ -216,14 +216,14 @@ struct FutBinaryFileC {
     virtual void s2();
     virtual void s3();
     virtual void s4();
-    virtual void s5();
+    virtual void writeHeader();
 };
 
 
 void FutBinaryFileC_write(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((FutBinaryFileC*)((__int64)(self)))->s5();
+    ((FutBinaryFileC*)((__int64)(self)))->writeHeader();
     return;
 }
 }   // namespace ns_FutBinaryFileC_write
@@ -237,14 +237,14 @@ struct FutBinaryFileC {
     virtual void s3();
     virtual void s4();
     virtual void s5();
-    virtual void s6();
+    virtual void readHeader();
 };
 
 
 void FutBinaryFileC_read(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((FutBinaryFileC*)((__int64)(self)))->s6();
+    ((FutBinaryFileC*)((__int64)(self)))->readHeader();
     return;
 }
 }   // namespace ns_FutBinaryFileC_read
@@ -545,7 +545,7 @@ void init_DEG_90_binaryFile()
 }
 
 // @f4 0x142c0be80
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Generic_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Generic_object;
@@ -556,7 +556,7 @@ void atexit_std_Error_objects_int_Generic_object_binaryFile()
 }
 
 // @f4 0x142c0be90
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;
@@ -567,7 +567,7 @@ void atexit_std_Error_objects_int_Iostream_object_binaryFile()
 }
 
 // @f4 0x142c0bea0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_System_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_System_object;

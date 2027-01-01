@@ -1,4 +1,5 @@
 // Functions of bsmain/BSBehaviorGraphExtraData in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -12,6 +13,7 @@
 #include "MemoryManager.h"
 #include "shared/FixedString.h"
 #include "BSFixedString.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141ccb550  bsmain/BSBehaviorGraphExtraData.cpp:39
 namespace ns_BSBehaviorGraphExtraData_CreateClone {
@@ -95,27 +97,6 @@ bool BSBehaviorGraphExtraData_RegisterStreamables(void** object, NiStream& arStr
 
 // @f4 0x141ccb620  bsmain/BSBehaviorGraphExtraData.cpp:90
 namespace ns_BSBehaviorGraphExtraData_SaveBinary {
-// src: modding community (NiBinaryStream: Write in slot 6, absolute position at 0x08)
-class NiBinaryStream
-{
-public:
-    virtual void     Unk00();
-    virtual void     Unk01();
-    virtual void     Seek();
-    virtual void     GetPosition();
-    virtual void     GetBufferInfo();
-    virtual void     DoRead();
-    virtual uint64_t DoWrite(const void* buffer, uint32_t bytes); // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos; // 0x08
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // Writes one value and advances the stream's position.
 template <class T>
 inline void SaveBinary(NiBinaryStream* stream, const T& value)
@@ -228,13 +209,6 @@ BehaviorGraphExtraData* BSBehaviorGraphExtraData_CreateObject()
 
 // @f4 0x141ccb730  bsmain/BSBehaviorGraphExtraData.cpp:31
 namespace ns_BSBehaviorGraphExtraData_dtor {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-
-    const char* data;
-};
 
 // Stand-in for BSExtraData; its destructor is NiExtraData_dtor.
 class ExtraDataBase_NiExtraData_dtor
@@ -260,7 +234,7 @@ BSBehaviorGraphExtraData::~BSBehaviorGraphExtraData() throw()
 }   // namespace ns_BSBehaviorGraphExtraData_dtor
 
 // @f4 0x141ccb780  bsmain/BSBehaviorGraphExtraData.cpp:119
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSBehaviorGraphExtraData::Create
 void BSBehaviorGraphExtraData_CreateObject();
 
 void CreateNS_BSBehaviorGraphExtraData_Create(void)
@@ -376,7 +350,7 @@ void init_BSBehaviorGraphExtraData_ms_RTTI()
 
 // @f4 0x142bfe6a0
 namespace ns_atexit_BSBehaviorGraphExtraData_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSBehaviorGraphExtraData::TagS'
 
 extern char BSBehaviorGraphExtraData_TagS;
 void BSFixedString_dtor(void *object);

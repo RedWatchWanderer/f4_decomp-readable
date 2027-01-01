@@ -367,7 +367,7 @@ struct Element {
     unsigned char m_subUsage;  // 03
 };
 
-// src: reasoned; true when a orders before b (major byte, then minor byte). Name unknown.
+// src: reasoned; true when a orders before b (major byte, then minor byte).
 bool hkVertexFormat_orderComponents(const Element* a, const Element* b)
 {
     return a->m_usage < b->m_usage || (a->m_usage == b->m_usage && a->m_subUsage < b->m_subUsage);

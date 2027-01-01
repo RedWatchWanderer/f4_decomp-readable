@@ -30,6 +30,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSHandleRefObject.h"
 
 // @f4 0x140c7ff10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ShaderReferenceEffect_lambda_3917b636_operator_call {
@@ -203,18 +204,6 @@ public:
 };
 template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long uiRefCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() throw() {
-    if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff))
-      DeleteThis();
-  }
-};
-
 template <class T> class NiPointer {
 public:
   T *pObject;
@@ -259,7 +248,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >> 11) != iIndex)
+        (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != iIndex)
       spSmartPointerOut = 0;
   } else {
     spSmartPointerOut = 0;
@@ -1897,7 +1886,7 @@ BSContainer::ForEachResult ShaderReferenceEffect_lambda_37f25bcc_operator_call_L
 
 // @f4 0x140c81f00  game/magic/ShaderReferenceEffect.cpp:472
 namespace ns_MagicNodeFilterFunction {
-// Same code as 0x140ae29d0 (matched). Original name unknown.
+// Same code as 0x140ae29d0 (matched).
 
 extern void* FixedStrings_strHeadMagicNode;
 extern void* FixedStrings_strLeftMagicNode;
@@ -2903,8 +2892,8 @@ void BSTArray::BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferen
 }   // namespace ns_BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferenceEffect_2
 
 // @f4 0x140c82f00  game/magic/ShaderReferenceEffect.h:108
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt118Mask2(uint32_t* fields, bool abInterfaceEffect) {
+// src: PDB 1.10.155 name ShaderReferenceEffect::SetInterfaceEffect; description (ours): sets or clears one field bit according to the requested state.
+void ShaderReferenceEffect_SetInterfaceEffect(uint32_t* fields, bool abInterfaceEffect) {
     if (abInterfaceEffect) {
         fields[70] |= 0x2;
     } else {
@@ -3171,7 +3160,7 @@ void init_bhkConvert_vHk2BSScaleSC_ShaderReferenceEffect()
 // @f4 0x142bd5f10
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3186,7 +3175,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd5f70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ShaderReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ShaderReferenceEffect()
 {
@@ -3195,7 +3184,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ShaderRefer
 
 // @f4 0x142bd5f80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ShaderReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ShaderReferenceEffect()
 {
@@ -3204,7 +3193,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Shade
 
 // @f4 0x142bd5f90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ShaderReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ShaderReferenceEffect()
 {
@@ -3213,7 +3202,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ShaderRefere
 
 // @f4 0x142bd5fa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenceEffect()
 {
@@ -3221,7 +3210,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenc
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ShaderReferenceEffect
 
 // @f4 0x142bd5fb0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ShaderReferenceEffect()
 {

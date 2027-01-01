@@ -6,7 +6,7 @@
 
 // @f4 0x141e012f0  Havok/cloth/cloth/classes/reflections/hclSimulateOperatorReflection.cpp:77
 namespace ns_cleanupLoadedObjecthclSimulateOperator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hclSimulateOperator;
 

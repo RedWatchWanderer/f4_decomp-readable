@@ -861,48 +861,19 @@ void* hclBufferUsageTracker_BufferTracker_scalar_deleting_dtor(void* p, uint32_t
 
 // @f4 0x141fb1020  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDeallocate {
-
 // A 0x128-byte Havok element with an out-of-line destructor.
 struct BufferTracker;
 void hclBufferUsageTracker_BufferTracker_dtor(BufferTracker* element);
-
 struct BufferTracker {
     ~BufferTracker() { hclBufferUsageTracker_BufferTracker_dtor(this); }
 
     uint8_t unk00[0x128];
 };
-
-// A Havok array of big elements.  src: modding community (hkArray)
-struct hkArrayBase_hclBufferUsageTracker_BufferTracker {
-    void hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    BufferTracker* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-// Destroys every element (last first), frees the storage and resets the array.
-void hkArrayBase_hclBufferUsageTracker_BufferTracker::hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    BufferTracker* elements = m_data;
-    for (int32_t i = m_size - 1; i >= 0; --i) {
-        elements[i].~BufferTracker();
-    }
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * static_cast<int32_t>(sizeof(BufferTracker)));
-    }
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_clearAndDeallocate::BufferTracker>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141fb10b0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_reserve {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-
-
-
-
 // class key unknown (no RTTI)
 class hclBufferUsageTracker {
 public:
@@ -911,36 +882,8 @@ public:
         uint8_t data[0x128];  // src: reasoned (the size the code uses)
     };
 };
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    hkResult _reserve(hkMemoryAllocator& allocator, int n);
-    T& _expandOne(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Grows the block to room for at least n items (doubling).  src: modding community (Buffout 4 PDB)
-template <>
-hkResult hkArrayBase<hclBufferUsageTracker::BufferTracker>::_reserve(hkMemoryAllocator& alloc, int n)
-{
-    int capacity = getCapacity();
-    if (capacity < n) {
-        int doubled = capacity * 2;
-        int newCapacity = n < doubled ? doubled : n;
-        return hkArrayUtil::_reserve(alloc, this, newCapacity, sizeof(hclBufferUsageTracker::BufferTracker));
-    }
-    return HK_SUCCESS;
-}
 }   // namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_reserve::hclBufferUsageTracker::BufferTracker>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141fb11e0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_clear {
@@ -953,28 +896,8 @@ public:
         char data[0x128];
     };
 };
-
-template <class T> class hkArrayBase
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clear();
-};
-
-// src: PC_PDB_2019 0x141fb11e0
-template <class T> void hkArrayBase<T>::clear()
-{
-    T* data = m_data;
-    for (int i = m_size - 1; i >= 0; --i)
-        data[i].~T();
-    m_size = 0;
-}
-
-template void hkArrayBase<hclBufferUsageTracker::BufferTracker>::clear();
 }   // namespace ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_clear
+template void hkArrayBase<ns_hkArrayBase_hclBufferUsageTracker_BufferTracker_clear::hclBufferUsageTracker::BufferTracker>::clear();
 
 // @f4 0x141fb1240  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBufferUsageTracker {

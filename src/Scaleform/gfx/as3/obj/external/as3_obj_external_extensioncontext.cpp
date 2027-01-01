@@ -16,6 +16,10 @@
 #include "shared/ResultValue.h"
 #include "shared/CheckResult.h"
 #include "shared/ASStringNode.h"
+#include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; } } } }
 
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class StringManager; } } }
@@ -95,90 +99,7 @@ ObjectHolder Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_MakeClas
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_MakeClassTraits
 
 // @f4 0x142400710  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExtensionContext_Object {
-struct Scaleform_GFx_AS3_Object
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint32_t RefCount;  // 20
-};
-
-struct Value
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    char* unk10;
-};
-
-struct VM
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    bool unkA8;
-};
-
-typedef void (*LookupFn)(char* base, Scaleform_GFx_AS3_Object** out);
-
-extern LookupFn Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_Object;
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_Object_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(void* target, Scaleform_GFx_AS3_Object* obj);
-void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Scaleform_GFx_AS3_Object* obj);
-
-static inline void ReleaseRef(Scaleform_GFx_AS3_Object* obj)
-{
-    if (obj && !((uintptr_t)obj & 1) && (obj->RefCount & 0x3FFFFF)) {
-        obj->RefCount--;
-        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(obj);
-    }
-}
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Object(void* unused, VM* ctx, Value* holder, void* target, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-    struct Locals
-    {
-        VM* ctx;
-        void* target;
-        Scaleform_GFx_AS3_Object* obj;
-    } l;
-    l.ctx = ctx;
-    l.target = target;
-    l.obj = nullptr;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_Object(holder->unk10 + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_Object_at_8, &l.obj);
-    if (!l.ctx->unkA8) {
-        void* t = l.target;
-        Scaleform_GFx_AS3_Object* arg = l.obj;
-        if (arg) {
-            arg->RefCount++;
-            arg->RefCount &= 0x8FBFFFFF;
-        }
-        Scaleform_GFx_AS3_Value_AssignUnsafe_Object(t, arg);
-        ReleaseRef(arg);
-    }
-    ReleaseRef(l.obj);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExtensionContext_Object
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_external::ExtensionContext, 0, SPtr<Instances::fl::Object> >; }}}
 
 // @f4 0x142400900  Scaleform/gfx/as3/as3_marshalling.h:1402
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_external_ExtensionContext_2 {
@@ -198,14 +119,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_ExtensionContext(uint64_t first, uint64_t
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_external_ExtensionContext_2
 
 // @f4 0x142400920  Scaleform/gfx/as3/as3_marshalling.h:2626
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3)(void*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExtensionContext(void* apA, void* apB, char* apC, void* apD, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3_at_8, apD);
-}
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_external::ExtensionContext, 3, const Value>; }}}
 
 // @f4 0x142400bb0  Scaleform/gfx/as3/obj/external/as3_obj_external_externalinterface.cpp:251
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_external_ExternalInterface_MakeClassTraits {
@@ -310,197 +224,16 @@ Pickable<ClassTraits::fl_external::ExternalInterface> ClassTraits::fl_external::
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_external_ExternalInterface_MakeClassTraits
 
 // @f4 0x142400ca0  Scaleform/gfx/as3/as3_marshalling.h:2626
-struct NativeTarget : NativeBaseA, NativeBaseB
-{
-};
-
-extern void (NativeTarget::*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_external_ExternalInterface)(bool& result);
-
-struct Scaleform_GFx_AS3_Value
-{
-    uint64_t unknown00;
-    uint64_t unknown08;
-    NativeTarget* target;  // 0x10
-};
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_0(void* self, CallState* state, Scaleform_GFx_AS3_Value* args, ResultSlot* out, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    CallContext context = { state, out, false };
-    (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_external_ExternalInterface)(context.result);
-    if (!context.state->failed)
-    {
-        ResultSlot* slot = context.out;
-        bool flag = context.result;
-        slot->flags = (slot->flags & ~0x1Eu) | 1;
-        slot->value = ResultValue(flag);
-    }
-}
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Classes::fl_external::ExternalInterface, 0, bool>; }}}
 
 // @f4 0x142400d10  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_1 {
-// Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Classes::fl_external::ExternalInterface,1,bool>::Func
-// Unboxes no arguments, calls the native method at its thunk offset and
-// stores the returned bool into the result value. // src: PDB 1.10.155
-
-// src: PDB 1.10.155
-union VU1
-{
-    bool VBool;
-    int VInt;
-    unsigned int VUInt;
-    char* VStr;
-    void* VObj;
-    double VNumber;
-};
-
-// src: PDB 1.10.155
-struct VSUnion
-{
-    VU1 _1;
-    void* _2;
-};
-
-// src: PDB 1.10.155
-union VU
-{
-    VSUnion VS;
-};
-
-// ActionScript value: type flags followed by a 16-byte union. // src: PDB 1.10.155
-struct Value
-{
-    unsigned int Flags;   // +0x00
-    unsigned int m_pad04; // +0x04
-    void* m_pad08;        // +0x08
-    VU value;             // +0x10
-};
-
-// src: PDB 1.10.155
-struct VM
-{
-    char pad[0xa8];
-    bool HandleException; // +0xa8
-};
-
-// Argument collector of the thunk: the VM and result so the callee can be
-// checked for a thrown exception, plus the native result storage. // src: PDB 1.10.155
-template <class R>
-struct UnboxArgV0
-{
-    VM* Vm;        // +0x00
-    Value* Result; // +0x08
-    R r;           // +0x10
-};
-
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1)(char* instance, bool* result);
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1_at_8;
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_1(const void* formal, VM* vm, const Value* obj, Value* result, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    UnboxArgV0<bool> args;
-
-    args.Vm = vm;
-    char* instance = obj->value.VS._1.VStr + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1_at_8;
-    args.Result = result;
-    args.r = false;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1(instance, &args.r);
-    if (!args.Vm->HandleException)
-    {
-        bool bValue = args.r;
-        VU returned;
-        Value* pResult = args.Result;
-        pResult->Flags = pResult->Flags & 0xFFFFFFE0 | 1;
-        returned.VS._1.VBool = bValue;
-        pResult->value = returned;
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_1
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Classes::fl_external::ExternalInterface, 1, bool>; }}}
 
 // @f4 0x142400d80  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ExternalInterface {
-struct Value {
-    char pad[0x10];
-    char* data;
-};
-
-struct VM {
-    char pad[0xa8];
-    bool HandleException;
-};
-
-struct Unknown;
-
-bool Scaleform_GFx_AS3_Value_Convert2Boolean(Unknown* arg);
-extern int Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface)(char* destination, char* text, bool flag);
-
-void Scaleform_GFx_AS3_ThunkFunc1_Func_ExternalInterface(void* unused, VM* vm, Value* obj, char* result, unsigned int argc, Unknown* argv) {
-    char* data = obj->data;
-    bool flag = false;
-    if (argc > 0)
-        flag = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
-    if (!vm->HandleException)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface(data + Scaleform_GFx_AS3_ThunkFunc1_Method_ExternalInterface_at_8, result, flag);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_ExternalInterface
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Classes::fl_external::ExternalInterface, 2, const Value, bool>; }}}
 
 // @f4 0x142400de0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_3 {
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3)(void* target, void* slot);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3_at_8;
-
-void Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(void* target, void* slot);
-void Scaleform_GFx_ASStringNode_ReleaseNode(void* object);
-
-struct ASStringNode {
-    uint8_t pad0[0x18];
-    int32_t RefCount;
-
-    void Release() {
-        if (--RefCount == 0)
-            Scaleform_GFx_ASStringNode_ReleaseNode(this);
-    }
-};
-
-struct ASStringManager {
-    uint8_t pad0[0x40];
-    ASStringNode object;
-};
-
-struct StringManager {
-    uint8_t pad0[0x208];
-    ASStringManager* pStringManager;
-};
-
-struct VM {
-    uint8_t pad0[0x10];
-    StringManager* StringManagerRef;
-    uint8_t pad1[0x90];
-    bool HandleException;
-};
-
-struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
-    VM* Vm;
-    void* Result;
-    ASStringNode* r;
-};
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_3(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
-    const Scaleform::GFx::AS3::Value*) {
-    char* anchor = obj->anchor;
-    Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
-    args.Vm = vm;
-    args.Result = result;
-    args.r = &args.Vm->StringManagerRef->pStringManager->object;
-    ++args.r->RefCount;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3(anchor + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_3_at_8, &args.r);
-    if (!args.Vm->HandleException)
-        Scaleform_GFx_AS3_Value_AssignUnsafe_ASString(args.Result, &args.r);
-    args.r->Release();
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_3
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Classes::fl_external::ExternalInterface, 3, Scaleform::GFx::ASString>; }}}
 
 // @f4 0x142401040  Scaleform/gfx/as3/as3_marshalling.h:1402
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_external_ExternalInterface_5 {
@@ -956,15 +689,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_vftable;
     return this;
 }
@@ -1022,13 +755,13 @@ struct ExtensionContext {
     ASStringNode* second;      // +0x60
 };
 
-extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(ExtensionContext* self);
+extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(ExtensionContext* self, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 extern "C" char Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_vftable[];
 
 // src: reasoned name
-ExtensionContext* Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_ctor(ExtensionContext* self)
+ExtensionContext* Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_ctor(ExtensionContext* self, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(self);
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(self, t);
     self->vfptr = Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_vftable;
 
     ASStringNode* first = self->owner->source->slot->value;
@@ -1073,15 +806,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_vftable;
     return this;
 }
@@ -1477,7 +1210,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_external::ExtensionContext::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -1775,14 +1508,14 @@ Pickable<Instances::fl_external::ExtensionContext> ExtensionContext::MakeInstanc
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_external_ExtensionContext_MakeInstance
 
 // @f4 0x142401d60  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:56
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext::actionScriptDataGet
 
 void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataGet()
 {
 }
 
 // @f4 0x142401d70  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:80
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext::actionScriptDataSet
 
 void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_actionScriptDataSet()
 {
@@ -1906,28 +1639,28 @@ void ExternalInterface::availableGet(bool& result)
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_availableGet
 
 // @f4 0x142401dd0  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:101
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext::call
 
 void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_call()
 {
 }
 
 // @f4 0x142401ff0  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:235
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Classes::fl_external::ExtensionContext::createExtensionContext
 
 void Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_createExtensionContext()
 {
 }
 
 // @f4 0x142402000  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:158
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext::dispose
 
 void Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_dispose()
 {
 }
 
 // @f4 0x142402010  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:260
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Classes::fl_external::ExtensionContext::getExtensionDirectory
 
 void Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_getExtensionDirectory()
 {
@@ -2221,7 +1954,7 @@ void ExternalInterface::objectIDGet(ASString& result)
 // @f4 0x142b36630  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

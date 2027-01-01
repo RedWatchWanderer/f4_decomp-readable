@@ -1,4 +1,7 @@
 // Functions of shared/ai/BGSPackageProcedureSDM in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <stdint.h>
@@ -36,6 +39,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
+#include "BSTScatterTable.h"
 
 // @f4 0x1406b2da0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -3360,10 +3365,6 @@ AutoRegisterFactory<BSTDerivedCreator<BGSProcedureKeepAnEyeOnExecState, IProcedu
 
 // @f4 0x1406b7460  bssystem/bstfactory.h:205
 namespace ns_AutoRegisterFactory_ctor_BGSProcedureLockUnlockExecState {
-struct BSFixedString
-{
-    const void* pData;
-};
 
 struct ProcedureCreatorDispatch;
 struct ProcedureCreator
@@ -4195,106 +4196,22 @@ Obj* BSTArray_ctor_BGSProcedureTreeSimultaneousExecState(Obj* self)
 }   // namespace ns_BSTArray_ctor_BGSProcedureTreeSimultaneousExecState
 
 // @f4 0x1406b82b0  bscore/BSTScatterTable.h:1611
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_IAIWorldLocation {
-void BSFixedString_ctor_2(void*, void*, void*);
-
-void* BSTScatterTableDefaultKVStorage_ctor_IAIWorldLocation(void* apArg1, void* aKey, void* aValue)
-{
-    BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IAIWorldLocation
+template BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IAIWorldLocation> const*>::BSTScatterTableDefaultKVStorage(const BSFixedString&, const IBSTCreator<IAIWorldLocation>* const&);
 
 // @f4 0x1406b82e0  bscore/BSTScatterTable.h:1611
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeExecState {
-void BSFixedString_ctor_2(void*, void*, void*);
-
-void* BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeExecState(void* apArg1, void* aKey, void* aValue)
-{
-    BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeExecState
+template BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IProcedureTreeExecState> const*>::BSTScatterTableDefaultKVStorage(const BSFixedString&, const IBSTCreator<IProcedureTreeExecState>* const&);
 
 // @f4 0x1406b8310  bscore/BSTScatterTable.h:1611
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeItem {
-void BSFixedString_ctor_2(void*, void*, void*);
-
-void* BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeItem(void* apArg1, void* aKey, void* aValue)
-{
-    BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_IProcedureTreeItem
+template BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IProcedureTreeItem> const*>::BSTScatterTableDefaultKVStorage(const BSFixedString&, const IBSTCreator<IProcedureTreeItem>* const&);
 
 // @f4 0x1406b8340  bscore/BSTScatterTable.h:70
-namespace ns_BSTScatterTableEntry_ctor_IAIWorldLocation {
-extern "C" {
-void BSFixedString_ctor_2(void* dst, const void* src);
-}
-
-struct BSTScatterTableEntry {
-    const char* name;
-    uint64_t Value;
-    uint64_t pNext;
-
-    BSTScatterTableEntry* BSTScatterTableEntry_ctor_IAIWorldLocation(uint64_t a, const void* s, const uint64_t& v);
-};
-
-BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_ctor_IAIWorldLocation(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
-    BSFixedString_ctor_2(&name, aKey);
-    Value = aValue;
-    pNext = apNext;
-    return this;
-}
-}   // namespace ns_BSTScatterTableEntry_ctor_IAIWorldLocation
+template BSTScatterTableEntry<BSFixedString, IBSTCreator<IAIWorldLocation> const*, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, const IBSTCreator<IAIWorldLocation>* const&);
 
 // @f4 0x1406b8380  bscore/BSTScatterTable.h:70
-namespace ns_BSTScatterTableEntry_ctor_IProcedureTreeExecState {
-extern "C" {
-void BSFixedString_ctor_2(void* dst, const void* src);
-}
-
-struct BSTScatterTableEntry {
-    const char* name;
-    uint64_t Value;
-    uint64_t pNext;
-
-    BSTScatterTableEntry* BSTScatterTableEntry_ctor_IProcedureTreeExecState(uint64_t a, const void* s, const uint64_t& v);
-};
-
-BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_ctor_IProcedureTreeExecState(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
-    BSFixedString_ctor_2(&name, aKey);
-    Value = aValue;
-    pNext = apNext;
-    return this;
-}
-}   // namespace ns_BSTScatterTableEntry_ctor_IProcedureTreeExecState
+template BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedureTreeExecState> const*, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, const IBSTCreator<IProcedureTreeExecState>* const&);
 
 // @f4 0x1406b83c0  bscore/BSTScatterTable.h:70
-namespace ns_BSTScatterTableEntry_ctor_IProcedureTreeItem {
-extern "C" {
-void BSFixedString_ctor_2(void* dst, const void* src);
-}
-
-struct BSTScatterTableEntry {
-    const char* name;
-    uint64_t Value;
-    uint64_t pNext;
-
-    BSTScatterTableEntry* BSTScatterTableEntry_ctor_IProcedureTreeItem(uint64_t a, const void* s, const uint64_t& v);
-};
-
-BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_ctor_IProcedureTreeItem(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
-    BSFixedString_ctor_2(&name, aKey);
-    Value = aValue;
-    pNext = apNext;
-    return this;
-}
-}   // namespace ns_BSTScatterTableEntry_ctor_IProcedureTreeItem
+template BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedureTreeItem> const*, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, const IBSTCreator<IProcedureTreeItem>* const&);
 
 // @f4 0x1406b8510  shared/ai/BGSProcedureDialogue.h:77
 extern "C" void* BGSProcedureDialogueExecState_vftable;
@@ -5192,7 +5109,7 @@ void MemoryManager_Deallocate(void* pool, void* block, int flags);
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
-// src: reasoned name (an exec-state creator scalar deleting destructor; the base IBSTCreator destructor is inline)
+// Original: AutoRegisterCreator<BGSProcedureEatExecState,BGSProcedureTreeExecStateFactory>::scalar deleting destructor. src: reasoned name (an exec-state creator scalar deleting destructor; the base IBSTCreator destructor is inline)
 IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEatExecState(IBSTCreator<IProcedureTreeExecState>* creator, uint32_t flags)
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();
@@ -10268,25 +10185,7 @@ void* IProcedureTreeItem_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 }   // namespace ns_IProcedureTreeItem_scalar_deleting_dtor
 
 // @f4 0x1406bd0b0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Add_BGSPackageProcedureSDM(PointerArray* array, void* const& item) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = item;
-        }
-    }
-    return iindex;
-}
+template unsigned int BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>::Add(IProcedureTreeItem* const&);
 
 // @f4 0x1406bd110  shared/ai/BGSProcedureTree.h:164
 namespace ns_BGSProcedureTreeBranch_AddChild {
@@ -10342,22 +10241,7 @@ void BGSProcedureTreeBranch::AddChild(IProcedureTreeItem* apChild)
 }   // namespace ns_BGSProcedureTreeBranch_AddChild
 
 // @f4 0x1406bd170  bscore/BSTArray.inl:731
-namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_AddUninitialized {
-struct IProcedureTreeItem;  // IProcedureTreeItem
-
-// BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>
-struct IProcedureTreeItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t IProcedureTreeItemPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(IProcedureTreeItem*));
-}
-}   // namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1406bd1e0  shared/ai/BGSProcedureTree.h:177
 namespace ns_BGSProcedureTreeBranch_CanHaveFlagOverrides {
@@ -10398,7 +10282,7 @@ void BGSProcedureDoneExecState::CleanUp()
 // @f4 0x1406bd210  shared/ai/BGSProcedureTree.h:236
 struct VirtualObject {
   virtual void Unknown00();
-  virtual void Unknown08();
+  virtual void CleanUp();
 };
 
 struct BGSProcedureTreeOneChildExecState {
@@ -10409,7 +10293,7 @@ struct BGSProcedureTreeOneChildExecState {
 void BGSProcedureTreeOneChildExecState_CleanUp(BGSProcedureTreeOneChildExecState *holder) {
   VirtualObject *object = holder->object;
   if (object) {
-    object->Unknown08();
+    object->CleanUp();
   }
 }
 
@@ -10452,46 +10336,15 @@ void BGSProcedureTreeSimultaneousExecState_CleanUp(BGSProcedureTreeSimultaneousE
 }   // namespace ns_BGSProcedureTreeSimultaneousExecState_CleanUp
 
 // @f4 0x1406bd290  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Clear {
-struct IProcedureTreeItem;  // IProcedureTreeItem
-
-// BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>
-struct IProcedureTreeItemPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IProcedureTreeItemPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_IProcedureTreeItem_BSTArrayHeapAllocator_Clear
+template void BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1406bd2c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSProcedureTreeSimultaneousExecState {
-struct BGSProcedureTreeSimultaneousExecState_ChildInfo;  // BGSProcedureTreeSimultaneousExecState::ChildInfo
-
-// BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>
-struct BGSProcedureTreeSimultaneousExecState_ChildInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct ChildInfo {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSProcedureTreeSimultaneousExecState_ChildInfoArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_BGSProcedureTreeSimultaneousExecState
+template void BSTArray<ns_BSTArray_Clear_BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1406bd2f0  bscore/BSTScatterTable.h:209
 namespace ns_BSTScatterTableKernel_ConstructEntry_IAIWorldLocation {

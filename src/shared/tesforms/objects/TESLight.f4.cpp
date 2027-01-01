@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/TESLight in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "NiRefObject.h"
@@ -267,18 +268,6 @@ public:
 protected:
     static void UpdateInitState(char* apBuffer, uint32_t* apFence);
 };
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    uint32_t QLength() const;
-    void* pData;
-};
-
-
-
 
 template<class K> struct BSTScatterTableDefaultHashPolicy;
 template<class K, class V, class S, class H, class A, int N> struct BSTScatterTableTraits;

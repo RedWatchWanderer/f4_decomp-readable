@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <windows.h>
 #include <intrin.h>
@@ -5,16 +6,9 @@
 #include "NiPointer.h"
 #include "BSTEventSink.h"
 #include "BSTSingletonSDM.h"
+#include "BSFixedString.h"
 
 class NiTexture;
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    const char* pData;
-};
 
 namespace BSGraphics
 {

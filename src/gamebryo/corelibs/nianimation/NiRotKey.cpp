@@ -102,7 +102,7 @@ void NiRotKey_LoadBinary(UpdateState* state, void* argument)
 }
 
 // @f4 0x141c2dd70  gamebryo/corelibs/nianimation/NiRotKey.cpp:211
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiRotKey::SaveToStream
 
 void NiRotKey_SaveToStream()
 {
@@ -248,7 +248,7 @@ void* NiRotKeyautoloader_ctor(NiRotKeyautoloader* apArg1)
 }   // namespace ns_NiRotKeyautoloader_ctor
 
 // @f4 0x141c2e440  gamebryo/corelibs/nianimation/NiRotKey.inl:49
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiRotKey::Copy
 
 void NiRotKey_Copy()
 {
@@ -256,7 +256,7 @@ void NiRotKey_Copy()
 
 // @f4 0x141c2e450  gamebryo/corelibs/nianimation/NiRotKey.inl:55
 namespace ns_NiRotKey_CreateArray {
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
+// Same code as 0x1416dcfd0 (matched). Original: NiRotKey::CreateArray
 int NiRotKey_CreateArray()
 {
     return 0;
@@ -264,7 +264,7 @@ int NiRotKey_CreateArray()
 }   // namespace ns_NiRotKey_CreateArray
 
 // @f4 0x141c2e460  gamebryo/corelibs/nianimation/NiRotKey.inl:62
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiRotKey::DeleteArray
 
 void NiRotKey_DeleteArray()
 {

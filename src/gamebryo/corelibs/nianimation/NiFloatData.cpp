@@ -11,24 +11,6 @@
 
 // @f4 0x141c1d250  gamebryo/corelibs/nianimation/NiFloatData.cpp:108
 namespace ns_NiFloatData_LoadBinary {
-class NiBinaryStream {
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream {
 public:
     uint64_t unk000[115];
@@ -123,7 +105,7 @@ template <class T>
 inline void PairLoadBinary(PairStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>
@@ -251,9 +233,9 @@ void NiFloatData::ReplaceAnim(NiFloatKey * pkKeys, unsigned int uiNumKeys, NiAni
 
 // @f4 0x141c1d640  gamebryo/corelibs/nianimation/NiFloatData.cpp:51
 namespace ns_NiFloatData_SetAnim {
-// NiFloatData_SetAnim: conditionally initializes fields at +0x10, +0x18, +0x20, +0x24.
+// NiFloatData::SetAnim: conditionally initializes fields at +0x10, +0x18, +0x20, +0x24.
 // If any of rdx, r8d, r9d is zero, zero all four fields; otherwise set them from the args.
-// field24 is looked up from a byte table at NiAnimationKey_ms_keysizes using r9d as index.
+// m_ucKeySize is looked up from the byte table NiAnimationKey_ms_keysizes with eType as index.
 // src: reasoned from the conditional field stores (test/je pattern) and the table lookup.
 
 struct NiFloatData {
@@ -422,7 +404,7 @@ void NiFloatData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
 }   // namespace ns_NiFloatData_GetSequenceData
 
 // @f4 0x141c1d810  gamebryo/corelibs/nianimation/NiFloatData.cpp:105
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiFloatData::Create
 void NiFloatData_CreateObject();
 
 void CreateNS_NiFloatData_Create(void)
@@ -458,6 +440,7 @@ void NiBinaryStreamLoadEnum_NiAnimationKey_KeyType(NiBinaryStream* is, void* pVa
 }   // namespace ns_NiBinaryStreamLoadEnum_NiAnimationKey_KeyType
 
 // @f4 0x141c1d840  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
+// src: PDB 1.10.155 name NiBinaryStreamSaveEnum.
 struct PositionTrackingStream141c1d840 {
     typedef size_t (*Transfer)(PositionTrackingStream141c1d840*, void*, size_t);
 
@@ -465,8 +448,8 @@ struct PositionTrackingStream141c1d840 {
     size_t m_uiAbsoluteCurrentPos;
 };
 
-// src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord_141c1d840(PositionTrackingStream141c1d840* os, void* value)
+// description (ours): from transferring four bytes and advancing by the actual transfer count.
+void NiBinaryStreamSaveEnum_KeyType(PositionTrackingStream141c1d840* os, void* value)
 {
     reinterpret_cast<NiBinaryStream*>(os)->Write(value, 4);
 }
@@ -501,7 +484,7 @@ struct NiStream
 void NiStreamSaveEnum_NiAnimationKey_KeyType(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveEnum_NiAnimationKey_KeyType
@@ -517,7 +500,7 @@ OwnedRef** NiPointer_NiFloatData_operator_assign(OwnedRef** destination, OwnedRe
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

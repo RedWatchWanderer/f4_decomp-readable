@@ -1099,7 +1099,7 @@ struct NiTriStripsData {
     int GetStripLengthSum() const;
 };
 
-// src: reasoned; the base count plus two per pair. Name unknown.
+// src: reasoned; the base count plus two per pair.
 int NiTriStripsData::GetStripLengthSum() const
 {
     return m_usTriangles + m_usStrips * 2;

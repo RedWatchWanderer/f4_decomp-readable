@@ -317,7 +317,7 @@ void init_BSGraphics_iUseDXDeviceDebug()
 
 // @f4 0x142bff860
 namespace ns_atexit_BSGraphics_Timer_FrameDurationC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGraphics::Timer_FrameDurationC'
 
 extern char Timer_FrameDurationC;
 void BSFixedString_dtor(void *object);

@@ -1,10 +1,12 @@
 // Functions of shared/tesforms/objects/BGSMod_Property in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stdint.h>
 #include <new>
 #include <stdlib.h>
 #include "BaseFormComponent.h"
+#include "BSFixedString.h"
 
 // @f4 0x1402fbc50  shared/tesforms/objects/BGSMod_Property.cpp:122
 namespace ns_BGSMod_Property_Mod_StepValue_float {
@@ -134,14 +136,6 @@ bool BGSMod::Property::Mod::StepValue(bool abValue, bool, unsigned char acRank) 
 
 // @f4 0x1402fbdf0  shared/tesforms/objects/BGSMod_Property.cpp:312
 namespace ns_BGSMod_Property_Mod_Set {
-// src: modding community (shared symbol map)
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string);
-
-    const char* data;
-};
 
 struct Mod
 {

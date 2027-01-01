@@ -36,9 +36,10 @@ void cleanupLoadedObjecthkDocumentationAttribute()
 }
 
 // @f4 0x141994db0  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:287
+// src: PDB 1.10.155 name cleanupLoadedObjecthkGizmoAttribute.
 // Nothing to unload for a modeller node type attribute.
 // src: PC_PDB_2019 0x141994db0
-void cleanupLoadedObjecthkModelerNodeTypeAttribute()
+void cleanupLoadedObjecthkGizmoAttribute()
 {
 }
 
@@ -52,7 +53,7 @@ void cleanupLoadedObjecthkLinkAttribute()
 }   // namespace ns_cleanupLoadedObjecthkLinkAttribute
 
 // @f4 0x141994dd0  Havok/common/base/classes/reflections/hkAttributesReflection.cpp:409
-namespace ns_cleanupLoadedObjecthkModelerNodeTypeAttribute {
+namespace ns_cleanupLoadedObjecthkGizmoAttribute {
 // Nothing to unload for an int32 range attribute.
 // src: PC_PDB_2019 0x141994dd0
 void cleanupLoadedObjecthkRangeInt32Attribute()
@@ -327,9 +328,9 @@ void *hkClass_ctor(void *dst, const char *name, void *p3, int n4,
                     void *p11, void *p12, int n13, int n14);
 }
 
-void *init_hkRangeRealAttributeClass()
+void init_hkRangeRealAttributeClass()
 {
-    return hkClass_ctor(hkRangeRealAttributeClass, "hkRangeRealAttribute", 0, 16,
+    hkClass_ctor(hkRangeRealAttributeClass, "hkRangeRealAttribute", 0, 16,
                          0, 0, 0, 0, hkRangeRealAttributeClass_Members, 4, 0, 0, 0, 0);
 }
 }   // namespace ns_init_hkRangeRealAttributeClass

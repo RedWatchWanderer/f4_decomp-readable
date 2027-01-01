@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathingAvoidNode in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -11,7 +12,7 @@
 struct BSPathingStreamWrite
 {
     virtual void m_vfunc00();
-    virtual void m_vfunc08(float value);
+    virtual void DoWrite(float value);
     virtual void m_vfunc10();
     virtual void m_vfunc18();
     virtual void m_vfunc20(int32_t value);
@@ -27,14 +28,14 @@ struct ValueSource
 // src: reasoned name — sends the eight values and the trailing count.
 void BSPathingAvoidNode_Write(ValueSource* self, BSPathingStreamWrite* arStream)
 {
-    arStream->m_vfunc08(self->m_afValues[0]);
-    arStream->m_vfunc08(self->m_afValues[1]);
-    arStream->m_vfunc08(self->m_afValues[2]);
-    arStream->m_vfunc08(self->m_afValues[3]);
-    arStream->m_vfunc08(self->m_afValues[4]);
-    arStream->m_vfunc08(self->m_afValues[5]);
-    arStream->m_vfunc08(self->m_afValues[6]);
-    arStream->m_vfunc08(self->m_afValues[7]);
+    arStream->DoWrite(self->m_afValues[0]);
+    arStream->DoWrite(self->m_afValues[1]);
+    arStream->DoWrite(self->m_afValues[2]);
+    arStream->DoWrite(self->m_afValues[3]);
+    arStream->DoWrite(self->m_afValues[4]);
+    arStream->DoWrite(self->m_afValues[5]);
+    arStream->DoWrite(self->m_afValues[6]);
+    arStream->DoWrite(self->m_afValues[7]);
     arStream->m_vfunc20(self->eType);
 }
 
@@ -119,20 +120,6 @@ float BSPathingAvoidNodeArray::GetCostForPoint(const NiPoint3& arPoint) const
 
 // @f4 0x142519b10  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_BSPathingAvoidNode {
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 class BSPathingAvoidNode
 {

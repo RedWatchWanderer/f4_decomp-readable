@@ -1861,9 +1861,10 @@ void KeyMapArrayData::Resize(UPInt newSize)
 }   // namespace ns_Scaleform_ArrayData_Resize_TextKeyMap
 
 // @f4 0x1422f97f0  Scaleform/kernel/sf_array.h:176
+// src: PDB 1.10.155 name Scaleform::ArrayDataBase::ResizeNoConstruct.
 extern "C" void Scaleform_ArrayDataBase_Reserve_TextKeyMap(ArrData* self, void* heap, uint64_t newCap);
 
-void target(ArrData* self, void* heap, uint64_t newSize) {
+void Scaleform_ArrayDataBase_KeyMapEntry_AllocatorGH_KeyMapEntry_ResizeNoConstruct(ArrData* self, void* heap, uint64_t newSize) {
     if (newSize < self->size) {
         if (newSize < (self->cap >> 1)) {
             Scaleform_ArrayDataBase_Reserve_TextKeyMap(self, heap, newSize);
@@ -1941,13 +1942,13 @@ template class ResourcePtr<FontResource>;
 // @f4 0x1422f99b0  Scaleform/gfx/GFx_TextFieldDef.cpp:352
 namespace ns_Scaleform_GFx_Clipboard_SetPlainText {
 extern uint8_t str_empty_69[];
-extern void Scaleform_WStringBuffer_SetString_wchar_t(uint64_t);
+extern void Scaleform_WStringBuffer_SetString_wchar_t(uint64_t, const wchar_t*, unsigned __int64);
 
-void Scaleform_GFx_Clipboard_SetPlainText(int64_t *self)
+void Scaleform_GFx_Clipboard_SetPlainText(int64_t *self, const wchar_t* ptext, unsigned __int64 len)
 {
   uint8_t *value1;
 
-  Scaleform_WStringBuffer_SetString_wchar_t((uint64_t)(self + 3));
+  Scaleform_WStringBuffer_SetString_wchar_t((uint64_t)(self + 3), ptext, len);
   value1 = str_empty_69;
   if ((uint8_t *)self[3] != (uint8_t *)0x0) {
     value1 = (uint8_t *)self[3];

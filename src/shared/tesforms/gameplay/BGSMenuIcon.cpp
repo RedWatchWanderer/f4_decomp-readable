@@ -476,11 +476,12 @@ extern "C" TESForm* ConcreteFormFactory_BGSMenuIcon_10_Create()
 }   // namespace ns_ConcreteFormFactory_BGSMenuIcon_10_Create
 
 // @f4 0x1404b4ce0  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: BGSMenuIcon factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetBGSMenuIconFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_BGSMenuIcon_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0xa);
 }
@@ -498,11 +499,12 @@ void* ConcreteFormFactory_BGSMenuIcon_10_GetFormName(ConcreteFormFactory_BGSMenu
 }   // namespace ns_ConcreteFormFactory_BGSMenuIcon_10_GetFormName
 
 // @f4 0x1404b4d00  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSMenuIcon factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSMenuIconFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSMenuIcon_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x9);
 }
@@ -520,11 +522,12 @@ void* ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_GetObjectName(ConcreteObject
 }   // namespace ns_ConcreteObjectFormFactory_BGSMenuIcon_10_37_9_GetObjectName
 
 // @f4 0x1404b4d20  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: BGSMenuIcon factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetBGSMenuIconFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_BGSMenuIcon_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x25);
 }

@@ -260,7 +260,7 @@ hkbComputeRotationToTargetModifier::hkbComputeRotationToTargetModifier(hkFinishL
 
 // @f4 0x141ece8f0  Havok/behavior/behavior/modifier/computerotationtotarget/hkbComputeRotationToTargetModifier.h:24
 namespace ns_hkbComputeRotationToTargetModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -300,7 +300,7 @@ void hkbComputeRotationToTargetModifier_operator_delete(GameObject* object, uint
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141ece970

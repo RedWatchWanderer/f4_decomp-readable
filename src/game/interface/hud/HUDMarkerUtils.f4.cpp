@@ -475,29 +475,6 @@ struct BSHandleRefObject {
   long uiRefCount;
 };
 
-template <class T> class NiPointer {
-public:
-  NiPointer() : m_pObject(0) {}
-  ~NiPointer() throw() {
-    if (m_pObject)
-      m_pObject->DecRefCount();
-  }
-  NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
-  }
-  operator T *() const { return m_pObject; }
-  T *operator->() const { return m_pObject; }
-  T *m_pObject;
-};
-
 template <int I, int J> class BSUntypedPointerHandle {
 public:
   BSUntypedPointerHandle() : iBits(0) {}
@@ -535,14 +512,14 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(HandleType &aH
     HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+        ((unsigned)spSmartPointerOut->uiRefCount >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut = 0;
     }
   } else {
     spSmartPointerOut = 0;
   }
-  return spSmartPointerOut.m_pObject != 0;
+  return spSmartPointerOut != 0;
 }
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {};
@@ -615,8 +592,8 @@ void CalculateCompassMarkersFunctor::UpdateEnemyMarkers() {
     NiPointer<Actor> spActor;
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(
         hActor, spActor);
-    if (spActor.m_pObject) {
-      bool bRecon = ActorUtils_IsReconScopeTarget(*spActor.m_pObject);
+    if (spActor) {
+      bool bRecon = ActorUtils_IsReconScopeTarget(*spActor);
       CalculateCompassAngle(hActor,
                             bRecon ? MIT_MARKER_RECON : MIT_MARKER_ENEMY,
                             bRecon, true);

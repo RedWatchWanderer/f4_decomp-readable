@@ -1,4 +1,7 @@
 // Functions of shared/pathfinding/navmesh/NavMesh in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <intrin.h>
@@ -45,6 +48,9 @@
 #include "layout/BSTArray_BSNavmeshEdgeExtraInfo.h"
 #include "layout/BSTScatterTableBase_unsigned_short_unsigned_short.h"
 #include "layout/BSTSmartPointer_NavMesh.h"
+#include "BSTArray.inl"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1771,7 +1777,7 @@ public:
 
 extern uint32_t NAVMESH_COVER_HAS_COVER_MASK;  // the flag bits to clear
 
-// src: reasoned name (clears flags and pending work; the real name is not known yet).
+// src: PDB 1.10.155 (name) (clears flags and pending work).
 // Clears the flag bits from every entry; when work is pending, frees it, empties the slots and resets the part.
 // Refreshes the owner when anything changed or was pending.
 void NavMesh::ClearCoverData(bool abGeneratedOnly)
@@ -2167,76 +2173,10 @@ bool NavMesh_lambda_c8bfad9a_helper_func_cdecl(void* const& aHandle)
 }   // namespace ns_NavMesh_lambda_c8bfad9a_helper_func_cdecl
 
 // @f4 0x140742660  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFunctor {
-struct BSTScatterTableEntry_unsigned_short_unsigned_short {
-    uint16_t Key;
-    uint16_t Value;
-    uint8_t padVal[4];
-    BSTScatterTableEntry_unsigned_short_unsigned_short* pNext;
-};
-
-struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
-    uint16_t* pValueStore;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t pad0C;
-    BSTScatterTableEntry_unsigned_short_unsigned_short* pTerminator;
-
-    bool ConditionalRemoveAt(BSTScatterTableEntry_unsigned_short_unsigned_short* entries, uint32_t hash, const uint16_t& key, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor& out);
-};
-
-// Removes a matching key from a scatter table bucket chain.
-// src: PC_PDB_2019 0x140742660
-bool BSTScatterTableKernel::ConditionalRemoveAt(BSTScatterTableEntry_unsigned_short_unsigned_short* apTable, uint32_t auiHashValue, const uint16_t& arKey, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor& arFunctor) {
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry_unsigned_short_unsigned_short* pentry = &apTable[auiHashValue & (uiSize - 1)];
-        if (pentry->pNext) {
-            uint16_t k = arKey;
-            BSTScatterTableEntry_unsigned_short_unsigned_short* prev = 0;
-            do {
-                if (pentry->Key == k) {
-                    removed = true;
-                    *arFunctor.pValueStore = pentry->Value;
-                    BSTScatterTableEntry_unsigned_short_unsigned_short* pfree = pentry->pNext;
-                    if (pfree == pTerminator) {
-                        if (prev) {
-                            prev->pNext = pTerminator;
-                        }
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_unsigned_short_unsigned_short), pfree, sizeof(BSTScatterTableEntry_unsigned_short_unsigned_short));
-                        pfree->pNext = 0;
-                    }
-                    ++uiFree;
-                } else {
-                    prev = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != pTerminator);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFunctor
+template bool BSTDefaultScatterTable<unsigned short, unsigned short>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<unsigned short, unsigned short>::TableEntry*, unsigned int, const unsigned short&, BSTDefaultScatterTable<unsigned short, unsigned short>::TableKernel::AlwaysMatchExtractValueFunctor&);
 
 // @f4 0x1407428d0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSNavmeshVertex {
-// A point in 3D space: three floats, copied member by member (members and the copy
-// constructor inferred).
-class NiPoint3 {
-public:
-	NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-
-	float x;
-	float y;
-	float z;
-};
 
 // One navmesh vertex: its location, 12 bytes.  src: PC_PDB_2019 0x1407428d0
 struct BSNavmeshVertex {
@@ -2270,11 +2210,6 @@ template void BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator>::
 
 // @f4 0x1407429c0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSNavmeshWaypoint {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-};
 
 struct BSNavmeshWaypoint {
     NiPoint3 position;
@@ -4033,381 +3968,25 @@ void BSTScatterTableBase_ForEachImpl_SetForEachConstShimFunctor_CopyValues(BSTSc
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_SetForEachConstShimFunctor_CopyValues
 
 // @f4 0x140744730  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_NavMesh {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
-}
-
-void BSTScatterTableBase_KillTable_NavMesh(layout::BSTScatterTableBase_unsigned_short_unsigned_short* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
-    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
-    if (table != nullptr) {
-        uint32_t uisize = self->uiSize;
-        while (uisize != 0) {
-            --uisize;
-            if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
-                aFunctor(table, table + 2);
-                *reinterpret_cast<void**>(table + 8) = nullptr;
-            }
-            table += 16;
-        }
-        if (abFreeMemory) {
-            HeapFree(self->pTable);
-            self->uiSize = 0;
-            self->pTable = nullptr;
-        }
-    } else {
-        self->uiSize = 0;
-    }
-    uint32_t cap = self->uiSize;
-    self->uiFree = cap;
-    self->uiLastFree = cap;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_NavMesh
+template void BSTDefaultScatterTable<unsigned short, unsigned short>::TableBase::KillTable(void (&)(const unsigned short&, const unsigned short&), bool);
 
 // @f4 0x1407447f0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_ushort_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_unsigned_short_unsigned_short {
-    uint16_t Key;
-    uint16_t Value;
-    BSTScatterTableEntry_unsigned_short_unsigned_short* pNext;
-
-    void Set(const uint16_t& newKey, const uint16_t& newValue, BSTScatterTableEntry_unsigned_short_unsigned_short* nextEntry) {
-        Key = newKey;
-        Value = newValue;
-        pNext = nextEntry;
-    }
-};
-
-struct ScatterTable;
-extern BSTScatterTableEntry_unsigned_short_unsigned_short* BSTScatterTableKernel_GetNewEntry_ushort_BSTScatterTableHeapAllocator(ScatterTable* table, BSTScatterTableEntry_unsigned_short_unsigned_short* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint16_t key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry_unsigned_short_unsigned_short* sentinel;
-
-    // src: reasoned name (insert key-value entry into scatter table without growing)
-    bool InsertEntry(BSTScatterTableEntry_unsigned_short_unsigned_short* entries, uint32_t hash, const uint16_t* key, const uint16_t* value);
-};
-
-bool ScatterTable::InsertEntry(BSTScatterTableEntry_unsigned_short_unsigned_short* entries, uint32_t auiHashValue, const uint16_t* aKey, const uint16_t* aValue) {
-    bool result = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_short_unsigned_short* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            phead->Set(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            BSTScatterTableEntry_unsigned_short_unsigned_short* cur = phead;
-            do {
-                if (cur->Key == *aKey) {
-                    cur->Value = *aValue;
-                    result = true;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != sentinel);
-
-            if (!result) {
-                BSTScatterTableEntry_unsigned_short_unsigned_short* freeEntry = BSTScatterTableKernel_GetNewEntry_ushort_BSTScatterTableHeapAllocator(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_short_unsigned_short* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        freeEntry->Set(*aKey, *aValue, phead->pNext);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_unsigned_short_unsigned_short), phead, sizeof(BSTScatterTableEntry_unsigned_short_unsigned_short));
-                        pcoll->pNext = freeEntry;
-                        phead->Set(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_ushort_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<unsigned short, unsigned short>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned short, unsigned short>::TableEntry*, unsigned int, const unsigned short&, const unsigned short&, BSTDefaultScatterTable<unsigned short, unsigned short>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140744980  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_ushort_NiPointer_BSNavmeshObstacleData_NoOpPreviousValueFunctor {
-struct BSNavmeshObstacleData {
-    virtual ~BSNavmeshObstacleData();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;
-};
-
-struct NiPointer_BSNavmeshObstacleData {
-    BSNavmeshObstacleData* m_pObject;
-
-    __forceinline NiPointer_BSNavmeshObstacleData& operator=(const NiPointer_BSNavmeshObstacleData& other) {
-        BSNavmeshObstacleData* old = m_pObject;
-        BSNavmeshObstacleData* p = other.m_pObject;
-        if (old != p) {
-            if (p) { _InterlockedIncrement(&p->m_uiRefCount); }
-            m_pObject = p;
-            if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0) {
-                old->DeleteThis();
-            }
-        }
-        return *this;
-    }
-
-    NiPointer_BSNavmeshObstacleData(const NiPointer_BSNavmeshObstacleData& other) : m_pObject(other.m_pObject) {
-        BSNavmeshObstacleData* p = other.m_pObject;
-        if (p) { _InterlockedIncrement(&p->m_uiRefCount); }
-        m_pObject = p;
-    }
-};
-
-struct BSTScatterTableEntry {
-    uint16_t Key;
-    NiPointer_BSNavmeshObstacleData Value;
-    BSTScatterTableEntry* pNext;
-    BSTScatterTableEntry(const uint16_t& newKey, const NiPointer_BSNavmeshObstacleData& newValue, BSTScatterTableEntry* nextEntry)
-        : Key(newKey), Value(newValue), pNext(nextEntry) {}
-};
-
-struct ScatterTable;
-extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_ushort_BSNavmeshObstacleData(ScatterTable* table, BSTScatterTableEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry* sentinel;
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint16_t* key, const NiPointer_BSNavmeshObstacleData* value);
-};
-
-// src: PC_PDB_2019 0x140744980
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint16_t* aKey, const NiPointer_BSNavmeshObstacleData* aValue) {
-    bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            BSTScatterTableEntry* cur = phead;
-            do {
-                if (cur->Key == *aKey) {
-                    cur->Value = *aValue;
-                    result = true;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != sentinel);
-            if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ushort_BSNavmeshObstacleData(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
-                        pcoll->pNext = freeEntry;
-                        new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_ushort_NiPointer_BSNavmeshObstacleData_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableEntry*, unsigned int, const unsigned short&, const NiPointer<BSNavmeshObstacleData>&, BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140744b50  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BSTArray_ushort_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry
-{
-    uint32_t Key;
-    uintptr_t Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry* pTerminator;
-};
-
-extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSTArray_ushort(BSTScatterTableKernel* table, BSTScatterTableEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline void Fill(BSTScatterTableEntry* entry, BSTScatterTableEntry* next, const uint32_t* key, const uintptr_t* value)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableEntry* start, const uint32_t* key)
-{
-    BSTScatterTableEntry* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSTArray_ushort_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Fill(phead, table->pTerminator, aKey, aValue);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSTArray_ushort(table, entries);
-                if (pentry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Fill(pentry, phead->pNext, aKey, aValue);
-                        phead->pNext = pentry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        pcoll->pNext = pentry;
-                        Fill(phead, table->pTerminator, aKey, aValue);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTArray_ushort_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableEntry*, unsigned int, const unsigned int&, BSTArray<unsigned short, BSTArrayHeapAllocator>* const&, BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140744cc0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_ushort_BSTScatterTableKernel {
-extern "C" void BSCRC32_GenerateCRC_2(void* out, uint32_t value, uint32_t zero);
-extern "C" bool BSTScatterTableKernel_SetAt_ushort_NoOpPreviousValueFunctor(void* self, void* a, uint32_t b, void* c, void* d, void* e);
-extern "C" void BSTScatterTableBase_Rehash_ushort_BSTScatterTableHeapAllocator(void* self);
-
-extern "C" void BSTScatterTableBase_SetAtImpl_ushort_BSTScatterTableKernel(layout::BSTScatterTableBase_unsigned_short_unsigned_short* self, void* aKey, void* aValue, void* arPreviousValue)
-{
-    uint32_t local;
-    BSCRC32_GenerateCRC_2(&local, *reinterpret_cast<uint16_t*>(aKey), 0);
-    uint32_t r14d = local;
-    while (!BSTScatterTableKernel_SetAt_ushort_NoOpPreviousValueFunctor(self, self->pTable, r14d, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_ushort_BSTScatterTableHeapAllocator(self);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_ushort_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<unsigned short, unsigned short>::TableBase::SetAtImpl(const unsigned short&, const unsigned short&, BSTDefaultScatterTable<unsigned short, unsigned short>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140744d50  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_ushort_NiPointer_BSNavmeshObstacleData_BSTScatterTableKernel {
-struct TableValue;
-struct InsertPolicy;
-
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-
-struct ScatterTable
-{
-    uint32_t used;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextFree;
-    ScatterEntry* end;
-    void* allocator;
-    ScatterEntry* buckets;
-
-    bool BSTScatterTableKernel_SetAt_ushort_NiPointer_BSNavmeshObstacleData_NoOpPreviousValueFunctor(ScatterEntry* storage, uint32_t hash, const uint16_t& key,
-                       const InsertPolicy& policy, TableValue* const& value);
-    void BSTScatterTableBase_Rehash_ushort_BSNavmeshObstacleData();
-    bool BSTScatterTableBase_SetAtImpl_ushort_NiPointer_BSNavmeshObstacleData_BSTScatterTableKernel(const uint16_t& key, const InsertPolicy& policy, TableValue* const& value);
-};
-
-bool ScatterTable::BSTScatterTableBase_SetAtImpl_ushort_NiPointer_BSNavmeshObstacleData_BSTScatterTableKernel(const uint16_t& aKey, const InsertPolicy& aValue, TableValue* const& arPreviousValue)
-{
-    uint32_t hashResult;
-    BSCRC32_GenerateCRC_2(&hashResult, aKey, 0);
-    const uint32_t hash = hashResult;
-
-    bool bresult = BSTScatterTableKernel_SetAt_ushort_NiPointer_BSNavmeshObstacleData_NoOpPreviousValueFunctor(buckets, hash, aKey, aValue, arPreviousValue);
-    while (!bresult)
-    {
-        BSTScatterTableBase_Rehash_ushort_BSNavmeshObstacleData();
-        bresult = BSTScatterTableKernel_SetAt_ushort_NiPointer_BSNavmeshObstacleData_NoOpPreviousValueFunctor(buckets, hash, aKey, aValue, arPreviousValue);
-    }
-    return bresult;
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_ushort_NiPointer_BSNavmeshObstacleData_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableBase::SetAtImpl(const unsigned short&, const NiPointer<BSNavmeshObstacleData>&, BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140744de0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTArray_ushort_BSTScatterTableKernel {
-struct Key {
-    uint32_t value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BSTArray_ushort_NoOpPreviousValueFunctor(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BSTArray_ushort(BSTScatterTableBase* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_BSTArray_ushort_BSTScatterTableKernel(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BSTArray_ushort_NoOpPreviousValueFunctor(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_BSTArray_ushort(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTArray_ushort_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableBase::SetAtImpl(const unsigned int&, BSTArray<unsigned short, BSTArrayHeapAllocator>* const&, BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140744e80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_ctor_NavMesh {
@@ -4626,7 +4205,7 @@ OwnedRef** NiPointer_BSNavmeshObstacleData_operator_assign(OwnedRef** destinatio
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -4643,7 +4222,7 @@ OwnedRef** NiPointer_BSNavmeshObstacleUndoData_operator_assign(OwnedRef** destin
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5291,30 +4870,11 @@ uint32_t BSNavmeshWaypointArray::Add(const BSNavmeshWaypoint& aValue)
 
 // @f4 0x1407463d0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Add {
-// BSNavmesh::DisabledLink
 struct DisabledLink {
-    uint32_t value0;
-    uint32_t EdgeIndex;
-    uint32_t AdjEdgeIndex;
+    uint32_t f[3];   // size 0xc
 };
-
-// BSTArray<BSNavmesh::DisabledLink, BSTArrayHeapAllocator>
-struct BSNavmesh_DisabledLinkArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const DisabledLink& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSNavmesh_DisabledLinkArray::Add(const DisabledLink& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(DisabledLink));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<DisabledLink*>(data)[iindex]) DisabledLink(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Add::DisabledLink, BSTArrayHeapAllocator>::Add(const ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Add::DisabledLink&);
 
 // @f4 0x140746450  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_Add {
@@ -5362,26 +4922,11 @@ uint32_t BSNavmeshObstacleUndoDataNiPtrArray::Add(const NiPointer<BSNavmeshObsta
 
 // @f4 0x140746540  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_Add {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
+struct BSNavmeshCoverEdge {
+    uint64_t f[1];   // size 0x8
 };
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_Add(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_Add::BSNavmeshCoverEdge, BSTArrayHeapAllocator>::Add(const ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_Add::BSNavmeshCoverEdge&);
 
 // @f4 0x1407465a0  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_NavMesh_BSTSmartPointerIntrusiveRefCount {
@@ -5451,147 +4996,67 @@ uint32_t UshortArray::AddUninitialized()
 
 // @f4 0x140746660  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_AddUninitialized {
-struct BSNavmeshClosedDoorInfo;  // BSNavmeshClosedDoorInfo
-
-// BSTArray<BSNavmeshClosedDoorInfo, BSTArrayHeapAllocator>
-struct BSNavmeshClosedDoorInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshClosedDoorInfo {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSNavmeshClosedDoorInfoArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSNavmeshClosedDoorInfo) */);
-}
 }   // namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_AddUninitialized::BSNavmeshClosedDoorInfo, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407466a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_AddUninitialized {
-struct BSNavmeshEdgeExtraInfo;  // BSNavmeshEdgeExtraInfo
-
-// BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>
-struct BSNavmeshEdgeExtraInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshEdgeExtraInfo {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSNavmeshEdgeExtraInfoArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(BSNavmeshEdgeExtraInfo) */);
-}
 }   // namespace ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_AddUninitialized::BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407466e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_AddUninitialized {
-struct BSNavmeshTriangle;  // BSNavmeshTriangle
-
-// BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator>
-struct BSNavmeshTriangleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshTriangle {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSNavmeshTriangleArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BSNavmeshTriangle) */);
-}
 }   // namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_AddUninitialized::BSNavmeshTriangle, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140746720  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSNavmeshTriangleDoorPortal {
-struct BSNavmeshTriangleDoorPortal;  // BSNavmeshTriangleDoorPortal
-
-// BSTArray<BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator>
-struct BSNavmeshTriangleDoorPortalArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshTriangleDoorPortal {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSNavmeshTriangleDoorPortalArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSNavmeshTriangleDoorPortal) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BSNavmeshTriangleDoorPortal
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSNavmeshTriangleDoorPortal::BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140746760  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_AddUninitialized {
-struct BSNavmeshVertex;  // BSNavmeshVertex
-
-// BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator>
-struct BSNavmeshVertexArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshVertex {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSNavmeshVertexArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(BSNavmeshVertex) */);
-}
 }   // namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_AddUninitialized::BSNavmeshVertex, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407467a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_AddUninitialized {
-struct BSNavmeshWaypoint;  // BSNavmeshWaypoint
-
-// BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator>
-struct BSNavmeshWaypointArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshWaypoint {
+    uint32_t f[5];   // size 0x14
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSNavmeshWaypointArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 20  /* sizeof(BSNavmeshWaypoint) */);
-}
 }   // namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_AddUninitialized::BSNavmeshWaypoint, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407467e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_AddUninitialized {
-struct BSNavmesh_DisabledLink;  // BSNavmesh::DisabledLink
-
-// BSTArray<BSNavmesh::DisabledLink, BSTArrayHeapAllocator>
-struct BSNavmesh_DisabledLinkArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct DisabledLink {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSNavmesh_DisabledLinkArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(BSNavmesh::DisabledLink) */);
-}
 }   // namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_AddUninitialized::DisabledLink, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140746820  bscore/BSTArray.inl:731
 namespace ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_AddUninitialized {
-struct NavMeshWarningData;  // NavMeshWarningData
-
-// BSTArray<NavMeshWarningData, BSTArrayHeapAllocator>
-struct NavMeshWarningDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct NavMeshWarningData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NavMeshWarningDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(NavMeshWarningData) */);
-}
 }   // namespace ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_AddUninitialized::NavMeshWarningData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140746860  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSNavmeshObstacleUndoData {
@@ -5613,82 +5078,26 @@ uint32_t NiPointerBSNavmeshObstacleUndoDataArray::AddUninitialized()
 
 // @f4 0x1407468a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_AddUninitialized {
-struct BSNavmeshCoverEdge;  // BSNavmeshCoverEdge
-
-// BSTArray<BSNavmeshCoverEdge, BSTArrayHeapAllocator>
-struct BSNavmeshCoverEdgeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshCoverEdge {
+    uint64_t f[1];   // size 0x8
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSNavmeshCoverEdgeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSNavmeshCoverEdge) */);
-}
 }   // namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_AddUninitialized::BSNavmeshCoverEdge, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407468e0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_ushort_BSTScatterTableDefaultKVStorage {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_ushort_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ushort_BSTScatterTableDefaultKVStorage
+template BSTScatterTableEntry<unsigned short, unsigned short, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140746930  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_ushort_BSNavmeshObstacleData {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_ushort_BSNavmeshObstacleData(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ushort_BSNavmeshObstacleData
+template BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140746980  bscore/BSTScatterTable.h:1665
 class MemoryManager;
 class ArrayAllocator;
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BSTArray_ushort(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
+template BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1407469d0  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Begin {
@@ -5783,45 +5192,19 @@ void ArrayReferenceStorage::ReleaseEntries(bool abFreeMemory) {
 
 // @f4 0x140746bb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_Clear {
-struct BSNavmeshEdgeExtraInfo;  // BSNavmeshEdgeExtraInfo
-
-// BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>
-struct BSNavmeshEdgeExtraInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshEdgeExtraInfo {
+    uint32_t f[3];   // size 0xc
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSNavmeshEdgeExtraInfoArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_Clear::BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140746be0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_Clear {
-struct BSNavmeshTriangle;  // BSNavmeshTriangle
-
-// BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator>
-struct BSNavmeshTriangleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshTriangle {
+    uint64_t f[3];   // size 0x18
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSNavmeshTriangleArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_Clear::BSNavmeshTriangle, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140746c10  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_Clear {
@@ -5907,66 +5290,27 @@ void BSTArray<BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator>::Clear(bool ab
 
 // @f4 0x140746c90  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_Clear {
-struct BSNavmeshVertex;  // BSNavmeshVertex
-
-// BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator>
-struct BSNavmeshVertexArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshVertex {
+    uint32_t f[3];   // size 0xc
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSNavmeshVertexArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_Clear::BSNavmeshVertex, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140746cc0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_Clear {
-struct BSNavmeshWaypoint;  // BSNavmeshWaypoint
-
-// BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator>
-struct BSNavmeshWaypointArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshWaypoint {
+    uint32_t f[5];   // size 0x14
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSNavmeshWaypointArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_Clear::BSNavmeshWaypoint, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140746cf0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Clear {
-struct BSNavmesh_DisabledLink;  // BSNavmesh::DisabledLink
-
-// BSTArray<BSNavmesh::DisabledLink, BSTArrayHeapAllocator>
-struct BSNavmesh_DisabledLinkArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct DisabledLink {
+    uint32_t f[3];   // size 0xc
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSNavmesh_DisabledLinkArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Clear::DisabledLink, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140746d20  bscore/BSTArray.inl:1188
 struct Elem8 {
@@ -6009,24 +5353,11 @@ void ScrapArr::BSTArray_NiPointer_BSNavmeshObstacleUndoData_BSTArrayHeapAllocato
 
 // @f4 0x140746da0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_Clear {
-struct BSNavmeshCoverEdge;  // BSNavmeshCoverEdge
-
-// BSTArray<BSNavmeshCoverEdge, BSTArrayHeapAllocator>
-struct BSNavmeshCoverEdgeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshCoverEdge {
+    uint64_t f[1];   // size 0x8
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSNavmeshCoverEdgeArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_Clear::BSNavmeshCoverEdge, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140746e70  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSNavmeshClosedDoorInfo {
@@ -6195,69 +5526,13 @@ void BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_ConstructDefaultItems()
 }
 
 // @f4 0x140746fc0  bscore/BSTScatterTable.h:209
-struct BSTScatterTableKernel_ConstructEntry_ushort_BSTScatterTableHeapAllocator_Target
-{
-    uint16_t Key;
-    uint16_t Value;
-    uint64_t pNext;
-};
-
-extern "C" void BSTScatterTableKernel_ConstructEntry_ushort_BSTScatterTableHeapAllocator(BSTScatterTableKernel_ConstructEntry_ushort_BSTScatterTableHeapAllocator_Target* apEntry, uint64_t apNext, uint16_t* aKey, uint16_t* aValue)
-{
-    if (apEntry != nullptr)
-    {
-        uint16_t r8_val = *aKey;
-        apEntry->Key = r8_val;
-        uint16_t r9_val = *aValue;
-        apEntry->pNext = apNext;
-        apEntry->Value = r9_val;
-    }
-}
+template void BSTDefaultScatterTable<unsigned short, unsigned short>::TableKernel::ConstructEntry(BSTDefaultScatterTable<unsigned short, unsigned short>::TableEntry*, BSTDefaultScatterTable<unsigned short, unsigned short>::TableEntry*, const unsigned short&, const unsigned short&);
 
 // @f4 0x140746fe0  bscore/BSTScatterTable.h:209
-namespace ns_BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleData {
-struct BSNavmeshObstacleData
-{
-    uint8_t unknown000[8];
-    long m_uiRefCount;
-};
-
-struct BSTScatterTableEntry
-{
-    uint16_t Key;
-    uint8_t unknown002[6];
-    BSNavmeshObstacleData* Value;
-    void* pNext;
-};
-
-void BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleData(BSTScatterTableEntry* apEntry, void* apNext, const uint16_t* aKey, BSNavmeshObstacleData* const* aValue)
-{
-    if (apEntry != nullptr)
-    {
-        apEntry->Key = *aKey;
-        apEntry->Value = *aValue;
-        BSNavmeshObstacleData* current = *aValue;
-        if (current != nullptr)
-            _InterlockedIncrement(&current->m_uiRefCount);
-        apEntry->Value = current;
-        apEntry->pNext = apNext;
-    }
-}
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSNavmeshObstacleData
+template void BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableKernel::ConstructEntry(BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableEntry*, BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableEntry*, const unsigned short&, const NiPointer<BSNavmeshObstacleData>&);
 
 // @f4 0x140747010  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_BSTArray_ushort(void* apEntry, void* apNext, void* aKey, void* aValue)
-{
-    if (apEntry != nullptr)
-    {
-        int value = *(int*)aKey;
-        *(int*)apEntry = value;
-
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
-        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
-    }
-}
+template void BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableKernel::ConstructEntry(BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableEntry*, BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableEntry*, const unsigned int&, BSTArray<unsigned short, BSTArrayHeapAllocator>* const&);
 
 // @f4 0x140747030  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_NavMesh_76_Create {
@@ -6296,61 +5571,13 @@ uint64_t * ConcreteFormFactory_NavMesh_76_Create(void)
 }   // namespace ns_ConcreteFormFactory_NavMesh_76_Create
 
 // @f4 0x1407470d0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_ushort_BSTScatterTableDefaultKVStorage {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_ushort_BSTScatterTableDefaultKVStorage(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ushort_BSTScatterTableDefaultKVStorage
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, unsigned short, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned short, unsigned short, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140747110  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_ushort_BSNavmeshObstacleData {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_ushort_BSNavmeshObstacleData(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ushort_BSNavmeshObstacleData
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140747150  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTArray_ushort {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BSTArray_ushort(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTArray_ushort
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1407471b0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_DestructItems {
@@ -6512,115 +5739,13 @@ extern "C" bool NavMeshInfo_GetNavMesh(const NavMeshInfo* self, layout::BSTSmart
 }   // namespace ns_NavMeshInfo_GetNavMesh
 
 // @f4 0x140747520  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_ushort_BSTScatterTableHeapAllocator {
-struct BSTScatterTableEntry_unsigned_short_unsigned_short
-{
-    uint64_t value;     // 00
-    BSTScatterTableEntry_unsigned_short_unsigned_short* pNext;    // 08
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unk00;       // 00
-    uint32_t uiSize;    // 04
-    uint32_t uiFree;   // 08
-    uint32_t uiLastFree;  // 0C
-};
-
-// Finds an unused entry in the table's storage, scanning down from the last free slot.
-BSTScatterTableEntry_unsigned_short_unsigned_short* BSTScatterTableKernel_GetNewEntry_ushort_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_short_unsigned_short* apTable)
-{
-    BSTScatterTableEntry_unsigned_short_unsigned_short* presult = 0;
-    if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            BSTScatterTableEntry_unsigned_short_unsigned_short* pentry = &apTable[table->uiLastFree];
-            if (pentry->pNext == 0) {
-                presult = pentry;
-            }
-        } while (presult == 0);
-        --table->uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_ushort_BSTScatterTableHeapAllocator
+template BSTDefaultScatterTable<unsigned short, unsigned short>::TableEntry* BSTDefaultScatterTable<unsigned short, unsigned short>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned short, unsigned short>::TableEntry*);
 
 // @f4 0x140747570  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_ushort_BSNavmeshObstacleData {
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct BSTScatterTableEntry {
-    uint64_t key;          // 00
-    uint64_t Value;        // 08
-    BSTScatterTableEntry* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct BSTScatterTableKernel {
-    uint32_t pad00;            // 00
-    uint32_t uiSize;         // 04  power of two
-    uint32_t uiFree;        // 08
-    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
-    BSTScatterTableEntry* pTerminator;  // 10  end-of-chain marker
-};
-
-// src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_ushort_BSNavmeshObstacleData(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = NULL;
-    const uint32_t freeCount = table->uiFree;
-    if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
-            if (!pentry->pNext) {
-                presult = pentry;
-            }
-        } while (!presult);
-        table->uiFree = freeCount - 1;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_ushort_BSNavmeshObstacleData
+template BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableEntry* BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableEntry*);
 
 // @f4 0x1407475d0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSTArray_ushort {
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct BSTScatterTableEntry {
-    uint64_t key;          // 00
-    uint64_t Value;        // 08
-    BSTScatterTableEntry* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct BSTScatterTableKernel {
-    uint32_t pad00;            // 00
-    uint32_t uiSize;         // 04  power of two
-    uint32_t uiFree;        // 08
-    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
-    BSTScatterTableEntry* pTerminator;  // 10  end-of-chain marker
-};
-
-// src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSTArray_ushort(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = NULL;
-    const uint32_t freeCount = table->uiFree;
-    if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
-            if (!pentry->pNext) {
-                presult = pentry;
-            }
-        } while (!presult);
-        table->uiFree = freeCount - 1;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTArray_ushort
+template BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableEntry* BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableEntry*);
 
 // @f4 0x140747880  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_MoveItems {
@@ -6640,59 +5765,30 @@ void UshortArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t 
 
 // @f4 0x1407478b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_MoveItems {
-struct BSNavmeshEdgeExtraInfo;  // BSNavmeshEdgeExtraInfo
-
-// BSTArray<BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>
-struct BSNavmeshEdgeExtraInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshEdgeExtraInfo {
+    uint32_t f[3];   // size 0xc
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSNavmeshEdgeExtraInfoArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 12  /* sizeof(BSNavmeshEdgeExtraInfo) */);
-}
 }   // namespace ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_MoveItems::BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1407478e0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_MoveItems {
-struct BSNavmeshTriangle;  // BSNavmeshTriangle
-
-// BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator>
-struct BSNavmeshTriangleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshTriangle {
+    uint64_t f[3];   // size 0x18
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSNavmeshTriangleArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 24  /* sizeof(BSNavmeshTriangle) */);
-}
 }   // namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_MoveItems::BSNavmeshTriangle, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140747910  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_MoveItems {
-struct BSNavmeshTriangleDoorPortal;  // BSNavmeshTriangleDoorPortal
-
-// BSTArray<BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator>
-struct BSNavmeshTriangleDoorPortalArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshTriangleDoorPortal {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSNavmeshTriangleDoorPortalArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BSNavmeshTriangleDoorPortal) */);
-}
 }   // namespace ns_BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_MoveItems::BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140747940  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ushort_BSTScatterTableHeapAllocator {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_ushort_BSTScatterTableHeapAllocator()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ushort_BSTScatterTableHeapAllocator
+template void BSTDefaultScatterTable<unsigned short, unsigned short>::TableKernel::NoOpFunctor(const unsigned short&, const unsigned short&);
 
 // @f4 0x140747950  bscore/BSTObjectArena.h:66
 void* BSTObjectArena_PageEnd_NavMesh(void* apPage)
@@ -6931,44 +6027,22 @@ void* BSTSingletonExplicit_BSNavmeshInfoMap_QInstance()
 }   // namespace ns_BSTSingletonExplicit_BSNavmeshInfoMap_QInstance
 
 // @f4 0x140747a80  bscore/BSTScatterTable.h:1615
-// Returns the object pointer it is given.
-void* BSTScatterTableDefaultKVStorage_unsigned_short_unsigned_short_QKey(void* object) {
-    return object;
-}
+template const unsigned short& BSTScatterTableDefaultKVStorage<unsigned short, unsigned short>::QKey() const;
 
 // @f4 0x140747a90  bscore/BSTScatterTable.h:1615
-// Returns the object pointer it is given.
-void* BSTScatterTableDefaultKVStorage_QKey_BSNavmeshObstacleData(void* object) {
-    return object;
-}
+template const unsigned short& BSTScatterTableDefaultKVStorage<unsigned short, NiPointer<BSNavmeshObstacleData>>::QKey() const;
 
 // @f4 0x140747aa0  bscore/BSTScatterTable.h:1615
-// Returns the object it is given unchanged.
-void* BSTScatterTableDefaultKVStorage_QKey_BSTArray_ushort(void* self)
-{
-    return self;
-}
+template const unsigned int& BSTScatterTableDefaultKVStorage<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::QKey() const;
 
 // @f4 0x140747ab0  bscore/BSTScatterTable.h:77
-// Returns the object pointer it is given.
-void* BSTScatterTableEntry_QKey_ushort_BSTScatterTableDefaultKVStorage(void* object)
-{
-    return object;
-}
+template const unsigned short& BSTScatterTableEntry<unsigned short, unsigned short, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140747ac0  bscore/BSTScatterTable.h:77
-// Returns the object it is given unchanged.
-void* BSTScatterTableEntry_QKey_BSNavmeshObstacleData(void* self)
-{
-    return self;
-}
+template const unsigned short& BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140747ad0  bscore/BSTScatterTable.h:77
-// Returns the object pointer it is given.
-void* BSTScatterTableEntry_QKey_BSTArray_ushort(void* object)
-{
-    return object;
-}
+template const unsigned int& BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140747ae0  bscore/BSTObjectArena.h:154
 // An object with a 32-bit field at 0x38; the words below it are not read here.
@@ -6991,81 +6065,22 @@ uint32_t BSTObjectArena_QSize_NavMesh(Word38Holder* target)
 }
 
 // @f4 0x140747af0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_short_unsigned_short_QValue {
-struct UnkObject {
-    uint16_t Key;
-    uint16_t Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_unsigned_short_unsigned_short_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_short_unsigned_short_QValue
+template const unsigned short& BSTScatterTableDefaultKVStorage<unsigned short, unsigned short>::QValue() const;
 
 // @f4 0x140747b00  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSNavmeshObstacleData {
-// An object whose second word is handed out by address.
-struct BSTScatterTableDefaultKVStorage
-{
-    uint64_t unk00; // 000
-    uint64_t Value; // 008
-};
-
-// Returns the address of the object's field at 0x08.
-uint64_t* BSTScatterTableDefaultKVStorage_QValue_BSNavmeshObstacleData(BSTScatterTableDefaultKVStorage* object)
-{
-    return &object->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSNavmeshObstacleData
+template const NiPointer<BSNavmeshObstacleData>& BSTScatterTableDefaultKVStorage<unsigned short, NiPointer<BSNavmeshObstacleData>>::QValue() const;
 
 // @f4 0x140747b10  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSTArray_ushort {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_BSTArray_ushort(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSTArray_ushort
+template BSTArray<unsigned short, BSTArrayHeapAllocator>* const& BSTScatterTableDefaultKVStorage<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::QValue() const;
 
 // @f4 0x140747b20  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_ushort_BSTScatterTableDefaultKVStorage {
-struct UnkObject {
-    uint16_t Key;
-    uint16_t Value;
-};
-
-void* BSTScatterTableEntry_QValue_ushort_BSTScatterTableDefaultKVStorage(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_ushort_BSTScatterTableDefaultKVStorage
+template const unsigned short& BSTScatterTableEntry<unsigned short, unsigned short, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140747b30  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BSNavmeshObstacleData {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_BSNavmeshObstacleData(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BSNavmeshObstacleData
+template const NiPointer<BSNavmeshObstacleData>& BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140747b40  bscore/BSTScatterTable.h:78
-// An object whose word at 0x08 is handed out by address.
-struct Word08Target
-{
-    uint64_t unk00; // 000
-    uint64_t Value; // 008
-};
-
-uint64_t* BSTScatterTableEntry_QValue_BSTArray_ushort(Word08Target* object)
-{
-    return &object->Value;
-}
+template BSTArray<unsigned short, BSTArrayHeapAllocator>* const& BSTScatterTableEntry<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140747b50  bscore/bstsingleton.h:306
 // src: reasoned name
@@ -7078,327 +6093,22 @@ void* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr()
 }
 
 // @f4 0x140747b60  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_ushort_BSTScatterTableHeapAllocator {
-// Hash table grow: doubles the slot count (8 when empty), makes a new slot
-// array, marks every slot empty, then re-inserts each used old slot and frees
-// the old array.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
-
-struct BSTScatterTableEntry_unsigned_short_unsigned_short
-{
-    unsigned short Key;
-    unsigned short pad02;
-    unsigned int pad04;
-    BSTScatterTableEntry_unsigned_short_unsigned_short* pNext;
-};
-
-struct Table_BSTScatterTableBase_Rehash_ushort_BSTScatterTableHeapAllocator
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeIndex;
-    void* pad10;
-    void* sentinel;
-    BSTScatterTableEntry_unsigned_short_unsigned_short* entries;
-};
-
-void BSTScatterTableKernel_SetAt_ushort_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_ushort_BSTScatterTableHeapAllocator* table, BSTScatterTableEntry_unsigned_short_unsigned_short* entries, unsigned int hash, BSTScatterTableEntry_unsigned_short_unsigned_short* source);
-
-void BSTScatterTableBase_Rehash_ushort_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_ushort_BSTScatterTableHeapAllocator* table)
-{
-    unsigned int uioldsize = table->capacity;
-    BSTScatterTableEntry_unsigned_short_unsigned_short* poldTable = table->entries;
-    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_unsigned_short_unsigned_short* entries = (BSTScatterTableEntry_unsigned_short_unsigned_short*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_short_unsigned_short), 0, false);
-    table->capacity = uinewsize;
-    table->freeCount = uinewsize;
-    table->entries = entries;
-    table->freeIndex = uinewsize;
-
-    if (entries)
-    {
-        for (unsigned int n = uinewsize; n; --n)
-        {
-            entries->pNext = 0;
-            ++entries;
-        }
-    }
-
-    if (poldTable)
-    {
-        BSTScatterTableEntry_unsigned_short_unsigned_short* pentry = poldTable;
-        while (uioldsize)
-        {
-            --uioldsize;
-            if (pentry->pNext)
-            {
-                unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->Key, 0);
-                BSTScatterTableKernel_SetAt_ushort_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_ushort_BSTScatterTableHeapAllocator
+template void BSTDefaultScatterTable<unsigned short, unsigned short>::TableBase::Rehash();
 
 // @f4 0x140747c70  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_ushort_BSNavmeshObstacleData {
-// src: modding community
-struct MemoryManager;
-// src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-// src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-// src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-// src: reasoned
-extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint16_t key, uint32_t seed);
-
-// src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
-
-
-// src: modding community
-struct BSTScatterTable;
-// src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_ushort_NiPointer_BSNavmeshObstacleData_BSTScatterTableHeapAllocator(
-    BSTScatterTable* table,
-    ScatterEntry* entries,
-    uint32_t hash,
-    ScatterEntry* sourceEntry);
-
-// BSTScatterTable  // src: modding community
-struct BSTScatterTable {
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    const ScatterEntry* sentinel;
-    uint64_t allocatorTag;
-    ScatterEntry* entries;
-
-    // BSTScatterTable<uint16_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_ushort_BSNavmeshObstacleData();
-};
-
-void BSTScatterTable::BSTScatterTableBase_Rehash_ushort_BSNavmeshObstacleData() {
-    uint32_t oldCapacity = capacity;
-    ScatterEntry* poldTable = entries;
-    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
-    capacity = uinewsize;
-    freeCount = uinewsize;
-    entries = newEntries;
-    lastFree = uinewsize;
-
-    if (newEntries) {
-        ScatterEntry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        ScatterEntry* pentry = poldTable;
-        uint32_t uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_ushort_NiPointer_BSNavmeshObstacleData_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_ushort_BSNavmeshObstacleData
+template void BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableBase::Rehash();
 
 // @f4 0x140747d80  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BSTArray_ushort {
-struct MemoryManager;
-extern "C" void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-extern "C" void  MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-extern "C" void  BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" uint32_t      MemoryManager_Instance_uiinitFence;
-
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
-
-
-struct BSTScatterTable;
-extern "C" void BSTScatterTableKernel_SetAt_BSTArray_ushort_BSTScatterTableHeapAllocator(
-    BSTScatterTable*   table,
-    ScatterTableEntry* entries,
-    uint32_t           hash,
-    ScatterTableEntry* sourceEntry);
-
-struct BSTScatterTable {
-    uint32_t                 tableFlags;
-    uint32_t                 capacity;
-    uint32_t                 freeCount;
-    uint32_t                 lastFree;
-    const ScatterTableEntry* sentinel;
-    uint64_t                 allocatorTag;
-    ScatterTableEntry*       entries;
-
-    // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_BSTArray_ushort();
-};
-
-void BSTScatterTable::BSTScatterTableBase_Rehash_BSTArray_ushort() {
-    uint32_t           oldCapacity = capacity;
-    ScatterTableEntry* poldTable  = entries;
-    uint32_t           uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterTableEntry* newEntries = static_cast<ScatterTableEntry*>(MemoryManager_Allocate(
-        MemoryManager::GetSingleton(),
-        static_cast<size_t>(uinewsize) * sizeof(ScatterTableEntry),
-        0,
-        false));
-    capacity  = uinewsize;
-    freeCount = uinewsize;
-    entries   = newEntries;
-    lastFree  = uinewsize;
-
-    if (newEntries) {
-        ScatterTableEntry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        ScatterTableEntry* pentry     = poldTable;
-        uint32_t           uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_BSTArray_ushort_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BSTArray_ushort
+template void BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableBase::Rehash();
 
 // @f4 0x140747ef0  bscore/bsthashmap.h:228
-namespace ns_BSTHashMapBase_RemoveAt_ushort {
-struct Table
-{
-    char pad00[0x20];
-    void* entries;                    // 0x20
-};
-
-struct Owner
-{
-    char pad00[8];
-    Table table;            // 0x08
-};
-
-struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor
-{
-    void* pValueStore;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFunctor(Table* table, void* entries, uint32_t hash, const uint16_t* key, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
-
-void* BSTHashMapBase_RemoveAt_ushort(Owner* self, const uint16_t* key, void* aValue)
-{
-    Table* table = &self->table;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
-    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor value;
-    value.pValueStore = aValue;
-    return BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFunctor(table, table->entries, hash, key, &value);
-}
-}   // namespace ns_BSTHashMapBase_RemoveAt_ushort
+template bool BSTHashMap<unsigned short, unsigned short>::MapBase::RemoveAt(const unsigned short&, unsigned short&);
 
 // @f4 0x140747f50  bscore/BSTScatterTable.h:681
-namespace ns_BSTScatterTableKernel_RemoveAt_ushort {
-struct Arg;
-
-// An 8-byte value passed by copy.  src: reasoned name
-struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
-    void* pValueStore;
-};
-
-void BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
-
-// Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_ushort(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
-{
-    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
-    functor.pValueStore = aValue;
-    BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_ushort
+template bool BSTDefaultScatterTable<unsigned short, unsigned short>::TableKernel::RemoveAt(BSTDefaultScatterTable<unsigned short, unsigned short>::TableEntry*, unsigned int, const unsigned short&, unsigned short&);
 
 // @f4 0x140747f80  bscore/BSTScatterTable.h:1150
-namespace ns_BSTScatterTableBase_RemoveAtImpl_ushort {
-extern "C" void BSCRC32_GenerateCRC_2(void* out, uint32_t value, uint32_t zero);
-extern "C" void BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFunctor(void* self, void* a, uint32_t b, void* c, void* d);
-
-extern "C" void BSTScatterTableBase_RemoveAtImpl_ushort(layout::BSTScatterTableBase_unsigned_short_unsigned_short* self, uint16_t* key, void* aValue)
-{
-    uint32_t local40;
-    void* local48;
-    BSCRC32_GenerateCRC_2(&local40, *key, 0);
-    uint32_t r8d = local40;
-    void* rdx = self->pTable;
-    local48 = aValue;
-    BSTScatterTableKernel_ConditionalRemoveAt_ushort_AlwaysMatchExtractValueFunctor(self, rdx, r8d, key, &local48);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_ushort
+template bool BSTDefaultScatterTable<unsigned short, unsigned short>::TableBase::RemoveAtImpl(const unsigned short&, unsigned short&);
 
 // @f4 0x140747fe0  bscore/BSTArray.inl:1146
 void BSTArray_unsigned_short_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t first, uint32_t count)
@@ -7574,137 +6284,59 @@ void Array::BSTArray_unsigned_short_BSTArrayHeapAllocator_SetAllocSize(uint32_t 
 
 // @f4 0x140748290  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct BSNavmeshClosedDoorInfo {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
 }   // namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_SetAllocSize::BSNavmeshClosedDoorInfo, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1407482d0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct BSNavmeshEdgeExtraInfo {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 12);
-}
 }   // namespace ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSNavmeshEdgeExtraInfo_BSTArrayHeapAllocator_SetAllocSize::BSNavmeshEdgeExtraInfo, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140748310  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_SetAllocSize {
-struct BSNavmeshTriangle;  // BSNavmeshTriangle
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator>
-struct BSNavmeshTriangleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshTriangle {
+    uint64_t f[3];   // size 0x18
 };
-
-// Grows or shrinks the block to room for newSize items.
-void BSNavmeshTriangleArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 24  /* sizeof(BSNavmeshTriangle) */);
-}
 }   // namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_SetAllocSize::BSNavmeshTriangle, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140748350  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct BSNavmeshTriangleDoorPortal {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
 }   // namespace ns_BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_SetAllocSize::BSNavmeshTriangleDoorPortal, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140748390  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct BSNavmeshVertex {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 12);
-}
 }   // namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_SetAllocSize::BSNavmeshVertex, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1407483d0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct BSNavmeshWaypoint {
+    uint32_t f[5];   // size 0x14
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 20);
-}
 }   // namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_SetAllocSize::BSNavmeshWaypoint, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140748410  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct DisabledLink {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 12);
-}
 }   // namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_SetAllocSize::DisabledLink, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140748450  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BSNavmeshObstacleUndoData {
@@ -7727,293 +6359,29 @@ void Array::BSTArray_SetAllocSize_BSNavmeshObstacleUndoData(uint32_t aiAllocSize
 
 // @f4 0x140748490  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct BSNavmeshCoverEdge {
+    uint64_t f[1];   // size 0x8
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
 }   // namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetAllocSize::BSNavmeshCoverEdge, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140748500  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_ushort_BSTScatterTableHeapAllocator {
-struct BSTScatterTableEntry_unsigned_short_unsigned_short
-{
-    uint16_t Key;
-    BSTScatterTableEntry_unsigned_short_unsigned_short* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_unsigned_short_unsigned_short* pTerminator;
-};
-
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline BSTScatterTableEntry_unsigned_short_unsigned_short* GetFreeEntry(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_short_unsigned_short* entries)
-{
-    BSTScatterTableEntry_unsigned_short_unsigned_short* result = 0;
-    if (table->uiFree) {
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & (table->uiSize - 1);
-            BSTScatterTableEntry_unsigned_short_unsigned_short* entry = &entries[table->uiLastFree];
-            if (!entry->pNext) {
-                result = entry;
-            }
-        } while (!result);
-        --table->uiFree;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_ushort_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_short_unsigned_short* entries, uint32_t auiHashValue, const BSTScatterTableEntry_unsigned_short_unsigned_short* apEntry)
-{
-    if (entries) {
-    BSTScatterTableEntry_unsigned_short_unsigned_short* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-    if (!phead->pNext) {
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->pNext = table->pTerminator;
-        --table->uiFree;
-        return true;
-    }
-    BSTScatterTableEntry_unsigned_short_unsigned_short* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-    BSTScatterTableEntry_unsigned_short_unsigned_short* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-    if (phead == pcoll) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->pNext = phead->pNext;
-        phead->pNext = freeEntry;
-    } else {
-        while (pcoll->pNext != phead) {
-            pcoll = pcoll->pNext;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->pNext = freeEntry;
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->pNext = table->pTerminator;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_ushort_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned short, unsigned short>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned short, unsigned short>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned short, unsigned short>::TableEntry*);
 
 // @f4 0x1407486a0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_ushort_NiPointer_BSNavmeshObstacleData_BSTScatterTableHeapAllocator {
-
-struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_ushort_BSNavmeshObstacleData(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint16_t key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
-
-    // src: reasoned name (insert pre-packed scatter table entry without growing)
-    bool InsertEntry(ScatterEntry* entries, uint32_t hash, const ScatterEntry* entry);
-};
-
-bool ScatterTable::InsertEntry(ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry) {
-    bool result = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-            phead->next = sentinel;
-            --freeCount;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_ushort_BSNavmeshObstacleData(this, entries);
-            uint32_t existingHash;
-            BSCRC32_GenerateCRC_2(&existingHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                phead->next = sentinel;
-            }
-        }
-        result = true;
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_ushort_NiPointer_BSNavmeshObstacleData_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableEntry*);
 
 // @f4 0x1407487f0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSTArray_ushort_BSTScatterTableHeapAllocator {
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSTArray_ushort(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSTArray_ushort_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSTArray_ushort(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTArray_ushort_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableEntry*);
 
 // @f4 0x140748940  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_ushort_BSTScatterTableHeapAllocator {
-// BSTScatterTableBase_SetAtImpl_ushort_BSTScatterTableHeapAllocator: inserts a key and its value into a scatter table keyed by 16-bit values, growing the table until the
-// insertion succeeds.
-
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // the engine's hash of a 32-bit key
-
-inline uint32_t HashKey(const uint16_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-class TableValue;  // the value type, passed through by reference only
-
-// A BSTScatterTable keyed by 16-bit values; a private stand-in until include/ has the type.
-class BSTScatterTableBase
-{
-public:
-    struct Entry;
-
-    // Inserts into a table with room; false when it has none. The last argument is a one-byte out flag.
-    bool BSTScatterTableKernel_SetAt_ushort_NoOpPreviousValueFunctor(Entry* table, uint32_t hash, const uint16_t& key, const TableValue& value, bool& flag);
-    void BSTScatterTableBase_Rehash_ushort_BSTScatterTableHeapAllocator();  // grows the table
-    void BSTScatterTableBase_SetAtImpl_ushort_BSTScatterTableHeapAllocator(const uint16_t& key, const TableValue& value);
-
-    unsigned char unknown000[0x20];
-    Entry* pTable;
-};
-
-void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_ushort_BSTScatterTableHeapAllocator(const uint16_t& aKey, const TableValue& aValue)
-{
-    uint32_t hash = HashKey(aKey);
-    bool functor;
-    while (!BSTScatterTableKernel_SetAt_ushort_NoOpPreviousValueFunctor(pTable, hash, aKey, aValue, functor))
-        BSTScatterTableBase_Rehash_ushort_BSTScatterTableHeapAllocator();
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_ushort_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned short, unsigned short>::TableBase::SetAtImpl(const unsigned short&, const unsigned short&);
 
 // @f4 0x1407489d0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_ushort_NiPointer_BSNavmeshObstacleData_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_2(unsigned int* a_hash, unsigned short a_key, unsigned int a_seed);
-
-struct BSTScatterTableBase
-{
-    void* m_flags;    // 0x00
-    void* m_next;    // 0x08
-    void* pTerminator;    // 0x10
-    void* unk18;    // 0x18
-    void* pTable;  // 0x20
-
-    bool BSTScatterTableKernel_SetAt_ushort_NiPointer_BSNavmeshObstacleData_NoOpPreviousValueFunctor(void* a_entries, unsigned int a_hash, const unsigned short* a_key, void* a_value, bool* a_existed);
-    void BSTScatterTableBase_Rehash_ushort_BSNavmeshObstacleData();
-
-    static unsigned int HashKey(unsigned short a_key)
-    {
-        unsigned int crc;
-        BSCRC32_GenerateCRC_2(&crc, a_key, 0);
-        return crc;
-    }
-
-    void BSTScatterTableBase_SetAtImpl_ushort_NiPointer_BSNavmeshObstacleData_BSTScatterTableHeapAllocator(const unsigned short* a_key, void* a_value);
-};
-
-void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_ushort_NiPointer_BSNavmeshObstacleData_BSTScatterTableHeapAllocator(const unsigned short* aKey, void* aValue)
-{
-    const unsigned int hash = HashKey(*aKey);
-    bool functor;
-    while (!BSTScatterTableKernel_SetAt_ushort_NiPointer_BSNavmeshObstacleData_NoOpPreviousValueFunctor(pTable, hash, aKey, aValue, &functor)) {
-        BSTScatterTableBase_Rehash_ushort_BSNavmeshObstacleData();
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_ushort_NiPointer_BSNavmeshObstacleData_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned short, NiPointer<BSNavmeshObstacleData>>::TableBase::SetAtImpl(const unsigned short&, const NiPointer<BSNavmeshObstacleData>&);
 
 // @f4 0x140748a60  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTArray_ushort_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSTArray_ushort_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BSTArray_ushort(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_uint_BSTArray_ushort_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSTArray_ushort_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_BSTArray_ushort(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTArray_ushort_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableBase::SetAtImpl(const unsigned int&, BSTArray<unsigned short, BSTArrayHeapAllocator>* const&);
 
 // @f4 0x140748b20  bscore/BSTArray.inl:380
 namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_SetSize {
@@ -8186,41 +6554,11 @@ bool BSNavmeshEdgeExtraInfoArray::SetSize(uint32_t aiNewSize)
 
 // @f4 0x140748d50  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_SetSize {
-struct BSNavmeshTriangle;  // BSNavmeshTriangle
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator>
-struct BSNavmeshTriangleArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshTriangle {
+    uint64_t f[3];   // size 0x18
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSNavmeshTriangleArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 24  /* sizeof(BSNavmeshTriangle) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(BSNavmeshTriangle) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_BSNavmeshTriangle_BSTArrayHeapAllocator_SetSize::BSNavmeshTriangle, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140748de0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_SetSize {
@@ -8304,117 +6642,27 @@ bool BSTArray_BSNavmeshTriangleDoorPortal::BSTArray_BSNavmeshTriangleDoorPortal_
 
 // @f4 0x140748ee0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_SetSize {
-struct BSNavmeshVertex;  // BSNavmeshVertex
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSNavmeshVertex, BSTArrayHeapAllocator>
-struct BSNavmeshVertexArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshVertex {
+    uint32_t f[3];   // size 0xc
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSNavmeshVertexArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 12  /* sizeof(BSNavmeshVertex) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(BSNavmeshVertex) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_BSNavmeshVertex_BSTArrayHeapAllocator_SetSize::BSNavmeshVertex, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140748f70  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_SetSize {
-struct BSNavmeshWaypoint;  // BSNavmeshWaypoint
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator>
-struct BSNavmeshWaypointArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct BSNavmeshWaypoint {
+    uint32_t f[5];   // size 0x14
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSNavmeshWaypointArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 20  /* sizeof(BSNavmeshWaypoint) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 20  /* sizeof(BSNavmeshWaypoint) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_BSNavmeshWaypoint_BSTArrayHeapAllocator_SetSize::BSNavmeshWaypoint, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140749000  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount,
-                   uint32_t backCount, uint32_t itemSize);
-
-// BSTArray of 12-byte elements.
-struct Element12Array : BSTArrayHeapAllocator, BSTArrayBase
-{
-    bool BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_SetSize(uint32_t newSize);
+struct DisabledLink {
+    uint32_t f[3];   // size 0xc
 };
-
-// Sets the element count, growing the block first when needed; returns false when the allocation fails.
-bool Element12Array::BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0)
-    {
-        if (data)
-            size = 0;
-    }
-    else if (aiNewSize == size)
-    {
-        bres = true;  // already the right size
-    }
-    else if (aiNewSize > capacity)
-    {
-        if (capacity == 0)
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 12);
-        else
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12);
-    }
-    if (bres)
-        size = aiNewSize;
-    return bres;
-}
 }   // namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_SetSize::DisabledLink, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140749090  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BSNavmeshObstacleUndoData {
@@ -8488,38 +6736,11 @@ template bool BSTArray<NiPointer<BSNavmeshObstacleUndoData> , BSTArrayHeapAlloca
 
 // @f4 0x1407491c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
+struct BSNavmeshCoverEdge {
+    uint64_t f[1];   // size 0x8
 };
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetSize::BSNavmeshCoverEdge, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140749500  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_begin {
@@ -8559,7 +6780,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Nav
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8568,7 +6789,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMes
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh
 
@@ -8761,7 +6982,7 @@ void init_bhkConvert_vHk2BSScaleSC_NavMesh()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMesh {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -8777,7 +6998,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbd830
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMesh {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMesh()
 {
@@ -8786,7 +7007,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMesh()
 
 // @f4 0x142bbd840
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMesh {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMesh()
 {
@@ -8794,7 +7015,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NavMesh
 
 // @f4 0x142bbd850
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMesh()
 {
@@ -8802,7 +7023,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMesh()
 
 // @f4 0x142bbd860
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMesh {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMesh()
 {
@@ -8811,7 +7032,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_NavMesh()
 
 // @f4 0x142bbd870
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMesh {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NavMesh()
 {

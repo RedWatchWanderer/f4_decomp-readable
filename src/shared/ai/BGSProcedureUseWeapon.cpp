@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureUseWeapon in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -75,6 +76,8 @@
 #include "layout/EquippedWeapon.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_EquippedItemData.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x14070ecc0  bsmain/BSModelDB.h:365
 uint64_t *BGSProcedureUseWeapon_lambda_3763db3e_ctor(uint64_t *destination, uint64_t first,
@@ -188,7 +191,7 @@ struct Cls_1 {
 
 struct Cls_2 {
     uint8_t unk00[0x48];
-    void (*fn48)();
+    void (*InitExecState)();
 };
 
 extern "C" void BGSProcedureUseWeapon_InitActorLocation(void* self, layout::BGSProcessContext* arContext, void* arVisitor)
@@ -196,7 +199,7 @@ extern "C" void BGSProcedureUseWeapon_InitActorLocation(void* self, layout::BGSP
     Cls_1* rexecState = reinterpret_cast<Cls_1*>(arContext->rExecState);
     if (rexecState->ptr28 == nullptr && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rexecState) + 0x30) == 0) {
         Cls_2* v = *reinterpret_cast<Cls_2**>(self);
-        v->fn48();
+        v->InitExecState();
     }
     void* rdx = rexecState->ptr10;
     if (rdx != nullptr) {
@@ -1139,14 +1142,14 @@ extern const char *BSFixedString_QString(const TypeName *);
 struct IAIWorldLocation {
   struct Methods {
     void (*baseMethods[23])();
-    const TypeName *(*type)(IAIWorldLocation *);
-    void (*save)(IAIWorldLocation *, BGSSaveFormBuffer *);
+    const TypeName *(*QType)(IAIWorldLocation *);
+    void (*SaveGame)(IAIWorldLocation *, BGSSaveFormBuffer *);
   } *methods;
 };
 struct BGSProcedureTravelExecState {
   struct Methods {
     void (*baseMethods[6])();
-    void (*save)(BGSProcedureTravelExecState *, BGSSaveFormBuffer *, void *);
+    void (*SaveGame)(BGSProcedureTravelExecState *, BGSSaveFormBuffer *, void *);
   } *methods;
 };
 struct NiRefObject {
@@ -1194,8 +1197,8 @@ void BGSProcedureUseWeaponExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffe
     apSaveGameBuffer->SaveData(&present, sizeof(present));
     if (present) {
       BGSSaveGameBuffer_SaveString(
-          apSaveGameBuffer, BSFixedString_QString(this->pLocation->methods->type(this->pLocation)), false);
-      this->pLocation->methods->save(this->pLocation, apSaveGameBuffer);
+          apSaveGameBuffer, BSFixedString_QString(this->pLocation->methods->QType(this->pLocation)), false);
+      this->pLocation->methods->SaveGame(this->pLocation, apSaveGameBuffer);
     }
   }
   {
@@ -1203,15 +1206,15 @@ void BGSProcedureUseWeaponExecState::SaveGame(BGSSaveFormBuffer *apSaveGameBuffe
     apSaveGameBuffer->SaveData(&present, sizeof(present));
     if (present) {
       BGSSaveGameBuffer_SaveString(
-          apSaveGameBuffer, BSFixedString_QString(this->pTargetLocation->methods->type(this->pTargetLocation)),
+          apSaveGameBuffer, BSFixedString_QString(this->pTargetLocation->methods->QType(this->pTargetLocation)),
           false);
-      this->pTargetLocation->methods->save(this->pTargetLocation, apSaveGameBuffer);
+      this->pTargetLocation->methods->SaveGame(this->pTargetLocation, apSaveGameBuffer);
     }
   }
   bool present = this->pTravelExecState != 0;
   apSaveGameBuffer->SaveData(&present, sizeof(present));
   if (present)
-    this->pTravelExecState->methods->save(this->pTravelExecState, apSaveGameBuffer, apCustomData);
+    this->pTravelExecState->methods->SaveGame(this->pTravelExecState, apSaveGameBuffer, apCustomData);
   BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, this->pWeaponObject, false);
   apSaveGameBuffer->SaveData(&this->uiWeaponType, sizeof(this->uiWeaponType));
   {
@@ -2279,12 +2282,6 @@ namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6895fb16
 // target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
 // filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
 
-struct TESForm
-{
-    uint8_t unknown000[0x1a];
-    uint8_t cFormType;
-};
-
 struct EquippedWeapon
 {
     TESForm* Item_pObject;
@@ -2396,14 +2393,6 @@ enum ForEachResult : __int32 {
 }
 
 struct AIProcess;
-
-struct TESForm {
-	__int64 pad0;
-	__int64 pad8;
-	__int64 pad10;
-	unsigned __int16 pad18;
-	unsigned char cFormType;
-};
 
 struct EquippedItem {
 	TESForm* pObject;
@@ -2805,7 +2794,7 @@ namespace ns_EquippedWeapon_ctor_BGSProcedureUseWeapon {
 // Initialises the base object.  src: reasoned name
 extern "C" void BGSObjectInstance_ctor_TESForm(void* aSelf, void* a2, void* a3);
 
-// The object being constructed.  src: reasoned name
+// The object being constructed.  src: PDB 1.10.155 (name)
 struct EquippedWeapon
 {
     char pad000[0x10];
@@ -2929,7 +2918,7 @@ OwnedRef** NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon(Owne
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -3306,23 +3295,7 @@ void* BGSProcedureUseWeaponExecState_scalar_deleting_dtor(BGSProcedureUseWeaponE
 }   // namespace ns_BGSProcedureUseWeaponExecState_scalar_deleting_dtor
 
 // @f4 0x140713a20  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSAttackData {
-struct BSTTupleNiPointerBGSAttackDataFloat;  // BSTTuple<NiPointer<BGSAttackData>,float>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>
-struct BSTTupleNiPointerBGSAttackDataFloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleNiPointerBGSAttackDataFloatArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<NiPointer<BGSAttackData>,float>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSAttackData
+template unsigned int BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140713a60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSAttackData {
@@ -3382,31 +3355,7 @@ void BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_Destroy(void*, IProcedur
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x140713ba0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_BGSAttackData {
-extern "C" long _InterlockedDecrement(long volatile* value);
-
-
-
-template <class First, class Second> struct BSTTuple {
-    First first;
-    Second second;
-};
-
-template <class T, class Allocator> class BSTArray;
-template <> class BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>
-    : public BSScrapArrayAllocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
-
-// src: PC_PDB_2019 0x140713ba0
-void BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
-{
-    typedef BSTTuple<NiPointer<BGSAttackData>, float> Item;
-    Item* item = static_cast<Item*>(data) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i)
-        item[i].~Item();
-}
-}   // namespace ns_BSTArray_DestructItems_BGSAttackData
+template void BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140713bf0  game/ai/AIProcess.h:1386
 namespace ns_AIProcess_GetEquippedWeapon {
@@ -3564,41 +3513,10 @@ unsigned char BGSProcedureTyped_GetParamRequired_kProcedureUseWeaponParamTypes(v
 }
 
 // @f4 0x140713d00  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BGSAttackData {
-// BSTArray_InitialReserve_BGSAttackData: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 16-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_InitialReserve_BGSAttackData(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
-};
-
-void Array::BSTArray_InitialReserve_BGSAttackData(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
-}   // namespace ns_BSTArray_InitialReserve_BGSAttackData
+template bool BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140713d40  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BGSAttackData {
-struct Array
-{
-	BSTArrayHeapAllocator kAlloc;
-	BSTArrayBase kBase;
-};
-
-void BSTArray_MoveItems_NiPointer(char* apThis, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-	Array* pArray = reinterpret_cast<Array*>(apThis + 8);
-	pArray->kBase.MoveItems(pArray->kAlloc.data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
-}
-}   // namespace ns_BSTArray_MoveItems_BGSAttackData
+template void BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140713d70  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureUseWeaponParamTypes {
@@ -3622,7 +3540,7 @@ void* BGSProcedureTyped_QExpectedParamType_kProcedureUseWeaponParamTypes(void* s
 
 // @f4 0x140713db0  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedureUseWeaponParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedureUseWeaponParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedureUseWeaponParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:
@@ -4429,7 +4347,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSProcedureUseWeapon()
 // @f4 0x142bbc210
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4444,7 +4362,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbc270
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureUseWeapon {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedureUseWeapon()
 {
@@ -4453,7 +4371,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedur
 
 // @f4 0x142bbc280
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureUseWeapon {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureUseWeapon()
 {
@@ -4461,7 +4379,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedure
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedureUseWeapon
 
 // @f4 0x142bbc290
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureUseWeapon()
 {
@@ -4469,7 +4387,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedureUseWe
 
 // @f4 0x142bbc2a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseWeapon {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseWeapon()
 {
@@ -4478,7 +4396,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureUseWeapo
 
 // @f4 0x142bbc2b0
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
 void BSFixedString_dtor(void *object);
@@ -4488,7 +4406,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProc
 
 // @f4 0x142bbc2c0
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureTravelParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes;
 void BSFixedString_dtor(void *object);
@@ -4498,7 +4416,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureTravelParamTypes_BGSPr
 
 // @f4 0x142bbc2d0
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureUseWeaponParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes;
 void BSFixedString_dtor(void *object);
@@ -4508,7 +4426,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseWeaponParamTypes_BG
 
 // @f4 0x142bbc2e0
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
@@ -4518,7 +4436,7 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 
 // @f4 0x142bbc2f0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTravelExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTravelExecState;
 void BSFixedString_dtor(void *object);
@@ -4528,7 +4446,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTravelExecState_BGSProcedureUseWea
 
 // @f4 0x142bbc300
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 void BSFixedString_dtor(void *object);
@@ -4538,7 +4456,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedureUseWeapo
 
 // @f4 0x142bbc310
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandom,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -4548,7 +4466,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 
 // @f4 0x142bbc320
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandomExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
@@ -4558,7 +4476,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedureUs
 
 // @f4 0x142bbc330
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequence,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -4568,7 +4486,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 
 // @f4 0x142bbc340
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequenceExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState;
 void BSFixedString_dtor(void *object);
@@ -4578,7 +4496,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedure
 
 // @f4 0x142bbc350
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneous,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
 void BSFixedString_dtor(void *object);
@@ -4588,7 +4506,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedureUseWe
 
 // @f4 0x142bbc360
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
@@ -4598,7 +4516,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProce
 
 // @f4 0x142bbc370
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStacked,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -4608,7 +4526,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 
 // @f4 0x142bbc380
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStackedExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 void BSFixedString_dtor(void *object);
@@ -4618,7 +4536,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureU
 
 // @f4 0x142bbc390
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseWeaponExecState_BGSProcedureUseWeapon {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureUseWeaponExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureUseWeaponExecState;
 void BSFixedString_dtor(void *object);
@@ -4628,7 +4546,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureUseWeaponExecState_BGSProcedureUse
 
 // @f4 0x142bbc3a0
 namespace ns_atexit_BGSProcedureUseWeapon_InitSDM_autoRegBGSProcedureUseWeapon {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSProcedureUseWeapon::InitSDM::autoRegBGSProcedureUseWeapon'
 
 extern char IBSTCreator_IProcedure_vftable;
 extern void* autoRegBGSProcedureUseWeapon;

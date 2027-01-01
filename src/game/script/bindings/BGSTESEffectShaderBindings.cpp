@@ -174,7 +174,7 @@ struct Holder {
 // Reports entry 88 as "EffectShader".  src: STRING "EffectShader"
 void GameScript_BindTESEffectShaderTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(88, "EffectShader");
+    holder->pPtr->RegisterObjectType(88, "EffectShader");
 }
 
 // @f4 0x1413e9380  bsmain/BSQueuedResourceCollection.h:216
@@ -908,7 +908,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bf9e40
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESEffectShaderBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESEffectShaderBindings;
 void BSFixedString_dtor(void *object);
@@ -918,7 +918,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESEffectShaderBindings() { B
 
 // @f4 0x142bf9e50
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESEffectShaderBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESEffectShaderBindings;
 void BSFixedString_dtor(void *object);
@@ -928,7 +928,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESEffectShaderBindings() { B
 
 // @f4 0x142bf9e60
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESEffectShaderBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESEffectShaderBindings;
 void BSFixedString_dtor(void *object);
@@ -937,7 +937,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESEffectShaderBindings() { BSFi
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESEffectShaderBindings
 
 // @f4 0x142bf9e70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESEffectShaderBindings;
 void BSFixedString_dtor(void *object);
@@ -946,7 +946,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESEffectShaderBindings() { BSF
 
 // @f4 0x142bf9e80
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESEffectShaderBindings;
 void BSFixedString_dtor(void *object);
@@ -956,7 +956,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESEffectShaderBi
 
 // @f4 0x142bf9e90
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSTESEffectShaderBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSTESEffectShaderBindings;
 void BSFixedString_dtor(void *object);

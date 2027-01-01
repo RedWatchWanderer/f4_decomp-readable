@@ -369,66 +369,24 @@ void* hclSimClothInstance_operator_new(hk_size_t nbytes)
 namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack {
 // src: New Vegas reference; FO4 target uses its address-specific name.
 struct CollidablePinchingData { int a,m_pinchDetectionRadius; };
-struct Allocator;
-extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
-struct hkArrayBase_hclSimClothData_CollidablePinchingData {
- CollidablePinchingData* m_data; int m_size; int m_capacityAndFlags;
- void hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack(Allocator& allocator, const CollidablePinchingData& value);
-};
-void hkArrayBase_hclSimClothData_CollidablePinchingData::hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack(Allocator& alloc, const CollidablePinchingData& t) {
- if(m_size==(m_capacityAndFlags&0x3fffffff)) hkArrayUtil_reserveMore(alloc,this,sizeof(CollidablePinchingData));
- new (m_data+m_size) CollidablePinchingData(t);
- ++m_size;
-}
 }   // namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack
+template void hkArrayBase<ns_hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack::CollidablePinchingData>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hclSimClothData_CollidablePinchingData_pushBack::CollidablePinchingData&);
 
 // @f4 0x141ec2ee0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hclSimClothData_ParticleData_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hclSimClothData_ParticleData {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct ParticleData {
+    uint64_t f[2];   // size 0x10
 };
-
-int32_t* hkArrayBase_hclSimClothData_ParticleData_reserve(hkArrayBase_hclSimClothData_ParticleData* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x10);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
 }   // namespace ns_hkArrayBase_hclSimClothData_ParticleData_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hclSimClothData_ParticleData_reserve::ParticleData>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141ec2fd0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hclSimClothData {
-extern "C" void hkArrayUtil_reserveMore(void* a, void* b, uint32_t c);
-extern "C" float hkContainerHeapAllocator_s_alloc;
-
-struct hkArray_hclSimClothData_CollidablePinchingData {
-    void** m_data;
-    uint32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct CollidablePinchingData {
+    uint64_t f[1];   // size 0x8
 };
-
-extern "C" void hkArray_pushBack_hclSimClothData(hkArray_hclSimClothData_CollidablePinchingData* self, void** e)
-{
-    uint32_t cap = self->m_capacityAndFlags & 0x3FFFFFFF;
-    if (self->m_size == cap) {
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, self, 8);
-    }
-    int32_t index = static_cast<int32_t>(self->m_size);
-    void** slot = &self->m_data[index];
-    if (slot != nullptr) {
-        *slot = *e;
-    }
-    self->m_size++;
-}
 }   // namespace ns_hkArray_pushBack_hclSimClothData
+template void hkArray<ns_hkArray_pushBack_hclSimClothData::CollidablePinchingData, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_hclSimClothData::CollidablePinchingData&);
 
 // @f4 0x141ec3030  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hclSimClothData_ParticleData_hkContainerHeapAllocator_setSize {

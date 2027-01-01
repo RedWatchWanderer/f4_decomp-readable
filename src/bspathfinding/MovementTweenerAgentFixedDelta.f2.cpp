@@ -40,6 +40,7 @@ bool MovementTweenerAgentFixedDelta_GetTweenerActive(Bounds* bounds)
 }
 
 // @f4 0x1424f8ab0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:295
+// src: PDB 1.10.155 name MovementTweenerAgentFixedDelta::SetCorrection.
 struct NiPoint3
 {
     float x, y, z;
@@ -70,7 +71,7 @@ struct MovementTweenerAgentFixedDelta : MovementTweenerAgent {
 };
 
 // src: RTTI and the movement correction interface caller
-void SetFixedDeltaCorrection(MovementTweenerAgentFixedDelta& agent,
+void MovementTweenerAgentFixedDelta_SetCorrection(MovementTweenerAgentFixedDelta& agent,
                              const NiPoint3& arTranslation, const NiPoint3& arRotation,
                              const NiPoint3& arStartVelocity, const NiPoint3& arEndVelocity,
                              const NiPoint3& arStartRotSpeed, const NiPoint3& arEndRotSpeed,

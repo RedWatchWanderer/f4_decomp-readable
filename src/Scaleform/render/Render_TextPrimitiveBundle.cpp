@@ -778,7 +778,7 @@ struct Obj_StackArg {
 
 struct Obj_BVtbl {
     char pad_0[0x108];
-    void (*fn108)(Obj_B *, Obj_StackArg *);
+    void (*Draw)(Obj_B *, Obj_StackArg *);
 };
 
 struct Obj_B {
@@ -803,7 +803,7 @@ void Scaleform_Render_SKI_TextPrimitive_DrawBundleEntry(void *self, void *a2, Sc
         arg.p0 = &v->field_38;
         Obj_BVtbl *vtbl = obj->vtbl;
         arg.p8 = 0;
-        vtbl->fn108(obj, &arg);
+        vtbl->Draw(obj, &arg);
     }
 }
 
@@ -2008,13 +2008,13 @@ void TextBundleOwner::Scaleform_Render_TextPrepareBuffer_addTextFieldLayers(bool
 
 // @f4 0x142478ee0  Scaleform/render/render_containers.h:1147
 namespace ns_Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr {
-extern int64_t * Scaleform_Memory_pGlobalHeap;
+extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 int64_t Scaleform_Render_ArrayReserveLH_Mov_allocInsertCopy_Ptr(uint64_t self,uint64_t index,int64_t source,uint64_t size, int64_t allocSize)
 {
   int64_t value1;
 
-  value1 = (uint64_t)((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->AllocAutoHeap((const void *)self, (uint64_t)(allocSize * 8), nullptr);
+  value1 = (uint64_t)Scaleform_Memory_pGlobalHeap->AllocAutoHeap((const void *)self, (uint64_t)(allocSize * 8), nullptr);
   if (value1 != 0) {
     if (index != 0) {
       memcpy((void *)(value1), (const void *)(source), (size_t)(index * 8));
@@ -2540,7 +2540,7 @@ void* png_malloc_warn(Object* apArg1, void* apArg2)
 // @f4 0x142b380b0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));
@@ -2570,7 +2570,7 @@ void init_Scaleform_Render_SKI_TextPrimitive_Instance()
 }
 
 // @f4 0x142c01c20
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_TextPrimitive::Instance3D'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_TextPrimitive_Instance3D;
@@ -2581,7 +2581,7 @@ void atexit_Scaleform_Render_SKI_TextPrimitive_Instance3D()
 }
 
 // @f4 0x142c01c30
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_TextPrimitive::Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_TextPrimitive_Instance;

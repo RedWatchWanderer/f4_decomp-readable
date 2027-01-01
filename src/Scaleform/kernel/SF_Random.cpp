@@ -220,7 +220,7 @@ void InitializeFieldsFromArgumentAt28And0And8And20And18And10(uint8_t* fields, ui
 
 // @f4 0x142b31710  Scaleform/kernel/SF_Random.cpp:22
 namespace ns_init_Scaleform_Alg_Generator_1 {
-// src: reasoned name (complement-multiply-with-carry generator, lag 8: Marsaglia's start carry 362436)
+// Original: dynamic initializer for 'Scaleform::Alg::Generator_1'. src: reasoned name (complement-multiply-with-carry generator, lag 8: Marsaglia's start carry 362436)
 class CMWCRandom {
 public:
     uint32_t Q[8];

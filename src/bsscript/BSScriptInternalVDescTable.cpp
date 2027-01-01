@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptInternalVDescTable in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <stdlib.h>
@@ -10,6 +11,7 @@
 #include "MemoryManager.h"
 #include "enums/BSCRC32.h"
 #include "layout/Internal_VDescTable.h"
+#include "BSFixedString.h"
 
 // @f4 0x142793f90  bsscript/BSScriptInternalVDescTable.cpp:38
 void** BSScript_Internal_VDescTable_ctor_BSScriptInternalVDescTable(layout::Internal_VDescTable* apThis)
@@ -56,13 +58,6 @@ extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* fence);
 extern "C" void MemoryManager_Deallocate(void* cbuffer, void* memory, bool zero);
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* pData;
-};
 
 namespace BSScript {
 
@@ -448,7 +443,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVDescT
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable
 
 // @f4 0x142c07c30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptInternalVDescTable;
 void BSFixedString_dtor(void *object);
@@ -457,7 +452,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptInternalVDescTable() { B
 
 // @f4 0x142c07c40
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVDescTable {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptInternalVDescTable;
 void BSFixedString_dtor(void *object);
@@ -467,7 +462,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptInternalVDescTable() { B
 
 // @f4 0x142c07c50
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalVDescTable {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptInternalVDescTable;
 void BSFixedString_dtor(void *object);
@@ -477,7 +472,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptInternalVDescTable() { BSFi
 
 // @f4 0x142c07c60
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalVDescTable {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptInternalVDescTable;
 void BSFixedString_dtor(void *object);
@@ -486,7 +481,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalVDescTable() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptInternalVDescTable
 
 // @f4 0x142c07c70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptInternalVDescTable;
 void BSFixedString_dtor(void *object);

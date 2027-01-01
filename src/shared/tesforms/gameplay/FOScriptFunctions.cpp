@@ -286,7 +286,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOScriptFunctions() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOScriptFunctions() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -295,7 +295,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOScri
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOScriptFunctions);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOScriptFunctions);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOScriptFunctions
 
@@ -393,10 +393,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_FOScriptFunctions()
 extern float fHk2BSScaleSC_FOScriptFunctions;
 extern float fBS2HkScaleSC_FOScriptFunctions;
 
-float init_bhkConvert_fBS2HkScaleSC_FOScriptFunctions()
+void init_bhkConvert_fBS2HkScaleSC_FOScriptFunctions()
 {
     fBS2HkScaleSC_FOScriptFunctions = 1.0f / fHk2BSScaleSC_FOScriptFunctions;
-    return 1.0f / fHk2BSScaleSC_FOScriptFunctions;
 }
 
 // @f4 0x1429d0d10  bspathfinding/MovementDefines.h:247
@@ -436,7 +435,7 @@ extern "C" float vBS2HkScaleSC_FOScriptFunctions;
 extern "C" float vBS2HkScaleSC_m128_f32_1_FOScriptFunctions;
 extern "C" float vBS2HkScaleSC_m128_f32_2_FOScriptFunctions;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_FOScriptFunctions()
 {
     float v = fBS2HkScaleSC_FOScriptFunctions;
@@ -452,7 +451,7 @@ extern "C" float vHk2BSScaleSC_FOScriptFunctions;
 extern "C" float vHk2BSScaleSC_m128_f32_1_FOScriptFunctions;
 extern "C" float vHk2BSScaleSC_m128_f32_2_FOScriptFunctions;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_FOScriptFunctions()
 {
     float v = fHk2BSScaleSC_FOScriptFunctions;
@@ -480,7 +479,7 @@ struct Slot {
 extern Slot BSTSingletonSDMBase_pinstanceS_Pathing[];
 
 // Releases every table reference by decrementing object counts and invoking the zero-count hook.
-// src: reasoned name
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name
 void ReleaseAllTableRefs()
 {
     int i = 0x1fffff;
@@ -495,7 +494,7 @@ void ReleaseAllTableRefs()
 }
 
 // @f4 0x142b6c180
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOScriptFunctions()
 {
@@ -503,7 +502,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOScriptFun
 
 // @f4 0x142b6c190
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFunctions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFunctions()
 {
@@ -511,7 +510,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFunc
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOScriptFunctions
 
 // @f4 0x142b6c1a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOScriptFunctions()
 {
@@ -519,7 +518,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOScriptFunctions()
 
 // @f4 0x142b6c1b0
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_FOScriptFunctions {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_FOScriptFunctions;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

@@ -121,11 +121,11 @@ public:
     BSTHashMap<BSFixedStringCS, PipboyValue*> mMemberMap;
 };
 
-uint32_t ReadValue28(const struct ObjectWithValue28*);
+uint32_t PipboyArray_GetSize(const struct ObjectWithValue28*);
 
 class PipboyArray : public PipboyValue {
 public:
-    uint32_t GetSize() const { return ReadValue28((const ObjectWithValue28*)this); }
+    uint32_t GetSize() const { return PipboyArray_GetSize((const ObjectWithValue28*)this); }
 
     struct Elements : BSTArrayHeapAllocator, BSTArrayBase {
         PipboyValue*& operator[](uint32_t i) { return ((PipboyValue**)data)[i]; }
@@ -204,7 +204,7 @@ namespace ns_PipboyRadioData_ProcessEvent_PipboyRadioTuningEvent {
 // PipboyRadioData::ProcessEvent(const RadioManager::PipboyRadioTuningEvent&, BSTEventSource<...>*)
 
 struct ObjectWithValue28;
-uint32_t ReadValue28(const ObjectWithValue28* array);
+uint32_t PipboyArray_GetSize(const ObjectWithValue28* array);
 
 namespace BSCRC32
 {
@@ -331,7 +331,7 @@ struct PipboyRadioData : PipboyDataGroup, FrequencyDetectionSink, RadioTuningSin
 int32_t PipboyRadioData::ProcessEvent(const PipboyRadioTuningEvent& evt, void*)
 {
     PipboyDataGroup_LockDataGroup(this);
-    for (uint32_t i = 0; i < ReadValue28(reinterpret_cast<const ObjectWithValue28*>(radioStations)); ++i)
+    for (uint32_t i = 0; i < PipboyArray_GetSize(reinterpret_cast<const ObjectWithValue28*>(radioStations)); ++i)
     {
         PipboyObject* station = radioStations->elements[i];
         PipboyFloatValue* frequency = static_cast<PipboyFloatValue*>(station->GetMember(PipboyRadioData_StationFrequencyKeySC));

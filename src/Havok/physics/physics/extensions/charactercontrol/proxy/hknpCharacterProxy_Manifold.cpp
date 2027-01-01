@@ -1321,133 +1321,32 @@ hkLocalArray_hknpCharacterProxy_Contact::~hkLocalArray_hknpCharacterProxy_Contac
 
 // @f4 0x141a8bbb0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpCharacterProxy_Contact_reserve {
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
+struct Contact {
     uint8_t unk00[64];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkResult _reserve(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141a8bbb0
-template <>
-hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArrayBase_hknpCharacterProxy_Contact_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpCharacterProxy_Contact_reserve::Contact>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a8bc00  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpCharacterProxy_Contact_setSize {
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct Elem {
+struct Contact {
     uint8_t unk00[64];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141a8bc00
-template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
 }   // namespace ns_hkArrayBase_hknpCharacterProxy_Contact_setSize
+template void hkArrayBase<ns_hkArrayBase_hknpCharacterProxy_Contact_setSize::Contact>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141a8bcc0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_reserve {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
-};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct hkSurfaceConstraintInfo {
     uint8_t unk00[64];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n);
-};
-
-// src: PC_PDB_2019 0x141a8bcc0
-template <>
-hkResult hkArray<Elem, LocalAlloc>::reserve(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        return hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_reserve
+template hkResult hkArray<ns_hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_reserve::hkSurfaceConstraintInfo, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x141a8bd60  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpCharacterProxy_Contact_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct Contact {
     uint8_t unk00[64];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x141a8bd60
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_hknpCharacterProxy_Contact_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hknpCharacterProxy_Contact_hkContainerHeapAllocator_setSize::Contact, hkContainerHeapAllocator>::setSize(int);

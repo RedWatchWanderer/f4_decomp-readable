@@ -259,7 +259,7 @@ NiPSysVortexFieldModifier* NiPSysVortexFieldModifier_ctor(NiPSysVortexFieldModif
 }
 
 // @f4 0x141c7cef0  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:238
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysVortexFieldModifier::Create
 void NiPSysVortexFieldModifier_CreateObject();
 
 void CreateNS_NiPSysVortexFieldModifier_Create(void)

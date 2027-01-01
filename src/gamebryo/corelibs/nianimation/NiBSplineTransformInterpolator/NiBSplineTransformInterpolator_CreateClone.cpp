@@ -1,3 +1,4 @@
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "Setting.h"
@@ -6,6 +7,7 @@
 #include "types/NiBSplineData.h"
 #include "types/NiBSplineBasisData.h"
 #include "types/NiBSplineInterpolator.h"
+#include "NiPoint3.h"
 
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -44,15 +46,6 @@ class BSFadeNode;
 class NiCloningProcess;
 
 
-
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& point) { x = point.x; y = point.y; z = point.z; return *this; }
-    float x;
-    float y;
-    float z;
-};
 
 // 32-byte transform value; member names are not known here.
 class NiQuatTransform

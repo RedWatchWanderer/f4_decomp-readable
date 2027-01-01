@@ -115,6 +115,24 @@ struct ParseCallback {
 
 bool Scaleform_GFx_Text_CSSParser_wchar_t_Parse(ParseContext* context, const uint16_t* text, uint32_t length, ParseCallback* callback, void** sink);
 
+namespace Scaleform {
+struct MemoryHeap {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Free(void*);
+};
+}
+
 bool Scaleform_GFx_Text_StyleManager_ParseCSSImpl_wchar_t(void* owner, const uint16_t* buffer, uint32_t len)
 {
     ParseContext parser;
@@ -139,11 +157,11 @@ bool Scaleform_GFx_Text_StyleManager_ParseCSSImpl_wchar_t(void* owner, const uin
     handler.vtable = &Scaleform_GFx_Text_CSSHandler_wchar_t_vftable;
     if (handler.sink) {
         VTable* vtable = Scaleform_Memory_pGlobalHeap->vtable;
-        ((void (*)(Allocator*, void*))vtable->entries[12])(Scaleform_Memory_pGlobalHeap, handler.sink);
+        reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(handler.sink);
     }
     if (parser.items.PropertyValue_Data_Data) {
         VTable* vtable = Scaleform_Memory_pGlobalHeap->vtable;
-        ((void (*)(Allocator*, void*))vtable->entries[12])(Scaleform_Memory_pGlobalHeap, parser.items.PropertyValue_Data_Data);
+        reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(parser.items.PropertyValue_Data_Data);
     }
     return ok;
 }
@@ -698,11 +716,11 @@ struct Style
 	unsigned __int64 u68;
 	unsigned int u70;
 };
-void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Style* apThis);
+void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Style* apThis, Scaleform::MemoryHeap*);
 
-Style* Scaleform_Render_Text_Style_ctor(Style* apThis)
+Style* Scaleform_Render_Text_Style_ctor(Style* apThis, Scaleform::MemoryHeap* pheap)
 {
-	Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(apThis);
+	Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(apThis, pheap);
 	apThis->mParagraphFormat_pAllocator = 0;
 	apThis->mParagraphFormat_pTabStops = 0;
 	apThis->u68 = 0;
@@ -4864,7 +4882,7 @@ private:
             Allocator::Alloc(
                 pheapAddr,
                 sizeof(TableType) + sizeof(Entry) * newSize,
-                "c:\\users\\chaosen3\\f4decomp\\ready\\sflayout\\shadow_kept\\src\\kernel\\SF_Hash.h", 850);
+                "Src/Kernel/SF_Hash.h", 850);
         newHash.pTable->EntryCount = 0;
         newHash.pTable->SizeMask = newSize - 1;
         UPInt i, n;

@@ -14,7 +14,7 @@
 
 // @f4 0x1413f0a40  game/script/bindings/BGSTESGlobalBindings.cpp:25
 namespace ns_GameScript_mem_GlobalVariable_SetValue {
-// The engine's fixed string (only its destructor is needed here).  src: reasoned name
+// The engine's fixed string (only its destructor is needed here).  src: PDB 1.10.155 (name)
 class BSFixedString
 {
 public:
@@ -85,7 +85,7 @@ struct Holder {
 // Reports entry 11 as "GlobalVariable".  src: STRING "GlobalVariable"
 void GameScript_BindTESGlobalTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(11, "GlobalVariable");
+    holder->pPtr->RegisterObjectType(11, "GlobalVariable");
 }
 
 // @f4 0x1413f0cf0  game/script/bindings/BGSTESGlobalBindings.cpp:45
@@ -375,7 +375,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0xbu, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0xbu, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -384,7 +384,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0xbu, handle);
             }
         }
@@ -696,7 +696,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESGlobalBindings()
 
 // @f4 0x142bfa0e0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESGlobalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESGlobalBindings;
 void BSFixedString_dtor(void *object);
@@ -706,7 +706,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESGlobalBindings() { BSFixed
 
 // @f4 0x142bfa0f0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESGlobalBindings;
 void BSFixedString_dtor(void *object);
@@ -716,7 +716,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESGlobalBindings() { BSFixed
 
 // @f4 0x142bfa100
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESGlobalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESGlobalBindings;
 void BSFixedString_dtor(void *object);
@@ -726,7 +726,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESGlobalBindings() { BSFixedStr
 
 // @f4 0x142bfa110
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESGlobalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESGlobalBindings;
 void BSFixedString_dtor(void *object);
@@ -736,7 +736,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESGlobalBindings() { BSFixedSt
 
 // @f4 0x142bfa120
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESGlobalBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESGlobalBindings;
 void BSFixedString_dtor(void *object);

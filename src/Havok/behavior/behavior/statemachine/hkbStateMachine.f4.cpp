@@ -968,7 +968,7 @@ public:
 };
 class hkbSymbolIdMap : public hkReferencedObject {
 public:
-  virtual int getExternalId(int) const;
+  virtual int getExternal(int) const;
 };
 class hkbBehaviorGraph {
 public:
@@ -1082,7 +1082,7 @@ void hkbStateMachine::update(const hkbContext &context, float timestep) {
         hkbNode *sender = context.root()->getNodeTemplate(this);
         hkbEvent event = {property.m_id, property.m_payload, sender};
         if (map)
-          event.m_id = map->getExternalId(property.m_id);
+          event.m_id = map->getExternal(property.m_id);
         hkQueue_hkbEvent_enqueue(queue, event);
       }
       root.m_stateOrTransitionChanged = true;

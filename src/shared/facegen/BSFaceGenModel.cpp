@@ -847,7 +847,7 @@ BSTSmartPointer* BSTSmartPointer_operator_assign_BSFaceGenModel_2(BSTSmartPointe
 namespace BSSkin {
 struct Instance {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 }
@@ -869,7 +869,7 @@ RefCell42a* NiPointer_BSSkin_Instance_operator_assign(RefCell42a* self, BSSkin::
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1223,7 +1223,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenModel(void) {
 
 // @f4 0x142a53a90  shared/facegen/BSFaceGenModel.cpp:58
 namespace ns_init_BSFaceGenModelExtraData_ms_RTTI {
-// src: reasoned name
+// Original: dynamic initializer for 'BSFaceGenModelExtraData::ms_RTTI'. src: reasoned name
 
 extern unsigned char BSFaceGenModelExtraData_ms_RTTI[];
 extern unsigned char NiExtraData_ms_RTTI[];
@@ -1250,7 +1250,7 @@ void init_BSFaceGenModelExtraData_sTag() {
 
 // @f4 0x142bb7400
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData,BSTSm...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenModel()
 {
@@ -1259,7 +1259,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG
 
 // @f4 0x142bb7410
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData,BSTSma...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenModel()
 {
@@ -1268,7 +1268,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TR
 
 // @f4 0x142bb7420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenModel()
 {
@@ -1277,7 +1277,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenModel()
 
 // @f4 0x142bb7430
 namespace ns_atexit_BSFaceGenModelExtraData_sTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSFaceGenModelExtraData::sTag'
 
 extern char BSFaceGenModelExtraData_sTag;
 void BSFixedString_dtor(void *object);

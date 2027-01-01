@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/gameplay/TESSound in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -29,6 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "NiPoint3.h"
 
 // @f4 0x1405597f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -131,17 +134,6 @@ namespace TESSoundDefs
 
 // @f4 0x1405598f0  shared/tesforms/gameplay/TESSound.cpp:37
 namespace ns_TESSound_CalcBeamData {
-// src: PC_PDB_2019 (NiPoint3A base and alignment)
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
 public:

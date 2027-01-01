@@ -1426,74 +1426,6 @@ public:
 };
 
 class TESFileArray;
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual const char* GetDisplayFullName() const; // slot 0x3a
-
-    TESFileArray* SourceFiles;
-    uint32_t iFormFlags;                  // +0x10
-    uint32_t iFormID;                     // +0x14
-    uint16_t sInGameFormFlags;            // +0x18
-    uint8_t cFormType;                    // +0x1a
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 };
@@ -1549,7 +1481,7 @@ void PathingDoor::PrintDebugText(char* apDebugText, int aiMaxSize) const {
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hHandle, spdoor);
     if (spdoor) {
         unsigned int uiFormID = spdoor->iFormID;
-        FormatTextBuffer(apDebugText, aiMaxSize, "%s(%08x)", spdoor->GetDisplayFullName(), uiFormID);
+        FormatTextBuffer(apDebugText, aiMaxSize, "%s(%08x)", spdoor->GetFormEditorID(), uiFormID);
     } else {
         FormatTextBuffer(apDebugText, aiMaxSize, "<Unknown Door>");
     }

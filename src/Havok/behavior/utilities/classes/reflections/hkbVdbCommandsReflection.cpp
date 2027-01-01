@@ -406,7 +406,7 @@ const void* getVtablehkbAuxiliaryNodeInfo()
 
 // @f4 0x141dea700  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:294
 namespace ns_finishLoadedObjecthkbBehaviorEventsInfo {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbBehaviorEventsInfo_vftable;
 
@@ -421,7 +421,7 @@ void finishLoadedObjecthkbBehaviorEventsInfo(void* p)
 
 // @f4 0x141dea720  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:300
 namespace ns_cleanupLoadedObjecthkbBehaviorEventsInfo {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbBehaviorEventsInfo;
 
@@ -529,7 +529,7 @@ void cleanupLoadedObjecthkbBehaviorInfoIdToNamePair(Object* p)
 
 // @f4 0x141dea7f0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:490
 namespace ns_finishLoadedObjecthkbBehaviorInfo {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbBehaviorInfo_vftable;
 
@@ -544,7 +544,7 @@ void finishLoadedObjecthkbBehaviorInfo(void* p)
 
 // @f4 0x141dea810  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:496
 namespace ns_cleanupLoadedObjecthkbBehaviorInfo {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbBehaviorInfo;
 
@@ -646,7 +646,7 @@ void finishLoadedObjecthkbCharacterAddedInfo(Object* p, int finishing)
 
 // @f4 0x141dea8e0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:643
 namespace ns_cleanupLoadedObjecthkbCharacterAddedInfo {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCharacterAddedInfo;
 
@@ -699,7 +699,7 @@ void* getVtablehkbCharacterAddedInfo()
 
 // @f4 0x141dea960  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:720
 namespace ns_finishLoadedObjecthkbCharacterControlCommand {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbCharacterControlCommand_vftable;
 
@@ -714,7 +714,7 @@ void finishLoadedObjecthkbCharacterControlCommand(void* p)
 
 // @f4 0x141dea980  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:726
 namespace ns_cleanupLoadedObjecthkbCharacterControlCommand {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbCharacterControlCommand;
 
@@ -947,7 +947,7 @@ const void* getVtablehkbEventRaisedInfo()
 
 // @f4 0x141deab10  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1159
 namespace ns_finishLoadedObjecthkbLinkedSymbolInfo {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbLinkedSymbolInfo_vftable;
 
@@ -962,7 +962,7 @@ void finishLoadedObjecthkbLinkedSymbolInfo(void* p)
 
 // @f4 0x141deab30  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1165
 namespace ns_cleanupLoadedObjecthkbLinkedSymbolInfo {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbLinkedSymbolInfo;
 
@@ -1196,7 +1196,7 @@ void finishLoadedObjecthkbSetNodePropertyCommand(void* p, int finishing)
 
 // @f4 0x141deaca0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1519
 namespace ns_cleanupLoadedObjecthkbSetNodePropertyCommand {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbSetNodePropertyCommand;
 
@@ -1239,7 +1239,7 @@ void* getVtablehkbSetNodePropertyCommand()
 
 // @f4 0x141deacf0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1581
 namespace ns_finishLoadedObjecthkbSetSelectedCharacterCommand {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbSetSelectedCharacterCommand_vftable;
 
@@ -1254,7 +1254,7 @@ void finishLoadedObjecthkbSetSelectedCharacterCommand(void* p)
 
 // @f4 0x141dead10  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1587
 namespace ns_cleanupLoadedObjecthkbSetSelectedCharacterCommand {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbSetSelectedCharacterCommand;
 
@@ -1369,7 +1369,7 @@ void* getVtablehkbSetWordVariableCommand() {
 
 // @f4 0x141deada0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1739
 namespace ns_finishLoadedObjecthkbSimulationControlCommand {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbSimulationControlCommand_vftable;
 
@@ -1384,7 +1384,7 @@ void finishLoadedObjecthkbSimulationControlCommand(void* p)
 
 // @f4 0x141deadc0  Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection.cpp:1745
 namespace ns_cleanupLoadedObjecthkbSimulationControlCommand {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbSimulationControlCommand;
 
@@ -2164,7 +2164,7 @@ void hkbAiControlCancelPathCommand_operator_delete(GameObject* p, uint64_t nbyte
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbAiControlCancelPathCommand_operator_delete
 
@@ -2181,7 +2181,7 @@ void hkbAiControlPathToCommand_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbAiControlPathToCommand_operator_delete
 
@@ -2198,7 +2198,7 @@ void hkbAuxiliaryNodeInfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbAuxiliaryNodeInfo_operator_delete
 
@@ -2215,7 +2215,7 @@ void hkbBehaviorEventsInfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbBehaviorEventsInfo_operator_delete
 
@@ -2232,7 +2232,7 @@ void hkbBehaviorGraphInternalStateInfo_operator_delete(GameObject* p, uint64_t n
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbBehaviorGraphInternalStateInfo_operator_delete
 
@@ -2249,7 +2249,7 @@ void hkbBehaviorInfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbBehaviorInfo_operator_delete
 
@@ -2266,7 +2266,7 @@ void hkbCameraVariablesChangedCommand_operator_delete(GameObject* p, uint64_t nb
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbCameraVariablesChangedCommand_operator_delete
 
@@ -2283,7 +2283,7 @@ void hkbCharacterAddedInfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbCharacterAddedInfo_operator_delete
 
@@ -2300,7 +2300,7 @@ void hkbCharacterControlCommand_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbCharacterControlCommand_operator_delete
 
@@ -2317,7 +2317,7 @@ void hkbCharacterInfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbCharacterInfo_operator_delete
 
@@ -2334,7 +2334,7 @@ void hkbCharacterSelectedInfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbCharacterSelectedInfo_operator_delete
 
@@ -2351,7 +2351,7 @@ void hkbCharacterSkinInfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbCharacterSkinInfo_operator_delete
 
@@ -2368,7 +2368,7 @@ void hkbCharacterSteppedInfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbCharacterSteppedInfo_operator_delete
 
@@ -2385,7 +2385,7 @@ void hkbEventRaisedInfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbEventRaisedInfo_operator_delete
 
@@ -2402,7 +2402,7 @@ void hkbLinkedSymbolInfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbLinkedSymbolInfo_operator_delete
 
@@ -2419,7 +2419,7 @@ void hkbRaiseEventCommand_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbRaiseEventCommand_operator_delete
 
@@ -2436,7 +2436,7 @@ void hkbRebuildScriptsCommand_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbRebuildScriptsCommand_operator_delete
 
@@ -2453,7 +2453,7 @@ void hkbSetBehaviorCommand_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbSetBehaviorCommand_operator_delete
 
@@ -2506,7 +2506,7 @@ void hkbSetNodePropertyCommand_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbSetNodePropertyCommand_operator_delete
 
@@ -2523,7 +2523,7 @@ void hkbSetSelectedCharacterCommand_operator_delete(GameObject* p, uint64_t nbyt
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbSetSelectedCharacterCommand_operator_delete
 
@@ -2540,7 +2540,7 @@ void hkbSetWordVariableCommand_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbSetWordVariableCommand_operator_delete
 
@@ -2557,7 +2557,7 @@ void hkbSimulationControlCommand_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbSimulationControlCommand_operator_delete
 
@@ -2574,7 +2574,7 @@ void hkbSimulationStateInfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbSimulationStateInfo_operator_delete
 
@@ -2621,7 +2621,7 @@ struct AllocatorVtable
 {
     void* unk00;
     void* unk08;
-    void (*free)(void* allocator, void* object, uint32_t size);
+    void (*blockFree)(void* allocator, void* object, uint32_t size);
 };
 
 void* hkbBehaviorInfo_IdToNamePair_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2634,7 +2634,7 @@ void* hkbBehaviorInfo_IdToNamePair_scalar_deleting_dtor(void* object, uint32_t f
         void* threadData = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* allocator = ((ThreadData*)threadData)->allocator;
         AllocatorVtable* vtable = *(AllocatorVtable**)allocator;
-        vtable->free(allocator, object, 0x18);
+        vtable->blockFree(allocator, object, 0x18);
     }
 
     return object;

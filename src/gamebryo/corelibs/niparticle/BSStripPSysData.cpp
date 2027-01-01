@@ -477,7 +477,7 @@ struct BSStripPSysData {
     unsigned short GetPointCount(unsigned short i) const;
 };
 
-// src: reasoned; the 16-bit count of entry i. Name unknown.
+// src: reasoned; the 16-bit count of entry i.
 unsigned short BSStripPSysData::GetPointCount(unsigned short ausParticle) const
 {
     return pStripList[ausParticle].count;
@@ -509,7 +509,7 @@ float BSStripPSysData_GetTexCoordDelta(BSStripPSysData* self, uint16_t ausPartic
 // @f4 0x141c7df30  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:553
 namespace ns_BSStripPSysData_GetMaxPointCount {
 // BSStripPSysData_GetMaxPointCount: returns the 16-bit value at +0xC4.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct BSStripPSysData {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -563,7 +563,7 @@ struct BSStripPSysData {
     float GetPointLastUpdateTime(unsigned short i) const;
 };
 
-// src: reasoned; the +0x1c float of entry i. Name unknown.
+// src: reasoned; the +0x1c float of entry i.
 float BSStripPSysData::GetPointLastUpdateTime(unsigned short ausParticle) const
 {
     return pStripList[ausParticle].fLastTime;
@@ -587,7 +587,7 @@ struct BSStripPSysData {
     NiPoint3* GetPointPoint(unsigned short i, unsigned short j) const;
 };
 
-// src: reasoned; address of item j of entry i. Name unknown.
+// src: reasoned; address of item j of entry i.
 NiPoint3* BSStripPSysData::GetPointPoint(unsigned short ausParticle, unsigned short ausPoint) const
 {
     return &pStripList[ausParticle].pPointList[ausPoint];
@@ -750,7 +750,7 @@ extern "C" BSStripPSysData_141c7e0c0* BSStripPSysData_ctor(BSStripPSysData_141c7
 }
 
 // @f4 0x141c7e110  gamebryo/corelibs/niparticle/BSStripPSysData.cpp:203
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSStripPSysData::Create
 void BSStripPSysData_CreateObject();
 
 void CreateNS_BSStripPSysData_Create(void)

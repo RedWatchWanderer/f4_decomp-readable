@@ -1,4 +1,7 @@
 // Functions of shared/pathfinding/searches/NavMeshSearchClosePoint in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -25,6 +28,7 @@
 #include "shared/BSPathingLockData.h"
 #include "types/PathingRequestClosePoint.h"
 #include "enums/EDGE_EXTRA_INFO_TYPE.h"
+#include "BSTArray.inl"
 
 // @f4 0x140780b80  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:87
 namespace ns_NavMeshSearchClosePoint_ctor {
@@ -328,11 +332,6 @@ void BSTBTreePolicy_ClearNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(B
 
 // @f4 0x140781da0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSFastNavmeshTriLocation_BSScrapArrayAllocator {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-};
 
 struct BSFastNavmeshTriHandle {
     const BSNavmesh* pNavMesh;
@@ -2794,42 +2793,10 @@ uint32_t Array::BSTArray_AddUninitialized_BSFastNavmeshTriLocation_BSFastNavmesh
 }   // namespace ns_BSTArray_AddUninitialized_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
 // @f4 0x140784110  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_AddUninitialized {
-struct BSFastNavmeshEdgeHandle;  // BSFastNavmeshEdgeHandle
-class ScrapHeap;
-
-// BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>
-struct BSFastNavmeshEdgeHandleArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSFastNavmeshEdgeHandleArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(BSFastNavmeshEdgeHandle) */);
-}
-}   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140784150  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_AddUninitialized {
-struct BSFastNavmeshTriLocation;  // BSFastNavmeshTriLocation
-class ScrapHeap;
-
-// BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>
-struct BSFastNavmeshTriLocationArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSFastNavmeshTriLocationArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BSFastNavmeshTriLocation) */);
-}
-}   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140784190  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSNavmeshFlagFilters {
@@ -3940,13 +3907,13 @@ bool BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(c
 class DispatchInterface_f {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t QNavmeshID() = 0;
 };
 
 uint32_t BSNavmesh_GetKey(uint64_t arhTriangle)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arhTriangle);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(value1)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(value1)->QNavmeshID();
     const uint16_t value4 = *reinterpret_cast<const uint16_t*>(arhTriangle + 0x8);
     return ((static_cast<uint32_t>(callResult1) << 16) | static_cast<uint32_t>(value4));
 }
@@ -4154,44 +4121,10 @@ void* BSTObjectArena_Reserve_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(BS
 }   // namespace ns_BSTObjectArena_Reserve_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle
 
 // @f4 0x140785440  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 24);
-}
-}   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140785480  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 32);
-}
-}   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1407854d0  bscore/bstbtree.h:259
 namespace ns_BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2 {

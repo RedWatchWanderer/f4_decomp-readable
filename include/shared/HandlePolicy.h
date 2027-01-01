@@ -3,9 +3,9 @@
 
 struct HandlePolicy {
     virtual void Slot0();
-    virtual bool IsHandleObjectAvailable(uint32_t typeId, uint64_t handle);
+    virtual bool HandleIsType(uint32_t typeId, uint64_t handle);
     virtual void Slot2();
-    virtual bool HandleIsType(uint64_t handle);
+    virtual bool IsHandleLoaded(uint64_t handle);
     virtual void Slot4();
     virtual void Slot5();
     virtual void Slot6();

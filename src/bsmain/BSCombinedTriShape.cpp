@@ -1,4 +1,8 @@
 // Functions of bsmain/BSCombinedTriShape in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiRefObject.h"
@@ -29,6 +33,7 @@
 #include "BSFixedString.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSStaticArray_unsigned_int.h"
+#include "BSTArray.inl"
 
 // @f4 0x141cff910  bsmain/BSCombinedTriShape.cpp:57
 namespace ns_BSCombinedTriShape_TextureArrayDescription_Initialize {
@@ -779,7 +784,7 @@ void BSCombinedTriShapeUtil_DecRef(CombineObjectsMaterialHandle* apHandle)
 
 // @f4 0x141d01030  bsmain/BSCombinedTriShape.cpp:214
 namespace ns_CreateNS_BSCombinedTriShape_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSCombinedTriShape::Create
 void BSCombinedTriShape_CreateObject();
 
 void CreateNS_BSCombinedTriShape_Create(void)
@@ -1239,14 +1244,6 @@ protected:
 };
 
 // src: PC_PDB_2019 0x141b41e60
-class BSFixedString {
-public:
-    ~BSFixedString();
-
-private:
-    // src: reasoned name (pointer to the interned string)
-    const char* pData;
-};
 
 
 // src: PC_PDB_2019 0x141d018d0
@@ -1366,7 +1363,7 @@ OwnedRef** NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTriS
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -1379,7 +1376,7 @@ namespace ns_NiPointer_BSTextureArray_StaticTexture_operator_assign_BSCombinedTr
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -1400,7 +1397,7 @@ NiPointer_BSTextureArray_StaticTexture* NiPointer_BSTextureArray_StaticTexture_o
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -1599,27 +1596,8 @@ void* BSCombinedTriShape_TextureFileNameArray_scalar_deleting_dtor(void* apArg1,
 }   // namespace ns_BSCombinedTriShape_TextureFileNameArray_scalar_deleting_dtor
 
 // @f4 0x141d01ea0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Add { class Texture; }   // BSGraphics::Texture
+template unsigned int BSTArray<ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Add::Texture*, BSTArrayHeapAllocator>::Add(ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Add::Texture* const&);
 
 // @f4 0x141d01f00  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Add {
@@ -1638,40 +1616,16 @@ uint32_t BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Add(uint64_
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Add
 
 // @f4 0x141d01f70  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_AddUninitialized {
-struct BSGraphics_Texture;  // BSGraphics::Texture
-
-// BSTArray<BSGraphics::Texture*, BSTArrayHeapAllocator>
-struct BSGraphics_TexturePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSGraphics_TexturePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSGraphics_Texture*));
-}
-}   // namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_AddUninitialized
+namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_AddUninitialized { class Texture; }   // BSGraphics::Texture
+template unsigned int BSTArray<ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_AddUninitialized::Texture*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141d01fb0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSCombinedTriShape {
-struct BSCombinedTriShape_WorldData;  // BSCombinedTriShape::WorldData
-
-// BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator>
-struct BSCombinedTriShape_WorldDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct WorldData {
+    uint64_t f[30];   // size 0xf0
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSCombinedTriShape_WorldDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 240  /* sizeof(BSCombinedTriShape::WorldData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BSCombinedTriShape
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSCombinedTriShape::WorldData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141d01ff0  bscore/bsstaticarray.h:78
 namespace ns_BSStaticArray_unsigned_int_AllocateElements {
@@ -1704,55 +1658,19 @@ void BSStaticArray_unsigned_int_AllocateElements(BSStaticArray_unsigned_int* own
 }   // namespace ns_BSStaticArray_unsigned_int_AllocateElements
 
 // @f4 0x141d02060  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Clear {
-struct BSGraphics_Texture;  // BSGraphics::Texture
-
-// BSTArray<BSGraphics::Texture*, BSTArrayHeapAllocator>
-struct BSGraphics_TexturePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSGraphics_TexturePtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Clear
+namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Clear { class Texture; }   // BSGraphics::Texture
+template void BSTArray<ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_Clear::Texture*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141d02090  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Clear {
-struct BSCombinedTriShape_WorldData;  // BSCombinedTriShape::WorldData
-
-// BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator>
-struct BSCombinedTriShape_WorldDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct WorldData {
+    uint64_t f[30];   // size 0xf0
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSCombinedTriShape_WorldDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_Clear::WorldData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141d020c0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_ConstructDefaultItems_BSCombinedTriShape {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO;
 
 struct NiTransform {
@@ -1835,48 +1753,16 @@ const NiRTTI* BSCombinedTriShape_GetRTTI(const BSCombinedTriShape*)
 }   // namespace ns_BSCombinedTriShape_GetRTTI
 
 // @f4 0x141d02220  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_InitialReserve {
-// BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 8-byte items, with a functor
-// that lets it grow or free the array's BSTArrayHeapAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_InitialReserve(uint32_t a_count);
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;  // 10
-};
-
-void Array::BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 8);
-}
-}   // namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_InitialReserve
+namespace ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_InitialReserve { class Texture; }   // BSGraphics::Texture
+template bool BSTArray<ns_BSTArray_BSGraphics_Texture_BSTArrayHeapAllocator_InitialReserve::Texture*, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141d02260  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSCombinedTriShape {
-// BSTArray_InitialReserve_BSCombinedTriShape: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 240-byte items, with a functor
-// that lets it grow or free the array's BSTArrayHeapAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_InitialReserve_BSCombinedTriShape(uint32_t a_count);
-
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;  // 10
+struct WorldData {
+    uint64_t f[30];   // size 0xf0
 };
-
-void Array::BSTArray_InitialReserve_BSCombinedTriShape(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 240);
-}
 }   // namespace ns_BSTArray_InitialReserve_BSCombinedTriShape
+template bool BSTArray<ns_BSTArray_InitialReserve_BSCombinedTriShape::WorldData, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141d022a0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_InitialSetup {
@@ -1964,23 +1850,11 @@ void ReleaseReferencedResourceStorage(TextureFileNameArray* apPtr)
 
 // @f4 0x141d023c0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_SetAllocSize {
-struct BSCombinedTriShape_WorldData;  // BSCombinedTriShape::WorldData
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator>
-struct BSCombinedTriShape_WorldDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct WorldData {
+    uint64_t f[30];   // size 0xf0
 };
-
-// Grows or shrinks the block to room for newSize items.
-void BSCombinedTriShape_WorldDataArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 240  /* sizeof(BSCombinedTriShape::WorldData) */);
-}
 }   // namespace ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSCombinedTriShape_WorldData_BSTArrayHeapAllocator_SetAllocSize::WorldData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x141d02420  bscore/bsstaticarray.h:142
 namespace ns_BSStaticArray_unsigned_int_SetSize {
@@ -2140,7 +2014,7 @@ void init_BSCombinedTriShape_ms_RTTI()
 
 // @f4 0x142bfec60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSCombinedTriShape {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSCombinedTriShape()
 {

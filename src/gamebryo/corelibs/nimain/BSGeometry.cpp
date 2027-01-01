@@ -685,14 +685,6 @@ public:
     T Flags;
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-
-
 class NiAVObject : public NiObjectNET {
 public:
     virtual void UpdateControllers(NiUpdateData&);
@@ -742,7 +734,7 @@ void BSGeometry::UpdateSelectedDownwardPass(NiUpdateData& UpdateData, unsigned i
     if (m_uFlags.GetBit(8))
         UpdatePropertyControllers(UpdateData);
 
-    BSShaderProperty* shader = static_cast<BSShaderProperty*>(spProperties[1].m_pObject);
+    BSShaderProperty* shader = static_cast<BSShaderProperty*>(spProperties[1].getPtr());
     if (shader && (shader->ulFlags & (uint64_t(1) << BSShaderProperty::BSSP_FLAG_EFFECT_LIGHTING)) > 0)
         UpdateData.Flags |= 0x200000;
 }
@@ -767,14 +759,6 @@ public:
     bool GetBit(T mask) const { return (Flags & mask) != 0; }
     T Flags;
 };
-
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-
 
 class NiAVObject : public NiObjectNET {
 public:
@@ -825,7 +809,7 @@ void BSGeometry::UpdateRigidDownwardPass(NiUpdateData& UpdateData, unsigned int 
     if (m_uFlags.GetBit(8))
         UpdatePropertyControllers(UpdateData);
 
-    BSShaderProperty* shader = static_cast<BSShaderProperty*>(spProperties[1].m_pObject);
+    BSShaderProperty* shader = static_cast<BSShaderProperty*>(spProperties[1].getPtr());
     if (shader && (shader->ulFlags & (uint64_t(1) << BSShaderProperty::BSSP_FLAG_EFFECT_LIGHTING)) > 0)
         UpdateData.Flags |= 0x200000;
 }
@@ -1090,39 +1074,6 @@ public:
     volatile long m_uiRefCount;
 };
 
-// src: PC_PDB_2019 (class name)
-template <class T>
-class NiPointer {
-public:
-    NiPointer(T* pObject = nullptr) : m_pObject(pObject)
-    {
-        if (m_pObject) {
-            m_pObject->IncRefCount();
-        }
-    }
-    ~NiPointer()
-    {
-        if (m_pObject) {
-            m_pObject->DecRefCount();
-        }
-    }
-    NiPointer& operator=(const NiPointer& kPtr)
-    {
-        if (m_pObject != kPtr.m_pObject) {
-            if (kPtr.m_pObject) {
-                kPtr.m_pObject->IncRefCount();
-            }
-            T* pOld = m_pObject;
-            m_pObject = kPtr.m_pObject;
-            if (pOld) {
-                pOld->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* m_pObject;
-};
 
 namespace BSSkin {
     class Instance : public NiObject {
@@ -1158,19 +1109,19 @@ void BSGeometry::ProcessClone(NiCloningProcess& kCloning)
     kCloning.m_kCloneMap.GetAt(this, pkClone);
     BSGeometry* pkDest = static_cast<BSGeometry*>(pkClone);
 
-    BSSkin::Instance* pkSkin = spSkinInstance.m_pObject;
+    BSSkin::Instance* pkSkin = spSkinInstance;
     if (pkSkin) {
         NiObject* pkSkinClone = nullptr;
         if (kCloning.m_kCloneMap.GetAt(pkSkin, pkSkinClone)) {
             pkDest->SetSkinInstance(static_cast<BSSkin::Instance*>(pkSkinClone));
         } else {
-            pkDest->SetSkinInstance(static_cast<BSSkin::Instance*>(spSkinInstance.m_pObject->CreateClone(kCloning)));
-            spSkinInstance.m_pObject->ProcessClone(kCloning);
+            pkDest->SetSkinInstance(static_cast<BSSkin::Instance*>(spSkinInstance->CreateClone(kCloning)));
+            spSkinInstance->ProcessClone(kCloning);
         }
     }
 
-    if (pkDest->spProperties[1].m_pObject) {
-        pkDest->spProperties[1].m_pObject->PostLinkObject(this);
+    if (pkDest->spProperties[1]) {
+        pkDest->spProperties[1]->PostLinkObject(this);
     }
 }
 }   // namespace ns_BSGeometry_ProcessClone
@@ -1879,23 +1830,25 @@ int BSGeometry_IsMultiIndexTriShape(const BSGeometry*)
 }
 
 // @f4 0x141bb1930  gamebryo/corelibs/nimain/NiAVObject.inl:194
+// src: PDB 1.10.155 name NiAVObject::QHasPropController.
 // A game object whose header carries a packed bitfield at offset 0x108.
 struct FlagHolder {
     char prefix[0x108];
     uint64_t m_uFlags;
 };
 
-// get_packed_flag_bit46: reads bit 46 of the packed flags word (src: reasoned name).
-uint64_t get_packed_flag_bit46(const FlagHolder* holder)
+// get_packed_flag_bit46: reads bit 46 of the packed flags word (description (ours): ).
+uint64_t NiAVObject_QHasPropController(const FlagHolder* holder)
 {
     return (holder->m_uFlags >> 46) & 1;
 }
 
 // @f4 0x141bb1940  bsshader/BSShaderProperty.h:378
+// src: PDB 1.10.155 name BSShaderProperty::SetFlagNoRenderPassClear.
 // name: set/clear bit at +0x30
 
-// src: reasoned name (sets or clears one bit of a 64-bit flag word at offset 0x30)
-void SetFlagBit64(BSShaderProperty* object, uint32_t aiFlag, bool abSetFlag)
+// description (ours): (sets or clears one bit of a 64-bit flag word at offset 0x30)
+void BSShaderProperty_SetFlagNoRenderPassClear(BSShaderProperty* object, uint32_t aiFlag, bool abSetFlag)
 {
     uint64_t uimask = static_cast<uint64_t>(1) << aiFlag;
     if (abSetFlag) {

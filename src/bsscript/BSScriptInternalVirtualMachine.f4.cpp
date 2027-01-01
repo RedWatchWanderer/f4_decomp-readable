@@ -14285,7 +14285,7 @@ struct StackTable {
 struct VirtualMachine {
   struct Methods {
     void *preceding[61];
-    void (*PostError)(const VirtualMachine *, const ICachedErrorMessage &,
+    void (*PostCachedErrorToLogger)(const VirtualMachine *, const ICachedErrorMessage &,
                       unsigned);
   } *methods;
   char before[0xbd58];
@@ -14315,7 +14315,7 @@ bool VirtualMachine::SaveStackTable(BSStorage &akStorage) const {
   if (!bsaveSucceeded) {
     CachedErrorMessageImpl<const char *> msg(
         "Unable to write stack table to save game");
-    methods->PostError(this, msg, 2);
+    methods->PostCachedErrorToLogger(this, msg, 2);
   }
   return bsaveSucceeded;
 }
@@ -16585,10 +16585,10 @@ struct IHandleReaderWriter {
 struct IObjectHandlePolicy {
     virtual ~IObjectHandlePolicy();
     virtual bool HandleIsType(uint32_t auiTypeID, uint64_t auiHandle) const = 0;
+    virtual bool GetHandleType(uint64_t auiHandle, uint32_t& typeId) const = 0;
+    virtual bool IsHandleLoaded(uint64_t auiHandle) const = 0;
     virtual bool IsHandleObjectAvailable(uint64_t auiHandle) const = 0;
-    virtual bool ShouldPersistHandle(uint64_t auiHandle) const = 0;
-    virtual void PersistHandle(uint64_t auiHandle) = 0;
-    virtual void UnpersistHandle(uint64_t auiHandle) = 0;
+    virtual bool ShouldAttemptToCleanHandle(uint64_t auiHandle) const = 0;
     virtual uint64_t EmptyHandle() const = 0;
 };
 
@@ -16760,24 +16760,11 @@ bool BSScript::Internal::VirtualMachine::LoadEventRelays(BSStorage const& akStor
 
 // @f4 0x14274b470  bsscript/BSScriptInternalVirtualMachine.cpp:775
 namespace ns_BSScript_Internal_WriteSingleObjectFunctor_WriteObjectToDisk {
-class BSFixedString;
 void BSFixedString_ctor(BSFixedString *);
 void BSFixedString_ctor_char(BSFixedString *, const char *);
 void BSFixedString_dtor(BSFixedString *);
 extern BSFixedString &BSFixedString_operator_assign(BSFixedString *, const BSFixedString &);
 extern const char *BSFixedString_QString(const BSFixedString *);
-
-class BSFixedString {
-public:
-  const char *pData;
-  BSFixedString() { BSFixedString_ctor(this); }
-  explicit BSFixedString(const char *text) { BSFixedString_ctor_char(this, text); }
-  ~BSFixedString() { BSFixedString_dtor(this); }
-  BSFixedString &operator=(const BSFixedString &rhs) {
-    return BSFixedString_operator_assign(this, rhs);
-  }
-  const char *QString() const { return BSFixedString_QString(this); }
-};
 
 namespace BSScript {
 class ICachedErrorMessage;
@@ -17226,7 +17213,7 @@ namespace BSScript
         virtual ~ObjectTypeInfo();
 
         long uiRefCount;
-        BSFixedString sName;                                // name guessed
+        BSFixedString sName;                                // src: PDB 1.10.155 (name)
         BSTSmartPointer<ObjectTypeInfo> spParentTypeInfo;   // name guessed
     };
 

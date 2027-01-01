@@ -70,7 +70,7 @@ struct Target {
 // First word of the singleton is a dispatch table; slot 12 releases a target.
 struct DispatchTable {
     void* reserved[12];
-    void (*release)(void* self, Target* target);
+    void (*Free)(void* self, Target* target);
 };
 
 struct GlobalObject {
@@ -84,7 +84,7 @@ Target* Scaleform_Render_ShapeDataFloatMP_scalar_deleting_dtor(Target* self, int
     Scaleform_Render_ShapeMeshProvider_dtor(self);
     if (flags & 1) {
         GlobalObject* manager = Scaleform_Memory_pGlobalHeap;
-        manager->table->release(manager, self);
+        manager->table->Free(manager, self);
     }
     return self;
 }
@@ -113,7 +113,7 @@ void ShapeDataFloatMP::CountLayers()
 // @f4 0x142b365f0  Scaleform/kernel/sf_array.h:100
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

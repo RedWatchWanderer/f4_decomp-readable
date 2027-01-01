@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathSmootherPOV in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -11,6 +12,7 @@
 #include <type_traits>
 #include "types/ScrapHeap.h"
 #include "types/BSPathSmootherPOV.h"
+#include "BSTArray.inl"
 
 // @f4 0x1424cd7d0  bspathfinding/BSPathSmootherPOV.cpp:355
 namespace ns_BSPathSmootherPOVSearch_AddPOVForVert {
@@ -615,37 +617,7 @@ StaticAvoidNodeScrapBSTArray* StaticAvoidNodeScrapBSTArray::BSTArray(uint32_t ai
 }   // namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_ctor
 
 // @f4 0x1424d4530  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class ScrapHeap;
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<BSPathSmootherPOV*, BSScrapArrayAllocator>::Add(BSPathSmootherPOV* const&);
 
 // @f4 0x1424d4590  bscore/BSTArray.inl:584
 namespace ns_BSTArray_Add_BSPathSmootherPOVNode {
@@ -690,24 +662,8 @@ uint32_t BSTArray_Add_BSPathSmootherPOVNode(SmallPointerArray* array, void* cons
 }   // namespace ns_BSTArray_Add_BSPathSmootherPOVNode
 
 // @f4 0x1424d4610  bscore/BSTArray.inl:584
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_BSNavmesh_BSScrapArrayAllocator_Add(ScrapArray* array, void** element)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *element;
-        }
-    }
-    return iindex;
-}
+class BSNavmesh;
+template unsigned int BSTArray<BSNavmesh*, BSScrapArrayAllocator>::Add(BSNavmesh* const&);
 
 // @f4 0x1424d4670  bscore/BSTArray.inl:584
 class BSScrapArrayAllocator;
@@ -757,23 +713,7 @@ uint32_t BSPathSmootherPOVNodeArrayScrap::Add(const BSPathSmootherPOVNode& aValu
 }   // namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_Add
 
 // @f4 0x1424d4910  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_AddUninitialized {
-struct BSPathSmootherPOV;  // BSPathSmootherPOV
-class ScrapHeap;
-
-// BSTArray<BSPathSmootherPOV*, BSScrapArrayAllocator>
-struct BSPathSmootherPOVPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathSmootherPOVPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSPathSmootherPOV*));
-}
-}   // namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BSPathSmootherPOV*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1424d4950  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSPathSmootherPOVNode {
@@ -807,293 +747,100 @@ uint32_t BSTArray_AddUninitialized_BSPathSmootherPOVNode(Array* array)
 }   // namespace ns_BSTArray_AddUninitialized_BSPathSmootherPOVNode
 
 // @f4 0x1424d4990  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_AddUninitialized {
-struct BSNavmesh;  // BSNavmesh
-class ScrapHeap;
-
-// BSTArray<BSNavmesh*, BSScrapArrayAllocator>
-struct BSNavmeshPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSNavmeshPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSNavmesh*));
-}
-}   // namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_AddUninitialized
+class BSNavmesh;
+template unsigned int BSTArray<BSNavmesh*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1424d49d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_AddUninitialized {
-struct AngleSinCosArc;  // AngleSinCosArc
-class ScrapHeap;
-
-// BSTArray<AngleSinCosArc, BSScrapArrayAllocator>
-struct AngleSinCosArcArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct AngleSinCosArc {
+    uint32_t f[5];   // size 0x14
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t AngleSinCosArcArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 20  /* sizeof(AngleSinCosArc) */);
-}
 }   // namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_AddUninitialized::AngleSinCosArc, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1424d4a10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_AddUninitialized {
-struct BSPathSmootherPOVLink;  // BSPathSmootherPOVLink
-class ScrapHeap;
-
-// BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>
-struct BSPathSmootherPOVLinkArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSPathSmootherPOVLink {
+    uint64_t f[12];   // size 0x60
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathSmootherPOVLinkArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 96  /* sizeof(BSPathSmootherPOVLink) */);
-}
 }   // namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_AddUninitialized::BSPathSmootherPOVLink, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1424d4a50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_AddUninitialized {
-struct BSPathSmootherPOVNode;  // BSPathSmootherPOVNode
-class ScrapHeap;
-
-// BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>
-struct BSPathSmootherPOVNodeArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct BSPathSmootherPOVNode {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSPathSmootherPOVNodeArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSPathSmootherPOVNode) */);
-}
 }   // namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_AddUninitialized::BSPathSmootherPOVNode, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1424d4a90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_PathEdgeVert_BSScrapArrayAllocator_AddUninitialized {
-struct PathEdgeVert;  // PathEdgeVert
-class ScrapHeap;
-
-// BSTArray<PathEdgeVert, BSScrapArrayAllocator>
-struct PathEdgeVertArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct PathEdgeVert {
+    uint64_t f[5];   // size 0x28
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t PathEdgeVertArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(PathEdgeVert) */);
-}
 }   // namespace ns_BSTArray_PathEdgeVert_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_PathEdgeVert_BSScrapArrayAllocator_AddUninitialized::PathEdgeVert, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1424d56e0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_BSNavmesh_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BSNavmesh_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_InitialReserve
+class BSNavmesh;
+template bool BSTArray<BSNavmesh*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1424d5720  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_InitialReserve {
-// BSTArray_AngleSinCosArc_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 20-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_AngleSinCosArc_BSScrapArrayAllocator_InitialReserve(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
+struct AngleSinCosArc {
+    uint32_t f[5];   // size 0x14
 };
-
-void Array::BSTArray_AngleSinCosArc_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 20);
-}
 }   // namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_InitialReserve::AngleSinCosArc, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1424d5760  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_InitialReserve {
-// BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 96-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_InitialReserve(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
+struct BSPathSmootherPOVLink {
+    uint64_t f[12];   // size 0x60
 };
-
-void Array::BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 96);
-}
 }   // namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_InitialReserve::BSPathSmootherPOVLink, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1424d57a0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_InitialReserve {
-// BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 16-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_InitialReserve(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
+struct BSPathSmootherPOVNode {
+    uint64_t f[2];   // size 0x10
 };
-
-void Array::BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
 }   // namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_InitialReserve::BSPathSmootherPOVNode, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1424d57e0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_PathEdgeVert_BSScrapArrayAllocator_InitialReserve {
-// BSTArray_PathEdgeVert_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 40-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_PathEdgeVert_BSScrapArrayAllocator_InitialReserve(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
+struct PathEdgeVert {
+    uint64_t f[5];   // size 0x28
 };
-
-void Array::BSTArray_PathEdgeVert_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 40);
-}
 }   // namespace ns_BSTArray_PathEdgeVert_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_PathEdgeVert_BSScrapArrayAllocator_InitialReserve::PathEdgeVert, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1424d5820  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_InitialReserve {
-// BSTArray_StaticAvoidNode_BSScrapArrayAllocator_InitialReserve: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 20-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_StaticAvoidNode_BSScrapArrayAllocator_InitialReserve(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
+struct StaticAvoidNode {
+    uint32_t f[5];   // size 0x14
 };
-
-void Array::BSTArray_StaticAvoidNode_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 20);
-}
 }   // namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_InitialReserve::StaticAvoidNode, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1424d5d80  bscore/BSTArray.inl:451
-namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_SetAllocSize {
-struct BSPathSmootherPOV;  // BSPathSmootherPOV
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSPathSmootherPOV*, BSScrapArrayAllocator>
-struct BSPathSmootherPOVPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void BSPathSmootherPOVPtrArrayScrap::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, sizeof(BSPathSmootherPOV*));
-}
-}   // namespace ns_BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<BSPathSmootherPOV*, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1424d5dc0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_SetAllocSize {
-struct BSPathSmootherPOVLink;  // BSPathSmootherPOVLink
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>
-struct BSPathSmootherPOVLinkArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct BSPathSmootherPOVLink {
+    uint64_t f[12];   // size 0x60
 };
-
-// Grows or shrinks the block to room for newSize items.
-void BSPathSmootherPOVLinkArrayScrap::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 96  /* sizeof(BSPathSmootherPOVLink) */);
-}
 }   // namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_SetAllocSize::BSPathSmootherPOVLink, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1424d5e00  bscore/BSTArray.inl:451
 namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_SetAllocSize {
-struct BSPathSmootherPOVNode;  // BSPathSmootherPOVNode
-class ScrapHeap;
-
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>
-struct BSPathSmootherPOVNodeArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+struct BSPathSmootherPOVNode {
+    uint64_t f[2];   // size 0x10
 };
-
-// Grows or shrinks the block to room for newSize items.
-void BSPathSmootherPOVNodeArrayScrap::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, 16  /* sizeof(BSPathSmootherPOVNode) */);
-}
 }   // namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_SetAllocSize::BSPathSmootherPOVNode, BSScrapArrayAllocator>::SetAllocSize(unsigned int);

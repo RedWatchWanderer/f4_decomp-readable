@@ -1,4 +1,5 @@
 // Functions of shared/misc/BGSDynamicPersistenceManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -29,6 +30,11 @@
 #include "TESForm.h"
 #include "enums/BSContainer.h"
 #include "enums/BS_TASK_STATE.h"
+#include "BSTArray.inl"
+#include "NiPointer.h"
+
+template <class T, class Allocator> class BSTArray;
+template <class T> class NiPointer;
 
 // @f4 0x14018b5e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDynamicPersistenceManager_lambda_3917b636_operator_call {
@@ -924,11 +930,13 @@ int BGSDynamicPersistenceManager_lambda_9bd1df53_operator_call(TypeMatcher* matc
 
 // @f4 0x14018d200  bscore/BSScrapArray.inl:84
 namespace ns_BSScrapArray_NiPointer_QueuedPromoteReferencesTask_ctor_BSTArray {
-void BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(void* apThis);
+void BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(void* apThis,
+    const BSTArray<NiPointer<QueuedPromoteReferencesTask>,BSTArrayHeapAllocator>&);
 
-void* BSScrapArray_NiPointer_QueuedPromoteReferencesTask_ctor_BSTArray(void* apThis)
+void* BSScrapArray_NiPointer_QueuedPromoteReferencesTask_ctor_BSTArray(void* apThis,
+    const BSTArray<NiPointer<QueuedPromoteReferencesTask>,BSTArrayHeapAllocator>& aCopy)
 {
-	BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(apThis);
+	BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(apThis, aCopy);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_NiPointer_QueuedPromoteReferencesTask_ctor_BSTArray
@@ -2174,29 +2182,11 @@ void* QueuedPromoteReferencesTask_scalar_deleting_dtor(void* object, uint32_t fl
 }
 
 // @f4 0x14018e690  bscore/BSTArray.inl:584
-namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Add {
-
-// BSTArray<UnloadedRefData, BSTArrayHeapAllocator>
-struct UnloadedRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const UnloadedRefData& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t UnloadedRefDataArray::Add(const UnloadedRefData& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(UnloadedRefData));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<UnloadedRefData*>(data)[iindex]) UnloadedRefData(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::Add(const UnloadedRefData&);
 
 // @f4 0x14018e710  bscore/BSTArray.inl:584
 namespace ns_BSTArray_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator_Add {
-// A reference-counted object; the count sits at +0x30.  src: reasoned name
+// A reference-counted object; the count sits at +0x30.  src: PDB 1.10.155 (name)
 struct QueuedPromoteReferencesTask
 {
     uintptr_t unknown0;
@@ -2349,41 +2339,10 @@ uint32_t Anonymous_namespace_QueuedDemoteArray::AddUninitialized()
 }   // namespace ns_BSTArray_QueuedDemote_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x14018e870  bscore/BSTArray.inl:731
-namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_AddUninitialized {
-struct UnloadedRefData;  // UnloadedRefData
-
-// BSTArray<UnloadedRefData, BSTArrayHeapAllocator>
-struct UnloadedRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t UnloadedRefDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(UnloadedRefData) */);
-}
-}   // namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14018e8b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator {
-struct NiPointerQueuedPromoteReferencesTask;  // NiPointer<QueuedPromoteReferencesTask>
-class ScrapHeap;
-
-// BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapArrayAllocator>
-struct NiPointerQueuedPromoteReferencesTaskArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerQueuedPromoteReferencesTaskArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<QueuedPromoteReferencesTask>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator
+template unsigned int BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14018e8f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NiPointer_QueuedPromoteReferencesTask {
@@ -2512,25 +2471,7 @@ void Anonymous_namespace_QueuedDemoteArray::Clear(bool abFreeMemory)
 }   // namespace ns_BSTArray_QueuedDemote_BSTArrayHeapAllocator_Clear
 
 // @f4 0x14018ea20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Clear {
-struct UnloadedRefData;  // UnloadedRefData
-
-// BSTArray<UnloadedRefData, BSTArrayHeapAllocator>
-struct UnloadedRefDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void UnloadedRefDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_UnloadedRefData_BSTArrayHeapAllocator_Clear
+template void BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14018ea50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator {
@@ -2810,9 +2751,7 @@ void BSTArray_QueuedDemote_BSTArrayHeapAllocator_DestructItems()
 
 // @f4 0x14018ede0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_UnloadedRefData_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14018edf0  bscore/BSTArray.inl:1452
 struct RefCountedObject
@@ -3523,7 +3462,7 @@ extern "C" float vBS2HkScaleSC_BGSDynamicPersistenceManager;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSDynamicPersistenceManager;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSDynamicPersistenceManager;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSDynamicPersistenceManager()
 {
     float v = fBS2HkScaleSC_BGSDynamicPersistenceManager;
@@ -3540,7 +3479,7 @@ extern "C" float vHk2BSScaleSC_BGSDynamicPersistenceManager;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSDynamicPersistenceManager;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSDynamicPersistenceManager;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSDynamicPersistenceManager()
 {
     float v = fHk2BSScaleSC_BGSDynamicPersistenceManager;
@@ -3568,7 +3507,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -3585,7 +3524,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b58e50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDynamicPersistenceManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDynamicPersistenceManager()
 {
@@ -3594,7 +3533,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSDynamicP
 
 // @f4 0x142b58e60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDynamicPersistenceManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDynamicPersistenceManager()
 {
@@ -3603,7 +3542,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSDy
 
 // @f4 0x142b58e70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDynamicPersistenceManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDynamicPersistenceManager()
 {
@@ -3612,7 +3551,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSDynamicPe
 
 // @f4 0x142b58e80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSDynamicPersistenceManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSDynamicPersistenceManager()
 {
@@ -3620,7 +3559,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSDynamicPersist
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSDynamicPersistenceManager
 
 // @f4 0x142b58e90
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDynamicPersistenceManager()
 {
@@ -3628,7 +3567,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSDynamicPers
 
 // @f4 0x142b58ea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDynamicPersistenceManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSDynamicPersistenceManager()
 {

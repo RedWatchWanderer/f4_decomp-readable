@@ -320,7 +320,7 @@ extern "C" const uint32_t NiInterpolator_INVALID_QUATERNION_m_fZ;
 // The base interpolator constructor.  src: reasoned name
 extern "C" void NiKeyBasedInterpolator_ctor(void* self);
 
-// A reference-counted engine object with its count at +0x08.  src: reasoned name
+// A reference-counted engine object with its count at +0x08.  src: PDB 1.10.155 (name)
 struct NiRotData
 {
     virtual void Slot0();
@@ -508,6 +508,7 @@ uint64_t NiQuaternionInterpolator_GetKeyStride(uint64_t self)
 }
 
 // @f4 0x141c43cd0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:170
+// src: PDB 1.10.155 name NiQuaternionInterpolator::GuaranteeTimeRange.
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20;
@@ -516,14 +517,14 @@ struct Record
 extern void NiRotData_GuaranteeKeysAtStartAndEnd(void* data, float first, float second);
 
 // src: reasoned - forwards two float values to the optional data object.
-void UpdateOptionalData(Record* record, float fStartTime, float fEndTime)
+void NiQuaternionInterpolator_GuaranteeTimeRange(Record* record, float fStartTime, float fEndTime)
 {
     if (record->m_spQuaternionData)
         NiRotData_GuaranteeKeysAtStartAndEnd(record->m_spQuaternionData, fStartTime, fEndTime);
 }
 
 // @f4 0x141c43db0  gamebryo/corelibs/nianimation/NiQuaternionInterpolator.cpp:250
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiQuaternionInterpolator::Create
 void NiQuaternionInterpolator_CreateObject();
 
 void CreateNS_NiQuaternionInterpolator_Create(void)
@@ -570,7 +571,7 @@ OwnedRef** NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator(OwnedRef
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -582,7 +583,7 @@ OwnedRef** NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator(OwnedRef
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -603,7 +604,7 @@ RefCell42a* NiPointer_NiRotData_operator_assign_NiQuaternionInterpolator_2(RefCe
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -797,7 +798,7 @@ extern unsigned char NiKeyBasedInterpolator_ms_RTTI[];  // NiQuaternionInterpola
 
 void *NiRTTI_ctor(void *thisPtr, const char *name, void *parentRTTI);
 
-void *init_NiQuaternionInterpolator_ms_RTTI(void)
+void init_NiQuaternionInterpolator_ms_RTTI(void)
 {
-    return NiRTTI_ctor(NiQuaternionInterpolator_ms_RTTI, "NiQuaternionInterpolator", NiKeyBasedInterpolator_ms_RTTI);
+    NiRTTI_ctor(NiQuaternionInterpolator_ms_RTTI, "NiQuaternionInterpolator", NiKeyBasedInterpolator_ms_RTTI);
 }

@@ -32,28 +32,10 @@
 #include "types/CombatState.h"
 #include "types/CombatAnimation.h"
 #include "enums/BSContainer.h"
+#include "NiPointer.h"
 
 // @f4 0x141011200  game/ai/combat/CombatCoverUtilities.cpp:2747
 namespace ns_CombatCoverActorUtilities_CheckCoverLocation {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  NiPoint3 operator+(const NiPoint3 &p) const {
-    return NiPoint3(x + p.x, y + p.y, z + p.z);
-  }
-  float dot(const NiPoint3 &p) const { return x * p.x + y * p.y + z * p.z; }
-};
 struct CombatCoverEdge {
   char hEdgeAndVertices[0x30];
   NiPoint3 Normal, EdgeVector;
@@ -171,12 +153,12 @@ bool CheckCoverLocation(const Actor *apActor,
               CombatState_GetTargetLocation(apActor->pCombatController->pCombatState);
         NiPoint3 delta =
             targetAnticipatedLocation - apCoverLocation->position();
-        float distance = delta.dot(delta);
+        float distance = delta.Dot(delta);
         if (!(distance >= arCoverRange.fMinRange * arCoverRange.fMinRange &&
               distance <= arCoverRange.fMaxRange * arCoverRange.fMaxRange))
           valid = false;
         if (valid && (targetAnticipatedLocation - apCoverLocation->position())
-                             .dot(apCoverLocation->CoverEdge.Normal) > 0.0f)
+                             .Dot(apCoverLocation->CoverEdge.Normal) > 0.0f)
           valid = false;
         if (valid && (!apCoverLocation->Flags.Test(13) ||
                       Actor_IsPointInAimCone(target, apCoverLocation->position(),
@@ -2416,13 +2398,6 @@ public:
 };
 
 template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
-
-template <class T>
 class CombatFlagsT {
 public:
     T Flags;
@@ -2755,13 +2730,6 @@ class BSTSmartPointer {
 public:
     T* p;
 };
-
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
 
 template <class T>
 class CombatFlagsT {

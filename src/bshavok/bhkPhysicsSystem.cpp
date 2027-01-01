@@ -1,4 +1,9 @@
 // Functions of bshavok/bhkPhysicsSystem in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
 #include <stdint.h>
@@ -30,6 +35,8 @@
 #include "layout/bhkPhysicsSystem.h"
 #include "layout/hkRefPtr_hknpPhysicsSystem.h"
 #include "layout/hknpMotionId.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -331,8 +338,8 @@ bool ShapeFilter::bhkPhysicsSystem_HasInstanceInWorld(const bhkWorld* arWorld) c
 }
 
 // @f4 0x141d83d00  bshavok/bhkPhysicsSystem.cpp:655
-// src: REASONED compares an unsigned field with the requested or fixed value.
-bool QwordAt18Equals(const layout::bhkPhysicsSystem* fields, uint64_t apSystemInstance) {
+// src: PDB 1.10.155 name bhkPhysicsSystem::IsSameInstance; description (ours): compares an unsigned field with the requested or fixed value.
+bool bhkPhysicsSystem_IsSameInstance(const layout::bhkPhysicsSystem* fields, uint64_t apSystemInstance) {
     return reinterpret_cast<uint64_t>(fields->spSystemInstance.m_pntr) == apSystemInstance;
 }
 
@@ -986,7 +993,7 @@ void bhkRagdollSystem_CreateInstanceImpl(bhkRagdollSystem* self, unsigned __int6
 }   // namespace ns_bhkRagdollSystem_CreateInstanceImpl
 
 // @f4 0x141d87260  bshavok/bhkPhysicsSystem.cpp:348
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_bhkPhysicsSystem::Create
 void bhkPhysicsSystem_CreateObject();
 
 void CreateNS_bhkPhysicsSystem_Create(void)
@@ -996,7 +1003,7 @@ void CreateNS_bhkPhysicsSystem_Create(void)
 }
 
 // @f4 0x141d87270  bshavok/bhkPhysicsSystem.cpp:682
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_bhkRagdollSystem::Create
 void bhkRagdollSystem_CreateObject();
 
 void CreateNS_bhkRagdollSystem_Create(void)
@@ -1245,176 +1252,22 @@ void hkDeallocateStack_hknpShapeScalingUtil_ShapePair(ShapePair* ptr, int n)
 }   // namespace ns_hkDeallocateStack_hknpShapeScalingUtil_ShapePair
 
 // @f4 0x141d876a0  bscore/BSScrapArray.inl:35
-namespace ns_BSScrapArray_hknpMaterialId_ctor {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSScrapArray<hknpMaterialId>: a BSTArray<hknpMaterialId, BSScrapArrayAllocator>.
-class HknpMaterialIdScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSScrapArray::BSScrapArray(uint)  // src: modding community (Buffout 4 PDB)
-    HknpMaterialIdScrapArray* BSScrapArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-HknpMaterialIdScrapArray* HknpMaterialIdScrapArray::BSScrapArray(uint32_t auiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, 2  /* sizeof(hknpMaterialId) */);
-    return this;
-}
-}   // namespace ns_BSScrapArray_hknpMaterialId_ctor
+template BSScrapArray<hknpMaterialId>::BSScrapArray(unsigned int);
 
 // @f4 0x141d87710  bscore/BSScrapArray.inl:35
-namespace ns_BSScrapArray_hknpMotionId_ctor {
-// The scrap heap a scratch array takes its blocks from.
-class ScrapHeap;
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor,
-                   uint32_t count, uint32_t itemSize);
-
-// An array of 32-bit items taken from a scrap heap.
-class UintScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase
-{
-};
-
-// Builds an empty array with room for count items and returns it.
-UintScrapBSTArray* BSScrapArray_hknpMotionId_ctor(UintScrapBSTArray* array, uint32_t auiReserveSize)
-{
-    array->heap = nullptr;
-    array->data = nullptr;
-    array->capacity = 0;
-    BSTArrayBase_ctor(array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    BSTArrayBase_InitialReserve(array, &functor, auiReserveSize, sizeof(uint32_t));
-    return array;
-}
-}   // namespace ns_BSScrapArray_hknpMotionId_ctor
+template BSScrapArray<hknpMotionId>::BSScrapArray(unsigned int);
 
 // @f4 0x141d87780  bscore/BSScrapArray.inl:35
-namespace ns_BSScrapArray_hknpMotionPropertiesId_ctor {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSScrapArray<hknpMotionPropertiesId>: a BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator>.
-class HknpMotionPropertiesIdScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSScrapArray::BSScrapArray(uint)  // src: modding community (Buffout 4 PDB)
-    HknpMotionPropertiesIdScrapArray* BSScrapArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-HknpMotionPropertiesIdScrapArray* HknpMotionPropertiesIdScrapArray::BSScrapArray(uint32_t auiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, 2  /* sizeof(hknpMotionPropertiesId) */);
-    return this;
-}
-}   // namespace ns_BSScrapArray_hknpMotionPropertiesId_ctor
+template BSScrapArray<hknpMotionPropertiesId>::BSScrapArray(unsigned int);
 
 // @f4 0x141d877f0  bscore/BSTArray.inl:56
-namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_ctor {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<hknpMaterialId, BSScrapArrayAllocator>
-class HknpMaterialIdScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    HknpMaterialIdScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-HknpMaterialIdScrapBSTArray* HknpMaterialIdScrapBSTArray::BSTArray(uint32_t aiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 2  /* sizeof(hknpMaterialId) */);
-    return this;
-}
-}   // namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_ctor
+template BSTArray<hknpMaterialId, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x141d87860  bscore/BSTArray.inl:56
-namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_ctor {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<hknpMotionId, BSScrapArrayAllocator>
-class HknpMotionIdScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    HknpMotionIdScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-HknpMotionIdScrapBSTArray* HknpMotionIdScrapBSTArray::BSTArray(uint32_t aiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 4  /* sizeof(hknpMotionId) */);
-    return this;
-}
-}   // namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_ctor
+template BSTArray<hknpMotionId, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x141d878d0  bscore/BSTArray.inl:56
-namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_ctor {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator>
-class HknpMotionPropertiesIdScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    HknpMotionPropertiesIdScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-HknpMotionPropertiesIdScrapBSTArray* HknpMotionPropertiesIdScrapBSTArray::BSTArray(uint32_t aiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 2  /* sizeof(hknpMotionPropertiesId) */);
-    return this;
-}
-}   // namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_ctor
+template BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x141d87980  Havok/common/base/container/localarray/hklocalarray.h:35
 namespace ns_hkLocalArray_hknpShapeScalingUtil_ShapePair_ctor {
@@ -1550,160 +1403,22 @@ bhkRagdollSystem* bhkRagdollSystem_ctor(bhkRagdollSystem* apThis)
 }   // namespace ns_bhkRagdollSystem_ctor_bhkPhysicsSystem
 
 // @f4 0x141d87b80
-namespace ns_BSScrapArray_hknpMaterialId_dtor {
-struct BSScrapArray_hknpMaterialId {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_hknpMaterialId_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_hknpMaterialId* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_hknpMaterialId::BSScrapArray_hknpMaterialId_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_hknpMaterialId_dtor
+template BSScrapArray<hknpMaterialId>::~BSScrapArray();
 
 // @f4 0x141d87bb0
-namespace ns_BSScrapArray_hknpMotionId_dtor {
-struct BSScrapArray_hknpMotionId {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_hknpMotionId_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_hknpMotionId* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_hknpMotionId::BSScrapArray_hknpMotionId_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_hknpMotionId_dtor
+template BSScrapArray<hknpMotionId>::~BSScrapArray();
 
 // @f4 0x141d87be0
-namespace ns_BSScrapArray_hknpMotionPropertiesId_dtor {
-struct BSScrapArray_hknpMotionPropertiesId {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_hknpMotionPropertiesId_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_hknpMotionPropertiesId* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_hknpMotionPropertiesId::BSScrapArray_hknpMotionPropertiesId_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_hknpMotionPropertiesId_dtor
+template BSScrapArray<hknpMotionPropertiesId>::~BSScrapArray();
 
 // @f4 0x141d87c10  bscore/BSTArray.inl:155
-namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_dtor {
-struct BSTArray_hknpMaterialId_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_hknpMaterialId_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_hknpMaterialId_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_hknpMaterialId_BSScrapArrayAllocator::BSTArray_hknpMaterialId_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_dtor
+template BSTArray<hknpMaterialId, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x141d87c40  bscore/BSTArray.inl:155
-namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_dtor {
-struct BSTArray_hknpMotionId_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_hknpMotionId_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_hknpMotionId_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_hknpMotionId_BSScrapArrayAllocator::BSTArray_hknpMotionId_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_dtor
+template BSTArray<hknpMotionId, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x141d87c70  bscore/BSTArray.inl:155
-namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_dtor {
-struct BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator::BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_dtor
+template BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x141d87e30  Havok/common/base/types/hkrefptr.inl:61
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
@@ -2108,207 +1823,31 @@ void* bhkRagdollSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_bhkRagdollSystem_scalar_deleting_dtor
 
 // @f4 0x141d883f0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_Add {
-class ScrapHeap;
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* reserved;
-    uint16_t* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t pad;
-    BSTArrayBase base;
-
-    uint32_t BSTArray_hknpMaterialId_BSScrapArrayAllocator_Add(const uint16_t& value);
-};
-
-uint32_t BSScrapArrayAllocator::BSTArray_hknpMaterialId_BSScrapArrayAllocator_Add(const uint16_t& aValue) {
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t iindex = base.AddUninitialized(functor, uiAllocSize, sizeof(uint16_t));
-    if (iindex != static_cast<uint32_t>(-1)) {
-        uint16_t* p = pBuffer + iindex;
-        if (p) *p = aValue;
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<hknpMaterialId, BSScrapArrayAllocator>::Add(const hknpMaterialId&);
 
 // @f4 0x141d88450  bscore/BSTArray.inl:584
-namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_Add {
-// The same machine code as BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,BSScrapArrayAllocator>::Add(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>&) (0x14023eec0); the declarations below are named after that copy's types.
-
-
-// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSScrapArrayAllocator>
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t BSTArray_hknpMotionId_BSScrapArrayAllocator_Add(const hknpMotionId& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSPointerHandleTESObjectREFRBSUntypedPointerHandle215ArrayScrap::BSTArray_hknpMotionId_BSScrapArrayAllocator_Add(const hknpMotionId& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(hknpMotionId));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<hknpMotionId*>(data)[iindex]) hknpMotionId(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<hknpMotionId, BSScrapArrayAllocator>::Add(const hknpMotionId&);
 
 // @f4 0x141d884b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_Add {
-
-// BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator>
-struct HknpMotionPropertiesIdArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const hknpMotionPropertiesId& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t HknpMotionPropertiesIdArrayScrap::Add(const hknpMotionPropertiesId& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(hknpMotionPropertiesId));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<hknpMotionPropertiesId*>(data)[iindex]) hknpMotionPropertiesId(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator>::Add(const hknpMotionPropertiesId&);
 
 // @f4 0x141d88510  bscore/BSTArray.inl:731
-namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_AddUninitialized {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_hknpMaterialId_BSScrapArrayAllocator_AddUninitialized();
-};
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_hknpMaterialId_BSScrapArrayAllocator_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 2);
-}
-}   // namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<hknpMaterialId, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141d88550  bscore/BSTArray.inl:731
-namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_AddUninitialized {
-struct HknpMotionId;  // hknpMotionId
-class ScrapHeap;
-
-// BSTArray<hknpMotionId, BSScrapArrayAllocator>
-struct HknpMotionIdArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HknpMotionIdArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(hknpMotionId) */);
-}
-}   // namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<hknpMotionId, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141d88590  bscore/BSTArray.inl:731
-namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_AddUninitialized {
-struct HknpMotionPropertiesId;  // hknpMotionPropertiesId
-class ScrapHeap;
-
-// BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator>
-struct HknpMotionPropertiesIdArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t HknpMotionPropertiesIdArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 2  /* sizeof(hknpMotionPropertiesId) */);
-}
-}   // namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141d885d0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_hknpMaterialId_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_hknpMaterialId_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_Clear
+template void BSTArray<hknpMaterialId, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x141d88600  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_hknpMotionId_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_hknpMotionId_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_Clear
+template void BSTArray<hknpMotionId, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x141d88630  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_Clear
+template void BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x141d88690  bshavok/bhkPhysicsSystem.h:55
 class NiRTTI;
@@ -2349,120 +1888,16 @@ void* bhkWorld_Getbhk(const char* apWorld)
 }
 
 // @f4 0x141d886c0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_hknpMaterialId_BSScrapArrayAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_hknpMaterialId_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 2);
-}
-}   // namespace ns_BSTArray_hknpMaterialId_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<hknpMaterialId, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141d88700  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_hknpMotionId_BSScrapArrayAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_hknpMotionId_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 4);
-}
-}   // namespace ns_BSTArray_hknpMotionId_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<hknpMotionId, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141d88740  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 2);
-}
-}   // namespace ns_BSTArray_hknpMotionPropertiesId_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<hknpMotionPropertiesId, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141d88780  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpShapeScalingUtil_ShapePair_clearAndDeallocate {
-// Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
-// to every operation that allocates or frees.
-
-
-namespace hkArrayUtil
-{
-// Destroys n elements, last first.
-template <class T>
-__forceinline void destruct(T* ptr, int numElements)
-{
-    for (int i = numElements - 1; i >= 0; --i)
-        ptr[i].~T();
-}
-}
-
-template <class T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class T>
-__forceinline void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc._bufFree<T>(m_data, getCapacity());
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-
 class hknpShapeScalingUtil
 {
 public:
@@ -2475,26 +1910,11 @@ public:
         void* unk08;
     };
 };
-
-// src: PC_PDB_2019 0x141d88780
-template <>
-void hkArrayBase<hknpShapeScalingUtil::ShapePair>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc._bufFree<hknpShapeScalingUtil::ShapePair>(m_data, getCapacity());
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArrayBase_hknpShapeScalingUtil_ShapePair_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hknpShapeScalingUtil_ShapePair_clearAndDeallocate::hknpShapeScalingUtil::ShapePair>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141d88810  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpShapeScalingUtil_ShapePair_pushBack {
-
-
-
-
-
 namespace hknpShapeScalingUtil
 {
 struct ShapePair
@@ -2508,31 +1928,8 @@ struct ShapePair
     }
 };
 }
-
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-public:
-    void _pushBack(hkMemoryAllocator& alloc, const Element& t);
-};
-
-// src: PC_PDB_2019 0x141d88810
-template <>
-void hkArrayBase<hknpShapeScalingUtil::ShapePair>::_pushBack(hkMemoryAllocator& alloc, const hknpShapeScalingUtil::ShapePair& t)
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-    {
-        hkArrayUtil::_reserveMore(alloc, this, sizeof(hknpShapeScalingUtil::ShapePair));
-    }
-    new (m_data + m_size) hknpShapeScalingUtil::ShapePair(t);
-    ++m_size;
-}
 }   // namespace ns_hkArrayBase_hknpShapeScalingUtil_ShapePair_pushBack
+template void hkArrayBase<ns_hkArrayBase_hknpShapeScalingUtil_ShapePair_pushBack::hknpShapeScalingUtil::ShapePair>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hknpShapeScalingUtil_ShapePair_pushBack::hknpShapeScalingUtil::ShapePair&);
 
 // @f4 0x141d889e0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpShapeScalingUtil_ShapePair_clear {
@@ -2570,185 +1967,6 @@ void hkArrayBase<hknpShapeScalingUtil_ShapePair_dtor::ShapePair>::clear()
 
 // @f4 0x141d88a30  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpShapeScalingUtil {
-// Havok's array base: storage, size and capacity with a "do not deallocate" flag; the allocator is passed
-// to every operation that allocates or frees.
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-
-    template <class T>
-    void _bufFree(T* p, int numElements) { bufFree(p, numElements * int(sizeof(T))); }
-
-    // Allocates room for at least numInOut elements and returns how many fit.
-    template <class T>
-    T* _bufAlloc(int& numInOut)
-    {
-        int numBytes = numInOut * int(sizeof(T));
-        T* p = bufAlloc(numBytes);
-        numInOut = numBytes / int(sizeof(T));
-        return p;
-    }
-};
-
-namespace hkTrait
-{
-template <bool B>
-struct TraitBool
-{
-    enum
-    {
-        result = B
-    };
-};
-}
-
-
-struct hkArrayUtil
-{
-    // Destroys n elements, last first.
-    template <class T>
-    static __forceinline void destruct(T* ptr, int numElements)
-    {
-        for (int i = numElements - 1; i >= 0; --i)
-            ptr[i].~T();
-    }
-
-    // Copy-constructs n plain-data elements from one value.
-    template <class T>
-    static __forceinline void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-
-    // Copies n plain-data elements.
-    template <class T>
-    static __forceinline void copy(T* dst, const T* src, int n)
-    {
-        for (int i = 0; i < n; ++i)
-            dst[i] = src[i];
-    }
-
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-};
-
-template <class T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-    void _pushBack(hkMemoryAllocator& alloc, const T& t);
-    void _setSize(hkMemoryAllocator& alloc, int n, const T& fill);
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& a, hkTrait::TraitBool<true>);
-
-public:
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class T>
-__forceinline void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc._bufFree<T>(m_data, getCapacity());
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-
-template <class T>
-__forceinline void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil::_reserveMore(alloc, this, int(sizeof(T)));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-    m_size++;
-}
-
-template <class T>
-__forceinline void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, const T& fill)
-{
-    const int cap = getCapacity();
-    if (cap < n)
-    {
-        int cap2 = 2 * cap;
-        int newSize = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newSize, int(sizeof(T)));
-    }
-    hkArrayUtil::destruct<T>(m_data + n, m_size - n);
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, n - m_size, fill);
-    m_size = n;
-}
-
-// The container heap allocator's shared instance.
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    void pushBack(const T& t);
-    void clearAndDeallocate();
-    T* expandBy(int n);
-};
-
-template <class T, class Allocator>
-__forceinline void hkArray<T, Allocator>::pushBack(const T& t)
-{
-    this->_pushBack(Allocator::get(), t);
-}
-
-template <class T, class Allocator>
-__forceinline void hkArray<T, Allocator>::clearAndDeallocate()
-{
-    this->_clearAndDeallocate(Allocator::get());
-}
-
-template <class T, class Allocator>
-__forceinline T* hkArray<T, Allocator>::expandBy(int n)
-{
-    const int oldSize = this->m_size;
-    const int newSize = oldSize + n;
-    const int cap = this->getCapacity();
-    if (cap < newSize)
-    {
-        int cap2 = 2 * cap;
-        hkArrayUtil::_reserve(Allocator::get(), this, (newSize < cap2) ? cap2 : newSize, int(sizeof(T)));
-    }
-    this->m_size += n;
-    return this->m_data + oldSize;
-}
-
 class hknpShapeScalingUtil
 {
 public:
@@ -2761,14 +1979,8 @@ public:
         void* unk08;
     };
 };
-
-// src: PC_PDB_2019 0x141d88a30
-template <>
-void hkArray<hknpShapeScalingUtil::ShapePair, hkContainerHeapAllocator>::clearAndDeallocate()
-{
-    this->_clearAndDeallocate(hkContainerHeapAllocator::get());
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hknpShapeScalingUtil
+template void hkArray<ns_hkArray_clearAndDeallocate_hknpShapeScalingUtil::hknpShapeScalingUtil::ShapePair, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141d88ac0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hknpShapeScalingUtil_ShapePair_hkContainerHeapAllocator_pushBack {

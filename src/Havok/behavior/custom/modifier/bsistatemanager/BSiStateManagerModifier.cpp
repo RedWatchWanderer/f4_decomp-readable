@@ -461,76 +461,24 @@ void* DeleteBSIStateManagerModifier(void* object, uint32_t flags) {
 // @f4 0x141f685a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate {
 struct BSiStateData { void* m_pStateMachine; void* collidable; };
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_BSIStateManagerModifier_BSiStateData
-{
-    BSiStateData* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_BSIStateManagerModifier_BSiStateData::hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(BSiStateData));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_clearAndDeallocate::BSiStateData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f68600  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_BSIStateManagerModifier_BSiStateData {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct BSiStateData {
+    uint64_t f[2];   // size 0x10
 };
-
-int32_t* hkArrayBase_BSIStateManagerModifier_BSiStateData_reserve(hkArrayBase_BSIStateManagerModifier_BSiStateData* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x10);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
 }   // namespace ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_reserve::BSiStateData>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141f68660  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BSIStateManagerModifier {
-struct hkArray_BSIStateManagerModifier_BSiStateData {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct BSiStateData {
+    uint64_t f[2];   // size 0x10
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_BSIStateManagerModifier(hkArray_BSIStateManagerModifier_BSiStateData* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_BSIStateManagerModifier
+template void hkArray<ns_hkArray_clearAndDeallocate_BSIStateManagerModifier::BSiStateData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f686f0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_BSIStateManagerModifier_BSiStateData_copyFromArray {

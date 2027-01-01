@@ -989,16 +989,15 @@ done:
 uint64_t Workshop_FreeBuild();
 uint64_t Workshop_ForEachScrapRewardItem_lambda_36dd993d(uint64_t, uint32_t, uint64_t);
 
-uint64_t Workshop_CollectScrapRewards(uint64_t arRef, uint64_t arRewardsA)
+void Workshop_CollectScrapRewards(uint64_t arRef, uint64_t arRewardsA)
 {
     uint64_t outputValue1;
     const uint64_t callResult1 = Workshop_FreeBuild();
     if (static_cast<uint8_t>(callResult1) != 0) {
-        return callResult1;
+        return;
     }
     outputValue1 = arRewardsA;
-    const uint64_t callResult2 = Workshop_ForEachScrapRewardItem_lambda_36dd993d(arRef, 0, reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult2;
+    Workshop_ForEachScrapRewardItem_lambda_36dd993d(arRef, 0, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 
 // @f4 0x1401f4bd0  shared/misc/Workshop.cpp:7655
@@ -1466,13 +1465,13 @@ struct Object
     Actor evaluator; // 0x58
 };
 
-Object* Workshop_IsTurret();
+Object* Workshop_IsTurret(const TESObjectREFR*);
 ActorValue*   BSTSingletonImplicit_ActorValue_QInstance();
 
 // True when the current object's evaluated value is not positive.
-bool Workshop_IsDamagedTurret()
+bool Workshop_IsDamagedTurret(const TESObjectREFR* apItem)
 {
-    Object* pturret = Workshop_IsTurret();
+    Object* pturret = Workshop_IsTurret(apItem);
     if (pturret)
     {
         ActorValue* data = BSTSingletonImplicit_ActorValue_QInstance();
@@ -2265,13 +2264,6 @@ extern "C" void BGSListForm_ForEachInList_lambda_251a9a04(void* aList, void* aFu
 
 extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
-struct TESForm {
-    void* vftable;
-    void* SourceFiles;
-    char pad_10[0xa];
-    unsigned char cFormType;  // +0x1a
-};
-
 struct LambdaClosure {
     unsigned char* bretVal;  // +0x0  the outer result flag
     void* __this;        // +0x8  captured array/list container
@@ -2687,7 +2679,6 @@ BSContainer::ForEachResult lambda_9f4fa36a795b03867aa439c5b8cce08c::operator()(T
 namespace ns_Workshop_lambda_2d05d3c4_operator_call {
 struct Object;
 struct Object2;
-struct TESForm;
 struct Object4;
 struct Object5;
 
@@ -2700,12 +2691,6 @@ struct Object
 struct Object2
 {
     unsigned char m0; // +0x0
-};
-
-struct TESForm
-{
-    uint8_t pad0[0x14];
-    int iFormID; // +0x14
 };
 
 struct Object4

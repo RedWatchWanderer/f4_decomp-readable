@@ -1,4 +1,5 @@
 // Functions of game/misc/BGSCreatedObjectManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -7,6 +8,7 @@
 #include "TESForm.h"
 #include "BSTArray_inst.h"
 #include <cstdint>
+#include "BSTArray.inl"
 
 // @f4 0x140d16230  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BGSCreatedObjectManager_CreatedMagicItemData_EnchantmentItem_int {
@@ -134,18 +136,8 @@ template EnchantmentItem* AddCreatedItem<EnchantmentItem>(BSTArray<BGSCreatedObj
 
 // @f4 0x140d17b00  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSCreatedObjectManager {
-struct BGSCreatedObjectManager_CreatedMagicItemData;  // BGSCreatedObjectManager::CreatedMagicItemData
-
-// BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>
-struct BGSCreatedObjectManager_CreatedMagicItemDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CreatedMagicItemData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSCreatedObjectManager_CreatedMagicItemDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSCreatedObjectManager::CreatedMagicItemData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BGSCreatedObjectManager
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>::AddUninitialized();

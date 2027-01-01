@@ -13,6 +13,7 @@
 #include "types/ScrapHeap.h"
 #include "types/TESObjectCELL.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x1410a6580  game/ai/combat/CombatThreatMap.cpp:298
 extern "C" float sinf_2(float x);
@@ -306,7 +307,7 @@ extern "C" float AITimer_fTimer;
 // Runs the final test on the object.  src: reasoned name
 extern "C" bool Actor_IsStartingMeleeAttack(void* aObject);
 
-// The owner.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct CombatThreatMelee
 {
     char pad000[0x4c];
@@ -373,15 +374,9 @@ public:
     float fThreatValue;   // name inferred: the value threats are sorted by
 };
 
-template <class T>
-class NiPointer {
-public:
-    T* m_pObject;
-};
-
 struct SortThreatFunctor {
     int operator()(const NiPointer<CombatThreat>& akLeft, const NiPointer<CombatThreat>& akRight) const {
-        return akLeft.m_pObject->fThreatValue > akRight.m_pObject->fThreatValue ? -1 : 1;
+        return akLeft->fThreatValue > akRight->fThreatValue ? -1 : 1;
     }
 };
 

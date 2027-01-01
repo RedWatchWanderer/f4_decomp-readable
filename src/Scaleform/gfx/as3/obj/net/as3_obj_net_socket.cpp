@@ -19,144 +19,18 @@
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 #include "enums/Scaleform_GFx_AS3_Value_KindType.h"
 #include "layout/ASStringNode.h"
+#include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
+
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
 
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x1421ba950  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_30 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern bool Scaleform_GFx_AS3_Value_Convert2Boolean(void* buffer);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_30_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_30)(uint64_t target, void* context, uint32_t flag);
-
-void Scaleform_GFx_AS3_ThunkFunc1_Func_Socket(void* object, Condition* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    uint64_t target = obj->unknown010;
-    bool flag = false;
-    if (argc > 0)
-        flag = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
-    if (vm->unknown0a8 == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_30(target + Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_30_at_8, result, flag);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_30
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::Socket, 30, const Value, bool>; }}}
 
 // @f4 0x1421bab60  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_31 {
-// src: PC_PDB_2019 0x1421bab60
-// Scaleform AS3 thunk for Socket method 31 (one int argument, result written straight into the result value):
-// unboxes the receiver and the argument (0 when missing), then, unless the VM is handling an exception, calls the
-// method through the thunk's member-function pointer.
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-class Object;
-
-class CheckResult
-{
-public:
-    CheckResult() {}
-
-    bool Result;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return pObj; }
-    CheckResult Convert2Int32(long& result) const;
-
-    uint32_t Flags;
-    uint32_t pad04;
-    void* Bonus;
-    Object* pObj;
-    void* pV2;
-};
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t unk00[0xa8];
-    bool HandleException;
-};
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance Socket;
-}
-}
-
-template <class R>
-struct UnboxArgV0;
-
-template <>
-struct UnboxArgV0<const Value>
-{
-    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), r(aresult) {}
-
-    VM& vm;
-    Value& r;
-};
-
-template <class A0>
-struct DefArgs1
-{
-    DefArgs1(const A0& d) : d0(d) {}
-
-    A0 d0;
-};
-
-template <class R, class A0>
-struct UnboxArgV1 : public UnboxArgV0<R>
-{
-    UnboxArgV1(VM& avm, Value& aresult, unsigned argc, const Value* argv, const DefArgs1<A0>& da)
-        : UnboxArgV0<R>(avm, aresult), a0(da.d0)
-    {
-        if (argc > 0)
-            argv[0].Convert2Int32(a0);
-    }
-
-    A0 a0;
-};
-
-struct ThunkInfo;
-
-typedef void (Instances::fl_net::Socket::*SocketMethod)(Value& result, long a0);
-extern SocketMethod Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_31;   // the thunk's method pointer (code, this adjustment)
-
-template <class T, int N, class R, class A0>
-struct ThunkFunc1
-{
-    static void Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result, unsigned int argc,
-                     const Value* argv);
-};
-
-template <>
-void ThunkFunc1<Instances::fl_net::Socket, 31, const Value, long>::Func(const ThunkInfo& ti, VM& vm, const Value& obj,
-                                                                   Value& result, unsigned int argc,
-                                                                   const Value* argv)
-{
-    Instances::fl_net::Socket* self = reinterpret_cast<Instances::fl_net::Socket*>(obj.GetObject());
-    UnboxArgV1<const Value, long> args(vm, result, argc, argv, DefArgs1<long>(0));
-    if (!vm.IsException())
-        (self->*Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_31)(args.r, args.a0);
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_31
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::Socket, 31, const Value, long>; }}}
 
 // @f4 0x1421bacb0  Scaleform/gfx/as3/obj/net/as3_obj_net_responder.cpp:44
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_Responder_MakeClassTraits {
@@ -409,427 +283,19 @@ void Scaleform_GFx_AS3_ThunkFunc3_Func_fl_net_32(void* formal, VM* vm, const Val
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Socket_32
 
 // @f4 0x1421bb150  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_33 {
-// src: PC_PDB_2019 0x1421bb150
-// Scaleform AS3 thunk for Socket method 33 (one Number argument, result written straight into the result value):
-// unboxes the receiver and the argument (+Infinity when missing), then, unless the VM is handling an exception, calls the
-// method through the thunk's member-function pointer.
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace NumberUtil
-{
-double POSITIVE_INFINITY();
-}
-
-namespace AS3
-{
-class Object;
-
-class CheckResult
-{
-public:
-    CheckResult() {}
-
-    bool Result;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return pObj; }
-    CheckResult Convert2Number(double& result) const;
-
-    uint32_t Flags;
-    uint32_t pad04;
-    void* Bonus;
-    Object* pObj;
-    void* pV2;
-};
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t unk00[0xa8];
-    bool HandleException;
-};
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance Socket;
-}
-}
-
-template <class R>
-struct UnboxArgV0;
-
-template <>
-struct UnboxArgV0<const Value>
-{
-    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), r(aresult) {}
-
-    VM& vm;
-    Value& r;
-};
-
-template <class A0>
-struct DefArgs1
-{
-    DefArgs1(const A0& d) : d0(d) {}
-
-    A0 d0;
-};
-
-template <class R, class A0>
-struct UnboxArgV1 : public UnboxArgV0<R>
-{
-    UnboxArgV1(VM& avm, Value& aresult, unsigned argc, const Value* argv, const DefArgs1<A0>& da)
-        : UnboxArgV0<R>(avm, aresult), a0(da.d0)
-    {
-        if (argc > 0)
-            argv[0].Convert2Number(a0);
-    }
-
-    A0 a0;
-};
-
-struct ThunkInfo;
-
-typedef void (Instances::fl_net::Socket::*SocketMethod)(Value& result, double a0);
-extern SocketMethod Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_33;   // the thunk's method pointer (code, this adjustment)
-
-template <class T, int N, class R, class A0>
-struct ThunkFunc1
-{
-    static void Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result, unsigned int argc,
-                     const Value* argv);
-};
-
-template <>
-void ThunkFunc1<Instances::fl_net::Socket, 33, const Value, double>::Func(const ThunkInfo& ti, VM& vm, const Value& obj,
-                                                                   Value& result, unsigned int argc,
-                                                                   const Value* argv)
-{
-    Instances::fl_net::Socket* self = reinterpret_cast<Instances::fl_net::Socket*>(obj.GetObject());
-    UnboxArgV1<const Value, double> args(vm, result, argc, argv, DefArgs1<double>(NumberUtil::POSITIVE_INFINITY()));
-    if (!vm.IsException())
-        (self->*Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_33)(args.r, args.a0);
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_33
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::Socket, 33, const Value, double>; }}}
 
 // @f4 0x1421bb580  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_34 {
-// src: PC_PDB_2019 0x1421bb580
-// Scaleform AS3 thunk for Socket method 34 (one Number argument, result written straight into the result value):
-// unboxes the receiver and the argument (+Infinity when missing), then, unless the VM is handling an exception, calls the
-// method through the thunk's member-function pointer.
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace NumberUtil
-{
-double POSITIVE_INFINITY();
-}
-
-namespace AS3
-{
-class Object;
-
-class CheckResult
-{
-public:
-    CheckResult() {}
-
-    bool Result;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return pObj; }
-    CheckResult Convert2Number(double& result) const;
-
-    uint32_t Flags;
-    uint32_t pad04;
-    void* Bonus;
-    Object* pObj;
-    void* pV2;
-};
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t unk00[0xa8];
-    bool HandleException;
-};
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance Socket;
-}
-}
-
-template <class R>
-struct UnboxArgV0;
-
-template <>
-struct UnboxArgV0<const Value>
-{
-    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), r(aresult) {}
-
-    VM& vm;
-    Value& r;
-};
-
-template <class A0>
-struct DefArgs1
-{
-    DefArgs1(const A0& d) : d0(d) {}
-
-    A0 d0;
-};
-
-template <class R, class A0>
-struct UnboxArgV1 : public UnboxArgV0<R>
-{
-    UnboxArgV1(VM& avm, Value& aresult, unsigned argc, const Value* argv, const DefArgs1<A0>& da)
-        : UnboxArgV0<R>(avm, aresult), a0(da.d0)
-    {
-        if (argc > 0)
-            argv[0].Convert2Number(a0);
-    }
-
-    A0 a0;
-};
-
-struct ThunkInfo;
-
-typedef void (Instances::fl_net::Socket::*SocketMethod)(Value& result, double a0);
-extern SocketMethod Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_34;   // the thunk's method pointer (code, this adjustment)
-
-template <class T, int N, class R, class A0>
-struct ThunkFunc1
-{
-    static void Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result, unsigned int argc,
-                     const Value* argv);
-};
-
-template <>
-void ThunkFunc1<Instances::fl_net::Socket, 34, const Value, double>::Func(const ThunkInfo& ti, VM& vm, const Value& obj,
-                                                                   Value& result, unsigned int argc,
-                                                                   const Value* argv)
-{
-    Instances::fl_net::Socket* self = reinterpret_cast<Instances::fl_net::Socket*>(obj.GetObject());
-    UnboxArgV1<const Value, double> args(vm, result, argc, argv, DefArgs1<double>(NumberUtil::POSITIVE_INFINITY()));
-    if (!vm.IsException())
-        (self->*Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_34)(args.r, args.a0);
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_34
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::Socket, 34, const Value, double>; }}}
 
 // @f4 0x1421bb610  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLLoader {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_URLLoader_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_URLLoader)(uint64_t, void*, Value*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_URLLoader(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_ThunkFunc0_Method_URLLoader(Scaleform_GFx_AS3_ThunkFunc0_Method_URLLoader_at_8 + obj->unknown010, result, obj, result);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLLoader
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::URLLoader, 1, const Value>; }}}
 
 // @f4 0x1421bb6a0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_35 {
-// src: PC_PDB_2019 0x1421bb6a0
-// Scaleform AS3 thunk for Socket method 35 (one int argument, result written straight into the result value):
-// unboxes the receiver and the argument (0 when missing), then, unless the VM is handling an exception, calls the
-// method through the thunk's member-function pointer.
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-class Object;
-
-class CheckResult
-{
-public:
-    CheckResult() {}
-
-    bool Result;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return pObj; }
-    CheckResult Convert2Int32(long& result) const;
-
-    uint32_t Flags;
-    uint32_t pad04;
-    void* Bonus;
-    Object* pObj;
-    void* pV2;
-};
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t unk00[0xa8];
-    bool HandleException;
-};
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance Socket;
-}
-}
-
-template <class R>
-struct UnboxArgV0;
-
-template <>
-struct UnboxArgV0<const Value>
-{
-    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), r(aresult) {}
-
-    VM& vm;
-    Value& r;
-};
-
-template <class A0>
-struct DefArgs1
-{
-    DefArgs1(const A0& d) : d0(d) {}
-
-    A0 d0;
-};
-
-template <class R, class A0>
-struct UnboxArgV1 : public UnboxArgV0<R>
-{
-    UnboxArgV1(VM& avm, Value& aresult, unsigned argc, const Value* argv, const DefArgs1<A0>& da)
-        : UnboxArgV0<R>(avm, aresult), a0(da.d0)
-    {
-        if (argc > 0)
-            argv[0].Convert2Int32(a0);
-    }
-
-    A0 a0;
-};
-
-struct ThunkInfo;
-
-typedef void (Instances::fl_net::Socket::*SocketMethod)(Value& result, long a0);
-extern SocketMethod Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_35;   // the thunk's method pointer (code, this adjustment)
-
-template <class T, int N, class R, class A0>
-struct ThunkFunc1
-{
-    static void Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result, unsigned int argc,
-                     const Value* argv);
-};
-
-template <>
-void ThunkFunc1<Instances::fl_net::Socket, 35, const Value, long>::Func(const ThunkInfo& ti, VM& vm, const Value& obj,
-                                                                   Value& result, unsigned int argc,
-                                                                   const Value* argv)
-{
-    Instances::fl_net::Socket* self = reinterpret_cast<Instances::fl_net::Socket*>(obj.GetObject());
-    UnboxArgV1<const Value, long> args(vm, result, argc, argv, DefArgs1<long>(0));
-    if (!vm.IsException())
-        (self->*Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_35)(args.r, args.a0);
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_35
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::Socket, 35, const Value, long>; }}}
 
 // @f4 0x1421bb7c0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_21 {
-// Scaleform GFx AS3 thunk types (only the fields this function touches). // src: PDB 1.10.155
-
-union VU1 {
-    bool VBool;
-    int VInt;
-    unsigned int VUInt;
-    char* VStr;
-    void* VObj;
-    double VNumber;
-};
-
-struct VSUnion {
-    VU1 _1;
-    void* _2;
-};
-
-union VU {
-    VSUnion VS;
-};
-
-struct Value {
-    unsigned int Flags;   // +0x00
-    unsigned int m_pad04; // +0x04
-    void* m_pad08;        // +0x08
-    VU value;             // +0x10
-};
-
-struct VM {
-    char pad[0xa8];
-    bool HandleException; // +0xa8
-};
-
-// Value::Convert2Boolean -- returns bool in al (8-bit return) // src: PDB 1.10.155
-unsigned char Scaleform_GFx_AS3_Value_Convert2Boolean(const Value* value);
-
-extern "C" void (*Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_21)(void* self, Value* result, unsigned char flag);
-extern "C" int Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_21_at_8;
-
-// Scaleform::GFx::AS3::ThunkFunc1<Scaleform::GFx::AS3::Instances::fl_net::URLRequest,21,Scaleform::GFx::AS3::Value const ,bool>::Func  // src: PC_PDB_2019 0x1421bb7c0
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_net_URLRequest_21(const void* formal, VM* vm, const Value* obj, Value* result, unsigned int argc, const Value* argv)
-{
-    void* instancePtr = obj->value.VS._1.VStr;
-    unsigned char converted = 0;
-
-    if (argc > 0) {
-        converted = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
-    }
-
-    if (!vm->HandleException) {
-        void* method = (char*)instancePtr + Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_21_at_8;
-        Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_21(method, result, converted);
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_21
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::URLRequest, 21, const Value, bool>; }}}
 
 // @f4 0x1421bb820  Scaleform/gfx/as3/as3_marshalling.h:2653
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_36 {
@@ -1053,914 +519,40 @@ void ThunkFunc2<Instances::fl_net::Socket, 36, const Value, const ASString&, con
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_Socket_36
 
 // @f4 0x1421bbde0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_38 {
-// src: PC_PDB_2019 0x1421bbde0
-// Scaleform AS3 thunk for Socket method 38 (one int argument, result written straight into the result value):
-// unboxes the receiver and the argument (0 when missing), then, unless the VM is handling an exception, calls the
-// method through the thunk's member-function pointer.
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-class Object;
-
-class CheckResult
-{
-public:
-    CheckResult() {}
-
-    bool Result;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return pObj; }
-    CheckResult Convert2Int32(long& result) const;
-
-    uint32_t Flags;
-    uint32_t pad04;
-    void* Bonus;
-    Object* pObj;
-    void* pV2;
-};
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t unk00[0xa8];
-    bool HandleException;
-};
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance Socket;
-}
-}
-
-template <class R>
-struct UnboxArgV0;
-
-template <>
-struct UnboxArgV0<const Value>
-{
-    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), r(aresult) {}
-
-    VM& vm;
-    Value& r;
-};
-
-template <class A0>
-struct DefArgs1
-{
-    DefArgs1(const A0& d) : d0(d) {}
-
-    A0 d0;
-};
-
-template <class R, class A0>
-struct UnboxArgV1 : public UnboxArgV0<R>
-{
-    UnboxArgV1(VM& avm, Value& aresult, unsigned argc, const Value* argv, const DefArgs1<A0>& da)
-        : UnboxArgV0<R>(avm, aresult), a0(da.d0)
-    {
-        if (argc > 0)
-            argv[0].Convert2Int32(a0);
-    }
-
-    A0 a0;
-};
-
-struct ThunkInfo;
-
-typedef void (Instances::fl_net::Socket::*SocketMethod)(Value& result, long a0);
-extern SocketMethod Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_38;   // the thunk's method pointer (code, this adjustment)
-
-template <class T, int N, class R, class A0>
-struct ThunkFunc1
-{
-    static void Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result, unsigned int argc,
-                     const Value* argv);
-};
-
-template <>
-void ThunkFunc1<Instances::fl_net::Socket, 38, const Value, long>::Func(const ThunkInfo& ti, VM& vm, const Value& obj,
-                                                                   Value& result, unsigned int argc,
-                                                                   const Value* argv)
-{
-    Instances::fl_net::Socket* self = reinterpret_cast<Instances::fl_net::Socket*>(obj.GetObject());
-    UnboxArgV1<const Value, long> args(vm, result, argc, argv, DefArgs1<long>(0));
-    if (!vm.IsException())
-        (self->*Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_38)(args.r, args.a0);
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_38
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::Socket, 38, const Value, long>; }}}
 
 // @f4 0x1421bbf00  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_39 {
-// src: PC_PDB_2019 0x1421bbf00
-// Scaleform AS3 thunk for Socket method 39 (one uint argument, result written straight into the result value):
-// unboxes the receiver and the argument (0 when missing), then, unless the VM is handling an exception, calls the
-// method through the thunk's member-function pointer.
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-class Object;
-
-class CheckResult
-{
-public:
-    CheckResult() {}
-
-    bool Result;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return pObj; }
-    CheckResult Convert2UInt32(unsigned long& result) const;
-
-    uint32_t Flags;
-    uint32_t pad04;
-    void* Bonus;
-    Object* pObj;
-    void* pV2;
-};
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t unk00[0xa8];
-    bool HandleException;
-};
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance Socket;
-}
-}
-
-template <class R>
-struct UnboxArgV0;
-
-template <>
-struct UnboxArgV0<const Value>
-{
-    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), r(aresult) {}
-
-    VM& vm;
-    Value& r;
-};
-
-template <class A0>
-struct DefArgs1
-{
-    DefArgs1(const A0& d) : d0(d) {}
-
-    A0 d0;
-};
-
-template <class R, class A0>
-struct UnboxArgV1 : public UnboxArgV0<R>
-{
-    UnboxArgV1(VM& avm, Value& aresult, unsigned argc, const Value* argv, const DefArgs1<A0>& da)
-        : UnboxArgV0<R>(avm, aresult), a0(da.d0)
-    {
-        if (argc > 0)
-            argv[0].Convert2UInt32(a0);
-    }
-
-    A0 a0;
-};
-
-struct ThunkInfo;
-
-typedef void (Instances::fl_net::Socket::*SocketMethod)(Value& result, unsigned long a0);
-extern SocketMethod Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_39;   // the thunk's method pointer (code, this adjustment)
-
-template <class T, int N, class R, class A0>
-struct ThunkFunc1
-{
-    static void Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result, unsigned int argc,
-                     const Value* argv);
-};
-
-template <>
-void ThunkFunc1<Instances::fl_net::Socket, 39, const Value, unsigned long>::Func(const ThunkInfo& ti, VM& vm, const Value& obj,
-                                                                   Value& result, unsigned int argc,
-                                                                   const Value* argv)
-{
-    Instances::fl_net::Socket* self = reinterpret_cast<Instances::fl_net::Socket*>(obj.GetObject());
-    UnboxArgV1<const Value, unsigned long> args(vm, result, argc, argv, DefArgs1<unsigned long>(0));
-    if (!vm.IsException())
-        (self->*Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_39)(args.r, args.a0);
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_39
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::Socket, 39, const Value, unsigned long>; }}}
 
 // @f4 0x1421bbf70  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_net_SharedObject_3 {
-// src: PC_PDB_2019 0x1421bbf70
-// Scaleform AS3 thunk for SharedObject method 3 (one uint argument, result written straight into the result value):
-// unboxes the receiver and the argument (0 when missing), then, unless the VM is handling an exception, calls the
-// method through the thunk's member-function pointer.
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-class Object;
-
-class CheckResult
-{
-public:
-    CheckResult() {}
-
-    bool Result;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return pObj; }
-    CheckResult Convert2UInt32(unsigned long& result) const;
-
-    uint32_t Flags;
-    uint32_t pad04;
-    void* Bonus;
-    Object* pObj;
-    void* pV2;
-};
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t unk00[0xa8];
-    bool HandleException;
-};
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance SharedObject;
-}
-}
-
-template <class R>
-struct UnboxArgV0;
-
-template <>
-struct UnboxArgV0<const Value>
-{
-    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), r(aresult) {}
-
-    VM& vm;
-    Value& r;
-};
-
-template <class A0>
-struct DefArgs1
-{
-    DefArgs1(const A0& d) : d0(d) {}
-
-    A0 d0;
-};
-
-template <class R, class A0>
-struct UnboxArgV1 : public UnboxArgV0<R>
-{
-    UnboxArgV1(VM& avm, Value& aresult, unsigned argc, const Value* argv, const DefArgs1<A0>& da)
-        : UnboxArgV0<R>(avm, aresult), a0(da.d0)
-    {
-        if (argc > 0)
-            argv[0].Convert2UInt32(a0);
-    }
-
-    A0 a0;
-};
-
-struct ThunkInfo;
-
-typedef void (Instances::fl_net::SharedObject::*SharedObjectMethod)(Value& result, unsigned long a0);
-extern SharedObjectMethod Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_SharedObject_3;   // the thunk's method pointer (code, this adjustment)
-
-template <class T, int N, class R, class A0>
-struct ThunkFunc1
-{
-    static void Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result, unsigned int argc,
-                     const Value* argv);
-};
-
-template <>
-void ThunkFunc1<Instances::fl_net::SharedObject, 3, const Value, unsigned long>::Func(const ThunkInfo& ti, VM& vm, const Value& obj,
-                                                                   Value& result, unsigned int argc,
-                                                                   const Value* argv)
-{
-    Instances::fl_net::SharedObject* self = reinterpret_cast<Instances::fl_net::SharedObject*>(obj.GetObject());
-    UnboxArgV1<const Value, unsigned long> args(vm, result, argc, argv, DefArgs1<unsigned long>(0));
-    if (!vm.IsException())
-        (self->*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_SharedObject_3)(args.r, args.a0);
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_net_SharedObject_3
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::SharedObject, 3, const Value, unsigned long>; }}}
 
 // @f4 0x1421bc2a0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SharedObject_4 {
-// src: PC_PDB_2019 0x1421bc2a0
-// Scaleform AS3 thunk for SharedObject method 4 (one Number argument, result written straight into the result value):
-// unboxes the receiver and the argument (+Infinity when missing), then, unless the VM is handling an exception, calls the
-// method through the thunk's member-function pointer.
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace NumberUtil
-{
-double POSITIVE_INFINITY();
-}
-
-namespace AS3
-{
-class Object;
-
-class CheckResult
-{
-public:
-    CheckResult() {}
-
-    bool Result;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return pObj; }
-    CheckResult Convert2Number(double& result) const;
-
-    uint32_t Flags;
-    uint32_t pad04;
-    void* Bonus;
-    Object* pObj;
-    void* pV2;
-};
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t unk00[0xa8];
-    bool HandleException;
-};
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance SharedObject;
-}
-}
-
-template <class R>
-struct UnboxArgV0;
-
-template <>
-struct UnboxArgV0<const Value>
-{
-    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), r(aresult) {}
-
-    VM& vm;
-    Value& r;
-};
-
-template <class A0>
-struct DefArgs1
-{
-    DefArgs1(const A0& d) : d0(d) {}
-
-    A0 d0;
-};
-
-template <class R, class A0>
-struct UnboxArgV1 : public UnboxArgV0<R>
-{
-    UnboxArgV1(VM& avm, Value& aresult, unsigned argc, const Value* argv, const DefArgs1<A0>& da)
-        : UnboxArgV0<R>(avm, aresult), a0(da.d0)
-    {
-        if (argc > 0)
-            argv[0].Convert2Number(a0);
-    }
-
-    A0 a0;
-};
-
-struct ThunkInfo;
-
-typedef void (Instances::fl_net::SharedObject::*SharedObjectMethod)(Value& result, double a0);
-extern SharedObjectMethod Scaleform_GFx_AS3_ThunkFunc1_Method_SharedObject_4;   // the thunk's method pointer (code, this adjustment)
-
-template <class T, int N, class R, class A0>
-struct ThunkFunc1
-{
-    static void Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result, unsigned int argc,
-                     const Value* argv);
-};
-
-template <>
-void ThunkFunc1<Instances::fl_net::SharedObject, 4, const Value, double>::Func(const ThunkInfo& ti, VM& vm, const Value& obj,
-                                                                   Value& result, unsigned int argc,
-                                                                   const Value* argv)
-{
-    Instances::fl_net::SharedObject* self = reinterpret_cast<Instances::fl_net::SharedObject*>(obj.GetObject());
-    UnboxArgV1<const Value, double> args(vm, result, argc, argv, DefArgs1<double>(NumberUtil::POSITIVE_INFINITY()));
-    if (!vm.IsException())
-        (self->*Scaleform_GFx_AS3_ThunkFunc1_Method_SharedObject_4)(args.r, args.a0);
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SharedObject_4
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::SharedObject, 4, const Value, double>; }}}
 
 // @f4 0x1421bc330  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_Socket_ulong {
-// src: PC_PDB_2019 0x1421bc330 (AS3 ThunkFunc0<Instances::fl_net::<class>, <slot>, unsigned long>::Func)
-// Thunk: call the native getter on the adjusted object, and unless the VM is in exception state store the
-// returned unsigned value into the result Value.
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_Socket_ulong_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_Socket_ulong)(void *object, unsigned int *value);
-
-namespace Scaleform { namespace GFx { namespace AS3 {
-struct ValueUnion {
-    ValueUnion(unsigned int v) { VUInt = v; }
-    union { unsigned int VUInt; void *Object; };
-    void *second;
-};
-struct Value {
-    unsigned int Flags; int pad; unsigned long long Bits; ValueUnion value;
-    void SetUInt32(unsigned int v)
-    {
-        Flags = (Flags & ~0x1cu) | 3;
-        value = ValueUnion(v);
-    }
-};
-struct VM {
-    char pad[0xa8];
-    bool HandleException;
-};
-struct ThunkInfo {
-    void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_Socket(VM &vm, const Value &self, Value &result, unsigned int argc, const Value *argv) const;
-};
-struct UnboxArgV0 {
-    VM &Vm;
-    Value &Result;
-    unsigned int r;
-    UnboxArgV0(VM &v, Value &res) : Vm(v), Result(res), r(0) {}
-};
-} } }
-using namespace Scaleform::GFx::AS3;
-
-void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_Socket(VM &vm, const Value &obj, Value &result, unsigned int argc, const Value *argv) const
-{
-    UnboxArgV0 args(vm, result);
-    Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_Socket_ulong(static_cast<char *>(obj.value.Object) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_net_Socket_ulong_at_8, &args.r);
-    if (!args.Vm.HandleException)
-        args.Result.SetUInt32(args.r);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_net_Socket_ulong
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::Socket, 0, unsigned long>; }}}
 
 // @f4 0x1421bc4a0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_5 {
-// src: PC_PDB_2019 0x1421bc4a0 (AS3 ThunkFunc0<Instances::fl_net::<class>, <slot>, unsigned long>::Func)
-// Thunk: call the native getter on the adjusted object, and unless the VM is in exception state store the
-// returned unsigned value into the result Value.
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_5_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_5)(void *object, unsigned int *value);
-
-namespace Scaleform { namespace GFx { namespace AS3 {
-struct ValueUnion {
-    ValueUnion(unsigned int v) { VUInt = v; }
-    union { unsigned int VUInt; void *Object; };
-    void *second;
-};
-struct Value {
-    unsigned int Flags; int pad; unsigned long long Bits; ValueUnion value;
-    void SetUInt32(unsigned int v)
-    {
-        Flags = (Flags & ~0x1cu) | 3;
-        value = ValueUnion(v);
-    }
-};
-struct VM {
-    char pad[0xa8];
-    bool HandleException;
-};
-struct ThunkInfo {
-    void Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_5(VM &vm, const Value &self, Value &result, unsigned int argc, const Value *argv) const;
-};
-struct UnboxArgV0 {
-    VM &Vm;
-    Value &Result;
-    unsigned int r;
-    UnboxArgV0(VM &v, Value &res) : Vm(v), Result(res), r(0) {}
-};
-} } }
-using namespace Scaleform::GFx::AS3;
-
-void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_5(VM &vm, const Value &obj, Value &result, unsigned int argc, const Value *argv) const
-{
-    UnboxArgV0 args(vm, result);
-    Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_5(static_cast<char *>(obj.value.Object) + Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_5_at_8, &args.r);
-    if (!args.Vm.HandleException)
-        args.Result.SetUInt32(args.r);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_5
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::SharedObject, 5, unsigned long>; }}}
 
 // @f4 0x1421bc510  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_1 {
-// src: PC_PDB_2019 0x1421bc510 (AS3 ThunkFunc0<Instances::fl_net::<class>, <slot>, unsigned long>::Func)
-// Thunk: call the native getter on the adjusted object, and unless the VM is in exception state store the
-// returned unsigned value into the result Value.
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_1_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_1)(void *object, unsigned int *value);
-
-namespace Scaleform { namespace GFx { namespace AS3 {
-struct ValueUnion {
-    ValueUnion(unsigned int v) { VUInt = v; }
-    union { unsigned int VUInt; void *Object; };
-    void *second;
-};
-struct Value {
-    unsigned int Flags; int pad; unsigned long long Bits; ValueUnion value;
-    void SetUInt32(unsigned int v)
-    {
-        Flags = (Flags & ~0x1cu) | 3;
-        value = ValueUnion(v);
-    }
-};
-struct VM {
-    char pad[0xa8];
-    bool HandleException;
-};
-struct ThunkInfo {
-    void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_1(VM &vm, const Value &self, Value &result, unsigned int argc, const Value *argv) const;
-};
-struct UnboxArgV0 {
-    VM &Vm;
-    Value &Result;
-    unsigned int r;
-    UnboxArgV0(VM &v, Value &res) : Vm(v), Result(res), r(0) {}
-};
-} } }
-using namespace Scaleform::GFx::AS3;
-
-void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_1(VM &vm, const Value &obj, Value &result, unsigned int argc, const Value *argv) const
-{
-    UnboxArgV0 args(vm, result);
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_1(static_cast<char *>(obj.value.Object) + Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_1_at_8, &args.r);
-    if (!args.Vm.HandleException)
-        args.Result.SetUInt32(args.r);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_1
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::Socket, 1, unsigned long>; }}}
 
 // @f4 0x1421bc5f0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SharedObject_6 {
-// src: PC_PDB_2019 0x1421bc5f0
-// Scaleform AS3 thunk for SharedObject method 6 (one uint argument, result written straight into the result value):
-// unboxes the receiver and the argument (0 when missing), then, unless the VM is handling an exception, calls the
-// method through the thunk's member-function pointer.
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-class Object;
-
-class CheckResult
-{
-public:
-    CheckResult() {}
-
-    bool Result;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return pObj; }
-    CheckResult Convert2UInt32(unsigned long& result) const;
-
-    uint32_t Flags;
-    uint32_t pad04;
-    void* Bonus;
-    Object* pObj;
-    void* pV2;
-};
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t unk00[0xa8];
-    bool HandleException;
-};
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance SharedObject;
-}
-}
-
-template <class R>
-struct UnboxArgV0;
-
-template <>
-struct UnboxArgV0<const Value>
-{
-    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), r(aresult) {}
-
-    VM& vm;
-    Value& r;
-};
-
-template <class A0>
-struct DefArgs1
-{
-    DefArgs1(const A0& d) : d0(d) {}
-
-    A0 d0;
-};
-
-template <class R, class A0>
-struct UnboxArgV1 : public UnboxArgV0<R>
-{
-    UnboxArgV1(VM& avm, Value& aresult, unsigned argc, const Value* argv, const DefArgs1<A0>& da)
-        : UnboxArgV0<R>(avm, aresult), a0(da.d0)
-    {
-        if (argc > 0)
-            argv[0].Convert2UInt32(a0);
-    }
-
-    A0 a0;
-};
-
-struct ThunkInfo;
-
-typedef void (Instances::fl_net::SharedObject::*SharedObjectMethod)(Value& result, unsigned long a0);
-extern SharedObjectMethod Scaleform_GFx_AS3_ThunkFunc1_Method_SharedObject_6;   // the thunk's method pointer (code, this adjustment)
-
-template <class T, int N, class R, class A0>
-struct ThunkFunc1
-{
-    static void Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result, unsigned int argc,
-                     const Value* argv);
-};
-
-template <>
-void ThunkFunc1<Instances::fl_net::SharedObject, 6, const Value, unsigned long>::Func(const ThunkInfo& ti, VM& vm, const Value& obj,
-                                                                   Value& result, unsigned int argc,
-                                                                   const Value* argv)
-{
-    Instances::fl_net::SharedObject* self = reinterpret_cast<Instances::fl_net::SharedObject*>(obj.GetObject());
-    UnboxArgV1<const Value, unsigned long> args(vm, result, argc, argv, DefArgs1<unsigned long>(0));
-    if (!vm.IsException())
-        (self->*Scaleform_GFx_AS3_ThunkFunc1_Method_SharedObject_6)(args.r, args.a0);
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SharedObject_6
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::SharedObject, 6, const Value, unsigned long>; }}}
 
 // @f4 0x1421bc6d0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_7 {
-// src: PC_PDB_2019 0x1421bc6d0 (AS3 ThunkFunc0<Instances::fl_net::<class>, <slot>, unsigned long>::Func)
-// Thunk: call the native getter on the adjusted object, and unless the VM is in exception state store the
-// returned unsigned value into the result Value.
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_7_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_7)(void *object, unsigned int *value);
-
-namespace Scaleform { namespace GFx { namespace AS3 {
-struct ValueUnion {
-    ValueUnion(unsigned int v) { VUInt = v; }
-    union { unsigned int VUInt; void *Object; };
-    void *second;
-};
-struct Value {
-    unsigned int Flags; int pad; unsigned long long Bits; ValueUnion value;
-    void SetUInt32(unsigned int v)
-    {
-        Flags = (Flags & ~0x1cu) | 3;
-        value = ValueUnion(v);
-    }
-};
-struct VM {
-    char pad[0xa8];
-    bool HandleException;
-};
-struct ThunkInfo {
-    void Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_7(VM &vm, const Value &self, Value &result, unsigned int argc, const Value *argv) const;
-};
-struct UnboxArgV0 {
-    VM &Vm;
-    Value &Result;
-    unsigned int r;
-    UnboxArgV0(VM &v, Value &res) : Vm(v), Result(res), r(0) {}
-};
-} } }
-using namespace Scaleform::GFx::AS3;
-
-void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_7(VM &vm, const Value &obj, Value &result, unsigned int argc, const Value *argv) const
-{
-    UnboxArgV0 args(vm, result);
-    Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_7(static_cast<char *>(obj.value.Object) + Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_7_at_8, &args.r);
-    if (!args.Vm.HandleException)
-        args.Result.SetUInt32(args.r);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_7
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::SharedObject, 7, unsigned long>; }}}
 
 // @f4 0x1421bc7f0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_8 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_8_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_8)(uint64_t, void*, Value*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_8(int32_t first, void* vm, Value* obj, void* result, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_8(Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_8_at_8 + obj->unknown010, result, obj, result);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_8
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::SharedObject, 8, const Value>; }}}
 
 // @f4 0x1421bc910  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_9 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_9_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_9)(uint64_t, void*, Value*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_9(int32_t first, void* vm, Value* obj, void* result, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_9(Scaleform_GFx_AS3_ThunkFunc0_Method_SharedObject_9_at_8 + obj->unknown010, result, obj, result);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_SharedObject_9
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::SharedObject, 9, const Value>; }}}
 
 // @f4 0x1421bcae0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_6 {
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-struct ThunkInfo;
-class Object;
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance Socket;
-}
-}
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-private:
-    char fieldsBeforeException[0xa8];
-    bool HandleException;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return value.VS.first.VObj; }
-
-    void AssignUnsafe(const long& number)
-    {
-        const unsigned long oldFlags = Flags;
-        const long input = number;
-        SetKind(oldFlags, kInt);
-        value = VU(input);
-    }
-
-private:
-    enum Kind { kInt = 2, kKindMask = 0x1f };
-
-    void SetKind(unsigned long flags, Kind kind)
-    {
-        const unsigned long otherFlags = flags & ~static_cast<unsigned long>(kKindMask);
-        Flags = otherFlags | kind;
-    }
-
-    union V1U
-    {
-        long VInt;
-        Object* VObj;
-
-    };
-    struct VStruct
-    {
-        V1U first;
-        uint64_t second;
-
-    };
-    union VU
-    {
-        VStruct VS;
-
-        explicit VU(long number) { VS.first.VInt = number; }
-    };
-
-    unsigned long Flags;
-    uint64_t Bonus;
-    VU value;
-};
-
-template<class R>
-struct ThunkResult
-{
-    VM& vm;
-    Value& result;
-    R value;
-
-    ThunkResult(VM& vm, Value& result) : vm(vm), result(result), value() {}
-
-    void Commit()
-    {
-        if (!vm.IsException())
-        {
-            result.AssignUnsafe(value);
-        }
-    }
-};
-
-template<class T, int N, class R>
-struct ThunkFunc0
-{
-    static void Func(const ThunkInfo&, VM&, const Value&, Value&, unsigned int, const Value*);
-};
-
-extern "C" void (Instances::fl_net::Socket::*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_6)(long&);
-
-// src: PC_PDB_2019 0x1421bcae0
-template<>
-void ThunkFunc0<Instances::fl_net::Socket, 6, long>::Func(const ThunkInfo&, VM& vm,
-    const Value& obj, Value& result, unsigned int, const Value*)
-{
-    ThunkResult<long> args(vm, result);
-    Instances::fl_net::Socket* instance = reinterpret_cast<Instances::fl_net::Socket*>(obj.GetObject());
-    (instance->*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_6)(args.value);
-    args.Commit();
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_6
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::Socket, 6, long>; }}}
 
 // @f4 0x1421bcc40  Scaleform/gfx/as3/obj/net/as3_obj_net_urlloaderdataformat.cpp:66
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLLoaderDataFormat_MakeClassTraits {
@@ -2152,164 +744,10 @@ Pickable<Traits> URLLoaderDataFormat::MakeClassTraits(VM& vm)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLLoaderDataFormat_MakeClassTraits
 
 // @f4 0x1421bcea0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_7 {
-// src: PC_PDB_2019 0x1421bcea0 (AS3 ThunkFunc0<Instances::fl_net::<class>, <slot>, unsigned long>::Func)
-// Thunk: call the native getter on the adjusted object, and unless the VM is in exception state store the
-// returned unsigned value into the result Value.
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_7_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_7)(void *object, unsigned int *value);
-
-namespace Scaleform { namespace GFx { namespace AS3 {
-struct ValueUnion {
-    ValueUnion(unsigned int v) { VUInt = v; }
-    union { unsigned int VUInt; void *Object; };
-    void *second;
-};
-struct Value {
-    unsigned int Flags; int pad; unsigned long long Bits; ValueUnion value;
-    void SetUInt32(unsigned int v)
-    {
-        Flags = (Flags & ~0x1cu) | 3;
-        value = ValueUnion(v);
-    }
-};
-struct VM {
-    char pad[0xa8];
-    bool HandleException;
-};
-struct ThunkInfo {
-    void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_7(VM &vm, const Value &self, Value &result, unsigned int argc, const Value *argv) const;
-};
-struct UnboxArgV0 {
-    VM &Vm;
-    Value &Result;
-    unsigned int r;
-    UnboxArgV0(VM &v, Value &res) : Vm(v), Result(res), r(0) {}
-};
-} } }
-using namespace Scaleform::GFx::AS3;
-
-void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_7(VM &vm, const Value &obj, Value &result, unsigned int argc, const Value *argv) const
-{
-    UnboxArgV0 args(vm, result);
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_7(static_cast<char *>(obj.value.Object) + Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_7_at_8, &args.r);
-    if (!args.Vm.HandleException)
-        args.Result.SetUInt32(args.r);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_7
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::Socket, 7, unsigned long>; }}}
 
 // @f4 0x1421bd030  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_8 {
-// src: PC_PDB_2019 0x1421bd030
-// Scaleform AS3 thunk for Socket method 8 (one uint argument, result written straight into the result value):
-// unboxes the receiver and the argument (0 when missing), then, unless the VM is handling an exception, calls the
-// method through the thunk's member-function pointer.
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-class Object;
-
-class CheckResult
-{
-public:
-    CheckResult() {}
-
-    bool Result;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return pObj; }
-    CheckResult Convert2UInt32(unsigned long& result) const;
-
-    uint32_t Flags;
-    uint32_t pad04;
-    void* Bonus;
-    Object* pObj;
-    void* pV2;
-};
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t unk00[0xa8];
-    bool HandleException;
-};
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance Socket;
-}
-}
-
-template <class R>
-struct UnboxArgV0;
-
-template <>
-struct UnboxArgV0<const Value>
-{
-    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), r(aresult) {}
-
-    VM& vm;
-    Value& r;
-};
-
-template <class A0>
-struct DefArgs1
-{
-    DefArgs1(const A0& d) : d0(d) {}
-
-    A0 d0;
-};
-
-template <class R, class A0>
-struct UnboxArgV1 : public UnboxArgV0<R>
-{
-    UnboxArgV1(VM& avm, Value& aresult, unsigned argc, const Value* argv, const DefArgs1<A0>& da)
-        : UnboxArgV0<R>(avm, aresult), a0(da.d0)
-    {
-        if (argc > 0)
-            argv[0].Convert2UInt32(a0);
-    }
-
-    A0 a0;
-};
-
-struct ThunkInfo;
-
-typedef void (Instances::fl_net::Socket::*SocketMethod)(Value& result, unsigned long a0);
-extern SocketMethod Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_8;   // the thunk's method pointer (code, this adjustment)
-
-template <class T, int N, class R, class A0>
-struct ThunkFunc1
-{
-    static void Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result, unsigned int argc,
-                     const Value* argv);
-};
-
-template <>
-void ThunkFunc1<Instances::fl_net::Socket, 8, const Value, unsigned long>::Func(const ThunkInfo& ti, VM& vm, const Value& obj,
-                                                                   Value& result, unsigned int argc,
-                                                                   const Value* argv)
-{
-    Instances::fl_net::Socket* self = reinterpret_cast<Instances::fl_net::Socket*>(obj.GetObject());
-    UnboxArgV1<const Value, unsigned long> args(vm, result, argc, argv, DefArgs1<unsigned long>(0));
-    if (!vm.IsException())
-        (self->*Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_8)(args.r, args.a0);
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_8
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::Socket, 8, const Value, unsigned long>; }}}
 
 // @f4 0x1421bd0a0  Scaleform/gfx/as3/as3_marshalling.h:1402
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_net_SharedObject_12 {
@@ -2329,117 +767,7 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_SharedObject(uint64_t first, uint64_t sec
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_net_SharedObject_12
 
 // @f4 0x1421bd1a0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_NetConnection_4 {
-// src: PC_PDB_2019 0x1421bd1a0
-// Scaleform AS3 thunk for NetConnection method 4 (one uint argument, result written straight into the result value):
-// unboxes the receiver and the argument (0 when missing), then, unless the VM is handling an exception, calls the
-// method through the thunk's member-function pointer.
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-class Object;
-
-class CheckResult
-{
-public:
-    CheckResult() {}
-
-    bool Result;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return pObj; }
-    CheckResult Convert2UInt32(unsigned long& result) const;
-
-    uint32_t Flags;
-    uint32_t pad04;
-    void* Bonus;
-    Object* pObj;
-    void* pV2;
-};
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t unk00[0xa8];
-    bool HandleException;
-};
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance NetConnection;
-}
-}
-
-template <class R>
-struct UnboxArgV0;
-
-template <>
-struct UnboxArgV0<const Value>
-{
-    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), r(aresult) {}
-
-    VM& vm;
-    Value& r;
-};
-
-template <class A0>
-struct DefArgs1
-{
-    DefArgs1(const A0& d) : d0(d) {}
-
-    A0 d0;
-};
-
-template <class R, class A0>
-struct UnboxArgV1 : public UnboxArgV0<R>
-{
-    UnboxArgV1(VM& avm, Value& aresult, unsigned argc, const Value* argv, const DefArgs1<A0>& da)
-        : UnboxArgV0<R>(avm, aresult), a0(da.d0)
-    {
-        if (argc > 0)
-            argv[0].Convert2UInt32(a0);
-    }
-
-    A0 a0;
-};
-
-struct ThunkInfo;
-
-typedef void (Instances::fl_net::NetConnection::*NetConnectionMethod)(Value& result, unsigned long a0);
-extern NetConnectionMethod Scaleform_GFx_AS3_ThunkFunc1_Method_NetConnection_4;   // the thunk's method pointer (code, this adjustment)
-
-template <class T, int N, class R, class A0>
-struct ThunkFunc1
-{
-    static void Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result, unsigned int argc,
-                     const Value* argv);
-};
-
-template <>
-void ThunkFunc1<Instances::fl_net::NetConnection, 4, const Value, unsigned long>::Func(const ThunkInfo& ti, VM& vm, const Value& obj,
-                                                                   Value& result, unsigned int argc,
-                                                                   const Value* argv)
-{
-    Instances::fl_net::NetConnection* self = reinterpret_cast<Instances::fl_net::NetConnection*>(obj.GetObject());
-    UnboxArgV1<const Value, unsigned long> args(vm, result, argc, argv, DefArgs1<unsigned long>(0));
-    if (!vm.IsException())
-        (self->*Scaleform_GFx_AS3_ThunkFunc1_Method_NetConnection_4)(args.r, args.a0);
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_NetConnection_4
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::NetConnection, 4, const Value, unsigned long>; }}}
 
 // @f4 0x1421bd380  Scaleform/gfx/as3/obj/net/as3_obj_net_sharedobjectflushstatus.cpp:64
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_SharedObjectFlushStatus_MakeClassTraits {
@@ -2548,457 +876,22 @@ Pickable<ClassTraits::fl_net::SharedObjectFlushStatus> ClassTraits::fl_net::Shar
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_SharedObjectFlushStatus_MakeClassTraits
 
 // @f4 0x1421bd480  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_5 {
-// src: PC_PDB_2019 0x1421bd480 (AS3 ThunkFunc0<Instances::fl_net::<class>, <slot>, unsigned long>::Func)
-// Thunk: call the native getter on the adjusted object, and unless the VM is in exception state store the
-// returned unsigned value into the result Value.
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_5_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_5)(void *object, unsigned int *value);
-
-namespace Scaleform { namespace GFx { namespace AS3 {
-struct ValueUnion {
-    ValueUnion(unsigned int v) { VUInt = v; }
-    union { unsigned int VUInt; void *Object; };
-    void *second;
-};
-struct Value {
-    unsigned int Flags; int pad; unsigned long long Bits; ValueUnion value;
-    void SetUInt32(unsigned int v)
-    {
-        Flags = (Flags & ~0x1cu) | 3;
-        value = ValueUnion(v);
-    }
-};
-struct VM {
-    char pad[0xa8];
-    bool HandleException;
-};
-struct ThunkInfo {
-    void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_5(VM &vm, const Value &self, Value &result, unsigned int argc, const Value *argv) const;
-};
-struct UnboxArgV0 {
-    VM &Vm;
-    Value &Result;
-    unsigned int r;
-    UnboxArgV0(VM &v, Value &res) : Vm(v), Result(res), r(0) {}
-};
-} } }
-using namespace Scaleform::GFx::AS3;
-
-void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_5(VM &vm, const Value &obj, Value &result, unsigned int argc, const Value *argv) const
-{
-    UnboxArgV0 args(vm, result);
-    Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_5(static_cast<char *>(obj.value.Object) + Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_5_at_8, &args.r);
-    if (!args.Vm.HandleException)
-        args.Result.SetUInt32(args.r);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_5
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::NetConnection, 5, unsigned long>; }}}
 
 // @f4 0x1421bd4f0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_10 {
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-struct ThunkInfo;
-class Object;
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance Socket;
-}
-}
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-private:
-    char fieldsBeforeException[0xa8];
-    bool HandleException;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return value.VS.first.VObj; }
-
-    void AssignUnsafe(const long& number)
-    {
-        const unsigned long oldFlags = Flags;
-        const long input = number;
-        SetKind(oldFlags, kInt);
-        value = VU(input);
-    }
-
-private:
-    enum Kind { kInt = 2, kKindMask = 0x1f };
-
-    void SetKind(unsigned long flags, Kind kind)
-    {
-        const unsigned long otherFlags = flags & ~static_cast<unsigned long>(kKindMask);
-        Flags = otherFlags | kind;
-    }
-
-    union V1U
-    {
-        long VInt;
-        Object* VObj;
-
-    };
-    struct VStruct
-    {
-        V1U first;
-        uint64_t second;
-
-    };
-    union VU
-    {
-        VStruct VS;
-
-        explicit VU(long number) { VS.first.VInt = number; }
-    };
-
-    unsigned long Flags;
-    uint64_t Bonus;
-    VU value;
-};
-
-template<class R>
-struct ThunkResult
-{
-    VM& vm;
-    Value& result;
-    R value;
-
-    ThunkResult(VM& vm, Value& result) : vm(vm), result(result), value() {}
-
-    void Commit()
-    {
-        if (!vm.IsException())
-        {
-            result.AssignUnsafe(value);
-        }
-    }
-};
-
-template<class T, int N, class R>
-struct ThunkFunc0
-{
-    static void Func(const ThunkInfo&, VM&, const Value&, Value&, unsigned int, const Value*);
-};
-
-extern "C" void (Instances::fl_net::Socket::*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_10)(long&);
-
-// src: PC_PDB_2019 0x1421bd4f0
-template<>
-void ThunkFunc0<Instances::fl_net::Socket, 10, long>::Func(const ThunkInfo&, VM& vm,
-    const Value& obj, Value& result, unsigned int, const Value*)
-{
-    ThunkResult<long> args(vm, result);
-    Instances::fl_net::Socket* instance = reinterpret_cast<Instances::fl_net::Socket*>(obj.GetObject());
-    (instance->*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_10)(args.value);
-    args.Commit();
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_10
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::Socket, 10, long>; }}}
 
 // @f4 0x1421bd750  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_NetConnection_6 {
-// src: PC_PDB_2019 0x1421bd750
-// Scaleform AS3 thunk for NetConnection method 6 (one uint argument, result written straight into the result value):
-// unboxes the receiver and the argument (0 when missing), then, unless the VM is handling an exception, calls the
-// method through the thunk's member-function pointer.
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-class Object;
-
-class CheckResult
-{
-public:
-    CheckResult() {}
-
-    bool Result;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return pObj; }
-    CheckResult Convert2UInt32(unsigned long& result) const;
-
-    uint32_t Flags;
-    uint32_t pad04;
-    void* Bonus;
-    Object* pObj;
-    void* pV2;
-};
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t unk00[0xa8];
-    bool HandleException;
-};
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance NetConnection;
-}
-}
-
-template <class R>
-struct UnboxArgV0;
-
-template <>
-struct UnboxArgV0<const Value>
-{
-    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), r(aresult) {}
-
-    VM& vm;
-    Value& r;
-};
-
-template <class A0>
-struct DefArgs1
-{
-    DefArgs1(const A0& d) : d0(d) {}
-
-    A0 d0;
-};
-
-template <class R, class A0>
-struct UnboxArgV1 : public UnboxArgV0<R>
-{
-    UnboxArgV1(VM& avm, Value& aresult, unsigned argc, const Value* argv, const DefArgs1<A0>& da)
-        : UnboxArgV0<R>(avm, aresult), a0(da.d0)
-    {
-        if (argc > 0)
-            argv[0].Convert2UInt32(a0);
-    }
-
-    A0 a0;
-};
-
-struct ThunkInfo;
-
-typedef void (Instances::fl_net::NetConnection::*NetConnectionMethod)(Value& result, unsigned long a0);
-extern NetConnectionMethod Scaleform_GFx_AS3_ThunkFunc1_Method_NetConnection_6;   // the thunk's method pointer (code, this adjustment)
-
-template <class T, int N, class R, class A0>
-struct ThunkFunc1
-{
-    static void Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result, unsigned int argc,
-                     const Value* argv);
-};
-
-template <>
-void ThunkFunc1<Instances::fl_net::NetConnection, 6, const Value, unsigned long>::Func(const ThunkInfo& ti, VM& vm, const Value& obj,
-                                                                   Value& result, unsigned int argc,
-                                                                   const Value* argv)
-{
-    Instances::fl_net::NetConnection* self = reinterpret_cast<Instances::fl_net::NetConnection*>(obj.GetObject());
-    UnboxArgV1<const Value, unsigned long> args(vm, result, argc, argv, DefArgs1<unsigned long>(0));
-    if (!vm.IsException())
-        (self->*Scaleform_GFx_AS3_ThunkFunc1_Method_NetConnection_6)(args.r, args.a0);
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_NetConnection_6
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::NetConnection, 6, const Value, unsigned long>; }}}
 
 // @f4 0x1421bd7c0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_11 {
-// src: PC_PDB_2019 0x1421bd7c0 (AS3 ThunkFunc0<Instances::fl_net::<class>, <slot>, unsigned long>::Func)
-// Thunk: call the native getter on the adjusted object, and unless the VM is in exception state store the
-// returned unsigned value into the result Value.
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_11_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_11)(void *object, unsigned int *value);
-
-namespace Scaleform { namespace GFx { namespace AS3 {
-struct ValueUnion {
-    ValueUnion(unsigned int v) { VUInt = v; }
-    union { unsigned int VUInt; void *Object; };
-    void *second;
-};
-struct Value {
-    unsigned int Flags; int pad; unsigned long long Bits; ValueUnion value;
-    void SetUInt32(unsigned int v)
-    {
-        Flags = (Flags & ~0x1cu) | 3;
-        value = ValueUnion(v);
-    }
-};
-struct VM {
-    char pad[0xa8];
-    bool HandleException;
-};
-struct ThunkInfo {
-    void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_11(VM &vm, const Value &self, Value &result, unsigned int argc, const Value *argv) const;
-};
-struct UnboxArgV0 {
-    VM &Vm;
-    Value &Result;
-    unsigned int r;
-    UnboxArgV0(VM &v, Value &res) : Vm(v), Result(res), r(0) {}
-};
-} } }
-using namespace Scaleform::GFx::AS3;
-
-void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_11(VM &vm, const Value &obj, Value &result, unsigned int argc, const Value *argv) const
-{
-    UnboxArgV0 args(vm, result);
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_11(static_cast<char *>(obj.value.Object) + Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_11_at_8, &args.r);
-    if (!args.Vm.HandleException)
-        args.Result.SetUInt32(args.r);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_11
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::Socket, 11, unsigned long>; }}}
 
 // @f4 0x1421bd8a0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_12 {
-// src: PC_PDB_2019 0x1421bd8a0
-// Scaleform AS3 thunk for Socket method 12 (one uint argument, result written straight into the result value):
-// unboxes the receiver and the argument (0 when missing), then, unless the VM is handling an exception, calls the
-// method through the thunk's member-function pointer.
-
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-class Object;
-
-class CheckResult
-{
-public:
-    CheckResult() {}
-
-    bool Result;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return pObj; }
-    CheckResult Convert2UInt32(unsigned long& result) const;
-
-    uint32_t Flags;
-    uint32_t pad04;
-    void* Bonus;
-    Object* pObj;
-    void* pV2;
-};
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    uint8_t unk00[0xa8];
-    bool HandleException;
-};
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance Socket;
-}
-}
-
-template <class R>
-struct UnboxArgV0;
-
-template <>
-struct UnboxArgV0<const Value>
-{
-    UnboxArgV0(VM& avm, Value& aresult) : vm(avm), r(aresult) {}
-
-    VM& vm;
-    Value& r;
-};
-
-template <class A0>
-struct DefArgs1
-{
-    DefArgs1(const A0& d) : d0(d) {}
-
-    A0 d0;
-};
-
-template <class R, class A0>
-struct UnboxArgV1 : public UnboxArgV0<R>
-{
-    UnboxArgV1(VM& avm, Value& aresult, unsigned argc, const Value* argv, const DefArgs1<A0>& da)
-        : UnboxArgV0<R>(avm, aresult), a0(da.d0)
-    {
-        if (argc > 0)
-            argv[0].Convert2UInt32(a0);
-    }
-
-    A0 a0;
-};
-
-struct ThunkInfo;
-
-typedef void (Instances::fl_net::Socket::*SocketMethod)(Value& result, unsigned long a0);
-extern SocketMethod Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_12;   // the thunk's method pointer (code, this adjustment)
-
-template <class T, int N, class R, class A0>
-struct ThunkFunc1
-{
-    static void Func(const ThunkInfo& ti, VM& vm, const Value& obj, Value& result, unsigned int argc,
-                     const Value* argv);
-};
-
-template <>
-void ThunkFunc1<Instances::fl_net::Socket, 12, const Value, unsigned long>::Func(const ThunkInfo& ti, VM& vm, const Value& obj,
-                                                                   Value& result, unsigned int argc,
-                                                                   const Value* argv)
-{
-    Instances::fl_net::Socket* self = reinterpret_cast<Instances::fl_net::Socket*>(obj.GetObject());
-    UnboxArgV1<const Value, unsigned long> args(vm, result, argc, argv, DefArgs1<unsigned long>(0));
-    if (!vm.IsException())
-        (self->*Scaleform_GFx_AS3_ThunkFunc1_Method_Socket_12)(args.r, args.a0);
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_Socket_12
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::Socket, 12, const Value, unsigned long>; }}}
 
 // @f4 0x1421bda10  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_13 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_13_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_13)(uint64_t, void*, Value*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_13(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_13(Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_13_at_8 + obj->unknown010, result, obj, result);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_13
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::Socket, 13, const Value>; }}}
 
 // @f4 0x1421bda30  Scaleform/gfx/as3/obj/net/as3_obj_net_sharedobject.cpp:855
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_SharedObject_MakeClassTraits {
@@ -3175,160 +1068,13 @@ Pickable<Traits> SharedObject::MakeClassTraits(VM& vm)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_SharedObject_MakeClassTraits
 
 // @f4 0x1421bddc0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_15 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_15_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_15)(uint64_t, void*, Value*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_15(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_15(Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_15_at_8 + obj->unknown010, result, obj, result);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_15
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::Socket, 15, const Value>; }}}
 
 // @f4 0x1421bde50  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_net_URLRequest_1 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern bool Scaleform_GFx_AS3_Value_Convert2Boolean(void* buffer);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_URLRequest_1_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_URLRequest_1)(uint64_t target, void* context, uint32_t flag);
-
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_net_URLRequest_1(void* object, Condition* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    uint64_t target = obj->unknown010;
-    bool flag = false;
-    if (argc > 0)
-        flag = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
-    if (vm->unknown0a8 == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_URLRequest_1(target + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_URLRequest_1_at_8, result, flag);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_net_URLRequest_1
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::URLRequest, 1, const Value, bool>; }}}
 
 // @f4 0x1421be0d0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_17 {
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-struct ThunkInfo;
-class Object;
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance Socket;
-}
-}
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-private:
-    char fieldsBeforeException[0xa8];
-    bool HandleException;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return value.VS.first.VObj; }
-
-    void AssignUnsafe(const long& number)
-    {
-        const unsigned long oldFlags = Flags;
-        const long input = number;
-        SetKind(oldFlags, kInt);
-        value = VU(input);
-    }
-
-private:
-    enum Kind { kInt = 2, kKindMask = 0x1f };
-
-    void SetKind(unsigned long flags, Kind kind)
-    {
-        const unsigned long otherFlags = flags & ~static_cast<unsigned long>(kKindMask);
-        Flags = otherFlags | kind;
-    }
-
-    union V1U
-    {
-        long VInt;
-        Object* VObj;
-
-    };
-    struct VStruct
-    {
-        V1U first;
-        uint64_t second;
-
-    };
-    union VU
-    {
-        VStruct VS;
-
-        explicit VU(long number) { VS.first.VInt = number; }
-    };
-
-    unsigned long Flags;
-    uint64_t Bonus;
-    VU value;
-};
-
-template<class R>
-struct ThunkResult
-{
-    VM& vm;
-    Value& result;
-    R value;
-
-    ThunkResult(VM& vm, Value& result) : vm(vm), result(result), value() {}
-
-    void Commit()
-    {
-        if (!vm.IsException())
-        {
-            result.AssignUnsafe(value);
-        }
-    }
-};
-
-template<class T, int N, class R>
-struct ThunkFunc0
-{
-    static void Func(const ThunkInfo&, VM&, const Value&, Value&, unsigned int, const Value*);
-};
-
-extern "C" void (Instances::fl_net::Socket::*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_17)(long&);
-
-// src: PC_PDB_2019 0x1421be0d0
-template<>
-void ThunkFunc0<Instances::fl_net::Socket, 17, long>::Func(const ThunkInfo&, VM& vm,
-    const Value& obj, Value& result, unsigned int, const Value*)
-{
-    ThunkResult<long> args(vm, result);
-    Instances::fl_net::Socket* instance = reinterpret_cast<Instances::fl_net::Socket*>(obj.GetObject());
-    (instance->*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_17)(args.value);
-    args.Commit();
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_17
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::Socket, 17, long>; }}}
 
 // @f4 0x1421be1b0  Scaleform/gfx/as3/as3_marshalling.h:1402
 namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_net_NetConnection_12 {
@@ -3348,45 +1094,10 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_NetConnection_12(uint64_t first, uint64_t
 }   // namespace ns_Scaleform_GFx_AS3_ThunkFunc2_Func_fl_net_NetConnection_12
 
 // @f4 0x1421be1d0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_13 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_13_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_13)(uint64_t, void*, Value*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_13(int32_t first, void* vm, Value* obj, void* result, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_13(Scaleform_GFx_AS3_ThunkFunc0_Method_NetConnection_13_at_8 + obj->unknown010, result, obj, result);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_NetConnection_13
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::NetConnection, 13, const Value>; }}}
 
 // @f4 0x1421be1f0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_net_URLRequest_3 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern bool Scaleform_GFx_AS3_Value_Convert2Boolean(void* buffer);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_URLRequest_3_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_URLRequest_3)(uint64_t target, void* context, uint32_t flag);
-
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_net_URLRequest_3(void* object, Condition* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    uint64_t target = obj->unknown010;
-    bool flag = false;
-    if (argc > 0)
-        flag = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
-    if (vm->unknown0a8 == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_URLRequest_3(target + Scaleform_GFx_AS3_ThunkFunc1_Method_fl_net_URLRequest_3_at_8, result, flag);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_net_URLRequest_3
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::URLRequest, 3, const Value, bool>; }}}
 
 // @f4 0x1421be250  Scaleform/gfx/as3/as3_marshalling.h:2671
 namespace ns_Scaleform_GFx_AS3_ThunkFunc3_Func_Socket_18 {
@@ -3656,103 +1367,13 @@ Pickable<Traits> FileFilter::MakeClassTraits(VM& vm)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_FileFilter_MakeClassTraits
 
 // @f4 0x1421bebf0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_6 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_6_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_6)(uint64_t, void*, Value*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_6(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_6(Scaleform_GFx_AS3_ThunkFunc0_Method_URLRequest_6_at_8 + obj->unknown010, result, obj, result);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_URLRequest_6
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::URLRequest, 6, Value>; }}}
 
 // @f4 0x1421bec10  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_21 {
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_21)(void* self, long* out);
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_21_at_8;
-
-namespace Scaleform {
-namespace GFx {
-namespace AS3 {
-
-struct ThunkInfo { char data[0x30]; };
-class VM { public: char pad00[0xa8]; bool HandleException; };
-
-class Value
-{
-public:
-    void AssignUnsafe(long i) throw()
-    {
-        VU v;
-        Flags = (Flags & 0xffffffe2) | 2;
-        v.IValue = i;
-        value = v;
-    }
-
-    union VU
-    {
-        long IValue;
-        double NValue;
-        void* VObj[2];
-    };
-
-    unsigned long Flags;
-    void* Bonus;
-    VU value;
-};
-
-namespace Instances { namespace fl_net { class Socket; } }
-
-template <class Obj, int N, class R>
-struct ThunkFunc0
-{
-    static void Func(const ThunkInfo& unused, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* args);
-};
-
-struct UnboxArgV0_long
-{
-    UnboxArgV0_long(VM& v, Value& res) throw() : vm(&v), result(&res), r(0) {}
-    VM* vm;
-    Value* result;
-    long r;
-};
-
-// src: PC_PDB_2019 0x1421bec10
-template <>
-void ThunkFunc0<Instances::fl_net::Socket, 21, long>::Func(const ThunkInfo& unused, VM& vm, const Value& obj, Value& result, unsigned argc, const Value* args)
-{
-    void* self = obj.value.VObj[0];
-    UnboxArgV0_long a(vm, result);
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_21((char*)self + Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_21_at_8, &a.r);
-    if (!a.vm->HandleException)
-        a.result->AssignUnsafe(a.r);
-}
-
-}}}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_21
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::Socket, 21, long>; }}}
 
 // @f4 0x1421bf0a0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_23 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_23_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_23)(uint64_t, void*, Value*, void*);
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_23(int32_t first, void* vm, Value* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
-{
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_23(Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_23_at_8 + obj->unknown010, result, obj, result);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_23
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::Socket, 23, Value>; }}}
 
 // @f4 0x1421bf0c0  Scaleform/gfx/as3/obj/net/as3_obj_net_urlrequestmethod.cpp:72
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequestMethod_MakeClassTraits {
@@ -3950,271 +1571,16 @@ Pickable<Traits> URLRequestMethod::MakeClassTraits(VM& vm)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequestMethod_MakeClassTraits
 
 // @f4 0x1421bf2f0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_24 {
-namespace Scaleform
-{
-namespace GFx
-{
-namespace AS3
-{
-struct ThunkInfo;
-class Object;
-
-namespace Instances
-{
-namespace fl_net
-{
-class __multiple_inheritance Socket;
-}
-}
-
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-private:
-    char fieldsBeforeException[0xa8];
-    bool HandleException;
-};
-
-class Value
-{
-public:
-    Object* GetObject() const { return value.VS.first.VObj; }
-
-    void AssignUnsafe(const long& number)
-    {
-        const unsigned long oldFlags = Flags;
-        const long input = number;
-        SetKind(oldFlags, kInt);
-        value = VU(input);
-    }
-
-private:
-    enum Kind { kInt = 2, kKindMask = 0x1f };
-
-    void SetKind(unsigned long flags, Kind kind)
-    {
-        const unsigned long otherFlags = flags & ~static_cast<unsigned long>(kKindMask);
-        Flags = otherFlags | kind;
-    }
-
-    union V1U
-    {
-        long VInt;
-        Object* VObj;
-
-    };
-    struct VStruct
-    {
-        V1U first;
-        uint64_t second;
-
-    };
-    union VU
-    {
-        VStruct VS;
-
-        explicit VU(long number) { VS.first.VInt = number; }
-    };
-
-    unsigned long Flags;
-    uint64_t Bonus;
-    VU value;
-};
-
-template<class R>
-struct ThunkResult
-{
-    VM& vm;
-    Value& result;
-    R value;
-
-    ThunkResult(VM& vm, Value& result) : vm(vm), result(result), value() {}
-
-    void Commit()
-    {
-        if (!vm.IsException())
-        {
-            result.AssignUnsafe(value);
-        }
-    }
-};
-
-template<class T, int N, class R>
-struct ThunkFunc0
-{
-    static void Func(const ThunkInfo&, VM&, const Value&, Value&, unsigned int, const Value*);
-};
-
-extern "C" void (Instances::fl_net::Socket::*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_24)(long&);
-
-// src: PC_PDB_2019 0x1421bf2f0
-template<>
-void ThunkFunc0<Instances::fl_net::Socket, 24, long>::Func(const ThunkInfo&, VM& vm,
-    const Value& obj, Value& result, unsigned int, const Value*)
-{
-    ThunkResult<long> args(vm, result);
-    Instances::fl_net::Socket* instance = reinterpret_cast<Instances::fl_net::Socket*>(obj.GetObject());
-    (instance->*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_24)(args.value);
-    args.Commit();
-}
-}
-}
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_24
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::Socket, 24, long>; }}}
 
 // @f4 0x1421bf590  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_25 {
-// src: PC_PDB_2019 0x1421bf590 (AS3 ThunkFunc0<Instances::fl_net::<class>, <slot>, unsigned long>::Func)
-// Thunk: call the native getter on the adjusted object, and unless the VM is in exception state store the
-// returned unsigned value into the result Value.
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_25_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_25)(void *object, unsigned int *value);
-
-namespace Scaleform { namespace GFx { namespace AS3 {
-struct ValueUnion {
-    ValueUnion(unsigned int v) { VUInt = v; }
-    union { unsigned int VUInt; void *Object; };
-    void *second;
-};
-struct Value {
-    unsigned int Flags; int pad; unsigned long long Bits; ValueUnion value;
-    void SetUInt32(unsigned int v)
-    {
-        Flags = (Flags & ~0x1cu) | 3;
-        value = ValueUnion(v);
-    }
-};
-struct VM {
-    char pad[0xa8];
-    bool HandleException;
-};
-struct ThunkInfo {
-    void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_25(VM &vm, const Value &self, Value &result, unsigned int argc, const Value *argv) const;
-};
-struct UnboxArgV0 {
-    VM &Vm;
-    Value &Result;
-    unsigned int r;
-    UnboxArgV0(VM &v, Value &res) : Vm(v), Result(res), r(0) {}
-};
-} } }
-using namespace Scaleform::GFx::AS3;
-
-void ThunkInfo::Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_25(VM &vm, const Value &obj, Value &result, unsigned int argc, const Value *argv) const
-{
-    UnboxArgV0 args(vm, result);
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_25(static_cast<char *>(obj.value.Object) + Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_25_at_8, &args.r);
-    if (!args.Vm.HandleException)
-        args.Result.SetUInt32(args.r);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_25
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::Socket, 25, unsigned long>; }}}
 
 // @f4 0x1421bf750  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_11 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern bool Scaleform_GFx_AS3_Value_Convert2Boolean(void* buffer);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_11_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_11)(uint64_t target, void* context, uint32_t flag);
-
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_net_URLRequest_11(void* object, Condition* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    uint64_t target = obj->unknown010;
-    bool flag = false;
-    if (argc > 0)
-        flag = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
-    if (vm->unknown0a8 == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_11(target + Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_11_at_8, result, flag);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_11
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::URLRequest, 11, const Value, bool>; }}}
 
 // @f4 0x1421bf7b0  Scaleform/gfx/as3/as3_marshalling.h:2626
-namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_27 {
-// Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Instances::fl_net::Socket,27,unsigned long>::Func
-// Unboxes no arguments, calls the native accessor at its thunk offset and
-// stores the returned integer into the result value. // src: PDB 1.10.155
-
-// src: PDB 1.10.155
-union VU1
-{
-    bool VBool;
-    int VInt;
-    unsigned int VUInt;
-    char* VStr;
-    void* VObj;
-    double VNumber;
-};
-
-// src: PDB 1.10.155
-struct VSUnion
-{
-    VU1 _1;
-    void* _2;
-};
-
-// src: PDB 1.10.155
-union VU
-{
-    VSUnion VS;
-};
-
-// ActionScript value: type flags followed by a 16-byte union. // src: PDB 1.10.155
-struct Value
-{
-    unsigned int Flags;   // +0x00
-    unsigned int m_pad04; // +0x04
-    void* m_pad08;        // +0x08
-    VU value;             // +0x10
-};
-
-// src: PDB 1.10.155
-struct VM
-{
-    char pad[0xa8];
-    bool HandleException; // +0xa8
-};
-
-// Argument collector of the thunk: the VM and result so the callee can be
-// checked for a thrown exception, plus the native result storage. // src: PDB 1.10.155
-template <class R>
-struct UnboxArgV0
-{
-    VM* Vm;        // +0x00
-    Value* Result; // +0x08
-    R r;           // +0x10
-};
-
-extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_27)(char* instance, unsigned long* result);
-extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_27_at_8;
-
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_27(const void* formal, VM* vm, const Value* obj, Value* result, unsigned int,
-    const Scaleform::GFx::AS3::Value*)
-{
-    UnboxArgV0<unsigned long> args;
-
-    args.Vm = vm;
-    char* instance = obj->value.VS._1.VStr + Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_27_at_8;
-    args.Result = result;
-    args.r = 0;
-    Scaleform_GFx_AS3_ThunkFunc0_Method_Socket_27(instance, &args.r);
-    if (!args.Vm->HandleException)
-    {
-        unsigned long nValue = args.r;
-        VU returned;
-        Value* pResult = args.Result;
-        pResult->Flags = pResult->Flags & 0xFFFFFFE0 | 3;
-        returned.VS._1.VInt = nValue;
-        pResult->value = returned;
-    }
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Socket_27
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc0<Instances::fl_net::Socket, 27, unsigned long>; }}}
 
 // @f4 0x1421bf890  Scaleform/gfx/as3/obj/net/as3_obj_net_objectencoding.cpp:81
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_ObjectEncoding_MakeClassTraits {
@@ -4405,27 +1771,7 @@ Pickable<Traits> ObjectEncoding::MakeClassTraits(VM& vm)
 }   // namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_net_ObjectEncoding_MakeClassTraits
 
 // @f4 0x1421bfad0  Scaleform/gfx/as3/as3_marshalling.h:2636
-namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_13 {
-struct Value
-{
-    uint8_t unknown000[0x10];
-    uint64_t unknown010;
-};
-
-extern bool Scaleform_GFx_AS3_Value_Convert2Boolean(void* buffer);
-extern int32_t Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_13_at_8;
-extern void (*Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_13)(uint64_t target, void* context, uint32_t flag);
-
-void Scaleform_GFx_AS3_ThunkFunc1_Func_fl_net_URLRequest_13(void* object, Condition* vm, Value* obj, void* result, uint32_t argc, void* argv)
-{
-    uint64_t target = obj->unknown010;
-    bool flag = false;
-    if (argc > 0)
-        flag = Scaleform_GFx_AS3_Value_Convert2Boolean(argv);
-    if (vm->unknown0a8 == 0)
-        Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_13(target + Scaleform_GFx_AS3_ThunkFunc1_Method_URLRequest_13_at_8, result, flag);
-}
-}   // namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_URLRequest_13
+namespace Scaleform { namespace GFx { namespace AS3 { template struct ThunkFunc1<Instances::fl_net::URLRequest, 13, const Value, bool>; }}}
 
 // @f4 0x1421bfb30  Scaleform/gfx/as3/as3_value.h:396
 namespace ns_Scaleform_GFx_AS3_Value_ctor_Array_SPtr {
@@ -11240,11 +8586,11 @@ struct NetConnection
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_net_NetConnection_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(void*);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(void*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Instances_fl_net_NetConnection_ctor(NetConnection* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_net_NetConnection_ctor(NetConnection* apArg1, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(apArg1);
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_net_NetConnection_vftable;
     return apArg1;
 }
@@ -11284,11 +8630,11 @@ struct ObjectEncoding
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_net_ObjectEncoding_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_net_ObjectEncoding_ctor(ObjectEncoding* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_net_ObjectEncoding_ctor(ObjectEncoding* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_net_ObjectEncoding_vftable;
     apArg1->AMF0 = 0;
     apArg1->AMF3 = 3;
@@ -11340,11 +8686,11 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_net_SharedObject_ctor(SharedObject* apArg
 // @f4 0x1421c2d90  Scaleform/gfx/as3/obj/net/as3_obj_net_sharedobject.cpp:733
 namespace ns_Scaleform_GFx_AS3_Classes_fl_net_SharedObject_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_net_SharedObject_vftable[];
-extern void Scaleform_GFx_AS3_Class_ctor(void);
+extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_net_SharedObject_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_net_SharedObject_ctor(uint64_t *self, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Class_ctor();
+  Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_net_SharedObject_vftable);
   self[10] = 0;
   return self;
@@ -11375,11 +8721,11 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_SharedObject_ctor(SharedObject* ap
 namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_ctor {
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_net_SharedObject_vftable[];
 extern void Scaleform_String_ctor_SF_String_2(uint64_t);
-extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(void);
+extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(uint64_t *, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Instances_fl_net_SharedObject_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Instances_fl_net_SharedObject_ctor(uint64_t *self, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor();
+  Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Instances_fl_net_SharedObject_vftable);
   self[0xb] = 0;
   Scaleform_String_ctor_SF_String_2((uint64_t)(self + 0xc));
@@ -11418,13 +8764,14 @@ struct SharedObjectFlushStatus
     const char* PENDING;
 };
 
-void Scaleform_GFx_AS3_Class_ctor(SharedObjectFlushStatus* object);
+void Scaleform_GFx_AS3_Class_ctor(SharedObjectFlushStatus* object, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 extern const char Scaleform_GFx_AS3_Classes_fl_net_SharedObjectFlushStatus_vftable;
 
-SharedObjectFlushStatus* Scaleform_GFx_AS3_Classes_fl_net_SharedObjectFlushStatus_ctor(SharedObjectFlushStatus* object)
+SharedObjectFlushStatus* Scaleform_GFx_AS3_Classes_fl_net_SharedObjectFlushStatus_ctor(SharedObjectFlushStatus* object,
+    Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(object);
+    Scaleform_GFx_AS3_Class_ctor(object, t);
     object->vtable = &Scaleform_GFx_AS3_Classes_fl_net_SharedObjectFlushStatus_vftable;
     object->FLUSHED = "flushed";
     object->PENDING = "pending";
@@ -11636,12 +8983,12 @@ struct URLLoader
 
 extern void* Scaleform_GFx_AS3_Instances_fl_net_URLLoader_vftable;
 
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(URLLoader* object);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(URLLoader* object, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 void Scaleform_GFx_ASString_operator_assign_char(RefCounted** slot, const char* name);
 
-URLLoader* Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ctor(URLLoader* object)
+URLLoader* Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ctor(URLLoader* object, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(object);
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(object, t);
     object->vtable = &Scaleform_GFx_AS3_Instances_fl_net_URLLoader_vftable;
     object->unk58 = 0;
     object->unk60 = 0;
@@ -11684,11 +9031,11 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_net_URLLoaderDataFormat_ctor(URLLoaderDat
 // @f4 0x1421c3050  Scaleform/gfx/as3/obj/net/as3_obj_net_urlloaderdataformat.cpp:38
 namespace ns_Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_vftable[];
-extern void Scaleform_GFx_AS3_Class_ctor(void);
+extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_ctor(uint64_t *self, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Class_ctor();
+  Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_net_URLLoaderDataFormat_vftable);
   self[10] = (uint64_t)"binary";
   self[0xb] = reinterpret_cast<uint64_t>("text");
@@ -11898,11 +9245,11 @@ void* Scaleform_GFx_AS3_ClassTraits_fl_net_URLRequestMethod_ctor(URLRequestMetho
 // @f4 0x1421c32c0  Scaleform/gfx/as3/obj/net/as3_obj_net_urlrequestmethod.cpp:41
 namespace ns_Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_ctor {
 extern uint8_t Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_vftable[];
-extern void Scaleform_GFx_AS3_Class_ctor(void);
+extern void Scaleform_GFx_AS3_Class_ctor(uint64_t *, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-uint64_t * Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_ctor(uint64_t *self)
+uint64_t * Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_ctor(uint64_t *self, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-  Scaleform_GFx_AS3_Class_ctor();
+  Scaleform_GFx_AS3_Class_ctor(self, t);
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_AS3_Classes_fl_net_URLRequestMethod_vftable);
   self[10] = (uint64_t)"DELETE";
   self[0xb] = reinterpret_cast<uint64_t>("GET");
@@ -20196,14 +17543,14 @@ void URLRequest::authenticateSet(const Value&, bool)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_authenticateSet
 
 // @f4 0x1421c95f0  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:141
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::bytesAvailableGet
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_bytesAvailableGet()
 {
 }
 
 // @f4 0x1421c9600  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:151
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::bytesPendingGet
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_bytesPendingGet()
 {
@@ -20810,7 +18157,7 @@ void SharedObject::close(const Value&)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_close
 
 // @f4 0x1421c97f0  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:268
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::close
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_close()
 {
@@ -21000,7 +18347,7 @@ void SharedObject::connect(const Value&, fl_net::NetConnection*, const ASString&
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_connect
 
 // @f4 0x1421c98a0  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:282
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::connect
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_connect()
 {
@@ -21065,7 +18412,7 @@ void NetConnection::connectedGet(bool&)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_NetConnection_connectedGet
 
 // @f4 0x1421c98e0  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:161
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::connectedGet
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_connectedGet()
 {
@@ -21606,7 +18953,7 @@ void URLRequest::digestSet(const Value&, const ASString&)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_URLRequest_digestSet
 
 // @f4 0x1421ca000  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:171
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::endianGet
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_endianGet()
 {
@@ -21910,7 +19257,7 @@ void Socket::localAddressGet(ASString&)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_localAddressGet
 
 // @f4 0x1421ca8a0  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:207
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::localPortGet
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_localPortGet()
 {
@@ -22509,49 +19856,49 @@ void NetConnection::proxyTypeSet(const Value&, const ASString&)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_NetConnection_proxyTypeSet
 
 // @f4 0x1421cab30  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:303
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::readBoolean
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readBoolean()
 {
 }
 
 // @f4 0x1421cab40  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:324
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::readByte
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readByte()
 {
 }
 
 // @f4 0x1421cab50  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:348
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::readBytes
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readBytes()
 {
 }
 
 // @f4 0x1421cab60  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:384
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::readDouble
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readDouble()
 {
 }
 
 // @f4 0x1421cab70  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:408
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::readFloat
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readFloat()
 {
 }
 
 // @f4 0x1421cab80  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:433
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::readInt
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readInt()
 {
 }
 
 // @f4 0x1421cab90  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:456
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::readMultiByte
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readMultiByte()
 {
@@ -22618,49 +19965,49 @@ void Socket::readObject(Value&)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_Socket_readObject
 
 // @f4 0x1421cabd0  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:539
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::readShort
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readShort()
 {
 }
 
 // @f4 0x1421cabe0  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:638
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::readUTF
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readUTF()
 {
 }
 
 // @f4 0x1421cabf0  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:672
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::readUTFBytes
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readUTFBytes()
 {
 }
 
 // @f4 0x1421cac00  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:564
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::readUnsignedByte
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readUnsignedByte()
 {
 }
 
 // @f4 0x1421cac10  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:588
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::readUnsignedInt
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readUnsignedInt()
 {
 }
 
 // @f4 0x1421cac20  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:613
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::readUnsignedShort
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_readUnsignedShort()
 {
 }
 
 // @f4 0x1421cac30  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:230
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::remoteAddressGet
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_remoteAddressGet()
 {
@@ -23335,14 +20682,14 @@ void SharedObject::sizeGet(UInt32&)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_net_SharedObject_sizeGet
 
 // @f4 0x1421cb170  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:247
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::timeoutGet
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_timeoutGet()
 {
 }
 
 // @f4 0x1421cb180  Scaleform/gfx/as3/obj/net/as3_obj_net_socket.cpp:257
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: Scaleform::GFx::AS3::Instances::fl_net::Socket::timeoutSet
 
 void Scaleform_GFx_AS3_Instances_fl_net_Socket_timeoutSet()
 {

@@ -998,7 +998,7 @@ public:
 };
 
 PipboyPrimitiveValue<int>* PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(PipboyObject* apObject, const BSFixedString& aName);     // PipboyObject::GetPrimitiveMember<int>
-PipboyPrimitiveValue<float>* PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(PipboyObject* apObject, const BSFixedString& aName);   // PipboyObject::GetPrimitiveMember<float>
+PipboyPrimitiveValue<float>* PipboyObject_GetPrimitiveMember_float(PipboyObject* apObject, const BSFixedString& aName);   // PipboyObject::GetPrimitiveMember<float>
 
 namespace PipboyInventoryUtils
 {
@@ -1032,7 +1032,7 @@ namespace
             PipboyObject* pcompareEntry = GetItemCardEntry(apCompareObj, aValueID);
             float fItemValue = (float)PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(pitemEntry, PipboyInventoryData_ValueKeySC)->Value;
             float fCompareValue = pcompareEntry ? (float)PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(pcompareEntry, PipboyInventoryData_ValueKeySC)->Value : 0.0f;
-            PipboyPrimitiveValue<float>* pdifferenceVal = PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pitemEntry, PipboyInventoryData_DifferenceKeySC);
+            PipboyPrimitiveValue<float>* pdifferenceVal = PipboyObject_GetPrimitiveMember_float(pitemEntry, PipboyInventoryData_DifferenceKeySC);
             PipboyPrimitiveValue<int>* pDiffRating = PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(pitemEntry, PipboyInventoryData_DiffRatingKeySC);
             if (pdifferenceVal && pDiffRating)
             {
@@ -1049,7 +1049,7 @@ namespace ns_SetComparisonDifference_float {
 struct PipboyPrimitiveValue_float { char pad00[0x18]; float Value; };   // the members used here
 
 extern void* GetItemCardEntry(void* a, void* b);
-extern PipboyPrimitiveValue_float* PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(void* a, void* b);
+extern PipboyPrimitiveValue_float* PipboyObject_GetPrimitiveMember_float(void* a, void* b);
 extern void* PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(void* a, void* b);
 extern int PipboyInventoryUtils_GetComparisonDiff(float a, float b);
 
@@ -1075,18 +1075,18 @@ void SetComparisonDifference_float(void* aValueID, void* apItemObj, void* apComp
 
     void* pcompareEntry = GetItemCardEntry(apCompareObj, aValueID);
 
-    PipboyPrimitiveValue_float* r = PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pitemEntry, &PipboyInventoryData_ValueKeySC);
+    PipboyPrimitiveValue_float* r = PipboyObject_GetPrimitiveMember_float(pitemEntry, &PipboyInventoryData_ValueKeySC);
     float itemVal = r->Value;
 
     float xmm6;
     if (pcompareEntry) {
-        PipboyPrimitiveValue_float* s = PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pcompareEntry, &PipboyInventoryData_ValueKeySC);
+        PipboyPrimitiveValue_float* s = PipboyObject_GetPrimitiveMember_float(pcompareEntry, &PipboyInventoryData_ValueKeySC);
         xmm6 = s->Value;
     } else {
         xmm6 = 0.0f;
     }
 
-    void* pdifferenceVal = PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pitemEntry, &PipboyInventoryData_DifferenceKeySC);
+    void* pdifferenceVal = PipboyObject_GetPrimitiveMember_float(pitemEntry, &PipboyInventoryData_DifferenceKeySC);
     void* w = PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(pitemEntry, &PipboyInventoryData_DiffRatingKeySC);
 
     if (!pdifferenceVal) {
@@ -1154,7 +1154,7 @@ extern const uint8_t PipboyInventoryData_ValueKeySC[];
 
 PipboyObject* GetItemCardEntry(PipboyObject* apObject, const BSFixedStringCS& arEntryName);
 PipboyPrimitiveValue_unsigned_int* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(PipboyObject* apObject, const uint8_t* key);
-PipboyPrimitiveValue_float* PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(PipboyObject* apObject, const uint8_t* key);
+PipboyPrimitiveValue_float* PipboyObject_GetPrimitiveMember_float(PipboyObject* apObject, const uint8_t* key);
 PipboyPrimitiveValue_int* PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(PipboyObject* apObject, const uint8_t* key);
 
 template <class T>
@@ -1187,8 +1187,8 @@ int ItemEntrySorter_ItemCardValueSorter(void* self, PipboyObject* apP0, PipboyOb
         break;
     }
     case 2: {
-        PipboyPrimitiveValue_float* a = PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pvalueEntry0, PipboyInventoryData_ValueKeySC);
-        PipboyPrimitiveValue_float* b = PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pvalueEntry1, PipboyInventoryData_ValueKeySC);
+        PipboyPrimitiveValue_float* a = PipboyObject_GetPrimitiveMember_float(pvalueEntry0, PipboyInventoryData_ValueKeySC);
+        PipboyPrimitiveValue_float* b = PipboyObject_GetPrimitiveMember_float(pvalueEntry1, PipboyInventoryData_ValueKeySC);
         result = CompareNullable(a, b);
         if (!a || !b) return result;
         if (a->Value < b->Value) result = 1;

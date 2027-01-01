@@ -259,7 +259,7 @@ struct hknpCollisionResult
             m_shapeUserData = 0;
         }
 
-        hknpBodyId m_bodyId;       // field name inferred
+        hknpBodyId m_bodyId;       // src: PDB 1.10.155 (name)
         hknpMaterialId m_shapeMaterialId;   // name is a guess
         hkUint32 m_shapeKey;    // meaning unknown
         hkUint32 m_shapeCollisionFilterInfo;    // meaning unknown
@@ -295,8 +295,8 @@ struct hknpRayCastQueryResult : public hknpCollisionResult
 class hknpCollisionQueryCollector : public hkBaseObject
 {
 public:
-    hkUint32 m_hints;  // name inferred
-    hkSimdReal m_earlyOutThreshold;  // name inferred
+    hkUint32 m_hints;  // src: PDB 1.10.155 (name)
+    hkSimdReal m_earlyOutThreshold;  // src: PDB 1.10.155 (name)
 };
 
 class hknpClosestHitCollector : public hknpCollisionQueryCollector
@@ -311,7 +311,7 @@ class SpecificItemCollector : public hknpClosestHitCollector
 public:
     SpecificItemCollector(CFilter&);
 
-    CFilter iFilter;  // name inferred
+    CFilter iFilter;  // src: PDB 1.10.155 (name)
     hkUint32 fMinHitFraction;  // meaning unknown
 };
 

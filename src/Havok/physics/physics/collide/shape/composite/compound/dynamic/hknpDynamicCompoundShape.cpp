@@ -655,7 +655,7 @@ public:
     uint64_t m_edgeWeldingMap_m_valueAndSecondaryKeys_m_data;
     uint64_t unk50;
     uint64_t unk58;
-    hknpShapeInstance* m_instances;  // src: reasoned name
+    hknpShapeInstance* m_instances;  // src: PDB 1.10.155 (name)
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
@@ -709,7 +709,7 @@ void hknpDynamicCompoundShape_operator_delete(GameObject* object, uint64_t nbyte
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)nbytes);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x14165cd30  Havok/common/base/types/hkrefptr.inl:73

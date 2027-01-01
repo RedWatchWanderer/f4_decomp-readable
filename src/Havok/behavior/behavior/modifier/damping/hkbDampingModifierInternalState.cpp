@@ -24,7 +24,7 @@ struct ThreadData
 struct AllocatorVtable
 {
     void* unk00;
-    void* (*allocate)(void* allocator, uint32_t size);
+    void* (*blockAlloc)(void* allocator, uint32_t size);
 };
 
 struct State
@@ -40,7 +40,7 @@ void* hkbDampingModifier_createInternalState()
     void* tls = ((void* (*)(uint32_t))imp_TlsGetValue)(tlsIndex);
     ThreadData* threadData = (ThreadData*)tls;
     AllocatorVtable* vtable = *(AllocatorVtable**)threadData->allocator;
-    void* memory = vtable->allocate(threadData->allocator, 0x50);
+    void* memory = vtable->blockAlloc(threadData->allocator, 0x50);
     if (memory != 0) {
         State* state = (State*)memory;
         state->unk08 = 0xffff0001;
@@ -144,7 +144,7 @@ hkbDampingModifierInternalState* hkbDampingModifierInternalState_ctor(hkbDamping
 
 // @f4 0x141fcb1a0  Havok/behavior/behavior/modifier/damping/hkbDampingModifierInternalState.h:24
 namespace ns_hkbDampingModifierInternalState_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

@@ -1,4 +1,6 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x141243ea0 -- FirstPersonState::HandleEvent
 // Virtual slot 8. Decorated target: ?HandleEvent@FirstPersonState@@UEAAXPEBVButtonEvent@@@Z
@@ -6,16 +8,6 @@
 inline void* operator new(size_t, void* apWhere) throw() { return apWhere; }
 inline void operator delete(void*, void*) throw() {}
 extern "C" int atexit(void (*)());
-
-class BSFixedString
-{
-public:
-    BSFixedString(char const* text) throw();
-    BSFixedString(BSFixedString const& other) throw();
-    ~BSFixedString() throw();
-
-    void* pData;
-};
 
 class ButtonEvent
 {

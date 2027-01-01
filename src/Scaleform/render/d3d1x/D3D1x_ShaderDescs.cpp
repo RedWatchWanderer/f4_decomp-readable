@@ -3548,7 +3548,7 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL10X_FInstancedVertexCxform
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_FS_D3D1xFL10X_FInstancedVertexCxformInv {
 extern unsigned int Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_FVertexCxformInv_size;
 extern unsigned int ShaderDesc_FS_D3D1xFL10X_FInstancedVertexCxformInv_BinarySize;
-// src: reasoned name; initializes a global word from its stored default.
+// Original: dynamic initializer for 'Scaleform::Render::D3D1x::ShaderDesc_FS_D3D1xFL10X_FInstancedVertexCxformInv'. src: reasoned name; initializes a global word from its stored default.
 void InitializeGlobalWordDefault()
 {
     ShaderDesc_FS_D3D1xFL10X_FInstancedVertexCxformInv_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_FVertexCxformInv_size;

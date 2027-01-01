@@ -151,8 +151,8 @@ void* TreeCacheText::GetNode() {
 }   // namespace ns_Scaleform_Render_TreeCacheText_GetNode
 
 // @f4 0x142457860  Scaleform/render/Render_TreeCacheText.h:47
-// src: REASONED finds the entry in its owning page and returns its untagged handle.
-uintptr_t ReadPageEntryHandleAt20(const uintptr_t* fields) {
+// src: PDB 1.10.155 name Scaleform::Render::TreeCacheText::GetNodeData; description (ours): finds the entry in its owning page and returns its untagged handle.
+uintptr_t Scaleform_Render_TreeCacheText_GetNodeData(const uintptr_t* fields) {
     const uintptr_t entry = fields[4];
     const uintptr_t page = entry & ~uintptr_t(0xfff);
     const uintptr_t* table = *reinterpret_cast<const uintptr_t* const*>(page + 0x28);
@@ -882,7 +882,7 @@ extern "C" void Scaleform_Render_TreeCacheText_propagateMaskFlag(Scaleform_Rende
 // @f4 0x142b37fe0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

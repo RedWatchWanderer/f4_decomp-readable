@@ -29,11 +29,11 @@ struct Object
     Data* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndex_ushort();
+int64_t Scaleform_HashSetBase_findIndex_ushort(Object*, const unsigned short&);
 
-void* Scaleform_HashSetBase_Get_ushort(Object* object)
+void* Scaleform_HashSetBase_Get_ushort(Object* object, const unsigned short& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndex_ushort();
+    int64_t index = Scaleform_HashSetBase_findIndex_ushort(object, key);
     if (index >= 0)
         return &object->unknown000->unknown020[index];
     return nullptr;
@@ -1191,7 +1191,7 @@ extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 struct AllocVtbl {
     void* reserved[12];
-    void (*deallocate)(void*, void*);
+    void (*Free)(void*, void*);
 };
 
 struct Allocator {
@@ -1226,7 +1226,7 @@ void Scaleform_HashSet_dtor_FontCompactor_ContourKeyType(Scaleform_HashSet* self
         }
         if (self->pTable) {
             Allocator* alloc = (Allocator*)Scaleform_Memory_pGlobalHeap;
-            alloc->vtbl->deallocate(alloc, self->pTable);
+            alloc->vtbl->Free(alloc, self->pTable);
         }
         self->pTable = nullptr;
     }
@@ -1982,7 +1982,7 @@ public:
     virtual void ReservedSlot7() = 0;
     virtual void ReservedSlot8() = 0;
     virtual void ReservedSlot9() = 0;
-    virtual uint64_t Invoke(uint64_t, uint64_t, uint64_t) = 0;
+    virtual uint64_t Alloc(uint64_t, uint64_t, uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -1992,7 +1992,7 @@ uint64_t Scaleform_AllocatorBaseGH_261_Alloc(uint64_t arg1, uint64_t size, uint6
     uint32_t outputValue1;
     const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
     outputValue1 = 0x105;
-    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Invoke(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
+    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Alloc(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
     return callResult1;
 }
 }   // namespace ns_Scaleform_AllocatorBaseGH_261_Alloc

@@ -1,4 +1,9 @@
 // Functions of game/ai/combat/AimModel in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include "BSTArray.h"
@@ -23,6 +28,9 @@
 #include "AIProcess.h"
 #include "NiPoint2.h"
 #include "enums/BSContainer.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x140842090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AimModel_lambda_3917b636_operator_call {
@@ -299,7 +307,7 @@ enum GunState { Sighted = 6, FireSighted = 8 };
 struct Actor;
 struct AimFlagTable {
   void (*baseMethods[267])();
-  bool (*isSet)(Actor *, unsigned char);
+  bool (*HasPerkEntries)(Actor *, unsigned char);
 };
 struct Actor {
   AimFlagTable *methods;
@@ -401,7 +409,7 @@ void AimModel::AimModel_GetFireConeRadiusExtents(float &arfMax, float &arfMin) c
   }
   float fentryPointMult = 1.0f;
   void *process = rActor->pCurrentProcess;
-  if (process && rActor->methods->isSet(rActor, 0x86)) {
+  if (process && rActor->methods->HasPerkEntries(rActor, 0x86)) {
     ConeAdjustment args = {this, &fentryPointMult};
     AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8(process, args);
   }
@@ -494,7 +502,7 @@ extern "C" float AimModel_lambda_f0b5c00c_helper_func_cdecl(float afAngle1, floa
 
 // @f4 0x140843290  game/ai/combat/AimModel.cpp:335
 namespace ns_AimModel_lambda_28bbe9e8_operator_call {
-// src: reasoned name. The actor the event is about: what it is sent to at +0x88.
+// src: PDB 1.10.155 (name). The actor the event is about: what it is sent to at +0x88.
 struct AimModel {
     char unk00[0x88];
     void* rActor;  // 88
@@ -512,7 +520,7 @@ struct OwnedLink {
     AimModel* owner;  // 20
 };
 
-// src: reasoned name. The item visited: its link at +0x20.
+// src: PDB 1.10.155 (name). The item visited: its link at +0x20.
 struct EquippedWeapon {
     char unk00[0x20];
     OwnedLink* spData;  // 20
@@ -676,7 +684,7 @@ uint32_t AimModel_lambda_b6543f91_operator_call(VisitedItem* const* const& holde
 
 // @f4 0x1408435c0  game/ai/AIProcess.h:1453
 namespace ns_AimModel_lambda_2024637e_operator_call {
-// src: reasoned name. The target whose handler is at +0x88.
+// src: PDB 1.10.155 (name). The target whose handler is at +0x88.
 struct AimModel {
     char unk00[0x88];
     void* rActor;  // 88
@@ -746,7 +754,6 @@ namespace ns_AimModel_lambda_40d6f3c0_operator_call {
 struct AimModel { char pad[0x88]; void* rActor; };
 struct Pair { AimModel* __this; void* fentryPointMult; };
 struct Mid { char pad[0x20]; AimModel* inner; };
-struct TESForm { char pad[0x1a]; uint8_t cFormType; };
 struct EquippedItem { TESForm* Item_pObject; char pad[0x18]; Mid* spData; };
 struct Ctx { uint8_t* aeFormType; Pair** arFunctor; };
 
@@ -1010,102 +1017,16 @@ int AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8(AIProcess* self, void* arFun
 }   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8
 
 // @f4 0x1408439c0  bscore/BSScrapArray.inl:35
-namespace ns_BSScrapArray_BSTTuple_float_float_ctor {
-// A BSTArray of 0x8-byte items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapArray8 : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-void BSTArrayBase_ctor(BSTArrayBase* base);  // BSTArrayBase's constructor (empty)
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
-                   uint32_t itemSize);  // reserves room for count items
-
-// src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
-// free function). Starts empty on the scrap heap and reserves room for the given number of 8-byte items.
-ScrapArray8* BSScrapArray_BSTTuple_float_float_ctor(ScrapArray8* array, uint32_t auiReserveSize)
-{
-    array->heap = 0;
-    array->data = 0;
-    array->capacity = 0;
-    BSTArrayBase_ctor(array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(array, allocator, auiReserveSize, 8);
-    return array;
-}
-}   // namespace ns_BSScrapArray_BSTTuple_float_float_ctor
+template BSScrapArray<BSTTuple<float,float> >::BSScrapArray(unsigned int);
 
 // @f4 0x140843a30  bscore/BSTArray.inl:56
-namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_ctor {
-// A BSTArray of 0x8-byte items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapArray8 : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-void BSTArrayBase_ctor(BSTArrayBase* base);  // BSTArrayBase's constructor (empty)
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
-                   uint32_t itemSize);  // reserves room for count items
-
-// src: reasoned name (BSScrapArray<T>::BSScrapArray(uint32_t), one instance of the template, written out as a
-// free function). Starts empty on the scrap heap and reserves room for the given number of 8-byte items.
-ScrapArray8* BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_ctor(ScrapArray8* array, uint32_t aiReserveSize)
-{
-    array->heap = 0;
-    array->data = 0;
-    array->capacity = 0;
-    BSTArrayBase_ctor(array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(array, allocator, aiReserveSize, 8);
-    return array;
-}
-}   // namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_ctor
+template BSTArray<BSTTuple<float,float>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140843ab0
-namespace ns_BSScrapArray_BSTTuple_float_float_dtor {
-struct BSTTupleFloatFloat;  // BSTTuple<float,float>
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BSTTuple<float,float>, BSScrapArrayAllocator>
-struct BSTTupleFloatFloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BSTTuple_float_float_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BSTTupleFloatFloatArrayScrap::BSScrapArray_BSTTuple_float_float_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BSTTuple_float_float_dtor
+template BSScrapArray<BSTTuple<float,float> >::~BSScrapArray();
 
 // @f4 0x140843ae0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_dtor {
-struct BSTArray_BSTTuple_float_float_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BSTTuple_float_float_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BSTTuple_float_float_BSScrapArrayAllocator::BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_dtor
+template BSTArray<BSTTuple<float,float>, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140843b20
 struct MemoryManager;
@@ -1136,67 +1057,13 @@ AimModelComponent* AimModelComponent::AimModel_Component_scalar_deleting_dtor(ui
 }
 
 // @f4 0x140843b70  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_AddUninitialized {
-// A BSTArray of pointer-sized items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapPointerArray : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSScrapArray<T*>::AddUninitialized, one instance of the template). Makes room for one more
-// item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_AddUninitialized(ScrapPointerArray* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BSTTuple<float,float>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140843bb0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTTuple<float,float>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140843bf0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSTTuple_float_float_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<BSTTuple<float,float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140843c30  shared/ai/ActorValue.h:238
 namespace ns_ActorValue_QPERCEPTION_CONDITION {
@@ -1430,7 +1297,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Aim
 
 // @f4 0x142bc4750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel()
 {
@@ -1439,7 +1306,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModel()
 
 // @f4 0x142bc4760
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel()
 {
@@ -1448,7 +1315,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModel()
 
 // @f4 0x142bc4770
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel()
 {
@@ -1457,7 +1324,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModel()
 
 // @f4 0x142bc4780
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModel()
 {

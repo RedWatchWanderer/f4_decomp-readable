@@ -468,9 +468,25 @@ extern "C" void* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_RefCountImpl_Release(void* p);
 extern "C" Scaleform::GFx::LogState* Scaleform_GFx_LogState_ctor(Scaleform::GFx::LogState* self, Scaleform::Log* log);
 
+namespace Scaleform {
+struct MemoryHeap {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void* Alloc(unsigned __int64, unsigned);
+};
+}
+
 void Scaleform::GFx::StateBag::SetLog(Scaleform::Log* log)
 {
-    void* memory = ((void* (__fastcall*)(void*, unsigned __int64, unsigned))(*(void***)Scaleform_Memory_pGlobalHeap)[10])(Scaleform_Memory_pGlobalHeap, 0x28, 0);
+    void* memory = reinterpret_cast<Scaleform::MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Alloc(0x28, 0);
     LogState* state;
     if (memory)
         state = Scaleform_GFx_LogState_ctor((LogState*)memory, log);

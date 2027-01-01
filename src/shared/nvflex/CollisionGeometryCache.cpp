@@ -1,4 +1,8 @@
 // Functions of shared/nvflex/CollisionGeometryCache in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdio.h>
@@ -37,6 +41,7 @@
 #include "layout/CollisionGeometryCache_ShapeRef.h"
 #include "layout/hknpBodyId.h"
 #include "layout/std_list_pair_double.h"
+#include "BSTArray.inl"
 
 // @f4 0x140256b70  shared/nvflex/CollisionGeometryCache.cpp:381
 namespace ns_NVFlex_CollisionGeometryCache_PushToDevice {
@@ -378,7 +383,7 @@ int CollisionGeometryCache_lambda_cefb9f69_operator_call(const MarkUsedBodiesClo
 namespace ns_CollisionGeometryCache_lambda_8e153a2e_operator_call {
 // Declarations of the two unnamed helpers used below.  Their addresses come from the pack's symbol map.
 void BSCRC32_GenerateCRC_uint64(void* out, void* object, uint32_t flags);
-void BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(void* params, void* neighbor, uint32_t count, void* owner, void* result);
+void BSTScatterTableKernel_ShapeRef_FlexTriangleMesh_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(void* params, void* neighbor, uint32_t count, void* owner, void* result);
 
 // The Flex triangle-array destructor is a named import in the game's symbol map.
 extern "C" void flexDestroyTriangleMesh(void* mesh);
@@ -389,7 +394,7 @@ struct RefObjectVTable {
     void* unknown0;
     void* unknown8;
     void* unknown10;
-    void (__fastcall* release)(RefObject* self);
+    void (__fastcall* deleteThisReferencedObject)(RefObject* self);
 };
 
 // A word at +8 holds a 16-bit reference count and a 16-bit tag at +0xA.
@@ -554,7 +559,7 @@ int32_t ReleaseFlexTriangles(GenerationManager* manager, void* m, NVFlex_Collisi
                 } while (_InterlockedCompareExchange((long*)&ref->refs.value, (long)newValue, (long)oldValue) != (long)oldValue);
 
                 if ((uint16_t)newValue == 0)
-                    ref->vtbl->release(ref);
+                    ref->vtbl->deleteThisReferencedObject(ref);
             }
         }
 
@@ -563,7 +568,7 @@ int32_t ReleaseFlexTriangles(GenerationManager* manager, void* m, NVFlex_Collisi
         uint32_t resultCount;
         BSCRC32_GenerateCRC_uint64(&resultCount, owner->ref, 0);
 
-        BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(&state->params, state->meshMap_pTable, resultCount, owner, &outParams);
+        BSTScatterTableKernel_ShapeRef_FlexTriangleMesh_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(&state->params, state->meshMap_pTable, resultCount, owner, &outParams);
 
         *remove = true;
     } else {
@@ -769,6 +774,7 @@ int BSCRC32_CRC_hknpBodyId_BSIntToType(int* aData, int aInitialValue, void* apUn
 }   // namespace ns_BSCRC32_CRC_hknpBodyId_BSIntToType
 
 // @f4 0x1402577d0  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -785,8 +791,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_ShapeRef_FlexTriangleMesh_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -2774,28 +2780,11 @@ void BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_dtor(BSTArray_Fl
 
 // @f4 0x14025a150  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_dtor {
-struct NVFlex_CollisionObjectInfo;  // NVFlex::CollisionObjectInfo
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<NVFlex::CollisionObjectInfo, BSTArrayHeapAllocator>
-struct NVFlex_CollisionObjectInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct CollisionObjectInfo {
+    uint32_t f[7];   // size 0x1c
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void NVFlex_CollisionObjectInfoArray::BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_dtor
+template BSTArray<ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_dtor::CollisionObjectInfo, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14025a190  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_dtor {
@@ -3428,38 +3417,19 @@ BSTScatterTableEntry_hknpBodyId_unsigned_int* BSTScatterTableEntry_hknpBodyId_un
 
 // @f4 0x14025b0b0  bscore/BSTArray.inl:616
 namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_Add {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_Add();
+struct CollisionObjectInfo {
+    uint32_t f[7];   // size 0x1c
 };
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_Add()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 28);
-}
 }   // namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_Add::CollisionObjectInfo, BSTArrayHeapAllocator>::Add();
 
 // @f4 0x14025b0f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CollisionObjectInfo {
-struct NVFlex_CollisionObjectInfo;  // NVFlex::CollisionObjectInfo
-
-// BSTArray<NVFlex::CollisionObjectInfo, BSTArrayHeapAllocator>
-struct NVFlex_CollisionObjectInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CollisionObjectInfo {
+    uint32_t f[7];   // size 0x1c
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NVFlex_CollisionObjectInfoArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 28  /* sizeof(NVFlex::CollisionObjectInfo) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_CollisionObjectInfo
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CollisionObjectInfo::CollisionObjectInfo, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14025b130  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CachedShape {
@@ -3548,24 +3518,11 @@ void BSTArray_FlexCollisionGeometry_NVFlex_PinnedArrayAllocator_Clear(BSTArray_F
 
 // @f4 0x14025b300  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_Clear {
-struct NVFlex_CollisionObjectInfo;  // NVFlex::CollisionObjectInfo
-
-// BSTArray<NVFlex::CollisionObjectInfo, BSTArrayHeapAllocator>
-struct NVFlex_CollisionObjectInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CollisionObjectInfo {
+    uint32_t f[7];   // size 0x1c
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NVFlex_CollisionObjectInfoArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_Clear::CollisionObjectInfo, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14025b330  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_Clear {
@@ -4391,7 +4348,7 @@ struct UnkOwner
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+void BSTScatterTableKernel_ShapeRef_FlexTriangleMesh_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
 
 void BSTHashMapBase_Remove_CollisionGeometryCache(UnkOwner* owner, uint64_t* aKey)
 {
@@ -4399,7 +4356,7 @@ void BSTHashMapBase_Remove_CollisionGeometryCache(UnkOwner* owner, uint64_t* aKe
     uint32_t hash;
     bool result;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(table, table->unk20, hash, aKey, &result);
+    BSTScatterTableKernel_ShapeRef_FlexTriangleMesh_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->unk20, hash, aKey, &result);
 }
 }   // namespace ns_BSTHashMapBase_Remove_CollisionGeometryCache
 
@@ -4425,7 +4382,7 @@ namespace NVFlex
 }
 
 // ConditionalRemoveAt<AlwaysMatchFunctor> of the same kernel. // src: PDB 1.10.155
-bool BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(ShapeRefTableKernel* aThis, ShapeRefTableEntry* apTable, unsigned int auiHashValue,
+bool BSTScatterTableKernel_ShapeRef_FlexTriangleMesh_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ShapeRefTableKernel* aThis, ShapeRefTableEntry* apTable, unsigned int auiHashValue,
                    const NVFlex::CollisionGeometryCache::ShapeRef& aKey, const AlwaysMatchFunctor& aMatchFunctor);
 
 // Removes the entry matching aKey from the table's bucket chain found with auiHashValue.
@@ -4434,7 +4391,7 @@ bool BSTScatterTableKernel_Remove_CollisionGeometryCache(ShapeRefTableKernel* aT
                    const NVFlex::CollisionGeometryCache::ShapeRef& aKey)
 {
 	AlwaysMatchFunctor functor;
-	return BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(aThis, apTable, auiHashValue, aKey, functor);
+	return BSTScatterTableKernel_ShapeRef_FlexTriangleMesh_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(aThis, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_CollisionGeometryCache
 
@@ -4525,7 +4482,7 @@ struct BSTScatterTableBase
 };
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int flags);
-extern void BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(BSTScatterTableBase* table, void* buckets, unsigned hash, const char** name, bool* inserted);
+extern void BSTScatterTableKernel_ShapeRef_FlexTriangleMesh_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(BSTScatterTableBase* table, void* buckets, unsigned hash, const char** name, bool* inserted);
 
 // src: reasoned name, twin of 0x140610a00 (hashes the string, then inserts it into the table's buckets)
 void InsertHashedName(BSTScatterTableBase* table, const char** aKey)
@@ -4533,7 +4490,7 @@ void InsertHashedName(BSTScatterTableBase* table, const char** aKey)
     unsigned hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     bool inserted;
-    BSTScatterTableKernel_ConditionalRemoveAt_CollisionGeometryCache(table, table->pTable, hash, aKey, &inserted);
+    BSTScatterTableKernel_ShapeRef_FlexTriangleMesh_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &inserted);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_CollisionGeometryCache
 
@@ -4860,41 +4817,11 @@ bool ResizeSixteenByteRecordArray(RecordArrayStorage* array, unsigned int aiNewS
 
 // @f4 0x14025ca50  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_SetSize {
-struct NVFlex_CollisionObjectInfo;  // NVFlex::CollisionObjectInfo
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<NVFlex::CollisionObjectInfo, BSTArrayHeapAllocator>
-struct NVFlex_CollisionObjectInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct CollisionObjectInfo {
+    uint32_t f[7];   // size 0x1c
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool NVFlex_CollisionObjectInfoArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 28  /* sizeof(NVFlex::CollisionObjectInfo) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 28  /* sizeof(NVFlex::CollisionObjectInfo) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_NVFlex_CollisionObjectInfo_BSTArrayHeapAllocator_SetSize::CollisionObjectInfo, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x14025cae0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NVFlex_Quaternion_NVFlex_PinnedArrayAllocator_SetSize {
@@ -5217,14 +5144,13 @@ void std_List_buy_Freenode(void*, void* _Pnode)
 // @f4 0x14025d030  VC/list:1949
 namespace ns_std_list_Incsize {
 
-uint64_t std_list_Incsize(layout::std_list_pair_double* self, uint64_t _Count)
+void std_list_Incsize(layout::std_list_pair_double* self, uint64_t _Count)
 {
     const uint64_t value1 = self->_Mysize;
     if (!((0x7fffffffffffffeULL - value1) >= _Count)) {
         std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("list<T> too long")));
     }
     self->_Mysize = value1 + _Count;
-    return value1 + _Count;
 }
 }   // namespace ns_std_list_Incsize
 
@@ -6384,8 +6310,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Colli
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache
 
@@ -6394,8 +6320,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Collis
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache
 
@@ -6413,10 +6339,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache {
 extern float fHk2BSScaleSC_CollisionGeometryCache;
 extern float fBS2HkScaleSC_CollisionGeometryCache;
 
-float init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache()
+void init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache()
 {
     fBS2HkScaleSC_CollisionGeometryCache = 1.0f / fHk2BSScaleSC_CollisionGeometryCache;
-    return 1.0f / fHk2BSScaleSC_CollisionGeometryCache;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache
 
@@ -6427,7 +6352,7 @@ extern "C" float vBS2HkScaleSC_CollisionGeometryCache;
 extern "C" float vBS2HkScaleSC_m128_f32_1_CollisionGeometryCache;
 extern "C" float vBS2HkScaleSC_m128_f32_2_CollisionGeometryCache;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_CollisionGeometryCache()
 {
     float v = fBS2HkScaleSC_CollisionGeometryCache;
@@ -6444,7 +6369,7 @@ extern "C" float vHk2BSScaleSC_CollisionGeometryCache;
 extern "C" float vHk2BSScaleSC_m128_f32_1_CollisionGeometryCache;
 extern "C" float vHk2BSScaleSC_m128_f32_2_CollisionGeometryCache;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_CollisionGeometryCache()
 {
     float v = fHk2BSScaleSC_CollisionGeometryCache;
@@ -6456,7 +6381,7 @@ void init_bhkConvert_vHk2BSScaleSC_CollisionGeometryCache()
 
 // @f4 0x142b60bb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache()
 {
@@ -6465,7 +6390,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGe
 
 // @f4 0x142b60bc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache()
 {

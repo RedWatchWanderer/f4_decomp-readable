@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include <new>
@@ -15,6 +16,8 @@
 #include "types/NiInterpolator.h"
 #include "types/NiRTTI.h"
 #include "types/NiUpdateData.h"
+#include "shared/NiBinaryStream.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c3aac0  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:152
 extern "C" {
@@ -34,30 +37,13 @@ void NiFloatsExtraDataPoint3Controller_CopyMembers(NiFloatsExtraDataPoint3Contro
 
 // @f4 0x141c3aaf0  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:165
 namespace ns_NiFloatsExtraDataPoint3Controller_LoadBinary {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 4-byte field at +0x60.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiFloatsExtraDataPoint3Controller {
     char unknown000[0x60];
     uint32_t m_iFloatsExtraDataIndex;
@@ -96,31 +82,13 @@ void NiFloatsExtraDataPoint3Controller_RegisterStreamables(void)
 
 // @f4 0x141c3ab60  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:182
 namespace ns_NiFloatsExtraDataPoint3Controller_SaveBinary {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 4-byte field at +0x60.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiFloatsExtraDataPoint3Controller {
     char unknown000[0x60];
     uint32_t m_iFloatsExtraDataIndex;
@@ -370,14 +338,6 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 class NiFloatsExtraData;
 float NiFloatsExtraData_GetValue(NiFloatsExtraData* data, uint32_t index);   // the float at that index
 
-// src: Gamebryo (NiPoint3)
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(float px, float py, float pz) throw() : x(px), y(py), z(pz) {}
-};
 
 NiPoint3Interpolator* NiPoint3Interpolator_ctor_NiPoint3(void* memory, const NiPoint3& value);   // NiPoint3Interpolator's constructor; returns it
 
@@ -462,14 +422,6 @@ inline bool IsKindOf(const ColorControllerRTTI* rtti, NiInterpolator* object)
 }
 
 float NiFloatsExtraData_GetValue(NiExtraData* data, int index);           // NiFloatsExtraData::GetValue (modding-community name)
-// src: Gamebryo (NiPoint3)
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(float px, float py, float pz) throw() : x(px), y(py), z(pz) {}
-};
 
 void NiPoint3Interpolator_SetPoseValue(NiInterpolator* interpolator, const NiPoint3& value);  // NiPoint3Interpolator::SetPoseValue (modding-community name)
 
@@ -601,12 +553,12 @@ namespace ns_NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType {
 struct NiFloatsExtraDataPoint3Controller {
     uint64_t unk00;  // 00
 
-    void NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
+bool NiFloatsExtraDataPoint3Controller::NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    pkInterpolator->IsPoint3ValueSupported();
+    return pkInterpolator->IsPoint3ValueSupported();
 }
 }   // namespace ns_NiFloatsExtraDataPoint3Controller_InterpolatorIsCorrectType
 

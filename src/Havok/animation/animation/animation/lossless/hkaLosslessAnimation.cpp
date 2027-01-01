@@ -887,34 +887,4 @@ void hkArrayBase_hkQuaternionf_pushBack(Object* apArg1, void* apArg2, __m128 aAr
 }
 
 // @f4 0x141fa39e0  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkQuaternionf_hkContainerHeapAllocator_pushBack {
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-
-
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    void pushBack(const Element& e);
-};
-
-// src: PC_PDB_2019 0x141fa39e0
-template <>
-void hkArray<hkQuaternionf, hkContainerHeapAllocator>::pushBack(const hkQuaternionf& e)
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkQuaternionf));
-    _mm_store_ps(reinterpret_cast<float*>(m_data + m_size), e.m_vec.m_quad);
-    ++m_size;
-}
-}   // namespace ns_hkArray_hkQuaternionf_hkContainerHeapAllocator_pushBack
+template void hkArray<hkQuaternionf, hkContainerHeapAllocator>::pushBack(const hkQuaternionf&);

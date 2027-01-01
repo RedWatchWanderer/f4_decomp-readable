@@ -2132,90 +2132,20 @@ void hknpInternalMotionUtilFunctions2::updateBodyTransforms<1>(
 
 // @f4 0x141754140  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpSolverSumVelocity_setSize {
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
-// Common/Base/Container/Array/hkArrayUtil.h,
-// Common/Base/Types/hkBaseTypes.h
-// src: PC_PDB_2019 0x141754140 (void hkArrayBase<class hknpSolverSumVelocity>::_setSize(class hkMemoryAllocator &,int)); 0x1414d7140 (hkArrayUtil::_reserve)
-
 class hknpSolverSumVelocity
 {
     uint8_t unknown000[0x20];
 };
-
-
-
-
-struct hkArrayUtil
-{
-    static hkResult _reserve(hkMemoryAllocator& a, void* array, int reqElem, int sizeElem);
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = int(0x3FFFFFFF) };
-
-    int getCapacity() const { return (m_capacityAndFlags & static_cast<int>(CAPACITY_MASK)); }
-    hkResult _reserve(hkMemoryAllocator& alloc, int n)
-    {
-    const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            return hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-
-        return HK_SUCCESS;
-    }
-    void _setSize(hkMemoryAllocator& alloc, int n);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <typename T>
-void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n)
-{
-    _reserve(alloc, n);
-    m_size = n;
-}
-
-template void hkArrayBase<hknpSolverSumVelocity>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hknpSolverSumVelocity_setSize
+template void hkArrayBase<ns_hkArrayBase_hknpSolverSumVelocity_setSize::hknpSolverSumVelocity>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1417541a0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpSolverVelocity_setSize {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
+struct hknpSolverVelocity {
     uint8_t unk00[32];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x1417541a0
-template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
 }   // namespace ns_hkArrayBase_hknpSolverVelocity_setSize
+template void hkArrayBase<ns_hkArrayBase_hknpSolverVelocity_setSize::hknpSolverVelocity>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141754200  Havok/physics/physics/dynamics/motion/hknpMotionUtil.inl:68
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2405,83 +2335,17 @@ void hkMxQuaternionf_1_setMulQ(hkMxQuaternionf<1>* self, const hkMxQuaternionf<1
 
 // @f4 0x141754bc0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct hknpSolverSumVelocity {
     uint8_t unk00[32];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x141754bc0
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hknpSolverSumVelocity_hkContainerHeapAllocator_setSize::hknpSolverSumVelocity, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x141754c20  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator;
-struct hkResult { hkResult() {} int m_enum; };
 struct hknpSolverVelocity { float v[8]; };
-
-struct hkArrayUtil
-{
-	static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;  // container heap allocator
-
-struct hkContainerHeapAllocator
-{
-	static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-
-template <class T, class Allocator> class hkArray
-{
-public:
-	enum { CAPACITY_MASK = 0x3FFFFFFF };
-	int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-	void reserve(int n)
-	{
-		const int capacity = getCapacity();
-		if (capacity < n) {
-			const int cap2 = 2 * capacity;
-			const int newSize = (n < cap2) ? cap2 : n;
-			hkArrayUtil::_reserve(Allocator::get(), this, newSize, sizeof(T));
-		}
-	}
-	void setSize(int size);
-
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x141754c20
-template <>
-void hkArray<hknpSolverVelocity, hkContainerHeapAllocator>::setSize(int size)
-{
-	reserve(size);
-	m_size = size;
-}
 }   // namespace ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_setSize::hknpSolverVelocity, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x141754d50  Havok/physics/physics/dynamics/motion/hknpMotionManager.inl:88
 namespace ns_hknpMotionManager_updateCellIdx {
@@ -2518,7 +2382,7 @@ public:
     uint64_t unk50;
     uint64_t unk58;
     uint32_t m_id_m_value;
-    hknpBodyId m_nextAttachedBodyId;  // src: reasoned name
+    hknpBodyId m_nextAttachedBodyId;  // src: PDB 1.10.155 (name)
     uint64_t unk68;
     uint64_t unk70;
     uint64_t unk78;
@@ -2531,7 +2395,7 @@ class hknpBodyManager {
 public:
     uint64_t m_world;
     uint64_t m_motionManager;
-    hkArray<hknpBody> m_bodies;  // src: reasoned name
+    hkArray<hknpBody> m_bodies;  // src: PDB 1.10.155 (name)
     uint64_t unk20;
     uint64_t m_previousAabbs_m_data;
     uint64_t unk30;
@@ -2543,7 +2407,7 @@ public:
     uint64_t unk60;
     uint64_t m_activeBodyIds_m_data;
     uint64_t unk70;
-    hkArray<hkUint8> m_bodyIdToCellIndexMap;  // src: reasoned name
+    hkArray<hkUint8> m_bodyIdToCellIndexMap;  // src: PDB 1.10.155 (name)
 };
 
 
@@ -2555,12 +2419,12 @@ public:
     uint64_t unk10;
     uint64_t unk18;
     uint64_t m_inverseInertia;
-    hknpBodyId m_firstAttachedBodyId;  // src: reasoned name
-    hkUint32 m_solverId;               // src: reasoned name
+    hknpBodyId m_firstAttachedBodyId;  // src: PDB 1.10.155 (name)
+    hkUint32 m_solverId;               // src: PDB 1.10.155 (name)
     uint64_t unk30;
     uint32_t unk38;
     uint16_t m_maxRotationToPreventTunneling_m_value;
-    hkUint8 m_cellIndex;  // src: reasoned name
+    hkUint8 m_cellIndex;  // src: PDB 1.10.155 (name)
     hkUint8 m_spaceSplitterWeight;
 };
 

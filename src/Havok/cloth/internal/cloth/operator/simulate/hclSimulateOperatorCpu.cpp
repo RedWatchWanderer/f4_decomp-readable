@@ -222,7 +222,7 @@ public:
 	virtual void createInstanceData();
 	virtual void spuSupported();
 	virtual void spuElfsSupported();
-	virtual void updateBufferUsage(hclBufferUsageTracker& a_tracker);  // 38
+	virtual void getBufferUsage(hclBufferUsageTracker& a_tracker);  // 38
 };
 
 template <class T>
@@ -272,11 +272,11 @@ void hclSimulateOperator::hclSimulateOperator_getBufferUsage(hclBufferUsageTrack
 		for (int32_t i = 0; i < m_constraintExecution.m_size; ++i) {
 			int32_t index = m_constraintExecution.m_data[i];
 			if (index >= 0)
-				simCloth->m_operators.m_data[index]->updateBufferUsage(tracker);
+				simCloth->m_operators.m_data[index]->getBufferUsage(tracker);
 		}
 	} else {
 		for (int32_t i = 0; i < simCloth->m_operators.m_size; ++i)
-			simCloth->m_operators.m_data[i]->updateBufferUsage(tracker);
+			simCloth->m_operators.m_data[i]->getBufferUsage(tracker);
 	}
 }
 }   // namespace ns_hclSimulateOperator_getBufferUsage

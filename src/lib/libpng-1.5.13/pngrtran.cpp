@@ -274,7 +274,7 @@ struct FlagObject
     uint32_t m_uField15c;  // 0x15c
 };
 
-// src: reasoned name — sets the line flag and clears the other.
+// src: PDB 1.10.155 (name) — sets the line flag and clears the other.
 void png_set_expand_gray_1_2_4_to_8(FlagObject* self)
 {
     if (self)

@@ -17,6 +17,7 @@
 #include "AIProcess.h"
 #include "types/BGSKeyword.h"
 #include "enums/COL_LAYER.h"
+#include "NiPointer.h"
 
 // Thread-local engine state: a work marker at .tls + 0x9c0 and the physics
 // world lock flag at .tls + 0x1539.
@@ -150,20 +151,6 @@ inline void CopyRotationColumn(NiPoint4& column, const NiPoint4& source)
     _mm_store_ss(&column.v.z, z);
     _mm_store_ss(&column.v.w, w);
 }
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(nullptr) {}
-    NiPointer(const NiPointer& other) : m_pObject(other.m_pObject)
-    {
-        if ( m_pObject )
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer() { if ( m_pObject ) m_pObject->DecRefCount(); }
-    T* m_pObject;
-};
 
 // ---------------------------------------------------------------------------
 // Animation graph manager and its smart pointer.
@@ -479,7 +466,7 @@ static inline NiPointer<NiNode> GetAddonLightHelper(NiAVObject* root, TESObjectL
     LightVisitor visitor = { &addonLight, &foundLightAddon };
     BSVisit_TraverseScenegraphNodes_lambda_72a26a41(root, &visitor);
     if ( light && addonLight )
-        *light = foundLightAddon.m_pObject ? addonLight : *light;
+        *light = foundLightAddon ? addonLight : *light;
     return foundLightAddon;
 }
 
@@ -496,19 +483,19 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
         BSModelDB_Demand(firstPersonSkeletonName.QString(), sp1stPerson3D, BSModelDBArgs(ActorLODMultiplier));
         NiPointer<NiNode>& skeleton = sp1stPerson3D;
 
-        NiAVObject* model = skeleton.m_pObject;
+        NiAVObject* model = skeleton;
         model->m_kLocal.m_fScale = fabsf(TESObjectREFR_GetScale(this));
 
         NeutralMap neutralMap;
-        Actor_ScaleSkinBones(this, skeleton.m_pObject, &neutralMap);
+        Actor_ScaleSkinBones(this, skeleton, &neutralMap);
 
-        skeleton.m_pObject->m_uFlags |= ForceUpdate;
-        skeleton.m_pObject->m_uFlags |= DisableFade;
-        skeleton.m_pObject->SetAppCulled(bIs3rdPersonModelShown);
+        skeleton->m_uFlags |= ForceUpdate;
+        skeleton->m_uFlags |= DisableFade;
+        skeleton->SetAppCulled(bIs3rdPersonModelShown);
 
-        if ( skeleton.m_pObject->HasFadeNodeFlag() )
+        if ( skeleton->HasFadeNodeFlag() )
         {
-            BSFadeNode* pfadenode = skeleton.m_pObject->IsFadeNode();
+            BSFadeNode* pfadenode = skeleton->IsFadeNode();
             if ( pfadenode )
             {
                 pfadenode->fCurrentFade = 1.0f;
@@ -516,15 +503,15 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
             }
         }
 
-        NiAVObject* pBodyPart = ActorUtils_GetBodyPart3D_Actor_NiAVObject(*this, *skeleton.m_pObject, LimbRoot, false);
-        if ( pBodyPart && pBodyPart != skeleton.m_pObject )
+        NiAVObject* pBodyPart = ActorUtils_GetBodyPart3D_Actor_NiAVObject(*this, *skeleton, LimbRoot, false);
+        if ( pBodyPart && pBodyPart != skeleton )
             BSFlattenedBoneTree_ConvertNodeTree(pBodyPart);
 
         NiUpdateData UpdateData;
         float eyeHeight = 0.0f;
-        NiAVObject_Update(skeleton.m_pObject, &UpdateData);
+        NiAVObject_Update(skeleton, &UpdateData);
 
-        NiMatrix3& rotation = skeleton.m_pObject->m_kLocal.m_Rotate;
+        NiMatrix3& rotation = skeleton->m_kLocal.m_Rotate;
         const NiMatrix3& identity = NiMatrix3_IDENTITY;
         const NiPoint4& first = identity.m_pEntry[0];
         SetRotationColumn(rotation.m_pEntry[0], first.v.x, first.v.y, first.v.z, first.v.w);
@@ -541,15 +528,15 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
         rotation.m_pEntry[1].v.w = basisYw;
 
         CopyRotationColumn(rotation.m_pEntry[2], identity.m_pEntry[2]);
-        NiAVObject* torso = ActorUtils_GetBodyPart3D_Actor_NiAVObject(*this, *skeleton.m_pObject, LimbTorso, true);
-        NiNode* eyeModel = skeleton.m_pObject;
+        NiAVObject* torso = ActorUtils_GetBodyPart3D_Actor_NiAVObject(*this, *skeleton, LimbTorso, true);
+        NiNode* eyeModel = skeleton;
         this->p1stPersonTorso = torso;
         NiAVObject* pEye = ActorUtils_GetBodyPart3D_Actor_NiAVObject(*this, *eyeModel, LimbCamera, true);
         this->p1stPersonEye = pEye;
 
         if ( pEye )
             eyeHeight = pEye->m_kLocal.m_Translate.z;
-        NiNode* cameraModel = skeleton.m_pObject;
+        NiNode* cameraModel = skeleton;
         this->fEyeHeight = eyeHeight;
         PlayerCamera_Init1stPersonCamera3D((void*)BSTSingletonSDMBase_pinstanceS_PlayerCamera, cameraModel, pEye);
 
@@ -590,7 +577,7 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
 
     Actor_PreloadPermanentMagic(this);
     AIProcess_ClearAll3DUpdateFlags(this->pCurrentProcess);
-    Actor_InitLightingPropertyPtr(this, this->sp1stPerson3D.m_pObject);
+    Actor_InitLightingPropertyPtr(this, this->sp1stPerson3D);
     this->InitHavok();
 
     bhkCharacterController* pcon = Actor_GetCharController(this);
@@ -620,7 +607,7 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
         }
     }
 
-    NiAVObject* firstPerson3D = sp1stPerson3D.m_pObject;
+    NiAVObject* firstPerson3D = sp1stPerson3D;
     SetupPlayerAudioOverrides(firstPerson3D, TESObjectREFR_Get3D(this), position);
 
     NiAVObject* wornModel = Get3D(false);
@@ -652,7 +639,7 @@ NiAVObject* PlayerCharacter::Load3D(bool abBackgroundLoading)
         }
     }
 
-    BSFlattenedBoneTree* p1stBoneTree = BSFlattenedBoneTree_Find_2(this->sp1stPerson3D.m_pObject, 1);
+    BSFlattenedBoneTree* p1stBoneTree = BSFlattenedBoneTree_Find_2(this->sp1stPerson3D, 1);
     BSFlattenedBoneTree* p3rdBoneTree = BSFlattenedBoneTree_Find_2(pThirdPerson3D, 1);
 
     NiAVObject* pBodyPart = ActorUtils_GetBodyPart3D_Actor(*this, LimbHead, false, false);

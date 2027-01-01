@@ -1,4 +1,6 @@
 // Functions of game/ai/movement/MovementAvoidanceManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -25,6 +27,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "NiPoint3.h"
+#include "BSTArray.inl"
 
 // @f4 0x140f24c70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MovementAvoidanceManager_lambda_3917b636_operator_call {
@@ -942,10 +946,6 @@ void ArrayQuickSortRecursive_IMovementAvoidanceManager(Sorter* arArray, void* ar
 
 // @f4 0x140f25c20  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_IMovementAvoidanceManager {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 
 struct MovementAvoidancePriority {
     int index;
@@ -1745,7 +1745,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char IMovementAvoidanceManager_vftable[];
 extern char* BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// Original: IMovementAvoidanceManager::scalar deleting destructor. src: reasoned name (a short helper written out from its behaviour).
 char* IMovementAvoidanceManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     *reinterpret_cast<char**>(arg0) = IMovementAvoidanceManager_vftable;
@@ -1857,40 +1857,19 @@ uint32_t BSTTupleIMovementAvoidanceManager_AvoidanceDataFloatArrayScrap::AddUnin
 
 // @f4 0x140f26f90  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator {
-struct IMovementAvoidanceManager_AvoidanceData;  // IMovementAvoidanceManager::AvoidanceData
-class ScrapHeap;
-
-// BSTArray<IMovementAvoidanceManager::AvoidanceData, BSScrapArrayAllocator>
-struct IMovementAvoidanceManager_AvoidanceDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct AvoidanceData {
+    uint32_t f[11];   // size 0x2c
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t IMovementAvoidanceManager_AvoidanceDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 44  /* sizeof(IMovementAvoidanceManager::AvoidanceData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator::AvoidanceData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140f26fd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_IMovementAvoidanceManager {
-struct IMovementAvoidanceManager_AvoidanceData;  // IMovementAvoidanceManager::AvoidanceData
-
-// BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>
-struct IMovementAvoidanceManager_AvoidanceDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct AvoidanceData {
+    uint32_t f[11];   // size 0x2c
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t IMovementAvoidanceManager_AvoidanceDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 44  /* sizeof(IMovementAvoidanceManager::AvoidanceData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_IMovementAvoidanceManager
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140f27010  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_float {
@@ -1920,71 +1899,27 @@ void NiCamera::BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_float(bool
 
 // @f4 0x140f27040  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct AvoidanceData {
+    uint32_t f[11];   // size 0x2c
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator
+template void BSTArray<ns_BSTArray_Clear_IMovementAvoidanceManager_AvoidanceData_BSScrapArrayAllocator::AvoidanceData, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140f27070  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_IMovementAvoidanceManager {
-struct IMovementAvoidanceManager_AvoidanceData;  // IMovementAvoidanceManager::AvoidanceData
-
-// BSTArray<IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>
-struct IMovementAvoidanceManager_AvoidanceDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct AvoidanceData {
+    uint32_t f[11];   // size 0x2c
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void IMovementAvoidanceManager_AvoidanceDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_IMovementAvoidanceManager
+template void BSTArray<ns_BSTArray_Clear_IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140f27140  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_IMovementAvoidanceManager {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_IMovementAvoidanceManager(uint32_t count);
+struct AvoidanceData {
+    uint32_t f[11];   // size 0x2c
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_IMovementAvoidanceManager(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 44);
-}
 }   // namespace ns_BSTArray_InitialReserve_IMovementAvoidanceManager
+template bool BSTArray<ns_BSTArray_InitialReserve_IMovementAvoidanceManager::AvoidanceData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140f271c0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_IMovementAvoidanceManager_AvoidanceData_float {
@@ -2008,22 +1943,11 @@ void Array::BSTArray_SetAllocSize_IMovementAvoidanceManager_AvoidanceData_float(
 
 // @f4 0x140f27200  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_IMovementAvoidanceManager {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_IMovementAvoidanceManager(uint32_t count);
+struct AvoidanceData {
+    uint32_t f[11];   // size 0x2c
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_IMovementAvoidanceManager(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 44);
-}
 }   // namespace ns_BSTArray_SetAllocSize_IMovementAvoidanceManager
+template bool BSTArray<ns_BSTArray_SetAllocSize_IMovementAvoidanceManager::AvoidanceData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140f27240  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_IMovementAvoidanceManager {
@@ -2324,7 +2248,7 @@ void init_bhkConvert_vHk2BSScaleSC_MovementAvoidanceManager()
 // @f4 0x142be4fc0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2339,7 +2263,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be5020
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementAvoidanceManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementAvoidanceManager()
 {
@@ -2347,7 +2271,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementAvo
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementAvoidanceManager
 
 // @f4 0x142be5030
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementAvoidanceManager()
 {
@@ -2355,7 +2279,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementAvoi
 
 // @f4 0x142be5040
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementAvoidanceManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementAvoidanceManager()
 {

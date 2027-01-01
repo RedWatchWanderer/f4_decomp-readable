@@ -853,8 +853,8 @@ unsigned char TESGrass_GetDensity(void* self, void* a2)
 }
 
 // @f4 0x14031aff0  shared/tesforms/objects/TESGrass.h:123
-// src: REASONED reads an unsigned field at a fixed offset.
-uint16_t ReadWordAt9C(const layout::TESGrass* fields) {
+// src: PDB 1.10.155 name TESGrass::GetDistanceFromWaterLevel; description (ours): reads an unsigned field at a fixed offset.
+uint16_t TESGrass_GetDistanceFromWaterLevel(const layout::TESGrass* fields) {
     return fields->Data.sDistanceFromWaterLevel;
 }
 
@@ -874,11 +874,12 @@ bool TESGrass_GetFitToSlope_Object::TESGrass_GetFitToSlope() const
 }
 
 // @f4 0x14031b010  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: TESGrass factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetTESGrassFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_TESGrass_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x27);
 }
@@ -1002,11 +1003,12 @@ unsigned char TESGrass_GetMinSlopeDegrees(void* self, void* a2)
 }
 
 // @f4 0x14031b0a0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: TESGrass factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetTESGrassFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_TESGrass_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
 }
@@ -1024,11 +1026,12 @@ void* ConcreteObjectFormFactory_TESGrass_39_9_3_GetObjectName(ConcreteObjectForm
 }   // namespace ns_ConcreteObjectFormFactory_TESGrass_39_9_3_GetObjectName
 
 // @f4 0x14031b0c0  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: TESGrass factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetTESGrassFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_TESGrass_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x9);
 }
@@ -1119,8 +1122,8 @@ void TESGrass_SetDistanceFromWaterLevel(layout::TESGrass* self, uint16_t value)
 }
 
 // @f4 0x14031b130  shared/tesforms/objects/TESGrass.h:168
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAtB4Mask4(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESGrass::SetFitToSlope; description (ours): sets or clears one field bit according to the requested state.
+void TESGrass_SetFitToSlope(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[180] |= 0x4;
     } else {
@@ -1139,8 +1142,8 @@ void TESGrass_SetUnderwaterState(TESGrass* self, int aeUnderwater) { self->Data_
 }   // namespace ns_TESGrass_SetUnderwaterState
 
 // @f4 0x14031b160  shared/tesforms/objects/TESGrass.h:165
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAtB4Mask2(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESGrass::SetUniformScaling; description (ours): sets or clears one field bit according to the requested state.
+void TESGrass_SetUniformScaling(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[180] |= 0x2;
     } else {

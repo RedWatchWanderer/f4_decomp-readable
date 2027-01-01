@@ -30,7 +30,7 @@ struct VTable {
     void* unk10;
     void* unk18;
     void* unk20;
-    void* (*func28)(void* self, void* dest, uint32_t size);
+    void* (*DoRead)(void* self, void* dest, uint32_t size);
 };
 
 struct Stream {
@@ -58,17 +58,17 @@ extern "C" void NiBSplineTransformInterpolator_LoadBinary(Target* self, Reader* 
 
     Stream* stream = reader->m_pkIstr;
     VTable* vtbl = reinterpret_cast<VTable*>(stream->vtable);
-    void* result = vtbl->func28(stream, reinterpret_cast<uint8_t*>(self) + 0x50, 4);
+    void* result = vtbl->DoRead(stream, reinterpret_cast<uint8_t*>(self) + 0x50, 4);
     stream->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(result);
 
     stream = reader->m_pkIstr;
     vtbl = reinterpret_cast<VTable*>(stream->vtable);
-    result = vtbl->func28(stream, reinterpret_cast<uint8_t*>(self) + 0x54, 4);
+    result = vtbl->DoRead(stream, reinterpret_cast<uint8_t*>(self) + 0x54, 4);
     stream->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(result);
 
     stream = reader->m_pkIstr;
     vtbl = reinterpret_cast<VTable*>(stream->vtable);
-    result = vtbl->func28(stream, reinterpret_cast<uint8_t*>(self) + 0x58, 4);
+    result = vtbl->DoRead(stream, reinterpret_cast<uint8_t*>(self) + 0x58, 4);
     stream->m_uiAbsoluteCurrentPos += reinterpret_cast<uint64_t>(result);
 }
 
@@ -348,7 +348,7 @@ struct NiBSplineTransformInterpolator {
     void SetPoseTranslate(const NiQuatTransform* value);
 };
 
-// src: reasoned; stores the pose point and invalidates the cache when there is key data. Name unknown.
+// src: reasoned; stores the pose point and invalidates the cache when there is key data.
 void NiBSplineTransformInterpolator::SetPoseTranslate(const NiQuatTransform* kTranslate)
 {
     m_kTransformValue = *kTranslate;
@@ -386,7 +386,7 @@ struct NiBSplineTransformInterpolator {
     void SetPoseRotate(const NiQuaternion* value);
 };
 
-// src: reasoned; stores the pose colour and invalidates the cache when there is key data. Name unknown.
+// src: reasoned; stores the pose colour and invalidates the cache when there is key data.
 void NiBSplineTransformInterpolator::SetPoseRotate(const NiQuaternion* kRotate)
 {
     m_kTransformValue_m_kRotate = *kRotate;

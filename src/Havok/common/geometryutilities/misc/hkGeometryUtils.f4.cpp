@@ -1406,31 +1406,6 @@ void hkArrayUtil::constructWithArray<hkGeometryUtils::Node::Edge>(hkGeometryUtil
 
 // @f4 0x141836c40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_clearAndDeallocate {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytes);
-    virtual void bufFree(void* p, int numBytes);
-};
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-template <typename T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-    static __forceinline void destruct(T* p, int n) {
-        for (int64_t i = n - 1; i >= 0; --i)
-            p[i].~T();
-    }
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 namespace hkGeometryUtils {
 struct Node {
     struct Triangle { uint64_t a, b, c; };
@@ -1442,19 +1417,8 @@ struct Node {
     };
 };
 }
-typedef hkGeometryUtils::Node::Edge GEdge;
-
-// src: PC_PDB_2019 0x141836c40
-template <>
-void hkArrayBase<GEdge>::_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    destruct(m_data, m_size);
-    m_size = 0;
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(GEdge));
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkGeometryUtils_Node_Edge_clearAndDeallocate::hkGeometryUtils::Node::Edge>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418372b0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_clear {

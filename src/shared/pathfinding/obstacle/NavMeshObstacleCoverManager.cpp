@@ -1,4 +1,8 @@
 // Functions of shared/pathfinding/obstacle/NavMeshObstacleCoverManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -24,6 +28,8 @@
 #include "types/TBO_InstanceData.h"
 #include "TESForm.h"
 #include "types/BSNavmeshObstacleCoverData.h"
+#include "NiPointer.h"
+#include "BSTArray.inl"
 
 // @f4 0x140286940  shared/pathfinding/obstacle/NavMeshObstacleCoverManager.cpp:33
 namespace ns_NavMeshObstacleCoverManager_dtor {
@@ -503,18 +509,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager
 
 // @f4 0x1402876e0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPointer_BSNavmeshObstacleCoverData_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_NiPointer_BSNavmeshObstacleCoverData_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_NiPointer_BSNavmeshObstacleCoverData_BSTArrayHeapAllocator_ctor
+template BSTArray<NiPointer<BSNavmeshObstacleCoverData>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140287700  bsmain/bstarrayptr.h:48
 namespace ns_BSTArrayRefCounted_ctor {
@@ -1131,22 +1126,7 @@ PathingStreamMasterFileRead* PathingStreamMasterFileRead::PathingStreamMasterFil
 }   // namespace ns_PathingStreamMasterFileRead_scalar_deleting_dtor
 
 // @f4 0x140288060  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
-struct BhkNPCollisionObject;
-
-// A BSTArray of bhkNPCollisionObject pointers: the heap block followed by the element count.
-struct BhkNPCollisionObjectPtrArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSNavmeshObstacleCoverData(BhkNPCollisionObjectPtrArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BhkNPCollisionObject*));
-}
+template unsigned int BSTArray<NiPointer<BSNavmeshObstacleCoverData>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402880a0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSNavmeshObstacleCoverDataArray {
@@ -1191,45 +1171,7 @@ void* BSFixedStringNiPointerBSNavmeshObstacleCoverDataArrayEntryAllocator::BSTSc
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSNavmeshObstacleCoverDataArray
 
 // @f4 0x1402880f0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSNavmeshObstacleCoverData {
-struct NiPointer_BSNavmeshObstacleCoverData {
-    RefBase* m_pObject;
-};
-struct Elem16 {
-    RefBase* obj;
-    uint64_t unk08;
-};
-
-struct BSTArray_NiPointer_BSNavmeshObstacleCoverData {
-    NiPointer_BSNavmeshObstacleCoverData* pBuffer;
-    uint64_t cap;
-    uint32_t iSize;
-
-    void BSTArrayHeapAllocator_Deallocate();
-    void BSTArray_Clear_BSNavmeshObstacleCoverData(bool freeMem);
-};
-
-// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
-void BSTArray_NiPointer_BSNavmeshObstacleCoverData::BSTArray_Clear_BSNavmeshObstacleCoverData(bool abFreeMemory) {
-    NiPointer_BSNavmeshObstacleCoverData* p = pBuffer;
-    if (p) {
-        if (iSize) {
-            size_t i = iSize;
-            do {
-                if (p->m_pObject) {
-                    p->m_pObject->DecRefCount();
-                }
-                ++p;
-                --i;
-            } while (i);
-        }
-        if (abFreeMemory) {
-            BSTArrayHeapAllocator_Deallocate();
-        }
-        iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSNavmeshObstacleCoverData
+template void BSTArray<NiPointer<BSNavmeshObstacleCoverData>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140288200  bscore/BSTScatterTable.h:1666
 class MemoryManager;
@@ -1274,25 +1216,7 @@ extern "C" void BSTArrayRefCounted_DecRefCount(BSTArrayRefCounted_NiPointer_BSNa
 }   // namespace ns_BSTArrayRefCounted_DecRefCount
 
 // @f4 0x1402882b0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_BSNavmeshObstacleCoverData {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
-
-void BSTArray_DestructItems_BSNavmeshObstacleCoverData(NiRefObject*** apThis, unsigned int aiStartIndex, unsigned int aiCount)
-{
-	NiRefObject** ppEntry = *apThis + aiStartIndex;
-	for (unsigned int i = 0; i < aiCount; ++i)
-	{
-		NiRefObject* pObject = ppEntry[i];
-		if (pObject && !_InterlockedDecrement(&pObject->m_uiRefCount))
-			pObject->DeleteThis();
-	}
-}
-}   // namespace ns_BSTArray_DestructItems_BSNavmeshObstacleCoverData
+template void BSTArray<NiPointer<BSNavmeshObstacleCoverData>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140288320  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_NiPointer_NavMeshObstacleCoverManager_2 {
@@ -1405,7 +1329,7 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_B
 
 // @f4 0x140288510  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSNavmeshObstacleCoverDataArray {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,NiPointer<BSNavmeshObstacleCoverDataArray>,BSTScatterTableD...
 
 void BSTScatterTableKernel_NoOpFunctor_BSNavmeshObstacleCoverDataArray()
 {
@@ -1568,8 +1492,8 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager);
 }
 
 // @f4 0x1429bf410  bsresource/bsresourcestreamer.h:162
@@ -1577,8 +1501,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMes
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager
 
@@ -1596,10 +1520,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleCoverManager {
 extern float fHk2BSScaleSC_NavMeshObstacleCoverManager;
 extern float fBS2HkScaleSC_NavMeshObstacleCoverManager;
 
-float init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleCoverManager()
+void init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleCoverManager()
 {
     fBS2HkScaleSC_NavMeshObstacleCoverManager = 1.0f / fHk2BSScaleSC_NavMeshObstacleCoverManager;
-    return 1.0f / fHk2BSScaleSC_NavMeshObstacleCoverManager;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleCoverManager
 
@@ -1609,7 +1532,7 @@ extern "C" float vBS2HkScaleSC_NavMeshObstacleCoverManager;
 extern "C" float vBS2HkScaleSC_m128_f32_1_NavMeshObstacleCoverManager;
 extern "C" float vBS2HkScaleSC_m128_f32_2_NavMeshObstacleCoverManager;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_NavMeshObstacleCoverManager()
 {
     float v = fBS2HkScaleSC_NavMeshObstacleCoverManager;
@@ -1625,7 +1548,7 @@ extern "C" float vHk2BSScaleSC_NavMeshObstacleCoverManager;
 extern "C" float vHk2BSScaleSC_m128_f32_1_NavMeshObstacleCoverManager;
 extern "C" float vHk2BSScaleSC_m128_f32_2_NavMeshObstacleCoverManager;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleCoverManager()
 {
     float v = fHk2BSScaleSC_NavMeshObstacleCoverManager;
@@ -1637,7 +1560,7 @@ void init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleCoverManager()
 
 // @f4 0x142b61be0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager()
 {
@@ -1646,7 +1569,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObst
 
 // @f4 0x142b61bf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager()
 {

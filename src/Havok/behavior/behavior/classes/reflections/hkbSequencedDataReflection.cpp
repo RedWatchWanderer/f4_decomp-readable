@@ -58,9 +58,10 @@ void* getVtablehkbBoolVariableSequencedData()
 }   // namespace ns_getVtablehkbBoolVariableSequencedData
 
 // @f4 0x1419cc0c0  Havok/behavior/behavior/classes/reflections/hkbSequencedDataReflection.cpp:324
+// src: PDB 1.10.155 name finishLoadedObjecthkbEventSequencedDataSequencedEvent.
 // Nothing to unload for a sequenced event.
 // src: PC_PDB_2019 0x1419cc0c0
-void cleanupLoadedObjecthkbEventSequencedDataSequencedEvent()
+void finishLoadedObjecthkbEventSequencedDataSequencedEvent()
 {
 }
 
@@ -823,7 +824,7 @@ void hkbEventSequencedData_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbEventSequencedData_operator_delete
 
@@ -840,7 +841,7 @@ void hkbIntVariableSequencedData_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbIntVariableSequencedData_operator_delete
 
@@ -857,7 +858,7 @@ void hkbRealVariableSequencedData_operator_delete(GameObject* p, uint64_t nbytes
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbRealVariableSequencedData_operator_delete
 
@@ -1158,145 +1159,35 @@ void hkArrayBase_hkbRealVariableSequencedData_Sample_clearAndDeallocate(ValueBuf
 
 // @f4 0x1419ccc40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1419ccc40)
-
-
-struct Elem {
+struct SequencedEvent {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_clearAndDeallocate::SequencedEvent>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419ccce0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbBoolVariableSequencedData_Sample {
-// src: PC_PDB_2019 0x140060630 (twin 0x1419ccce0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct Sample {
     uint64_t f;
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbBoolVariableSequencedData_Sample
+template void hkArray<ns_hkArray_clearAndDeallocate_hkbBoolVariableSequencedData_Sample::Sample, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419ccd40  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbIntVariableSequencedData_Sample {
-// src: PC_PDB_2019 0x140060630 (twin 0x1419ccd40)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct Sample {
     uint64_t f;
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbIntVariableSequencedData_Sample
+template void hkArray<ns_hkArray_clearAndDeallocate_hkbIntVariableSequencedData_Sample::Sample, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419ccda0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbRealVariableSequencedData_Sample {
-// src: PC_PDB_2019 0x140060630 (twin 0x1419ccda0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct Sample {
     uint64_t f;
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbRealVariableSequencedData_Sample
+template void hkArray<ns_hkArray_clearAndDeallocate_hkbRealVariableSequencedData_Sample::Sample, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419cce00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_SequencedEvent {
@@ -1461,7 +1352,7 @@ struct hkCustomAttributes;
 
 extern const unsigned char hkbIntVariableSequencedDataClass_Members[];
 extern const unsigned char hkbIntVariableSequencedData_Default[];
-extern unsigned char hkbIntVariableSequencedDataClass[];
+extern hkClass hkbIntVariableSequencedDataClass;
 extern unsigned char hkbSequencedDataClass[];
 
 // hkClass::hkClass  // src: PDB 1.10.155
@@ -1485,7 +1376,7 @@ extern "C" hkClass* hkClass_ctor(
 void init_hkbIntVariableSequencedDataClass()
 {
     hkClass_ctor(
-        (hkClass*)hkbIntVariableSequencedDataClass,
+        &hkbIntVariableSequencedDataClass,
         "hkbIntVariableSequencedData",
         (const hkClass*)hkbSequencedDataClass,
         40,

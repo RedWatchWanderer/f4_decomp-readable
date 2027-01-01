@@ -160,7 +160,7 @@ extern "C" UnopenedFile* Scaleform_UnopenedFile_scalar_deleting_dtor(UnopenedFil
 
 // @f4 0x14235e9e0  Scaleform/kernel/SF_File.h:319
 namespace ns_Scaleform_DelegatedFile_BytesAvailable {
-// Scaleform_DelegatedFile_BytesAvailable: calls virtual function 12 of the object held at +0x10.
+// Scaleform_DelegatedFile_BytesAvailable: calls BytesAvailable of the object held at +0x10.
 // src: reasoned (name unknown)
 class File {
 public:
@@ -184,12 +184,12 @@ struct DelegatedFile {
     uint64_t unk08;  // 08
     File* pFile;  // 10
 
-    void Scaleform_DelegatedFile_BytesAvailable();
+    int Scaleform_DelegatedFile_BytesAvailable();
 };
 
-void DelegatedFile::Scaleform_DelegatedFile_BytesAvailable()
+int DelegatedFile::Scaleform_DelegatedFile_BytesAvailable()
 {
-    pFile->BytesAvailable();
+    return pFile->BytesAvailable();
 }
 }   // namespace ns_Scaleform_DelegatedFile_BytesAvailable
 
@@ -268,9 +268,9 @@ struct DelegatedFile {
 };
 }
 
-void Scaleform_DelegatedFile_Close(Scaleform::DelegatedFile* holder)
+bool Scaleform_DelegatedFile_Close(Scaleform::DelegatedFile* holder)
 {
-    holder->target->Close();
+    return holder->target->Close();
 }
 
 // @f4 0x14235ea30  Scaleform/kernel/SF_SysFile.cpp:142
@@ -442,7 +442,7 @@ int Scaleform_UnopenedFile_CopyFromStream()
 
 // @f4 0x14235eb00  Scaleform/kernel/SF_File.h:321
 namespace ns_Scaleform_DelegatedFile_Flush {
-// Scaleform_DelegatedFile_Flush: calls virtual function 13 of the object held at +0x10.
+// Scaleform_DelegatedFile_Flush: calls Flush of the object held at +0x10.
 // src: reasoned (name unknown)
 class File {
 public:
@@ -485,7 +485,7 @@ bool Scaleform_UnopenedFile_Flush()
 
 // @f4 0x14235eb20  Scaleform/kernel/SF_File.h:311
 namespace ns_Scaleform_DelegatedFile_GetErrorCode {
-// Scaleform_DelegatedFile_GetErrorCode: calls virtual function 8 of the object held at +0x10.
+// Scaleform_DelegatedFile_GetErrorCode: calls GetErrorCode of the object held at +0x10.
 // src: reasoned (name unknown)
 class File {
 public:
@@ -551,7 +551,7 @@ int Scaleform_UnopenedFile_GetErrorCode()
 
 // @f4 0x14235eb60  Scaleform/kernel/SF_File.h:296
 namespace ns_Scaleform_DelegatedFile_GetFilePath {
-// Scaleform_DelegatedFile_GetFilePath: calls virtual function 1 of the object held at +0x10.
+// Scaleform_DelegatedFile_GetFilePath: calls GetFilePath of the object held at +0x10.
 // src: reasoned (name unknown)
 class File {
 public:
@@ -638,7 +638,7 @@ bool Scaleform_UnopenedFile_IsValid()
 
 // @f4 0x14235ec00  Scaleform/kernel/SF_File.h:300
 namespace ns_Scaleform_DelegatedFile_IsWritable {
-// Scaleform_DelegatedFile_IsWritable: calls virtual function 3 of the object held at +0x10.
+// Scaleform_DelegatedFile_IsWritable: calls IsWritable of the object held at +0x10.
 // src: reasoned (name unknown)
 class File {
 public:
@@ -675,7 +675,7 @@ int Scaleform_UnopenedFile_LGetLength() { return 0; }
 
 // @f4 0x14235ec30  Scaleform/kernel/SF_File.h:325
 namespace ns_Scaleform_DelegatedFile_LSeek {
-// Scaleform_DelegatedFile_LSeek: calls virtual function 15 of the object held at +0x10.
+// Scaleform_DelegatedFile_LSeek: calls LSeek of the object held at +0x10.
 // src: reasoned (name unknown)
 class File {
 public:
@@ -720,7 +720,7 @@ int64_t Scaleform_UnopenedFile_LSeek(void)
 
 // @f4 0x14235ec50  Scaleform/kernel/SF_File.h:304
 namespace ns_Scaleform_DelegatedFile_LTell {
-// Scaleform_DelegatedFile_LTell: calls virtual function 5 of the object held at +0x10.
+// Scaleform_DelegatedFile_LTell: calls LTell of the object held at +0x10.
 // src: reasoned (name unknown)
 class File {
 public:
@@ -839,7 +839,7 @@ int Scaleform_UnopenedFile_Read()
 
 // @f4 0x14235ed90  Scaleform/kernel/SF_File.h:324
 namespace ns_Scaleform_DelegatedFile_Seek {
-// Scaleform_DelegatedFile_Seek: calls virtual function 14 of the object held at +0x10.
+// Scaleform_DelegatedFile_Seek: calls Seek of the object held at +0x10.
 // src: reasoned (name unknown)
 class File {
 public:
@@ -883,7 +883,7 @@ int32_t Scaleform_UnopenedFile_Seek()
 
 // @f4 0x14235edb0  Scaleform/kernel/SF_File.h:317
 namespace ns_Scaleform_DelegatedFile_SkipBytes {
-// Scaleform_DelegatedFile_SkipBytes: calls virtual function 11 of the object held at +0x10.
+// Scaleform_DelegatedFile_SkipBytes: calls SkipBytes of the object held at +0x10.
 // src: reasoned (name unknown)
 class File {
 public:
@@ -921,7 +921,7 @@ int Scaleform_UnopenedFile_SkipBytes() { return 0; }
 
 // @f4 0x14235edd0  Scaleform/kernel/SF_File.h:303
 namespace ns_Scaleform_DelegatedFile_Tell {
-// Scaleform_DelegatedFile_Tell: calls virtual function 4 of the object held at +0x10.
+// Scaleform_DelegatedFile_Tell: calls Tell of the object held at +0x10.
 // src: reasoned (name unknown)
 class File {
 public:

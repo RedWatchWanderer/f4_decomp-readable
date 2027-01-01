@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nianimation/NiBezPosKey in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -293,15 +294,6 @@ void NiBezPosKey::InterpolateD1(float fTime, const NiAnimationKey* pKey0, const 
 
 // @f4 0x141c4c260  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:96
 namespace ns_NiBezPosKey_InterpolateD2 {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator+(const NiPoint3& pt) const { return NiPoint3(x + pt.x, y + pt.y, z + pt.z); }
-    NiPoint3 operator*(float fScalar) const { return NiPoint3(fScalar * x, fScalar * y, fScalar * z); }
-    NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-    float x, y, z;
-};
 
 
 class NiBezPosKey : public NiPosKey {
@@ -323,16 +315,6 @@ void NiBezPosKey::InterpolateD2(float fTime, const NiAnimationKey* pKey0, const 
 
 // @f4 0x141c4c370  gamebryo/corelibs/nianimation/NiBezPosKey.cpp:105
 namespace ns_NiBezPosKey_FillDerivedVals {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3 operator+(const NiPoint3& pt) const { return NiPoint3(x + pt.x, y + pt.y, z + pt.z); }
-    NiPoint3 operator-(const NiPoint3& pt) const { return NiPoint3(x - pt.x, y - pt.y, z - pt.z); }
-    NiPoint3 operator*(float fScalar) const { return NiPoint3(fScalar * x, fScalar * y, fScalar * z); }
-    NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-    float x, y, z;
-};
 
 
 class NiPosKey : public NiAnimationKey {

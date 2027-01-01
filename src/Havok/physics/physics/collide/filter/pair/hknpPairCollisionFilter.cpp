@@ -742,11 +742,11 @@ hkMap* hkMap_ctor_hknpPairCollisionFilter(hkMap* self, uint32_t nelem)
 }   // namespace ns_hkMap_ctor_hknpPairCollisionFilter
 
 // @f4 0x1418ec060  Havok/common/base/container/pointermap/hkMap.cxx:33
-void hkMapBase_init_hknpPairCollisionFilter(void*);
+void hkMapBase_init_hknpPairCollisionFilter(void*, void*, int);
 
-void* hkMapBase_ctor_hknpPairCollisionFilter(void* apArg1)
+void* hkMapBase_ctor_hknpPairCollisionFilter(void* apArg1, void* ptr, int sizeInBytes)
 {
-    hkMapBase_init_hknpPairCollisionFilter(apArg1);
+    hkMapBase_init_hknpPairCollisionFilter(apArg1, ptr, sizeInBytes);
     return apArg1;
 }
 
@@ -826,7 +826,7 @@ void hknpPairCollisionFilter_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418ec240

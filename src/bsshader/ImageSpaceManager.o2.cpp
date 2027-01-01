@@ -1,4 +1,5 @@
 // Functions of bsshader/ImageSpaceManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
@@ -46,6 +47,7 @@
 #include "types/ImageSpaceLUTData.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSGraphics_ShaderMacro.h"
+#include "BSTArray.inl"
 
 // @f4 0x142803280  bsshader/shaders/BSImagespaceShaderHUDGlass.h:223
 namespace ns_BSImagespaceShaderHUDGlassCopy_GetImagespaceFXMacros {
@@ -561,10 +563,11 @@ Descriptor* BSImagespaceShaderSAOBlurV_GetImagespaceFXMacros(BSImagespaceShaderS
 }   // namespace ns_BSImagespaceShaderSAOBlurV_GetImagespaceFXMacros
 
 // @f4 0x1428036c0  bsshader/shaders/bsimagespaceshadersaoblurcs.h:75
+// src: PDB 1.10.155 name BSImagespaceShaderSAOBlurVCS::GetImagespaceFXMacros.
 extern const char str_empty[];
 
 // src: REASONED stores the referenced strings and clears the two terminating descriptor slots.
-const char** BuildStringDescriptor(const void*, const char** apMacros) {
+const char** BSImagespaceShaderSAOBlurVCS_GetImagespaceFXMacros(const void*, const char** apMacros) {
     apMacros[0] = "AXIS_V";
     apMacros[1] = "";
     apMacros[2] = "GRID_SIZE";
@@ -1280,7 +1283,7 @@ struct ContextVtable {
 };
 
 // The value the context writes; the first word is what the caller keeps.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct D3D11_MAPPED_SUBRESOURCE {
     void* pData;   // +0x00
     void* unused;  // +0x08
@@ -3460,21 +3463,7 @@ void ShaderMacro::BSGraphics_ShaderMacro_Set(void* apName, void* apDef)
 }   // namespace ns_BSGraphics_ShaderMacro_Set
 
 // @f4 0x142805c10  bscore/BSTArray.inl:451
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_ImageSpaceManager(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_char_BSTArrayHeapAllocator_SetAllocSize_ImageSpaceManager(uint32_t count)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 8);
-}
+template bool BSTArray<char const*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142805cf0  bsshader/ImageSpaceEffect.h:186
 namespace ns_ImageSpaceEffect_SetRenderStates {

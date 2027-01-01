@@ -1459,7 +1459,7 @@ static inline float GetHeight(TESObjectREFR *ref) {
 class MagicCaster;
 struct MagicCasterMethods {
   void *beforeCaster[13];
-  TESObjectREFR *(*GetCaster)(MagicCaster *);
+  TESObjectREFR *(*GetCasterAsActor)(MagicCaster *);
 };
 extern SettingT<GameSettingCollection> fMagicExplosionPowerMax, fMagicExplosionPowerMin;
 class MagicCaster {
@@ -1482,7 +1482,7 @@ void MagicCaster::ExplodeActor(Actor *apTargetActor, NiPoint3 aSourceLoc, Effect
   if (fmagnitude > fMagicExplosionPowerMin.uValue.f) {
     AIProcess_KnockExplosion(apTargetActor->pCurrentProcess, apTargetActor, aSourceLoc, fmagnitude);
   } else if (fmagnitude > 0.0f) {
-    TESObjectREFR *caster = methods->GetCaster(this);
+    TESObjectREFR *caster = methods->GetCasterAsActor(this);
     if (caster) {
       NiAVObject *pav = Methods(caster)->Get3D(caster);
       if (pav) {
@@ -1538,7 +1538,6 @@ Actor* MagicCaster::GetCasterAsActor() const
 
 // @f4 0x140c66170  game/magic/MagicCaster.cpp:2099
 namespace ns_MagicCaster_GetCasterObjectReference {
-class Actor : public TESObjectREFR {};
 
 class MagicItem;
 class MagicTarget;
@@ -1787,12 +1786,12 @@ public:
     virtual MagicCaster_GetMagicCasterByNumericID_Target* IsReference(); // 0x198
 };
 
-MagicCaster_GetMagicCasterByNumericID_Holder* TESForm_GetFormByNumericID(); // the current holder
+MagicCaster_GetMagicCasterByNumericID_Holder* TESForm_GetFormByNumericID(unsigned int); // the current holder
 
 // Reasoned: value 4 of the current holder's target, or NULL.
-void* MagicCaster_GetMagicCasterByNumericID()
+void* MagicCaster_GetMagicCasterByNumericID(unsigned int aiFormID)
 {
-    MagicCaster_GetMagicCasterByNumericID_Holder* pform = TESForm_GetFormByNumericID();
+    MagicCaster_GetMagicCasterByNumericID_Holder* pform = TESForm_GetFormByNumericID(aiFormID);
     if (pform)
     {
         MagicCaster_GetMagicCasterByNumericID_Target* pref = pform->IsReference();
@@ -2360,12 +2359,6 @@ template <class T, class Handle>
 class BSPointerHandle : public Handle {};
 
 class MagicItem : public ::TESForm {};
-
-class TESForm
-{
-public:
-    static ::TESForm* GetFormByNumericID(unsigned int aiSearchID) throw();
-};
 
 class BGSLoadGameBuffer
 {
@@ -4117,7 +4110,7 @@ void TESObjectREFR::ActiveEffectList_ForEach_lambda_6aec5a6b()
 
 // @f4 0x140c695d0  game/magic/MagicTarget.h:260
 namespace ns_MagicTarget_ForEachActiveEffect_lambda_6aec5a6b {
-// A node with a nesting counter at +0x18.  src: reasoned name
+// A node with a nesting counter at +0x18.  src: PDB 1.10.155 (name)
 struct ActiveEffectList {
     char unknown000[0x18];
     uint8_t ucIterating;
@@ -4710,13 +4703,6 @@ bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPoin
 namespace ns_ActorTargetCheck_IsValid_MagicCaster {
 class NiAVObject;
 class NiPoint3;
-class Actor
-{
-public:
-    // TESObjectREFR::Get3D, slot 140.
-    NiAVObject* Get3D() { return reinterpret_cast<NiAVObject*>(reinterpret_cast< ::Actor*>(this)->Get3D()); }
-    bool GetGhost() const;
-};
 
 class MagicCaster
 {

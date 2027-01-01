@@ -148,7 +148,7 @@ struct NiStream
     struct Dispatch
     {
         void* streamOperations[11];
-        void (*SaveLink)(NiStream*, const void*);
+        void (*SaveLinkID)(NiStream*, const void*);
     };
 
     Dispatch* dispatch;
@@ -172,7 +172,7 @@ void NiBoolInterpolator::SaveBinary(NiStream& kStream)
 {
     NiKeyBasedInterpolator_SaveBinary(this, &kStream);
     kStream.m_pkOstr->Write(&m_bBoolValue, sizeof(m_bBoolValue));
-    return kStream.dispatch->SaveLink(&kStream, m_spBoolData);
+    return kStream.dispatch->SaveLinkID(&kStream, m_spBoolData);
 }
 }   // namespace ns_NiBoolInterpolator_SaveBinary
 
@@ -719,7 +719,7 @@ NiInterpolator* NiBoolInterpolator::GetSequenceInterpolator(float aStartTime, fl
 }   // namespace ns_NiBoolInterpolator_GetSequenceInterpolator
 
 // @f4 0x141c345d0  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:246
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBoolInterpolator::Create
 void NiBoolInterpolator_CreateObject();
 
 void CreateNS_NiBoolInterpolator_Create(void)
@@ -736,7 +736,7 @@ extern "C" {
 
 struct RefCountedVTable {
     void* unk_0;
-    void (*Release)(RefCounted* self);
+    void (*DeleteThis)(RefCounted* self);
 };
 
 struct TargetObject {
@@ -752,7 +752,7 @@ void NiBoolInterpolator_dtor(TargetObject* self) {
     if (rc != nullptr) {
         if (_InterlockedDecrement((long*)&rc->refCount) == 0) {
             RefCountedVTable* vtable = *(RefCountedVTable**)rc;
-            vtable->Release(rc);
+            vtable->DeleteThis(rc);
         }
     }
     NiKeyBasedInterpolator_dtor(self);
@@ -764,7 +764,7 @@ void NiBoolInterpolator_dtor(TargetObject* self) {
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -785,7 +785,7 @@ RefCell42a* NiPointer_NiBoolData_operator_assign_NiBoolInterpolator(RefCell42a* 
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

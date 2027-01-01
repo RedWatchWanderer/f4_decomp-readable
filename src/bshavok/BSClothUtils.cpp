@@ -1,4 +1,8 @@
 // Functions of bshavok/BSClothUtils in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -51,6 +55,8 @@
 #include "types/BSShaderProperty.h"
 #include "types/hclInstantiationUtil.h"
 #include "enums/BSVisit.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x141daae30  bshavok/BSClothUtils.cpp:2445
 namespace ns_BSClothUtils_CreateClothFor3d {
@@ -331,7 +337,7 @@ void BSTObjectArena_ForEach_BSClothUtils(__int64, __int64);
 void BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5(__int64, __int64);
 void BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(__int64, __int64);
 __int64 BSClothUtils_BSTriShapeBuffer_ctor(__int64, __int64, __int64);
-__int64 BSTObjectArena_Reserve_BSClothUtils(__int64);
+__int64 BSTObjectArena_Mesh_BSTObjectArenaScrapAlloc_Reserve(__int64);
 
 __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 self, __int64 apBufferDefinition)
 {
@@ -403,7 +409,7 @@ __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 sel
             v1045 = (__int64)(v_lh1);
             if (v1045 != (__int64)0) {
                 v1046 = (__int64)(v1005);
-                bSClothUtils = (__int64)BSTObjectArena_Reserve_BSClothUtils((__int64)(v1046));
+                bSClothUtils = (__int64)BSTObjectArena_Mesh_BSTObjectArenaScrapAlloc_Reserve((__int64)(v1046));
                 v1060 = (__int64)(bSClothUtils);
                 if (bSClothUtils != (__int64)0) {
                     v1061 = (__int64)(bSClothUtils + (__int64)32);
@@ -2851,14 +2857,14 @@ struct NiAVObject {
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual void* GetSpecial();
+    virtual void* IsGeometry();
 };
 
 uint32_t BSVisit_TraverseScenegraphGeometries_lambda_43578cf2(NiAVObject* apAVObject, void* visitor)
 {
     uint32_t result = 0;
     if (apAVObject) {
-        void* special = apAVObject->GetSpecial();
+        void* special = apAVObject->IsGeometry();
         if (special) {
             if (NiObjectNET_GetExtraData(special, &CachedNameExtraDataNameSC)) {
                 NiObjectNET_RemoveExtraData(special, &CachedNameExtraDataNameSC);
@@ -3122,62 +3128,13 @@ namespace hkAlgorithm
 }   // namespace ns_hkAlgorithm_quickSortRecursive_ushort_less
 
 // @f4 0x141db1380  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BSDynamicTriShape_ctor {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_BSDynamicTriShape_ptr {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_BSDynamicTriShape_ptr* BSScrapArray_BSDynamicTriShape_ctor();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_BSDynamicTriShape_ptr* BSScrapArray_BSDynamicTriShape_ptr::BSScrapArray_BSDynamicTriShape_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_BSDynamicTriShape_ctor
+template BSScrapArray<BSDynamicTriShape*>::BSScrapArray();
 
 // @f4 0x141db13b0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_ctor {
-struct BSTArray_BSDynamicTriShape_ptr_BSScrapArrayAllocator { ScrapHeap* pScrapHeap; void* pBuffer; unsigned int uiAllocSize; };   // the members used here
-
-void BSTArrayBase_ctor(void* apThis);
-
-void** BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_ctor(BSTArray_BSDynamicTriShape_ptr_BSScrapArrayAllocator* apThis)
-{
-	apThis->pScrapHeap = nullptr;
-	apThis->pBuffer = nullptr;
-	apThis->uiAllocSize = 0;
-	BSTArrayBase_ctor(reinterpret_cast<void**>(apThis) + 3);
-	return reinterpret_cast<void**>(apThis);
-}
-}   // namespace ns_BSTArray_BSDynamicTriShape_BSScrapArrayAllocator_ctor
+template BSTArray<BSDynamicTriShape*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x141db1440  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_ctor {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_NiPoint3A_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_NiPoint3A_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
-}   // namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_ctor
+template BSTArray<NiPoint3A, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141db1490  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_BSClothUtils {
@@ -3509,53 +3466,14 @@ hkBitField::hkBitField(const hkBitField& other)
 
 // @f4 0x141db1e80  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSClothUtils {
-struct BSClothUtils_BSTransformSet_DeformationBone;  // BSClothUtils::BSTransformSet::DeformationBone
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSClothUtils::BSTransformSet::DeformationBone, BSTArrayHeapAllocator>
-struct BSClothUtils_BSTransformSet_DeformationBoneArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BSClothUtils();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct DeformationBone {
+    uint64_t f[8];   // size 0x40
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSClothUtils_BSTransformSet_DeformationBoneArray::BSTArray_dtor_BSClothUtils()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_dtor_BSClothUtils
+template BSTArray<ns_BSTArray_dtor_BSClothUtils::DeformationBone, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141db1ec0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_dtor {
-struct NiPoint3A;  // NiPoint3A
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<NiPoint3A, BSTArrayHeapAllocator>
-struct NiPoint3AArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_NiPoint3A_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void NiPoint3AArray::BSTArray_NiPoint3A_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_dtor
+template BSTArray<NiPoint3A, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141db1f30  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_dtor {
@@ -4264,12 +4182,12 @@ void* hclTransformSet_scalar_deleting_dtor(hkReferencedObject* self, unsigned in
 
 // @f4 0x141db2df0  bscore/BSTObjectArena.h:160
 namespace ns_BSTObjectArena_Allocate_BSClothUtils {
-uint64_t BSTObjectArena_Reserve_BSClothUtils();
+uint64_t BSTObjectArena_Mesh_BSTObjectArenaScrapAlloc_Reserve();
 uint64_t BSTArrayBase_ctor(uint64_t);
 
 uint64_t BSTObjectArena_Allocate_BSClothUtils()
 {
-    const uint64_t callResult1 = BSTObjectArena_Reserve_BSClothUtils();
+    const uint64_t callResult1 = BSTObjectArena_Mesh_BSTObjectArenaScrapAlloc_Reserve();
     if (!(callResult1 == 0)) {
         *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = static_cast<uint64_t>(0);
@@ -4283,47 +4201,17 @@ uint64_t BSTObjectArena_Allocate_BSClothUtils()
 
 // @f4 0x141db2e30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSClothUtils {
-struct BSClothUtils_BSTransformSet_DeformationBone;  // BSClothUtils::BSTransformSet::DeformationBone
-
-// BSTArray<BSClothUtils::BSTransformSet::DeformationBone, BSTArrayHeapAllocator>
-struct BSClothUtils_BSTransformSet_DeformationBoneArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct DeformationBone {
+    uint64_t f[8];   // size 0x40
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSClothUtils_BSTransformSet_DeformationBoneArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_BSClothUtils
+template void BSTArray<ns_BSTArray_Clear_BSClothUtils::DeformationBone, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141db2e60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_Clear {
-struct NiPoint3A;  // NiPoint3A
-
-// BSTArray<NiPoint3A, BSTArrayHeapAllocator>
-struct NiPoint3AArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiPoint3AArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint3A_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiPoint3A, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141db2f70  bscore/BSTObjectArena.h:72
+// src: PDB 1.10.155 name BSTObjectArena::Reserve.
 struct Pool;
 
 extern "C" void* BSTObjectArenaScrapAlloc_Allocate(Pool* pool, unsigned int size);
@@ -4345,8 +4233,7 @@ struct Pool
     unsigned int Size;
 };
 
-// src: reasoned name
-void* PoolAlloc(Pool* pool)
+void* BSTObjectArena_Mesh_BSTObjectArenaScrapAlloc_Reserve(Pool* pool)
 {
     Block* block = pool->pCurr;
     if (block == 0 || pool->pCurrAddPos == block->data + 0x500)
@@ -4382,105 +4269,10 @@ void* PoolAlloc(Pool* pool)
 }
 
 // @f4 0x141db3000  bscore/BSTArray.inl:380
-namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_SetSize {
-// src: PC_PDB_2019 0x141b10ff0 (BSTArrayHeapAllocator::Allocate; the shared header does not declare it yet)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-
-// The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    bool SetSize(uint32_t newSize);
-
-private:
-    // src: PC_PDB_2019
-    void ConstructDefaultItems(uint32_t index, uint32_t count)
-    {
-        T* items = static_cast<T*>(this->data) + index;
-        for (uint32_t i = 0; i < count; ++i) {
-            new (&items[i]) T();
-        }
-    }
-    // src: PC_PDB_2019
-    void DestructItems(uint32_t index, uint32_t count);
-};
-
-// Sets the element count, growing the block and building or destroying elements as needed.
-// src: PC_PDB_2019 0x141db3000
-template <class T, class Allocator>
-bool BSTArray<T, Allocator>::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        T* items = static_cast<T*>(this->data);
-        if (items) {
-            uint32_t count = size;
-            for (uint32_t i = 0; i < count; ++i) {
-                items[i].~T();
-            }
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > this->capacity) {
-        if (this->capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(T));
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(T));
-        }
-        if (bres) {
-            ConstructDefaultItems(size, aiNewSize - size);
-        }
-    } else if (aiNewSize < size) {
-        DestructItems(aiNewSize, size - aiNewSize);
-    } else {
-        ConstructDefaultItems(size, aiNewSize - size);
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-
-template bool BSTArray<NiPointer<NiAVObject> , BSTArrayHeapAllocator>::SetSize(uint32_t);
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x141db3150  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_clearAndDeallocate {
-
-struct TransformTracker;
-void hclTransformSetUsage_TransformTracker_dtor(TransformTracker* entry);
-
-struct TransformTracker {
-    uint8_t unk00[0x48];
-};
-
-struct hkArrayBase_hclTransformSetUsage_TransformTracker {
-    void hkArrayBase_hclTransformSetUsage_TransformTracker_clearAndDeallocate(hkMemoryAllocator* allocator);
-
-    TransformTracker* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-// Destroys the entries in reverse and frees the storage.
-void hkArrayBase_hclTransformSetUsage_TransformTracker::hkArrayBase_hclTransformSetUsage_TransformTracker_clearAndDeallocate(hkMemoryAllocator* alloc) {
-    TransformTracker* data = m_data;
-    for (int32_t i = m_size - 1; i >= 0; --i) {
-        hclTransformSetUsage_TransformTracker_dtor(&data[i]);
-    }
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-        alloc->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(TransformTracker));
-    }
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
-}   // namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_clearAndDeallocate
+template void hkArrayBase<hclTransformSetUsage::TransformTracker>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141db31e0  Havok/cloth/cloth/buffer/hclBuffer.h:33
 namespace ns_hclBuffer_getRuntimeBufferSize {
@@ -4503,357 +4295,19 @@ void* hclBuffer_prepareRuntimeBuffers(hclBuffer* object, void* buffer)
 }   // namespace ns_hclBuffer_prepareRuntimeBuffers
 
 // @f4 0x141db3200  Havok/common/base/container/array/hkarray.inl:76
-namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_reserve {
-// src: modding community (Havok hkResult)
-struct hkResult
-{
-    hkResult(int32_t value) : m_enum(value) {}
-
-    int32_t m_enum; // 0 for success
-};
-
-struct Allocator;
-
-// A Havok-style array: capacityAndFlags is negative when the storage is not owned.
-struct hkArrayBase_hclTransformSetUsage_TransformTracker
-{
-    hkResult hkArrayBase_hclTransformSetUsage_TransformTracker_reserve(Allocator* allocator, int32_t count);
-
-    void*   m_data;             // 0x00
-    int32_t m_size;             // 0x08
-    int32_t m_capacityAndFlags; // 0x0C
-};
-
-// Reallocates the array's storage to the capacity, keeping its items.
-hkResult hkArrayUtil_reserve(Allocator* allocator, hkArrayBase_hclTransformSetUsage_TransformTracker* array, int32_t capacity, int32_t itemSize);
-
-// Makes room for count 0x48-byte items, at least doubling the capacity when it grows.
-hkResult hkArrayBase_hclTransformSetUsage_TransformTracker::hkArrayBase_hclTransformSetUsage_TransformTracker_reserve(Allocator* alloc, int32_t n)
-{
-    int32_t capacity = m_capacityAndFlags & 0x3FFFFFFF;
-    if (capacity < n)
-    {
-        int32_t cap2 = capacity * 2;
-        return hkArrayUtil_reserve(alloc, this, n < cap2 ? cap2 : n, 0x48);
-    }
-    return hkResult(0);
-}
-}   // namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_reserve
+template hkResult hkArrayBase<hclTransformSetUsage::TransformTracker>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141db3250  Havok/common/base/container/array/hkarray.inl:310
-namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_setSize {
-
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // (Havok declares these HK_FORCE_INLINE.)
-    template<typename T>
-    static __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-
-    template<typename T>
-    static __forceinline void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T();
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    // Resizes to n elements, destroying removed ones and default-constructing new ones.
-    // src: PC_PDB_2019 0x141db3250
-    void _setSize(hkMemoryAllocator& alloc, int n)
-    {
-        _reserve(alloc, n);
-        hkArrayUtil::destruct(m_data + n, m_size - n);
-        hkArrayUtil::construct(m_data + m_size, n - m_size);
-        m_size = n;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    hkArray()
-    {
-        this->m_data = 0;
-        this->m_size = 0;
-        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
-    }
-
-    ~hkArray()
-    {
-        this->_clearAndDeallocate(Allocator::get(this));
-    }
-};
-
-class hkBitField
-{
-public:
-    hkBitField() : m_numBits(0) {}
-
-    hkArray<unsigned int, hkContainerHeapAllocator> m_words;
-    int                                             m_numBits;
-};
-
-class hclTransformSetUsage
-{
-public:
-    struct TransformTracker
-    {
-        ~TransformTracker();
-
-        hkBitField m_read;
-        hkBitField m_readBeforeWrite;
-        hkBitField m_written;
-    };
-};
-
-template void hkArrayBase<hclTransformSetUsage::TransformTracker>::_setSize(hkMemoryAllocator& alloc, int n);
-}   // namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_setSize
+template void hkArrayBase<hclTransformSetUsage::TransformTracker>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141db3350  Havok/common/base/container/array/hkarray.inl:319
-namespace ns_hkArrayBase_hkMatrix4f_setSize_BSClothUtils {
-
-struct hkResult
-{
-    hkResult(hkResultEnum b) : m_enum(b) {}
-
-    hkResultEnum m_enum;
-};
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Resizes to n elements, filling new ones with a copy of fill.
-    // src: PC_PDB_2019 0x141db3350
-    void _setSize(hkMemoryAllocator& alloc, int n, const T& fill)
-    {
-        _reserve(alloc, n);
-        const int numToAdd = n - m_size;
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, numToAdd, fill);
-        m_size = n;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-
-    __m128 m_quad;
-};
-
-class hkMatrix4f
-{
-public:
-    hkVector4f m_col0;
-    hkVector4f m_col1;
-    hkVector4f m_col2;
-    hkVector4f m_col3;
-};
-
-template void hkArrayBase<hkMatrix4f>::_setSize(hkMemoryAllocator& alloc, int n, hkMatrix4f const& fill);
-}   // namespace ns_hkArrayBase_hkMatrix4f_setSize_BSClothUtils
+template void hkArrayBase<hkMatrix4f>::_setSize(hkMemoryAllocator&, int, const hkMatrix4f&);
 
 // @f4 0x141db33f0  Havok/common/base/container/array/hkarray.inl:319
-namespace ns_hkArrayBase_hkQsTransformf_setSize_BSClothUtils {
-// hkArrayBase<hkQsTransformf>::_setSize: grows the storage (doubling) when needed and fills new slots with a copy.
-// src: symbol map (?_setSize@?$hkArrayBase@VhkQsTransformf@@@@QEAAXAEAVhkMemoryAllocator@@HAEBVhkQsTransformf@@@Z)
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-
-    template <typename T>
-    static void constructWithCopy(T* p, int n, const T& t)
-    {
-        for (int i = 0; i < n; ++i)
-            p[i] = t;
-    }
-};
-
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-
-    void _setSize(hkMemoryAllocator& alloc, int n, const T& fill);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <>
-void hkArrayBase<hkQsTransformf>::_setSize(hkMemoryAllocator& alloc, int n, const hkQsTransformf& fill)
-{
-    const int cap = getCapacity();
-    if (cap < n)
-    {
-        int cap2 = 2 * cap;
-        int newSize = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newSize, sizeof(hkQsTransformf));
-    }
-    hkArrayUtil::constructWithCopy<hkQsTransformf>(m_data + m_size, n - m_size, fill);
-    m_size = n;
-}
-}   // namespace ns_hkArrayBase_hkQsTransformf_setSize_BSClothUtils
+template void hkArrayBase<hkQsTransformf>::_setSize(hkMemoryAllocator&, int, const hkQsTransformf&);
 
 // @f4 0x141db3510  Havok/common/base/container/array/hkarray.inl:90
-namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_clear {
-// Transform tracker stored in the transform set usage array.  // src: PDB 1.10.155
-struct TransformTracker
-{
-    char data[72];
-};
-
-// Havok array base holding transform trackers.  // src: PDB 1.10.155
-struct hkArrayBase_hclTransformSetUsage_TransformTracker
-{
-    TransformTracker* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// TransformTracker destructor.
-extern "C" void hclTransformSetUsage_TransformTracker_dtor(TransformTracker* element);
-
-// hkArrayBase<TransformTracker>::clear  // src: PDB 1.10.155
-void hkArrayBase_hclTransformSetUsage_TransformTracker_clear(hkArrayBase_hclTransformSetUsage_TransformTracker* array)
-{
-    TransformTracker* data = array->m_data;
-    for (int index = array->m_size - 1; index >= 0; --index)
-    {
-        hclTransformSetUsage_TransformTracker_dtor(&data[index]);
-    }
-    array->m_size = 0;
-}
-}   // namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_clear
+template void hkArrayBase<hclTransformSetUsage::TransformTracker>::clear();
 
 // @f4 0x141db3560  Havok/cloth/cloth/transformset/usage/hclTransformSetUsage.inl:66
 // Counter array: pointer and length.
@@ -4906,139 +4360,10 @@ void StatisticsTable::hclTransformSetUsage_clear()
 }
 
 // @f4 0x141db35e0  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_clearAndDeallocate {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;
-
-struct hkArray_unsigned_short_hkContainerTempAllocator {
-    void* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-const int CAPACITY_MASK = 0x3FFFFFFF;
-const int DONT_DEALLOCATE_FLAG = (int)0x80000000;
-
-void hkArray_unsigned_short_hkContainerTempAllocator_clearAndDeallocate(hkArray_unsigned_short_hkContainerTempAllocator* array)
-{
-    int capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-
-    if (capacityAndFlags >= 0)
-    {
-        int numBytes = (capacityAndFlags & CAPACITY_MASK) * 2;
-        hkMemoryAllocator* allocator = &hkContainerTempAllocator_s_alloc;
-        allocator->bufFree(array->m_data, numBytes);
-    }
-
-    array->m_data = 0;
-    array->m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-}   // namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_clearAndDeallocate
+template void hkArray<unsigned short, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x141db3640  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_clearAndDeallocate_hclTransformSetUsage {
-// src: PC_PDB_2019 0x141db3640 (hkArray<hclTransformSetUsage::TransformTracker,hkContainerHeapAllocator>::clearAndDeallocate,
-// BSHavok/BSClothUtils.cpp); body follows the Havok hkArrayBase/hkArrayUtil templates.
-
-// src: Havok (hkMemoryAllocator)
-class hkMemoryAllocator
-{
-public:
-	virtual ~hkMemoryAllocator();
-	virtual void* blockAlloc(int numBytes);
-	virtual void blockFree(void* p, int numBytes);
-	virtual void* bufAlloc(int& reqNumBytesInOut);
-	virtual void bufFree(void* p, int numBytes);   // slot 4
-
-	template <class T>
-	void _bufFree(T* p, int numElem) { bufFree(p, numElem * (int)sizeof(T)); }
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
-
-// src: Havok (hkContainerHeapAllocator)
-struct hkContainerHeapAllocator
-{
-	static hkMemoryAllocator& get(const void*) { return hkContainerHeapAllocator_s_alloc; }
-};
-
-// src: Havok (hclTransformSetUsage::TransformTracker, 0x48 bytes)
-class hclTransformSetUsage
-{
-public:
-	struct TransformTracker
-	{
-		~TransformTracker();
-
-		char m_data[0x48];
-	};
-};
-
-// src: Havok (hkArrayUtil)
-struct hkArrayUtil
-{
-	template <class T>
-	static void destruct(T* t, int numElements)
-	{
-		for (int i = numElements - 1; i >= 0; --i)
-			t[i].~T();
-	}
-};
-
-// src: Havok (hkArrayBase<T>)
-template <class T>
-class hkArrayBase
-{
-public:
-	enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-	int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-	void clear()
-	{
-		hkArrayUtil::destruct(m_data, m_size);
-		m_size = 0;
-	}
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc)
-	{
-		clear();
-		if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-			alloc._bufFree<T>(m_data, getCapacity());
-		m_data = 0;
-		m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-	}
-
-	T* m_data;                 // 00
-	int m_size;                // 08
-	int m_capacityAndFlags;    // 0c
-};
-
-// src: Havok (hkArray<T, Allocator>)
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-	void clearAndDeallocate();
-};
-
-template <class T, class Allocator>
-void hkArray<T, Allocator>::clearAndDeallocate()
-{
-	this->_clearAndDeallocate(Allocator::get(this));
-}
-
 template void hkArray<hclTransformSetUsage::TransformTracker, hkContainerHeapAllocator>::clearAndDeallocate();
-}   // namespace ns_hkArray_clearAndDeallocate_hclTransformSetUsage
 
 // @f4 0x141db36c0  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_copy {
@@ -5230,74 +4555,26 @@ const void* BGSProcedureRangeExecState::hkMatrix4f_getIdentity() const
 }   // namespace ns_hkMatrix4f_getIdentity
 
 // @f4 0x141db3dc0  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hclSimClothInstance_getSize {
-struct hkArrayBase_hclSimClothInstance_ptr
-{
-    int unk00;
-    int unk04;
-    int m_size;
-};
-int hkArrayBase_hclSimClothInstance_getSize(const hkArrayBase_hclSimClothInstance_ptr* record)
-{
-    return record->m_size;
-}
-}   // namespace ns_hkArrayBase_hclSimClothInstance_getSize
+template int hkArrayBase<hclSimClothInstance*>::getSize() const;
 
 // @f4 0x141db3dd0  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hclClothState_getSize {
-struct hkArrayBase_hclClothState_ptr
-{
-    int unk00;
-    int unk04;
-    int m_size;
-};
-int hkArrayBase_hclClothState_getSize(const hkArrayBase_hclClothState_ptr* record)
-{
-    return record->m_size;
-}
-}   // namespace ns_hkArrayBase_hclClothState_getSize
+class hclClothState;
+template int hkArrayBase<hclClothState const*>::getSize() const;
 
 // @f4 0x141db3de0  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hclTransformSetDefinition_getSize {
-struct hkArrayBase_hclTransformSetDefinition_ptr
-{
-    int unk00;
-    int unk04;
-    int m_size;
-};
-int hkArrayBase_hclTransformSetDefinition_getSize(const hkArrayBase_hclTransformSetDefinition_ptr* record)
-{
-    return record->m_size;
-}
-}   // namespace ns_hkArrayBase_hclTransformSetDefinition_getSize
+class hclTransformSetDefinition;
+template int hkArrayBase<hclTransformSetDefinition const*>::getSize() const;
 
 // @f4 0x141db3df0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclClothState_TransformSetAccess_getSize {
-struct hkArrayBase_hclClothState_TransformSetAccess
-{
-    int unk00;
-    int unk04;
-    int m_size;
+struct TransformSetAccess {
+    uint64_t f[4];   // size 0x20
 };
-int hkArrayBase_hclClothState_TransformSetAccess_getSize(const hkArrayBase_hclClothState_TransformSetAccess* record)
-{
-    return record->m_size;
-}
 }   // namespace ns_hkArrayBase_hclClothState_TransformSetAccess_getSize
+template int hkArrayBase<ns_hkArrayBase_hclClothState_TransformSetAccess_getSize::TransformSetAccess>::getSize() const;
 
 // @f4 0x141db3e00  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_getSize {
-struct hkArrayBase_hclTransformSetUsage_TransformTracker
-{
-    int unk00;
-    int unk04;
-    int m_size;
-};
-int hkArrayBase_hclTransformSetUsage_TransformTracker_getSize(const hkArrayBase_hclTransformSetUsage_TransformTracker* record)
-{
-    return record->m_size;
-}
-}   // namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_getSize
+template int hkArrayBase<hclTransformSetUsage::TransformTracker>::getSize() const;
 
 // @f4 0x141db3e10  Havok/common/base/container/bitfield/hkBitField.inl:142
 // Returns a null pointer.
@@ -5654,257 +4931,19 @@ void hclInstantiationUtil::preInstantiate()
 
 
 // @f4 0x141db4540  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_pushBack {
-extern char hkContainerTempAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void* allocator, void* array, int elemSize);
-
-static inline void ConstructWithCopy(uint16_t* p, int n, const uint16_t& t) { for (int i = 0; i < n; ++i) p[i] = t; }
-struct hkArray_unsigned_short_hkContainerTempAllocator
-{
-    uint16_t* m_data;             // 0x00
-    int m_size;                   // 0x08
-    uint32_t m_capacityAndFlags;  // 0x0c
-
-    void hkArray_unsigned_short_hkContainerTempAllocator_pushBack(const uint16_t* value);
-};
-
-void hkArray_unsigned_short_hkContainerTempAllocator::hkArray_unsigned_short_hkContainerTempAllocator_pushBack(const uint16_t* e)
-{
-    if (m_size == (int)(m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, this, 2);
-    ConstructWithCopy(m_data + m_size, 1, *e);
-    ++m_size;
-}
-}   // namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_pushBack
+template void hkArray<unsigned short, hkContainerTempAllocator>::pushBack(const unsigned short&);
 
 // @f4 0x141db45a0  Havok/common/base/container/array/hkarray.h:346
-namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_reserve {
-struct hkArray_unsigned_short_hkContainerTempAllocator { char pad00[0xc]; int m_capacityAndFlags; };   // the members used here
-
-uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, void*, uint32_t, uint32_t);
-
-extern unsigned char hkContainerTempAllocator_s_alloc[];
-
-uint64_t hkArray_unsigned_short_hkContainerTempAllocator_reserve(hkArray_unsigned_short_hkContainerTempAllocator* arg1, uint64_t arg2, uint64_t size)
-{
-    const uint32_t value1 = arg1->m_capacityAndFlags;
-    if (!(static_cast<int32_t>((value1 & 0x3fffffff)) >= static_cast<int32_t>(static_cast<uint32_t>(size)))) {
-        hkArrayUtil_reserve(arg2, reinterpret_cast<uintptr_t>(hkContainerTempAllocator_s_alloc), arg1, (static_cast<int32_t>(static_cast<uint32_t>(size)) < static_cast<int32_t>(((value1 & 0x3fffffff) + (value1 & 0x3fffffff)))) ? ((value1 & 0x3fffffff) + (value1 & 0x3fffffff)) : static_cast<uint32_t>(size), 2);
-        return arg2;
-    }
-    *reinterpret_cast<uint32_t*>(arg2) = 0;
-    return arg2;
-}
-}   // namespace ns_hkArray_unsigned_short_hkContainerTempAllocator_reserve
+template hkResult hkArray<unsigned short, hkContainerTempAllocator>::reserve(int);
 
 // @f4 0x141db4600  Havok/common/base/container/array/hkarray.h:348
-namespace ns_hkArray_setSize_hclTransformSetUsage {
-struct hkMemoryAllocator;
-
-// Heap allocator shared by Havok containers.
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-// hkArrayUtil::_reserve: grows an array's block to the requested capacity.
-hkResult hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int sizeElem);
-
-
-template <class T, class Allocator>
-struct hkArray : public hkArrayBase<T>
-{
-	void setSize(int size);
-};
-
-// Bit set stored in an array of 32-bit words.
-struct hkBitField
-{
-	hkBitField() : m_numBits(0) {}
-
-	hkArray<unsigned int, hkContainerHeapAllocator> m_words;
-	int m_numBits;
-};
-
-struct hclTransformSetUsage
-{
-	// Which transforms are read, read before being written, and written.
-	struct TransformTracker
-	{
-		hkBitField m_read;
-		hkBitField m_readBeforeWrite;
-		hkBitField m_written;
-	};
-};
-
-// Default-constructs n trackers in place.
-inline void constructTrackers(hclTransformSetUsage::TransformTracker* t, int n)
-{
-	for (int i = 0; i < n; ++i)
-	{
-		new (t + i) hclTransformSetUsage::TransformTracker();
-	}
-}
-
-// hclTransformSetUsage::TransformTracker::~TransformTracker
-void hclTransformSetUsage_TransformTracker_dtor(hclTransformSetUsage::TransformTracker* tracker);
-
-// Resizes the array, destroying the trackers past the new size and default-constructing new ones.
-// src: PC_PDB_2019 0x141db4600
-template <>
-void hkArray<hclTransformSetUsage::TransformTracker, hkContainerHeapAllocator>::setSize(int size)
-{
-	const int cap = getCapacity();
-	if (cap < size)
-	{
-		int cap2 = 2 * cap;
-		int newCap = (size < cap2) ? cap2 : size;
-		hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, this, newCap, sizeof(hclTransformSetUsage::TransformTracker));
-	}
-
-	hclTransformSetUsage::TransformTracker* tail = m_data + size;
-	for (int i = m_size - size - 1; i >= 0; --i)
-	{
-		hclTransformSetUsage_TransformTracker_dtor(tail + i);
-	}
-
-	constructTrackers(m_data + m_size, size - m_size);
-	m_size = size;
-}
-}   // namespace ns_hkArray_setSize_hclTransformSetUsage
+template void hkArray<hclTransformSetUsage::TransformTracker, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x141db4710  Havok/common/base/container/array/hkarray.h:349
-namespace ns_hkArray_hkMatrix4f_hkContainerHeapAllocator_setSize_BSClothUtils {
-
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // Copies tcopy into n elements (the POD path assigns).
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Resizes to n elements, filling new ones with a copy of fill.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void _setSize(hkMemoryAllocator& alloc, int n, const T& fill)
-    {
-        _reserve(alloc, n);
-        const int numToAdd = n - m_size;
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, numToAdd, fill);
-        m_size = n;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    // src: PC_PDB_2019 0x141db4710
-    void setSize(int size, const T& fill)
-    {
-        this->_setSize(Allocator::get(this), size, fill);
-    }
-};
-
-template void hkArray<hkMatrix4f, hkContainerHeapAllocator>::setSize(int n, hkMatrix4f const& fill);
-}   // namespace ns_hkArray_hkMatrix4f_hkContainerHeapAllocator_setSize_BSClothUtils
+template void hkArray<hkMatrix4f, hkContainerHeapAllocator>::setSize(int, const hkMatrix4f&);
 
 // @f4 0x141db47c0  Havok/common/base/container/array/hkarray.h:349
-namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_setSize_BSClothUtils {
-
-
-class hkMemoryAllocator;
-
-// The container heap allocator instance.
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int elemSize);
-};
-
-
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    void setSize(int size, const T& fill);
-};
-
-// src: PC_PDB_2019 0x141db47c0
-template <>
-void hkArray<hkQsTransformf, hkContainerHeapAllocator>::setSize(int size, const hkQsTransformf& fill)
-{
-    int capacity = m_capacityAndFlags & 0x3FFFFFFF;
-    if (capacity < size)
-    {
-        int doubled = capacity * 2;
-        int newCapacity = size < doubled ? doubled : size;
-        hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newCapacity, sizeof(hkQsTransformf));
-    }
-    int count = size - m_size;
-    hkQsTransformf* dst = m_data + m_size;
-    for (int i = 0; i < count; ++i)
-        dst[i] = fill;
-    m_size = size;
-}
-}   // namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_setSize_BSClothUtils
+template void hkArray<hkQsTransformf, hkContainerHeapAllocator>::setSize(int, const hkQsTransformf&);
 
 // @f4 0x141db4870  bshavok/BSClothUtils.cpp:1377
 namespace ns_BSClothUtils_BSTriShapeBuffer_setupTempBuffer {
@@ -6132,7 +5171,7 @@ void init_bhkConvert_vBS2HkScaleSC_BSClothUtils()
 
 // @f4 0x142c00120
 namespace ns_atexit_CachedNameExtraDataNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CachedNameExtraDataNameSC'
 
 extern char CachedNameExtraDataNameSC;
 void BSFixedString_dtor(void *object);

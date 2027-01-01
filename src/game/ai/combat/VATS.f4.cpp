@@ -2427,7 +2427,6 @@ bool VATS::CanActivateCriticals() const
 
 // @f4 0x140fe55d0  game/ai/combat/VATS.cpp:4019
 namespace ns_VATS_ProcessEvent_TESHitEvent {
-class TESForm;
 class TESObjectWEAP;
 class TESAmmo;
 class SpellItem;
@@ -2541,31 +2540,6 @@ class BSPointerHandle : public Handle
 
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
-
-class TESForm
-{
-public:
-    // Placeholders for virtual slots this function does not use (keep the slot offsets).
-    virtual void Unused000(), Unused008(), Unused010(), Unused018(), Unused020(), Unused028();
-    virtual void Unused030(), Unused038(), Unused040(), Unused048(), Unused050(), Unused058();
-    virtual void Unused060(), Unused068(), Unused070(), Unused078(), Unused080(), Unused088();
-    virtual void Unused090(), Unused098(), Unused0A0(), Unused0A8(), Unused0B0(), Unused0B8();
-    virtual void Unused0C0(), Unused0C8(), Unused0D0(), Unused0D8(), Unused0E0(), Unused0E8();
-    virtual void Unused0F0(), Unused0F8(), Unused100(), Unused108(), Unused110(), Unused118();
-    virtual void Unused120(), Unused128(), Unused130(), Unused138(), Unused140(), Unused148();
-    virtual void Unused150(), Unused158(), Unused160(), Unused168(), Unused170(), Unused178();
-    virtual void Unused180(), Unused188(), Unused190(), Unused198(), Unused1A0(), Unused1A8();
-    virtual void Unused1B0(), Unused1B8(), Unused1C0(), Unused1C8(), Unused1D0(), Unused1D8();
-    virtual void Unused1E0(), Unused1E8(), Unused1F0(), Unused1F8(), Unused200(), Unused208();
-    virtual void Unused210(), Unused218(), Unused220(), Unused228(), Unused230(), Unused238();
-    virtual void Unused240(), Unused248();
-
-    TESFileContainer SourceFiles;        // +0x08
-    unsigned int iFormFlags;             // +0x10
-    unsigned int iFormID;                // +0x14
-    unsigned short sInGameFormFlags;     // +0x18
-    unsigned char cFormType;             // +0x1A
-};
 
 class TESBoundObject : public TESForm
 {
@@ -5100,15 +5074,6 @@ public:
     T* pObject;
 };
 
-// src: PC_PDB_2019 (class key)
-class TESForm {
-public:
-    virtual ~TESForm();
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk10;
-    uint64_t unk18;
-};
 
 // src: PC_PDB_2019 (class key)
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
@@ -5282,11 +5247,11 @@ public:
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    BGSProjectile* pProjectileBase;   // 18  src: reasoned name
-    TESObjectREFR* pShooter;          // 20  src: reasoned name
+    BGSProjectile* pProjectileBase;   // 18  src: PDB 1.10.155 (name)
+    TESObjectREFR* pShooter;          // 20  src: PDB 1.10.155 (name)
     uint64_t pShooterCombatController;
-    BGSObjectInstance FromWeapon;    // 30  src: reasoned name
-    TESAmmo* pFromAmmo;               // 40  src: reasoned name
+    BGSObjectInstance FromWeapon;    // 30  src: PDB 1.10.155 (name)
+    TESAmmo* pFromAmmo;               // 40  src: PDB 1.10.155 (name)
     uint64_t unk48;
     uint64_t unk50;
     uint64_t pHomingTarget;
@@ -5375,17 +5340,6 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5>>
 class BSPointerHandle : public H {};
 
-class BSHandleRefObject {
-public:
-  virtual ~BSHandleRefObject();
-  virtual void DeleteThis();
-  long uiRefCount;
-  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
-  void DecRefCount() throw() {
-    if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff))
-      DeleteThis();
-  }
-};
 template <class T> class NiPointer {
 public:
   T *pObject;
@@ -5436,7 +5390,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >>
+        (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >>
          11) != iIndex) {
       spSmartPointerOut = 0;
     }
@@ -6166,7 +6120,7 @@ public:
 // The eye-height fallback dispatches through virtual slot 221.
 struct ActorMethods {
   void *precedingMethods[221];
-  float (*eyeHeight)(const Actor *);
+  float (*GetCurrentEyeLevel)(const Actor *);
 };
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
@@ -6269,7 +6223,7 @@ bool VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor::
       if (pheadNode)
         origin = pheadNode->m_kWorld.m_Translate;
       else
-        origin.z += (*reinterpret_cast<ActorMethods **>(stranger))->eyeHeight(stranger);
+        origin.z += (*reinterpret_cast<ActorMethods **>(stranger))->GetCurrentEyeLevel(stranger);
     }
     NiPoint3 target = arOrigin.Location;
     NiPointer<TESObjectREFR> sptarget;

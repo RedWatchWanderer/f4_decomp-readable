@@ -2678,7 +2678,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a7a670  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2903,7 +2903,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 
 // @f4 0x142bc8e00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerData()
 {
@@ -2912,7 +2912,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerDa
 
 // @f4 0x142bc8e10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMarkerData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMarkerData()
 {
@@ -2921,7 +2921,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_HUDMa
 
 // @f4 0x142bc8e20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerData()
 {
@@ -2930,7 +2930,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerDat
 
 // @f4 0x142bc8e30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData()
 {
@@ -2939,7 +2939,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_HUDMarkerData(
 
 // @f4 0x142bc8e40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData()
 {
@@ -2948,7 +2948,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerData()
 
 // @f4 0x142bc8e50
 namespace ns_atexit_nsHUDMarkerData_QCSAbovePlayer_AbovePlayerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSAbovePlayer::AbovePlayerStr'
 
 extern char AbovePlayerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -2958,7 +2958,7 @@ void atexit_nsHUDMarkerData_QCSAbovePlayer_AbovePlayerStr() { BSFixedStringCS_dt
 
 // @f4 0x142bc8e60
 namespace ns_atexit_nsHUDMarkerData_QCSAirfieldMarker_AirfieldMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSAirfieldMarker::AirfieldMarkerStr'
 
 extern char AirfieldMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -2968,7 +2968,7 @@ void atexit_nsHUDMarkerData_QCSAirfieldMarker_AirfieldMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc8e70
 namespace ns_atexit_nsHUDMarkerData_QCSBelowPlayer_BelowPlayerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSBelowPlayer::BelowPlayerStr'
 
 extern char BelowPlayerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -2978,7 +2978,7 @@ void atexit_nsHUDMarkerData_QCSBelowPlayer_BelowPlayerStr() { BSFixedStringCS_dt
 
 // @f4 0x142bc8e80
 namespace ns_atexit_nsHUDMarkerData_QCSBoSMarker_BoSMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSBoSMarker::BoSMarkerStr'
 
 extern char BoSMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -2987,7 +2987,7 @@ void atexit_nsHUDMarkerData_QCSBoSMarker_BoSMarkerStr() { BSFixedStringCS_dtor(&
 }   // namespace ns_atexit_nsHUDMarkerData_QCSBoSMarker_BoSMarkerStr
 
 // @f4 0x142bc8e90
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSBottlingPlantMarker::BottlingPlantMarkerStr'
 
 extern char BottlingPlantMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -2996,7 +2996,7 @@ void atexit_nsHUDMarkerData_QCSBottlingPlantMarker_BottlingPlantMarkerStr() { BS
 
 // @f4 0x142bc8ea0
 namespace ns_atexit_nsHUDMarkerData_QCSBrownstoneMarker_BrownstoneMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSBrownstoneMarker::BrownstoneMarkerStr'
 
 extern char BrownstoneMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3006,7 +3006,7 @@ void atexit_nsHUDMarkerData_QCSBrownstoneMarker_BrownstoneMarkerStr() { BSFixedS
 
 // @f4 0x142bc8eb0
 namespace ns_atexit_nsHUDMarkerData_QCSBunkerHillMarker_BunkerHillMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSBunkerHillMarker::BunkerHillMarkerStr'
 
 extern char BunkerHillMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3016,7 +3016,7 @@ void atexit_nsHUDMarkerData_QCSBunkerHillMarker_BunkerHillMarkerStr() { BSFixedS
 
 // @f4 0x142bc8ec0
 namespace ns_atexit_nsHUDMarkerData_QCSBunkerMarker_BunkerMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSBunkerMarker::BunkerMarkerStr'
 
 extern char BunkerMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3026,7 +3026,7 @@ void atexit_nsHUDMarkerData_QCSBunkerMarker_BunkerMarkerStr() { BSFixedStringCS_
 
 // @f4 0x142bc8ed0
 namespace ns_atexit_nsHUDMarkerData_QCSCamperMarker_CamperMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSCamperMarker::CamperMarkerStr'
 
 extern char CamperMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3036,7 +3036,7 @@ void atexit_nsHUDMarkerData_QCSCamperMarker_CamperMarkerStr() { BSFixedStringCS_
 
 // @f4 0x142bc8ee0
 namespace ns_atexit_nsHUDMarkerData_QCSCarMarker_CarMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSCarMarker::CarMarkerStr'
 
 extern char CarMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3046,7 +3046,7 @@ void atexit_nsHUDMarkerData_QCSCarMarker_CarMarkerStr() { BSFixedStringCS_dtor(&
 
 // @f4 0x142bc8ef0
 namespace ns_atexit_nsHUDMarkerData_QCSCastleMarker_CastleMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSCastleMarker::CastleMarkerStr'
 
 extern char CastleMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3056,7 +3056,7 @@ void atexit_nsHUDMarkerData_QCSCastleMarker_CastleMarkerStr() { BSFixedStringCS_
 
 // @f4 0x142bc8f00
 namespace ns_atexit_nsHUDMarkerData_QCSCaveMarker_CaveMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSCaveMarker::CaveMarkerStr'
 
 extern char CaveMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3066,7 +3066,7 @@ void atexit_nsHUDMarkerData_QCSCaveMarker_CaveMarkerStr() { BSFixedStringCS_dtor
 
 // @f4 0x142bc8f10
 namespace ns_atexit_nsHUDMarkerData_QCSChurchMarker_ChurchMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSChurchMarker::ChurchMarkerStr'
 
 extern char ChurchMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3076,7 +3076,7 @@ void atexit_nsHUDMarkerData_QCSChurchMarker_ChurchMarkerStr() { BSFixedStringCS_
 
 // @f4 0x142bc8f20
 namespace ns_atexit_nsHUDMarkerData_QCSCityMarker_CityMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSCityMarker::CityMarkerStr'
 
 extern char CityMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3086,7 +3086,7 @@ void atexit_nsHUDMarkerData_QCSCityMarker_CityMarkerStr() { BSFixedStringCS_dtor
 
 // @f4 0x142bc8f30
 namespace ns_atexit_nsHUDMarkerData_QCSCountryClubMarker_CountryClubMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSCountryClubMarker::CountryClubMarkerStr'
 
 extern char CountryClubMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3096,7 +3096,7 @@ void atexit_nsHUDMarkerData_QCSCountryClubMarker_CountryClubMarkerStr() { BSFixe
 
 // @f4 0x142bc8f40
 namespace ns_atexit_nsHUDMarkerData_QCSCustomHouseMarker_CustomHouseMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSCustomHouseMarker::CustomHouseMarkerStr'
 
 extern char CustomHouseMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3106,7 +3106,7 @@ void atexit_nsHUDMarkerData_QCSCustomHouseMarker_CustomHouseMarkerStr() { BSFixe
 
 // @f4 0x142bc8f50
 namespace ns_atexit_nsHUDMarkerData_QCSDiamondCityMarker_DiamondCityMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSDiamondCityMarker::DiamondCityMarkerStr'
 
 extern char DiamondCityMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3116,7 +3116,7 @@ void atexit_nsHUDMarkerData_QCSDiamondCityMarker_DiamondCityMarkerStr() { BSFixe
 
 // @f4 0x142bc8f60
 namespace ns_atexit_nsHUDMarkerData_QCSDirection_DirectionStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSDirection::DirectionStr'
 
 extern char DirectionStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3126,7 +3126,7 @@ void atexit_nsHUDMarkerData_QCSDirection_DirectionStr() { BSFixedStringCS_dtor(&
 
 // @f4 0x142bc8f70
 namespace ns_atexit_nsHUDMarkerData_QCSDisciplesMarker_DisciplesMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSDisciplesMarker::DisciplesMarkerStr'
 
 extern char DisciplesMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3136,7 +3136,7 @@ void atexit_nsHUDMarkerData_QCSDisciplesMarker_DisciplesMarkerStr() { BSFixedStr
 
 // @f4 0x142bc8f80
 namespace ns_atexit_nsHUDMarkerData_QCSDiscovered_DiscoveredStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSDiscovered::DiscoveredStr'
 
 extern char DiscoveredStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3146,7 +3146,7 @@ void atexit_nsHUDMarkerData_QCSDiscovered_DiscoveredStr() { BSFixedStringCS_dtor
 
 // @f4 0x142bc8f90
 namespace ns_atexit_nsHUDMarkerData_QCSDogmeatMarker_DogmeatMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSDogmeatMarker::DogmeatMarkerStr'
 
 extern char DogmeatMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3156,7 +3156,7 @@ void atexit_nsHUDMarkerData_QCSDogmeatMarker_DogmeatMarkerStr() { BSFixedStringC
 
 // @f4 0x142bc8fa0
 namespace ns_atexit_nsHUDMarkerData_QCSDoorMarker_DoorMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSDoorMarker::DoorMarkerStr'
 
 extern char DoorMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3166,7 +3166,7 @@ void atexit_nsHUDMarkerData_QCSDoorMarker_DoorMarkerStr() { BSFixedStringCS_dtor
 
 // @f4 0x142bc8fb0
 namespace ns_atexit_nsHUDMarkerData_QCSDriveInMarker_DriveInMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSDriveInMarker::DriveInMarkerStr'
 
 extern char DriveInMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3176,7 +3176,7 @@ void atexit_nsHUDMarkerData_QCSDriveInMarker_DriveInMarkerStr() { BSFixedStringC
 
 // @f4 0x142bc8fc0
 namespace ns_atexit_nsHUDMarkerData_QCSElevatedHighwayMarker_ElevatedHighwayMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSElevatedHighwayMarker::ElevatedHighwayMarkerStr'
 
 extern char ElevatedHighwayMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3186,7 +3186,7 @@ void atexit_nsHUDMarkerData_QCSElevatedHighwayMarker_ElevatedHighwayMarkerStr() 
 
 // @f4 0x142bc8fd0
 namespace ns_atexit_nsHUDMarkerData_QCSEncampmentMarker_EncampmentMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSEncampmentMarker::EncampmentMarkerStr'
 
 extern char EncampmentMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3196,7 +3196,7 @@ void atexit_nsHUDMarkerData_QCSEncampmentMarker_EncampmentMarkerStr() { BSFixedS
 
 // @f4 0x142bc8fe0
 namespace ns_atexit_nsHUDMarkerData_QCSEnemy_EnemyStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSEnemy::EnemyStr'
 
 extern char EnemyStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3206,7 +3206,7 @@ void atexit_nsHUDMarkerData_QCSEnemy_EnemyStr() { BSFixedStringCS_dtor(&EnemyStr
 
 // @f4 0x142bc8ff0
 namespace ns_atexit_nsHUDMarkerData_QCSEnemyTargeted_EnemyTargetedStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSEnemyTargeted::EnemyTargetedStr'
 
 extern char EnemyTargetedStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3216,7 +3216,7 @@ void atexit_nsHUDMarkerData_QCSEnemyTargeted_EnemyTargetedStr() { BSFixedStringC
 
 // @f4 0x142bc9000
 namespace ns_atexit_nsHUDMarkerData_QCSFactoryMarker_FactoryMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSFactoryMarker::FactoryMarkerStr'
 
 extern char FactoryMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3226,7 +3226,7 @@ void atexit_nsHUDMarkerData_QCSFactoryMarker_FactoryMarkerStr() { BSFixedStringC
 
 // @f4 0x142bc9010
 namespace ns_atexit_nsHUDMarkerData_QCSFaneuilHallMarker_FaneuilHallMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSFaneuilHallMarker::FaneuilHallMarkerStr'
 
 extern char FaneuilHallMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3236,7 +3236,7 @@ void atexit_nsHUDMarkerData_QCSFaneuilHallMarker_FaneuilHallMarkerStr() { BSFixe
 
 // @f4 0x142bc9020
 namespace ns_atexit_nsHUDMarkerData_QCSFarmMarker_FarmMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSFarmMarker::FarmMarkerStr'
 
 extern char FarmMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3246,7 +3246,7 @@ void atexit_nsHUDMarkerData_QCSFarmMarker_FarmMarkerStr() { BSFixedStringCS_dtor
 
 // @f4 0x142bc9030
 namespace ns_atexit_nsHUDMarkerData_QCSFillingStationMarker_FillingStationMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSFillingStationMarker::FillingStationMarkerStr'
 
 extern char FillingStationMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3256,7 +3256,7 @@ void atexit_nsHUDMarkerData_QCSFillingStationMarker_FillingStationMarkerStr() { 
 
 // @f4 0x142bc9040
 namespace ns_atexit_nsHUDMarkerData_QCSFollower_FollowerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSFollower::FollowerStr'
 
 extern char FollowerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3266,7 +3266,7 @@ void atexit_nsHUDMarkerData_QCSFollower_FollowerStr() { BSFixedStringCS_dtor(&Fo
 
 // @f4 0x142bc9050
 namespace ns_atexit_nsHUDMarkerData_QCSForestedMarker_ForestedMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSForestedMarker::ForestedMarkerStr'
 
 extern char ForestedMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3276,7 +3276,7 @@ void atexit_nsHUDMarkerData_QCSForestedMarker_ForestedMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc9060
 namespace ns_atexit_nsHUDMarkerData_QCSGalacticMarker_GalacticMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSGalacticMarker::GalacticMarkerStr'
 
 extern char GalacticMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3286,7 +3286,7 @@ void atexit_nsHUDMarkerData_QCSGalacticMarker_GalacticMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc9070
 namespace ns_atexit_nsHUDMarkerData_QCSGoodneighborMarker_GoodneighborMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSGoodneighborMarker::GoodneighborMarkerStr'
 
 extern char GoodneighborMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3296,7 +3296,7 @@ void atexit_nsHUDMarkerData_QCSGoodneighborMarker_GoodneighborMarkerStr() { BSFi
 
 // @f4 0x142bc9080
 namespace ns_atexit_nsHUDMarkerData_QCSGraveyardMarker_GraveyardMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSGraveyardMarker::GraveyardMarkerStr'
 
 extern char GraveyardMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3306,7 +3306,7 @@ void atexit_nsHUDMarkerData_QCSGraveyardMarker_GraveyardMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9090
 namespace ns_atexit_nsHUDMarkerData_QCSHospitalMarker_HospitalMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSHospitalMarker::HospitalMarkerStr'
 
 extern char HospitalMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3316,7 +3316,7 @@ void atexit_nsHUDMarkerData_QCSHospitalMarker_HospitalMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc90a0
 namespace ns_atexit_nsHUDMarkerData_QCSHubMarker_HubMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSHubMarker::HubMarkerStr'
 
 extern char HubMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3326,7 +3326,7 @@ void atexit_nsHUDMarkerData_QCSHubMarker_HubMarkerStr() { BSFixedStringCS_dtor(&
 
 // @f4 0x142bc90b0
 namespace ns_atexit_nsHUDMarkerData_QCSIndustrialDomeMarker_IndustrialDomeMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSIndustrialDomeMarker::IndustrialDomeMarkerStr'
 
 extern char IndustrialDomeMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3336,7 +3336,7 @@ void atexit_nsHUDMarkerData_QCSIndustrialDomeMarker_IndustrialDomeMarkerStr() { 
 
 // @f4 0x142bc90c0
 namespace ns_atexit_nsHUDMarkerData_QCSIndustrialStacksMarker_IndustrialStacksMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSIndustrialStacksMarker::IndustrialStacksMarkerStr'
 
 extern char IndustrialStacksMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3346,7 +3346,7 @@ void atexit_nsHUDMarkerData_QCSIndustrialStacksMarker_IndustrialStacksMarkerStr(
 
 // @f4 0x142bc90d0
 namespace ns_atexit_nsHUDMarkerData_QCSInstituteMarker_InstituteMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSInstituteMarker::InstituteMarkerStr'
 
 extern char InstituteMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3356,7 +3356,7 @@ void atexit_nsHUDMarkerData_QCSInstituteMarker_InstituteMarkerStr() { BSFixedStr
 
 // @f4 0x142bc90e0
 namespace ns_atexit_nsHUDMarkerData_QCSIrishPrideMarker_IrishPrideMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSIrishPrideMarker::IrishPrideMarkerStr'
 
 extern char IrishPrideMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3366,7 +3366,7 @@ void atexit_nsHUDMarkerData_QCSIrishPrideMarker_IrishPrideMarkerStr() { BSFixedS
 
 // @f4 0x142bc90f0
 namespace ns_atexit_nsHUDMarkerData_QCSJunkyardMarker_JunkyardMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSJunkyardMarker::JunkyardMarkerStr'
 
 extern char JunkyardMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3376,7 +3376,7 @@ void atexit_nsHUDMarkerData_QCSJunkyardMarker_JunkyardMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc9100
 namespace ns_atexit_nsHUDMarkerData_QCSKiddieKingdomeMarker_KiddieKingdomeMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSKiddieKingdomeMarker::KiddieKingdomeMarkerStr'
 
 extern char KiddieKingdomeMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3386,7 +3386,7 @@ void atexit_nsHUDMarkerData_QCSKiddieKingdomeMarker_KiddieKingdomeMarkerStr() { 
 
 // @f4 0x142bc9110
 namespace ns_atexit_nsHUDMarkerData_QCSLandmarkMarker_LandmarkMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSLandmarkMarker::LandmarkMarkerStr'
 
 extern char LandmarkMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3396,7 +3396,7 @@ void atexit_nsHUDMarkerData_QCSLandmarkMarker_LandmarkMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc9120
 namespace ns_atexit_nsHUDMarkerData_QCSLevelWithPlayer_LevelWithPlayerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSLevelWithPlayer::LevelWithPlayerStr'
 
 extern char LevelWithPlayerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3406,7 +3406,7 @@ void atexit_nsHUDMarkerData_QCSLevelWithPlayer_LevelWithPlayerStr() { BSFixedStr
 
 // @f4 0x142bc9130
 namespace ns_atexit_nsHUDMarkerData_QCSLibertaliaMarker_LibertaliaMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSLibertaliaMarker::LibertaliaMarkerStr'
 
 extern char LibertaliaMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3416,7 +3416,7 @@ void atexit_nsHUDMarkerData_QCSLibertaliaMarker_LibertaliaMarkerStr() { BSFixedS
 
 // @f4 0x142bc9140
 namespace ns_atexit_nsHUDMarkerData_QCSLocation_LocationStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSLocation::LocationStr'
 
 extern char LocationStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3426,7 +3426,7 @@ void atexit_nsHUDMarkerData_QCSLocation_LocationStr() { BSFixedStringCS_dtor(&Lo
 
 // @f4 0x142bc9150
 namespace ns_atexit_nsHUDMarkerData_QCSLowRiseMarker_LowRiseMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSLowRiseMarker::LowRiseMarkerStr'
 
 extern char LowRiseMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3436,7 +3436,7 @@ void atexit_nsHUDMarkerData_QCSLowRiseMarker_LowRiseMarkerStr() { BSFixedStringC
 
 // @f4 0x142bc9160
 namespace ns_atexit_nsHUDMarkerData_QCSMechanistMarker_MechanistMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSMechanistMarker::MechanistMarkerStr'
 
 extern char MechanistMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3446,7 +3446,7 @@ void atexit_nsHUDMarkerData_QCSMechanistMarker_MechanistMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9170
 namespace ns_atexit_nsHUDMarkerData_QCSMetroMarker_MetroMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSMetroMarker::MetroMarkerStr'
 
 extern char MetroMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3456,7 +3456,7 @@ void atexit_nsHUDMarkerData_QCSMetroMarker_MetroMarkerStr() { BSFixedStringCS_dt
 
 // @f4 0x142bc9180
 namespace ns_atexit_nsHUDMarkerData_QCSMilitaryBaseMarker_MilitaryBaseMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSMilitaryBaseMarker::MilitaryBaseMarkerStr'
 
 extern char MilitaryBaseMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3466,7 +3466,7 @@ void atexit_nsHUDMarkerData_QCSMilitaryBaseMarker_MilitaryBaseMarkerStr() { BSFi
 
 // @f4 0x142bc9190
 namespace ns_atexit_nsHUDMarkerData_QCSMinutemenMarker_MinutemenMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSMinutemenMarker::MinutemenMarkerStr'
 
 extern char MinutemenMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3476,7 +3476,7 @@ void atexit_nsHUDMarkerData_QCSMinutemenMarker_MinutemenMarkerStr() { BSFixedStr
 
 // @f4 0x142bc91a0
 namespace ns_atexit_nsHUDMarkerData_QCSMonorailMarker_MonorailMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSMonorailMarker::MonorailMarkerStr'
 
 extern char MonorailMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3486,7 +3486,7 @@ void atexit_nsHUDMarkerData_QCSMonorailMarker_MonorailMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc91b0
 namespace ns_atexit_nsHUDMarkerData_QCSMonumentMarker_MonumentMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSMonumentMarker::MonumentMarkerStr'
 
 extern char MonumentMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3496,7 +3496,7 @@ void atexit_nsHUDMarkerData_QCSMonumentMarker_MonumentMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc91c0
 namespace ns_atexit_nsHUDMarkerData_QCSObservatoryMarker_ObservatoryMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSObservatoryMarker::ObservatoryMarkerStr'
 
 extern char ObservatoryMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3506,7 +3506,7 @@ void atexit_nsHUDMarkerData_QCSObservatoryMarker_ObservatoryMarkerStr() { BSFixe
 
 // @f4 0x142bc91d0
 namespace ns_atexit_nsHUDMarkerData_QCSOfficeMarker_OfficeMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSOfficeMarker::OfficeMarkerStr'
 
 extern char OfficeMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3516,7 +3516,7 @@ void atexit_nsHUDMarkerData_QCSOfficeMarker_OfficeMarkerStr() { BSFixedStringCS_
 
 // @f4 0x142bc91e0
 namespace ns_atexit_nsHUDMarkerData_QCSOperatorsMarker_OperatorsMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSOperatorsMarker::OperatorsMarkerStr'
 
 extern char OperatorsMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3526,7 +3526,7 @@ void atexit_nsHUDMarkerData_QCSOperatorsMarker_OperatorsMarkerStr() { BSFixedStr
 
 // @f4 0x142bc91f0
 namespace ns_atexit_nsHUDMarkerData_QCSPOIMarker_POIMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPOIMarker::POIMarkerStr'
 
 extern char POIMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3536,7 +3536,7 @@ void atexit_nsHUDMarkerData_QCSPOIMarker_POIMarkerStr() { BSFixedStringCS_dtor(&
 
 // @f4 0x142bc9200
 namespace ns_atexit_nsHUDMarkerData_QCSPackMarker_PackMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPackMarker::PackMarkerStr'
 
 extern char PackMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3546,7 +3546,7 @@ void atexit_nsHUDMarkerData_QCSPackMarker_PackMarkerStr() { BSFixedStringCS_dtor
 
 // @f4 0x142bc9210
 namespace ns_atexit_nsHUDMarkerData_QCSPierMarker_PierMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPierMarker::PierMarkerStr'
 
 extern char PierMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3556,7 +3556,7 @@ void atexit_nsHUDMarkerData_QCSPierMarker_PierMarkerStr() { BSFixedStringCS_dtor
 
 // @f4 0x142bc9220
 namespace ns_atexit_nsHUDMarkerData_QCSPlayerLocMarker_PlayerLocMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPlayerLocMarker::PlayerLocMarkerStr'
 
 extern char PlayerLocMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3566,7 +3566,7 @@ void atexit_nsHUDMarkerData_QCSPlayerLocMarker_PlayerLocMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9230
 namespace ns_atexit_nsHUDMarkerData_QCSPlayerSetMarker_PlayerSetMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPlayerSetMarker::PlayerSetMarkerStr'
 
 extern char PlayerSetMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3576,7 +3576,7 @@ void atexit_nsHUDMarkerData_QCSPlayerSetMarker_PlayerSetMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9240
 namespace ns_atexit_nsHUDMarkerData_QCSPlayerSet_PlayerSetStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPlayerSet::PlayerSetStr'
 
 extern char PlayerSetStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3586,7 +3586,7 @@ void atexit_nsHUDMarkerData_QCSPlayerSet_PlayerSetStr() { BSFixedStringCS_dtor(&
 
 // @f4 0x142bc9250
 namespace ns_atexit_nsHUDMarkerData_QCSPoliceStationMarker_PoliceStationMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPoliceStationMarker::PoliceStationMarkerStr'
 
 extern char PoliceStationMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3596,7 +3596,7 @@ void atexit_nsHUDMarkerData_QCSPoliceStationMarker_PoliceStationMarkerStr() { BS
 
 // @f4 0x142bc9260
 namespace ns_atexit_nsHUDMarkerData_QCSPondLakeMarker_PondLakeMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPondLakeMarker::PondLakeMarkerStr'
 
 extern char PondLakeMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3606,7 +3606,7 @@ void atexit_nsHUDMarkerData_QCSPondLakeMarker_PondLakeMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc9270
 namespace ns_atexit_nsHUDMarkerData_QCSPotentialVassalSettlementMarker_PotentialVassalSettlementMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPotentialVassalSettlementMarker::PotentialVassalSettlementMarkerStr'
 
 extern char PotentialVassalSettlementMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3616,7 +3616,7 @@ void atexit_nsHUDMarkerData_QCSPotentialVassalSettlementMarker_PotentialVassalSe
 
 // @f4 0x142bc9280
 namespace ns_atexit_nsHUDMarkerData_QCSPowerArmorLocMarker_PowerArmorLocMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPowerArmorLocMarker::PowerArmorLocMarkerStr'
 
 extern char PowerArmorLocMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3625,7 +3625,7 @@ void atexit_nsHUDMarkerData_QCSPowerArmorLocMarker_PowerArmorLocMarkerStr() { BS
 }   // namespace ns_atexit_nsHUDMarkerData_QCSPowerArmorLocMarker_PowerArmorLocMarkerStr
 
 // @f4 0x142bc9290
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSPrydwenMarker::PrydwenMarkerStr'
 
 extern char PrydwenMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3634,7 +3634,7 @@ void atexit_nsHUDMarkerData_QCSPrydwenMarker_PrydwenMarkerStr() { BSFixedStringC
 
 // @f4 0x142bc92a0
 namespace ns_atexit_nsHUDMarkerData_QCSQuarryMarker_QuarryMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSQuarryMarker::QuarryMarkerStr'
 
 extern char QuarryMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3644,7 +3644,7 @@ void atexit_nsHUDMarkerData_QCSQuarryMarker_QuarryMarkerStr() { BSFixedStringCS_
 
 // @f4 0x142bc92b0
 namespace ns_atexit_nsHUDMarkerData_QCSQuestDoor_QuestDoorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSQuestDoor::QuestDoorStr'
 
 extern char QuestDoorStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3654,7 +3654,7 @@ void atexit_nsHUDMarkerData_QCSQuestDoor_QuestDoorStr() { BSFixedStringCS_dtor(&
 
 // @f4 0x142bc92c0
 namespace ns_atexit_nsHUDMarkerData_QCSQuestMarker_QuestMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSQuestMarker::QuestMarkerStr'
 
 extern char QuestMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3664,7 +3664,7 @@ void atexit_nsHUDMarkerData_QCSQuestMarker_QuestMarkerStr() { BSFixedStringCS_dt
 
 // @f4 0x142bc92d0
 namespace ns_atexit_nsHUDMarkerData_QCSQuest_QuestStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSQuest::QuestStr'
 
 extern char QuestStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3674,7 +3674,7 @@ void atexit_nsHUDMarkerData_QCSQuest_QuestStr() { BSFixedStringCS_dtor(&QuestStr
 
 // @f4 0x142bc92e0
 namespace ns_atexit_nsHUDMarkerData_QCSRadioTowerMarker_RadioTowerMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSRadioTowerMarker::RadioTowerMarkerStr'
 
 extern char RadioTowerMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3684,7 +3684,7 @@ void atexit_nsHUDMarkerData_QCSRadioTowerMarker_RadioTowerMarkerStr() { BSFixedS
 
 // @f4 0x142bc92f0
 namespace ns_atexit_nsHUDMarkerData_QCSRadioactiveAreaMarker_RadioactiveAreaMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSRadioactiveAreaMarker::RadioactiveAreaMarkerStr'
 
 extern char RadioactiveAreaMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3694,7 +3694,7 @@ void atexit_nsHUDMarkerData_QCSRadioactiveAreaMarker_RadioactiveAreaMarkerStr() 
 
 // @f4 0x142bc9300
 namespace ns_atexit_nsHUDMarkerData_QCSRaiderSettlementMarker_RaiderSettlementMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSRaiderSettlementMarker::RaiderSettlementMarkerStr'
 
 extern char RaiderSettlementMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3704,7 +3704,7 @@ void atexit_nsHUDMarkerData_QCSRaiderSettlementMarker_RaiderSettlementMarkerStr(
 
 // @f4 0x142bc9310
 namespace ns_atexit_nsHUDMarkerData_QCSRailroadFactionMarker_RailroadFactionMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSRailroadFactionMarker::RailroadFactionMarkerStr'
 
 extern char RailroadFactionMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3714,7 +3714,7 @@ void atexit_nsHUDMarkerData_QCSRailroadFactionMarker_RailroadFactionMarkerStr() 
 
 // @f4 0x142bc9320
 namespace ns_atexit_nsHUDMarkerData_QCSRailroadMarker_RailroadMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSRailroadMarker::RailroadMarkerStr'
 
 extern char RailroadMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3724,7 +3724,7 @@ void atexit_nsHUDMarkerData_QCSRailroadMarker_RailroadMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc9330
 namespace ns_atexit_nsHUDMarkerData_QCSRecon_ReconStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSRecon::ReconStr'
 
 extern char ReconStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3734,7 +3734,7 @@ void atexit_nsHUDMarkerData_QCSRecon_ReconStr() { BSFixedStringCS_dtor(&ReconStr
 
 // @f4 0x142bc9340
 namespace ns_atexit_nsHUDMarkerData_QCSRidesMarker_RidesMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSRidesMarker::RidesMarkerStr'
 
 extern char RidesMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3744,7 +3744,7 @@ void atexit_nsHUDMarkerData_QCSRidesMarker_RidesMarkerStr() { BSFixedStringCS_dt
 
 // @f4 0x142bc9350
 namespace ns_atexit_nsHUDMarkerData_QCSSafariMarker_SafariMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSafariMarker::SafariMarkerStr'
 
 extern char SafariMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3754,7 +3754,7 @@ void atexit_nsHUDMarkerData_QCSSafariMarker_SafariMarkerStr() { BSFixedStringCS_
 
 // @f4 0x142bc9360
 namespace ns_atexit_nsHUDMarkerData_QCSSalemMarker_SalemMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSalemMarker::SalemMarkerStr'
 
 extern char SalemMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3764,7 +3764,7 @@ void atexit_nsHUDMarkerData_QCSSalemMarker_SalemMarkerStr() { BSFixedStringCS_dt
 
 // @f4 0x142bc9370
 namespace ns_atexit_nsHUDMarkerData_QCSSancHillsMarker_SancHillsMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSancHillsMarker::SancHillsMarkerStr'
 
 extern char SancHillsMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3774,7 +3774,7 @@ void atexit_nsHUDMarkerData_QCSSancHillsMarker_SancHillsMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9380
 namespace ns_atexit_nsHUDMarkerData_QCSSatelliteMarker_SatelliteMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSatelliteMarker::SatelliteMarkerStr'
 
 extern char SatelliteMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3784,7 +3784,7 @@ void atexit_nsHUDMarkerData_QCSSatelliteMarker_SatelliteMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9390
 namespace ns_atexit_nsHUDMarkerData_QCSSchoolMarker_SchoolMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSchoolMarker::SchoolMarkerStr'
 
 extern char SchoolMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3794,7 +3794,7 @@ void atexit_nsHUDMarkerData_QCSSchoolMarker_SchoolMarkerStr() { BSFixedStringCS_
 
 // @f4 0x142bc93a0
 namespace ns_atexit_nsHUDMarkerData_QCSSentinelMarker_SentinelMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSentinelMarker::SentinelMarkerStr'
 
 extern char SentinelMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3804,7 +3804,7 @@ void atexit_nsHUDMarkerData_QCSSentinelMarker_SentinelMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc93b0
 namespace ns_atexit_nsHUDMarkerData_QCSSettlementMarker_SettlementMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSettlementMarker::SettlementMarkerStr'
 
 extern char SettlementMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3814,7 +3814,7 @@ void atexit_nsHUDMarkerData_QCSSettlementMarker_SettlementMarkerStr() { BSFixedS
 
 // @f4 0x142bc93c0
 namespace ns_atexit_nsHUDMarkerData_QCSSewerMarker_SewerMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSewerMarker::SewerMarkerStr'
 
 extern char SewerMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3824,7 +3824,7 @@ void atexit_nsHUDMarkerData_QCSSewerMarker_SewerMarkerStr() { BSFixedStringCS_dt
 
 // @f4 0x142bc93d0
 namespace ns_atexit_nsHUDMarkerData_QCSShipwreckMarker_ShipwreckMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSShipwreckMarker::ShipwreckMarkerStr'
 
 extern char ShipwreckMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3834,7 +3834,7 @@ void atexit_nsHUDMarkerData_QCSShipwreckMarker_ShipwreckMarkerStr() { BSFixedStr
 
 // @f4 0x142bc93e0
 namespace ns_atexit_nsHUDMarkerData_QCSSkyscraperMarker_SkyscraperMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSkyscraperMarker::SkyscraperMarkerStr'
 
 extern char SkyscraperMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3844,7 +3844,7 @@ void atexit_nsHUDMarkerData_QCSSkyscraperMarker_SkyscraperMarkerStr() { BSFixedS
 
 // @f4 0x142bc93f0
 namespace ns_atexit_nsHUDMarkerData_QCSSubmarineMarker_SubmarineMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSubmarineMarker::SubmarineMarkerStr'
 
 extern char SubmarineMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3854,7 +3854,7 @@ void atexit_nsHUDMarkerData_QCSSubmarineMarker_SubmarineMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9400
 namespace ns_atexit_nsHUDMarkerData_QCSSwanPondMarker_SwanPondMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSwanPondMarker::SwanPondMarkerStr'
 
 extern char SwanPondMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3864,7 +3864,7 @@ void atexit_nsHUDMarkerData_QCSSwanPondMarker_SwanPondMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc9410
 namespace ns_atexit_nsHUDMarkerData_QCSSynthHeadMarker_SynthHeadMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSSynthHeadMarker::SynthHeadMarkerStr'
 
 extern char SynthHeadMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3874,7 +3874,7 @@ void atexit_nsHUDMarkerData_QCSSynthHeadMarker_SynthHeadMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9420
 namespace ns_atexit_nsHUDMarkerData_QCSTargeted_TargetedStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSTargeted::TargetedStr'
 
 extern char TargetedStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3884,7 +3884,7 @@ void atexit_nsHUDMarkerData_QCSTargeted_TargetedStr() { BSFixedStringCS_dtor(&Ta
 
 // @f4 0x142bc9430
 namespace ns_atexit_nsHUDMarkerData_QCSTeammateMarker_TeammateMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSTeammateMarker::TeammateMarkerStr'
 
 extern char TeammateMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3894,7 +3894,7 @@ void atexit_nsHUDMarkerData_QCSTeammateMarker_TeammateMarkerStr() { BSFixedStrin
 
 // @f4 0x142bc9440
 namespace ns_atexit_nsHUDMarkerData_QCSTownMarker_TownMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSTownMarker::TownMarkerStr'
 
 extern char TownMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3904,7 +3904,7 @@ void atexit_nsHUDMarkerData_QCSTownMarker_TownMarkerStr() { BSFixedStringCS_dtor
 
 // @f4 0x142bc9450
 namespace ns_atexit_nsHUDMarkerData_QCSTownRuinsMarker_TownRuinsMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSTownRuinsMarker::TownRuinsMarkerStr'
 
 extern char TownRuinsMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3914,7 +3914,7 @@ void atexit_nsHUDMarkerData_QCSTownRuinsMarker_TownRuinsMarkerStr() { BSFixedStr
 
 // @f4 0x142bc9460
 namespace ns_atexit_nsHUDMarkerData_QCSUSSConstitutionMarker_USSConstitutionMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSUSSConstitutionMarker::USSConstitutionMarkerStr'
 
 extern char USSConstitutionMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3924,7 +3924,7 @@ void atexit_nsHUDMarkerData_QCSUSSConstitutionMarker_USSConstitutionMarkerStr() 
 
 // @f4 0x142bc9470
 namespace ns_atexit_nsHUDMarkerData_QCSUndiscovered_UndiscoveredStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSUndiscovered::UndiscoveredStr'
 
 extern char UndiscoveredStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3934,7 +3934,7 @@ void atexit_nsHUDMarkerData_QCSUndiscovered_UndiscoveredStr() { BSFixedStringCS_
 
 // @f4 0x142bc9480
 namespace ns_atexit_nsHUDMarkerData_QCSUrbanRuinsMarker_UrbanRuinsMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSUrbanRuinsMarker::UrbanRuinsMarkerStr'
 
 extern char UrbanRuinsMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3944,7 +3944,7 @@ void atexit_nsHUDMarkerData_QCSUrbanRuinsMarker_UrbanRuinsMarkerStr() { BSFixedS
 
 // @f4 0x142bc9490
 namespace ns_atexit_nsHUDMarkerData_QCSVassalSettlementMarker_VassalSettlementMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSVassalSettlementMarker::VassalSettlementMarkerStr'
 
 extern char VassalSettlementMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3954,7 +3954,7 @@ void atexit_nsHUDMarkerData_QCSVassalSettlementMarker_VassalSettlementMarkerStr(
 
 // @f4 0x142bc94a0
 namespace ns_atexit_nsHUDMarkerData_QCSVaultMarker_VaultMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSVaultMarker::VaultMarkerStr'
 
 extern char VaultMarkerStr;
 void BSFixedStringCS_dtor(void *object);
@@ -3964,7 +3964,7 @@ void atexit_nsHUDMarkerData_QCSVaultMarker_VaultMarkerStr() { BSFixedStringCS_dt
 
 // @f4 0x142bc94b0
 namespace ns_atexit_nsHUDMarkerData_QCSWildWestMarker_WildWestMarkerStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsHUDMarkerData::QCSWildWestMarker::WildWestMarkerStr'
 
 extern char WildWestMarkerStr;
 void BSFixedStringCS_dtor(void *object);

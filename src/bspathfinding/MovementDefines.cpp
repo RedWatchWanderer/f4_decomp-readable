@@ -58,14 +58,14 @@ struct TypeData {
 };
 
 struct Vtbl {
-    void (*unk00)(void* self, void* arg);
+    void (*DoWrite)(void* self, void* arg);
     void (*unk08)(void* self, float value);
 };
 
 extern "C" void Movement_TypeData_Write(TypeData* self, Vtbl** arStream)
 {
     Vtbl* v = *arStream;
-    v->unk00(arStream, self);
+    v->DoWrite(arStream, self);
     float* p = self->DefaultData;
     for (int i = 0; i < 7; ++i) {
         for (int j = 0; j < 4; ++j) {
@@ -123,7 +123,7 @@ struct IdleThresholds {
 
 struct IdleThresholds_Write_VTable {
     void* unk00;
-    void (*unk08)(void* self, float value);
+    void (*DoWrite)(void* self, float value);
 };
 
 struct IdleThresholds_Write_Target {
@@ -133,11 +133,11 @@ struct IdleThresholds_Write_Target {
 extern "C" void IdleThresholds_Write(IdleThresholds* self, IdleThresholds_Write_Target* arStream)
 {
     IdleThresholds_Write_VTable* vtable = arStream->vtable;
-    vtable->unk08(arStream, self->fDirectionThreshold);
+    vtable->DoWrite(arStream, self->fDirectionThreshold);
     vtable = arStream->vtable;
-    vtable->unk08(arStream, self->fSpeedThreshold);
+    vtable->DoWrite(arStream, self->fSpeedThreshold);
     vtable = arStream->vtable;
-    vtable->unk08(arStream, self->fRotationSpeedThreshold);
+    vtable->DoWrite(arStream, self->fRotationSpeedThreshold);
 }
 
 // @f4 0x14255adb0  bspathfinding/MovementDefines.cpp:141

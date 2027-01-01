@@ -653,7 +653,7 @@ void NiColorInterpolator::NiColorInterpolator_GuaranteeTimeRange(float fStartTim
 }   // namespace ns_NiColorInterpolator_GuaranteeTimeRange
 
 // @f4 0x141c1f5f0  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:242
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiColorInterpolator::Create
 void NiColorInterpolator_CreateObject();
 
 void CreateNS_NiColorInterpolator_Create(void)
@@ -695,7 +695,7 @@ void NiColorInterpolator_dtor(NiColorInterpolator* self)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -716,7 +716,7 @@ RefCell42a* NiPointer_NiColorData_operator_assign_NiColorInterpolator(RefCell42a
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

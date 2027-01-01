@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESQuest in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -12,14 +13,10 @@
 #include "shared/IOTask.h"
 #include "types/BGSStoryEvent.h"
 #include "types/ScrapHeap.h"
+#include "BSFixedString.h"
 
 // @f4 0x1405d4500  shared/tesforms/character/TESQuest.cpp:249
 namespace ns_TESQuest_dtor {
-class BSFixedString {
-public:
-  const char *text;
-  ~BSFixedString();
-};
 class BSFixedStringCS {
 public:
   const char *text;

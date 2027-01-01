@@ -1,4 +1,5 @@
 // Functions of game/interface/FlatScreenModel in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <math.h>
@@ -8,16 +9,10 @@
 #include "BSTEventSink.h"
 #include "NiPointer.h"
 #include "types/NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x140a01d00  game/interface/FlatScreenModel.cpp:38
 namespace ns_FlatScreenModel_ctor {
-// The engine's shared string.  src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BSFixedString(const BSFixedString& arOther);
-    const char* pData;
-};
 // The interface's shared names.  src: PC_PDB_2019 (namespace name)
 namespace InterfaceStrings {
     // src: PC_PDB_2019 (bound name)

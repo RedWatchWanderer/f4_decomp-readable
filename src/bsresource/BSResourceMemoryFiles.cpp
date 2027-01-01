@@ -654,45 +654,45 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSResource_ID_BSResourc
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSResource_ID_BSResourceMemoryFiles
 
 // @f4 0x141b8db30  bscore/BSTScatterTable.h:1679
-void BSTScatterTableBase_ctor_BSResource(void* apThis);
+void BSTScatterTableBase_ctor_BSResource(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_ctor_BSResource(void* apThis)
+void* BSTDefaultScatterTable_ctor_BSResource(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSResource(apThis);
+	BSTScatterTableBase_ctor_BSResource(apThis, auiSize);
 	return apThis;
 }
 
 // @f4 0x141b8db50  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_ctor_BSResource {
-void BSTScatterTableBase_ctor_BSResource(void*);
+void BSTScatterTableBase_ctor_BSResource(void*, unsigned int);
 
-void* BSTHashMap_ctor_BSResource(void* apArg1)
+void* BSTHashMap_ctor_BSResource(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSResource(ptr);
+    BSTScatterTableBase_ctor_BSResource(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMap_ctor_BSResource
 
 // @f4 0x141b8db70  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSResource {
-void BSTScatterTableBase_ctor_BSResource(void*);
+void BSTScatterTableBase_ctor_BSResource(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSResource(void* apArg1)
+void* BSTHashMapBase_ctor_BSResource(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSResource(ptr);
+    BSTScatterTableBase_ctor_BSResource(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSResource
 
 // @f4 0x141b8db90  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_BSResource {
-void BSTScatterTableBase_ctor_BSResource(void* apThis);
+void BSTScatterTableBase_ctor_BSResource(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_BSResource(void* apThis)
+void* BSTScatterTable_ctor_BSResource(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSResource(apThis);
+	BSTScatterTableBase_ctor_BSResource(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_BSResource

@@ -366,13 +366,13 @@ public:
     };
     // src: Havok (class name)
     struct Node {
-        NodeId m_parent;       // src: reasoned name
+        NodeId m_parent;       // src: PDB 1.10.155 (name)
         NodeId m_left;         // src: Havok
         NodeId m_right;        // src: Havok
         uint32_t m_nextFreeNodeId;
         uint32_t m_planeId;
         uint32_t m_data;
-        uint32_t m_typeAndFlags;  // src: reasoned name
+        uint32_t m_typeAndFlags;  // src: PDB 1.10.155 (name)
     };
 
     // src: Havok (class name)
@@ -385,8 +385,8 @@ public:
         virtual ~NodeStorage();
 
         uint64_t unk08;
-        hkArray<Node> m_storage;  // src: reasoned name
-        NodeId m_firstFreeNodeId;       // src: reasoned name
+        hkArray<Node> m_storage;  // src: PDB 1.10.155 (name)
+        NodeId m_firstFreeNodeId;       // src: PDB 1.10.155 (name)
     };
 
     void optimizeStorage();
@@ -613,13 +613,13 @@ class hkcdPlanarSolid : public hkReferencedObject {
 public:
     // src: PC_PDB_2019 (class name)
     struct Node {
-        hkUint32 m_parent;   // src: reasoned name
-        hkUint32 m_left;     // src: reasoned name
-        hkUint32 m_right;    // src: reasoned name
+        hkUint32 m_parent;   // src: PDB 1.10.155 (name)
+        hkUint32 m_left;     // src: PDB 1.10.155 (name)
+        hkUint32 m_right;    // src: PDB 1.10.155 (name)
         hkUint32 unk0C;
-        hkcdPlanarGeometryPrimitives::PlaneId m_planeId;  // src: reasoned name
-        hkUint32 m_typeAndFlags;  // src: reasoned name
-        hkUint32 m_data;          // src: reasoned name
+        hkcdPlanarGeometryPrimitives::PlaneId m_planeId;  // src: PDB 1.10.155 (name)
+        hkUint32 m_typeAndFlags;  // src: PDB 1.10.155 (name)
+        hkUint32 m_data;          // src: PDB 1.10.155 (name)
     };
 
     // src: PC_PDB_2019 (class name)
@@ -629,8 +629,8 @@ public:
 
     void dbgPrint() const;
 
-    hkcdPlanarEntityDebugger* m_planes;          // src: reasoned name
-    NodeStorage* m_nodes;    // src: reasoned name
+    hkcdPlanarEntityDebugger* m_planes;          // src: PDB 1.10.155 (name)
+    NodeStorage* m_nodes;    // src: PDB 1.10.155 (name)
 };
 
 // src: PC_PDB_2019 0x141f2f700

@@ -721,7 +721,7 @@ void init_autoRegisterPathingRequestHide()
 
 // @f4 0x142bbe590
 namespace ns_atexit_autoRegisterPathingRequestHide {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestHide'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestHide;

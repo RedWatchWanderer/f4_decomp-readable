@@ -1,4 +1,9 @@
 // Functions of shared/formulas/AiFormulas in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "Setting.h"
 #include <math.h>
@@ -27,6 +32,7 @@
 #include "types/AiFormulas.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 // @f4 0x14065c0c0  shared/formulas/AiFormulas.cpp:1039
 namespace ns_AiFormulas_GetDetectionDistance {
@@ -691,7 +697,7 @@ float AiFormulas_AVDeriveRegenRate(void* secondary, void* arg)
 }
 
 // @f4 0x14065d7e0  shared/formulas/AiFormulas.cpp:1411
-// Same code as 0x14007b910 (matched). Original name unknown.
+// Same code as 0x14007b910 (matched). Original: AiFormulas::AVDeriveVoiceRate
 
 extern float fVoiceRateBase_uValue_str;
 
@@ -701,7 +707,7 @@ float AiFormulas_AVDeriveVoiceRate(const ActorValueOwner* apActor, const ActorVa
 }
 
 // @f4 0x14065d7f0  shared/formulas/AiFormulas.cpp:1668
-// Same code as 0x14007b910 (matched). Original name unknown.
+// Same code as 0x14007b910 (matched). Original: AiFormulas::AVDeriveBowSpeedBonus
 
 extern float fDefaultBowSpeedBonus_uValue_str;
 
@@ -1385,48 +1391,22 @@ void BSTArray_FollowerDist_BSScrapArrayAllocator::QuickSort_FollowerDist_BSScrap
 
 // @f4 0x14065e900  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_FollowerDist_ctor {
-void BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_FollowerDist_ctor(void* apThis)
+void* BSScrapArray_FollowerDist_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_FollowerDist_ctor
 
 // @f4 0x14065e920  bscore/BSTArray.inl:72
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_ctor {
-class BSScrapArrayAllocator {
+struct FollowerDist {
+    uint64_t f[3];   // size 0x18
 };
-
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor&, uint32_t, uint32_t);
-
-class BSTArray_FollowerDist_BSScrapArrayAllocator : public BSScrapArrayAllocator {
-public:
-    uint64_t pScrapHeap;
-    uint64_t pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unk14;
-    BSTArrayBase base;
-
-    BSTArray_FollowerDist_BSScrapArrayAllocator* BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(uint32_t a2, uint32_t a3);
-};
-
-BSTArray_FollowerDist_BSScrapArrayAllocator* BSTArray_FollowerDist_BSScrapArrayAllocator::BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&base);
-    uint32_t cap = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    base.size = 0;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    bool ok = BSTArrayBase_InitialReserve(&base, functor, cap, 0x18);
-    if (ok && aiInitialSize != 0) { base.size = aiInitialSize; }
-    return this;
-}
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_ctor
+template BSTArray<ns_BSTArray_FollowerDist_BSScrapArrayAllocator_ctor::FollowerDist, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x14065e9d0
 namespace ns_BSScrapArray_FollowerDist_dtor {
@@ -1454,118 +1434,35 @@ void FollowerDistArrayScrap::BSScrapArray_FollowerDist_dtor()
 
 // @f4 0x14065ea00  bscore/BSTArray.inl:155
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_dtor {
-struct BSTArray_FollowerDist_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_FollowerDist_BSScrapArrayAllocator_dtor();
+struct FollowerDist {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_FollowerDist_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_FollowerDist_BSScrapArrayAllocator::BSTArray_FollowerDist_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_dtor
+template BSTArray<ns_BSTArray_FollowerDist_BSScrapArrayAllocator_dtor::FollowerDist, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x14065ead0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct FollowerDist {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_FollowerDist_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_FollowerDist_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_FollowerDist_BSScrapArrayAllocator_Clear::FollowerDist, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14065eb30  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_InitialReserve {
-class ScrapArray : public BSScrapArrayAllocator
-{
-public:
-    void BSTArray_FollowerDist_BSScrapArrayAllocator_InitialReserve(uint32_t count);
-
-    BSTArrayBase base;      // 0x18
+struct FollowerDist {
+    uint64_t f[3];   // size 0x18
 };
-
-// BSTArrayBase member (not declared in BSTArray.h yet): sizes the block for count items.
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// Reserves room for count 24-byte items.
-void ScrapArray::BSTArray_FollowerDist_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 0x18);
-}
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_FollowerDist_BSScrapArrayAllocator_InitialReserve::FollowerDist, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14065eb70  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup {
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vftable, addressed directly
-// (the checker compares resolved addresses).
-extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-
-// Stand-ins (Q5 flagged until include/ has the classes).
-struct Base {
-    uint32_t iSize;          // +0x00
+struct FollowerDist {
+    uint64_t f[3];   // size 0x18
 };
-
-class Cls {
-public:
-    void* pScrapHeap;            // +0x00
-    void* pBuffer;            // +0x08
-    void* unk10;            // +0x10
-    Base f18;      // +0x18
-
-    void BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup(uint32_t a2, uint32_t a3);
-};
-
-struct FunctorF {
-    void* vtbl;
-    void* owner;
-};
-
-extern bool BSTArrayBase_InitialReserve(Base*, FunctorF*, uint32_t, uint32_t);
-
-void Cls::BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup(uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    FunctorF functor;
-    functor.owner = this;
-    f18.iSize = 0;
-    functor.vtbl = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t m = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    bool bres = BSTArrayBase_InitialReserve(&f18, &functor, m, 0x18);
-    if (bres && aiInitialSize != 0) {
-        f18.iSize = aiInitialSize;
-    }
-}
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup
+template bool BSTArray<ns_BSTArray_FollowerDist_BSScrapArrayAllocator_InitialSetup::FollowerDist, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x14065ebd0  shared/ai/ActorValue.h:194
 namespace ns_ActorValue_QAGILITY {
@@ -1588,7 +1485,7 @@ void* ActorValue_QAGILITY(LookupSource* source)
 // @f4 0x14065ec00  shared/ai/ActorValue.h:215
 namespace ns_ActorValue_QENDURANCE {
 // ActorValue_QENDURANCE: the pointer at +0xC0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -1628,7 +1525,7 @@ void* ActorValue_QENDURANCE()
 // @f4 0x14065ec20  shared/ai/ActorValue.h:251
 namespace ns_ActorValue_QFATIGUE {
 // ActorValue_QFATIGUE: the pointer at +0x1E0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -1704,7 +1601,7 @@ void* ActorValue_QFATIGUE()
 // @f4 0x14065ec40  shared/ai/ActorValue.h:249
 namespace ns_ActorValue_QRADS {
 // ActorValue_QRADS: the pointer at +0x1D0 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -1778,7 +1675,7 @@ void* ActorValue_QRADS()
 // @f4 0x14065ec60  shared/ai/ActorValue.h:265
 namespace ns_ActorValue_QSTRENGTH {
 // ActorValue_QSTRENGTH: the pointer at +0x248 of the object BSTSingletonImplicit_ActorValue_QInstance returns.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct ActorValue {
     uint64_t pABSORB_CHANCE;  // 00
     uint64_t pACTION_POINTS;  // 08
@@ -1866,43 +1763,11 @@ void* ActorValue_QSTRENGTH()
 
 // @f4 0x14065ec80  bscore/BSTArray.inl:380
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_SetSize {
-struct FollowerDist;  // FollowerDist
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<FollowerDist, BSScrapArrayAllocator>
-struct FollowerDistArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct FollowerDist {
+    uint64_t f[3];   // size 0x18
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool FollowerDistArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 24  /* sizeof(FollowerDist) */);
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 24  /* sizeof(FollowerDist) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_SetSize
+template bool BSTArray<ns_BSTArray_FollowerDist_BSScrapArrayAllocator_SetSize::FollowerDist, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x14065ed10  bscore/BSTArray.inl:1300
 namespace ns_BSTArray_FollowerDist_BSScrapArrayAllocator_Swap {
@@ -2166,7 +2031,7 @@ void init_bhkConvert_vHk2BSScaleSC_AiFormulas()
 // @f4 0x142b71a90
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2181,7 +2046,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b71b50
 namespace ns_atexit_CommandModeActivatePackageDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CommandModeActivatePackageDO_SC'
 
 extern char CommandModeActivatePackageDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -2191,7 +2056,7 @@ void atexit_CommandModeActivatePackageDO_SC() { BGSDefaultObject_dtor(&CommandMo
 
 // @f4 0x142b71b60
 namespace ns_atexit_CommandModeTravelPackageDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CommandModeTravelPackageDO_SC'
 
 extern char CommandModeTravelPackageDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -2201,7 +2066,7 @@ void atexit_CommandModeTravelPackageDO_SC() { BGSDefaultObject_dtor(&CommandMode
 
 // @f4 0x142b71b70
 namespace ns_atexit_LeaveWorkstationPackageDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LeaveWorkstationPackageDO_SC'
 
 extern char LeaveWorkstationPackageDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -2211,7 +2076,7 @@ void atexit_LeaveWorkstationPackageDO_SC() { BGSDefaultObject_dtor(&LeaveWorksta
 
 // @f4 0x142b71b80
 namespace ns_atexit_LinkedRefBroadcastSpeaker_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LinkedRefBroadcastSpeaker_DO'
 
 extern char LinkedRefBroadcastSpeaker_DO;
 void BGSDefaultObject_dtor(void *object);

@@ -127,7 +127,7 @@ void FILEFile::Scaleform_FILEFile_dtor()
 
 // @f4 0x14241c170
 namespace ns_Scaleform_FILEFile_scalar_deleting_dtor {
-// The reference count block an intrusive pointer points at.  src: reasoned name
+// The reference count block an intrusive pointer points at.  Original: Scaleform::FILEFile::scalar deleting destructor. src: reasoned name
 struct RefCount {
     uint8_t m_pad00[8];
     long m_count;  // +0x08
@@ -239,6 +239,7 @@ int64_t FILEFile::Scaleform_FILEFile_BytesAvailable()
 }   // namespace ns_Scaleform_FILEFile_BytesAvailable
 
 // @f4 0x14241c290  Scaleform/kernel/SF_FileFILE.cpp:490
+// src: PDB 1.10.155 name Scaleform::FILEFile::ChangeSize.
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18, field20;
@@ -247,7 +248,7 @@ struct Record
 };
 
 // src: reasoned - assigns state 0x1003 and returns false.
-bool SetRecordState1003(Record* record)
+bool Scaleform_FILEFile_ChangeSize(Record* record)
 {
     record->state = 0x1003;
     return false;
@@ -537,12 +538,12 @@ public:
     virtual void ReservedSlot11() = 0;
     virtual void ReservedSlot12() = 0;
     virtual void ReservedSlot13() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t Seek() = 0;
 };
 
 int64_t Scaleform_FILEFile_LSeek(uint64_t self)
 {
-    const uint64_t callResult1 = reinterpret_cast<FILEFile*>(self)->Invoke();
+    const uint64_t callResult1 = reinterpret_cast<FILEFile*>(self)->Seek();
     return static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(callResult1)));
 }
 }   // namespace ns_Scaleform_FILEFile_LSeek
@@ -739,9 +740,9 @@ Seek:
 // The object's vtable, addressed by the two slots the game calls.  src: reasoned name
 struct ObjectVtable {
     void* pad00[5];
-    int64_t (*getFirst)(void* self);                              // +0x28
+    int64_t (*LTell)(void* self);                              // +0x28
     void* pad30[9];
-    int64_t (*getSecond)(void* self, int64_t arg, int64_t flag);  // +0x78
+    int64_t (*LSeek)(void* self, int64_t arg, int64_t flag);  // +0x78
 };
 
 // The object whose two positions are compared.  src: reasoned name
@@ -752,8 +753,8 @@ struct PositionObject {
 // Returns the distance between the two positions, or -1 when either is unknown.
 int Scaleform_FILEFile_SkipBytes(PositionObject* self, int32_t arg)
 {
-    int64_t first = self->vtable->getFirst(self);
-    int64_t second = self->vtable->getSecond(self, arg, 1);
+    int64_t first = self->vtable->LTell(self);
+    int64_t second = self->vtable->LSeek(self, arg, 1);
 
     if (first == -1 || second == -1)
         return -1;

@@ -105,11 +105,11 @@ void NiPSysFieldMaxDistanceCtlr_IsEqual(void)
 
 // @f4 0x141c72580  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:25
 extern const char NiPSysFieldMaxDistanceCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self, const char*);
 
-DispatchObject* NiPSysFieldMaxDistanceCtlr_ctor_char(DispatchObject* self)
+DispatchObject* NiPSysFieldMaxDistanceCtlr_ctor_char(DispatchObject* self, const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(self);
+    NiPSysModifierFloatCtlr_ctor_char(self, pcModifierName);
     self->dispatch = NiPSysFieldMaxDistanceCtlr_vftable;
     return self;
 }

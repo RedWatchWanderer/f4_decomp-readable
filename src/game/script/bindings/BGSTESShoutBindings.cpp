@@ -16,7 +16,7 @@ struct Holder {
 // Reports entry 123 as "Shout".  src: STRING "Shout"
 void GameScript_BindTESShoutTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(123, "Shout");
+    holder->pPtr->RegisterObjectType(123, "Shout");
 }
 
 // @f4 0x142adcdb0  bsscript/bsscriptconstants.h:46
@@ -95,7 +95,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESShoutBindings()
 
 // @f4 0x142bfb000
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESShoutBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESShoutBindings;
 void BSFixedString_dtor(void *object);
@@ -105,7 +105,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESShoutBindings() { BSFixedS
 
 // @f4 0x142bfb010
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESShoutBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESShoutBindings;
 void BSFixedString_dtor(void *object);
@@ -114,7 +114,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESShoutBindings() { BSFixedS
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESShoutBindings
 
 // @f4 0x142bfb020
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESShoutBindings;
 void BSFixedString_dtor(void *object);
@@ -123,7 +123,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESShoutBindings() { BSFixedStri
 
 // @f4 0x142bfb030
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESShoutBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESShoutBindings;
 void BSFixedString_dtor(void *object);
@@ -133,7 +133,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESShoutBindings() { BSFixedStr
 
 // @f4 0x142bfb040
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESShoutBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESShoutBindings;
 void BSFixedString_dtor(void *object);

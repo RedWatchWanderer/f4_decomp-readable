@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptSleepEventHandler in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -427,12 +428,6 @@ bool BGSGameScriptSleepEventHandler_lambda_ea9bd934_operator_call(BSScrapArray_B
 // @f4 0x141354310  game/script/eventhandlers/BGSGameScriptSleepEventHandler.cpp:149
 namespace ns_BGSGameScriptSleepEventHandler_lambda_4edbfa5e_operator_call {
 struct lambda_4edbfa5e { const char* apLinePrefix; };   // the members used here
-
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* a_string);
-};
 
 // Fixed 1 KB text buffer filled by a printf-style formatter.
 struct BSStaticStringT_1024

@@ -1456,7 +1456,7 @@ namespace BSContainer
 }
 
 // src: PC_PDB_2019 (RefrInteraction, held by BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount>)
-// src: reasoned name (the members: the reference count, then the actor handle at 10 that this callback looks up)
+// src: PDB 1.10.155 (name) (the members: the reference count, then the actor handle at 10 that this callback looks up)
 class RefrInteraction
 {
 public:
@@ -2115,7 +2115,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_6b1d99af(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -2347,7 +2347,7 @@ namespace BSContainer
 }
 
 // src: PC_PDB_2019 (RefrInteraction, held by BSTSmartPointer<RefrInteraction,BSTSmartPointerIntrusiveRefCount>)
-// src: reasoned name (the members: the reference count, then the actor handle at 10 that this callback looks up)
+// src: PDB 1.10.155 (name) (the members: the reference count, then the actor handle at 10 that this callback looks up)
 class RefrInteraction
 {
 public:
@@ -2478,7 +2478,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_dbc67aaa(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c72a0 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c72a0 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -2654,7 +2654,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_e152ac11(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c73e0 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c73e0 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -3657,7 +3657,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 // @f4 0x142a73e00  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -3877,7 +3877,7 @@ void init_bhkConvert_vHk2BSScaleSC_PassengerInteraction()
 // @f4 0x142bc6270
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3892,7 +3892,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc62d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PassengerInteraction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PassengerInteraction()
 {
@@ -3901,7 +3901,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PassengerIn
 
 // @f4 0x142bc62e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PassengerInteraction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PassengerInteraction()
 {
@@ -3910,7 +3910,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PassengerInt
 
 // @f4 0x142bc62f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PassengerInteraction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PassengerInteraction()
 {
@@ -3919,7 +3919,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PassengerInteract
 
 // @f4 0x142bc6300
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction()
 {
@@ -3927,7 +3927,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction
 
 // @f4 0x142bc6310
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<enum RefrInteraction::INTERACT_METHOD,IBSTCreator<RefrInteraction>,2,BSTSingle...'
 
 extern char instance_at_8_PassengerInteraction;
 void BSTScatterTableBase_dtor_RefrInteraction(void *object);
@@ -3936,7 +3936,7 @@ void atexit_BSTSingletonImplicit_instance_RefrInteraction() { BSTScatterTableBas
 
 // @f4 0x142bc6320
 namespace ns_atexit_registerPassengerInteraction {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerPassengerInteraction'
 
 extern char IBSTCreator_RefrInteraction_vftable;
 extern void* registerPassengerInteraction;

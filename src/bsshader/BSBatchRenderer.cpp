@@ -1,4 +1,7 @@
 // Functions of bsshader/BSBatchRenderer in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
@@ -21,9 +24,13 @@
 #include "shared/BSShader.h"
 #include "enums/BATCHRENDERER_CREATION_MODE.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTArray.inl"
 
 // @f4 0x14287daf0  bsshader/BSBatchRenderer.cpp:115
 namespace ns_BSBatchRenderer_ctor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 struct HeapManager;
 extern HeapManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -1052,7 +1059,7 @@ struct BSShader
     virtual void RestoreGeometry(BSRenderPass* object);   // +0x40
 };
 
-// One linked node reached through +0x10.  src: reasoned name
+// One linked node reached through +0x10.  src: PDB 1.10.155 (name)
 struct BSShaderProperty
 {
     uint8_t pad000[0x58];
@@ -1069,7 +1076,7 @@ struct Context
     uint32_t field160;  // +0x160
 };
 
-// The object reset here.  src: reasoned name
+// The object reset here.  src: PDB 1.10.155 (name)
 struct BSRenderPass
 {
     uint8_t  pad000[8];
@@ -1405,7 +1412,7 @@ struct ActivePassIndexList {
 
 struct IndexHashTable;
 class IndexedHashEntries;
-bool InsertHashIndexWithGrowth(IndexHashTable* pTable, unsigned int auiIndex, IndexedHashEntries const* pEntries);
+void InsertHashIndexWithGrowth(IndexHashTable* pTable, unsigned int auiIndex, IndexedHashEntries const* pEntries);
 
 class BSBatchRenderer {
 public:
@@ -3290,25 +3297,11 @@ bool BSBatchRenderer_lambda_c45c5823_helper_func_cdecl(void* aHandle)
 
 // @f4 0x142882390  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSBatchRenderer {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
+struct CommandBufferPassesDataEntry {
+    uint64_t f[2];   // size 0x10
 };
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor_BSBatchRenderer(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
 }   // namespace ns_BSTArray_ctor_BSBatchRenderer
+template BSTArray<ns_BSTArray_ctor_BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1428823b0  bscore/BSTArray.inl:43
 extern "C" {
@@ -3326,53 +3319,19 @@ void* BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_ctor(void* array)
 
 // @f4 0x142882540  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSBatchRenderer {
-struct BSBatchRenderer_CommandBufferPassesDataEntry;  // BSBatchRenderer::CommandBufferPassesDataEntry
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>
-struct BSBatchRenderer_CommandBufferPassesDataEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BSBatchRenderer();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct CommandBufferPassesDataEntry {
+    uint64_t f[2];   // size 0x10
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSBatchRenderer_CommandBufferPassesDataEntryArray::BSTArray_dtor_BSBatchRenderer()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_dtor_BSBatchRenderer
+template BSTArray<ns_BSTArray_dtor_BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x142882580  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_dtor {
-struct BSBatchRenderer_PassGroup;  // BSBatchRenderer::PassGroup
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>
-struct BSBatchRenderer_PassGroupArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct PassGroup {
+    uint64_t f[2];   // size 0x10
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSBatchRenderer_PassGroupArray::BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_dtor
+template BSTArray<ns_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_dtor::PassGroup, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x142882770
 namespace ns_BSBatchRenderer_GeometryGroup_vector_deleting_dtor {
@@ -3644,39 +3603,19 @@ uint32_t PassGroupArray::Add()
 
 // @f4 0x142882bd0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CommandBufferPassesDataEntry {
-struct BSBatchRenderer_CommandBufferPassesDataEntry;  // BSBatchRenderer::CommandBufferPassesDataEntry
-
-// BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>
-struct BSBatchRenderer_CommandBufferPassesDataEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct CommandBufferPassesDataEntry {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSBatchRenderer_CommandBufferPassesDataEntryArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSBatchRenderer::CommandBufferPassesDataEntry) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_CommandBufferPassesDataEntry
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CommandBufferPassesDataEntry::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142882c10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PassGroup {
-struct BSBatchRenderer_PassGroup;  // BSBatchRenderer::PassGroup
-
-// BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>
-struct BSBatchRenderer_PassGroupArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct PassGroup {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSBatchRenderer_PassGroupArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSBatchRenderer::PassGroup) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_PassGroup
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_PassGroup::PassGroup, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x142882c60  bscore/BSTSmallIndexScatterTable.h:115
 namespace ns_BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry {
@@ -3900,45 +3839,19 @@ template bool PassGroupScatterTable::BaseInsert(unsigned int, const BSTArray<BSB
 
 // @f4 0x142882f20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSBatchRenderer {
-struct BSBatchRenderer_CommandBufferPassesDataEntry;  // BSBatchRenderer::CommandBufferPassesDataEntry
-
-// BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>
-struct BSBatchRenderer_CommandBufferPassesDataEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct CommandBufferPassesDataEntry {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSBatchRenderer_CommandBufferPassesDataEntryArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_BSBatchRenderer
+template void BSTArray<ns_BSTArray_Clear_BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142882f50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_Clear {
-struct BSBatchRenderer_PassGroup;  // BSBatchRenderer::PassGroup
-
-// BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>
-struct BSBatchRenderer_PassGroupArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct PassGroup {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSBatchRenderer_PassGroupArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_Clear::PassGroup, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142882f80  bscore/BSTSmallIndexScatterTable.h:226
 namespace ns_BSTSmallIndexScatterTable_Clear_BSBatchRenderer {
@@ -4031,7 +3944,7 @@ bool BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(BSTSmallI
 void BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry(BSTSmallIndexScatterTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
+void InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
     if (table->pTableA == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
@@ -4040,12 +3953,12 @@ bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiInd
     } else {
         const bool inserted = BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, auiIndex, arContainer);
         if (inserted) {
-            return inserted;
+            return;
         }
         BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry(table, arContainer);
     }
 
-    return BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, auiIndex, arContainer);
+    BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, auiIndex, arContainer);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Insert_CommandBufferPassesDataEntry
 
@@ -4068,7 +3981,7 @@ bool BSTSmallIndexScatterTable_BaseInsert_PassGroup(BSTSmallIndexScatterTable* t
 void BSTSmallIndexScatterTable_Resize_PassGroup(BSTSmallIndexScatterTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
+void InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
     if (table->pTableA == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
@@ -4077,12 +3990,12 @@ bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiInd
     } else {
         const bool inserted = BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, auiIndex, arContainer);
         if (inserted) {
-            return inserted;
+            return;
         }
         BSTSmallIndexScatterTable_Resize_PassGroup(table, arContainer);
     }
 
-    return BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, auiIndex, arContainer);
+    BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, auiIndex, arContainer);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Insert_PassGroup
 

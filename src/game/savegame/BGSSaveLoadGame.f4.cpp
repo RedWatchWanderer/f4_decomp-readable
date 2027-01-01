@@ -1,4 +1,6 @@
 // Functions of game/savegame/BGSSaveLoadGame in the original source (src: PDB 1.10.155).
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
@@ -34,8 +36,6 @@
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
 #include "shared/BSTArrayIterator.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/TESObjectCELL.h"
 #include "types/BGSSaveLoadQueuedSubBufferMap.h"
 #include "types/BGSPreviewTransform.h"
@@ -48,6 +48,8 @@
 #include "types/ScrapHeap.h"
 #include "types/BGSSaveGameBuffer.h"
 #include "enums/IO_TASK_PRIORITY.h"
+#include "BSPointerHandle.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140cdc280  game/savegame/BGSSaveLoadGame.cpp:869
 namespace ns_BGSSaveLoadGame_InitForms {
@@ -59,7 +61,7 @@ struct FormMethods {
   void (*InitLoadGame)(TESForm *, BGSLoadFormBuffer *);
   void (*FinishLoadGame)(TESForm *, BGSLoadFormBuffer *);
   void *referenceMethods[30];
-  TESObjectREFR *(*AsReference)(TESForm *);
+  TESObjectREFR *(*IsReference)(TESForm *);
 };
 class TESFileArray;
 class TESForm {
@@ -246,7 +248,7 @@ void BGSSaveLoadGame::InitForms(bool abLoadModels) {
           if (!ref->HasFlag(14) && ref->iFormID) {
             bool addChange = true;
             if (ref->HasFlag(5) && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, ref->iFormID)) {
-              TESObjectREFR *reference = ref->methods->AsReference(ref);
+              TESObjectREFR *reference = ref->methods->IsReference(ref);
               addChange = reference && TESObjectREFR_GetRefPersists(reference);
             }
             if (addChange) {
@@ -695,6 +697,7 @@ void BGSSaveLoadGame::UnloadForm(TESForm* apForm, bool abUnloadWhileLoadingSaveG
 
 // @f4 0x140cdd070  game/savegame/BGSSaveLoadGame.cpp:1710
 namespace ns_BGSSaveLoadGame_RemoveChanges {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 
 namespace BSCRC32 {
@@ -1401,6 +1404,8 @@ void BSTArray<SaveForm, BSScrapArrayAllocator>::ConstructItems<unsigned, BGSForm
 // @f4 0x140ce10f0  bscore/BSTScatterTable.h:1520
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
 namespace ns_BSTScatterTableBase_ForEachImpl_GatherChangedFormsFunctor {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class BGSFormChanges {
@@ -1588,81 +1593,7 @@ bool BGSSaveLoadChangesMap_SafeConditionalRemoveAt_ShouldRemoveFormFunctor(Objec
 }   // namespace ns_BGSSaveLoadChangesMap_SafeConditionalRemoveAt_ShouldRemoveFormFunctor
 
 // @f4 0x140ce1aa0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame {
-struct BSPointerHandle_Actor {
-    uint32_t iBits;
-    BSPointerHandle_Actor() : iBits(0) {}
-    BSPointerHandle_Actor(const BSPointerHandle_Actor& o) : iBits(o.iBits) {}
-};
-
-struct BSTScatterTableEntry {
-    uint32_t Key;
-    BSPointerHandle_Actor Value;
-    BSTScatterTableEntry* pNext;
-
-    BSTScatterTableEntry(const uint32_t& newKey, const BSPointerHandle_Actor& newValue, BSTScatterTableEntry* nextEntry)
-        : Key(newKey), Value(newValue), pNext(nextEntry) {}
-};
-
-struct ScatterTable;
-extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_Actor(ScatterTable* table, BSTScatterTableEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry* sentinel;
-
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key, const BSPointerHandle_Actor* value);
-};
-
-// src: PC_PDB_2019 0x140ce1aa0
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey, const BSPointerHandle_Actor* aValue) {
-    bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            BSTScatterTableEntry* cur = phead;
-            do {
-                if (cur->Key == *aKey) {
-                    cur->Value = *aValue;
-                    result = true;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != sentinel);
-
-            if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_Actor(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, *aValue, phead->pNext);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
-                        pcoll->pNext = freeEntry;
-                        new (phead) BSTScatterTableEntry(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame
+template bool BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableEntry*, unsigned int, const unsigned int&, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140ce2ca0  game/savegame/BGSSaveLoadReferencesMap.h:49
 namespace ns_BGSSaveLoadReferencesMap_AddMovedReference {

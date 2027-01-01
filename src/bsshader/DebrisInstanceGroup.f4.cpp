@@ -1,4 +1,5 @@
 // Functions of bsshader/DebrisInstanceGroup in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIREFOBJECT_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
@@ -57,16 +58,6 @@ class BSGeometry : public NiObject {
 public:
   char pad10[0x138 - 0x10];
   NiPointer<BSShaderProperty> spShaderProperty;
-};
-
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &other) throw() {
-    x = other.x;
-    y = other.y;
-    z = other.z;
-    return *this;
-  }
 };
 
 extern void BSTScatterTableBase_dtor_NiObject_bool_256(void *self) throw();

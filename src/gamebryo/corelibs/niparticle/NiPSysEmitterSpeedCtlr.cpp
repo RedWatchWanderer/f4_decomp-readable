@@ -102,11 +102,11 @@ void NiPSysEmitterSpeedCtlr_IsEqual(void)
 
 // @f4 0x141c71a70  gamebryo/corelibs/niparticle/NiPSysEmitterSpeedCtlr.cpp:25
 extern const char NiPSysEmitterSpeedCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self, const char*);
 
-DispatchObject* NiPSysEmitterSpeedCtlr_ctor_char(DispatchObject* self)
+DispatchObject* NiPSysEmitterSpeedCtlr_ctor_char(DispatchObject* self, const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(self);
+    NiPSysModifierFloatCtlr_ctor_char(self, pcModifierName);
     self->dispatch = NiPSysEmitterSpeedCtlr_vftable;
     return self;
 }

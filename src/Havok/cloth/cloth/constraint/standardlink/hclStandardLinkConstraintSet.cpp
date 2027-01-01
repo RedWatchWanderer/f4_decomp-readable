@@ -70,6 +70,7 @@ unsigned int hclStandardLinkConstraintSet_spuElfsSupported(const hclStandardLink
 }
 
 // @f4 0x141f89ec0  Havok/cloth/cloth/constraint/standardlink/hclStandardLinkConstraintSet.cpp:82
+// src: PDB 1.10.155 name hclStandardLinkConstraintSet::apply.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
 extern unsigned long hkMonitorStream_m_instance; // hkMonitorStream thread-local index
@@ -113,7 +114,7 @@ static inline void TimerCommand(hkMonitorStream* stream, const char* name)
 }
 
 // src: STRING "TtSolve Links" (timer around the link solver step)
-void TtLinkSolver_SolveLinks(hclStandardLinkConstraintSet* solver, TtLinkSolverInput* input, void* unused1, void* unused2, float stepSize)
+void hclStandardLinkConstraintSet_apply(hclStandardLinkConstraintSet* solver, TtLinkSolverInput* input, void* unused1, void* unused2, float stepSize)
 {
     if (stepSize > 0.0f) {
         void* links = input->links;

@@ -2061,14 +2061,14 @@ void BSResource_LooseFileAsyncBase_FunctorType_operator_call(void* self, void* a
 // @f4 0x141b85960  bsresource/bsresourcelocation.h:522
 struct vc0 {
     virtual void s0();
-    virtual void s1();
+    virtual void ProcessName();
 };
 
 
 void BSResource_LocationTraverser_operator_call(__int64 a0)
 {
     (*(__int64*)((char*)((__int64)(a0))));
-    ((vc0*)((__int64)(a0)))->s1();
+    ((vc0*)((__int64)(a0)))->ProcessName();
     return;
 }
 
@@ -2700,7 +2700,7 @@ struct LooseFileStream {
     bool DoQTaggedPrioritizedReadSupported() const;
 };
 
-// src: reasoned; true when the object has a handle (BSSystemFileStreamer_ID_dtor runs on a scratch -1 first). Name unknown.
+// src: reasoned; true when the object has a handle (BSSystemFileStreamer_ID_dtor runs on a scratch -1 first).
 bool LooseFileStream::DoQTaggedPrioritizedReadSupported() const
 {
     int handle = this->PathID;
@@ -3309,7 +3309,7 @@ struct LooseFileAsyncStream {
 extern "C" uint32_t BSSystemFile_DoTruncate(BSSystemFile* state);
 
 // Updates the state's flag word and maps the value to its result code.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t LooseFileAsyncStream::DoTruncate()
 {
     uint32_t value = BSSystemFile_DoTruncate(&File);
@@ -3968,11 +3968,11 @@ bool LooseFileStream::QUsingFileStreamer()
 // @f4 0x141b87530  bsresource/BSResourceLooseFiles.cpp:208
 namespace ns_BSResource_LooseFileSBTraits_Read {
 
-uint32_t BSSystemFile_DoRead();
+uint32_t BSSystemFile_DoRead(BSSystemFile*, void*, unsigned __int64, unsigned __int64&);
 
-uint32_t BSResource_LooseFileSBTraits_Read(BSSystemFile* arStream)
+uint32_t BSResource_LooseFileSBTraits_Read(BSSystemFile* arStream, void* apBuffer, unsigned __int64 auiBytes, unsigned __int64& auiRead)
 {
-    uint32_t result = BSSystemFile_DoRead();
+    uint32_t result = BSSystemFile_DoRead(arStream, apBuffer, auiBytes, auiRead);
     arStream->uiFlags &= 0x80000000;
     arStream->uiFlags |= result;
     switch (result)
@@ -4407,11 +4407,11 @@ void BSResource_TranslatedPath_TranslatePath(const char* apPath, char* apDest, c
 // @f4 0x141b87b70  bssystem/BSSystemFile.h:148
 extern "C" {
 
-    int32_t BSSystemFile_DoTruncate();
+    int32_t BSSystemFile_DoTruncate(int32_t*, unsigned __int64);
 }
 
-void BSSystemFile_Truncate(int32_t* out_val) {
-    int32_t result = BSSystemFile_DoTruncate();
+void BSSystemFile_Truncate(int32_t* out_val, unsigned __int64 auiBytes) {
+    int32_t result = BSSystemFile_DoTruncate(out_val, auiBytes);
 
 
     out_val[0] &= 0x80000000;

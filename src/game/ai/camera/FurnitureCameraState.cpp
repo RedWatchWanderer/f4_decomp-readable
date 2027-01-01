@@ -1,4 +1,6 @@
 // Functions of game/ai/camera/FurnitureCameraState in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "Setting.h"
@@ -644,7 +646,7 @@ extern "C" void FurnitureCameraState_GetTranslation_NiMatrix3(void* self, void* 
 
 struct VTable {
     uint64_t unk_field_1[12];
-    void (*func60)(void* self, void* out);
+    void (*GetRotation)(void* self, void* out);
 };
 
 struct Object {
@@ -655,27 +657,13 @@ extern "C" void FurnitureCameraState_GetTranslation(Object* self, void* arTransl
 {
     uint8_t rotation[0x10];
     uint8_t rotMatrix[0x30];
-    self->vtable->func60(self, rotation);
+    self->vtable->GetRotation(self, rotation);
     NiQuaternion_ToRotation(rotation, rotMatrix);
     FurnitureCameraState_GetTranslation_NiMatrix3(self, arTranslation, rotMatrix);
 }
 
 // @f4 0x141246e10  game/ai/camera/FurnitureCameraState.cpp:312
 namespace ns_FurnitureCameraState_SetFurniture {
-class NiPoint3 {
-public:
-    NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 extern "C" const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
 extern SettingT<INISettingCollection> fFurnitureCameraZoom_G;
@@ -809,7 +797,7 @@ struct CameraNode {
 struct Actor;
 struct ActorMethods {
   void *formMethods[139];
-  CameraNode *(*getNode)(Actor *, bool);
+  CameraNode *(*Get3D)(Actor *, bool);
   void *actorMethods[59];
   float (*getHeading)(Actor *);
 };
@@ -854,7 +842,7 @@ void FurnitureCameraState::GetTranslation(NiPoint3 &arTranslation,
                                           const NiMatrix3 &arRotation) const {
   NiPointer_Actor sptarget;
   if (this->rCamera->PlayerCamera_GetCameraTarget(sptarget)) {
-    arTranslation = sptarget->methods->getNode(sptarget, false)->translation;
+    arTranslation = sptarget->methods->Get3D(sptarget, false)->translation;
     arTranslation.z += sptarget->GetEyeLevel();
     NiMatrix3 focusRot;
     focusRot.set(RotationMatrix::aroundZ(-sptarget->heading()));
@@ -1067,7 +1055,7 @@ namespace ns_init_bhkConvert_vHk2BSScaleSC_FurnitureCameraState {
 extern float fHk2BSScaleSC_FurnitureCameraState;
 extern float vHk2BSScaleSC_FurnitureCameraState[3];
 
-// src: reasoned name (static initializer filling a global float triple from a shared constant)
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name (static initializer filling a global float triple from a shared constant)
 void InitPoint()
 {
     vHk2BSScaleSC_FurnitureCameraState[0] = fHk2BSScaleSC_FurnitureCameraState;
@@ -1117,7 +1105,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Fur
 
 // @f4 0x142beeda0
 namespace ns_atexit_FurnitureCameraState_Update_camTarget {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FurnitureCameraState::Update::camTarget'
 
 extern char camTarget_FurnitureCameraState;
 void BSFixedString_dtor(void *object);

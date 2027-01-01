@@ -317,7 +317,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hclCollidable>::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)
@@ -350,53 +350,11 @@ void* DeletehclClothContainer(void* object, uint32_t flags) {
 
 // @f4 0x141f80f80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hclClothData_clearAndDeallocate {
-
-
-
-
 // src: RTTI (class key)
 class hclClothData : public hkReferencedObject {
 };
-
-// Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
-namespace hkTrait {
-template <int VALUE>
-struct TraitBool {
-};
-}
-
-
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void clear();
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Destroys every item and frees the heap block (unless the array does not own it).  src: modding community (Buffout 4 PDB)
-template <>
-void hkArrayBase<hkRefPtr<hclClothData>>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    hkRefPtr<hclClothData>* elements = m_data;
-    for (int i = m_size - 1; i >= 0; i--) {
-        elements[i].~hkRefPtr<hclClothData>();
-    }
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hkRefPtr<hclClothData>)));
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArrayBase_hkRefPtr_hclClothData_clearAndDeallocate
+template void hkArrayBase<hkRefPtr<ns_hkArrayBase_hkRefPtr_hclClothData_clearAndDeallocate::hclClothData> >::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f81050  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hclCollidable_clearAndDeallocate {

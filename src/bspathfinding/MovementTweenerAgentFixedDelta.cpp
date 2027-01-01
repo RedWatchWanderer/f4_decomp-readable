@@ -1,4 +1,5 @@
 // Functions of bspathfinding/MovementTweenerAgentFixedDelta in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -163,21 +164,6 @@ void MovementTweenerAgentFixedDelta_Activate(MovementTweenerAgentFixedDelta* obj
 
 // @f4 0x1424f8150  bspathfinding/MovementTweenerAgentFixedDelta.cpp:102
 namespace ns_MovementTweenerAgentFixedDelta_Init {
-// A point or vector of three floats.
-struct NiPoint3
-{
-	float x;  // 00
-	float y;  // 04
-	float z;  // 08
-
-	NiPoint3& operator=(const NiPoint3& a_other)
-	{
-		x = a_other.x;
-		y = a_other.y;
-		z = a_other.z;
-		return *this;
-	}
-};
 
 // A global point every vector here is reset to (zero-initialised storage, set elsewhere).
 extern NiPoint3 NiPoint3_ZERO;
@@ -229,7 +215,7 @@ extern "C" void* IMovementQueryTweenerState_TypeString;
 
 struct VTable {
     void* pTraits;
-    void (*func08)(void*, void*, void*);
+    void (*RegisterInterface)(void*, void*, void*);
 };
 
 class IMovementControllerRegisterInterface;
@@ -244,10 +230,10 @@ extern "C" void MovementTweenerAgentFixedDelta_RegisterWithController(MovementTw
 {
     self->pRegisterInterface = arRegisterInterface;
     VTable* vt = *reinterpret_cast<VTable**>(arRegisterInterface);
-    vt->func08(arRegisterInterface, &IMovementSetCorrectionData_TypeString, self->unk20);
+    vt->RegisterInterface(arRegisterInterface, &IMovementSetCorrectionData_TypeString, self->unk20);
     void* p = self->pRegisterInterface;
     VTable* vt2 = *reinterpret_cast<VTable**>(p);
-    vt2->func08(p, &IMovementQueryTweenerState_TypeString, self->unk28);
+    vt2->RegisterInterface(p, &IMovementQueryTweenerState_TypeString, self->unk28);
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_RegisterWithController
 
@@ -404,7 +390,7 @@ namespace ns_MovementTweenerAgentFixedDelta_LoadGame {
 // The reading side of a pathing stream.
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool DoRead(float& arValue);  // slot 1
 };
 
@@ -1051,7 +1037,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAgentFixedDelta()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAgentFixedDelta
 
 // @f4 0x142c02640
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryTweenerState::TypeString'
 
 extern char IMovementQueryTweenerState_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1060,7 +1046,7 @@ void atexit_IMovementQueryTweenerState_TypeString() { BSFixedString_dtor(&IMovem
 
 // @f4 0x142c02650
 namespace ns_atexit_IMovementSetCorrectionData_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetCorrectionData::TypeString'
 
 extern char IMovementSetCorrectionData_TypeString;
 void BSFixedString_dtor(void *object);
@@ -1069,7 +1055,7 @@ void atexit_IMovementSetCorrectionData_TypeString() { BSFixedString_dtor(&IMovem
 }   // namespace ns_atexit_IMovementSetCorrectionData_TypeString
 
 // @f4 0x142c02660
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementTweenerAgentFixedDelta'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementTweenerAgentFixedDelta;
@@ -1081,7 +1067,7 @@ void atexit_autoRegisterMovementTweenerAgentFixedDelta()
 
 // @f4 0x142c026b0
 namespace ns_atexit_MovementTweenerAgentFixedDelta_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementTweenerAgentFixedDelta::QClassAgentType::typeString'
 
 extern char typeString_MovementTweenerAgentFixedDelta;
 void BSFixedString_dtor(void *object);

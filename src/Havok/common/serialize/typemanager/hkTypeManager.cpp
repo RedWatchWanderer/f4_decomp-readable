@@ -18,6 +18,8 @@
 #include "types/hkFreeList.h"
 #include "types/hkLegacyType.h"
 
+class Dummy;
+
 // @f4 0x141935b30  Havok/common/serialize/typemanager/hkTypeManager.cpp:88
 namespace ns_hkTypeManager_Type_findTerminal {
 struct hkTypeManager
@@ -1716,7 +1718,7 @@ void hkTypeManager_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141937a00
@@ -1778,50 +1780,9 @@ void hkArrayBase_hkTypeManager_Type_clearAndDeallocate(ValueBuffer* buffer, hkMe
 
 // @f4 0x141937ae0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkTypeManager_Type_pushBack {
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
 namespace hkTypeManager { struct Type; }
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // src: PC_PDB_2019 0x141937ae0
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<hkTypeManager::Type*>::_pushBack(hkMemoryAllocator& alloc, hkTypeManager::Type* const& t);
 }   // namespace ns_hkArrayBase_hkTypeManager_Type_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkTypeManager_Type_pushBack::hkTypeManager::Type*>::_pushBack(hkMemoryAllocator&, ns_hkArrayBase_hkTypeManager_Type_pushBack::hkTypeManager::Type* const&);
 
 // @f4 0x141937b90  Havok/common/base/container/stringmap/hkstoragestringmap.h:85
 namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_clear {
@@ -1985,11 +1946,11 @@ const char* hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_inser
 }   // namespace ns_hkStorageStringMap_hkTypeManager_Type_hkContainerHeapAllocator_insert
 
 // @f4 0x141938010  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_hkTypeManager_Type_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_hkTypeManager_Type_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

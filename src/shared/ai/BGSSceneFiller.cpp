@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSSceneFiller in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdint.h>
@@ -10,6 +11,7 @@
 #include "BSTSingletonSDM.h"
 #include "fields/BGSSceneFillerSingleton.h"
 #include "types/BGSSceneFillerData.h"
+#include "BSTArray.inl"
 
 // @f4 0x140029e50  bsmain/BSQueuedResourceCollection.h:216
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -44,6 +46,7 @@ bool BGSSceneFiller_lambda_4b841932_operator_call(void* context, ManagedObject* 
 }
 
 // @f4 0x140029fb0  shared/ai/BGSSceneFiller.cpp:48
+// src: PDB 1.10.155 name BGSSceneFillerData::LoadGame.
 struct ActorRecordFields {
     uint32_t actorHandle;
     float LastOnScreenTime;
@@ -55,7 +58,7 @@ void AITimeStamp_LoadGame(float* angle, void* reader);
 void BGSLoadGameBuffer_LoadDataEndian(void* reader, void* destination, uint32_t size, uint32_t elementSize);
 
 // src: REASONED reads an actor handle, an angle and a trailing byte.
-void ReadActorRecordFields(ActorRecordFields* record, void* apLoadGameBuffer) {
+void BGSSceneFillerData_LoadGame(ActorRecordFields* record, void* apLoadGameBuffer) {
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &record->actorHandle);
     AITimeStamp_LoadGame(&record->LastOnScreenTime, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &record->flags, 1, 1);
@@ -469,25 +472,7 @@ template unsigned int RemoveAllEqual<BGSSceneFillerData, BGSSceneFillerData::Mat
 }   // namespace ns_RemoveAllEqual_BGSSceneFillerData
 
 // @f4 0x14002a810  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Clear {
-struct BGSSceneFillerData;  // BGSSceneFillerData
-
-// BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>
-struct BGSSceneFillerDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSSceneFillerDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Clear
+template void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14002a840  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_ConstructDefaultItems {
@@ -524,9 +509,7 @@ void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::ConstructDefaultItems(
 
 // @f4 0x14002a880  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14002a890  game/ai/AITimer.h:78
 struct Object;
@@ -545,7 +528,8 @@ float AITimeStamp_ElapsedTime(Object* apThis)
 }
 
 // @f4 0x14002a8a0  bscore/BSTArray.inl:865
-int64_t FUN_0(const int64_t* first, const int64_t* last)
+// src: PDB 1.10.155 name BSTArray::GetIndex.
+int64_t BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_GetIndex(const int64_t* first, const int64_t* last)
 {
     return (*last - *first) / 12;
 }
@@ -559,39 +543,10 @@ struct Obj {
 unsigned Actor_GetWasInFrustum(Obj* self) { return (self->m_uFlags >> 21) & 1; }
 
 // @f4 0x14002a8e0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_MoveItems {
-struct BGSSceneFillerData;  // BGSSceneFillerData
-
-// BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>
-struct BGSSceneFillerDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BGSSceneFillerDataArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 12  /* sizeof(BGSSceneFillerData) */);
-}
-}   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14002a910  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove {
-struct Array12 : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-void BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove(Array12* array, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    if (aiHowMany == array->size) {
-        if (array->data)
-            array->size = 0;
-    } else {
-        array->MoveItems(array->data, aiIndex, aiIndex + aiHowMany,
-                         array->size - aiIndex - aiHowMany, 12);
-        array->size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove
+template void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x14002a970  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_RemoveAt {
@@ -805,7 +760,7 @@ extern "C" float vBS2HkScaleSC_BGSSceneFiller;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSSceneFiller;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSSceneFiller;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSSceneFiller()
 {
     float v = fBS2HkScaleSC_BGSSceneFiller;
@@ -820,7 +775,7 @@ extern "C" float vHk2BSScaleSC_BGSSceneFiller;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSSceneFiller;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSSceneFiller;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSSceneFiller()
 {
     float v = fHk2BSScaleSC_BGSSceneFiller;
@@ -870,21 +825,21 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneFiller
 
 // @f4 0x142b524b0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneFiller()
 {
 }
 
 // @f4 0x142b524c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneFiller()
 {
 }
 
 // @f4 0x142b524d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneFiller()
 {

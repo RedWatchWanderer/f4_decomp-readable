@@ -15,7 +15,7 @@ extern char atexit_nsHUDMarkerData_QCSMinutemenMarker_MinutemenMarkerStr;
 __declspec(nothrow) void atexit_atonexit(char* aRegistry);
 }
 
-_BSFixedStringCS_ctor_char& GetMinutemenMarker()
+_BSFixedStringCS_ctor_char& nsHUDMarkerData_QCSMinutemenMarker()
 {
     const int guard = S79_HUDMarkerData;
     if ((guard & 1) == 0) {

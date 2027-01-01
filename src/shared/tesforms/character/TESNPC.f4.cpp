@@ -723,22 +723,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& arCRC, unsigned __int64 auiValue, unsigned int auiSeed);
 }
 
-// src: PDB 1.10.155 (class, the member, DecRefCount reached through the base)
-template <class TMember>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator TMember*() const { return m_pObject; }
-    TMember* operator->() const { return m_pObject; }
-
-    TMember* m_pObject;   // 00
-};
 
 // src: PDB 1.10.155 (class template, operator[] and the members this function uses)
 template <class TElement, class TAllocator>
@@ -871,7 +855,7 @@ public:
         if (spBaseObj)
         {
             if (iBone >= 0)
-                pName = &static_cast<BSFlattenedBoneTree*>(spBaseObj.m_pObject)->pBoneA[iBone].Name;
+                pName = &static_cast<BSFlattenedBoneTree*>(spBaseObj.getPtr())->pBoneA[iBone].Name;
             else
                 pName = &spBaseObj->GetName();
         }
@@ -1017,35 +1001,6 @@ namespace BSStringPool
 }
 
 
-// src: PDB 1.10.155 (member, the assignment and its parameter)
-template <class TObject>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(TObject* apObject) : m_pObject(apObject) { Acquire(apObject); }
-    ~NiPointer() { Release(m_pObject); }
-
-    TObject* operator->() const { return m_pObject; }
-    TObject* getPtr() const { return m_pObject; }
-    operator TObject*() const { return m_pObject; }
-
-protected:
-    TObject* Acquire(TObject* apObject)
-    {
-        if (apObject)
-            apObject->IncRefCount();
-        return apObject;
-    }
-
-    void Release(TObject* apObject)
-    {
-        if (apObject)
-            apObject->DecRefCount();
-    }
-
-    TObject* m_pObject;
-};
 
 // src: PDB 1.10.155 (class, members, the assignment and its parameter)
 class NiPoint4
@@ -1850,10 +1805,10 @@ public:
 
 class TESBoundAnimObject : public TESBoundObject {};
 
-void SetFormComponentWord7(void* data, uint16_t value);
-void SetFormComponentWord8(void* data, uint16_t value);
-void SetFormComponentWord9(void* data, uint16_t value);
-void SetFormComponentWord10(void* data, uint16_t value);
+void TESActorBaseData_SetLevel(void* data, uint16_t value);
+void TESActorBaseData_SetCalcLevelMin(void* data, uint16_t value);
+void TESActorBaseData_SetCalcLevelMax(void* data, uint16_t value);
+void TESActorBaseData_SetBaseDisposition(void* data, uint16_t value);
 
 class TESActorBaseData : public BaseFormComponent {
 public:
@@ -1885,9 +1840,9 @@ public:
     void SetFlags(int32_t flags);
     void SetFlagBit(int32_t flag, bool value, bool notify);
     void SetXPValueOffset(int16_t offset);
-    void SetLevel(uint16_t value) { SetFormComponentWord7(this, value); }
-    void SetCalcLevelMin(uint16_t value) { SetFormComponentWord8(this, value); }
-    void SetCalcLevelMax(uint16_t value) { SetFormComponentWord9(this, value); }
+    void SetLevel(uint16_t value) { TESActorBaseData_SetLevel(this, value); }
+    void SetCalcLevelMin(uint16_t value) { TESActorBaseData_SetCalcLevelMin(this, value); }
+    void SetCalcLevelMax(uint16_t value) { TESActorBaseData_SetCalcLevelMax(this, value); }
     TESActorBaseData& GetActorBaseData() { return *this; }
 
     uint32_t actorData_iActorBaseFlags;
@@ -2045,7 +2000,7 @@ private:
         skin = templateSkin;
         farSkin = source.farSkin;
         npcValue = source.npcValue;
-        SetFormComponentWord10(&data, disposition);
+        TESActorBaseData_SetBaseDisposition(&data, disposition);
     }
 
     void RecalculateSkillsIfReady()
@@ -2076,7 +2031,7 @@ void SendResolveNPCTemplatesEvent(uint32_t formID);
 }
 
 extern "C" BaseFormComponent* TESForm_GetFormComponent_2(TESForm* form, uint32_t componentType);
-extern void* GetInitializedRegistryObject25();
+extern void* TESCombatStyle_GetDefaultCombatStyle();
 extern "C" __declspec(thread) uint32_t etMemContextS;  // Current heap context.
 
 class ScopedNPCHeapContext {
@@ -2230,7 +2185,7 @@ void TESNPC::CopyFromTemplateForms(TESActorBase** appForceTemplateA)
     }
 
     if (!Virtuals()->GetCombatStyle(this)) {
-        Virtuals()->SetCombatStyle(this, static_cast<TESCombatStyle*>(GetInitializedRegistryObject25()));
+        Virtuals()->SetCombatStyle(this, static_cast<TESCombatStyle*>(TESCombatStyle_GetDefaultCombatStyle()));
     }
     SetCopiedTemplate(true);
 }

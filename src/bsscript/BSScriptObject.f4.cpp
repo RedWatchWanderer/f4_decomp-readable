@@ -1,8 +1,10 @@
 // Functions of bsscript/BSScriptObject in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdlib.h>
 #include <new>
 #include "enums/BSStorageDefs.h"
+#include "BSFixedString.h"
 
 // @f4 0x1426ec220  bsscript/BSScriptObject.cpp:84
 namespace ns_BSScript_Object_SaveObject {
@@ -17,13 +19,6 @@ struct ContextSlot
     explicit ContextSlot(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
     void Restore() { etMemContextS = old; }
     uint32_t old;
-};
-
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    void* pData;
 };
 
 struct CachedString_BSFixedString_ctor {
@@ -247,14 +242,6 @@ bool ScriptObject::BSScript_Object_SaveObject(BSStorage& stream, IVMSaveLoadInte
 namespace ns_BSScript_Object_SaveEmptyObject {
 // src: PC_PDB_2019 0x1426ec6c0
 
-// src: PC_PDB_2019 (class name)
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    void* pData;
-};
 
 namespace BSStorageDefs {
 // src: PC_PDB_2019 (enum name)

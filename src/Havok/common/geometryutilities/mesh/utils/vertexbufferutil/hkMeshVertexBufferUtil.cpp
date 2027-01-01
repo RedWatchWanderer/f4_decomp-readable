@@ -1992,6 +1992,17 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 extern void hkVertexFormat_ctor_hkMeshVertexBuffer(uint64_t);
 extern void hkMeshVertexBufferUtil_convert(uint64_t, uint64_t);
 
+struct hkMeshVertexBuffer {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void getVertexFormat(uint64_t);
+    virtual uint64_t getNumVertices();
+};
+
 uint64_t hkMeshVertexBufferUtil_cloneBuffer(int64_t *meshSystem,int64_t *srcVb)
 {
   uint32_t value1;
@@ -1999,8 +2010,8 @@ uint64_t hkMeshVertexBufferUtil_cloneBuffer(int64_t *meshSystem,int64_t *srcVb)
   uint8_t vFmt [272];
 
   hkVertexFormat_ctor_hkMeshVertexBuffer((uint64_t)(vFmt));
-  ((Callback2V)(*(uint64_t *)(*srcVb + 0x30)))((uint64_t)(srcVb), (uint64_t)(vFmt));
-  value1 = (uint32_t)(((Callback1R)(*(uint64_t *)(*srcVb + 0x38)))((uint64_t)(srcVb)));
+  reinterpret_cast<hkMeshVertexBuffer*>(srcVb)->getVertexFormat((uint64_t)(vFmt));
+  value1 = (uint32_t)(reinterpret_cast<hkMeshVertexBuffer*>(srcVb)->getNumVertices());
   value2 = (uint64_t)((hkMeshSystem *)meshSystem)->createVertexBuffer(*(const hkVertexFormat *)vFmt, value1);
   hkMeshVertexBufferUtil_convert((uint64_t)(srcVb), (uint64_t)(value2));
   return value2;
@@ -2158,6 +2169,7 @@ void hkMeshVertexBufferUtil_convertUint8DwordToInt16(const hkMeshVertexBufferBuf
 }
 
 // @f4 0x142003730  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:947
+// src: PDB 1.10.155 name hkMeshVertexBufferUtil_convertInt16ToUint8Dword.
 struct VertexBuf {
     void* m_start;           // +0x00
     int m_stride;            // +0x08
@@ -2165,7 +2177,7 @@ struct VertexBuf {
     unsigned char m_element_m_numValues;   // +0x0D
 };
 
-void ConvertVertex(const VertexBuf* src, VertexBuf* dst, int count) {
+void hkMeshVertexBufferUtil_convertInt16ToUint8Dword(const VertexBuf* src, VertexBuf* dst, int count) {
     if (src->m_element_m_numValues == 4 && dst->m_element_m_numValues == 4 && src->m_element_m_dataType == 3 &&
         (dst->m_element_m_dataType == 7 || dst->m_element_m_dataType == 8)) {
         const short* s = static_cast<const short*>(src->m_start);
@@ -3530,63 +3542,10 @@ bool hkVertexFormat_operator_ne()
 }
 
 // @f4 0x142005180  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hkMeshVertexBuffer_LockedVertices_Buffer_clearAndDeallocate {
-// src: PC_PDB_2019 0x142005180
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* p, int32_t numBytes);
-};
-
-struct hkArrayBase {
-    void* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
-}   // namespace ns_hkArrayBase_hkMeshVertexBuffer_LockedVertices_Buffer_clearAndDeallocate
+template void hkArrayBase<hkMeshVertexBuffer::LockedVertices::Buffer>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x142005240  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_clearAndDeallocate_hkMeshVertexBuffer {
-// src: PC_PDB_2019 0x1400653a0 (twin 0x142005240)
-
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[3];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
-}   // namespace ns_hkArray_clearAndDeallocate_hkMeshVertexBuffer
+template void hkArray<hkMeshVertexBuffer::LockedVertices::Buffer, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1420052b0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1799
 bool hkMeshVertexBufferUtil_orderBuffers(const uint64_t* left, const uint64_t* right)

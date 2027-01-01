@@ -574,11 +574,11 @@ template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
             {
                 if (Allocator::IsMovable())
                 {
-                    Data = (T*)Allocator::Realloc(Data, sizeof(T) * newCapacity, "C:\\Users\\CHAOSEN3\\f4decomp\\ext\\scaleform_gfx_4328\\Src\\Kernel/SF_Array.h", 137);
+                    Data = (T*)Allocator::Realloc(Data, sizeof(T) * newCapacity, "Src/Kernel/SF_Array.h", 137);
                 }
                 else
                 {
-                    T* newData = (T*)Allocator::Alloc(pheapAddr, sizeof(T) * newCapacity, "C:\\Users\\CHAOSEN3\\f4decomp\\ext\\scaleform_gfx_4328\\Src\\Kernel/SF_Array.h", 142);
+                    T* newData = (T*)Allocator::Alloc(pheapAddr, sizeof(T) * newCapacity, "Src/Kernel/SF_Array.h", 142);
                     UPInt i, s;
                     s = (Size < newCapacity) ? Size : newCapacity;
                     for (i = 0; i < s; ++i)
@@ -596,7 +596,7 @@ template<class T, class Allocator, class SizePolicy> struct ArrayDataBase
             }
             else
             {
-                Data = (T*)Allocator::Alloc(pheapAddr, sizeof(T) * newCapacity, "C:\\Users\\CHAOSEN3\\f4decomp\\ext\\scaleform_gfx_4328\\Src\\Kernel/SF_Array.h", 161);
+                Data = (T*)Allocator::Alloc(pheapAddr, sizeof(T) * newCapacity, "Src/Kernel/SF_Array.h", 161);
             }
             Policy.SetCapacity(newCapacity);
         }
@@ -801,7 +801,7 @@ struct MemoryHeap {
     virtual void s9();
     virtual void s10();
     virtual void s11();
-    virtual __int64 s12(__int64, __int64, __int64);
+    virtual __int64 Free(__int64, __int64, __int64);
 };
 
 extern unsigned char Scaleform_Memory_pGlobalHeap[];
@@ -841,7 +841,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_BundleEntry(ArrayBase* self, __int64 i
                 if (v1009 != (__int64)0) {
                     v1010 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
                     v1011 = (__int64)(*(__int64*)((char*)(v1010)));
-                    v1001 = (__int64)((MemoryHeap*)(v1010))->s12((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
+                    v1001 = (__int64)((MemoryHeap*)(v1010))->Free((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
                     v1007->Data.Data = reinterpret_cast<layout::Render_BundleEntry**>((__int64)(v1008));
                 }
                 v1007->Data.Policy.Capacity = (__int64)(v1008);
@@ -1254,8 +1254,8 @@ void Scaleform_Render_BundleEntryRange_VerifyValidChildDepth(Scaleform_Render_Bu
 }
 
 // @f4 0x14239c740  Scaleform/render/Render_Bundle.cpp:358
-// src: reasoned pointer lookup with a validated 16-bit cached index.
-bool FindCachedDisplayEntry(const layout::Render_Bundle* collection, uint64_t *index,
+// src: PDB 1.10.155 name Scaleform::Render::Bundle::findEntryIndex; description (ours): pointer lookup with a validated 16-bit cached index.
+bool Scaleform_Render_Bundle_findEntryIndex(const layout::Render_Bundle* collection, uint64_t *index,
                             void *entry) {
   const layout::Render_Bundle* data = collection;
   uint16_t *cached = reinterpret_cast<uint16_t *>(
@@ -1344,7 +1344,7 @@ void Scaleform_Render_BundleEntryRangeMatcher_setLastEntry(Scaleform::Render::Bu
 // @f4 0x142b319f0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));
@@ -1364,7 +1364,7 @@ void init_Scaleform_Render_SortKeyInterface_NullInterface()
 }
 
 // @f4 0x142c01b70
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SortKeyInterface::NullInterface'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SortKeyInterface_NullInterface;

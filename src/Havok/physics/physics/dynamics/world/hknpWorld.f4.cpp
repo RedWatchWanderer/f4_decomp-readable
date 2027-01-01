@@ -2108,7 +2108,7 @@ struct hknpEventType
 };
 typedef void (*hkWorldCallback)();
 struct ElementHandle;
-void SetIndexedTransformAndState(void *, void *, ElementHandle *);
+void hknpWorldEx_freezeBodiesWhichLeftTheBroadPhase(void *, void *, ElementHandle *);
 void hknpWorldEx_removeBodiesWhichLeftTheBroadPhase();
 struct hknpEventSignal;
 struct hknpEventHandlerInput;
@@ -5342,7 +5342,7 @@ public:
     void* m_world;                          // 0x00
     hkArray<hknpConstraint> m_constraints;  // 0x08
     hkUint32 m_firstDestroyedConstraintId;                       // 0x18
-    hknpConstraintId m_firstFreeConstraintId;   // 0x1c  src: reasoned name
+    hknpConstraintId m_firstFreeConstraintId;   // 0x1c  src: PDB 1.10.155 (name)
 };
 
 class hknpWorld;

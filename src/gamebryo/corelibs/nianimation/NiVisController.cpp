@@ -9,6 +9,7 @@
 #include "layout/NiPointer_NiInterpolator.h"
 
 // @f4 0x141c25d40  gamebryo/corelibs/nianimation/NiVisController.cpp:70
+// src: PDB 1.10.155 name NiVisController::CreateClone.
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -36,7 +37,7 @@ struct Obj {
 
 // Allocates a property under guarded TLS mode and attaches it to the target object.
 // src: RTTI
-void* CreateGuardedProperty(void* self, void* arg) {
+void* NiVisController_CreateClone(void* self, void* arg) {
     Tls guard(0x74);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -269,7 +270,7 @@ public:
     virtual void v42();
     virtual void v43();
     virtual void v44();
-    virtual bool v45(float time, NiVisTarget* target, bool* value);
+    virtual bool Update(float time, NiVisTarget* target, bool* value);
     virtual void v46();
     virtual void v47();
     virtual void v48();
@@ -321,7 +322,7 @@ void Update(NiVisController* controller, NiUpdateData& data)
     }
     if (controller->m_spInterpolator) {
         bool bValue;
-        if (controller->m_spInterpolator->v45(controller->m_fScaledTime, controller->m_pkTarget, &bValue)) {
+        if (controller->m_spInterpolator->Update(controller->m_fScaledTime, controller->m_pkTarget, &bValue)) {
             NiVisTarget* target = controller->m_pkTarget;
             bool bwasculled = target->flags & 1;
             target->v45(!bValue);

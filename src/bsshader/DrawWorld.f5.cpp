@@ -491,7 +491,7 @@ extern LightingOverride* BSShaderManager_St;
 extern NiAVObject* DrawWorld_p1stPerson;
 extern BSCullingGroup DrawWorld_kCullingGroup;
 extern BSCullingGroup DrawWorld_kUmbraCullingGroup;
-extern BSShader* BSDFLightShader_pInstance;
+extern BSDFLightShader* BSDFLightShader_pInstance;
 extern BSCullingProcess* DrawWorld_pDrawWorldGeomListCullProc0;
 extern ImageSpaceManager* ImageSpaceManager_pInstance;
 extern BSGraphics::State BSGraphics_gState;

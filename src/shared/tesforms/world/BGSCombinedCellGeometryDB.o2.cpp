@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/world/BGSCombinedCellGeometryDB in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
@@ -11,9 +13,6 @@
 #include "shared/RefCounted.h"
 #include "shared/ScatterEntry.h"
 #include "NiPointer.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSTSingletonImplicit.h"
 #include "Setting.h"
 #include "types/BSGeometry.h"
@@ -29,95 +28,15 @@
 #include "layout/BGSCombinedCellGeometryDB_CDXInfoKey.h"
 #include "layout/NiPointer_BSFadeNode.h"
 #include "layout/NiPointer_NiNode.h"
+#include "BSTArray.inl"
+#include "types/NiNode.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140370730  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator {
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_NiPointer_NiNode(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_NiPointer_NiNode(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_NiPointer_NiNode_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned int, NiPointer<NiNode>>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, NiPointer<NiNode>>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, NiPointer<NiNode>>::TableEntry*);
 
 // @f4 0x140370880  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator {
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSFadeNode(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-bool BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
-        } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSFadeNode(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead)
-                    pcoll = pcoll->next;
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
-            }
-        }
-        inserted = true;
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BSGeometry*, NiPointer<BSFadeNode>>::TableKernel::SetAt(BSTDefaultScatterTable<BSGeometry*, NiPointer<BSFadeNode>>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSGeometry*, NiPointer<BSFadeNode>>::TableEntry*);
 
 // @f4 0x140370a10  bscore/bstbtree.h:291
 struct TreeNode {
@@ -190,42 +109,10 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_TESBoundObject_BSTScrapSet(Tree* tree,
 
 // @f4 0x140370b30  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_NiPointer_NiNode_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_NiPointer_NiNode(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_uint_NiPointer_NiNode_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
-{
-    uint32_t hash = CalcHash(*key);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_NiPointer_NiNode_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
-    {
-        BSTScatterTableBase_Rehash_NiPointer_NiNode(map);
-    }
-}
+template bool BSTDefaultScatterTable<unsigned int, NiPointer<NiNode>>::TableBase::SetAtImpl(const unsigned int&, const NiPointer<NiNode>&);
 
 // @f4 0x140370bc0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BSFadeNode(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSGeometry_NiPointer_BSFadeNode_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_BSFadeNode(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSGeometry_NiPointer_BSFadeNode_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BSGeometry*, NiPointer<BSFadeNode>>::TableBase::SetAtImpl(BSGeometry* const&, const NiPointer<BSFadeNode>&);
 
 // @f4 0x140370f30  bscore/bstbtree.h:883
 namespace ns_BSTBTreePolicy_ShiftRight_TESBoundObject {
@@ -313,6 +200,14 @@ void Thread::Start(unsigned __int64 auiArg1)
 
 // @f4 0x1403710a0  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1091
 namespace ns_BGSCombinedCellGeometryDB_LoadTask_StoreClone {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x1403710a0 (BGSCombinedCellGeometryDB::LoadTask::StoreClone,
 // Shared/TESForms/World/BGSCombinedCellGeometryDB.cpp): under the clone-map lock, maps a geometry to its clone,
 // growing the table until the insert succeeds.
@@ -683,7 +578,7 @@ namespace BGSCombinedCellGeometryDB
 }
 
 // BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>* pinstanceS
-extern BGSCombinedCellGeometryDB::DB* BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
+extern BSResource::EntryDB<BGSCombinedCellGeometryDB::DBTraits>* BSTSingletonSDMBase_pinstanceS_EntryDB_BGSCombinedCellGeometryDB;
 
 // src: PC_PDB_2019 0x140371740
 // Answers whether the task is finished. In state 6 it cancels its entry at once. Otherwise it waits until no
@@ -1253,7 +1148,7 @@ extern "C" void BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape(void* self, v
 
 struct VTable {
     uint64_t unk_field_1[10];
-    void* (__fastcall* func50)(void* self);
+    void* (__fastcall* IsTriShape)(void* self);
 };
 
 struct Obj {
@@ -1267,7 +1162,7 @@ extern "C" int BGSCombinedCellGeometryDB_LoadTask_UnpackVisit(Obj* self, void* a
     BSVisit::BSVisitControl eresult = BSVisit::Continue;
     if (self->eState != 6) {
         VTable* vtbl = *reinterpret_cast<VTable**>(apGeom);
-        void* ptri = vtbl->func50(apGeom);
+        void* ptri = vtbl->IsTriShape(apGeom);
         if (ptri != nullptr) {
             BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape(self, ptri);
         }
@@ -1288,14 +1183,14 @@ struct Object
 	unsigned __int64 pLowest;
 };
 
-unsigned __int64 BSTIntrusiveRBTree_Iterate_Data(unsigned __int64);
+unsigned __int64 BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(unsigned __int64);
 void BSTIntrusiveRBTree_Remove_Data(unsigned __int64);
 
 void BSResource_Streamer_UnscheduleRequest_Data(Object* apThis, unsigned __int64 apReq)
 {
 	if (apReq == apThis->pLowest)
 	{
-	unsigned __int64 data = BSTIntrusiveRBTree_Iterate_Data(apReq);
+	unsigned __int64 data = BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Iterate_LeftRight(apReq);
 	apThis->pLowest = data;
 	}
 	BSTIntrusiveRBTree_Remove_Data(apReq);
@@ -1317,23 +1212,7 @@ int BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_UserFlush()
 }
 
 // @f4 0x1403724f0  bscore/BSTArray.inl:276
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct Source {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* ConditionalCopy(Source* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
+template BSTArrayConstIterator<unsigned int> BSTArray<unsigned int, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x140372510  bscore/BSTArray.inl:286
 namespace ns_BSTArray_begin_BSQueuedResourceCollection {
@@ -1362,8 +1241,8 @@ uint64_t* BSTArray_begin_BSQueuedResourceCollection(BSTArray* object, uint64_t* 
 }   // namespace ns_BSTArray_begin_BSQueuedResourceCollection
 
 // @f4 0x140372540  bscore/BSTObjectArena.h:555
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_BSTTuple_CDXInfoKey_BSTObjectArenaScrapAlloc_begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];
@@ -1389,32 +1268,7 @@ uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* res
 }
 
 // @f4 0x1403725b0  bscore/BSTArray.inl:297
-// BSTArray_unsigned_int_BSTArrayHeapAllocator_end: end iterator of an array of 32-bit values; null for an empty array.
-
-struct UIntIterator
-{
-    explicit UIntIterator(unsigned int* a_position) : position(a_position) {}
-
-    unsigned int* position;
-};
-
-struct UIntArray
-{
-    UIntIterator BSTArray_unsigned_int_BSTArrayHeapAllocator_end() const;
-
-    unsigned int* pBuffer;
-    unsigned int iAllocSize;
-    unsigned int pad0c;
-    unsigned int iSize;
-};
-
-UIntIterator UIntArray::BSTArray_unsigned_int_BSTArrayHeapAllocator_end() const
-{
-    if (iSize == 0) {
-        return UIntIterator(0);
-    }
-    return UIntIterator(pBuffer + iSize);
-}
+template BSTArrayConstIterator<unsigned int> BSTArray<unsigned int, BSTArrayHeapAllocator>::end() const;
 
 // @f4 0x1403725e0  bscore/BSTArray.inl:308
 struct BSTArray_end_BSQueuedResourceCollection_Array {
@@ -1452,8 +1306,8 @@ extern "C" void** BSTArray_end_BSQueuedResourceCollection(BSTArray_end_BSQueuedR
 }
 
 // @f4 0x140372620  bscore/BSTObjectArena.h:551
-// src: REASONED builds the current iterator state, following the next chunk when needed.
-uintptr_t* GetCurrentChunkIteratorAtBoundary300(const uintptr_t* fields, uintptr_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::end; description (ours): builds the current iterator state, following the next chunk when needed.
+uintptr_t* BSTObjectArena_BSTTuple_CDXInfoKey_BSTObjectArenaScrapAlloc_end(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
     uintptr_t current = fields[5];
     if (chunk && current >= chunk + 0x300) {
@@ -1597,7 +1451,7 @@ void DestroyINISetting_bWarnFinishedCombinationNoCell_General()
 }   // namespace ns_atexit_BGSCombinedCellGeometryDB_bWarnFinishedCombinationNoCell
 
 // @f4 0x142b67eb0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTextureDB::TextureIDs>::QInstance::instance'
 
 extern char BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance_instance;
 void BSTextureDB_TextureIDs_dtor(void *object);

@@ -15,11 +15,11 @@ struct Container {
     uint8_t* data;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_StringDataPtr(Container* self);
+int64_t Scaleform_HashSetBase_findIndexAlt_StringDataPtr(Container* self, const int&);
 
-void* Scaleform_HashSetBase_GetAlt_StringDataPtr(Container* self)
+void* Scaleform_HashSetBase_GetAlt_StringDataPtr(Container* self, const int& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_StringDataPtr(self);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_StringDataPtr(self, key);
     if (index >= 0)
         return self->data + (index * 5) * 8 + 0x20;
     return 0;

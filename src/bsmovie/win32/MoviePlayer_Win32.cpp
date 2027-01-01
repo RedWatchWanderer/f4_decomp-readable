@@ -19,6 +19,7 @@
 #include "types/BSTriShape.h"
 #include "enums/BSGraphics.h"
 #include "enums/Movie_PLAYING_STATE.h"
+#include "BSTArray.inl"
 
 // @f4 0x142485000  bsmovie/win32/MoviePlayer_Win32.cpp:851
 namespace ns_Movie_OpenBink {
@@ -707,9 +708,10 @@ void CreateShaders()
 }
 
 // @f4 0x142485a10  bsmovie/win32/MoviePlayer_Win32.cpp:136
+// src: PDB 1.10.155 name Round_up_to_next_2_power.
 // Rounds a size up to the next bucket: values up to 2 are kept, then 4, 8, 16, 32, 64, 128, 256, 512, and 1024
-// for anything larger.  src: reasoned name
-unsigned int RoundUpToBucketSize(unsigned int value)
+// for anything larger.
+unsigned int Round_up_to_next_2_power(unsigned int value)
 {
     if (value > 16) {
         if (value > 64) {
@@ -1251,19 +1253,4 @@ Object* BSAutoLock_BSGraphics_Renderer_BSAutoLockDefaultPolicy_ctor(Object* apTh
 }   // namespace ns_BSAutoLock_BSGraphics_Renderer_BSAutoLockDefaultPolicy_ctor
 
 // @f4 0x142486c20  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_AddUninitialized {
-struct NiPointerBSTriShape;  // NiPointer<BSTriShape>
-
-// BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator>
-struct NiPointerBSTriShapeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerBSTriShapeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<BSTriShape>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_BSTriShape_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator>::AddUninitialized();

@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatPathUtilities in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
@@ -35,6 +37,7 @@
 #include "shared/CombatPathRequestOrbit.h"
 #include "shared/CombatPathRequestStandard.h"
 #include "enums/BSCRC32.h"
+#include "NiPoint3.h"
 
 // @f4 0x14121eb20  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone {
@@ -577,11 +580,6 @@ private:
     CombatFlagsT<int> Flags;
 };
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO;
 class CombatPathingGoalPolicy {
     CombatPathingRequest* pRequest;
@@ -993,14 +991,6 @@ inline MemoryManager& GetMemoryManager()
     return MemoryManager_Instance_cbuffer;
 }
 
-// src: modding community (NiPoint3)
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 // Four bounds that start at the lowest float.
 struct CombatPathBounds {
@@ -1435,11 +1425,6 @@ template<class Request> class CombatPathRequest {
 class CombatPathRequestStraightPath : public CombatPathRequest<CombatPathingRequestStandard> {};
 
 extern float CombatPath_DEFAULT_RADIUS;
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO;
 class TESForm;
 class BGSWorldLocation {
@@ -4803,8 +4788,8 @@ void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFollow(
 }
 
 // @f4 0x1412217c0  bscore/BSTArray.inl:481
-// src: REASONED returns the address of the indexed entry using the observed byte stride.
-const uint8_t* GetArrayEntryAt0Stride38(const uint8_t* const* fields, uint32_t index) {
+// src: PDB 1.10.155 name BSTArray::GetAt; description (ours): returns the address of the indexed entry using the observed byte stride.
+const uint8_t* BSTArray_BSPathingStart_BSTArrayHeapAllocator_GetAt(const uint8_t* const* fields, uint32_t index) {
     return fields[0] + static_cast<size_t>(index) * 0x38;
 }
 

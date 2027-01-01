@@ -304,6 +304,7 @@ void EffectSettingCollection_EnableEffect(const char* name)
 }
 
 // @f4 0x140072810  shared/magic/EffectSettingCollection.cpp:198
+// src: PDB 1.10.155 name EffectSettingCollection::SortByName.
 inline const char *QueryComparableText(const void *owner) {
   const void *component = static_cast<const uint8_t *>(owner) + 0x20;
   typedef const char *(*Query)(const void *);
@@ -312,7 +313,7 @@ inline const char *QueryComparableText(const void *owner) {
 }
 
 // src: reasoned comparison of the text supplied by two embedded interfaces.
-int CompareEmbeddedInterfaceText(const void *first, const void *second) {
+int EffectSettingCollection_SortByName(const void *first, const void *second) {
   const char *right = QueryComparableText(second);
   const char *left = QueryComparableText(first);
   return strcmp(left, right);
@@ -572,29 +573,31 @@ void EffectSettingCollection_CreateDefaultEffects(void)
 }   // namespace ns_EffectSettingCollection_CreateDefaultEffects
 
 // @f4 0x140072ce0  shared/magic/EffectSettingCollection.cpp:32
+// src: PDB 1.10.155 name EffectSettingCollection::GetUsageMonitorEffectSetting.
 class EffectSetting;
 extern EffectSetting* pUsageMonitorEffectSetting;
 
-// src: reasoned name; returns the shared effect-setting reference.
-EffectSetting* GetSharedEffectSetting()
+// description (ours): returns the shared effect-setting reference.
+EffectSetting* EffectSettingCollection_GetUsageMonitorEffectSetting()
 {
     return pUsageMonitorEffectSetting;
 }
 
 // @f4 0x140072cf0  shared/magic/EffectSettingCollection.cpp:58
-// src: reasoned name; clears two adjacent eight-byte values.
-void* ClearValuePairStorage(void* storage)
+// src: PDB 1.10.155 name EffectSettingCollection::EffectSettingCollection; description (ours): clears two adjacent eight-byte values.
+void* EffectSettingCollection_ctor(void* storage)
 {
     return memset(storage, 0, 2 * sizeof(uint64_t));
 }
 
 // @f4 0x140072d10  shared/magic/EffectSettingCollection.cpp:64
+// src: PDB 1.10.155 name EffectSettingCollection::~EffectSettingCollection.
 struct EffectSettingCollection;
 extern void EffectSettingCollection_ClearData(EffectSettingCollection* collection);
 extern void BSSimpleList_EffectSetting_dtor(EffectSettingCollection* collection);
 
-// src: reasoned name; performs both stages of collection cleanup.
-void CleanupEffectCollection(EffectSettingCollection* collection)
+// description (ours): performs both stages of collection cleanup.
+void EffectSettingCollection_dtor(EffectSettingCollection* collection)
 {
     EffectSettingCollection_ClearData(collection);
     BSSimpleList_EffectSetting_dtor(collection);
@@ -873,7 +876,7 @@ void atexit_EffectSettingCollection_Instance()
 
 // @f4 0x142b530f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection()
 {
@@ -881,7 +884,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetti
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSettingCollection
 
 // @f4 0x142b53100
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSettingCollection()
 {

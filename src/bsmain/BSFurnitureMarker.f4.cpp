@@ -1,4 +1,5 @@
 // Functions of bsmain/BSFurnitureMarker in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdlib>
@@ -8,14 +9,10 @@
 #include <stdlib.h>
 #include "NiExtraData.h"
 #include "types/BSFurnitureMarker.h"
+#include "BSFixedString.h"
 
 // @f4 0x141cc6bf0  bsmain/BSFurnitureMarker.cpp:207
 namespace ns_BSFurnitureMarkerNode_CreateObject {
-class BSFixedString {
-public:
-    BSFixedString(const char*);
-    const char* pData;
-};
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
 extern char MemoryManager_Instance_cbuffer[];
 extern BSFixedString BSFurnitureMarkerNode_TagS, BSFixedString_QEmptyString_empty;

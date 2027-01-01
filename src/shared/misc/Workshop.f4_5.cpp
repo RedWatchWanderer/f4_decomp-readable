@@ -8,6 +8,7 @@
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "TESObjectREFR.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "TESForm.h"
 
 // @f4 0x140242160  shared/misc/Workshop.cpp:2528
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -355,14 +356,6 @@ public:
 };
 
 class TESFile;
-
-class TESForm
-{
-public:
-    TESFile* GetFile(int aiIndex);
-    static void AddCompileIndex(uint32_t& auiFormID, TESFile* apFile);
-};
-
 
 struct PoweredCollector
 {

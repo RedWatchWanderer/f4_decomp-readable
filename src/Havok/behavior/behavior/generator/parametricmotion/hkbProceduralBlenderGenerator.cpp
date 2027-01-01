@@ -324,13 +324,30 @@ extern void hkStringPtr_ctor(uint64_t);
 extern void hkStringPtr_dtor(uint64_t);
 extern void hkbProceduralBlenderGenerator_createBlender(uint64_t, uint64_t);
 
+struct hkbProceduralBlenderGenerator {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual uint64_t isValid(uint64_t, uint64_t);
+};
+
 void hkbProceduralBlenderGenerator_precompute(int64_t *self,uint64_t context)
 {
   char value1;
   uint8_t buffer8 [8];
 
   hkStringPtr_ctor((uint64_t)(buffer8));
-  value1 = (char)(((Callback3R)(*(uint64_t *)(*self + 0x68)))((uint64_t)(self), (uint64_t)(0), (uint64_t)(buffer8)));
+  value1 = (char)(reinterpret_cast<hkbProceduralBlenderGenerator*>(self)->isValid((uint64_t)(0), (uint64_t)(buffer8)));
   if (value1 != '\0') {
     hkbProceduralBlenderGenerator_createBlender((uint64_t)(self), (uint64_t)(context));
   }
@@ -682,7 +699,7 @@ void hkbProceduralBlenderGenerator_operator_delete(GameObject* object, uint64_t 
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141a66e40  Havok/common/base/types/hkrefptr.inl:109
@@ -741,52 +758,7 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141a66f50  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkbNodeChildInfo_expandOne {
-typedef unsigned short hkUint16;
-
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    // Default-constructs n elements (the non-POD path).
-    template<typename T>
-    static void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T();
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // Appends one default-constructed element and returns it.
-    // src: PC_PDB_2019 0x141a66f50
-    T& _expandOne(hkMemoryAllocator& alloc)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::construct(m_data + m_size, 1);
-        return m_data[m_size++];
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
 class hkbNode;
-
 struct hkbNodeChildInfo
 {
     hkbNodeChildInfo() : m_node(0), m_nodeInfo(0), m_weight(0) {}
@@ -795,9 +767,8 @@ struct hkbNodeChildInfo
     hkbNodeInfo* m_nodeInfo;
     int          m_weight;
 };
-
-template hkbNodeChildInfo& hkArrayBase<hkbNodeChildInfo>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkbNodeChildInfo_expandOne
+template ns_hkArrayBase_hkbNodeChildInfo_expandOne::hkbNodeChildInfo& hkArrayBase<ns_hkArrayBase_hkbNodeChildInfo_expandOne::hkbNodeChildInfo>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141a66fc0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_expandOne {
@@ -809,9 +780,7 @@ public:
 private:
     char m_bool;
 };
-
 class hkbNode;
-
 struct hkbNodeChildInfo
 {
     hkbNodeChildInfo() : m_node(0), m_nodeClone(0) {}
@@ -823,35 +792,8 @@ struct hkbNodeChildInfo
     hkBool m_syncToParent;
     hkBool m_stopped;
 };
-
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    Element& expandOne();
-};
-
-// src: PC_PDB_2019 0x141a66fc0
-template <>
-hkbNodeChildInfo& hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::expandOne()
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkbNodeChildInfo));
-    new (m_data + m_size) hkbNodeChildInfo;
-    return m_data[m_size++];
-}
 }   // namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_expandOne
+template ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_expandOne::hkbNodeChildInfo& hkArray<ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_expandOne::hkbNodeChildInfo, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141a67030  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_hkbBlenderGenerator_setAndDontIncrementRefCount {

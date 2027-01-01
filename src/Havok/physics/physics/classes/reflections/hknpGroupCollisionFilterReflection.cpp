@@ -7,7 +7,7 @@
 
 // @f4 0x141e062f0  Havok/physics/physics/classes/reflections/hknpGroupCollisionFilterReflection.cpp:63
 namespace ns_finishLoadedObjecthknpGroupCollisionFilter {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hknpGroupCollisionFilter_vftable;
 
@@ -22,7 +22,7 @@ void finishLoadedObjecthknpGroupCollisionFilter(void* p)
 
 // @f4 0x141e06310  Havok/physics/physics/classes/reflections/hknpGroupCollisionFilterReflection.cpp:69
 namespace ns_cleanupLoadedObjecthknpGroupCollisionFilter {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpGroupCollisionFilter;
 

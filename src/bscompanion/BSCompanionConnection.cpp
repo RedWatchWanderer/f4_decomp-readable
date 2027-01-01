@@ -246,7 +246,7 @@ struct BSTListNode_Json_Value  // src: PDB 1.10.155
 struct CallbackVtbl  // src: PDB 1.10.155
 {
     void* copied[4];
-    void (*DeleteThis)(void* impl, bool local);
+    void (*_Delete_this)(void* impl, bool local);
 };
 
 struct std_function  // src: PDB 1.10.155
@@ -327,7 +327,7 @@ BSCompanionConnection::~BSCompanionConnection()
     {
         CallbackVtbl* vtbl = *(CallbackVtbl**)impl;
         bool local = (impl != callback);
-        vtbl->DeleteThis(impl, local);
+        vtbl->_Delete_this(impl, local);
         callback->_Impl = nullptr;
     }
     impl = callback->_Impl;
@@ -335,7 +335,7 @@ BSCompanionConnection::~BSCompanionConnection()
     {
         CallbackVtbl* vtbl = *(CallbackVtbl**)impl;
         bool local = (impl != callback);
-        vtbl->DeleteThis(impl, local);
+        vtbl->_Delete_this(impl, local);
         callback->_Impl = nullptr;
     }
 
@@ -413,7 +413,7 @@ struct BSCompanionConnection {
     void End() const;
 };
 
-// src: Windows import (ReleaseSemaphore); releases the semaphore once. Name unknown.
+// src: Windows import (ReleaseSemaphore); releases the semaphore once.
 void BSCompanionConnection::End() const
 {
     ReleaseSemaphore(SendSemaphore, 1, 0);

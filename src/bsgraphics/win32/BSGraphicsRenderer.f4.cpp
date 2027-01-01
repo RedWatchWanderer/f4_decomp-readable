@@ -9,7 +9,7 @@ namespace ns_init_NVHBAO_fBias {
 void atexit_NVHBAO_fBias();
 extern Setting NVHBAO_fBias; // src: fBias:NVHBAO
 
-// src: reasoned name, restores the thread memory context on scope exit
+// Original: dynamic initializer for 'NVHBAO::fBias'. src: reasoned name, restores the thread memory context on scope exit
 struct AutoMemoryContext {
     uint32_t previous;
     AutoMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
@@ -44,7 +44,7 @@ namespace ns_init_NVHBAO_fBlurSharpness {
 void atexit_NVHBAO_fBlurSharpness();
 extern Setting NVHBAO_fBlurSharpness; // src: fBlurSharpness:NVHBAO
 
-// src: reasoned name, restores the thread memory context on scope exit
+// Original: dynamic initializer for 'NVHBAO::fBlurSharpness'. src: reasoned name, restores the thread memory context on scope exit
 struct AutoMemoryContext {
     uint32_t previous;
     AutoMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
@@ -79,7 +79,7 @@ namespace ns_init_NVHBAO_fBlurSharpnessProfileBackgroundViewDepth {
 void atexit_NVHBAO_fBlurSharpnessProfileBackgroundViewDepth();
 extern Setting NVHBAO_fBlurSharpnessProfileBackgroundViewDepth; // src: fBlurSharpnessProfileBackgroundViewDepth:NVHBAO
 
-// src: reasoned name, restores the thread memory context on scope exit
+// Original: dynamic initializer for 'NVHBAO::fBlurSharpnessProfileBackgroundViewDepth'. src: reasoned name, restores the thread memory context on scope exit
 struct AutoMemoryContext {
     uint32_t previous;
     AutoMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
@@ -114,7 +114,7 @@ namespace ns_init_NVHBAO_fBlurSharpnessProfileForegroundSharpnessScale {
 void atexit_NVHBAO_fBlurSharpnessProfileForegroundSharpnessScale();
 extern Setting NVHBAO_fBlurSharpnessProfileForegroundSharpnessScale; // src: fBlurSharpnessProfileForegroundSharpnessScale:NVHBAO
 
-// src: reasoned name, restores the thread memory context on scope exit
+// Original: dynamic initializer for 'NVHBAO::fBlurSharpnessProfileForegroundSharpnessScale'. src: reasoned name, restores the thread memory context on scope exit
 struct AutoMemoryContext {
     uint32_t previous;
     AutoMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
@@ -149,7 +149,7 @@ namespace ns_init_NVHBAO_fBlurSharpnessProfileForegroundViewDepth {
 void atexit_NVHBAO_fBlurSharpnessProfileForegroundViewDepth();
 extern Setting NVHBAO_fBlurSharpnessProfileForegroundViewDepth; // src: fBlurSharpnessProfileForegroundViewDepth:NVHBAO
 
-// src: reasoned name, restores the thread memory context on scope exit
+// Original: dynamic initializer for 'NVHBAO::fBlurSharpnessProfileForegroundViewDepth'. src: reasoned name, restores the thread memory context on scope exit
 struct AutoMemoryContext {
     uint32_t previous;
     AutoMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
@@ -184,7 +184,7 @@ namespace ns_init_NVHBAO_fCoarseAO {
 void atexit_NVHBAO_fCoarseAO();
 extern Setting NVHBAO_fCoarseAO; // src: fCoarseAO:NVHBAO
 
-// src: reasoned name, restores the thread memory context on scope exit
+// Original: dynamic initializer for 'NVHBAO::fCoarseAO'. src: reasoned name, restores the thread memory context on scope exit
 struct AutoMemoryContext {
     uint32_t previous;
     AutoMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
@@ -219,7 +219,7 @@ namespace ns_init_NVHBAO_fDepthThresholdMaxViewDepth {
 void atexit_NVHBAO_fDepthThresholdMaxViewDepth();
 extern Setting NVHBAO_fDepthThresholdMaxViewDepth; // src: fDepthThresholdMaxViewDepth:NVHBAO
 
-// src: reasoned name, restores the thread memory context on scope exit
+// Original: dynamic initializer for 'NVHBAO::fDepthThresholdMaxViewDepth'. src: reasoned name, restores the thread memory context on scope exit
 struct AutoMemoryContext {
     uint32_t previous;
     AutoMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
@@ -254,7 +254,7 @@ namespace ns_init_NVHBAO_fDepthThresholdSharpness {
 void atexit_NVHBAO_fDepthThresholdSharpness();
 extern Setting NVHBAO_fDepthThresholdSharpness; // src: fDepthThresholdSharpness:NVHBAO
 
-// src: reasoned name, restores the thread memory context on scope exit
+// Original: dynamic initializer for 'NVHBAO::fDepthThresholdSharpness'. src: reasoned name, restores the thread memory context on scope exit
 struct AutoMemoryContext {
     uint32_t previous;
     AutoMemoryContext(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }

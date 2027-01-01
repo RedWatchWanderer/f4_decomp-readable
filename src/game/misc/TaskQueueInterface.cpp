@@ -59,6 +59,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_VatsEffectTarget.h"
 #include "layout/NiPointer_NiNode.h"
+#include "BSTSet.h"
 
 // @f4 0x140d57f00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TaskQueueInterface_lambda_3917b636_operator_call {
@@ -1596,15 +1597,6 @@ struct Event {
     uint64_t unk78;
 };
 
-struct Actor {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    long m_uiRefCount;
-};
-
 struct BSPackedTaskQueue {
     virtual bool unk00(Event* event);
     virtual bool Push(Event* event);
@@ -2519,11 +2511,6 @@ void TaskQueueInterface::QueueAttachEnchantmentVisuals(TESObjectREFR* apRef) {
 
 // @f4 0x140d5af30  game/misc/TaskQueueInterface.cpp:953
 namespace ns_TaskQueueInterface_QueueAttachWeapon {
-// An object with an atomic reference count at +0x28.  src: reasoned (lock inc at +0x28)
-struct Actor {
-    char unk00[0x28];
-    volatile long m_uiRefCount;
-};
 
 // An object with an atomic reference count at +8.  src: reasoned (NiRefObject layout)
 struct TBO_InstanceData {
@@ -2975,7 +2962,7 @@ extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 extern "C" uint8_t TaskQueueInterface_bActive;
 extern "C" uint32_t TaskQueueInterface_ThreadID;
 
-// The event dispatch lock.  src: reasoned name
+// The event dispatch lock.  src: PDB 1.10.155 (name)
 struct BSSpinLock
 {
     uint32_t OwningThread;   // 0x00
@@ -3016,7 +3003,7 @@ struct DispatchEvent
 struct DispatchVtbl
 {
     void* m_pSlot0;
-    bool (*m_pfnDispatch)(void* self, DispatchEvent* event);
+    bool (*Push)(void* self, DispatchEvent* event);
 };
 
 struct BSPackedTaskQueue
@@ -3031,7 +3018,7 @@ struct TaskQueueInterface
     void QueueUpdate3D(TESObjectREFR* object, uint32_t argument);
 };
 
-// src: reasoned name — raises the object's event, dispatching it under the lock.
+// src: PDB 1.10.155 (name) — raises the object's event, dispatching it under the lock.
 void TaskQueueInterface::QueueUpdate3D(TESObjectREFR* apRef, uint32_t aiFlags)
 {
     if (!apRef)
@@ -3053,7 +3040,7 @@ void TaskQueueInterface::QueueUpdate3D(TESObjectREFR* apRef, uint32_t aiFlags)
         {
             BSSpinLock_Lock(&ActiveQueueLock, 0);
 
-            bool handled = pActiveQueue->m_pVtable->m_pfnDispatch(pActiveQueue, &task);
+            bool handled = pActiveQueue->m_pVtable->Push(pActiveQueue, &task);
 
             uint32_t count = ActiveQueueLock.uiLockCount;
             uint32_t next = count - 1;
@@ -3080,13 +3067,6 @@ void TaskQueueInterface::QueueUpdate3D(TESObjectREFR* apRef, uint32_t aiFlags)
 // @f4 0x140d5b7b0  game/misc/TaskQueueInterface.cpp:1185
 namespace ns_TaskQueueInterface_QueueCharacterReset3D {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-class Actor
-{
-public:
-    char pad000[0x28];
-    volatile long m_uiRefCount;             // 0x28
-};
 
 struct BSPackedTask
 {
@@ -3160,11 +3140,6 @@ extern bool TaskQueueInterface_bActive;
 extern unsigned long TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
-struct Actor {
-    unsigned char unk0[0x28];
-    long m_uiRefCount;
-};
-
 struct BSPackedTask {
     int type;
     unsigned int unk04;
@@ -3237,12 +3212,6 @@ extern char TaskQueueInterface_bActive;
 extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
 
-struct Actor
-{
-    char pad00[0x28];
-    volatile long m_uiRefCount;
-};
-
 struct Request
 {
     uint32_t type;
@@ -3300,14 +3269,9 @@ void TaskQueueInterface::TaskQueueInterface_QueueActorSetRotation(Actor* arActor
 
 // @f4 0x140d5bd90  game/misc/TaskQueueInterface.cpp:1317
 namespace ns_TaskQueueInterface_QueueActorTriggerPain {
-// TaskQueueInterface_QueueActorTriggerPain: stage a state-change message and hand it to the sink on the
+// TaskQueueInterface::QueueActorTriggerPain: stage a state-change message and hand it to the sink on the
 // owning thread; otherwise take the global lock and let the sink decide whether
 // the slow path is still required.  // src: reasoned name
-
-struct Actor {
-    uint8_t pad[0x28];
-    volatile long m_uiRefCount;             // 0x28
-};
 
 struct BSPackedTaskQueue {
     virtual void unusedVirtual() = 0;
@@ -4225,15 +4189,6 @@ extern BSSpinLock ActiveQueueLock;
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 void TaskQueueInterface_TaskUnpackFunc(LocalMessage*);
-
-struct Actor {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    long m_uiRefCount;
-};
 
 struct Message {
     uint32_t type;
@@ -5576,7 +5531,7 @@ struct MessageTarget {
     void* receiver; // +0x10
 };
 
-// A reference-counted engine object carried by a message.  src: reasoned name
+// A reference-counted engine object carried by a message.  src: PDB 1.10.155 (name)
 struct TESObjectREFR {
     uint8_t pad00[0x28];
     volatile long m_uiRefCount; // +0x28
@@ -5610,6 +5565,11 @@ extern "C" __declspec(dllimport) uint32_t GetCurrentThreadId();
 
 typedef bool (*ReceiveFn)(void* receiver, void* message);
 
+struct BSPackedTaskQueue {
+    virtual void Unk00();
+    virtual bool Push(void*);
+};
+
 // Hands a reference to the receiver on the owning thread, or processes it here
 // when the queue is off or the caller already is the owning thread.
 // src: reasoned name
@@ -5627,7 +5587,7 @@ void SendReference(void* holder, TESObjectREFR* arRef)
             BSSpinLock_Lock(&ActiveQueueLock, 0);
 
             void* receiver = ((MessageTarget*)holder)->receiver;
-            bool handled = ((ReceiveFn)(*(void***)receiver)[1])(receiver, &task);
+            bool handled = reinterpret_cast<BSPackedTaskQueue*>(receiver)->Push(&task);
 
             uint32_t count = ActiveQueueLock.lockCount;
             uint32_t remaining = count - 1;
@@ -5771,7 +5731,7 @@ struct TaskQueueInterface
     void QueueInventoryItemStackUpdated(const layout::BSPointerHandle_TESObjectREFR* value, TESBoundObject* payload);
 };
 
-// src: reasoned name — posts the value and payload to the sink, or queues them.
+// src: PDB 1.10.155 (name) — posts the value and payload to the sink, or queues them.
 void TaskQueueInterface::QueueInventoryItemStackUpdated(const layout::BSPointerHandle_TESObjectREFR* ahOwner, TESBoundObject* apObject)
 {
     if (!apObject)
@@ -6381,7 +6341,7 @@ struct ObjectVTable {
     void* pad000[0xa0 / 8];
     void* (*acquire)(NiAVObject*);          // +0xa0
     void* pad0a8[(0x168 - 0xa8) / 8];
-    void (*setActive)(NiAVObject*, bool);   // +0x168
+    void (*SetAppCulled)(NiAVObject*, bool);   // +0x168
 };
 
 struct NiAVObject {
@@ -6393,7 +6353,7 @@ struct NiAVObject {
 int TaskQueueInterface_lambda_49578dbc_helper_func_cdecl(NiAVObject* apObj)
 {
     if (apObj->vtable->acquire(apObj) != NULL)
-        apObj->vtable->setActive(apObj, true);
+        apObj->vtable->SetAppCulled(apObj, true);
 
     return BSVisit::Continue;
 }
@@ -7566,7 +7526,7 @@ public:
     virtual void AttachProperty();
     virtual void SetMaterialNeedsUpdate();
     virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetCollisionActive(bool active);  // 0x168
+    virtual void SetAppCulled(bool active);  // 0x168
 };
 
 // Array of child objects: data, capacity, count.
@@ -7631,7 +7591,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_93b8699e(NiAVObject* apAVObject, 
     int result = 0;
     if (apAVObject) {
         if (apAVObject->GetCollisionObject())
-            apAVObject->SetCollisionActive(false);
+            apAVObject->SetAppCulled(false);
         NiNode* node = apAVObject->IsNode();
         if (node) {
             uint32_t count = node->children.GetSize();
@@ -7648,11 +7608,11 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_93b8699e(NiAVObject* apAVObject, 
 
 // @f4 0x140d64be0  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_NiNodeSetHashPolicy {
-void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void* apThis);
+void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_NiNodeSetHashPolicy(void* apThis)
+void* BSTScatterTable_ctor_NiNodeSetHashPolicy(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_NiNodeSetHashPolicy(apThis);
+	BSTScatterTableBase_ctor_NiNodeSetHashPolicy(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_NiNodeSetHashPolicy
@@ -7721,24 +7681,24 @@ HashTable* BSTScatterTableBase_ctor_NiNodeSetHashPolicy(HashTable* table, uint32
 
 // @f4 0x140d64d60  bscore/bstset.h:192
 namespace ns_BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_ctor {
-void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void*);
+void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void*, unsigned int);
 
-void* BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_ctor(void* apArg1)
+void* BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_ctor(void* apArg1, unsigned int auiSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_NiNodeSetHashPolicy(ptr);
+    BSTScatterTableBase_ctor_NiNodeSetHashPolicy(ptr, auiSize);
     return apArg1;
 }
 }   // namespace ns_BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_ctor
 
 // @f4 0x140d64d80  bscore/bstset.h:60
 namespace ns_BSTSetBase_ctor_NiPointer {
-void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void*);
+void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void*, unsigned int);
 
-void* BSTSetBase_ctor_NiPointer(void* apArg1)
+void* BSTSetBase_ctor_NiPointer(void* apArg1, unsigned int auiSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_NiNodeSetHashPolicy(ptr);
+    BSTScatterTableBase_ctor_NiNodeSetHashPolicy(ptr, auiSize);
     return apArg1;
 }
 }   // namespace ns_BSTSetBase_ctor_NiPointer
@@ -7857,33 +7817,7 @@ void BSTSetBase_dtor_NiPointer(Object* apArg1)
 }   // namespace ns_BSTSetBase_dtor_NiPointer
 
 // @f4 0x140d64f70  bscore/bstset.h:31
-namespace ns_BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor {
-// Reference-counted engine object (NiRefObject layout): slot 1 deletes the object.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;  // 0x08
-};
-
-// Counted pointer (NiPointer).
-struct BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode
-{
-    NiRefObject* Item;
-
-    void BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor();
-};
-
-// Destructor: drops the reference, deleting the object on the last release.
-void BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode::BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor()
-{
-    NiRefObject* held = Item;
-    if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0)
-        held->DeleteThis();
-}
-}   // namespace ns_BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor
+template BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>::~BSTSetKeyValuePolicy();
 
 // @f4 0x140d64f90  bscore/BSTScatterTable.h:807
 // Does nothing (an empty override or callback).
@@ -7897,7 +7831,7 @@ void BSTScatterTableBase_ConstIterator_dtor_NiPointer()
 // with 1 in edx to free).
 struct BSTextureSet {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -7918,7 +7852,7 @@ RefCell42a* NiPointer_BSTextureSet_operator_assign_TaskQueueInterface(RefCell42a
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -8047,44 +7981,10 @@ void* TaskQueueInterface_scalar_deleting_dtor(void* apArg1, unsigned char apArg2
 }   // namespace ns_TaskQueueInterface_scalar_deleting_dtor
 
 // @f4 0x140d651e0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_NiPointer_NiNode_BSTSetKeyValuePolicy {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_NiPointer_NiNode_BSTSetKeyValuePolicy(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiPointer_NiNode_BSTSetKeyValuePolicy
+template BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 
 // @f4 0x140d652d0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPointer_NiNode_BSTSetKeyValuePolicy {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_NiPointer_NiNode_BSTSetKeyValuePolicy(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPointer_NiNode_BSTSetKeyValuePolicy
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>*) const;
 
 // @f4 0x140d653d0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_NiNodeSetHashPolicy {
@@ -8324,7 +8224,7 @@ namespace ns_BSPackedTaskQueue_Process {
 // The object's virtual table; slot 4 is the buffer predicate.  src: reasoned name
 struct ObjectVTable {
     void* m_pad000[4];
-    bool (*m_pMethod4)(void* self, void* buf);   // +0x20
+    bool (*TryPop)(void* self, void* buf);   // +0x20
 };
 
 // The object.  src: reasoned name
@@ -8335,7 +8235,7 @@ struct BSPackedTaskQueue {
     bool Process();
 };
 
-// Drains the buffer until the predicate returns false.  src: reasoned name
+// Drains the buffer until the predicate returns false.  src: PDB 1.10.155 (name)
 bool BSPackedTaskQueue::Process()
 {
     uint8_t task[0x80];
@@ -8344,7 +8244,7 @@ bool BSPackedTaskQueue::Process()
     bool more = true;
     while (more)
     {
-        more = m_pVTable->m_pMethod4(this, task);
+        more = m_pVTable->TryPop(this, task);
         if (more)
             pUnpackFunc(task);
     }
@@ -8882,7 +8782,7 @@ void init_bhkConvert_vHk2BSScaleSC_TaskQueueInterface()
 // @f4 0x142bdc6f0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -8897,7 +8797,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bdc750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueInterface()
 {
@@ -8906,7 +8806,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TaskQueueIn
 
 // @f4 0x142bdc760
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQueueInterface()
 {
@@ -8915,7 +8815,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TaskQ
 
 // @f4 0x142bdc770
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TaskQueueInterface()
 {
@@ -8924,7 +8824,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TaskQueueInt
 
 // @f4 0x142bdc780
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterface()
 {
@@ -8932,7 +8832,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterfac
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_TaskQueueInterface
 
 // @f4 0x142bdc790
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TaskQueueInterface()
 {
@@ -8940,7 +8840,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TaskQueueInterfac
 
 // @f4 0x142bdc7a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TaskQueueInterface()
 {
@@ -8949,7 +8849,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TaskQueueInter
 
 // @f4 0x142bdc7b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TaskQueueInterface()
 {
@@ -8958,7 +8858,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_TaskQueueInte
 
 // @f4 0x142bdc7c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueInterface()
 {
@@ -8966,7 +8866,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueI
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_TaskQueueInterface
 
 // @f4 0x142bdc7d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TaskQueueInterface::QueueCellTransformChildTask::DynamicNodeName'
 
 extern char DynamicNodeName;
 void BSFixedString_dtor(void *object);
@@ -8975,7 +8875,7 @@ void atexit_TaskQueueInterface_QueueCellTransformChildTask_DynamicNodeName() { B
 
 // @f4 0x142bdc7e0
 namespace ns_atexit_ForcedDeferredCellNodes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ForcedDeferredCellNodes'
 
 extern char ForcedDeferredCellNodes_at_8;
 void BSTScatterTableBase_dtor_NiNodeSetHashPolicy(void *object);

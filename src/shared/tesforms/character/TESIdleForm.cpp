@@ -2147,8 +2147,8 @@ void TESIdleForm_SetFlag_Object::TESIdleForm_SetFlag(uint8_t mask, bool on)
 }
 
 // @f4 0x1405a9e70  shared/tesforms/character/TESIdleForm.h:137
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt2AMask1(uint8_t* fields, bool enabled) {
+// src: PDB 1.10.155 name TESIdleForm::SetLooseIdle; description (ours): sets or clears one field bit according to the requested state.
+void TESIdleForm_SetLooseIdle(uint8_t* fields, bool enabled) {
     if (enabled) {
         fields[42] |= 0x1;
     } else {
@@ -2252,8 +2252,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm
 
@@ -2273,7 +2273,7 @@ void init_sIdleFactory()
 
 // @f4 0x142b6e380
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_TESIdleForm()
 {

@@ -428,7 +428,7 @@ public:
     virtual void v03();
     virtual void WriteUInt32(uint32_t value);
     virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void WriteBool(bool value);
+    virtual void DoWrite(bool value);
 };
 
 // src: RTTI (.?AVMovementHandlerAgentStandard@@); fields from this function
@@ -468,7 +468,7 @@ void MovementHandlerAgentStandard_SaveGame(MovementHandlerAgentStandard* agent, 
     arStream->WriteFloat(agent->State_LastFrameMomentumVectorRotationVelocity_x);
     arStream->WriteFloat(agent->State_LastFrameMomentumVectorRotationVelocity_y);
     arStream->WriteFloat(agent->State_LastFrameMomentumVectorRotationVelocity_z);
-    arStream->WriteBool(agent->State_bLastFrameNonAnimatedNoSpeedRotateTowardsDesired);
+    arStream->DoWrite(agent->State_bLastFrameNonAnimatedNoSpeedRotateTowardsDesired);
 }
 }   // namespace ns_MovementHandlerAgentStandard_SaveGame
 
@@ -486,7 +486,7 @@ public:
     virtual bool ReadChar(char&);
     virtual bool ReadByte(unsigned char&);
     virtual bool ReadString(char*&);
-    virtual bool ReadBool(bool&);
+    virtual bool DoRead(bool&);
     virtual void Slot11();
     virtual void Slot12();
     virtual void DoReadPathingRequest();
@@ -563,7 +563,7 @@ void MovementHandlerAgentStandard::LoadGame(BSPathingStreamRead& arStream)
 
     ReadPoint(arStream, lastRequestedVelocity);
     if (arStream.GetDynamicDataVersionNumber() >= 9)
-        arStream.ReadBool(useRequestedMovement);
+        arStream.DoRead(useRequestedMovement);
     else
         useRequestedMovement = false;
 
@@ -1566,7 +1566,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentStandard()
 
 // @f4 0x142c03ce0
 namespace ns_atexit_autoRegisterMovementHandlerAgentStandard {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentStandard'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentStandard;
@@ -1756,7 +1756,7 @@ void DestroyINISetting_fMaxAngleToCrossBlend_Pathfinding()
 
 // @f4 0x142c03e70
 namespace ns_atexit_MovementHandlerAgentStandard_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentStandard::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentStandard;
 void BSFixedString_dtor(void *object);

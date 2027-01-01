@@ -1,4 +1,5 @@
 // Functions of bsplatform/BSCoreServicesManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
@@ -13,6 +14,7 @@
 #include "shared/CallbackBase.h"
 #include "shared/CallbackMove.h"
 #include "shared/DeleterPtrStub.h"
+#include "BSFixedString.h"
 
 // @f4 0x1425dc180  sdk/bethesdanet/bnet-sdk-cpp/include/callback/CallbackBind.h:41
 namespace ns_bnet_CallbackBind_ctor_CMS {
@@ -424,12 +426,6 @@ namespace ns_BSPlatform_BSAsyncRequest_dtor_BSExternalServerStatusInfo {
 // Destructor: reset the stored callback, destroy it as a member, then the base destructor: store the base
 // vtable, destroy the name string and release the observer.
 void bnet_impl_Observer_Release(void *observer);
-
-class BSFixedString {
-public:
-    ~BSFixedString();
-    void *data;
-};
 
 namespace bnet {
 enum BNetError { BNetErrorNone };

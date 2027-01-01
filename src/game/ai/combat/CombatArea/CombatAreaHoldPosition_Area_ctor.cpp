@@ -120,9 +120,9 @@ class IAIWorldLocation {
 public:
   struct Methods {
     void *locationMethods[11];
-    float (*radius)(const IAIWorldLocation *);
+    float (*GetRadius)(const IAIWorldLocation *);
     void *targetMethods[4];
-    bool (*worldLocation)(const IAIWorldLocation *, WorldLocation &);
+    bool (*GetWorldLocation)(const IAIWorldLocation *, WorldLocation &);
     void *update;
     Handle (IAIWorldLocation::*reference)() const;
   };
@@ -162,9 +162,9 @@ CombatAreaHoldPosition::Area::Area(const IAIWorldLocation *apWorldLocation) : pS
     }
     pSpace = TESObjectREFR_GetSpace(spref);
     hRef = spref->TESObjectREFR_GetHandle();
-  } else if (apWorldLocation->methods->worldLocation(apWorldLocation, worldLoc)) {
+  } else if (apWorldLocation->methods->GetWorldLocation(apWorldLocation, worldLoc)) {
     Shape.set(CombatMathUtilities::Sphere(
-        worldLoc.Point, minimumExtent(apWorldLocation->methods->radius(apWorldLocation), fCombatAreaHoldPositionMinimumRadius_uValue_str)));
+        worldLoc.Point, minimumExtent(apWorldLocation->methods->GetRadius(apWorldLocation), fCombatAreaHoldPositionMinimumRadius_uValue_str)));
     pSpace = worldLoc.pSpace;
     hRef = handleFor(spref);
   }

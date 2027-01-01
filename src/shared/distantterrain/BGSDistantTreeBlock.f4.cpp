@@ -1,4 +1,5 @@
 // Functions of shared/distantterrain/BGSDistantTreeBlock in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
@@ -385,31 +386,6 @@ class NiNode;
 class BSGeometry;
 class NiShadeProperty;
 
-// src: modding community, intrusive ownership of scene graph objects
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return object; }
-    T* operator->() const { return object; }
-
-    NiPointer& operator=(T* replacement)
-    {
-        T* previous = object;
-        if (previous != replacement)
-        {
-            if (replacement)
-                replacement->IncRefCount();
-            object = replacement;
-            if (previous)
-                previous->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* object;
-};
 
 // src: modding community, scene object and streaming interface
 class NiObject : public NiRefObject
@@ -503,7 +479,7 @@ public:
     virtual void SetSelectiveUpdateFlags(bool&, bool, bool&);
     virtual void SetAppCulled(bool);
     virtual NiAVObject* GetObjectByName(const BSFixedString&);
-    virtual void SetTreeRenderProperty(NiShadeProperty*);
+    virtual void AttachProperty(NiShadeProperty*);
     virtual void UpdateDownwardPass(NiUpdateData&, unsigned int);
     virtual void UpdateSelectedDownwardPass(NiUpdateData&, unsigned int);
     virtual void UpdateRigidDownwardPass(NiUpdateData&, unsigned int);
@@ -729,7 +705,7 @@ void BGSDistantTreeBlock::Attach()
             translation.x = static_cast<float>(terrain->sBaseCellX) * CELL_WIDTH_FLOAT;
             translation.y = static_cast<float>(terrain->sBaseCellY) * CELL_WIDTH_FLOAT;
             translation.z = 0.0f;
-            shape = group.spGeometry.get();
+            shape = group.spGeometry;
             shape->local.translate.x = translation.x;
             shape->local.translate.z = translation.z;
             shape->local.translate.y = translation.y;
@@ -738,12 +714,12 @@ void BGSDistantTreeBlock::Attach()
             shader->SetFlag(0x24, true);
             SetupInstanceVB(group);
 
-            shape = group.spGeometry.get();
+            shape = group.spGeometry;
             if (shader)
                 shader->SetupGeometry(shape);
             shape->shaderProperty = shader;
-            group.spGeometry->SetTreeRenderProperty(BGSDistantTreeBlock_spSharedAlpha);
-            BGSTerrainManager_spTreeNode->AttachChild(group.spGeometry.get(), true);
+            group.spGeometry->AttachProperty(BGSDistantTreeBlock_spSharedAlpha);
+            BGSTerrainManager_spTreeNode->AttachChild(group.spGeometry, true);
 
             foobar.Reset();
             group.spGeometry->Update(foobar);
@@ -1519,7 +1495,7 @@ struct AutoLightLock {
 
 } // namespace BSResource
 
-extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(void* queue);
+extern BSResource::StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_3(void* queue);
 extern void BSResource_Streamer_ScheduleRequest_BGSDistantTreeBlock(void* streamer, BSResource::StreamRequest* req);
 
 namespace BSResource {
@@ -1542,7 +1518,7 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
     AutoLightLock guard(SchedProtect);
     bool bScheduled = false;
 
-    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(kQueue)) {
+    for (StreamRequest* preq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_3(kQueue); preq != 0; preq = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_3(kQueue)) {
         _mm_mfence();
         Entry* pEntry = preq->pEntry;
         if (pEntry) {
@@ -1584,13 +1560,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 // @f4 0x1407b5560  bsresource/BSResourceEntryDB.h:976
 namespace ns_BSResource_EntryDBBase_EmptyLoadQueue_BGSBttDB {
 // src: PDB 1.10.155
-
-class BSFixedString {
-public:
-    const char* data;
-    BSFixedString();
-    ~BSFixedString();
-};
 
 namespace BGSBttDB { struct DBTraits {}; }
 
@@ -1677,13 +1646,6 @@ void BSResource::EntryDBBase<BSResource::EntryDBTraits<BGSBttDB::DBTraits, BSRes
 
 // @f4 0x1407b5d90  bsresource/BSResourceEntryDB.h:653
 namespace ns_BSResource_EntryDBBase_LoadEntryFromQueue_BGSBttDB {
-class BSFixedString {
-public:
-    BSFixedString();
-    ~BSFixedString();
-    const char* QString() const;
-    void* pData;
-};
 
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -2308,14 +2270,6 @@ void BSResource::Streamer<BSResource::TargetHandle, 1024>::ReleaseRequestList(
 // @f4 0x1407b75f0  bsresource/bsresourcestreamer.h:460
 namespace ns_BSResource_Streamer_Request_BGSDistantTreeBlock {
 namespace BSStringPool { class Entry; }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString& arOther);
-    BSStringPool::Entry* pData;
-};
-
 
 namespace BGSBttDB {
     struct DBTraits {

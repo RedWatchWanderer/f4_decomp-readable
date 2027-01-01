@@ -1,22 +1,15 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "Actor.h"
 #include "TESForm.h"
 #include "BSTSingletonImplicit.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140e86640 (Game/AI/AIProcess_MiddleHigh.cpp)
 
 class BGSAction;
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    ~BSFixedString();
-
-    void* pData;    // 00
-};
 
 // src: PC_PDB_2019 (ActionInput)
 class ActionInput

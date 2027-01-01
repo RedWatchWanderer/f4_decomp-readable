@@ -9,6 +9,9 @@
 #include "shared/Less.h"
 #include "shared/MemoryHeap.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+
 // @f4 0x1424177b0  Scaleform/gfx/as3/obj/xml/as3_obj_xml_xmldocument.cpp:108
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_xml_XMLDocument_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
@@ -420,11 +423,11 @@ struct XMLDocument
 	unsigned __int64 xmlDecl;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(XMLDocument* apThis);
+void Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(XMLDocument* apThis, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-XMLDocument* Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_ctor(XMLDocument* apThis)
+XMLDocument* Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_ctor(XMLDocument* apThis, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(apThis);
+	Scaleform_GFx_AS3_Instances_fl_xml_XMLNode_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_xml_XMLDocument_vftable;
 	apThis->docTypeDecl = 0;
 	apThis->idMap = 0;
@@ -589,11 +592,11 @@ struct XMLNodeType
 	unsigned int TEXT_NODE;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_xml_XMLNodeType_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(XMLNodeType* apThis);
+void Scaleform_GFx_AS3_Class_ctor(XMLNodeType* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-XMLNodeType* Scaleform_GFx_AS3_Classes_fl_xml_XMLNodeType_ctor(XMLNodeType* apThis)
+XMLNodeType* Scaleform_GFx_AS3_Classes_fl_xml_XMLNodeType_ctor(XMLNodeType* apThis, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_xml_XMLNodeType_vftable;
 	apThis->ELEMENT_NODE = 1;
 	apThis->TEXT_NODE = 3;
@@ -918,7 +921,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_xml::XMLDocument::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -1037,7 +1040,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_xml::XMLNode::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();

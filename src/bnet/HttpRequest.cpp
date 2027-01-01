@@ -5899,7 +5899,7 @@ void* LocalHttpRequest::bnet_HttpRequest_GetAdditionalInfo_AccountInfoResult()
 
 // @f4 0x142660c80
 // A large object that keeps its payload either in the heap block it points at or in its own inline area.
-// src: reasoned name
+// src: PDB 1.10.155 name bnet::HttpRequest::GetBody.
 struct BigBuffer {
     char pad00000[0x215d8];
     void* data;            // 0x215d8
@@ -5910,8 +5910,7 @@ struct BigBuffer {
 };
 
 // Returns the inline area while the object still points at the marker, otherwise the heap block.
-// src: reasoned name
-void* BigBuffer_GetData(BigBuffer* self)
+void* bnet_HttpRequest_Callback_UniquePtr_AccountInfoResult_GetBody(BigBuffer* self)
 {
     void* data = self->data;
     if (self->inlineMark == data)
@@ -7136,12 +7135,13 @@ void bnet_HttpRequest_IsSslCertificateIgnored_ConsumeResponse(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_ConsumeResponse
 
 // @f4 0x142674260
+// src: PDB 1.10.155 name bnet::HttpRequest::SetAdditionalInfo.
 // name: vtable bnet::Entitlements::ConsumeRequest slot 6
 
 void bnet_impl_detail_FixedString_Append_char_512(void* sub);
 
-// src: reasoned name (clears a sub-object of the manager stored at this+0x22648, then tail-calls its reset)
-void ConsumeRequest_ResetResponse(void* self)
+// description (ours): (clears a sub-object of the manager stored at this+0x22648, then tail-calls its reset)
+void bnet_HttpRequest_Callback_ConsumeResponse_SetAdditionalInfo(void* self)
 {
     char* manager = *(char**)((char*)self + 0x22648);
     if (*(void**)(manager + 0xa00) != 0)
@@ -8149,12 +8149,13 @@ void bnet_HttpRequest_IsSslCertificateIgnored_ListItemsResult(Object* apArg1)
 }   // namespace ns_bnet_HttpRequest_IsSslCertificateIgnored_ListItemsResult
 
 // @f4 0x1426917d0
+// src: PDB 1.10.155 name bnet::HttpRequest::SetAdditionalInfo.
 // name: vtable bnet::VCCS::Catalog::ListItemsRequest slot 6
 
 void bnet_impl_detail_FixedString_Append_char_512(void* list);
 
-// src: reasoned name (clears a list on the manager and hands it to the reset routine)
-void ListItemsRequest_ResetResponse(void* manager)
+// description (ours): (clears a list on the manager and hands it to the reset routine)
+void bnet_HttpRequest_Callback_ListItemsResult_SetAdditionalInfo(void* manager)
 {
     char* owner = *(char**)((char*)manager + 0x22648);
     if (*(void**)(owner + 0x260) != 0)

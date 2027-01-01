@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 // @f4 0x141df1720  Havok/behavior/custom/classes/reflections/BSLimbCycleReflection.cpp:121
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSLimbCycleModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjectBSLimbCycleModifier(void* apThis)
 
 // @f4 0x141df1740  Havok/behavior/custom/classes/reflections/BSLimbCycleReflection.cpp:127
 namespace ns_cleanupLoadedObjectBSLimbCycleModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSLimbCycleModifier;
 
@@ -54,7 +54,7 @@ extern uint8_t BSLimbCycleModifierClass[];   // descriptor of the registered typ
 extern uint8_t hkbModifierClass[];   // the type it derives from
 extern uint8_t BSLimbCycleModifierClass_Members[];   // its member layout table
 
-// Fills a type descriptor from the parts of its definition.  src: reasoned name
+// Fills a type descriptor from the parts of its definition.  Original: dynamic initializer for 'BSLimbCycleModifierClass'. src: reasoned name
 void hkClass_ctor(void* descriptor, const char* name, void* base, uint32_t typeSize, void* reserved, uint32_t field14,
                    void* field18, uint32_t field20, void* layout, uint32_t field30, void* field38, void* field40,
                    uint32_t field48, uint32_t field4C);

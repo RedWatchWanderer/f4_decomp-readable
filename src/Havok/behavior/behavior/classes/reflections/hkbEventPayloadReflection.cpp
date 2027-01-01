@@ -277,7 +277,7 @@ void finishLoadedObjecthkbNamedIntEventPayload(hkbNamedIntEventPayload* p)
 
 // @f4 0x141986250  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:386
 namespace ns_cleanupLoadedObjecthkbNamedIntEventPayload {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbNamedIntEventPayload;
 
@@ -343,7 +343,7 @@ void finishLoadedObjecthkbNamedRealEventPayload(Object* p)
 
 // @f4 0x1419862d0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:465
 namespace ns_cleanupLoadedObjecthkbNamedRealEventPayload {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbNamedRealEventPayload;
 
@@ -427,7 +427,7 @@ void finishLoadedObjecthkbNamedStringEventPayload(void* p, int finishing)
 
 // @f4 0x141986360  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:544
 namespace ns_cleanupLoadedObjecthkbNamedStringEventPayload {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbNamedStringEventPayload;
 
@@ -478,7 +478,7 @@ const void* getVtablehkbNamedStringEventPayload()
 
 // @f4 0x1419863c0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:617
 namespace ns_finishLoadedObjecthkbRealEventPayload {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkbRealEventPayload_vftable;
 
@@ -493,7 +493,7 @@ void finishLoadedObjecthkbRealEventPayload(void* p)
 
 // @f4 0x1419863e0  Havok/behavior/behavior/classes/reflections/hkbEventPayloadReflection.cpp:623
 namespace ns_cleanupLoadedObjecthkbRealEventPayload {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbRealEventPayload;
 
@@ -775,7 +775,7 @@ void hkbIntEventPayload_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbIntEventPayload_operator_delete
 
@@ -792,7 +792,7 @@ void hkbNamedEventPayload_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbNamedEventPayload_operator_delete
 
@@ -864,7 +864,7 @@ void hkbNamedRealEventPayload_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbNamedRealEventPayload_operator_delete
 
@@ -881,7 +881,7 @@ void hkbNamedStringEventPayload_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbNamedStringEventPayload_operator_delete
 
@@ -898,7 +898,7 @@ void hkbRealEventPayload_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbRealEventPayload_operator_delete
 

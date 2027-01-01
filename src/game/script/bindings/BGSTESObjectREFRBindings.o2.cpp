@@ -1,4 +1,9 @@
 // Functions of game/script/bindings/BGSTESObjectREFRBindings in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -27,61 +32,16 @@
 #include "types/GameScript_DelayFunctor.h"
 #include "TESForm.h"
 #include "layout/BSTSmartPointer_IVirtualMachine.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 namespace BSScript { class IVirtualMachine; }
 
 // @f4 0x141421910  bscore/BSTArray.inl:56
-namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_ctor {
-class BGSLocationRefType;
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<BGSLocationRefType*, BSScrapArrayAllocator>
-class BGSLocationRefTypePtrScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    BGSLocationRefTypePtrScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-BGSLocationRefTypePtrScrapBSTArray* BGSLocationRefTypePtrScrapBSTArray::BSTArray(uint32_t aiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, sizeof(BGSLocationRefType*));
-    return this;
-}
-}   // namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_ctor
+template BSTArray<BGSLocationRefType*, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x141421980  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSComponent_BSScrapArrayAllocator_ctor {
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
-
-struct BSTArray_BGSComponent_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;                      // 0x00
-    BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
-    BSTArrayBase base;                // 0x18 size
-};
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-
-BSTArray_BGSComponent_ptr_BSScrapArrayAllocator* BSTArray_BGSComponent_BSScrapArrayAllocator_ctor(BSTArray_BGSComponent_ptr_BSScrapArrayAllocator* self)
-{
-    self->pScrapHeap = 0;
-    self->allocator.data = 0;
-    self->allocator.capacity = 0;
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSComponent_BSScrapArrayAllocator_ctor
+template BSTArray<BGSComponent const*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x1414219b0  bscore/BSTArray.inl:43
 extern "C" {
@@ -5345,108 +5305,16 @@ WaitForResourceRecalcFunctor::WaitForResourceRecalcFunctor(void* arRef, BSScript
 }   // namespace ns_GameScript_WaitForResourceRecalcFunctor_ctor
 
 // @f4 0x14142b5f0
-namespace ns_BSScrapArray_BGSLocationRefType_dtor {
-struct BSScrapArray_BGSLocationRefType_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BGSLocationRefType_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BGSLocationRefType_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BGSLocationRefType_ptr::BSScrapArray_BGSLocationRefType_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BGSLocationRefType_dtor
+template BSScrapArray<BGSLocationRefType*>::~BSScrapArray();
 
 // @f4 0x14142b620
-namespace ns_BSScrapArray_BGSComponent_dtor {
-struct BSScrapArray_BGSComponent_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BGSComponent_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BGSComponent_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BGSComponent_ptr::BSScrapArray_BGSComponent_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BGSComponent_dtor
+template BSScrapArray<BGSComponent const*>::~BSScrapArray();
 
 // @f4 0x14142b650  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_dtor {
-struct BSTArray_BGSLocationRefType_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BGSLocationRefType_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BGSLocationRefType_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BGSLocationRefType_ptr_BSScrapArrayAllocator::BSTArray_BGSLocationRefType_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_dtor
+template BSTArray<BGSLocationRefType*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x14142b680  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSComponent_BSScrapArrayAllocator_dtor {
-struct BSTArray_BGSComponent_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BGSComponent_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BGSComponent_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BGSComponent_ptr_BSScrapArrayAllocator::BSTArray_BGSComponent_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BGSComponent_BSScrapArrayAllocator_dtor
+template BSTArray<BGSComponent const*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x14142b6b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_dtor {
@@ -11366,7 +11234,7 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
 extern "C" void MemoryManager_Deallocate(void* manager, void* object, bool unk);
 
-// One std::function implementation object.  src: reasoned name
+// One std::function implementation object.  Original: std::_Func_impl<std::_Callable_obj<<lambda>,0>,BSTThreadScrapSTLAllocator<void>,void,ExtraDataList &,std::_Nil,std::_.... src: reasoned name
 struct FuncImpl
 {
     void* m_pVtable;       // 0x00
@@ -12277,36 +12145,7 @@ void* GameScript_WaitForResourceRecalcFunctor_scalar_deleting_dtor(WaitForResour
 }   // namespace ns_GameScript_WaitForResourceRecalcFunctor_scalar_deleting_dtor
 
 // @f4 0x1414325b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BGSLocationRefType_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<BGSLocationRefType*, BSScrapArrayAllocator>::Add(BGSLocationRefType* const&);
 
 // @f4 0x141432610  bscore/BSTArray.inl:602
 namespace ns_BSTArray_GameScript_AnimCallbackMgr_AnimEvent_BSTArrayHeapAllocator_Add_BGSTESObjectREFRBindings {
@@ -12396,42 +12235,10 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_GameScript_Fade
 }   // namespace ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_Add_BGSTESObjectREFRBindings_2
 
 // @f4 0x141432750  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_AddUninitialized {
-struct BGSLocationRefType;  // BGSLocationRefType
-class ScrapHeap;
-
-// BSTArray<BGSLocationRefType*, BSScrapArrayAllocator>
-struct BGSLocationRefTypePtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSLocationRefTypePtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSLocationRefType*));
-}
-}   // namespace ns_BSTArray_BGSLocationRefType_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BGSLocationRefType*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141432790  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSComponent_BSScrapArrayAllocator_AddUninitialized {
-struct BGSComponent;  // BGSComponent
-class ScrapHeap;
-
-// BSTArray<BGSComponent*, BSScrapArrayAllocator>
-struct BGSComponentPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSComponentPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSComponent*));
-}
-}   // namespace ns_BSTArray_BGSComponent_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BGSComponent const*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1414327d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_AddUninitialized {
@@ -12488,7 +12295,7 @@ struct MoveToBaseFunctor
     void BaseDataLoaded(uint32_t type, uint16_t flags);
 };
 
-// src: reasoned name — assigns the shared reference and clears the dirty byte.
+// src: PDB 1.10.155 (name) — assigns the shared reference and clears the dirty byte.
 void MoveToBaseFunctor::BaseDataLoaded(uint32_t aRefOrContainer, uint16_t aUniqueID)
 {
     RefOrContainer = aRefOrContainer;

@@ -1,4 +1,5 @@
 // Functions of bsaudio/xaudio2/BSXAudio2Audio in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <string.h>
@@ -11,6 +12,7 @@
 #include "BSScrapArray.h"
 #include <xapo.h>
 #include "types/ScrapHeap.h"
+#include "BSTArray.inl"
 
 // @f4 0x141af2ea0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_Add {
@@ -101,22 +103,11 @@ uint32_t ElementArray::BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Ad
 
 // @f4 0x141af2fb0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_AddUninitialized {
-struct XAUDIO2_SEND_DESCRIPTOR;  // XAUDIO2_SEND_DESCRIPTOR
-class ScrapHeap;
-
-// BSTArray<XAUDIO2_SEND_DESCRIPTOR, BSScrapArrayAllocator>
-struct XAUDIO2_SEND_DESCRIPTORArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct XAUDIO2_SEND_DESCRIPTOR {
+    uint32_t f[3];   // size 0xc
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t XAUDIO2_SEND_DESCRIPTORArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(XAUDIO2_SEND_DESCRIPTOR) */);
-}
 }   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_AddUninitialized::XAUDIO2_SEND_DESCRIPTOR, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141af2ff0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_AddUninitialized {
@@ -147,17 +138,8 @@ uint32_t Array::BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_AddUninit
 
 // @f4 0x141af4720  bscore/BSTArray.inl:451
 namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_SetAllocSize {
-struct ScrapArray_141af4720 : public BSScrapArrayAllocator, public BSTArrayBase
-{
-    void BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_SetAllocSize(uint32_t newCapacity);
+struct XAUDIO2_SEND_DESCRIPTOR {
+    uint32_t f[3];   // size 0xc
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t newCapacity, uint32_t itemSize);
-
-void ScrapArray_141af4720::BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t cap = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, cap, aiAllocSize, 0xc);
-}
 }   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_SetAllocSize::XAUDIO2_SEND_DESCRIPTOR, BSScrapArrayAllocator>::SetAllocSize(unsigned int);

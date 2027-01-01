@@ -1,4 +1,5 @@
 // Functions of game/ai/custompackages/SpectatorPackage in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
@@ -36,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
 
 // @f4 0x140f588e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1005,13 +1007,6 @@ void SpectatorPackage_dtor(SpectatorPackage* apArg1)
 namespace ns_SpectatorPackage_Copy {
 // src: PC_PDB_2019 0x140f59360
 
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void Copy(TESForm* apCopy);
-};
-
-
 class SpectatorThreatInfo {
 public:
     uint8_t data[0x40];
@@ -1454,8 +1449,8 @@ void SpectatorPackage::CreateThreatArray(BSScrapArray<Actor*>& aArray) {
 }   // namespace ns_SpectatorPackage_CreateThreatArray
 
 // @f4 0x140f5a570  game/ai/custompackages/SpectatorPackage.cpp:706
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDwordE0To0AndE4To4AndE8To8(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name SpectatorPackage::GetEventCenter; description (ours): copies the observed fields in order.
+uint32_t* SpectatorPackage_GetEventCenter(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[56];
     dest[1] = src[57];
     dest[2] = src[58];
@@ -2124,24 +2119,7 @@ void BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>::ConstructDefaultItems
 }   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x140f5b7b0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialReserve {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 64);
-}
-}   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140f5b7f0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialSetup {
@@ -2171,20 +2149,7 @@ extern "C" bool BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialSetup(
 }   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_InitialSetup
 
 // @f4 0x140f5b880  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_MoveItems {
-struct SpectatorThreatInfo;  // SpectatorThreatInfo
-
-// BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>
-struct SpectatorThreatInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void SpectatorThreatInfoArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 64  /* sizeof(SpectatorThreatInfo) */);
-}
-}   // namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<SpectatorThreatInfo, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140f5b8c0  bscore/BSTArray.inl:1146
 extern void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_DestructItems(void* self, uint32_t index, uint32_t count);
@@ -2201,24 +2166,7 @@ void BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_RemoveFast(void* self, u
 }
 
 // @f4 0x140f5b940  bscore/BSTArray.inl:451
-namespace ns_BSTArray_Actor_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_Actor_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_Actor_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 8);
-}
-}   // namespace ns_BSTArray_Actor_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<Actor*, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140f5b9a0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_SetSize {
@@ -2671,7 +2619,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Spe
 
 // @f4 0x142be69f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpectatorPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpectatorPackage()
 {
@@ -2680,7 +2628,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SpectatorPa
 
 // @f4 0x142be6a00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SpectatorPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SpectatorPackage()
 {
@@ -2689,7 +2637,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Spect
 
 // @f4 0x142be6a10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SpectatorPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SpectatorPackage()
 {
@@ -2698,7 +2646,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SpectatorPac
 
 // @f4 0x142be6a20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SpectatorPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SpectatorPackage()
 {
@@ -2706,7 +2654,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SpectatorPackage(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SpectatorPackage
 
 // @f4 0x142be6a30
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SpectatorPackage()
 {
@@ -2714,7 +2662,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SpectatorPacka
 
 // @f4 0x142be6a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpectatorPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SpectatorPackage()
 {

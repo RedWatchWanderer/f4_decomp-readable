@@ -16,6 +16,8 @@
 #include "layout/hkbInternal_lua_State.h"
 #include "layout/hks_ApiStack.h"
 
+namespace hkbInternal { struct lua_State; }
+
 // @f4 0x141a130a0  Havok/script/vm/debugger/Debugger.cpp:201
 struct vc0 {
     virtual void s0();
@@ -30,14 +32,14 @@ struct vc0 {
     virtual void s9();
     virtual void s10();
     virtual void s11();
-    virtual void s12();
+    virtual void OnRuntimeProfileStatsCallBack();
 };
 
 
 void hkbInternal_hks_Debugger_OnRuntimeProfileStats(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s12();
+    ((vc0*)((__int64)(self)))->OnRuntimeProfileStatsCallBack();
     return;
 }
 
@@ -4010,14 +4012,14 @@ struct LuaStateOutFile
 };
 
 extern unsigned char hkbInternal_LuaPlus_LuaStateOutFile_vftable[];
-void hkbInternal_LuaPlus_LuaStateOutFile_Open(LuaStateOutFile*);
+void hkbInternal_LuaPlus_LuaStateOutFile_Open(LuaStateOutFile*, hkbInternal::lua_State*, const char*);
 
-void* hkbInternal_LuaPlus_LuaStateOutFile_ctor_lua_State(LuaStateOutFile* apArg1)
+void* hkbInternal_LuaPlus_LuaStateOutFile_ctor_lua_State(LuaStateOutFile* apArg1, hkbInternal::lua_State* s, const char* fileName)
 {
     apArg1->m8 = 0;
     apArg1->m0 = hkbInternal_LuaPlus_LuaStateOutFile_vftable;
     apArg1->m10 = 0;
-    hkbInternal_LuaPlus_LuaStateOutFile_Open(apArg1);
+    hkbInternal_LuaPlus_LuaStateOutFile_Open(apArg1, s, fileName);
     return apArg1;
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaStateOutFile_ctor_lua_State
@@ -4140,7 +4142,7 @@ struct LuaStateOutFile
     virtual void* unknown000(unsigned int flags);
     virtual bool unknown008(void* state, const char* filename);
     virtual void unknown010();
-    virtual void unknown018(const char* format, ...);
+    virtual void Print(const char* format, ...);
 };
 
 }}
@@ -4152,7 +4154,7 @@ void hkbInternal_LuaPlus_LuaStateOutFile_Indent(hkbInternal::LuaPlus::LuaStateOu
     for (; index < indentLevel; ++index)
         spaces[index] = 9;
     spaces[index] = 0;
-    object->unknown018(spaces);
+    object->Print(spaces);
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaStateOutFile_Indent
 

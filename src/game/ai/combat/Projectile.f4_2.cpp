@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/Projectile in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -137,10 +139,6 @@ template <class T> struct BSTArray {
     BSTArrayBase_ctor(count);
   }
 };
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO;
 class __declspec(align(16)) NiTransform {
   float m_Rotate[12], m_Translate[3], m_fScale;
@@ -259,10 +257,6 @@ class TESObjectREFR : public TESForm,
 public:
   TESObjectREFR();
 };
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO;
 struct __declspec(align(16)) NiTransform {
   char rotationAndTranslation[0x3c];
@@ -304,7 +298,7 @@ struct WeaponInstance {
 };
 class Projectile;
 extern void Projectile_InitializeFromLaunch(Projectile *, const ProjectileLaunchData &);
-extern void SetDwordBitAt10Mask8(unsigned *, bool);
+extern void TESForm_SetInitialized(unsigned *, bool);
 
 class BGSExplosion;
 class TESAmmo;
@@ -360,6 +354,6 @@ Projectile::Projectile(const ProjectileLaunchData &arData)
   uiFlags = 0;
   bArtRequested = bAnimationsLoaded = false;
   Projectile_InitializeFromLaunch(this, arData);
-  SetDwordBitAt10Mask8(reinterpret_cast<unsigned *>(this), false);
+  TESForm_SetInitialized(reinterpret_cast<unsigned *>(this), false);
 }
 }   // namespace ns_Projectile_ctor_ProjectileLaunchData

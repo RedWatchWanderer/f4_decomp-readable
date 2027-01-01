@@ -13,7 +13,7 @@
 namespace BSScript { class IVirtualMachine; }
 
 // @f4 0x1412c82d0  game/script/bindings/BGSBGSSoundCategorySnapshotBindings.cpp:26
-// Same code as 0x1413f1340 (matched). Original name unknown.
+// Same code as 0x1413f1340 (matched). Original: GameScript::(anonymous namespace)::mem_SoundCategorySnapshot_Push
 
 void TESAudio_PushCategorySnapshot(void* a_target, float a_value);
 
@@ -23,7 +23,7 @@ void GameScript_mem_SoundCategorySnapshot_Push(void* apVM, void* auiStackID, voi
 }
 
 // @f4 0x1412c82f0  game/script/bindings/BGSBGSSoundCategorySnapshotBindings.cpp:37
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_SoundCategorySnapshot_Remove
 
 void TESAudio_RemoveCategorySnapshot(void*, void*, void*);
 
@@ -381,7 +381,7 @@ void* UnpackScriptForm(const void* akVar) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x98u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x98u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -390,7 +390,7 @@ void* UnpackScriptForm(const void* akVar) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x98u, handle);
             }
         }
@@ -721,7 +721,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySna
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySnapshotBindings
 
 // @f4 0x142bf6da0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSSoundCategorySnapshotBindings;
 void BSFixedString_dtor(void *object);
@@ -730,7 +730,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategorySnapshotBindi
 
 // @f4 0x142bf6db0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings;
 void BSFixedString_dtor(void *object);
@@ -739,7 +739,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindi
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategorySnapshotBindings
 
 // @f4 0x142bf6dc0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings;
 void BSFixedString_dtor(void *object);
@@ -748,7 +748,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategorySnapshotBindings
 
 // @f4 0x142bf6dd0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategorySnapshotBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSSoundCategorySnapshotBindings;
 void BSFixedString_dtor(void *object);
@@ -757,7 +757,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategorySnapshotBinding
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategorySnapshotBindings
 
 // @f4 0x142bf6de0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSSoundCategorySnapshotBindings;
 void BSFixedString_dtor(void *object);

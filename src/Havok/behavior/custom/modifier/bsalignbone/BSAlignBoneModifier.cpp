@@ -83,7 +83,7 @@ void* BSAlignBoneModifier_cloneNode(const BSAlignBoneModifier* object)
 // @f4 0x141f5baa0
 namespace ns_BSAlignBoneModifier_dtor {
 // BSAlignBoneModifier_dtor: runs hkStringPtr_dtor on its part at +0x60, then hkbNode_dtor on itself.
-// src: reasoned (name unknown)
+// src: PDB 1.10.155 (name); layout src: reasoned
 struct hkStringPtr {
     uint64_t m_stringAndFlag;  // 00
 

@@ -877,34 +877,4 @@ void hkVisualDebugger::createClient(hkSocket* socket, hkStreamReader* reader, hk
 }   // namespace ns_hkVisualDebugger_createClient
 
 // @f4 0x1419c7b50  Havok/common/base/container/array/hkarray.h:351
-namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_expandOne {
-
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    Element& expandOne();
-};
-
-// src: PC_PDB_2019 0x1419c7b50
-template <>
-hkStringPtr& hkArray<hkStringPtr, hkContainerHeapAllocator>::expandOne()
-{
-    const int capacityMask = 0x3fffffff;
-    if (m_size == (m_capacityAndFlags & capacityMask))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkStringPtr));
-    new (m_data + m_size) hkStringPtr;
-    return m_data[m_size++];
-}
-}   // namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_expandOne
+template hkStringPtr& hkArray<hkStringPtr, hkContainerHeapAllocator>::expandOne();

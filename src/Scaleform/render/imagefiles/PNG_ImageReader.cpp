@@ -425,7 +425,7 @@ extern "C" MemoryBufferImage* Scaleform_Render_PNG_MemoryBufferImage_scalar_dele
 
 // @f4 0x142421620
 namespace ns_Scaleform_Render_PNG_PNGFileImageSource_scalar_deleting_dtor {
-// src: reasoned name unknown; kept as the placeholder.
+// Original: Scaleform::Render::PNG::PNGFileImageSource::scalar deleting destructor. src: reasoned name: a placeholder.
 // Scalar deleting destructor shape: resets the vtable, destroys the owned
 // object at +0x40, runs the base teardown and optionally returns the memory
 // to the allocator singleton.
@@ -667,16 +667,16 @@ uint64_t FileHeaderReaderImpl::GetPtr() const
 }
 
 // @f4 0x1424220c0  Scaleform/render/imagefiles/PNG_ImageReader.cpp:245
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword18To0And1CTo4(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name Scaleform::Render::PNG::LibPNGInput::GetSize; description (ours): copies the observed fields in order.
+uint32_t* Scaleform_Render_PNG_LibPNGInput_GetSize(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[6];
     dest[1] = src[7];
     return dest;
 }
 
 // @f4 0x1424220d0  Scaleform/render/imagefiles/PNG_ImageReader.cpp:205
-// src: REASONED reads an unsigned field at a fixed offset.
-uint8_t ReadByteAt1A0(const uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::Render::PNG::LibPNGInput::IsValid; description (ours): reads an unsigned field at a fixed offset.
+uint8_t Scaleform_Render_PNG_LibPNGInput_IsValid(const uint8_t* fields) {
     return fields[416];
 }
 
@@ -964,7 +964,7 @@ void init_Scaleform_Render_PNG_FileWriter_Instance()
 
 // @f4 0x142c01bb0
 namespace ns_atexit_Scaleform_Render_PNG_FileReader_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::PNG::FileReader::Instance'
 
 extern char Scaleform_Render_ImageFileHandler_vftable;
 extern void* Scaleform_Render_PNG_FileReader_Instance;
@@ -977,7 +977,7 @@ void atexit_Scaleform_Render_PNG_FileReader_Instance()
 
 // @f4 0x142c01bc0
 namespace ns_atexit_Scaleform_Render_PNG_FileWriter_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::PNG::FileWriter::Instance'
 
 extern char Scaleform_Render_ImageFileHandler_vftable;
 extern void* Scaleform_Render_PNG_FileWriter_Instance;

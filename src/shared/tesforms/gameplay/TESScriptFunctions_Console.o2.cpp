@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions_Console in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/loaded_cells.h"
 #include <stdint.h>
@@ -23,9 +25,6 @@
 #include <atomic>
 #include <xutility>
 #include "shared/BSBitReader.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
-#include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/CallbackCapture.h"
 #include "shared/CallbackImpl.h"
 #include "shared/CallbackOwner.h"
@@ -57,7 +56,6 @@
 #include "shared/NiColor.h"
 #include "Actor.h"
 #include "BSTEventSink.h"
-#include "shared/BSTScatterTableEntry.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/NiColorA.h"
 #include "ENUM_FORM_ID.h"
@@ -106,6 +104,10 @@
 #include "layout/BSResource_RHandleType_Entry_StorageType.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "layout/BSTSmartPointer_Stack.h"
+#include "BSTSet.h"
+#include "BSTScatterTable.h"
+
+namespace BSScript { class Variable; }
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -562,7 +564,7 @@ struct SceneObject;
 
 struct SceneReferenceDispatch {
     void (*otherMethods[140])();
-    SceneObject* (*getObject)(SceneReference*);
+    SceneObject* (*Get3D)(SceneReference*);
 };
 
 struct SceneReference {
@@ -571,7 +573,7 @@ struct SceneReference {
 
 struct SceneObjectDispatch {
     void (*otherMethods[6])();
-    SceneNode* (*getNode)(SceneObject*);
+    SceneNode* (*IsFadeNode)(SceneObject*);
 };
 
 struct SceneObject {
@@ -590,9 +592,9 @@ extern SceneNode* BSShaderProperty_pIsolateFadeNode;
 bool Script_IsolateRenderingFunction(void*, void*, SceneReference* apRefObject)
 {
     if (apRefObject) {
-        SceneObject* pav = apRefObject->dispatch->getObject(apRefObject);
+        SceneObject* pav = apRefObject->dispatch->Get3D(apRefObject);
         if (pav && pav->IsPreviewable()) {
-            BSShaderProperty_pIsolateFadeNode = pav->dispatch->getNode(pav);
+            BSShaderProperty_pIsolateFadeNode = pav->dispatch->IsFadeNode(pav);
             if (BSShaderProperty_pIsolateFadeNode) {
                 return true;
             }
@@ -623,14 +625,6 @@ bool Script_ExportInventoryItemInfoFunction(const SCRIPT_PARAMETER* apParameters
 namespace ns_Script_StopPapyrusScriptProfile {
 void* memset_2(void* dest, int value, unsigned __int64 count) throw();
 
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString) throw();
-    ~BSFixedString() throw();
-    const char* data;
-};
 
 namespace GameScript
 {
@@ -2248,10 +2242,11 @@ bool Cmd_ToggleVBlankOptim_Execute(const SCRIPT_PARAMETER* apParameters, const c
 }   // namespace ns_Script_ToggleVBlankOptim
 
 // @f4 0x1405326c0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:24852
+// src: PDB 1.10.155 name Script::ProcessValidDismemberments.
 extern void BSDismember_CalculateValidDismembermentLocations_bool(void *actor, bool enabled);
 // src: reasoned — enables a state on an optional actor and acknowledges the
 // request.
-bool EnableOptionalActorState(void *context, void *argument, void *reference, TESObjectREFR* apContainer, Script* apScript,
+bool Script_ProcessValidDismemberments(void *context, void *argument, void *reference, TESObjectREFR* apContainer, Script* apScript,
     ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset) {
   (void)context;
   (void)argument;
@@ -2275,7 +2270,7 @@ struct TESObjectREFR;
 struct ReferenceDispatch
 {
     void* priorMethods[139];
-    SceneNode* (*getSceneNode)(TESObjectREFR* reference, bool firstPerson);
+    SceneNode* (*Get3D)(TESObjectREFR* reference, bool firstPerson);
 };
 
 class TESFileArray;
@@ -2316,7 +2311,7 @@ bool Script_ToggleSegmentVisibility(const SCRIPT_PARAMETER* apParameters, const 
             apScript, apScriptLocals, &color, &subsegment))
     {
         const TintUpdate update = { &color, &subsegment };
-        SceneNode* node = subject->dispatch->getSceneNode(subject, false);
+        SceneNode* node = subject->dispatch->Get3D(subject, false);
         BSVisit_TraverseScenegraphGeometries_lambda_81119e01(node, &update);
     }
     return true;
@@ -2621,18 +2616,6 @@ void SplitString(const char* asStringToSplit, char asSplitChar, FixedString* ars
 // @f4 0x140532d60  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:645
 namespace ns_MakeSubstringMatch {
 // src: PC_PDB_2019 0x140532d60
-
-
-class BSFixedString
-{
-public:
-    uint32_t QLength() const;
-    const char* QString() const;
-    BSFixedString& operator=(const char* apString);
-
-private:
-    void* pData;                            // 0x00
-};
 
 
 template <class T, unsigned int Size, class Policy>
@@ -3646,74 +3629,6 @@ namespace ns_TESScriptFunctions_Console_lambda_8698aa50_operator_call {
 // Closure body: the first time it runs, prints "<index> - <name> (<form id>)" for the captured form to the console,
 // using the form's full name when it has one and its editor name otherwise.
 
-class TESForm  // src: RTTI
-{
-public:
-	virtual void Unk00();
-	virtual void GetFormComponentType();
-	virtual void InitializeDataComponent();
-	virtual void ClearDataComponent();
-	virtual void InitComponent();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void InitializeData();
-	virtual void ClearData();
-	virtual void Load();
-	virtual void LoadPartial();
-	virtual void LoadEdit();
-	virtual void CreateDuplicateForm();
-	virtual void AddChange();
-	virtual void RemoveChange();
-	virtual void FindInFileFast();
-	virtual void CheckSaveGame();
-	virtual void SaveGame();
-	virtual void LoadGame();
-	virtual void InitLoadGame();
-	virtual void FinishLoadGame();
-	virtual void Revert();
-	virtual void InitItemImpl();
-	virtual void GetRevertFile();
-	virtual void GetDescriptionOwnerFile();
-	virtual void GetSavedFormType();
-	virtual void GetFormDetailedString();
-	virtual void GetKnown();
-	virtual void GetRandomAnim();
-	virtual void GetPlayable();
-	virtual void IsHeadingMarker();
-	virtual void IsHeadtrackMarker();
-	virtual void GetDangerous();
-	virtual void QHasCurrents();
-	virtual void GetObstacle();
-	virtual void QIsLODLandObject();
-	virtual void GetOnLocalMap();
-	virtual void GetMustUpdate();
-	virtual void SetOnLocalMap();
-	virtual void GetIgnoredBySandbox();
-	virtual void SetDelete();
-	virtual void SetAltered();
-	virtual void SaveObjectBound();
-	virtual void LoadObjectBound();
-	virtual void SavePreviewTransform();
-	virtual void LoadPreviewTransform();
-	virtual void IsBoundObject();
-	virtual void IsObject();
-	virtual void IsMagicItem();
-	virtual void IsWater();
-	virtual void Unk32();
-	virtual void Unk33();
-	virtual void GetRefCount();
-	virtual void GetTextForParsedSubTag();
-	virtual void Copy();
-	virtual void BelongsInGroup();
-	virtual void CreateGroupData();
-	virtual uint32_t GetFullNameLength();   // slot 57
-	virtual const char* GetFullName();      // slot 58
-
-	uint64_t SourceFiles_pArray;   // 08
-	uint32_t iFormFlags;   // 10
-	uint32_t iFormID;  // 14
-};
-
 const char* TESFullName_GetFullName_TESForm(TESForm* a_form);  // editor name
 
 
@@ -3743,8 +3658,8 @@ void PrintFormOnce::TESScriptFunctions_Console_lambda_8698aa50_operator_call()
 		return;
 	*headerPrinted = true;
 	const char* name;
-	if ((*pbaseObject)->GetFullNameLength())
-		name = (*pbaseObject)->GetFullName();
+	if ((*pbaseObject)->GetFormEditorIDLength())
+		name = (*pbaseObject)->GetFormEditorID();
 	else
 		name = TESFullName_GetFullName_TESForm(*pbaseObject);
 	BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("%u - %s (%08X)", arStack->uiCount, name, (*pbaseObject)->iFormID);
@@ -4534,7 +4449,7 @@ struct Object {
 
 struct Vtbl {
     uint8_t unk00[0x168];
-    void (*unk168)(void* self, uint8_t flag);
+    void (*SetAppCulled)(void* self, uint8_t flag);
 };
 
 void SetDebugData(int aeMode)
@@ -4554,7 +4469,7 @@ void SetDebugData(int aeMode)
         if (pm != 0 && BGSTerrainManager_spLODLandRoot != 0)
         {
             Vtbl* vtbl = *(Vtbl**)BGSTerrainManager_spLODLandRoot;
-            vtbl->unk168(BGSTerrainManager_spLODLandRoot, bdebugSetS);
+            vtbl->SetAppCulled(BGSTerrainManager_spLODLandRoot, bdebugSetS);
         }
     }
 
@@ -4601,7 +4516,7 @@ uint32_t call_v460_v168(FlagObj* self, FormV460* apRef) {
 
 // @f4 0x140535000  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:8603
 namespace ns_ConsoleShaderError {
-// Same code as 0x1400e33f0 (matched). Original name unknown.
+// Same code as 0x1400e33f0 (matched).
 
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 void ConsoleLog_PrintLine(void*, void*);
@@ -4617,7 +4532,7 @@ namespace ns_TESScriptFunctions_Console_lambda_093af637_operator_call {
 struct BSGeometry;
 struct SceneDispatch {
     void (*otherMethods[45])();
-    void (*setVisible)(BSGeometry*, bool);
+    void (*SetAppCulled)(BSGeometry*, bool);
 };
 
 struct BSGeometry {
@@ -4650,13 +4565,13 @@ void MarkerVisitor::TESScriptFunctions_Console_lambda_093af637_operator_call(BSG
         return;
     }
 
-    apGeom->dispatch->setVisible(apGeom, false);
+    apGeom->dispatch->SetAppCulled(apGeom, false);
     switch (icull->mode) {
     case 2:
         return BSShaderUtil_TintGeometry(apGeom, partialtint, true);
     case 1:
         BSShaderUtil_TintGeometry(apGeom, fulltint, false);
-        return apGeom->dispatch->setVisible(apGeom, true);
+        return apGeom->dispatch->SetAppCulled(apGeom, true);
     case 0:
         BSShaderUtil_UndoTintGeometry(apGeom);
         break;
@@ -4989,9 +4904,9 @@ struct TESObjectREFR
 struct ActorOperations
 {
     void* referenceOperations[130];
-    NiAVObject* (*GetAttachment)(Actor* actor);
+    NiAVObject* (*GetFaceNode)(Actor* actor);
     void* actorOperations[9];
-    NiAVObject* (*GetSceneRoot)(Actor* actor);
+    NiAVObject* (*Get3D)(Actor* actor);
 };
 
 struct Actor
@@ -5010,7 +4925,7 @@ struct SceneObjectOperations
 struct SceneOwnerOperations
 {
     void* ownerOperations[61];
-    void (*RemoveAttachment)(SceneOwner* owner, NiAVObject* object);
+    void (*DetachChild)(SceneOwner* owner, NiAVObject* object);
 };
 
 struct SceneOwner
@@ -5059,15 +4974,15 @@ void ReplaceHeadTask::PostProcess()
         {
             Actor* actor = reference->AsActor();
             ActorProcess* process = actor->process;
-            NiAVObject* root = actor->operations->GetSceneRoot(actor);
+            NiAVObject* root = actor->operations->Get3D(actor);
             if (root && root->operations->GetSceneNode(root))
             {
-                NiAVObject* attachment = actor->operations->GetAttachment(actor);
+                NiAVObject* attachment = actor->operations->GetFaceNode(actor);
                 if (attachment && attachment->m_pkParent)
                 {
                     RecurseAndRemoveObjectsFromPalette(attachment, 0);
                     AIProcess_SetFaceSkinnedNode(process, 0);
-                    attachment->m_pkParent->operations->RemoveAttachment(attachment->m_pkParent, attachment);
+                    attachment->m_pkParent->operations->DetachChild(attachment->m_pkParent, attachment);
                 }
             }
 
@@ -5240,7 +5155,7 @@ extern "C" void ConsoleLog_PrintLine(void* logger, const char* format, ...);
 // src: reasoned name
 struct FormVtbl {
     void* unused[0x1a];
-    void (*getDisplayName)(void* self, char* buffer, uint32_t size);
+    void (*GetFormDetailedString)(void* self, char* buffer, uint32_t size);
 };
 
 // Emits one debug line describing a form.  src: reasoned name
@@ -5251,7 +5166,7 @@ int TESScriptFunctions_Console_lambda_b95d244f_operator_call(void* unused, uint3
 
     if (apForm != NULL) {
         FormVtbl* vtbl = *(FormVtbl**)apForm;
-        vtbl->getDisplayName(apForm, ptemp, 0x104);
+        vtbl->GetFormDetailedString(apForm, ptemp, 0x104);
     } else {
         FormatTextBuffer(ptemp, 0x104, "<UNKNOWN TEMP FORM>");
     }
@@ -5263,16 +5178,6 @@ int TESScriptFunctions_Console_lambda_b95d244f_operator_call(void* unused, uint3
 
 // @f4 0x140536060  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:18848
 namespace ns_TESScriptFunctions_Console_lambda_20265e55_operator_call {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    uint32_t QLength() const;
-    const char* QString() const;
-
-    const char* pData;
-};
 
 
 template <class T, class Allocator, uint32_t PAGE_SIZE>
@@ -6318,7 +6223,7 @@ struct BSGeometry;
 struct BehaviorProviderOperations
 {
     void (*formOperations[59])();
-    BehaviorGraph* (*getGraph)(BSGeometry* provider);
+    BehaviorGraph* (*GetSegmentData)(BSGeometry* provider);
 };
 
 struct BSGeometry
@@ -6338,7 +6243,7 @@ void BSGeometrySegmentData_EnableSegment(BehaviorGraph* graph, uint32_t state, u
 
 uint32_t TESScriptFunctions_Console_lambda_81119e01_operator_call(const BehaviorSelection* selection, BSGeometry* apGeometry)
 {
-    BehaviorGraph* psegdata = apGeometry->operations->getGraph(apGeometry);
+    BehaviorGraph* psegdata = apGeometry->operations->GetSegmentData(apGeometry);
     if (psegdata)
     {
         if (BSGeometrySegmentData_GetSegmentEnabled(psegdata, *selection->segment, *selection->subsegment))
@@ -6668,14 +6573,14 @@ struct Record {
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(DispatchSink* sink, Record* record);
 
 bool TESScriptFunctions_Console_lambda_a428b3aa_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
     uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(&dispatcher->sink, record);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(&dispatcher->sink, record);
         record->Ctrl;
     }
     return true;
@@ -6686,7 +6591,7 @@ bool TESScriptFunctions_Console_lambda_a428b3aa_operator_call(void* unused, Reco
 namespace ns_TESScriptFunctions_Console_lambda_a428b3aa_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TESScriptFunctions_Console_lambda_a428b3aa_helper_func_cdecl(ManagedObject* const& aHandle)
@@ -6695,7 +6600,7 @@ bool TESScriptFunctions_Console_lambda_a428b3aa_helper_func_cdecl(ManagedObject*
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;
@@ -10176,17 +10081,6 @@ int BSTArray_BSFixedString_BSTArrayHeapAllocator_ForEach_lambda_1b052bf3(FixedSt
 
 // @f4 0x14053dd80  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_BSInputEnableManager {
-// src: PC_PDB_2019 callee symbols
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* QString() const;
-    unsigned int QLength() const;
-
-private:
-    const char* data;  // src: reasoned name for the interned string pointer
-};
 
 // src: PC_PDB_2019 callee symbols
 
@@ -10517,7 +10411,7 @@ public:
     void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bef55f28(TableKeyVisitor& visitor) throw();  // the same walk with a visitor that holds a key
 };
 
-// src: reasoned name. An object that keeps a BSTArray of 16-byte entries at +0x58 behind a reader/writer lock
+// src: PDB 1.10.155 (name). An object that keeps a BSTArray of 16-byte entries at +0x58 behind a reader/writer lock
 // at +0x78 (the same layout as the locked entry list of the 0x140510000 block).
 class BGSInventoryList {
 public:
@@ -10573,13 +10467,6 @@ namespace BSContainer
 enum ForEachResult { Stop = 0, Continue = 1 };
 }
 
-class BSFixedString
-{
-public:
-    const char* BSFixedString_QString() const;   // QString
-    void* pData;
-};
-
 const char* BSstristr_BGSModelMaterialSwap(const char* apString, const char* apSubString);   // BSstristr
 
 struct NiNode
@@ -10595,7 +10482,7 @@ struct FindNodeLambda
 
     BSContainer::ForEachResult operator()(NiNode* const& arpNode) const
     {
-        if (BSstristr_BGSModelMaterialSwap(arpNode->name.BSFixedString_QString(), pName))
+        if (BSstristr_BGSModelMaterialSwap(arpNode->name.QString(), pName))
             rpFound = arpNode;
         return rpFound == 0 ? BSContainer::Continue : BSContainer::Stop;
     }
@@ -11201,7 +11088,7 @@ public:
     void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_bef55f28(TableKeyVisitor& visitor) throw();  // the same walk with a visitor that holds a key
 };
 
-// src: reasoned name. An object that keeps a BSTArray of 16-byte entries at +0x58 behind a reader/writer lock
+// src: PDB 1.10.155 (name). An object that keeps a BSTArray of 16-byte entries at +0x58 behind a reader/writer lock
 // at +0x78 (the same layout as the locked entry list of the 0x140510000 block).
 class BGSInventoryList {
 public:
@@ -12382,6 +12269,8 @@ template void BGSListForm::ForEachIDAndItemInList<lambda_b95d244fdf0a456e475bd4f
 
 // @f4 0x14053fa00  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_BSFaceGenModelMap {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
@@ -12813,21 +12702,21 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
-    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell);
 };
 
 extern "C" TES* tes;
-extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(void* apGrid, ForEachReferenceFunc& arFunc);
+extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(void* apGrid, ForEachReferenceFunc& arFunc, TESObjectCELL*);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_0b13e2fc(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell) {
     int result;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         result = TESObjectCELL_ForEachReference_lambda_0b13e2fc(pInterior, arFunc);
     } else {
-        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(pGridCellA, arFunc);
+        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(pGridCellA, arFunc, apStartCell);
         if (result == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -12851,21 +12740,21 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
-    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell);
 };
 
 extern "C" TES* tes;
-extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(void* apGrid, ForEachReferenceFunc& arFunc);
+extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(void* apGrid, ForEachReferenceFunc& arFunc, TESObjectCELL*);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_573b1479(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell) {
     int result;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         result = TESObjectCELL_ForEachReference_lambda_573b1479(pInterior, arFunc);
     } else {
-        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(pGridCellA, arFunc);
+        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(pGridCellA, arFunc, apStartCell);
         if (result == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -12889,21 +12778,21 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
-    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell);
 };
 
 extern "C" TES* tes;
-extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2(void* apGrid, ForEachReferenceFunc& arFunc);
+extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2(void* apGrid, ForEachReferenceFunc& arFunc, TESObjectCELL*);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_a5f6bec2(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell) {
     int result;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         result = TESObjectCELL_ForEachReference_lambda_a5f6bec2(pInterior, arFunc);
     } else {
-        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2(pGridCellA, arFunc);
+        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2(pGridCellA, arFunc, apStartCell);
         if (result == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -13233,7 +13122,7 @@ public:
     ListedObject** Items() const { return static_cast<ListedObject**>(data); }
 };
 
-// src: reasoned name. An owner with an object list at +0x100.
+// src: PDB 1.10.155 (name). An owner with an object list at +0x100.
 class TESQuest {
 public:
     void TESQuest_ForEachStage_lambda_d9673309(ObjectTarget* const& target);
@@ -13959,72 +13848,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiObjectNET(Callback aFu
 }   // namespace ns_BSTScatterTableBase_KillTable_NiObjectNET
 
 // @f4 0x140541080  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BSTSetKeyValuePolicy {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-    const char* pData;
-};
-
-struct BSTScatterTableEntry
-{
-    BSFixedString Item;          // 0x00
-    void* pNext;                // 0x08
-};
-
-typedef void (*Callback)(BSTScatterTableEntry* a, BSTScatterTableEntry* b);
-
-struct BSTScatterTableBase
-{
-    uint32_t pad00;
-    uint32_t uiSize;             // 0x04
-    uint32_t uiFree;              // 0x08
-    uint32_t uiLastFree;         // 0x0c
-    char pad10[0x10];
-    BSTScatterTableEntry* pTable;   // 0x20
-
-    void BSTScatterTableBase_KillTable_BSFixedString_BSTSetKeyValuePolicy(Callback callback, bool freeMemory);
-};
-
-void BSTScatterTableBase::BSTScatterTableBase_KillTable_BSFixedString_BSTSetKeyValuePolicy(Callback aFunctor, bool abFreeMemory)
-{
-    BSTScatterTableEntry* pentry = pTable;
-    if (pentry)
-    {
-        uint32_t uisize = uiSize;
-        while (uisize)
-        {
-            --uisize;
-            if (pentry->pNext)
-            {
-                aFunctor(pentry, pentry);
-                pentry->pNext = 0;
-                pentry->Item.~BSFixedString();
-            }
-            ++pentry;
-        }
-        if (abFreeMemory)
-        {
-            BSTScatterTableEntry* memory = pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(memory, false);
-            uiSize = 0;
-            pTable = 0;
-        }
-    }
-    else
-    {
-        uiSize = 0;
-    }
-    uiFree = uiSize;
-    uiLastFree = uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BSTSetKeyValuePolicy
+template void BSTSet<BSFixedString>::TableBase::KillTable(void (&)(const BSFixedString&, const BSFixedString&), bool);
 
 // @f4 0x140541140  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 
@@ -14085,7 +13909,7 @@ struct NiStream
 void NiStreamSaveBinary_unsigned_int(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_int_TESScriptFunctions_Console
@@ -14105,9 +13929,9 @@ public:
     virtual ~IObjectHandlePolicy();
     virtual bool HandleIsType(uint32_t auiType, uint64_t auiHandle) const;
     virtual bool GetHandleType(uint64_t auiHandle, uint32_t& auiType) const;
-    virtual bool IsHandleObjectAvailable(uint64_t auiHandle) const;
     virtual bool IsHandleLoaded(uint64_t auiHandle) const;
-    virtual uint64_t EmptyHandle() const;
+    virtual bool IsHandleObjectAvailable(uint64_t auiHandle) const;
+    virtual uint64_t ShouldAttemptToCleanHandle() const;
     virtual uint64_t GetInvalidHandle() const;
     virtual uint64_t GetHandleForObject(uint32_t auiType, const void* apObject) const;
 };
@@ -15229,6 +15053,14 @@ void SortedScrapList::QuickSort_BSFixedString_int(ScrapListCompare& arFunctor)
 
 // @f4 0x140545c50  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
+struct BSTSetKeyValuePolicy {};
 namespace BSCRC32
 {
 void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -15368,42 +15200,7 @@ template bool StringSetKernel_t::SetAt<StringSetKernel_t::NoOpPreviousValueFunct
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
 // @f4 0x140545da0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel {
-struct KeyObject;
-struct TableValue;
-struct Entry;
-
-struct ObjectTable
-{
-    uint32_t growthPolicy;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    Entry* chainEnd;
-    void* allocator;
-    Entry* entries;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const KeyObject* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ObjectTable* table, Entry* entries, uint32_t hash, const KeyObject* const& key,
-                   const TableValue& value, void* insertionResult);
-void BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy(ObjectTable* table);
-
-inline uint32_t HashObjectKey(const KeyObject* key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel(ObjectTable* table, const KeyObject* const& aKey,
-                   const TableValue& aValue, void* arPreviousValue)
-{
-    const uint32_t hash = HashObjectKey(aKey);
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, hash, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy(table);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel
+template bool BSTSet<BSFixedString>::TableBase::SetAtImpl(const BSFixedString&, const BSFixedString&, BSTSet<BSFixedString>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140545ee0  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_3b1c5883 {
@@ -16279,11 +16076,6 @@ struct ObjectRef {
     }
 };
 
-struct BSFixedString {
-    void* pData;
-    BSFixedString(const BSFixedString& other) throw() { BSFixedString_ctor_2(this, &other); }
-};
-
 namespace {
 struct SetPapyrusVarFunctor {
     ObjectRef object;
@@ -16961,130 +16753,22 @@ void* BSTObjectArena_ctor_BSInputEnableManager(void* apArg1)
 }   // namespace ns_BSTObjectArena_ctor_BSInputEnableManager
 
 // @f4 0x140548590  bscore/BSTScatterTable.h:1593
-namespace ns_BSTScatterTable_ctor_BSFixedString_BSTSetKeyValuePolicy {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void* apThis);
-
-void* BSTScatterTable_ctor_BSFixedString_BSTSetKeyValuePolicy(void* apThis)
-{
-	BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(apThis);
-	return apThis;
-}
-}   // namespace ns_BSTScatterTable_ctor_BSFixedString_BSTSetKeyValuePolicy
+template BSTScatterTable<BSFixedString, BSFixedString, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
 
 // @f4 0x1405485b0  bscore/BSTScatterTable.h:1012
-namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct BSTScatterTableEntry
-{
-    uint64_t Item;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableBase
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry* pTerminator;
-    uint64_t field_18;
-    BSTScatterTableEntry* pTable;
-};
-
-extern char BSTScatterTableKernel_deadbeef_BSFixedString_BSTSetKeyValuePolicy;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* heap, int* state);
-extern void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
-// Initializes an empty scatter table with its capacity rounded up to a power of two and every entry marked free.
-BSTScatterTableBase* BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, uint32_t auiSize)
-{
-    uint32_t capacity;
-    if (auiSize != 0) {
-        capacity = 1;
-        int bits = 31;
-        while (capacity < auiSize) {
-            if (bits-- == 0)
-                break;
-            capacity += capacity;
-        }
-    } else {
-        capacity = 0;
-    }
-    table->uiSize = capacity;
-    table->uiFree = capacity;
-    table->uiLastFree = capacity;
-    table->pTerminator = reinterpret_cast<BSTScatterTableEntry*>(&BSTScatterTableKernel_deadbeef_BSFixedString_BSTSetKeyValuePolicy);
-    BSTScatterTableEntry* entries;
-    if (auiSize != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        entries = static_cast<BSTScatterTableEntry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size_t(capacity) << 4, 0, false));
-    } else {
-        entries = 0;
-    }
-    table->pTable = entries;
-    if (auiSize != 0 && entries && table->uiSize) {
-        uint32_t remaining = table->uiSize;
-        for (BSTScatterTableEntry* entry = entries; remaining; --remaining, ++entry)
-            entry->pNext = 0;
-    }
-    return table;
-}
-}   // namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+template BSTScatterTableBase<BSTSet<BSFixedString>::TableTraits>::BSTScatterTableBase(unsigned int);
 
 // @f4 0x140548690  bscore/BSTScatterTable.h:70
-namespace ns_BSTScatterTableEntry_ctor_BSFixedString_BSTSetKeyValuePolicy {
-class BSFixedString {
-public:
-  BSFixedString(const BSFixedString &source);
-  const char *pData;
-};
-// src: reasoned — constructs a copied fixed-string name and associated pointer.
-struct NamedPointerRecord {
-  BSFixedString name;
-  void *pointer;
-  NamedPointerRecord(void *initialPointer, const BSFixedString &source);
-};
-NamedPointerRecord::NamedPointerRecord(void *apNext,
-                                       const BSFixedString &aKey)
-    : name(aKey), pointer(apNext) {}
-}   // namespace ns_BSTScatterTableEntry_ctor_BSFixedString_BSTSetKeyValuePolicy
+template BSTScatterTableEntry<BSFixedString, BSFixedString, BSTSetKeyValuePolicy>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, const BSFixedString&);
 
 // @f4 0x140548720  bscore/bstset.h:192
-namespace ns_BSTSet_BSFixedString_BSTScatterTableDefaultHashPolicy_ctor {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void*);
-
-void* BSTSet_BSFixedString_BSTScatterTableDefaultHashPolicy_ctor(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(ptr);
-    return apArg1;
-}
-}   // namespace ns_BSTSet_BSFixedString_BSTScatterTableDefaultHashPolicy_ctor
+template BSTSet<BSFixedString>::BSTSet(unsigned int);
 
 // @f4 0x140548740  bscore/bstset.h:60
-namespace ns_BSTSetBase_ctor_BSFixedString {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void*);
-
-void* BSTSetBase_ctor_BSFixedString(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(ptr);
-    return apArg1;
-}
-}   // namespace ns_BSTSetBase_ctor_BSFixedString
+template BSTSetBase<BSTSetTraits<BSFixedString, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::BSTSetBase(unsigned int);
 
 // @f4 0x140548760  bscore/bstset.h:29
-namespace ns_BSTSetKeyValuePolicy_BSFixedString_BSFixedString_ctor {
-void BSFixedString_ctor_2(void* apThis);
-
-void* BSTSetKeyValuePolicy_BSFixedString_BSFixedString_ctor(void* apThis)
-{
-	BSFixedString_ctor_2(apThis);
-	return apThis;
-}
-}   // namespace ns_BSTSetKeyValuePolicy_BSFixedString_BSFixedString_ctor
+template BSTSetKeyValuePolicy<BSFixedString, BSFixedString>::BSTSetKeyValuePolicy(const BSFixedString&, const BSFixedString&);
 
 // @f4 0x140548870  bssystem/BSTSmartPointer.h:116
 namespace BSScript {
@@ -17390,14 +17074,14 @@ namespace BSScript
     };
 }
 
-void BSScript_Variable_Assign(void*);
+void BSScript_Variable_Assign(void*, const BSScript::Variable&);
 
-void* BSScript_Variable_ctor(void* apArg1)
+void* BSScript_Variable_ctor(void* apArg1, const BSScript::Variable& arOther)
 {
     *(uintptr_t*)apArg1 = 0;
     *(int*)apArg1 = 0;
     ((BSScript::Variable*)apArg1)->uiValue = 0;
-    BSScript_Variable_Assign(apArg1);
+    BSScript_Variable_Assign(apArg1, arOther);
     return apArg1;
 }
 }   // namespace ns_BSScript_Variable_ctor

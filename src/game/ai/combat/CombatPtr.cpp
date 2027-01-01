@@ -102,7 +102,7 @@ struct CombatBehaviorThread;
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-// src: reasoned name. A guard that swaps the thread's state object for its lifetime.
+// src: PDB 1.10.155 (name). A guard that swaps the thread's state object for its lifetime.
 struct AutoSetCurrentCombatBehaviorThread {
     CombatBehaviorThread* pPreviousThread;  // 00
 };
@@ -125,7 +125,7 @@ struct ThreadState;
 
 extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
 
-// src: reasoned name. A guard that swaps the thread's state object for its lifetime.
+// src: PDB 1.10.155 (name). A guard that swaps the thread's state object for its lifetime.
 struct AutoSetCurrentCombatBehaviorThread {
     ThreadState* pPreviousThread;  // 00
 };
@@ -439,7 +439,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bc5d00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPtr {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPtr()
 {
@@ -448,7 +448,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPtr()
 
 // @f4 0x142bc5d10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPtr {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPtr()
 {
@@ -457,7 +457,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPtr()
 
 // @f4 0x142bc5d20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPtr {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPtr()
 {

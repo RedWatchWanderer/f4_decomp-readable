@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSNavmeshBounds in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -6,6 +7,7 @@
 #include "types/ScrapHeap.h"
 #include "types/EditorNavMeshBoundsVertex.h"
 #include "types/EditorNavMeshBoundsTriangle.h"
+#include "NiPoint3.h"
 
 // @f4 0x142511550  bspathfinding/BSNavmeshBounds.cpp:446
 namespace ns_EditorNavMeshBounds_dtor {
@@ -152,23 +154,6 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
-
 
 class MemoryManager
 {

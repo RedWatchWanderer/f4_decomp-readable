@@ -1,4 +1,6 @@
 // Functions of bsmain/BSCompoundFrustum in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "BSTArray.h"
@@ -24,6 +26,7 @@
 #include "shared/NiFrustum.h"
 #include "types/BSOcclusionBox.h"
 #include "types/BSOcclusionPlane.h"
+#include "BSTArray.inl"
 
 // @f4 0x141cf06f0  bsmain/BSCompoundFrustum.cpp:43
 namespace ns_BSCompoundFrustum_ctor {
@@ -42,15 +45,6 @@ public:
     NiFrustumPlanes() : m_uiActivePlanes(63), m_uiBasePlaneStates(63) {}
 };
 
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3 &operator=(const NiPoint3 &p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-};
 extern const NiPoint3 NiPoint3_ZERO;
 
 namespace BSCoreUtils { struct BSCPUFeatures; }
@@ -300,15 +294,6 @@ extern "C" void BSCompoundFrustum_Free(BSCompoundFrustum* apFrustum)
 
 // @f4 0x141cf0b40  bsmain/BSCompoundFrustum.cpp:79
 namespace ns_BSCompoundFrustum_CopyMembers {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 struct NiFrustumPlanes {
     NiPlane m_akCullingPlanes[6];
     unsigned m_uiActivePlanes, state[3];
@@ -577,6 +562,7 @@ bool BSCompoundFrustum::ProcessPlane(BSOcclusionPlane* apPlane){Frustum* pplanes
 }   // namespace ns_BSCompoundFrustum_ProcessPlane
 
 // @f4 0x141cf1150  bsmain/BSCompoundFrustum.cpp:851
+// src: PDB 1.10.155 name BSCompoundFrustum::ProcessMultiBound.
 // One node of the condition tree: a type and the next node for each outcome.
 struct TreeNode
 {
@@ -617,12 +603,12 @@ struct ConditionTree
 	int nodeCount;           // 0xc4
 	unsigned int iFirstOp;  // 0xc8
 
-	bool WalkToLeaf(BSMultiBoundShape* context);
+	bool ProcessMultiBound(BSMultiBoundShape* context);
 };
 
 // Walks the tree from its root until a leaf; true when it ends on a pass leaf (an empty tree passes).
-// src: reasoned name (walks typed test nodes down to a pass or fail leaf)
-bool ConditionTree::WalkToLeaf(BSMultiBoundShape* context)
+// description (ours): (walks typed test nodes down to a pass or fail leaf)
+bool ConditionTree::ProcessMultiBound(BSMultiBoundShape* context)
 {
 	if (nodeCount > 0)
 	{
@@ -1133,15 +1119,6 @@ bool BSCompoundFrustum::BSCompoundFrustum_AddOcclusionBox(BSOcclusionBox* apBox)
 
 // @f4 0x141cf1ee0  bsmain/BSCompoundFrustum.cpp:499
 namespace ns_BSCompoundFrustum_AddCompoundFrustum {
-struct NiPoint3 {
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 struct NiPlane {
     NiPoint3 m_kNormal;
     float m_fConstant;
@@ -1402,7 +1379,7 @@ struct BSCompoundFrustum {
 
 extern "C" void BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize(BSCompoundFrustum_FunctionOp** dataSlot, uint32_t newCapacity);
 
-// Consumes a balanced type run from the front or pushes a new run start.  src: reasoned name
+// Consumes a balanced type run from the front or pushes a new run start.  src: PDB 1.10.155 (name)
 void BSCompoundFrustum::MakeIntoIntersection()
 {
     BSCompoundFrustum_FunctionOp* data = kFunctionOperators_pBuffer;
@@ -1438,15 +1415,6 @@ void BSCompoundFrustum::MakeIntoIntersection()
 
 // @f4 0x141cf24c0  bsmain/BSCompoundFrustum.cpp:713
 namespace ns_BSCompoundFrustum_BuildForPortal {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-};
 struct NiPlane {
   NiPoint3 normal;
   float constant;
@@ -1873,45 +1841,14 @@ const BSCoreUtils::BSCPUFeatures *const BSGetCPUFeatures() {
 
 // @f4 0x141cf3170  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_Clear {
-struct BSCompoundFrustum_FunctionOp;  // BSCompoundFrustum::FunctionOp
-
-// BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator>
-struct BSCompoundFrustum_FunctionOpArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct FunctionOp {
+    uint32_t f[3];   // size 0xc
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSCompoundFrustum_FunctionOpArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_Clear::FunctionOp, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141cf31a0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_Clear {
-struct NiFrustumPlanes;  // NiFrustumPlanes
-
-// BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>
-struct NiFrustumPlanesArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void NiFrustumPlanesArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_Clear
+template void BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141cf31e0  bscore/BSTArray.inl:1313
 namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_ConstructDefaultItems {
@@ -1957,9 +1894,7 @@ void BSTArray_DestructItems_BSCompoundFrustum()
 
 // @f4 0x141cf3260  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_DestructItems()
-{
-}
+template void BSTArray<NiFrustumPlanes, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x141cf3270  bsmain/BSOcclusionPlane.h:124
 struct BSOcclusionPlane_GetChildSide_Struct
@@ -2011,6 +1946,7 @@ uint32_t BSOcclusionPlane_GetParentSide_Object::BSOcclusionPlane_GetParentSide()
 }
 
 // @f4 0x141cf32c0  bsmain/BSOcclusionPlane.h:134
+// src: PDB 1.10.155 name BSOcclusionPlane::QEdgeVisibleState.
 struct FlagsObject {
     uint64_t unk000; uint64_t unk008; uint64_t unk010; uint64_t unk018;
     uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t unk038;
@@ -2026,11 +1962,11 @@ struct FlagsObject {
     uint8_t f10a;
     uint8_t f10b;
 
-    int GetMask() const;
+    int QEdgeVisibleState() const;
 };
 
-// src: reasoned name - packs four zero-tests into a four-bit mask
-int FlagsObject::GetMask() const {
+// description (ours): packs four zero-tests into a four-bit mask
+int FlagsObject::QEdgeVisibleState() const {
     int mask = (f10b == 0);
     mask = (mask << 1) | (f10a == 0);
     mask = (mask << 1) | (f109 == 0);
@@ -2056,41 +1992,11 @@ int BSCompoundFrustum::QOpCount() { return iFreeOp; }
 
 // @f4 0x141cf3330  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize {
-struct BSCompoundFrustum_FunctionOp;  // BSCompoundFrustum::FunctionOp
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSCompoundFrustum::FunctionOp, BSTArrayHeapAllocator>
-struct BSCompoundFrustum_FunctionOpArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+struct FunctionOp {
+    uint32_t f[3];   // size 0xc
 };
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSCompoundFrustum_FunctionOpArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 12  /* sizeof(BSCompoundFrustum::FunctionOp) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 12  /* sizeof(BSCompoundFrustum::FunctionOp) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
 }   // namespace ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<ns_BSTArray_BSCompoundFrustum_FunctionOp_BSTArrayHeapAllocator_SetSize::FunctionOp, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x141cf33c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize {
@@ -2240,7 +2146,7 @@ void atexit_BSCompoundFrustum_CompoundFrustumCache()
 }   // namespace ns_atexit_BSCompoundFrustum_CompoundFrustumCache
 
 // @f4 0x142bfebb0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CacheLock'
 
 void atexit_CacheLock()
 {

@@ -1,4 +1,6 @@
 // Functions of bspathfinding/BSNavmeshInfo in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -16,6 +18,7 @@
 #include "shared/BSPathingStreamRead.h"
 #include "types/BSNavmeshInfo.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor.h"
+#include "NiPoint3.h"
 
 // @f4 0x14250e270  bspathfinding/BSNavmeshInfo.cpp:49
 namespace ns_BSNavmeshInfo_ctor {
@@ -38,16 +41,6 @@ public:
         BSTArrayHeapAllocator_ctor(this);
         BSTArrayBase_ctor(this);
     }
-};
-
-class NiPoint3
-{
-public:
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-
-    float x;
-    float y;
-    float z;
 };
 
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
@@ -496,13 +489,13 @@ public:
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual void unk28(void* context);
+    virtual void FixupNumericID(void* context);
 };
 
 void BSPathingNumericIDVisitorHelper_ArrayFixupNumericID_BSTSmartPointer(void* context, ArrayItem** items, uint16_t count)
 {
     for (uint32_t i = 0; i < count; ++i)
-        items[i]->unk28(context);
+        items[i]->FixupNumericID(context);
 }
 
 // @f4 0x14250f230  bscore/BSTScatterTable.h:342
@@ -572,7 +565,7 @@ struct BSPathingStreamRead
 extern "C" void BSTArray_SetSize_BSPathingDoor(BSTArray* dest, uint32_t count);
 extern "C" void BSTPathingFactoryManager_Read_BSPathingDoor(BSPathingStreamRead* self, void** item);
 
-// Copies every entry of the source into the destination list.  src: reasoned name
+// Copies every entry of the source into the destination list.  src: PDB 1.10.155 (name)
 bool BSPathingStreamRead::Read(BSTArray* arRetVal)
 {
     uint32_t count;
@@ -1176,29 +1169,29 @@ public:
     virtual void unknown008();
     virtual void unknown010();
     virtual void unknown018();
-    virtual void unknown020(uint32_t value);   // writes a 32-bit value
+    virtual void DoWrite(uint32_t value);   // writes a 32-bit value
 };
 
 class SavedObject
 {
 public:
     virtual void unknown000();
-    virtual uint32_t unknown008();             // the object's type
+    virtual uint32_t GetType();             // the object's type
     virtual void unknown010();
-    virtual void unknown018(SaveStream& stream);   // writes the object
+    virtual void Write(SaveStream& stream);   // writes the object
 };
 
 bool BSTPathingFactoryManager_Write_BSPathingDoor(SaveStream& stream, SavedObject* const& object)
 {
     if (object)
     {
-        uint32_t type = object->unknown008();
-        stream.unknown020(type);
-        object->unknown018(stream);
+        uint32_t type = object->GetType();
+        stream.DoWrite(type);
+        object->Write(stream);
     }
     else
     {
-        stream.unknown020(0);
+        stream.DoWrite(0);
     }
     return true;
 }
@@ -1221,7 +1214,7 @@ struct Saver_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator {
     virtual void Unk08();
     virtual void Unk10();
     virtual void Unk18();
-    virtual void WriteUInt(uint32_t value);
+    virtual void DoWrite(uint32_t value);
 };
 
 struct ItemList_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator {
@@ -1234,15 +1227,15 @@ struct ItemList_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator 
 bool BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator(Saver_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator* saver, ItemList_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator* list)
 {
     uint32_t isize = list->iSize;
-    saver->WriteUInt(isize);
+    saver->DoWrite(isize);
     for (uint32_t i = 0; i < isize; ++i) {
         Item_BSPathingStream_Trait_Write_BSPathingDoor_BSScrapArrayAllocator** items = list->pBuffer;
         if (items[i]) {
             uint32_t id = items[i]->GetTypeID();
-            saver->WriteUInt(id);
+            saver->DoWrite(id);
             items[i]->Save(saver);
         } else {
-            saver->WriteUInt(0);
+            saver->DoWrite(0);
         }
     }
     return true;
@@ -1255,7 +1248,7 @@ struct RecordWriter
     virtual void BeginRecord();
     virtual void EndRecord();
     virtual void WriteBytes(const void* data, size_t size);
-    virtual void WriteType(uint32_t type);
+    virtual void DoWrite(uint32_t type);
 };
 
 struct SerializableRecord
@@ -1271,12 +1264,12 @@ bool BSPathingStream_Trait_Write_BSTSmartPointer_BSPathingDoor(RecordWriter* str
     if (record)
     {
         const uint32_t type = record->Type();
-        stream->WriteType(type);
+        stream->DoWrite(type);
         record->Write(stream);
     }
     else
     {
-        stream->WriteType(0);
+        stream->DoWrite(0);
     }
     return true;
 }

@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/world/TESObjectREFR in the original source (src: PDB 1.10.155).
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -81,9 +83,6 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "OBJ_REFR.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/HandleManager.h"
 #include "fields/NiNode.h"
 #include "fields/NiAVObject.h"
@@ -136,6 +135,9 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/ContainerObject.h"
+#include "Actor.h"
+#include "BSTSmartPointer.h"
+#include "BSTScatterTable.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1033,12 +1035,6 @@ class bhkNPCollisionObject
 {
 public:
 	static bhkNPCollisionObject* GetbhkNPCollisionObject(NiAVObject* apObject);
-};
-
-class Actor : public TESObjectREFR
-{
-public:
-	bhkCharacterController* GetCharController() const;
 };
 
 class BGSHavokSaveData
@@ -2598,7 +2594,7 @@ struct Part;
 // The owning object's virtual interface: slot 0x14 returns its part.  src: reasoned name
 struct OwnerVtable {
     void* unused00[0x14];
-    Part* (*getPart)(void* self);  // +0xa0
+    Part* (*IsLight)(void* self);  // +0xa0
 };
 
 // An object that hands out its part.  src: reasoned name
@@ -2609,7 +2605,7 @@ struct NiAVObject {
 // The part's virtual interface: slot 0x2d configures it.  src: reasoned name
 struct PartVtable {
     void* unused00[0x2d];
-    void (*configure)(Part* self, uint32_t value);  // +0x168
+    void (*SetAppCulled)(Part* self, uint32_t value);  // +0x168
 };
 
 // A part owned by another object.  src: reasoned name
@@ -2624,9 +2620,9 @@ extern "C" void ShadowSceneNode_AddLight_NiLight(void* manager, Part* part, bool
 int ResetPart(NiAVObject* apObj)
 {
     if (apObj != NULL) {
-        Part* part = apObj->vtable->getPart(apObj);
+        Part* part = apObj->vtable->IsLight(apObj);
         if (part != NULL) {
-            part->vtable->configure(part, 0);
+            part->vtable->SetAppCulled(part, 0);
             ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, part, true);
         }
     }
@@ -3400,7 +3396,7 @@ class TESObjectREFR;
 // src: reasoned name
 struct BaseVTable {
     void* m_pad000;
-    void (*m_pMethod1)(void* self);   // +0x08
+    void (*DeleteThis)(void* self);   // +0x08
 };
 
 // src: reasoned name
@@ -3460,7 +3456,7 @@ int Lambda::operator()(Handle& aRefHndl, unsigned int auiExtra) const
 
         BSHandleRefObject* b = &p->m_handleRef;
         if ((_InterlockedDecrement(&b->m_uiRefCount) & 0x3ff) == 0)
-            b->m_pVTable->m_pMethod1(b);
+            b->m_pVTable->DeleteThis(b);
     }
 
     return 1;
@@ -3950,14 +3946,14 @@ struct ObjectResource;
 struct NiAVObject;
 struct ResourceOwnerTable {
   const void *unknown[8];
-  ObjectResource *(*GetObject)(NiAVObject *owner);
+  ObjectResource *(*IsGeometry)(NiAVObject *owner);
 };
 struct NiAVObject {
   const ResourceOwnerTable *vtable;
 };
 struct ObjectResourceTable {
   const void *unknown[59];
-  void *(*GetResource)(ObjectResource *object);
+  void *(*GetSegmentData)(ObjectResource *object);
 };
 struct ObjectResource {
   const ObjectResourceTable *vtable;
@@ -3965,9 +3961,9 @@ struct ObjectResource {
 extern void BSGeometrySegmentData_EnableAllSegments(void *resource);
 // src: reasoned release of a resource obtained through two optional interfaces.
 uint32_t ReleaseOptionalObjectResource(NiAVObject *apChild) {
-  ObjectResource *object = apChild->vtable->GetObject(apChild);
+  ObjectResource *object = apChild->vtable->IsGeometry(apChild);
   if (object) {
-    void *resource = object->vtable->GetResource(object);
+    void *resource = object->vtable->GetSegmentData(object);
     if (resource)
       BSGeometrySegmentData_EnableAllSegments(resource);
   }
@@ -4955,7 +4951,7 @@ struct Form;
 struct FormDispatch
 {
     void (*formOperations[0x170 / sizeof(void*)])();
-    bool (*isCountable)(Form*);
+    bool (*IsBoundObject)(Form*);
 };
 
 struct Form
@@ -4985,7 +4981,7 @@ uint32_t TESObjectREFR_lambda_254f362c_operator_call(CountVisitor* visitor, Form
         *visitor->uicount += TESObjectREFR_GetKeywordItemCount(visitor->__this, apForm, 0, false, 0);
     } else if (apForm->cFormType == 8) {
         *visitor->uicount += TESObjectREFR_GetComponentItemCount(visitor->__this, apForm, *visitor->abCountComponents);
-    } else if (apForm->dispatch->isCountable(apForm)) {
+    } else if (apForm->dispatch->IsBoundObject(apForm)) {
         *visitor->uicount += TESObjectREFR_GetInventoryObjectCount(visitor->__this, apForm);
     }
     return BSContainer::Continue;
@@ -6061,12 +6057,12 @@ uint32_t InventoryValueFunctor::TESObjectREFR_lambda_c493f158_operator_call(cons
 namespace ns_TESObjectREFR_lambda_e2729010_operator_call {
 struct lambda_e2729010 { FindEquippedObjectFunctor* arFunctor; };   // the members used here
 
-bool BGSInventoryItem_IsEquipped_uint(void* item, int flags);
+bool BGSInventoryItem_IsEquipped(void* item, int flags);
 int FindEquippedObjectFunctor_operator_call(void* container, void* item);
 
 int TESObjectREFR_lambda_e2729010_operator_call(lambda_e2729010* container, void* arItem)
 {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0))
+    if (BGSInventoryItem_IsEquipped(arItem, 0))
         return FindEquippedObjectFunctor_operator_call(container->arFunctor, arItem);
     return BSContainer::Continue;
 }
@@ -6128,7 +6124,7 @@ struct Ctx {
     uint32_t* arFunctor;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(BGSInventoryItem* a, int b);
+bool BGSInventoryItem_IsEquipped(BGSInventoryItem* a, int b);
 
 uint32_t TESObjectREFR_lambda_6f174649_operator_call(Ctx* ctx, ContainerObject* apContObj)
 {
@@ -6145,7 +6141,7 @@ uint32_t TESObjectREFR_lambda_6f174649_operator_call(Ctx* ctx, ContainerObject* 
         BGSInventoryItem* s = ctx->ritem;
         uint32_t* out = ctx->arFunctor;
         if (s->pObject) {
-            if (BGSInventoryItem_IsEquipped_uint(s, 0)) {
+            if (BGSInventoryItem_IsEquipped(s, 0)) {
                 TESForm* form = s->pObject;
                 uint32_t type = form->cFormType;
                 if (type != 0x22 && (uint32_t)(type - 0x2b) > 1) {
@@ -6207,7 +6203,7 @@ struct ContainerObject
     ItemForm* pObj;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(InventoryItem* item, uint32_t stackIndex);
+bool BGSInventoryItem_IsEquipped(InventoryItem* item, uint32_t stackIndex);
 void BGSInventoryList_AddItem_BGSInventoryItem(Inventory* inventory, InventoryItem* item);
 
 uint32_t TESObjectREFR_lambda_ee2581b6_operator_call(ItemVisitor* visitor, const ContainerObject* apContObj)
@@ -6217,7 +6213,7 @@ uint32_t TESObjectREFR_lambda_ee2581b6_operator_call(ItemVisitor* visitor, const
         visitor->ritem->Set(apContObj->pObj, apContObj->i_count);
         CopyToListFunctor* target = visitor->arFunctor;
         InventoryItem* item = visitor->ritem;
-        if (target->bWornItems || !BGSInventoryItem_IsEquipped_uint(item, 0))
+        if (target->bWornItems || !BGSInventoryItem_IsEquipped(item, 0))
         {
             BGSInventoryList_AddItem_BGSInventoryItem(target->rTargetCopy, item);
         }
@@ -6228,10 +6224,10 @@ uint32_t TESObjectREFR_lambda_ee2581b6_operator_call(ItemVisitor* visitor, const
 
 // @f4 0x1404193b0  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_TESObjectREFR_lambda_1c5ee9a3_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int BGSInventoryList_CanUnequipObjectFunctor_operator_call(void*, void*);
 int TESObjectREFR_lambda_1c5ee9a3_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return BGSInventoryList_CanUnequipObjectFunctor_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -6256,7 +6252,7 @@ struct BGSInventoryItem {
     BGSInventoryItem_Stack* spStackData;  // +0x08
 };
 
-bool BGSInventoryItem_IsEquipped_uint(BGSInventoryItem* item, bool strict);
+bool BGSInventoryItem_IsEquipped(BGSInventoryItem* item, bool strict);
 
 // Search state: the key, how many entries to skip (-1 = any) and whether a typed entry was found.
 struct TESObjectREFR_IsObjectStackEquippedFunctor {
@@ -6273,7 +6269,7 @@ struct EntrySearchVisitor {
 
 // Visits an item: for the searched key, walks its entries counting down skip, then records whether the entry is typed.
 int EntrySearchVisitor::TESObjectREFR_lambda_e6747353_operator_call(BGSInventoryItem* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, false)) {
+    if (BGSInventoryItem_IsEquipped(arItem, false)) {
         TESObjectREFR_IsObjectStackEquippedFunctor* state = arFunctor;
         int result = 1;
         if (arItem->pObject == state->pObject) {
@@ -6492,7 +6488,7 @@ int Holder::TESObjectREFR_lambda_bc8a8526_operator_call(ContainerObject* apContO
 
 // @f4 0x1404196c0  shared/tesforms/world/TESObjectREFR.h:1062
 namespace ns_TESObjectREFR_lambda_4f497865_operator_call {
-bool HasIndexedStackActivity(const void* stack, uint32_t index);
+bool BGSInventoryItem_IsEquipped(const void* stack, uint32_t index);
 
 struct BGSInventoryItem_Stack
 {
@@ -6524,7 +6520,7 @@ struct Visitor
 
 int Visitor::TESObjectREFR_lambda_4f497865_operator_call(BGSInventoryItem* arItem)
 {
-    if (HasIndexedStackActivity(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         FindEquippedObjFunctor* s = arFunctor;
         int result = 1;
         if (arItem->pObject == s->pObj) {
@@ -7343,6 +7339,7 @@ uint32_t BSCRC32_CRC_unsigned_short_BSIntToType(IdHolder* aData, uint32_t aIniti
 }   // namespace ns_BSCRC32_CRC_unsigned_short_BSIntToType
 
 // @f4 0x14041a410  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 struct HandleMapEntry
 {
     uint32_t Key;
@@ -7362,8 +7359,8 @@ struct HandleMap
 
 void BSTScatterTableKernel_DestructEntry_TESObjectREFR(HandleMapEntry* entry);
 
-// src: reasoned name (removes the entry with the given key from a chained hash map)
-bool RemoveHandleMapEntry(HandleMap* map, HandleMapEntry* entries, uint32_t hash, const uint32_t* key)
+// description (ours): (removes the entry with the given key from a chained hash map)
+bool BSTScatterTableKernel_ConditionalRemoveAt_AlwaysMatchFunctor_2(HandleMap* map, HandleMapEntry* entries, uint32_t hash, const uint32_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -8167,11 +8164,11 @@ struct ElementList {
     Element* end() const { return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size; }
 };
 
-extern bool BGSInventoryItem_IsEquipped_uint(Element* element, int flags);
+extern bool BGSInventoryItem_IsEquipped(Element* element, int flags);
 extern int BGSInventoryList_CanUnequipObjectFunctor_operator_call(void* context, Element* element);
 
 inline int Visit(Element* element, void** context) {
-    if (BGSInventoryItem_IsEquipped_uint(element, 0)) {
+    if (BGSInventoryItem_IsEquipped(element, 0)) {
         return BGSInventoryList_CanUnequipObjectFunctor_operator_call(*context, element);
     }
     return 1;
@@ -8431,7 +8428,7 @@ struct Stack {
 
 // An object in an inventory with its stacks.  src: modding community
 struct BGSInventoryItem {
-    bool BGSInventoryItem_IsEquipped_uint(uint32_t unk) const;
+    bool BGSInventoryItem_IsEquipped(uint32_t unk) const;
 
     TESBoundObject* pObject;
     Stack* spStackData;
@@ -8448,7 +8445,7 @@ struct FindEquippedObjFunctor {
 struct FindEquippedStack {
     uint32_t operator()(const BGSInventoryItem& item) const
     {
-        if (!item.BGSInventoryItem_IsEquipped_uint(0)) {
+        if (!item.BGSInventoryItem_IsEquipped(0)) {
             return 1;
         }
         FindEquippedObjFunctor& state = *search;
@@ -9337,11 +9334,11 @@ struct ElementList {
     Element* end() const { return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size; }
 };
 
-extern bool BGSInventoryItem_IsEquipped_uint(Element* element, int flags);
+extern bool BGSInventoryItem_IsEquipped(Element* element, int flags);
 extern int FindEquippedObjectFunctor_operator_call(void* context, Element* element);
 
 inline int Visit(Element* element, void** context) {
-    if (BGSInventoryItem_IsEquipped_uint(element, 0)) {
+    if (BGSInventoryItem_IsEquipped(element, 0)) {
         return FindEquippedObjectFunctor_operator_call(*context, element);
     }
     return 1;
@@ -9683,7 +9680,7 @@ struct Entry {
 };
 
 struct Collector;
-bool BGSInventoryItem_IsEquipped_uint(Entry* entry, uint32_t flags);
+bool BGSInventoryItem_IsEquipped(Entry* entry, uint32_t flags);
 void BGSInventoryList_AddItem_BGSInventoryItem(Collector* collector, Entry* entry);
 
 // What decides which entries are collected, and where they go.
@@ -9713,13 +9710,13 @@ struct EntryArray : BSTArrayHeapAllocator, BSTArrayBase {
     uint32_t BSTArray_ForEach_CopyToListFunctor(CopyToListFunctor* request);
 };
 
-// Gives the collector every entry, or only those BGSInventoryItem_IsEquipped_uint rejects when not all are asked for.
+// Gives the collector every entry, or only those BGSInventoryItem_IsEquipped rejects when not all are asked for.
 uint32_t EntryArray::BSTArray_ForEach_CopyToListFunctor(CopyToListFunctor* functor)
 {
     Entry* entry = begin();
     Entry* last = end();
     for (; entry != last; ++entry) {
-        if (functor->bWornItems || !BGSInventoryItem_IsEquipped_uint(entry, 0)) {
+        if (functor->bWornItems || !BGSInventoryItem_IsEquipped(entry, 0)) {
             BGSInventoryList_AddItem_BGSInventoryItem(functor->rTargetCopy, entry);
         }
     }
@@ -11060,7 +11057,7 @@ struct InventoryItems
     }
 };
 
-bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* item, uint32_t stackIndex);
+bool BGSInventoryItem_IsEquipped(const BGSInventoryItem* item, uint32_t stackIndex);
 
 uint32_t BSTArray_ForEach_GetWornMaskVisitor(const InventoryItems* inventory, GetWornMaskVisitor* functor)
 {
@@ -11072,7 +11069,7 @@ uint32_t BSTArray_ForEach_GetWornMaskVisitor(const InventoryItems* inventory, Ge
     BGSInventoryItem* end = inventory->At(inventory->count);
     for (; item != end; ++item)
     {
-        if (!item->pObject || !BGSInventoryItem_IsEquipped_uint(item, 0))
+        if (!item->pObject || !BGSInventoryItem_IsEquipped(item, 0))
             continue;
 
         TESBoundObject* form = item->pObject;
@@ -11924,7 +11921,7 @@ public:
     virtual void* SecondVirtual() = 0;
     virtual void* ThirdVirtual() = 0;
     virtual void* FourthVirtual() = 0;
-    virtual void* GetMatchingNode() = 0;
+    virtual void* IsNode() = 0;
 
     void* m_unused;
     void* m_kName;
@@ -11965,7 +11962,7 @@ int NiNode_ForEachChild_lambda_a0a352cc(const NiNode* node, const Functor& aFunc
             break;
         NiAVObject* child = node->m_kChildren_m_pBase[i];
         if (child) {
-            if (child->GetMatchingNode() && child->m_kName == FixedStrings_strLimbNodeName) {
+            if (child->IsNode() && child->m_kName == FixedStrings_strLimbNodeName) {
                 TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, child);
                 Actor* actor = *aFunctor.pactor;
                 if (actor) {
@@ -13014,7 +13011,7 @@ struct TESContainer
     uint32_t unk14;
 };
 
-bool BGSInventoryItem_IsEquipped_uint(const void* object, uint32_t index);
+bool BGSInventoryItem_IsEquipped(const void* object, uint32_t index);
 
 // src: PC_PDB_2019 0x14041e450
 uint32_t TESContainer_ForEachContainerObject_lambda_6f174649(TESContainer* container, ArFunc* arFunc)
@@ -13045,7 +13042,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_6f174649(TESContainer* conta
         if (capture->pObject == 0)
             continue;
 
-        if (!BGSInventoryItem_IsEquipped_uint(capture, 0))
+        if (!BGSInventoryItem_IsEquipped(capture, 0))
             continue;
 
         TESBoundObject* currentForm = capture->pObject;
@@ -14596,7 +14593,7 @@ struct TESObjectREFR {
 
 struct BGSInventoryList_CanUnequipObjectFunctor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t BGSInventoryList_CanUnequipObjectFunctor_operator_call(BGSInventoryList_CanUnequipObjectFunctor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -14610,7 +14607,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, BGSInventoryList_CanUnequipOb
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (BGSInventoryList_CanUnequipObjectFunctor_operator_call(arFunctor, it.p) != BSContainer::Continue)
                 break;
         }
@@ -14690,7 +14687,7 @@ struct TESObjectREFR {
 
 struct FindEquippedObjectFunctor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t FindEquippedObjectFunctor_operator_call(FindEquippedObjectFunctor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -14704,7 +14701,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, FindEquippedObjectFunctor* ar
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (FindEquippedObjectFunctor_operator_call(arFunctor, it.p) != BSContainer::Continue)
                 break;
         }
@@ -14765,7 +14762,7 @@ struct BGSInventoryItem
     Stack* pStackData;
 };
 
-extern "C" bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem* apItem, uint32_t auiStackID);
+extern "C" bool BGSInventoryItem_IsEquipped(const BGSInventoryItem* apItem, uint32_t auiStackID);
 
 struct BGSInventoryListEventSource
 {
@@ -14875,7 +14872,7 @@ void TESObjectREFR::ForEachEquippedItem(T& arFunctor) const
     BSTArray<BGSInventoryItem>::const_iterator itEnd = pList->aData.end();
     for (; it != itEnd; ++it)
     {
-        if (BGSInventoryItem_IsEquipped_uint(&*it, 0) && it->pObject == arFunctor.pObject)
+        if (BGSInventoryItem_IsEquipped(&*it, 0) && it->pObject == arFunctor.pObject)
         {
             BGSInventoryItem::Stack* pStack = it->pStackData;
             BSContainer::ForEachResult eResult = BSContainer::Continue;
@@ -14891,6 +14888,14 @@ template void TESObjectREFR::ForEachEquippedItem<TESObjectREFR::IsObjectStackEqu
 
 // @f4 0x14041fa30  shared/misc/BGSInventoryItem.h:274
 namespace ns_BGSInventoryItem_ForEachExtraList_CollectUsedUniqueIDsVisitor {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, unsigned int aData, unsigned int aSeed);
@@ -15280,7 +15285,7 @@ inline BSPointerHandle_TESObjectREFR fromRef(TESObjectREFR* ref) {
 }
 class ExtraDataList { public: BSPointerHandle_TESObjectREFR GetOriginalReferenceHandle() const; };
 class BSExtraData;
-BSExtraData* GetTextDisplayDataExtraData(const ExtraDataList*);
+BSExtraData* ExtraDataList_GetTextData(const ExtraDataList*);
 namespace BSContainer { enum ForEachResult { Stop,Continue }; }
 class FindTextDataFunctor {
 public:
@@ -15290,7 +15295,7 @@ public:
     BSContainer::ForEachResult operator()(ExtraDataList* list) {
         unsigned target = fromRef(reference).iBits;
         if (list->GetOriginalReferenceHandle().iBits == target) {
-            text = GetTextDisplayDataExtraData(list);
+            text = ExtraDataList_GetTextData(list);
             result = BSContainer::Stop;
         }
         return result;
@@ -17247,7 +17252,7 @@ struct lambda_7ac7f0f8 { BSScrapArray_BGSKeyword* arOutKeywordA; };   // the mem
 extern "C" void AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(void* holder, void** slot);
 
 // A container of pointers whose trailing block is obtained through its
-// vtable (slot 7).  src: reasoned name -- destructor-like release helper.
+// vtable (slot 7).  src: PDB 1.10.155 (name) -- destructor-like release helper.
 struct BGSKeywordForm {
     virtual void* vt0() = 0;
     virtual void* vt1() = 0;
@@ -17824,89 +17829,11 @@ int BGSInventoryItem::BGSInventoryItem_ForEachStack_GetKeywordItemCountFunctor(G
 }   // namespace ns_BGSInventoryItem_ForEachStack_GetKeywordItemCountFunctor
 
 // @f4 0x140421c00  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopic_BGSScene_TESObjectREFR {
-// One 24-byte slot of the hash table's bucket array.
-struct BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr {
-    uint64_t Key;             // +0x00
-    uint64_t Value;           // +0x08
-    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* pNext;    // +0x10
-};
-
-// Stand-in for the hash table head (Q5 flagged until include/ has the class).
-struct BSTScatterTableKernel {
-    uint32_t unk00;             // +0x00
-    uint32_t uiSize;     // +0x04
-    void* unk08;                // +0x08
-    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* pTerminator;     // +0x10
-
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopic_BGSScene_TESObjectREFR(BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* buckets, uint32_t hash, const uint64_t* key, uint64_t* out);
-};
-
-// Looks up key in the bucket chain of the bucket array and copies the
-// matched entry's value into out. Returns whether an entry was found.
-bool BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopic_BGSScene_TESObjectREFR(BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* apTable, uint32_t auiHashValue,
-                                     const uint64_t* aKey, uint64_t* aValue)
-{
-    BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* found = 0;
-    if (apTable != 0) {
-        BSTScatterTableEntry_TESTopic_ptr_BGSScene_ptr* e = &apTable[auiHashValue & (uiSize - 1)];
-        if (e != 0 && e->pNext != 0) {
-            uint64_t k = *aKey;
-            for (;;) {
-                if (e->Key == k) {
-                    found = e;
-                    break;
-                }
-                e = e->pNext;
-                if (e != 0 && e != pTerminator)
-                    continue;
-                break;
-            }
-        }
-    }
-    bool ok = (found != 0);
-    if (ok)
-        *aValue = found->Value;
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESTopic_BGSScene_TESObjectREFR
+template bool BSTDefaultScatterTable<TESTopic const*, BGSScene*>::TableKernel::GetAt(const BSTDefaultScatterTable<TESTopic const*, BGSScene*>::TableEntry*, unsigned int, const TESTopic* const&, BGSScene*&) const;
 
 // @f4 0x140421c70  bscore/BSTScatterTable.h:342
-struct HashEntry
-{
-    unsigned int key;
-    unsigned int pad04;
-    void* value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int free;
-    unsigned int pad0C;
-    HashEntry* sentinel;
-};
-
-bool BSTScatterTableKernel_GetAt_RefrAudioUtils_RefrLoopingSoundEntry_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, unsigned int hash, const unsigned int* key)
-{
-    HashEntry* found = 0;
-    HashEntry* entry;
-    if (entries) {
-        entry = &entries[hash & (table->capacity - 1)];
-        if (entry && entry->next != 0) {
-            do {
-                if (entry->key == *key) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != table->sentinel);
-        }
-    }
-    return found ? true : false;
-}
+namespace RefrAudioUtils { class RefrLoopingSoundEntry; }
+template bool BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&, BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpPreviousValueFunctor&) const;
 
 // @f4 0x140421d40  shared/animation/animationsystemmanagerutils.h:92
 // AnimationSystemUtils::GetEventSourcePointersFromGraph<BSAnimationGraphEvent> // src: PDB 1.10.155
@@ -18337,46 +18264,8 @@ bool SegmentedPointerArray_Contains(BSTObjectArena_NiPointer_NiAVObject_BSTObjec
 
 // @f4 0x1404226e0  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_TESObjectREFR {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-void BSTScatterTableBase_KillTable_TESObjectREFR(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
-{
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
-    if (entries) {
-        unsigned char* entry = entries;
-        for (uint32_t uisize = counts.capacity; uisize--; entry += 16) {
-            void*& next = *reinterpret_cast<void**>(entry + 8);
-            if (next) {
-                aFunctor(entry, entry + 2);
-                next = nullptr;
-            }
-        }
-        if (abFreeMemory) {
-            unsigned char* storage = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, storage, false);
-            counts.capacity = 0;
-            entries = nullptr;
-        }
-    } else {
-        counts.capacity = 0;
-    }
-    counts.freeCount = counts.capacity;
-    counts.freeOffset = counts.capacity;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_TESObjectREFR
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+template void BSTDefaultScatterTable<unsigned short, bool>::TableBase::KillTable(void (&)(const unsigned short&, const bool&), bool);
 
 // @f4 0x1404227a0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry {
@@ -18409,7 +18298,7 @@ struct BSTScatterTableBase {
 
 typedef void (*ReleaseCallback)(uint32_t* key, RefrLoopingSoundEntry** shared);
 
-int BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(BSTScatterTableBase* self, ReleaseCallback aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(BSTScatterTableBase* self, ReleaseCallback aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
@@ -18454,7 +18343,6 @@ int BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(BSTScatte
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry
 
@@ -18470,7 +18358,7 @@ struct BGSSaveGameBuffer
 	unsigned __int64 Buffer;
 	unsigned int iBufferSize;
 	unsigned int iBufferPosition;
-    unsigned int SaveSimpleData(NiQuaternion* apArg1);
+    void SaveSimpleData(NiQuaternion* apArg1);
 };
 
 struct NiQuaternion
@@ -18491,7 +18379,7 @@ struct Blob2
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer*, unsigned int);
 
-unsigned int BGSSaveGameBuffer::SaveSimpleData(NiQuaternion* aData)
+void BGSSaveGameBuffer::SaveSimpleData(NiQuaternion* aData)
 {
 	unsigned int v0 = iBufferPosition + 0x10;
 	if ((v0) > iBufferSize)
@@ -18505,7 +18393,6 @@ unsigned int BGSSaveGameBuffer::SaveSimpleData(NiQuaternion* aData)
 	unsigned int v2 = aData->m_fZ;
 	u142->uc = v2;
 	iBufferPosition = v0;
-	return v2;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiQuaternion
 
@@ -18720,70 +18607,11 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_TESObjectREFR(BSTScatterTableEntr
 }   // namespace ns_BSTScatterTableKernel_SetAt_TESObjectREFR
 
 // @f4 0x140422db0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_ushort_bool_BSTScatterTableKernel {
-// BSTScatterTableBase_SetAtImpl_ushort_bool_BSTScatterTableKernel: inserts a key and its value into a scatter table keyed by 16-bit values, growing the table until the
-// insertion succeeds; the caller's out flag is passed on to each attempt.
-
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // the engine's hash of a 32-bit key
-
-inline uint32_t HashKey(const uint16_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-class TableValue;  // the value type, passed through by reference only
-
-// A BSTScatterTable keyed by 16-bit values; a private stand-in until include/ has the type.
-class BSTScatterTableBase
-{
-public:
-    struct Entry;
-
-    // Inserts into a table with room; false when it has none. The last argument is a one-byte out flag.
-    bool BSTScatterTableKernel_SetAt_ushort_bool_NoOpPreviousValueFunctor(Entry* table, uint32_t hash, const uint16_t& key, const TableValue& value, bool& flag);
-    void BSTScatterTableBase_Rehash_ushort_bool();  // grows the table
-    void BSTScatterTableBase_SetAtImpl_ushort_bool_BSTScatterTableKernel(const uint16_t& key, const TableValue& value, bool& flag);
-
-    unsigned char unknown000[0x20];
-    Entry* pTable;
-};
-
-void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_ushort_bool_BSTScatterTableKernel(const uint16_t& aKey, const TableValue& aValue, bool& arPreviousValue)
-{
-    uint32_t hash = HashKey(aKey);
-    while (!BSTScatterTableKernel_SetAt_ushort_bool_NoOpPreviousValueFunctor(pTable, hash, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_ushort_bool();
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_ushort_bool_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<unsigned short, bool>::TableBase::SetAtImpl(const unsigned short&, const bool&, BSTDefaultScatterTable<unsigned short, bool>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140422e40  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR {
-struct Key {
-    uint32_t value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_TESObjectREFR(BSTScatterTableBase* object, void* first, uint32_t key, layout::BSPointerHandle_TESObjectREFR* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_RefrAudioUtils(BSTScatterTableBase* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_TESObjectREFR(BSTScatterTableBase* object, layout::BSPointerHandle_TESObjectREFR* aKey, void* aValue, void* arPreviousValue)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, aKey->iBits, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_TESObjectREFR(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_RefrAudioUtils(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectREFR
+namespace RefrAudioUtils { class RefrLoopingSoundEntry; }
+template bool BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, BSTSmartPointerIntrusiveRefCount>>::TableBase::SetAtImpl(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&, const BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, BSTSmartPointerIntrusiveRefCount>&, BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTSmartPointer<RefrAudioUtils::RefrLoopingSoundEntry, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140422fc0  shared/tesforms/world/TESObjectREFR.cpp:2726
 namespace ns_TraverseAttachReferences_lambda_df62b8da {
@@ -19760,9 +19588,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -19784,13 +19612,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_4bdac7d4(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = TESObjectREFR_lambda_4bdac7d4_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -20396,9 +20224,9 @@ struct SceneObjectVtable
 {
     typedef void (*Operation)();
     Operation objectOperations[4];
-    NiNode* (*asNode)(NiAVObject* object);
+    NiNode* (*IsNode)(NiAVObject* object);
     Operation nodeOperations[40];
-    void (*prepareChildren)(NiNode* node, bool recursive);
+    void (*SetAppCulled)(NiNode* node, bool recursive);
 };
 
 struct NiAVObject
@@ -20421,10 +20249,10 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_8968cc37(NiAVObject* ap3D, Trave
     uint32_t econtrol = 0;
     if (ap3D)
     {
-        NiNode* pnode = ap3D->vtable->asNode(ap3D);
+        NiNode* pnode = ap3D->vtable->IsNode(ap3D);
         if (pnode)
         {
-            pnode->vtable->prepareChildren(pnode, true);
+            pnode->vtable->SetAppCulled(pnode, true);
             uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
             {
@@ -20741,7 +20569,7 @@ extern unsigned hkMemoryRouter_s_memoryRouter;              // hkMemoryRouter::s
 struct AllocatorVtable
 {
     void* reserved;
-    void* (__fastcall* allocate)(void* allocator, unsigned __int64 size);
+    void* (__fastcall* blockAlloc)(void* allocator, unsigned __int64 size);
 };
 
 struct Allocator
@@ -20766,7 +20594,7 @@ void* hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(Signal* signal, const 
 {
     void** router = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Allocator* allocator = (Allocator*)router[11];
-    void* memory = allocator->vtable->allocate(allocator, 32);
+    void* memory = allocator->vtable->blockAlloc(allocator, 32);
     SignalSlot* slot = (SignalSlot*)memory;
     if (slot != nullptr)
     {
@@ -21812,7 +21640,7 @@ namespace ns_BGSInventoryList_CanUnequipObjectFunctor_ctor {
 // Initialises the base object.  src: reasoned name
 extern "C" void BGSObjectInstance_ctor(void* aSelf, void* a2);
 
-// The value passed by value.  src: reasoned name
+// The value passed by value.  src: PDB 1.10.155 (name)
 struct BGSInventoryEquipSlotIndex
 {
     int uiSlotIndex;
@@ -22216,12 +22044,12 @@ OwnedController::OwnedController(TESObjectREFR* apTarget, TESEffectShader* apSha
 // @f4 0x140426010  shared/tesforms/world/TESObjectREFR.cpp:16689
 extern char RemoveOutfitItemsFunctor_vftable;
 
-void TESObjectREFR_HandleOutfitItemsFunctor_ctor(VtableObject* object);
+void TESObjectREFR_HandleOutfitItemsFunctor_ctor(VtableObject* object, unsigned int, TESObjectREFR&);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* RemoveOutfitItemsFunctor_ctor(VtableObject* object)
+VtableObject* RemoveOutfitItemsFunctor_ctor(VtableObject* object, unsigned int auiOutfitID, TESObjectREFR& arInventoryOwner)
 {
-    TESObjectREFR_HandleOutfitItemsFunctor_ctor(object);
+    TESObjectREFR_HandleOutfitItemsFunctor_ctor(object, auiOutfitID, arInventoryOwner);
     object->vtable = &RemoveOutfitItemsFunctor_vftable;
     return object;
 }

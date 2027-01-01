@@ -40,8 +40,8 @@ bool BSStringUtilities_IsWhitespaceString(const char* apcTestString)
 // @f4 0x141b13bc0  bscore/BSStringUtilities.cpp:39
 // Checks that a string is a plain number: digits, at most one decimal point,
 // and an optional leading minus sign.
-// src: reasoned name
-bool IsValidNumberString(const char* apTestString)
+// src: PDB 1.10.155 name BSStringUtilities::IsNumericString.
+bool BSStringUtilities_IsNumericString(const char* apTestString)
 {
     bool valid = true;
     bool bfoundPeriod = false;
@@ -114,8 +114,8 @@ char* BSStringUtilities::Strip(char* apString)
 }
 
 // @f4 0x141b13cf0  bscore/BSStringUtilities.cpp:95
-// src: reasoned name; finds inclusive bounds after trimming ASCII whitespace.
-bool FindTrimmedStringBounds(const char* apString, size_t* aruiStart, size_t* aruiEnd)
+// src: PDB 1.10.155 name BSStringUtilities::FindStrippedEnds; description (ours): finds inclusive bounds after trimming ASCII whitespace.
+bool BSStringUtilities_FindStrippedEnds(const char* apString, size_t* aruiStart, size_t* aruiEnd)
 {
     bool found = false;
     if (apString) {

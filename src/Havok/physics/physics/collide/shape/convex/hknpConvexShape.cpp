@@ -1356,7 +1356,7 @@ hkBool32 normalizeIfNotZero(hkVector4f& v)
 
 // @f4 0x141652180  Havok/physics/physics/collide/shape/hknpShape.h:560
 namespace ns_hknpShapeMassProperties_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

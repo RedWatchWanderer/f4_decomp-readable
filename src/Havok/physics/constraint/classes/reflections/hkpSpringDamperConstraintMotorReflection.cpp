@@ -11,7 +11,7 @@
 
 // @f4 0x141de2880  Havok/physics/constraint/classes/reflections/hkpSpringDamperConstraintMotorReflection.cpp:68
 namespace ns_finishLoadedObjecthkpSpringDamperConstraintMotor {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkpSpringDamperConstraintMotor_vftable;
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkpSpringDamperConstraintMotor(void* p)
 
 // @f4 0x141de28a0  Havok/physics/constraint/classes/reflections/hkpSpringDamperConstraintMotorReflection.cpp:74
 namespace ns_cleanupLoadedObjecthkpSpringDamperConstraintMotor {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpSpringDamperConstraintMotor;
 
@@ -109,7 +109,7 @@ void hkpSpringDamperConstraintMotor_operator_delete(GameObject* p, uint64_t nbyt
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkpSpringDamperConstraintMotor_operator_delete
 

@@ -185,7 +185,7 @@ bool NiPSysResetOnLoopCtlr_TargetIsRequiredType(const NiPSysResetOnLoopCtlr* obj
 }   // namespace ns_NiPSysResetOnLoopCtlr_TargetIsRequiredType
 
 // @f4 0x141c77f00  gamebryo/corelibs/niparticle/NiPSysResetOnLoopCtlr.cpp:72
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysResetOnLoopCtlr::Create
 void NiPSysResetOnLoopCtlr_CreateObject();
 
 void CreateNS_NiPSysResetOnLoopCtlr_Create(void)

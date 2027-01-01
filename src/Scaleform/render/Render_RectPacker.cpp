@@ -2,8 +2,8 @@
 #include "f4_common.h"
 
 // @f4 0x142451280  Scaleform/render/Render_RectPacker.cpp:31
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And4And20And28And30And38And48And50And58And60And70And78And80And88And98AndA0AndA8AndB0AndC0AndC8AndD0AndD8(uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::Render::RectPacker::RectPacker; description (ours): initializes the selected object fields to their observed default values.
+uint8_t* Scaleform_Render_RectPacker_ctor(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 0) = 0x400;
     *reinterpret_cast<uint32_t*>(fields + 4) = 0x400;
     *reinterpret_cast<uint64_t*>(fields + 32) = 0;
@@ -101,8 +101,8 @@ void Scaleform_ConstructorPOD_Scaleform_Render_RectPacker_PackType_Construct(uns
 }
 
 // @f4 0x142451390  Scaleform/kernel/sf_arraypaged.h:236
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint64_t ShiftLeftQwordAt10By6(const uint64_t* fields) {
+// src: PDB 1.10.155 name Scaleform::ArrayPagedBase::GetCapacity; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint64_t Scaleform_ArrayPagedBase_unsigned_int_AllocatorPagedLH_POD_unsigned_int_GetCapacity(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[2]) << 0x6;
 }
 
@@ -125,8 +125,8 @@ uint64_t Scaleform_ArrayPagedBase::Scaleform_ArrayPagedBase_GetCapacity_NodeType
 }   // namespace ns_Scaleform_ArrayPagedBase_GetCapacity_NodeType
 
 // @f4 0x1424513b0  Scaleform/kernel/sf_arraypaged.h:236
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint64_t ShiftLeftQwordAt10By4(const uint64_t* fields) {
+// src: PDB 1.10.155 name Scaleform::ArrayPagedBase::GetCapacity; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint64_t Scaleform_ArrayPagedBase_PackType_AllocatorPagedLH_POD_PackType_GetCapacity(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[2]) << 0x4;
 }
 

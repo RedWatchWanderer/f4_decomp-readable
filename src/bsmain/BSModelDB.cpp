@@ -1573,7 +1573,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -1599,7 +1599,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_bfaa8ed0(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -1621,7 +1621,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -1647,7 +1647,7 @@ struct BSResource_REntryCache {
 };
 
 void BSResource_REntryCache::WithReadLock(void* arFunctor) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_ForEachImpl_lambda_cdbd77e4(this, arFunctor);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -2059,7 +2059,7 @@ uint32_t BSQueuedResourceCollection_ProcessBusyHandles_lambda_632a5948(Group* se
 
 // @f4 0x141c8fc70  bsresource/bsresourceentry.h:146
 namespace ns_BSResource_Entry_ctor_NiNode_BSModelDB_uint {
-void BSResource_EntryBase_ctor_uint(void*);
+void BSResource_EntryBase_ctor_uint(void*, const BSResource::ID&, unsigned int);
 
 struct Object
 {
@@ -2069,9 +2069,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_NiNode_BSModelDB_uint(void* apArg1)
+void* BSResource_Entry_ctor_NiNode_BSModelDB_uint(void* apArg1, const BSResource::ID& arNameID, unsigned int aInitialCtrl)
 {
-    BSResource_EntryBase_ctor_uint(apArg1);
+    BSResource_EntryBase_ctor_uint(apArg1, arNameID, aInitialCtrl);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -2605,7 +2605,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -2636,14 +2636,14 @@ struct BSResource_REntryCache {
 
 #ifdef __clang__
 void* BSResource_REntryCache::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     void* entry = BSResource_REntryCache_AcquireIfAvailImpl_NiNode(this, arg);
     _InterlockedDecrement(&Ctrl.v);
     return entry;
 }
 #else
 void BSResource_REntryCache::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfAvailImpl_NiNode(this, arg);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -2712,7 +2712,7 @@ extern "C" {
 struct Lock {
     VolInt lock;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = lock.v & 0x7FFFFFFF;
         long prev = Cas(&lock.v, cur + 1, cur);
@@ -2743,14 +2743,14 @@ struct Lock {
 
 #ifdef __clang__
 void* Lock::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     void* entry = BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiNode(this, arg);
     _InterlockedDecrement(&lock.v);
     return entry;
 }
 #else
 void Lock::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfAvailOrBusyImpl_NiNode(this, arg);
     _InterlockedDecrement(&lock.v);
 }
@@ -3291,7 +3291,7 @@ struct Object4
 struct Object5
 {
     virtual void vf0();
-    virtual void* vf1(void*);
+    virtual void* DeleteThis(void*);
     unsigned int m_uiRefCount; // +0x8
 };
 
@@ -3322,7 +3322,7 @@ int BSResource_EntryDBBase_RegisterAt_BSModelDB(Object* arNameID, void* arData, 
             long count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
             if (count0 == 0)
             {
-                value6->vf1(value5);
+                value6->DeleteThis(value5);
             }
         }
     }
@@ -3963,7 +3963,7 @@ void InitINISetting_bForbidNifErrorMarkers_General()
 
 // @f4 0x142bfe2e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSModelDB {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSModelDB()
 {
@@ -3972,7 +3972,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BSModelDB()
 
 // @f4 0x142bfe2f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSModelDB {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSModelDB()
 {
@@ -3981,7 +3981,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BSModelDB(
 
 // @f4 0x142bfe300
 namespace ns_atexit_BSModelDB_ErrorObjectName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSModelDB::ErrorObjectName'
 
 extern char BSModelDB_ErrorObjectName;
 void BSFixedString_dtor(void *object);

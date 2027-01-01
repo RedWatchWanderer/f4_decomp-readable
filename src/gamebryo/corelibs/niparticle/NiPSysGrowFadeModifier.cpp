@@ -5,6 +5,7 @@
 #include "types/NiRTTI.h"
 #include "shared/BSStreamHeader.h"
 #include "types/NiPSysModifier.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c739c0  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:99
 // Particle modifier that scales a particle by age: it grows from birth, then fades out.
@@ -49,23 +50,6 @@ void NiPSysGrowFadeModifier::CopyMembers(NiPSysGrowFadeModifier* pkDest)
 namespace ns_NiPSysGrowFadeModifier_LoadBinary {
 // NiPSysGrowFadeModifier::LoadBinary (vtable slot 27): loads the base
 // modifier data, then the grow/fade times and generations and the base scale.
-
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 struct NiStream
 {
@@ -247,7 +231,7 @@ Object* NiPSysGrowFadeModifier_ctor(Object* apThis)
 }
 
 // @f4 0x141c73eb0  gamebryo/corelibs/niparticle/NiPSysGrowFadeModifier.cpp:117
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysGrowFadeModifier::Create
 void NiPSysGrowFadeModifier_CreateObject();
 
 void CreateNS_NiPSysGrowFadeModifier_Create(void)

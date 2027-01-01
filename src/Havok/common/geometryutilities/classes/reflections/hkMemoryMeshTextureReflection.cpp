@@ -10,7 +10,7 @@
 #include "types/hkStringPtr.h"
 
 // @f4 0x141df0690  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshTextureReflection.cpp:78
-// Same code as 0x141df8ec0 (matched). Original name unknown.
+// Same code as 0x141df8ec0 (matched).
 
 uint64_t hkStringPtr_ctor_hkFinishLoadedObjectFlag(uint64_t);
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkMemoryMeshTexture(uint64_t p)
 
 // @f4 0x141df06c0  Havok/common/geometryutilities/classes/reflections/hkMemoryMeshTextureReflection.cpp:84
 namespace ns_cleanupLoadedObjecthkMemoryMeshTexture {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkMemoryMeshTexture;
 
@@ -121,7 +121,7 @@ void hkMemoryMeshTexture_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141df0840  Havok/common/geometryutilities/mesh/hkMeshTexture.h:24
@@ -136,7 +136,7 @@ void hkMeshTexture_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141df0940

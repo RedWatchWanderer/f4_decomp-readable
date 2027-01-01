@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/BGSAutoWeaponSoundDef in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -24,6 +25,7 @@
 #include "enums/BSCRC32.h"
 #include "layout/BSResource_ID.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BGSSoundDescriptor.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402cb2f0  shared/tesforms/gameplay/BGSAutoWeaponSoundDef.cpp:47
 namespace ns_BGSAutoWeaponSoundDef_ctor {
@@ -170,7 +172,7 @@ SoundManager* BSAudioManager_QInstance();
 bool BSAudioManager_GetSoundHandle(SoundManager* manager, BSSoundHandle* handle, BSISoundDescriptor* descriptor,
     float volume, uint32_t flags, const ExtraResolutionData* parameter);
 
-bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(BSSoundHandle* arhOutput, BGSSoundDescriptorForm* arDescriptor, float afDist,
+void BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(BSSoundHandle* arhOutput, BGSSoundDescriptorForm* arDescriptor, float afDist,
     uint32_t auiFlags, const BGSObjectInstanceT_TESObjectWEAP& weapon)
 {
     const WeaponInstance* instance = weapon.spInstanceData;
@@ -181,7 +183,7 @@ bool BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle(BSSoundHandle* arhOutput, BG
 
     const ExtraResolutionData resData = { uiAutoWeaponSoundDefKey, &rate };
     BSISoundDescriptor* descriptor = arDescriptor ? &arDescriptor->descriptor : 0;
-    return BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), arhOutput, descriptor, afDist, auiFlags, &resData);
+    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), arhOutput, descriptor, afDist, auiFlags, &resData);
 }
 }   // namespace ns_BGSAutoWeaponSoundDef_GetAutoWeaponSoundHandle
 
@@ -430,7 +432,7 @@ struct BSScrapArray_BSISoundDescriptor_Resolution {
 // The sound definition's virtual table; slot 1 starts the sound.  src: reasoned name
 struct SoundDefVTable {
     void* m_pad000;
-    bool (*m_pMethod1)(void* self, void* a2, float a3, void* a4);   // +0x08
+    bool (*DoResolve)(void* self, void* a2, float a3, void* a4);   // +0x08
 };
 
 // The sound definition.  src: RTTI (BGSStandardSoundDef)
@@ -444,7 +446,7 @@ bool BGSStandardSoundDef_DoMultiResolve(BGSAutoWeaponSoundDef* self, BSScrapArra
     BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(arResolutionA, 1);
 
     void* field8 = arResolutionA->pBuffer;
-    return self->m_pVTable->m_pMethod1(self, field8, 0.0f, apData);
+    return self->m_pVTable->DoResolve(self, field8, 0.0f, apData);
 }
 }   // namespace ns_BGSAutoWeaponSoundDef_DoMultiResolve
 
@@ -1455,42 +1457,19 @@ uint32_t BGSAutoWeaponSoundDef_RateOfFireDataArray::Add(const RateOfFireData& aV
 
 // @f4 0x1402cc880  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSAutoWeaponSoundDef {
-struct BGSAutoWeaponSoundDef_RateOfFireData;  // BGSAutoWeaponSoundDef::RateOfFireData
-
-// BSTArray<BGSAutoWeaponSoundDef::RateOfFireData, BSTArrayHeapAllocator>
-struct BGSAutoWeaponSoundDef_RateOfFireDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct RateOfFireData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSAutoWeaponSoundDef_RateOfFireDataArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSAutoWeaponSoundDef::RateOfFireData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BGSAutoWeaponSoundDef
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BGSAutoWeaponSoundDef::RateOfFireData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402cc8e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSAutoWeaponSoundDef {
-struct BGSAutoWeaponSoundDef_RateOfFireData;  // BGSAutoWeaponSoundDef::RateOfFireData
-
-// BSTArray<BGSAutoWeaponSoundDef::RateOfFireData, BSTArrayHeapAllocator>
-struct BGSAutoWeaponSoundDef_RateOfFireDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct RateOfFireData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSAutoWeaponSoundDef_RateOfFireDataArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_Clear_BGSAutoWeaponSoundDef
+template void BSTArray<ns_BSTArray_Clear_BGSAutoWeaponSoundDef::RateOfFireData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402cc910  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_Clear {
@@ -2033,22 +2012,11 @@ void BSTScatterTableBase_Rehash_BGSSoundDescriptor(layout::BSTScatterTableBase_u
 
 // @f4 0x1402ccf60  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BGSAutoWeaponSoundDef {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_BGSAutoWeaponSoundDef(uint32_t count);
+struct RateOfFireData {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BGSAutoWeaponSoundDef(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
 }   // namespace ns_BSTArray_SetAllocSize_BGSAutoWeaponSoundDef
+template bool BSTArray<ns_BSTArray_SetAllocSize_BGSAutoWeaponSoundDef::RateOfFireData, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1402ccfb0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSAutoWeaponSoundDef_2 {
@@ -2240,7 +2208,7 @@ void BSTScatterTableBase_Rehash_BGSSoundDescriptor(Registry* registry);
 int atexit_atonexit(void* function);
 
 // Registers a creator with the factory manager during static initialisation.
-int init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef() {
+void init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef() {
     if (uiAutoWeaponSoundDefKey == 0) {
         BSCRC32_GenerateCRC_char_ForceCaseMode(&uiAutoWeaponSoundDefKey, "BGSAutoWeaponSoundDef", BSCRC32::FORCE_CASE_NONE, 0);
     }
@@ -2258,13 +2226,13 @@ int init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef() {
         }
     }
     registerBGSSoundDescriptorCompound = &AutoRegisterCreator_vftable_BGSAutoWeaponSoundDef;
-    return atexit_atonexit(&atexit_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef);
+    atexit_atonexit(&atexit_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef);
 }
 }   // namespace ns_init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef
 
 // @f4 0x142b62430
 namespace ns_atexit_BSTSingletonImplicit_instance_BGSSoundDescriptor {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BGSSoundDescriptor>,8,BSTSingletonImplicit> >::QInsta...'
 
 extern char instance_at_8_BGSAutoWeaponSoundDef;
 void BSTScatterTableBase_dtor_BGSSoundDescriptor(void *object);
@@ -2274,7 +2242,7 @@ void atexit_BSTSingletonImplicit_instance_BGSSoundDescriptor() { BSTScatterTable
 
 // @f4 0x142b62440
 namespace ns_atexit_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerBGSSoundDescriptorCompound'
 
 extern char IBSTCreator_BGSSoundDescriptor_vftable;
 extern void* registerBGSSoundDescriptorCompound;

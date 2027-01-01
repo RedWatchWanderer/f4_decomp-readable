@@ -1,10 +1,12 @@
 // Functions of shared/tesforms/objects/BGSOutfit in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
 #include "shared/IFormFactory.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402f83c0  shared/tesforms/objects/BGSOutfit.cpp:30
 namespace ns_BGSOutfit_ctor {
@@ -231,25 +233,7 @@ void* BGSOutfit_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 
 // @f4 0x1402f8c20  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_TESForm_BSTArrayHeapAllocator_Add_BGSOutfit(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+template unsigned int BSTArray<TESForm*, BSTArrayHeapAllocator>::Add(TESForm*&&);
 
 // @f4 0x1402f8c80  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSOutfit_128_Create {
@@ -312,11 +296,12 @@ BGSOutfit* ConcreteFormFactory_BGSOutfit_128_Create()
 }   // namespace ns_ConcreteFormFactory_BGSOutfit_128_Create
 
 // @f4 0x1402f8d10  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: BGSOutfit factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetBGSOutfitFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_BGSOutfit_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x80);
 }
@@ -334,11 +319,12 @@ void* ConcreteFormFactory_BGSOutfit_128_GetFormName(ConcreteFormFactory_BGSOutfi
 }   // namespace ns_ConcreteFormFactory_BGSOutfit_128_GetFormName
 
 // @f4 0x1402f8d30  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSOutfit factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSOutfitFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSOutfit_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x1);
 }
@@ -356,11 +342,12 @@ void* ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectName(ConcreteObjectF
 }   // namespace ns_ConcreteObjectFormFactory_BGSOutfit_128_83_1_GetObjectName
 
 // @f4 0x1402f8d50  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: BGSOutfit factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetBGSOutfitFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_BGSOutfit_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x53);
 }
@@ -377,24 +364,7 @@ int BSTArray_TESForm_BSTArrayHeapAllocator_QAllocSize(const UnknownRecord* recor
 }
 
 // @f4 0x1402f8d70  bscore/BSTArray.inl:451
-namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_SetAllocSize {
-struct TESForm;  // TESForm
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
-
-// BSTArray<TESForm*, BSTArrayHeapAllocator>
-struct TESFormPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Grows or shrinks the block to room for newSize items.
-void TESFormPtrArray::SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, aiAllocSize, sizeof(TESForm*));
-}
-}   // namespace ns_BSTArray_TESForm_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<TESForm*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1429c2170  shared/tesforms/objects/BGSOutfit.cpp:24
 extern void* sOutfitFactory;

@@ -30,6 +30,8 @@
 #include "layout/Render_Primitive.h"
 #include "layout/Render_RenderQueueProcessor.h"
 
+namespace Scaleform { namespace Render { class BundleEntry; } }
+
 // @f4 0x142397c10  Scaleform/kernel/SF_RefCount.h:402
 namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Render_PrimitiveBundle {
 struct Object;
@@ -254,9 +256,9 @@ struct Object
 	volatile unsigned int FrameId;
 };
 extern void* Scaleform_Render_Bundle_vftable[];
-void Scaleform_Render_Bundle_UpdateChain(Object* apThis);
+void Scaleform_Render_Bundle_UpdateChain(Object* apThis, Scaleform::Render::BundleEntry*);
 
-Object* Scaleform_Render_Bundle_ctor(Object* apThis)
+Object* Scaleform_Render_Bundle_ctor(Object* apThis, Scaleform::Render::BundleEntry* top)
 {
 	apThis->RefCount = 1;
 	apThis->pVtable = Scaleform_Render_Bundle_vftable;
@@ -265,7 +267,7 @@ Object* Scaleform_Render_Bundle_ctor(Object* apThis)
 	apThis->Entries_Data_Policy = 0;
 	apThis->NeedUpdate = 1;
 	apThis->FrameId = 0;
-	Scaleform_Render_Bundle_UpdateChain(apThis);
+	Scaleform_Render_Bundle_UpdateChain(apThis, top);
 	apThis->NeedUpdate = 1;
 	return apThis;
 }
@@ -1014,7 +1016,7 @@ static Scaleform::Render::SortKeyInterface& GetBlendA() { return Scaleform_Rende
 static Scaleform::Render::SortKeyInterface& GetBlendB() { return Scaleform_Render_SKI_BlendMode_Start_Instance; }
 static Scaleform::Render::SortKeyInterface& GetOther() { return Scaleform_Render_SKI_BlendMode_End_Instance; }
 
-bool IsInValueSet2_7_13_14(unsigned int mode);
+bool Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(unsigned int mode);
 
 namespace Scaleform {
 namespace Render {
@@ -1032,7 +1034,7 @@ SortKey::SortKey(SortKeyType blendKeyType, BlendMode mode)
 {
     if ((int)blendKeyType == ::Scaleform::Render::SortKey_BlendModeStart)
     {
-        bool alloc = IsInValueSet2_7_13_14(mode);
+        bool alloc = Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(mode);
         Data = (void*)(long long)mode;
         if (alloc)
         {
@@ -1265,7 +1267,7 @@ extern "C" void Scaleform_RefCountNTSImplCore_dtor(void* aSelf);
 struct ManagerVtbl
 {
     char pad000[0x60];
-    void (*m_pfn60)(void* aSelf, void* aArg);  // 0x60
+    void (*Free)(void* aSelf, void* aArg);  // 0x60
 };
 
 // The manager.  src: reasoned name
@@ -1293,7 +1295,7 @@ void Scaleform_Render_BlendModeBundle_dtor(BlendModeBundle* self)
     *pVtbl = Scaleform_Render_Bundle_vftable;
 
     Manager* manager = (Manager*)Scaleform_Memory_pGlobalHeap;
-    manager->m_pVtbl->m_pfn60(manager, self->Entries_Data_Data);
+    manager->m_pVtbl->Free(manager, self->Entries_Data_Data);
 
     Scaleform_RefCountNTSImplCore_dtor(self);
 }
@@ -1426,7 +1428,7 @@ extern "C" uint8_t Scaleform_Render_Bundle_vftable[];
 struct AllocatorVtable
 {
     void* m_auSlots00[12];                     // 0x00..0x5f
-    void (*m_vfunc60)(void* self, void* ptr);  // 0x60
+    void (*Free)(void* self, void* ptr);  // 0x60
 };
 
 // src: reasoned name
@@ -1460,7 +1462,7 @@ void Scaleform_Render_FilterBundle_dtor(FilterBundle* self)
     *slot = Scaleform_Render_Bundle_vftable;
 
     Allocator* allocator = Scaleform_Memory_pGlobalHeap;
-    allocator->m_pVtable->m_vfunc60(allocator, self->Entries_Data_Data);
+    allocator->m_pVtable->Free(allocator, self->Entries_Data_Data);
 
     Scaleform_RefCountNTSImplCore_dtor(self);
 }
@@ -2500,7 +2502,7 @@ void Scaleform_RefCountImplCore_dtor(void* object);
 // Interface called on the global service when the caller asks for registration.
 struct ServiceVtable {
     char unk00[0x60];
-    void (*registerObject)(void* service, void* object);
+    void (*Free)(void* service, void* object);
 };
 
 struct Service {
@@ -2523,7 +2525,7 @@ ProjectionMatrix3DPrimitive* Scaleform_Render_ProjectionMatrix3DPrimitive_scalar
     self->innerVtable = Scaleform_Render_RenderQueueItem_Interface_vftable;
     Scaleform_RefCountImplCore_dtor(self);
     if (flags & 1)
-        Scaleform_Memory_pGlobalHeap->vtable->registerObject(Scaleform_Memory_pGlobalHeap, self);
+        Scaleform_Memory_pGlobalHeap->vtable->Free(Scaleform_Memory_pGlobalHeap, self);
     return self;
 }
 }   // namespace ns_Scaleform_Render_ProjectionMatrix3DPrimitive_scalar_deleting_dtor
@@ -3186,7 +3188,7 @@ struct QueueItem {
 
 struct HALVTable {
     char reserved[0x108];
-    void (*draw)(void* hal, const QueueItem* item);
+    void (*Draw)(void* hal, const QueueItem* item);
 };
 
 struct HAL {
@@ -3213,7 +3215,7 @@ void ComplexPrimitiveBundle::Draw(HAL* hal)
             QueueItem item;
             item.interfacePtr = iface;
             item.index = index;
-            hal->vtbl->draw(hal, &item);
+            hal->vtbl->Draw(hal, &item);
 
             ScaleformMesh* pObject = instances.Data_Data[index].pMesh.pObject;
             uint64_t count = instances.Data_Size - 1;
@@ -3957,7 +3959,7 @@ public:
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
     virtual void ReservedSlot32() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Draw(uint64_t) = 0;
 };
 
 extern unsigned char Scaleform_Render_SKI_MaskEnd_RQII_Instance[];
@@ -3972,7 +3974,7 @@ void Scaleform_Render_SKI_MaskEnd_DrawBundleEntry(uint64_t self, uint64_t data, 
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(r2d + 0x50);
     rqi.value2 = data;
     rqi.value1 = reinterpret_cast<uintptr_t>(Scaleform_Render_SKI_MaskEnd_RQII_Instance);
-    reinterpret_cast<HAL*>(value1)->Invoke(reinterpret_cast<uintptr_t>(&rqi));
+    reinterpret_cast<HAL*>(value1)->Draw(reinterpret_cast<uintptr_t>(&rqi));
 }
 }   // namespace ns_Scaleform_Render_SKI_MaskEnd_DrawBundleEntry
 
@@ -4995,7 +4997,7 @@ public:
     virtual void ReservedSlot35() = 0;
     virtual void ReservedSlot36() = 0;
     virtual void ReservedSlot37() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t PopMask() = 0;
 };
 class DispatchInterface_15 {
 public:
@@ -5036,7 +5038,7 @@ public:
     virtual void ReservedSlot34() = 0;
     virtual void ReservedSlot35() = 0;
     virtual void ReservedSlot36() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t EndMaskSubmit() = 0;
 };
 
 void Scaleform_Render_SKI_MaskEnd_RQII_EndMask_EmitToHAL(uint64_t self, uint64_t item, layout::Render_RenderQueueProcessor* qp)
@@ -5047,12 +5049,12 @@ void Scaleform_Render_SKI_MaskEnd_RQII_EndMask_EmitToHAL(uint64_t self, uint64_t
         layout::Render_HAL* value3 = qp->pHAL;
         if (!(value2 != 1)) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            reinterpret_cast<DispatchInterface_15*>(value3)->Invoke();
+            reinterpret_cast<DispatchInterface_15*>(value3)->EndMaskSubmit();
             return;
         }
         if (!(value2 != 2)) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            reinterpret_cast<DispatchInterface_24*>(value3)->Invoke();
+            reinterpret_cast<DispatchInterface_24*>(value3)->PopMask();
             return;
         }
         return;
@@ -5117,8 +5119,8 @@ void **Scaleform_Render_MaskEffect_GetBoundsMatrix(MaskEffect* object, void **ou
 }   // namespace ns_Scaleform_Render_MaskEffect_GetBoundsMatrix
 
 // @f4 0x14239aa00  Scaleform/render/Render_Primitive.h:798
-// src: REASONED reads a 64-bit element at a signed index.
-uint64_t ReadSignedIndexQword(const uint64_t* values, int32_t index) {
+// src: PDB 1.10.155 name Scaleform::Render::RQCacheInterface::GetCache; description (ours): reads a 64-bit element at a signed index.
+uint64_t Scaleform_Render_RQCacheInterface_GetCache(const uint64_t* values, int32_t index) {
     return values[index];
 }
 
@@ -6116,7 +6118,7 @@ struct MemoryHeap
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void* vf14(void*, int, void*);
+    virtual void* AllocAutoHeap(void*, int, void*);
 };
 
 struct StackObj40
@@ -6143,7 +6145,7 @@ bool SKI_BlendMode::UpdateBundleEntry(void* d, BundleEntry* p, void* tr, void* r
     {
         uint32_t mode = (uint32_t)(uintptr_t)d;
         StackObj40 tmp(0x43);
-        void* mem = Scaleform_Memory_pGlobalHeap->vf14(tr, 0x90, &tmp);
+        void* mem = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(tr, 0x90, &tmp);
         void* bundle;
         if (mem)
         {
@@ -6418,7 +6420,7 @@ struct Object
 struct Object2
 {
     virtual void vf0();
-    virtual void* vf1(void*, Object*, void*);
+    virtual void* AddRef(void*, Object*, void*);
     virtual void Release(void*);
 };
 
@@ -6438,7 +6440,7 @@ struct Object3
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual Object4* vf14(void*, int, void*);
+    virtual Object4* AllocAutoHeap(void*, int, void*);
 };
 
 struct Object4
@@ -6479,9 +6481,9 @@ bool SKI_Primitive::UpdateBundleEntry(void* d, Object* p, void* tr, void* r)
     StackObj50 tmp;
     if (p->pBundle == 0)
     {
-        ((Object2*)Scaleform_Render_SKI_Primitive_Instance)->vf1(d, p, tr);
+        ((Object2*)Scaleform_Render_SKI_Primitive_Instance)->AddRef(d, p, tr);
         tmp.m0 = 0x43;
-        Object4* result2 = (Object4*)(Scaleform_Memory_pGlobalHeap->vf14(tr, 0xa8, &tmp));
+        Object4* result2 = (Object4*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(tr, 0xa8, &tmp));
         Object4* value7;
         if (result2 != 0)
         {
@@ -6880,7 +6882,7 @@ void init_Scaleform_Render_SKI_ViewMatrix3D_End_Instance()
 // @f4 0x142b318f0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));
@@ -7033,7 +7035,7 @@ void init_Scaleform_Render_SKI_ViewMatrix3D_Start_Instance()
 
 // @f4 0x142c01a50
 namespace ns_atexit_Scaleform_Render_SKI_MaskStart_Combinable_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_MaskStart::Combinable_Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_MaskStart_Combinable_Instance;
@@ -7046,7 +7048,7 @@ void atexit_Scaleform_Render_SKI_MaskStart_Combinable_Instance()
 
 // @f4 0x142c01a60
 namespace ns_atexit_Scaleform_Render_SKI_BlendMode_End_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_BlendMode::End_Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_BlendMode_End_Instance;
@@ -7059,7 +7061,7 @@ void atexit_Scaleform_Render_SKI_BlendMode_End_Instance()
 
 // @f4 0x142c01a70
 namespace ns_atexit_Scaleform_Render_SKI_Filter_End_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_Filter::End_Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_Filter_End_Instance;
@@ -7072,7 +7074,7 @@ void atexit_Scaleform_Render_SKI_Filter_End_Instance()
 
 // @f4 0x142c01a80
 namespace ns_atexit_Scaleform_Render_SKI_ProjectionMatrix3D_End_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_ProjectionMatrix3D::End_Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_ProjectionMatrix3D_End_Instance;
@@ -7085,7 +7087,7 @@ void atexit_Scaleform_Render_SKI_ProjectionMatrix3D_End_Instance()
 
 // @f4 0x142c01a90
 namespace ns_atexit_Scaleform_Render_SKI_UserData_End_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_UserData::End_Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_UserData_End_Instance;
@@ -7098,7 +7100,7 @@ void atexit_Scaleform_Render_SKI_UserData_End_Instance()
 
 // @f4 0x142c01aa0
 namespace ns_atexit_Scaleform_Render_SKI_ViewMatrix3D_End_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_ViewMatrix3D::End_Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_ViewMatrix3D_End_Instance;
@@ -7111,7 +7113,7 @@ void atexit_Scaleform_Render_SKI_ViewMatrix3D_End_Instance()
 
 // @f4 0x142c01ab0
 namespace ns_atexit_Scaleform_Render_SKI_ComplexPrimitive_Instance3D {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_ComplexPrimitive::Instance3D'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_ComplexPrimitive_Instance3D;
@@ -7124,7 +7126,7 @@ void atexit_Scaleform_Render_SKI_ComplexPrimitive_Instance3D()
 
 // @f4 0x142c01ac0
 namespace ns_atexit_Scaleform_Render_SKI_Primitive_Instance3D {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_Primitive::Instance3D'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_Primitive_Instance3D;
@@ -7137,7 +7139,7 @@ void atexit_Scaleform_Render_SKI_Primitive_Instance3D()
 
 // @f4 0x142c01ad0
 namespace ns_atexit_Scaleform_Render_SKI_ComplexPrimitive_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_ComplexPrimitive::Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_ComplexPrimitive_Instance;
@@ -7150,7 +7152,7 @@ void atexit_Scaleform_Render_SKI_ComplexPrimitive_Instance()
 
 // @f4 0x142c01ae0
 namespace ns_atexit_Scaleform_Render_SKI_MaskEnd_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_MaskEnd::Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_MaskEnd_Instance;
@@ -7163,7 +7165,7 @@ void atexit_Scaleform_Render_SKI_MaskEnd_Instance()
 
 // @f4 0x142c01af0
 namespace ns_atexit_Scaleform_Render_SKI_Primitive_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_Primitive::Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_Primitive_Instance;
@@ -7176,7 +7178,7 @@ void atexit_Scaleform_Render_SKI_Primitive_Instance()
 
 // @f4 0x142c01b00
 namespace ns_atexit_Scaleform_Render_SKI_MaskEnd_RQII_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_MaskEnd::RQII_Instance'
 
 extern char Scaleform_Render_RenderQueueItem_Interface_vftable;
 extern void* Scaleform_Render_SKI_MaskEnd_RQII_Instance;
@@ -7189,7 +7191,7 @@ void atexit_Scaleform_Render_SKI_MaskEnd_RQII_Instance()
 
 // @f4 0x142c01b10
 namespace ns_atexit_Scaleform_Render_SKI_BlendMode_StartCacheable_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_BlendMode::StartCacheable_Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_BlendMode_StartCacheable_Instance;
@@ -7202,7 +7204,7 @@ void atexit_Scaleform_Render_SKI_BlendMode_StartCacheable_Instance()
 
 // @f4 0x142c01b20
 namespace ns_atexit_Scaleform_Render_SKI_BlendMode_Start_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_BlendMode::Start_Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_BlendMode_Start_Instance;
@@ -7214,7 +7216,7 @@ void atexit_Scaleform_Render_SKI_BlendMode_Start_Instance()
 }   // namespace ns_atexit_Scaleform_Render_SKI_BlendMode_Start_Instance
 
 // @f4 0x142c01b30
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_Filter::Start_Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_Filter_Start_Instance;
@@ -7226,7 +7228,7 @@ void atexit_Scaleform_Render_SKI_Filter_Start_Instance()
 
 // @f4 0x142c01b40
 namespace ns_atexit_Scaleform_Render_SKI_ProjectionMatrix3D_Start_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_ProjectionMatrix3D::Start_Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_ProjectionMatrix3D_Start_Instance;
@@ -7239,7 +7241,7 @@ void atexit_Scaleform_Render_SKI_ProjectionMatrix3D_Start_Instance()
 
 // @f4 0x142c01b50
 namespace ns_atexit_Scaleform_Render_SKI_UserData_Start_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_UserData::Start_Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_UserData_Start_Instance;
@@ -7252,7 +7254,7 @@ void atexit_Scaleform_Render_SKI_UserData_Start_Instance()
 
 // @f4 0x142c01b60
 namespace ns_atexit_Scaleform_Render_SKI_ViewMatrix3D_Start_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::SKI_ViewMatrix3D::Start_Instance'
 
 extern char Scaleform_Render_SortKeyInterface_vftable;
 extern void* Scaleform_Render_SKI_ViewMatrix3D_Start_Instance;

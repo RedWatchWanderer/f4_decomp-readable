@@ -6,6 +6,7 @@
 #include <math.h>
 #include "IMovementState.h"
 #include "types/BSPathingFaceTarget.h"
+#include "NiPoint3A.h"
 
 // @f4 0x140f3c3a0  game/ai/movement/MovementPlannerAgentDirectControl.cpp:195
 // MovementPlannerAgentDirectControl::CanIgnoreFaceTarget
@@ -48,7 +49,7 @@ bool MovementPlannerAgentDirectControl::CanIgnoreFaceTarget() const
     if (this->faceTarget.HasFaceTarget()) {
         bcanIgnore = !this->movementState()->CanStrafe();
         if (bcanIgnore && this->movementState()->CanMoveBackwards()) {
-            NiPoint3 targetAngle;
+            NiPoint3A targetAngle;
             const float maxAngle = DEG_TO_RAD_MovementPlannerAgentDirectControl * fBackPedalAngle_uValue_str;
             this->faceTarget.ComputeTargetAngle(*this->movementState(), targetAngle);
 

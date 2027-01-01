@@ -840,7 +840,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSEffectShader()
 
 // @f4 0x142c0ae10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSEffectShader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSEffectShader()
 {

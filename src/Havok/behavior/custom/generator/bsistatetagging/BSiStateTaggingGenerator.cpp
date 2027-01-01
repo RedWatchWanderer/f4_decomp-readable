@@ -743,7 +743,7 @@ struct AllocVTable {
     void* (*BlockAlloc)(void*, int);                // +0x08
     void (*BlockFree)(void*, void*, int);           // +0x10
     void* (*BufAlloc)(void*, int);                  // +0x18
-    void (*BufFree)(void*, void*, int);             // +0x20
+    void (*bufFree)(void*, void*, int);             // +0x20
 };
 
 struct AllocObject {
@@ -770,7 +770,7 @@ void hkbNodeInfo_dtor(hkbNodeInfo* self) {
     int32_t count = self->m_activeChildren_m_capacityAndFlags;
     self->m_activeChildren_m_size = 0;
     if (count >= 0) {
-        hkContainerHeapAllocator_s_alloc.vtable->BufFree(&hkContainerHeapAllocator_s_alloc, self->m_activeChildren_m_data, (count & 0x3fffffff) * 24);
+        hkContainerHeapAllocator_s_alloc.vtable->bufFree(&hkContainerHeapAllocator_s_alloc, self->m_activeChildren_m_data, (count & 0x3fffffff) * 24);
     }
     self->m_activeChildren_m_data = nullptr;
     self->m_activeChildren_m_capacityAndFlags = 0x80000000;
@@ -1671,16 +1671,6 @@ void hkbNode::setInternalStateUser(const hkbContext& context, const hkReferenced
 
 // @f4 0x14171d620  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
-};
-
 class hkBool
 {
 public:
@@ -1689,9 +1679,7 @@ public:
 private:
     char m_bool;
 };
-
 class hkbNode;
-
 struct hkbNodeChildInfo
 {
     hkbNodeChildInfo() : m_node(0), m_nodeClone(0) {}
@@ -1703,35 +1691,8 @@ struct hkbNodeChildInfo
     hkBool m_syncToParent;
     hkBool m_stopped;
 };
-
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    void setSize(int size);
-};
-
-// src: PC_PDB_2019 0x14171d620
-template <>
-void hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::setSize(int size)
-{
-    int capacity = m_capacityAndFlags & 0x3fffffff;
-    if (capacity < size)
-    {
-        int doubled = capacity + capacity;
-        int newCapacity = (size < doubled) ? doubled : size;
-        hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newCapacity, sizeof(hkbNodeChildInfo));
-    }
-    int count = size - m_size;
-    hkbNodeChildInfo* dest = m_data + m_size;
-    for (int i = 0; i < count; ++i)
-    {
-        new (dest + i) hkbNodeChildInfo();
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_setSize::hkbNodeChildInfo, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x14171d6b0  Havok/behavior/behavior/generator/hkbGenerator.h:66
 namespace ns_hkbGenerator_startEcho {

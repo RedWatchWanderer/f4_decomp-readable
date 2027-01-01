@@ -1,4 +1,5 @@
 // Functions of game/interface/InventoryUserUIInterface in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -55,6 +56,8 @@
 #include "layout/BSTArray_InventoryUserUIInterfaceEntry.h"
 #include "layout/BSTSmartPointer_Stack.h"
 #include "layout/ContainerObject.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -336,7 +339,7 @@ struct InventoryUserUIInterfaceEntry {
     bool GetIsFavorite();
 };
 
-// Invokes the handler on the first word.  src: reasoned name
+// Invokes the handler on the first word.  src: PDB 1.10.155 (name)
 bool InventoryUserUIInterfaceEntry::GetIsFavorite()
 {
     bool result = false;
@@ -990,7 +993,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the default value
 
 void BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_Clear(void* part, bool flag);  // works on the part
 
-// src: reasoned name. Resets the value, works on the part at +0x60 with true and sets the flag at +0x78.
+// src: PDB 1.10.155 (name). Resets the value, works on the part at +0x60 with true and sets the flag at +0x78.
 void InventoryUserUIInterface::Reset()
 {
     hInventoryRef = BSUntypedPointerHandle_21_5_hNull;
@@ -1636,12 +1639,6 @@ namespace ns_InventoryUserUIUtils_ItemChangeComparator_ctor_InventoryUserUIInter
 // InventoryUserUIUtils::ItemChangeComparator::ItemChangeComparator(): snapshots the armor rating, armor form and
 // inventory value of every equipped biped slot of the player.
 
-class TESForm {
-public:
-    uint8_t unknown00[0x1a];
-    uint8_t formType;  // 1a
-};
-
 class TESBoundObject : public TESForm {
 };
 
@@ -1807,7 +1804,7 @@ ItemChangeComparator::ItemChangeComparator() {
     ArmorRatingsA.Resize(BIPED_OBJECT_COUNT);
     for (uint32_t uiarmorSlot = 0; uiarmorSlot < BIPED_OBJECT_COUNT; ++uiarmorSlot) {
         BIPOBJECT* pbipObject = &(*pPlayer->vtable->GetBiped(pPlayer, false))->object[uiarmorSlot];
-        if (pbipObject && pbipObject->parent && pbipObject->parent->formType == ARMO_ID) {
+        if (pbipObject && pbipObject->parent && pbipObject->parent->cFormType == ARMO_ID) {
             TESBoundObject* pequippedObj = pPlayer->GetEquippedObject(static_cast<BIPED_OBJECT>(uiarmorSlot), NO_FORM).pObject;
             InventoryInterface::Handle hequippedItem;
             InventoryInterface_Handle_ctor_TESBoundObject(&hequippedItem, hPlayer, pequippedObj);
@@ -2493,11 +2490,6 @@ void InitResistanceActorValuePointers(void)
 
 // @f4 0x140af1aa0  game/interface/InventoryUserUIInterface.cpp:181
 namespace ns_InventoryUserUIInterface_lambda_e5254c7a_operator_call {
-class TESForm {
-public:
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 
 struct ActivateContext {
@@ -2607,7 +2599,7 @@ uint32_t InventoryUserUIInterface_lambda_b2a4f8bf_operator_call(CallFunctorBE0* 
 namespace ns_InventoryUserUIInterface_lambda_e104b686_operator_call {
 class PairCheckValue;
 
-// src: reasoned name. An object with two pointers that must both be set.
+// src: PDB 1.10.155 (name). An object with two pointers that must both be set.
 struct BGSInventoryItem {
     void* pObject;   // 00
     void* spStackData;  // 08
@@ -2684,7 +2676,7 @@ uint32_t NotInSetVisitor::InventoryUserUIInterface_lambda_1a0c8668_operator_call
 namespace ns_InventoryUserUIInterface_lambda_05892305_operator_call {
 class PairCheckValue;
 
-// src: reasoned name. An object with two pointers that must both be set.
+// src: PDB 1.10.155 (name). An object with two pointers that must both be set.
 struct BGSInventoryItem {
     void* pObject;   // 00
     void* spStackData;  // 08
@@ -2852,7 +2844,7 @@ namespace ns_InventoryUserUIInterface_lambda_0c8daead_operator_call {
 class BSScrapArray;
 struct lambda_0c8daead { const TESBoundObject** apObject; BSScrapArray* aComparisonItems; };   // the members used here
 
-uint64_t BGSInventoryItem_IsEquipped_uint(uint64_t, uint32_t, uint64_t, uint64_t);
+uint64_t BGSInventoryItem_IsEquipped(uint64_t, uint32_t, uint64_t, uint64_t);
 uint64_t BGSInventoryItem_GetEquippedStackID(BGSInventoryItem*);
 uint64_t BSTArray_Add_BGSInventoryItem_uint(uint64_t, BGSInventoryItem*, uint32_t);
 
@@ -2866,7 +2858,7 @@ uint32_t InventoryUserUIInterface_lambda_0c8daead_operator_call(lambda_0c8daead*
     if (value5 != static_cast<uint8_t>(static_cast<uint32_t>(value4))) {
         return BSContainer::Continue;
     }
-    const uint64_t callResult1 = BGSInventoryItem_IsEquipped_uint(reinterpret_cast<uint64_t>(arItem), 0, value3, reinterpret_cast<uint64_t>(value2));
+    const uint64_t callResult1 = BGSInventoryItem_IsEquipped(reinterpret_cast<uint64_t>(arItem), 0, value3, reinterpret_cast<uint64_t>(value2));
     if (static_cast<uint8_t>(callResult1) == 0) {
         return BSContainer::Continue;
     }
@@ -3018,7 +3010,7 @@ namespace ns_InventoryUserUIInterface_lambda_e1ea9bd4_helper_func_cdecl {
 struct VTable
 {
     char pad000[0x2b8];
-    void* (*m_pVf2b8)(void* aObj);   // 0x2b8
+    void* (*GetBaseInstanceData)(void* aObj);   // 0x2b8
 };
 
 // The object.  src: reasoned name
@@ -3034,7 +3026,7 @@ struct Stack
     void* spExtra;   // 0x18
 };
 
-// The owner.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BGSInventoryItem
 {
     TESBoundObject* pObject;   // 0x00
@@ -3057,7 +3049,7 @@ float InventoryUserUIInterface_lambda_e1ea9bd4_helper_func_cdecl(BGSInventoryIte
         if (apStack != NULL)
             r = ExtraDataList_GetInstanceData(apStack->spExtra);
         if (r == NULL)
-            r = p->m_pVtable->m_pVf2b8(p);
+            r = p->m_pVtable->GetBaseInstanceData(p);
 
         return CombatFormulas_GetWeaponDisplayRateOfFire(p, r);
     }
@@ -4670,7 +4662,7 @@ class BSScrapArray;
 struct lambda_0c8daead { const TESBoundObject** apObject; BSScrapArray* aComparisonItems; };   // the members used here
 struct lambda_5ea149dd { layout::BGSInventoryItem* ritem; const lambda_0c8daead* arFunctor; };   // the members used here
 
-uint64_t BGSInventoryItem_IsEquipped_uint(layout::BGSInventoryItem*, uint32_t);
+uint64_t BGSInventoryItem_IsEquipped(layout::BGSInventoryItem*, uint32_t);
 uint64_t BGSInventoryItem_GetEquippedStackID(layout::BGSInventoryItem*);
 uint64_t BSTArray_Add_BGSInventoryItem_uint(uint64_t, layout::BGSInventoryItem*, uint32_t);
 
@@ -4693,7 +4685,7 @@ uint32_t InventoryUserUIInterface_lambda_5ea149dd_operator_call(lambda_5ea149dd*
         const uint8_t value791 = *reinterpret_cast<const uint8_t*>(value761 + 0x1a);
         const uint8_t value831 = value731->cFormType;
         if (!(value831 != static_cast<uint8_t>(static_cast<uint32_t>(value791)))) {
-            const uint64_t callResult941 = BGSInventoryItem_IsEquipped_uint(value671, 0);
+            const uint64_t callResult941 = BGSInventoryItem_IsEquipped(value671, 0);
             if (!(static_cast<uint8_t>(callResult941) == 0)) {
                 const uint64_t callResult1061 = BGSInventoryItem_GetEquippedStackID(value671);
                 BSScrapArray* value1111 = value631->aComparisonItems;
@@ -4706,14 +4698,14 @@ uint32_t InventoryUserUIInterface_lambda_5ea149dd_operator_call(lambda_5ea149dd*
 }   // namespace ns_InventoryUserUIInterface_lambda_5ea149dd_operator_call
 
 // @f4 0x140af3b20  shared/tesforms/world/TESObjectREFR.h:1072
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void* self, int mode);
+extern "C" bool BGSInventoryItem_IsEquipped(void* self, int mode);
 extern "C" int BGSInventoryItem_GetEquippedStackID(void* self);
 extern "C" void* BGSInventoryItem_GetStackAt(void* self, int index);
 extern "C" void PipboyInventoryUtils_FillDamageTypeInfo(void* self, void* a, void* b);
 
 extern "C" int InventoryUserUIInterface_lambda_3e9f394c_operator_call(void* self, void* arg)
 {
-    if (BGSInventoryItem_IsEquipped_uint(arg, 0)) {
+    if (BGSInventoryItem_IsEquipped(arg, 0)) {
         void* p = *reinterpret_cast<void**>(arg);
         void** obj = *reinterpret_cast<void***>(self);
         if (*(reinterpret_cast<uint8_t*>(p) + 0x1a) == 0x2b) {
@@ -4728,10 +4720,10 @@ extern "C" int InventoryUserUIInterface_lambda_3e9f394c_operator_call(void* self
 
 // @f4 0x140af3b90  shared/tesforms/world/TESObjectREFR.h:1072
 namespace ns_InventoryUserUIInterface_lambda_356d7052_operator_call {
-extern "C" bool BGSInventoryItem_IsEquipped_uint(void*, int);
+extern "C" bool BGSInventoryItem_IsEquipped(void*, int);
 extern "C" int InventoryUserUIInterface_lambda_18b00a79_operator_call(void*, void*);
 int InventoryUserUIInterface_lambda_356d7052_operator_call(void** self, void* arItem) {
-    if (BGSInventoryItem_IsEquipped_uint(arItem, 0)) {
+    if (BGSInventoryItem_IsEquipped(arItem, 0)) {
         return InventoryUserUIInterface_lambda_18b00a79_operator_call(*self, arItem);
     }
     return BSContainer::Continue;
@@ -5075,13 +5067,13 @@ struct BSTArray_BGSInventoryItem {
     uint32_t iSize;        // 10
 };
 
-bool BGSInventoryItem_IsEquipped_uint(HeapItem10* item, uint32_t unk);                // whether the item takes part
+bool BGSInventoryItem_IsEquipped(HeapItem10* item, uint32_t unk);                // whether the item takes part
 uint32_t InventoryUserUIInterface_lambda_18b00a79_operator_call(HeapItem10Visitor* visitor, HeapItem10* item);  // visits one item; 1 continues the walk
 
 // Visits the item when it takes part; an item that does not counts as 1.
 inline uint32_t VisitIfActive(HeapItem10Visitor** visitor, HeapItem10* item)
 {
-    if (BGSInventoryItem_IsEquipped_uint(item, 0)) {
+    if (BGSInventoryItem_IsEquipped(item, 0)) {
         return InventoryUserUIInterface_lambda_18b00a79_operator_call(*visitor, item);
     }
     return 1;
@@ -5137,7 +5129,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -5182,7 +5174,7 @@ int BSTArray_EffectItem_BSTArrayHeapAllocator_ForEach_lambda_396d5779(PtrArray* 
 
 // @f4 0x140af53e0  bscore/BSTArray.h:712
 namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3e9f394c {
-bool HasIndexedStackActivity(const void* item, unsigned int index);
+bool BGSInventoryItem_IsEquipped(const void* item, unsigned int index);
 
 struct BGSInventoryItem
 {
@@ -5223,7 +5215,7 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_3e9f394c(BSTA
     }
     for (BGSInventoryItem* pair = begin; pair != end; ++pair)
     {
-        if (HasIndexedStackActivity(pair, 0))
+        if (BGSInventoryItem_IsEquipped(pair, 0))
         {
             TESBoundObject* vtable = *(TESBoundObject**)pair;
             void* ctx = *functor;
@@ -5273,7 +5265,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -5347,7 +5339,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -5389,7 +5381,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -5511,7 +5503,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -5742,7 +5734,7 @@ struct Context
     }* arFunctor;                         // 0x08
 };
 
-bool HasIndexedStackActivity(const void* stack, uint32_t index);
+bool BGSInventoryItem_IsEquipped(const void* stack, uint32_t index);
 int BGSInventoryItem_GetEquippedStackID(BGSInventoryItem* cursor);
 void BSTArray_Add_BGSInventoryItem_uint(Sink* sink, BGSInventoryItem* cursor, int value);
 
@@ -5769,7 +5761,7 @@ int TESContainer::TESContainer_ForEachContainerObject_lambda_5ea149dd(Context* a
             cursor->spStackData->uiCount = id < 1 ? 1 : id;
         Context::Ref* ref = arFunc->arFunctor;
         BGSInventoryItem* c = arFunc->ritem;
-        if (c->pObject->cFormType == (*ref->apObject)->cFormType && HasIndexedStackActivity(c, 0))
+        if (c->pObject->cFormType == (*ref->apObject)->cFormType && BGSInventoryItem_IsEquipped(c, 0))
             BSTArray_Add_BGSInventoryItem_uint(ref->aComparisonItems, c, BGSInventoryItem_GetEquippedStackID(c));
     }
     return BSContainer::Continue;
@@ -6215,7 +6207,7 @@ struct TESObjectREFR {
 
 struct EntryVisitor;
 
-bool BGSInventoryItem_IsEquipped_uint(LocalEntry* entry, void* filter) throw();
+bool BGSInventoryItem_IsEquipped(LocalEntry* entry, void* filter) throw();
 uint32_t InventoryUserUIInterface_lambda_18b00a79_operator_call(EntryVisitor* visitor, LocalEntry* entry) throw();
 
 // src: reasoned name (under the list's read lock, passes every accepted entry to the visitor until it stops)
@@ -6229,7 +6221,7 @@ void EntryOwner_VisitEntries(TESObjectREFR* owner, EntryVisitor* arFunctor)
     it.p = list->Begin();
     LocalEntry* end = list->End();
     for (; it.p != end; ++it.p) {
-        if (BGSInventoryItem_IsEquipped_uint(it.p, 0)) {
+        if (BGSInventoryItem_IsEquipped(it.p, 0)) {
             if (InventoryUserUIInterface_lambda_18b00a79_operator_call(arFunctor, it.p) != 1)
                 break;
         }
@@ -6717,7 +6709,7 @@ struct CountContext {
 
 void BSTArray_ConditionalRemove_lambda_af13aa08(void* list, CountContext* context, uint32_t start);  // the walk
 
-// src: reasoned name. Walks the owner's list for the subject, counting into a local.
+// src: PDB 1.10.155 (name). Walks the owner's list for the subject, counting into a local.
 void InventoryUserUIInterface::RemoveEntries(void* arRemovalFunc)
 {
     uint32_t uiremoveIndex = 0;
@@ -7581,68 +7573,13 @@ MainStatusHandler_scalar_deleting_dtor_InventoryUserUIInterface::MainStatusHandl
 }   // namespace ns_MainStatusHandler_scalar_deleting_dtor_InventoryUserUIInterface
 
 // @f4 0x140af7a90  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_Add {
-// BSTTuple<float,TESForm*>
-struct BSTTupleFloatTESForm {
-    BSTTupleFloatTESForm(const BSTTupleFloatTESForm& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-    }
-
-    uint32_t value0;
-    uint64_t value1;
-};
-
-// BSTArray<BSTTuple<float,TESForm*>, BSTArrayHeapAllocator>
-struct BSTTupleFloatTESFormArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTupleFloatTESForm& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleFloatTESFormArray::Add(const BSTTupleFloatTESForm& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleFloatTESForm));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTupleFloatTESForm*>(data)[iindex]) BSTTupleFloatTESForm(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTTuple<float,TESForm*>, BSTArrayHeapAllocator>::Add(const BSTTuple<float,TESForm*>&);
 
 // @f4 0x140af7af0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_AddUninitialized {
-// A BSTArray of 0x10-byte items on the engine heap (allocator at +0, count at +0x10).
-struct HeapArray10 : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x10-byte item through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_AddUninitialized(HeapArray10* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x10);
-}
-}   // namespace ns_BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSTTuple<float,TESForm*>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140af7b30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSInventoryItem_uint {
-// A BSTArray of 0x10-byte items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapArray10 : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSScrapArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x10-byte item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BGSInventoryItem_uint(ScrapArray10* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x10);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSInventoryItem_uint
+template unsigned int BSTArray<BSTTuple<BGSInventoryItem const*,unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140af7b70  Scaleform/src/gfx/gfx_player.h:1385
 namespace ns_Scaleform_GFx_Value_ChangeType {
@@ -7670,56 +7607,10 @@ void Value::ChangeType(uint32_t type) {
 }   // namespace ns_Scaleform_GFx_Value_ChangeType
 
 // @f4 0x140af7bc0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_float_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTTuple<unsigned int,float>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140af7bf0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BGSInventoryItem_uint {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_BGSInventoryItem(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_BGSInventoryItem(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BGSInventoryItem_uint
+template void BSTArray<BSTTuple<BGSInventoryItem const*,unsigned int>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140af7c20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator {
@@ -7915,39 +7806,10 @@ void Value::GetMember(void* name, void* pval)
 }   // namespace ns_Scaleform_GFx_Value_GetMember
 
 // @f4 0x140af7f20  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_InitialReserve {
-// A BSTArray on the engine heap, seen as its allocator and base parts.
-struct HeapArrayParts {
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;                // 10
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
-                   uint32_t itemSize);  // reserves room for count items
-
-// src: reasoned name (BSTArray<T>::reserve, one instance of the template). Makes room for count items of 0x10 bytes
-// through a temporary heap-allocator functor.
-void BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_InitialReserve(HeapArrayParts* array, uint32_t aiReserveSize)
-{
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), aiReserveSize, 0x10);
-}
-}   // namespace ns_BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_InitialReserve
+template bool BSTArray<BSTTuple<float,TESForm*>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140af7fc0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_MoveItems {
-struct InventoryUserUIInterfaceEntry;  // InventoryUserUIInterfaceEntry
-
-// BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>
-struct InventoryUserUIInterfaceEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void InventoryUserUIInterfaceEntryArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 32  /* sizeof(InventoryUserUIInterfaceEntry) */);
-}
-}   // namespace ns_BSTArray_InventoryUserUIInterfaceEntry_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140af8010  game/interface/InventoryUserUIInterface.cpp:128
 namespace ns_MainStatusHandler_ProcessEvent_InventoryUserUIInterface {
@@ -8249,44 +8111,7 @@ void Scaleform::GFx::Value::SetNumber(double v)
 }   // namespace ns_Scaleform_GFx_Value_SetNumber
 
 // @f4 0x140af8430  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_SetSize {
-// The same machine code as BSTArray<BSTTuple<BGSKeyword*,bool>,BSTArrayHeapAllocator>::SetSize(uint) (0x1400dd3a0); the declarations below are named after that copy's types.
-
-struct BSTTupleBGSKeywordBool;  // BSTTuple<BGSKeyword*,bool>
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSTTuple<BGSKeyword*,bool>, BSTArrayHeapAllocator>
-struct BSTTupleBGSKeywordBoolArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSTTupleBGSKeywordBoolArray::BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<BGSKeyword*,bool>) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<BGSKeyword*,bool>) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSTTuple_float_TESForm_BSTArrayHeapAllocator_SetSize
+template bool BSTArray<BSTTuple<float,TESForm*>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x140af84c0  Scaleform/src/gfx/gfx_player.h:950
 namespace ns_Scaleform_GFx_Value_SetString {
@@ -8738,7 +8563,7 @@ void init_bhkConvert_vHk2BSScaleSC_InventoryUserUIInterface()
 // @f4 0x142bcb710
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

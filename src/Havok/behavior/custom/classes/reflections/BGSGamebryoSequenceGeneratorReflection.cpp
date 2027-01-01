@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 // @f4 0x141df01c0  Havok/behavior/custom/classes/reflections/BGSGamebryoSequenceGeneratorReflection.cpp:184
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BGSGamebryoSequenceGenerator_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -16,7 +16,7 @@ void finishLoadedObjectBGSGamebryoSequenceGenerator(void* apThis)
 
 // @f4 0x141df01e0  Havok/behavior/custom/classes/reflections/BGSGamebryoSequenceGeneratorReflection.cpp:190
 namespace ns_cleanupLoadedObjectBGSGamebryoSequenceGenerator {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BGSGamebryoSequenceGenerator;
 

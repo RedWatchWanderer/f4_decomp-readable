@@ -187,7 +187,7 @@ public:
 
 class BGSGodRays;
 
-// DATA of a lighting template (0x8c bytes).  src: reasoned name (the fallbacks after loading fill the "far" and
+// DATA of a lighting template (0x8c bytes).  src: PDB 1.10.155 (name) (the fallbacks after loading fill the "far" and
 // "high" fog values from the near ones)
 struct INTERIOR_DATA
 {

@@ -690,7 +690,7 @@ enum COMPONENT_ID
     COMPONENT_ID_CCUS = 0x53554343   // the sound of using it for crafting
 };
 
-// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// src: PDB 1.10.155 (name) (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
 // Returns the component with the given id of an ingestible, or null.
 BaseFormComponent* GetComponentsALCH(TESForm* apForm, unsigned int auiType)
 {
@@ -1468,69 +1468,6 @@ void* TESForm_GetFormEditorID()
 namespace ns_TESForm_GetFormEditorIDLength {
 extern bool TESForm_GetFormEditorIDLength_bcheckingLength;
 
-class TESForm {
-public:
-    virtual void UnusedSlot0();
-    virtual void UnusedSlot1();
-    virtual void UnusedSlot2();
-    virtual void UnusedSlot3();
-    virtual void UnusedSlot4();
-    virtual void UnusedSlot5();
-    virtual void UnusedSlot6();
-    virtual void UnusedSlot7();
-    virtual void UnusedSlot8();
-    virtual void UnusedSlot9();
-    virtual void UnusedSlot10();
-    virtual void UnusedSlot11();
-    virtual void UnusedSlot12();
-    virtual void UnusedSlot13();
-    virtual void UnusedSlot14();
-    virtual void UnusedSlot15();
-    virtual void UnusedSlot16();
-    virtual void UnusedSlot17();
-    virtual void UnusedSlot18();
-    virtual void UnusedSlot19();
-    virtual void UnusedSlot20();
-    virtual void UnusedSlot21();
-    virtual void UnusedSlot22();
-    virtual void UnusedSlot23();
-    virtual void UnusedSlot24();
-    virtual void UnusedSlot25();
-    virtual void UnusedSlot26();
-    virtual void UnusedSlot27();
-    virtual void UnusedSlot28();
-    virtual void UnusedSlot29();
-    virtual void UnusedSlot30();
-    virtual void UnusedSlot31();
-    virtual void UnusedSlot32();
-    virtual void UnusedSlot33();
-    virtual void UnusedSlot34();
-    virtual void UnusedSlot35();
-    virtual void UnusedSlot36();
-    virtual void UnusedSlot37();
-    virtual void UnusedSlot38();
-    virtual void UnusedSlot39();
-    virtual void UnusedSlot40();
-    virtual void UnusedSlot41();
-    virtual void UnusedSlot42();
-    virtual void UnusedSlot43();
-    virtual void UnusedSlot44();
-    virtual void UnusedSlot45();
-    virtual void UnusedSlot46();
-    virtual void UnusedSlot47();
-    virtual void UnusedSlot48();
-    virtual void UnusedSlot49();
-    virtual void UnusedSlot50();
-    virtual void UnusedSlot51();
-    virtual void UnusedSlot52();
-    virtual void UnusedSlot53();
-    virtual void UnusedSlot54();
-    virtual void UnusedSlot55();
-    virtual void UnusedSlot56();
-    virtual void UnusedSlot57();
-    virtual const char* GetFormEditorID() const;
-};
-
 size_t TESForm_GetFormEditorIDLength(const TESForm* form) {
     if (!TESForm_GetFormEditorIDLength_bcheckingLength) {
         TESForm_GetFormEditorIDLength_bcheckingLength = true;
@@ -1829,13 +1766,6 @@ int TESObject_GetRefCount()
 
 // @f4 0x14006aeb0  shared/formcomponents/TESForm.h:475
 namespace ns_TESForm_GetSavedFormType {
-struct TESForm {
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 unsigned int TESForm_GetSavedFormType(const TESForm* self) {
     return self->cFormType;
@@ -1871,6 +1801,7 @@ int TESObject_IncRef()
 }
 
 // @f4 0x14006af00  shared/magic/AlchemyItem.h:205
+// src: PDB 1.10.155 name AlchemyItem::Data::Initialize.
 struct HandleSlot {
     int32_t iCostOverride;
     uint32_t iFlags;
@@ -1878,11 +1809,11 @@ struct HandleSlot {
     float fAddictionChance;
     void* pConsumptionSound;
 
-    void Reset();
+    void Initialize();
 };
 
-// src: reasoned name (returns the slot to its empty state)
-void HandleSlot::Reset()
+// description (ours): (returns the slot to its empty state)
+void HandleSlot::Initialize()
 {
     iCostOverride = -1;
     iFlags = 0;
@@ -1958,8 +1889,8 @@ bool MagicItem_Data_IsFlagSet(MagicItem::Data* self, uint32_t aiFlag)
 }
 
 // @f4 0x14006af90  shared/magic/MagicItem.h:172
-// src: reasoned bounds-checked lookup of one of 32 virtual property flags.
-bool HasIndexedVirtualFlag(void *object, uint32_t index) {
+// src: PDB 1.10.155 name MagicItem::IsFlagSet; description (ours): bounds-checked lookup of one of 32 virtual property flags.
+bool MagicItem_IsFlagSet(void *object, uint32_t index) {
   typedef const uint8_t *(*Query)(void *);
   const uint8_t *property = reinterpret_cast<Query>(
       (*static_cast<void ***>(object))[128])(object);
@@ -2023,7 +1954,7 @@ struct Result { uint32_t field0; volatile uint32_t flags; };
 
 struct Vtable {
     char pad[0x400];
-    Result* (*getResult)(void*);
+    Result* (*GetData)(void*);
 };
 
 struct AlchemyItem {
@@ -2032,7 +1963,7 @@ struct AlchemyItem {
 
 uint32_t AlchemyItem_IsMedicine(AlchemyItem* self)
 {
-    Result* result = self->vtable->getResult(self);
+    Result* result = self->vtable->GetData(self);
     return (result->flags >> 16) & 1u;
 }
 }   // namespace ns_AlchemyItem_IsMedicine
@@ -2215,14 +2146,14 @@ struct Data
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
-    void LoadAddictionName();
+    void LoadAddictionName(TESFile& arFile);
 };
 
-void BGSLocalizedString_LoadChunk(void*);
+void BGSLocalizedString_LoadChunk(void*, TESFile&);
 
-void Data::LoadAddictionName()
+void Data::LoadAddictionName(TESFile& arFile)
 {
-    BGSLocalizedString_LoadChunk(&m20);
+    BGSLocalizedString_LoadChunk(&m20, arFile);
 }
 }   // namespace ns_AlchemyItem_Data_LoadAddictionName
 
@@ -2237,14 +2168,14 @@ struct vc0 {
     virtual void s6();
     virtual void s7();
     virtual void s8();
-    virtual void s9();
+    virtual void Load();
 };
 
 
 void TESForm_LoadEdit(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s9();
+    ((vc0*)((__int64)(self)))->Load();
     return;
 }
 
@@ -2266,10 +2197,77 @@ struct AlchemyItem;
 
 typedef void* (*AlchemyItemSlot64)(AlchemyItem* self, void* a, void* b, uint32_t c, uint32_t d);
 
+struct TESForm {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void* Activate(void*, void*, uint32_t, uint32_t);
+};
+
 void* TESForm_LoopingActivate(AlchemyItem* self, TESObjectREFR* apItemActivated, TESObjectREFR* apActionRef)
 {
-    void** vtable = *reinterpret_cast<void***>(self);
-    return reinterpret_cast<AlchemyItemSlot64>(vtable[64])(self, apItemActivated, apActionRef, 0, 1);
+    return reinterpret_cast<TESForm*>(self)->Activate(apItemActivated, apActionRef, 0, 1);
 }
 }   // namespace ns_TESForm_LoopingActivate
 
@@ -2546,7 +2544,7 @@ extern "C" void TESObject_SetAutoCalc(TESObject*, bool)
 }
 
 // @f4 0x14006b3c0  shared/formcomponents/BGSModelMaterialSwap.h:64
-// BGSModelMaterialSwap_SetColorRemappingIndex: float setter at offset 0x38.
+// BGSModelMaterialSwap::SetColorRemappingIndex: float setter at offset 0x38.
 // src: reasoned â€” movss setter shape.
 void BGSModelMaterialSwap::SetColorRemappingIndex(float afIndex) { fColorRemappingIndex = afIndex; }
 
@@ -2689,7 +2687,7 @@ void init_sAlchemyFactory()
 
 // @f4 0x142b52a60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem()
 {
@@ -2698,7 +2696,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem
 
 // @f4 0x142b52a70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem()
 {
@@ -2706,7 +2704,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem
 
 // @f4 0x142b52a80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<ActorValue>::QInstance::instance'
 
 extern char BSTSingletonImplicit_ActorValue_QInstance_instance;
 void ActorValue_dtor(void *object);
@@ -2715,7 +2713,7 @@ void atexit_BSTSingletonImplicit_instance_ActorValue() { ActorValue_dtor(&BSTSin
 
 // @f4 0x142b52a90
 namespace ns_atexit_BSTSingletonImplicit_instance_BGSDefaultObjectManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance::instance'
 
 extern char BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_instance;
 void BGSDefaultObjectManager_dtor(void *object);

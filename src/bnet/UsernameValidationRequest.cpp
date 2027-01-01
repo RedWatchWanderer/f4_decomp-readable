@@ -31,6 +31,7 @@ HttpRequest::~HttpRequest() {
 }
 
 // @f4 0x14265ce30
+// src: PDB 1.10.155 name bnet::UsernameValidationRequest::GetAdditionalInfo.
 // The text returned for the special message kind.
 // src: string in the executable ("Possible causes:")
 
@@ -53,8 +54,7 @@ struct MessageOwner {
 };
 
 // Returns the message text for the requested kind.
-// src: reasoned name
-char* MessageOwner_GetText(MessageOwner* self, int32_t kind)
+char* bnet_UsernameValidationRequest_GetAdditionalInfo(MessageOwner* self, int32_t kind)
 {
     if (kind == 0x191)
         return "Possible causes:\n    - Invalid or missing X-Client-API-key header\n";

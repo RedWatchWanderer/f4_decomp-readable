@@ -88,8 +88,9 @@ void RegisterHandlerSlot(int eContent, int eType) {
 }   // namespace ns_NiStepFloatKey_RegisterSupportedFunctions
 
 // @f4 0x141c50ec0  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:144
+// src: PDB 1.10.155 name NiStepFloatKey::SaveToStream.
 void NiFloatKey_SaveBinary(void* self, void** e);
-void ProcessElements(void* stream, void** pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiFloatKey_SaveBinary(stream, pkKeys + i); }
+void NiStepFloatKey_SaveToStream(void* stream, void** pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiFloatKey_SaveBinary(stream, pkKeys + i); }
 
 // @f4 0x141c50f20  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:63
 namespace ns_NiStepFloatKey_Copy {
@@ -134,7 +135,7 @@ void NiStepFloatKey_Interpolate(float fTime, const Entry* pkKey0, const Entry* p
 
 // @f4 0x141c51200  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:46
 namespace ns_NiStepFloatKey_Equal {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiStepFloatKey::Equal
 void NiFloatKey_Equal();
 
 void NiStepFloatKey_Equal(void)
@@ -145,7 +146,7 @@ void NiStepFloatKey_Equal(void)
 }   // namespace ns_NiStepFloatKey_Equal
 
 // @f4 0x141c51210  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:40
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiStepFloatKey::FillDerivedVals
 
 void NiStepFloatKey_FillDerivedVals()
 {

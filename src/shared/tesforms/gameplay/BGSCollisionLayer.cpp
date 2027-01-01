@@ -1,4 +1,9 @@
 // Functions of shared/tesforms/gameplay/BGSCollisionLayer in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -18,6 +23,12 @@
 #include "ENUM_FORM_ID.h"
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSTScatterTableKernel_unsigned_int_BGSCollisionLayer.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
+#include "BSTScatterTable.h"
+
+template <class T, class Allocator> class BSTArray;
+class BGSCollisionLayer;
 
 // @f4 0x1404a6c00  shared/tesforms/gameplay/BGSCollisionLayer.cpp:35
 namespace ns_BGSCollisionLayer_ctor {
@@ -70,6 +81,9 @@ BGSCollisionLayer* BGSCollisionLayer_ctor(BGSCollisionLayer* object)
 
 // @f4 0x1404a6c70  shared/tesforms/gameplay/BGSCollisionLayer.cpp:41
 namespace ns_BGSCollisionLayer_dtor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; void Deallocate(); };
 extern "C" uint8_t BGSCollisionLayer_vftable_TESForm[];  // src: RTTI - BGSCollisionLayer vtable
 extern "C" uint8_t BGSCollisionLayer_vftable_TESDescription[];  // src: RTTI - BGSCollisionLayer TESDescription vtable
 extern "C" uint8_t BaseFormComponent_vftable[];  // src: RTTI - BaseFormComponent vtable
@@ -622,11 +636,11 @@ const BGSCollisionLayer* BGSCollisionLayer::GetCollisionLayerFromIndex(unsigned 
 }   // namespace ns_BGSCollisionLayer_GetCollisionLayerFromIndex
 
 // @f4 0x1404a7390  bscore/BSScrapArray.inl:84
-void BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(void* apThis, const BSTArray<BGSCollisionLayer*,BSTArrayHeapAllocator>&);
 
-void* BSScrapArray_BGSCollisionLayer_ctor(void* apThis)
+void* BSScrapArray_BGSCollisionLayer_ctor(void* apThis, const BSTArray<BGSCollisionLayer*,BSTArrayHeapAllocator>& aCopy)
 {
-	BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(apThis, aCopy);
 	return apThis;
 }
 
@@ -728,244 +742,24 @@ Unknown* Unknown::BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(const Un
 }   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor
 
 // @f4 0x1404a74d0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BGSCollisionLayer {
-struct BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr
-{
-    uint32_t Key;
-    void* Value;
-    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* pNext;
-};
-
-struct HashTable
-{
-    uint32_t count;
-    uint32_t capacity;
-    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* entries;
-    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* end;
-
-    void Find(BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr*& found, BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* buckets, uint32_t hash, const uint32_t& key) const
-    {
-        found = 0;
-        if (buckets)
-        {
-            BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* entry = buckets + (size_t(capacity - 1) & size_t(hash));
-            if (entry && entry->pNext)
-            {
-                do
-                {
-                    if (entry->Key == key)
-                    {
-                        found = entry;
-                        break;
-                    }
-                    entry = entry->pNext;
-                } while (entry && entry != end);
-            }
-        }
-    }
-
-    bool BSTScatterTableKernel_GetAt_BGSCollisionLayer(BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* buckets, uint32_t hash, const uint32_t& key, void*& value) const;
-};
-
-bool HashTable::BSTScatterTableKernel_GetAt_BGSCollisionLayer(BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* apTable, uint32_t auiHashValue, const uint32_t& aKey, void*& aValue) const
-{
-    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* entry;
-    Find(entry, apTable, auiHashValue, aKey);
-    bool found = entry != 0;
-    if (found)
-        aValue = entry->Value;
-    return found;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSCollisionLayer
+class BGSCollisionLayer;
+template bool BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableEntry*, unsigned int, const unsigned int&, BGSCollisionLayer*&) const;
 
 // @f4 0x1404a7540  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BGSCollisionLayer {
-struct BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr {
-    uint8_t unknown0[8];
-    void* Value;
-    void* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint8_t unknown0[4];
-    int uiSize;
-    int uiFree;
-    int uiLastFree;
-    uint8_t unknown10[0x10];
-    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* pTable;
-};
-
-struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
-
-// Invokes the callback on each active node, optionally returns the list to the cache, and syncs the counts.
-void BSTScatterTableBase_KillTable_BGSCollisionLayer(BSTScatterTableBase* cont, void (*aFunctor)(BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr*, void*), bool abFreeMemory)
-{
-    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* pentry = cont->pTable;
-    if (pentry) {
-        for (unsigned int uisize = cont->uiSize; uisize-- != 0;) {
-            if (pentry->pNext) {
-                aFunctor(pentry, &pentry->Value);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* head = cont->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, head, 0);
-            cont->uiSize = 0;
-            cont->pTable = 0;
-        }
-    } else {
-        cont->uiSize = 0;
-    }
-    int c = cont->uiSize;
-    cont->uiFree = c;
-    cont->uiLastFree = c;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSCollisionLayer
+class BGSCollisionLayer;
+template void BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableBase::KillTable(void (&)(const unsigned int&, BGSCollisionLayer* const&), bool);
 
 // @f4 0x1404a7600  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BGSCollisionLayer_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr
-{
-    uint32_t Key;
-    uintptr_t Value;
-    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* pTerminator;
-};
-
-extern BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* BSTScatterTableKernel_GetNewEntry_BGSCollisionLayer(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline void Fill(BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* entry, BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* next, const uint32_t* key, const uintptr_t* value)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* start, const uint32_t* key)
-{
-    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSCollisionLayer_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Fill(phead, table->pTerminator, aKey, aValue);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* pentry = BSTScatterTableKernel_GetNewEntry_BGSCollisionLayer(table, entries);
-                if (pentry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Fill(pentry, phead->pNext, aKey, aValue);
-                        phead->pNext = pentry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        pcoll->pNext = pentry;
-                        Fill(phead, table->pTerminator, aKey, aValue);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSCollisionLayer_NoOpPreviousValueFunctor
+class BGSCollisionLayer;
+template bool BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableEntry*, unsigned int, const unsigned int&, BGSCollisionLayer* const&, BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1404a7770  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCollisionLayer_BSTScatterTableKernel {
-struct Key {
-    uint32_t value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSCollisionLayer_NoOpPreviousValueFunctor(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BGSCollisionLayer(BSTScatterTableBase* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_BGSCollisionLayer_BSTScatterTableKernel(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSCollisionLayer_NoOpPreviousValueFunctor(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_BGSCollisionLayer(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCollisionLayer_BSTScatterTableKernel
+class BGSCollisionLayer;
+template bool BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableBase::SetAtImpl(const unsigned int&, BGSCollisionLayer* const&, BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1404a7810  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_ctor {
-struct ConditionStorage
-{
-    void* pBuffer;
-    uint32_t iAllocSize;
-};
-
-struct ConditionCount
-{
-    uint32_t iSize;
-};
-
-struct ConditionArray
-{
-    ConditionStorage storage;
-    ConditionCount count;
-};
-
-ConditionStorage* BSTArrayHeapAllocator_ctor(ConditionStorage* storage);
-ConditionCount* BSTArrayBase_ctor(ConditionCount* count);
-
-ConditionArray* BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_ctor(ConditionArray* conditions)
-{
-    BSTArrayHeapAllocator_ctor(&conditions->storage);
-    BSTArrayBase_ctor(&conditions->count);
-    return conditions;
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_ctor
+class BGSCollisionLayer;
+template BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1404a7940  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_ctor {
@@ -993,131 +787,20 @@ ConcreteFormFactory<BGSCollisionLayer, 136>::ConcreteFormFactory(const char* nam
 }   // namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_ctor
 
 // @f4 0x1404a79b0
-namespace ns_BSScrapArray_BGSCollisionLayer_dtor {
-struct BGSCollisionLayer;  // BGSCollisionLayer
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>
-struct BGSCollisionLayerPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BGSCollisionLayer_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BGSCollisionLayerPtrArrayScrap::BSScrapArray_BGSCollisionLayer_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BGSCollisionLayer_dtor
+class BGSCollisionLayer;
+template BSScrapArray<BGSCollisionLayer*>::~BSScrapArray();
 
 // @f4 0x1404a79e0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_dtor {
-struct BSTArray_BGSCollisionLayer_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BGSCollisionLayer_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BGSCollisionLayer_ptr_BSScrapArrayAllocator::BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_dtor
+class BGSCollisionLayer;
+template BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x1404a7a10  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_dtor {
-struct BGSCollisionLayer;  // BGSCollisionLayer
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>
-struct BGSCollisionLayerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSCollisionLayerPtrArray::BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_dtor
+class BGSCollisionLayer;
+template BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1404a7aa0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BGSCollisionLayer {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_BGSCollisionLayer(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BGSCollisionLayer(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_BGSCollisionLayer(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BGSCollisionLayer
+class BGSCollisionLayer;
+template BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1404a7b90  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_dtor {
@@ -1323,183 +1006,32 @@ void* BGSCollisionLayer::ScalarDeletingDestructor(uint32_t flags)
 }   // namespace ns_BGSCollisionLayer_scalar_deleting_dtor
 
 // @f4 0x1404a7e00  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Add
+class BGSCollisionLayer;
+template unsigned int BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>::Add(BGSCollisionLayer* const&);
 
 // @f4 0x1404a7e60  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_Add(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+class BGSCollisionLayer;
+template unsigned int BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>::Add(BGSCollisionLayer*&&);
 
 // @f4 0x1404a7ec0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_AddUninitialized {
-struct BGSCollisionLayer;  // BGSCollisionLayer
-class ScrapHeap;
-
-// BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>
-struct BGSCollisionLayerPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSCollisionLayerPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSCollisionLayer*));
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_AddUninitialized
+class BGSCollisionLayer;
+template unsigned int BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1404a7f00  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSCollisionLayer;  // BGSCollisionLayer
-
-// BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>
-struct BGSCollisionLayerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSCollisionLayerPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BGSCollisionLayer*));
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_AddUninitialized
+class BGSCollisionLayer;
+template unsigned int BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1404a7f40  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCollisionLayer {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-// BSTScatterTableEntry<uint, BGSCollisionLayer*>: one slot of the hash table.
-struct UintBGSCollisionLayerEntry {
-    uint32_t key;
-    void* value;
-    UintBGSCollisionLayerEntry* next;
-};
-
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<uint, BGSCollisionLayer*>>
-struct UintBGSCollisionLayerEntryAllocator {
-    // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate_BGSCollisionLayer(uint32_t count);
-};
-
-// Allocates the entry block for count entries.
-void* UintBGSCollisionLayerEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSCollisionLayer(uint32_t auiCount)
-{
-    return GetMemoryManager().Allocate(auiCount * sizeof(UintBGSCollisionLayerEntry), 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSCollisionLayer
+class BGSCollisionLayer;
+template BSTScatterTableEntry<unsigned int, BGSCollisionLayer*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCollisionLayer*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1404a7f90  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_Clear
+class BGSCollisionLayer;
+template void BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1404a7fc0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_Clear {
-struct BGSCollisionLayer;  // BGSCollisionLayer
-
-// BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>
-struct BGSCollisionLayerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BGSCollisionLayerPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_Clear
+class BGSCollisionLayer;
+template void BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1404a8020  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_Create {
@@ -1542,99 +1074,20 @@ BGSCollisionLayer* ConcreteFormFactory<BGSCollisionLayer, static_cast<ENUM_FORM_
 
 // @f4 0x1404a8070  bscore/BSTScatterTable.h:1666
 class MemoryManager;
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BGSCollisionLayer(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
+class BGSCollisionLayer;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCollisionLayer*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, BGSCollisionLayer*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1404a80f0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BGSCollisionLayer_2 {
-struct BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr {
-    uint32_t Key;
-    uint32_t pad04;
-    uint64_t Value;
-    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* pTerminator;
-
-    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* BSTScatterTableKernel_GetAt_BGSCollisionLayer_2(BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSCollisionLayer_2(BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* presult = 0;
-    if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->pNext) {
-            uint32_t k = aKey;
-            do {
-                if (pentry->Key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSCollisionLayer_2
+class BGSCollisionLayer;
+template const BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableEntry* BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableEntry*, unsigned int, const unsigned int&) const;
 
 // @f4 0x1404a8150  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSCollisionLayer {
-void BSCRC32_GenerateCRC_2(uint32_t* a_result, uint32_t a_key, uint32_t a_seed);
-
-struct BSTScatterTableBase
-{
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    HashMapEntry* pTerminator;
-    uint64_t unk18;
-    HashMapEntry* pTable;
-};
-
-bool BSTScatterTableBase_GetAtImpl_BGSCollisionLayer(const BSTScatterTableBase* a_map, const uint32_t& aKey, void*& aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, aKey, 0);
-
-    const HashMapEntry* found = 0;
-    if (a_map->pTable) {
-        const HashMapEntry* entry = &a_map->pTable[hash & (a_map->uiSize - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != a_map->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result) {
-        aValue = found->value;
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSCollisionLayer
+class BGSCollisionLayer;
+template bool BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableBase::GetAtImpl(const unsigned int&, BGSCollisionLayer*&) const;
 
 // @f4 0x1404a81e0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_GetFormID {
@@ -1661,49 +1114,16 @@ void* ConcreteFormFactory_BGSCollisionLayer_136_GetFormName(ConcreteFormFactory_
 }   // namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_GetFormName
 
 // @f4 0x1404a8200  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCollisionLayer {
-// BSTScatterTableEntry<uint, BGSCollisionLayer*>: one slot of the hash table.
-struct BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr {
-    uint32_t Key;
-    void* Value;
-    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* pNext;
-};
-
-// BSTScatterTableKernel for keys uint and values BGSCollisionLayer*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* BSTScatterTableKernel_GetNewEntry_BGSCollisionLayer(BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BGSCollisionLayer(BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* apTable)
-{
-    BSTScatterTableEntry_unsigned_int_BGSCollisionLayer_ptr* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSCollisionLayer
+class BGSCollisionLayer;
+template BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableEntry* BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableEntry*);
 
 // @f4 0x1404a8260  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSCollisionLayer factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSCollisionLayerFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSCollisionLayer_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }
@@ -1734,272 +1154,70 @@ unsigned int CollisionLayerFormFactory::ConcreteObjectFormFactory_BGSCollisionLa
 }
 
 // @f4 0x1404a8290  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer(layout::BSTScatterTableKernel_unsigned_int_BGSCollisionLayer* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = rcx->uiSize;
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+class BGSCollisionLayer;
+template BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableEntry* BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableKernel::HashToEntry(BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableEntry*, unsigned int);
 
 // @f4 0x1404a82b0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSCollisionLayer_2(layout::BSTScatterTableKernel_unsigned_int_BGSCollisionLayer* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = rcx->uiSize;
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+class BGSCollisionLayer;
+template const BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableEntry* BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableKernel::HashToEntry(const BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableEntry*, unsigned int) const;
 
 // @f4 0x1404a82d0  bscore/BSTScatterTable.h:213
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSCollisionLayer(layout::BSTScatterTableKernel_unsigned_int_BGSCollisionLayer* ring, unsigned int auiHashValue)
-{
-    return (ring->uiSize - 1) & auiHashValue;
-}
+class BGSCollisionLayer;
+template unsigned int BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x1404a82e0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_InitialReserve
+class BGSCollisionLayer;
+template bool BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1404a8340  bscore/BSTScatterTable.h:148
 void BSTScatterTableKernel_NoOpFunctor_BGSCollisionLayer()
 {
 }
+class BGSCollisionLayer;
+template void BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableKernel::NoOpFunctor(const unsigned int&, BGSCollisionLayer* const&);
 
 // @f4 0x1404a8350  bscore/BSTScatterTable.h:1615
-// Returns the object itself.
-void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSCollisionLayer_QKey(void* self) { return self; }
+class BGSCollisionLayer;
+template const unsigned int& BSTScatterTableDefaultKVStorage<unsigned int, BGSCollisionLayer*>::QKey() const;
 
 // @f4 0x1404a8360  bscore/BSTScatterTable.h:77
-// Returns the object itself.
-void* BSTScatterTableEntry_QKey_BGSCollisionLayer(void* self) { return self; }
+class BGSCollisionLayer;
+template const unsigned int& BSTScatterTableEntry<unsigned int, BGSCollisionLayer*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x1404a8370  bscore/BSTScatterTable.h:163
-// src: reasoned name
-
-extern unsigned char BSTScatterTableKernel_deadbeef_BGSCollisionLayer[];
-
-void* BSTScatterTableKernel_QTerminatorAddr_BGSCollisionLayer()
-{
-    return BSTScatterTableKernel_deadbeef_BGSCollisionLayer;
-}
+class BGSCollisionLayer;
+template BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableEntry* BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x1404a8380  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSCollisionLayer_QValue {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSCollisionLayer_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_BGSCollisionLayer_QValue
+class BGSCollisionLayer;
+template BGSCollisionLayer* const& BSTScatterTableDefaultKVStorage<unsigned int, BGSCollisionLayer*>::QValue() const;
 
 // @f4 0x1404a8390  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BGSCollisionLayer {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_BGSCollisionLayer(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSCollisionLayer
+class BGSCollisionLayer;
+template BGSCollisionLayer* const& BSTScatterTableEntry<unsigned int, BGSCollisionLayer*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x1404a83a0  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_BGSCollisionLayer {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_BGSCollisionLayer_BSTScatterTableHeapAllocator(unsigned char* table, void* entries, uint32_t hash, const void* item);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-#ifndef F4_SCATTER_GROW_SLOT_DEFINED
-#define F4_SCATTER_GROW_SLOT_DEFINED
-#endif
-
-void BSTScatterTableBase_Rehash_BGSCollisionLayer(unsigned char* table)
-{
-    typedef ScatterGrowSlot<uint32_t, 16> Slot;
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* poldTable = entries;
-    uint32_t oldCapacity = counts.capacity;
-    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
-    counts.capacity = uinewsize;
-    counts.freeCount = uinewsize;
-    entries = allocated;
-    counts.freeOffset = uinewsize;
-    if (allocated) {
-        Slot* slot = allocated;
-        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
-            slot->next = 0;
-        }
-    }
-    if (poldTable) {
-        Slot* slot = poldTable;
-        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
-            if (slot->next) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_BGSCollisionLayer_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
-            }
-        }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSCollisionLayer
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+class BGSCollisionLayer;
+template void BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableBase::Rehash();
 
 // @f4 0x1404a84c0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BGSCollisionLayer_BSTScatterTableHeapAllocator {
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BGSCollisionLayer(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSCollisionLayer_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSCollisionLayer(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSCollisionLayer_BSTScatterTableHeapAllocator
+class BGSCollisionLayer;
+template bool BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableEntry*);
 
 // @f4 0x1404a8610  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BGSCollisionLayer_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
 void BSTScatterTableBase_Rehash_BGSCollisionLayer(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_uint_BGSCollisionLayer_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* key, void* value)
-{
-    uint32_t hash = CalcHash(*key);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSCollisionLayer_NoOpPreviousValueFunctor(map, map->entries, hash, key, value, &existed))
-    {
-        BSTScatterTableBase_Rehash_BGSCollisionLayer(map);
-    }
-}
+class BGSCollisionLayer;
+template bool BSTDefaultScatterTable<unsigned int, BGSCollisionLayer*>::TableBase::SetAtImpl(const unsigned int&, BGSCollisionLayer* const&);
 
 // @f4 0x1404a86a0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_SetSize {
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// A BSTArray of 8-byte elements.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Sets the element count, growing the block when needed.
-bool BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_SetSize(PointerArray* array, uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (array->allocator.data) {
-            array->base.size = 0;
-        }
-    } else if (aiNewSize == array->base.size) {
-        bres = true;
-    } else if (aiNewSize > array->allocator.capacity) {
-        if (array->allocator.capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(&array->allocator, aiNewSize, 8);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(&array->allocator, aiNewSize, array->base.size, 0, 0, 8);
-        }
-    }
-    if (bres) {
-        array->base.size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_SetSize
+class BGSCollisionLayer;
+template bool BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1429cfbd0  shared/tesforms/gameplay/BGSCollisionLayer.cpp:30
 namespace ns_init_CollisionLayerMap {
@@ -2031,7 +1249,7 @@ void init_sCollisionLayerFactory()
 
 // @f4 0x142b6b830
 namespace ns_atexit_CollisionLayerMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CollisionLayerMap'
 
 extern char CollisionLayerMap_at_8;
 void BSTScatterTableBase_dtor_BGSCollisionLayer(void *object);

@@ -1,4 +1,9 @@
 // Functions of shared/tesforms/objects/DoorLock in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <new>
@@ -23,6 +28,8 @@
 #include "types/TESActorBase.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x14030a220  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -914,82 +921,10 @@ BSContainer::ForEachResult TESContainer::ForEachContainerObject(Unknown& arFunc)
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_2172e985
 
 // @f4 0x14030b750  bscore/BSScrapArray.inl:35
-#pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSScrapArray_TESKey_ctor {
-#ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-#define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-class ScrapHeap;
-
-#endif
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                          uint32_t count, uint32_t elementSize);
-
-#ifndef F4_ARRAY_STORAGE_DECLARED
-#define F4_ARRAY_STORAGE_DECLARED
-template <class Allocator>
-struct ArrayStorage {
-    Allocator allocator;
-    BSTArrayBase array;
-};
-#endif
-
-// Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_TESKey_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t auiReserveSize)
-{
-    storage->allocator.heap = 0;
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
-    BSTArrayBase_ctor(&storage->array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, auiReserveSize, 8);
-    return storage;
-}
-}   // namespace ns_BSScrapArray_TESKey_ctor
-#pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
+template BSScrapArray<TESKey*>::BSScrapArray(unsigned int);
 
 // @f4 0x14030b7c0  bscore/BSTArray.inl:56
-#pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_ctor {
-#ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-#define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-class ScrapHeap;
-
-#endif
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                          uint32_t count, uint32_t elementSize);
-
-#ifndef F4_ARRAY_STORAGE_DECLARED
-#define F4_ARRAY_STORAGE_DECLARED
-template <class Allocator>
-struct ArrayStorage {
-    Allocator allocator;
-    BSTArrayBase array;
-};
-#endif
-
-// Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSTArray_TESKey_BSScrapArrayAllocator_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t aiReserveSize)
-{
-    storage->allocator.heap = 0;
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
-    BSTArrayBase_ctor(&storage->array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 8);
-    return storage;
-}
-}   // namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_ctor
-#pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
+template BSTArray<TESKey*, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x14030b830  shared/tesforms/objects/DoorLock.cpp:523
 namespace ns_GatherKeysFunctor_ctor {
@@ -1022,54 +957,10 @@ uint64_t GatherKeysFunctor_ctor(uint64_t self)
 }   // namespace ns_GatherKeysFunctor_ctor
 
 // @f4 0x14030b8a0
-namespace ns_BSScrapArray_TESKey_dtor {
-struct TESKey;  // TESKey
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<TESKey*, BSScrapArrayAllocator>
-struct TESKeyPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_TESKey_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void TESKeyPtrArrayScrap::BSScrapArray_TESKey_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_TESKey_dtor
+template BSScrapArray<TESKey*>::~BSScrapArray();
 
 // @f4 0x14030b8d0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_dtor {
-struct BSTArray_TESKey_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_TESKey_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_TESKey_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_TESKey_ptr_BSScrapArrayAllocator::BSTArray_TESKey_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_dtor
+template BSTArray<TESKey*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x14030b900
 namespace ns_GatherKeysFunctor_dtor {
@@ -1149,100 +1040,16 @@ uint32_t GatherKeysFunctor_operator_call(GatherKeysFunctor* self, Form** arItem)
 }   // namespace ns_GatherKeysFunctor_operator_call
 
 // @f4 0x14030b9c0  bscore/BSTArray.inl:602
-namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator
-{
-    BSTArrayBase count;
-};
-
-// Appends a pointer and hands back its index.
-uint32_t BSTArray_TESKey_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& amValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->count.AddUninitialized(allocator, available, sizeof(amValue));
-    new (array->elements + iindex) void*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<TESKey*, BSScrapArrayAllocator>::Add(TESKey*&&);
 
 // @f4 0x14030ba20  bscore/BSTArray.inl:731
-namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_AddUninitialized {
-struct TESKey;  // TESKey
-class ScrapHeap;
-
-// BSTArray<TESKey*, BSScrapArrayAllocator>
-struct TESKeyPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TESKeyPtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(TESKey*));
-}
-}   // namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<TESKey*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14030ba60  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_TESKey_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_TESKey_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_Clear
+template void BSTArray<TESKey*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14030bab0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_TESKey_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_TESKey_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_TESKey_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<TESKey*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1429c2fb0  bscore/bscoremath.h:47
 extern float DEG_1_DoorLock;
@@ -1278,10 +1085,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_DoorLock {
 extern float fHk2BSScaleSC_DoorLock;
 extern float fBS2HkScaleSC_DoorLock;
 
-float init_bhkConvert_fBS2HkScaleSC_DoorLock()
+void init_bhkConvert_fBS2HkScaleSC_DoorLock()
 {
     fBS2HkScaleSC_DoorLock = 1.0f / fHk2BSScaleSC_DoorLock;
-    return 1.0f / fHk2BSScaleSC_DoorLock;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DoorLock
 
@@ -1323,7 +1129,7 @@ extern "C" float vBS2HkScaleSC_DoorLock;
 extern "C" float vBS2HkScaleSC_m128_f32_1_DoorLock;
 extern "C" float vBS2HkScaleSC_m128_f32_2_DoorLock;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_DoorLock()
 {
     float v = fBS2HkScaleSC_DoorLock;
@@ -1339,7 +1145,7 @@ extern "C" float vHk2BSScaleSC_DoorLock;
 extern "C" float vHk2BSScaleSC_m128_f32_1_DoorLock;
 extern "C" float vHk2BSScaleSC_m128_f32_2_DoorLock;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_DoorLock()
 {
     float v = fHk2BSScaleSC_DoorLock;
@@ -1351,7 +1157,7 @@ void init_bhkConvert_vHk2BSScaleSC_DoorLock()
 // @f4 0x142b63a00
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

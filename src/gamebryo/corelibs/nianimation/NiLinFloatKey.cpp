@@ -86,8 +86,9 @@ void RegisterHandlerSlot(int eContent, int eType) {
 }   // namespace ns_NiLinFloatKey_RegisterSupportedFunctions
 
 // @f4 0x141c4ec60  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:144
+// src: PDB 1.10.155 name NiLinFloatKey::SaveToStream.
 void NiFloatKey_SaveBinary(void* self, void** e);
-void ProcessElements(void* stream, void** pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiFloatKey_SaveBinary(stream, pkKeys + i); }
+void NiLinFloatKey_SaveToStream(void* stream, void** pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiFloatKey_SaveBinary(stream, pkKeys + i); }
 
 // @f4 0x141c4ecc0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:63
 namespace ns_NiLinFloatKey_Copy {
@@ -131,7 +132,7 @@ void NiLinFloatKey_Interpolate(uint64_t fTime, uint64_t pKey0, uint64_t pKey1, u
 }   // namespace ns_NiLinFloatKey_Interpolate
 
 // @f4 0x141c4efb0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:46
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiLinFloatKey::Equal
 void NiFloatKey_Equal();
 
 void NiLinFloatKey_Equal(void)
@@ -142,7 +143,7 @@ void NiLinFloatKey_Equal(void)
 
 // @f4 0x141c4efc0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:40
 namespace ns_NiLinFloatKey_FillDerivedVals {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiLinFloatKey::FillDerivedVals
 
 void NiLinFloatKey_FillDerivedVals()
 {

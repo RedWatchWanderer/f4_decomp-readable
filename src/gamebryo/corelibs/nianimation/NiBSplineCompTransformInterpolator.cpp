@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "shared/NiQuaternion.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c37dd0  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.cpp:190
 extern "C" void NiBSplineTransformInterpolator_CopyMembers(void* self, void* other);
@@ -94,22 +95,6 @@ namespace ns_NiBSplineCompTransformInterpolator_SaveBinary {
 // SaveBinary: NiBSplineCompTransformInterpolator, virtual function slot 30 (save). Saves the
 // base interpolator, then writes the 0x18 bytes of compression data at +0x60 to the stream's file
 // and advances the file position.
-
-class NiBinaryStream
-{
-public:
-    virtual void Unk_00(); virtual void Unk_01(); virtual void Seek(); virtual void GetPosition();
-    virtual void GetBufferInfo(); virtual void DoRead();
-    virtual uint64_t DoWrite(const void* a_data, uint32_t a_size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 struct NiStream
 {

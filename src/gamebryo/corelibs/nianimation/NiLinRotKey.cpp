@@ -57,6 +57,7 @@ uint32_t NiLinRotKey_RegisterLoader()
 }   // namespace ns_NiLinRotKey_RegisterLoader
 
 // @f4 0x141c4f830  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:25
+// src: PDB 1.10.155 name NiLinRotKey::RegisterSupportedFunctions.
 extern "C" {
 void NiLinRotKey_Interpolate(void);
 void NiLinRotKey_Equal(void);
@@ -72,8 +73,7 @@ extern void* NiAnimationKey_ms_inserts[];
 }
 
 // Registers handler slot callbacks in global dispatch tables.
-// src: reasoned name
-void RegisterHandlerSlot(int a, int b) {
+void NiLinRotKey_RegisterSupportedFunctions(int a, int b) {
     intptr_t idx = (intptr_t)a * 6 + b;
     NiAnimationKey_ms_interps[idx] = (void*)&NiLinRotKey_Interpolate;
     NiAnimationKey_ms_curves[idx] = 0;
@@ -85,13 +85,14 @@ void RegisterHandlerSlot(int a, int b) {
 }
 
 // @f4 0x141c4f9c0  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:133
+// src: PDB 1.10.155 name NiLinRotKey::SaveToStream.
 struct Element20 { uint32_t v[5]; };
 void NiRotKey_SaveBinary(void* self, Element20* e);
-void ProcessElements(void* stream, Element20* pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiRotKey_SaveBinary(stream, pkKeys + i); }
+void NiLinRotKey_SaveToStream(void* stream, Element20* pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiRotKey_SaveBinary(stream, pkKeys + i); }
 
 // @f4 0x141c4fa20  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:43
 namespace ns_NiLinRotKey_Copy {
-// Same code as 0x1420863b0 (matched). Original name unknown.
+// Same code as 0x1420863b0 (matched). Original: NiLinRotKey::Copy
 
 void NiLinRotKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 {
@@ -135,7 +136,7 @@ void NiLinRotKey_Interpolate(float fTime, const RotationKey* pKey0, const Rotati
 
 // @f4 0x141c4fde0  gamebryo/corelibs/nianimation/NiLinRotKey.cpp:37
 namespace ns_NiLinRotKey_FillDerivedVals {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiLinRotKey::FillDerivedVals
 void NiRotKey_FillDerivedVals();
 
 void NiLinRotKey_FillDerivedVals(void)
@@ -206,7 +207,7 @@ void* NiLinRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 
 // @f4 0x141c4fee0  gamebryo/corelibs/nianimation/NiLinRotKey.inl:35
 namespace ns_NiLinRotKey_Equal {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiLinRotKey::Equal
 void NiRotKey_Equal();
 
 void NiLinRotKey_Equal(void)

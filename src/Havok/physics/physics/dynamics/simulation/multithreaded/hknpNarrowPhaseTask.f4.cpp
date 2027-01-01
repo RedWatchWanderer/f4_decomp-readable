@@ -1573,7 +1573,7 @@ void hknpNarrowPhaseTask::process()
 // @f4 0x1418fc820  Havok/common/base/container/array/hkarray.h:348
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkArray_setSize_hknpNarrowPhaseTask {
-// hkArray_setSize_hknpNarrowPhaseTask: 209 bytes.
+// hkArray::setSize: 209 bytes.
 // Real name (PC_PDB_2019): hkArray<hknpNarrowPhaseTask::ThreadOutput,hkContainerHeapAllocator>::setSize
 // Declaration: void hkArray<hknpNarrowPhaseTask::ThreadOutput,hkContainerHeapAllocator>::setSize(int size)
 // Decorated: ?setSize@?$hkArray@UThreadOutput@hknpNarrowPhaseTask@@UhkContainerHeapAllocator@@@@QEAAXH@Z

@@ -1,4 +1,6 @@
 // Functions of bsmain/BSAttachTechniques in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
@@ -10,9 +12,6 @@
 #include <atomic>
 #include "BSTArray.h"
 #include "Setting.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BucketNode.h"
 #include "shared/ChainTarget.h"
 #include "shared/HashMapCtl.h"
@@ -20,6 +19,7 @@
 #include "shared/ScatterTable.h"
 #include "shared/TableEntry.h"
 #include "shared/NoOpPreviousValueFunctor.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x141cc0a30  bsmain/BSAttachTechniques.cpp:27
 namespace ns_BSAttachTechniques_AttachTechniqueInput_dtor {
@@ -193,13 +193,7 @@ bool BSAttachTechniques::Register(BSFixedString& arTag, BSAttachTechnique* apTec
 
 // @f4 0x141cc0c10  bsmain/BSAttachTechniques.cpp:65
 namespace ns_BSAttachTechniques_KillAll {
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    void* pData;
-};
+struct BSTScatterTableDefaultKVStorage {};
 
 namespace BSAttachTechniques {
     class BSAttachTechnique;
@@ -345,6 +339,14 @@ void BSAttachTechniques::KillAll()
 
 // @f4 0x141cc0cd0  bsmain/BSAttachTechniques.cpp:73
 namespace ns_BSAttachTechniques_GetTechnique {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x141cc0cd0
 // BSMain/BSAttachTechniques.cpp
 
@@ -365,10 +367,6 @@ struct BSTScatterTableDefaultHashPolicy
     }
 };
 
-inline bool operator==(const BSFixedString& a_lhs, const BSFixedString& a_rhs)
-{
-    return a_lhs.pData == a_rhs.pData;
-}
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
@@ -467,203 +465,34 @@ BSAttachTechniques::BSAttachTechnique* BSAttachTechniques::GetTechnique(BSFixedS
 }   // namespace ns_BSAttachTechniques_GetTechnique
 
 // @f4 0x141cc0d50  bscore/BSTScatterTable.h:342
-bool BSTScatterTableKernel_GetAt_BSAttachTechniques(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const unsigned long long* keyp, unsigned long long* outValue)
-{
-    BucketNode* hit = NULL;
-    if (table != NULL) {
-        unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & want);
-        BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
-        if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *keyp;
-            do {
-                if (nd->key == key) {
-                    hit = nd;
-                    break;
-                }
-                nd = nd->next;
-            } while (nd != NULL && nd != map->end);
-        }
-    }
-    bool found = (hit != NULL);
-    if (found) {
-        *outValue = hit->value;
-    }
-    return found;
-}
+namespace BSAttachTechniques { class BSAttachTechnique; }
+template bool BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableEntry*, unsigned int, const BSFixedString&, BSAttachTechniques::BSAttachTechnique*&) const;
 
 // @f4 0x141cc0dc0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BSAttachTechniques {
-// BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& a_other) throw();
-
-	const char* pData;
-};
-
-// One slot of a scatter table keyed by an engine string: key, value, next in chain (the sentinel ends a chain,
-// null marks a free slot).
-struct BSTScatterTableEntry
-{
-	BSFixedString Key;           // 00
-	void* Value;                 // 08
-	BSTScatterTableEntry* pNext;     // 10
-
-	BSTScatterTableEntry(const BSFixedString& a_key, void* const& a_value, BSTScatterTableEntry* a_next) :
-		Key(a_key), Value(a_value), pNext(a_next)
-	{
-	}
-};
-
-// CRC-32 of a 64-bit value into a_result.
-void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
-
-// Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_BSAttachTechniques(BSTScatterTableEntry* a_entry, BSTScatterTableEntry* a_next, const BSFixedString& a_key, void* const& a_value);
-
-struct ScatterTable
-{
-	uint32_t unk00;                // 00
-	uint32_t m_size;               // 04
-	uint32_t m_free;               // 08
-	uint32_t m_lastFree;           // 0C
-	BSTScatterTableEntry* m_eolPtr;   // 10
-
-	BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSAttachTechniques(BSTScatterTableEntry* a_entries);
-
-	// The entry holding the key in the chain that starts at a_start, or null.
-	BSTScatterTableEntry* Find(BSTScatterTableEntry* a_start, const BSFixedString& a_key) const
-	{
-		BSTScatterTableEntry* iter = a_start;
-		do {
-			if (iter->Key.pData == a_key.pData) {
-				return iter;
-			}
-			iter = iter->pNext;
-		} while (iter != m_eolPtr);
-		return 0;
-	}
-	bool BSTScatterTableKernel_SetAt_BSAttachTechniques(BSTScatterTableEntry* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
-};
-
-// Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSAttachTechniques(BSTScatterTableEntry* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
-{
-	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry* entry = &a_entries[auiHashValue & (m_size - 1)];
-		if (!entry->pNext) {
-			new (entry) BSTScatterTableEntry(aKey, aValue, m_eolPtr);
-			--m_free;
-			inserted = true;
-		} else {
-			BSTScatterTableEntry* found = Find(entry, aKey);
-			if (found) {
-				found->Value = aValue;
-				inserted = true;
-			} else {
-				BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSAttachTechniques(a_entries);
-				if (freeEntry) {
-					unsigned int hash;
-					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry* home = &a_entries[hash & (m_size - 1)];
-					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_BSAttachTechniques(freeEntry, entry->pNext, aKey, aValue);
-						entry->pNext = freeEntry;
-					} else {
-						BSTScatterTableEntry* prev = home;
-						while (prev->pNext != entry) {
-							prev = prev->pNext;
-						}
-						memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), entry, sizeof(BSTScatterTableEntry));
-						prev->pNext = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_BSAttachTechniques(entry, m_eolPtr, aKey, aValue);
-					}
-					inserted = true;
-				}
-			}
-		}
-	}
-	return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSAttachTechniques
+namespace BSAttachTechniques { class BSAttachTechnique; }
+template bool BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableKernel::SetAt(BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableEntry*, unsigned int, const BSFixedString&, BSAttachTechniques::BSAttachTechnique* const&, BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141cc0f30  bscore/BSTScatterTable.h:1058
 void BSTScatterTableBase_Rehash_BSAttachTechniques(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSAttachTechniques(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSAttachTechniques(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSAttachTechniques(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BSAttachTechniques(table);
-    }
-}
+namespace BSAttachTechniques { class BSAttachTechnique; }
+template bool BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableBase::SetAtImpl(const BSFixedString&, BSAttachTechniques::BSAttachTechnique* const&, BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141cc0fc0  bscore/BSTScatterTable.h:1611
-namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSAttachTechniques {
-void BSFixedString_ctor_2(void*, void*, void*);
-
-void* BSTScatterTableDefaultKVStorage_ctor_BSAttachTechniques(void* apArg1, void* aKey, void* aValue)
-{
-    BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSAttachTechniques
+namespace BSAttachTechniques { class BSAttachTechnique; }
+template BSTScatterTableDefaultKVStorage<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::BSTScatterTableDefaultKVStorage(const BSFixedString&, BSAttachTechniques::BSAttachTechnique* const&);
 
 // @f4 0x141cc0ff0  bscore/BSTScatterTable.h:70
-extern "C" {
-void BSFixedString_ctor_2(void* dst, const void* src);
-}
-
-struct PairItem {
-    const char* name;
-    uint64_t val;
-    uint64_t unk10;
-
-    PairItem* BSTScatterTableEntry_ctor_BSAttachTechniques(uint64_t apNext, const void* aKey, const uint64_t& aValue);
-};
-
-PairItem* PairItem::BSTScatterTableEntry_ctor_BSAttachTechniques(uint64_t apNext, const void* aKey, const uint64_t& aValue) {
-    BSFixedString_ctor_2(&name, aKey);
-    val = aValue;
-    unk10 = apNext;
-    return this;
-}
+namespace BSAttachTechniques { class BSAttachTechnique; }
+template BSTScatterTableEntry<BSFixedString, BSAttachTechniques::BSAttachTechnique*, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, BSAttachTechniques::BSAttachTechnique* const&);
 
 // @f4 0x141cc1040  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSAttachTechniques {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BSAttachTechniques(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSAttachTechniques
+namespace BSAttachTechniques { class BSAttachTechnique; }
+template BSTScatterTableEntry<BSFixedString, BSAttachTechniques::BSAttachTechnique*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSAttachTechniques::BSAttachTechnique*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x141cc10c0  bscore/BSTScatterTable.h:209
 void BSFixedString_ctor_2(ChainTarget* target, void* key);
-
-// Stores the key, links the target and copies the value the caller points at.
 void BSTScatterTableKernel_ConstructEntry_BSAttachTechniques(ChainTarget* target, void* payload, void* key, void** link)
 {
     if (target == 0)
@@ -672,288 +501,32 @@ void BSTScatterTableKernel_ConstructEntry_BSAttachTechniques(ChainTarget* target
     target->unk08 = *link;
     target->pNext = payload;
 }
+namespace BSAttachTechniques { class BSAttachTechnique; }
+template void BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableKernel::ConstructEntry(BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableEntry*, BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableEntry*, const BSFixedString&, BSAttachTechniques::BSAttachTechnique* const&);
 
 // @f4 0x141cc1120  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSAttachTechniques_2 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSAttachTechniques_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSAttachTechniques_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSAttachTechniques_2
+namespace BSAttachTechniques { class BSAttachTechnique; }
+template const BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableEntry* BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x141cc1180  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BSAttachTechniques {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_BSAttachTechniques(BSTScatterTableBase *table, const BSFixedString* aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
-
-    BSTScatterTableEntry *found = 0;
-    BSTScatterTableEntry *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == reinterpret_cast<void*>(aKey->pData)) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSAttachTechniques
+namespace BSAttachTechniques { class BSAttachTechnique; }
+template bool BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableBase::GetAtImpl(const BSFixedString&, BSAttachTechniques::BSAttachTechnique*&) const;
 
 // @f4 0x141cc1220  bscore/BSTScatterTable.h:236
-// BSTScatterTableEntry<BSFixedString, BSAttachTechniques::BSAttachTechnique*>: one slot of the hash table.
-struct BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry {
-    void* Key;
-    void* Value;
-    BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys BSFixedString and values BSAttachTechniques::BSAttachTechnique*: the counts of a hash table.
-struct BSFixedStringBSAttachTechniques_BSAttachTechniqueEntryKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* GetNewEntry(BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* apTable);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* BSFixedStringBSAttachTechniques_BSAttachTechniqueEntryKernel::GetNewEntry(BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* apTable)
-{
-    BSFixedStringBSAttachTechniques_BSAttachTechniqueEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
+namespace BSAttachTechniques { class BSAttachTechnique; }
+template BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableEntry* BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableEntry*);
 
 // @f4 0x141cc12f0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BSAttachTechniques {
-
-struct BSTScatterTableEntry
-{
-	void* Key;
-	void* Value;
-	BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-	uint32_t uiLastFree;
-	BSTScatterTableEntry* pTerminator;
-	void* unk18;
-	BSTScatterTableEntry* pTable;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSAttachTechniques_2(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
-
-// Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BSAttachTechniques(BSTScatterTableBase* table)
-{
-	uint32_t oldCapacity = table->uiSize;
-	BSTScatterTableEntry* poldTable = table->pTable;
-	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry), 0, false));
-	table->uiSize = uinewsize;
-	table->uiFree = uinewsize;
-	table->pTable = entries;
-	table->uiLastFree = uinewsize;
-	if (entries)
-	{
-		BSTScatterTableEntry* slot = entries;
-		for (uint32_t n = uinewsize; n != 0; --n)
-		{
-			slot->pNext = NULL;
-			++slot;
-		}
-	}
-	if (!poldTable)
-		return;
-	BSTScatterTableEntry* pentry = poldTable;
-	uint32_t uioldsize = oldCapacity;
-	while (uioldsize)
-	{
-		--uioldsize;
-		if (pentry->pNext)
-		{
-			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-			BSTScatterTableKernel_SetAt_BSAttachTechniques_2(table, table->pTable, hash, pentry);
-		}
-		++pentry;
-	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BSAttachTechniques
+namespace BSAttachTechniques { class BSAttachTechnique; }
+template void BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableBase::Rehash();
 
 // @f4 0x141cc1410  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSAttachTechniques_2 {
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSAttachTechniques(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSAttachTechniques_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSAttachTechniques(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSAttachTechniques_2
+namespace BSAttachTechniques { class BSAttachTechnique; }
+template bool BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableKernel::SetAt(BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableEntry*);
 
 // @f4 0x141cc1560  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSAttachTechniques_2 {
-typedef const char* FixedString;
-
-struct HashEntry;
-struct InsertPolicy {};
-struct StringValue;
-
-struct StringTable
-{
-    uint32_t allocatorFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextFree;
-    HashEntry* chainEnd;
-    void* allocator;
-    HashEntry* entries;
-
-    bool BSTScatterTableKernel_SetAt_BSAttachTechniques(HashEntry* entries, uint32_t hash,
-                       const FixedString& key, StringValue* const& value, InsertPolicy* policy);
-    void BSTScatterTableBase_Rehash_BSAttachTechniques();
-    void BSTScatterTableBase_SetAtImpl_BSAttachTechniques_2(const FixedString& key, StringValue* const& value);
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* stringEntry, uint32_t seed);
-
-
-void StringTable::BSTScatterTableBase_SetAtImpl_BSAttachTechniques_2(const FixedString& aKey, StringValue* const& aValue)
-{
-    uint32_t computedHash;
-    BSCRC32_GenerateCRC_uint64(&computedHash, aKey, 0);
-    const uint32_t hash = computedHash;
-
-    InsertPolicy functor;
-    while (!BSTScatterTableKernel_SetAt_BSAttachTechniques(entries, hash, aKey, aValue, &functor))
-        BSTScatterTableBase_Rehash_BSAttachTechniques();
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSAttachTechniques_2
+namespace BSAttachTechniques { class BSAttachTechnique; }
+template bool BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableBase::SetAtImpl(const BSFixedString&, BSAttachTechniques::BSAttachTechnique* const&);
 
 // @f4 0x142af48e0  bsmain/BSAttachTechniques.h:86
 namespace ns_init_BSAttachTechniques_AttachTechniqueM {
@@ -968,7 +541,7 @@ void init_BSAttachTechniques_AttachTechniqueM()
 }   // namespace ns_init_BSAttachTechniques_AttachTechniqueM
 
 // @f4 0x142bfe520
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_BSAttachTechniques;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

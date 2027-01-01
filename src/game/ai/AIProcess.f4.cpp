@@ -1745,15 +1745,6 @@ public:
 
 // The base object of an equipped item; only the form type byte is read here.
 class TESFileArray;
-struct TESForm
-{
-    void* pVtable;                  // +0x00
-    TESFileArray* SourceFiles;             // +0x08
-    uint32_t iFormFlags;           // +0x10
-    uint32_t iFormID;              // +0x14
-    uint16_t sInGameFormFlags;         // +0x18
-    uint8_t cFormType;             // +0x1a
-};
 
 // One entry of the equipped item list (40 bytes).
 struct EquippedItem
@@ -2038,7 +2029,6 @@ TESObjectREFR *GetLocationForPackage(AIProcess *process, Actor *apActor, TESPack
 // @f4 0x140e2d800  game/ai/AIProcess.cpp:3726
 namespace ns_AIProcess_UpdateMiddleLow {
 struct Owner;
-struct NiPoint3 { float x, y, z; };
 class NiRefObject
 {
 public:

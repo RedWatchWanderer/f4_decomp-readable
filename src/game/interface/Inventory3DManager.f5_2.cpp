@@ -1,4 +1,5 @@
 // Functions of game/interface/Inventory3DManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include <new>
@@ -27,6 +28,7 @@
 #include "types/BGSMaterialSwap.h"
 #include "types/BGSModelMaterialSwap.h"
 #include "types/NiParticleSystem.h"
+#include "BSFixedString.h"
 
 // @f4 0x14128b8b0  game/interface/Inventory3DManager.cpp:1120
 namespace ns_Inventory3DManager_HandleEvent_ThumbstickEvent {
@@ -38,14 +40,6 @@ class CursorMoveEvent;
 class DeviceConnectEvent;
 class KinectEvent;
 
-// Interned string handle; its constructor is the game's.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_cstr);
-
-    const void* pData;              // 0x00
-};
 
 // An event that carries the id of a device control and the name of the user event it was bound to.
 class InputEvent;

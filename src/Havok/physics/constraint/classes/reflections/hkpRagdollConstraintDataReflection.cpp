@@ -42,7 +42,7 @@ void finishLoadedObjecthkpRagdollConstraintData(uint64_t *p,int finishing)
 
 // @f4 0x141df00f0  Havok/physics/constraint/classes/reflections/hkpRagdollConstraintDataReflection.cpp:170
 namespace ns_cleanupLoadedObjecthkpRagdollConstraintData {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkpRagdollConstraintData;
 

@@ -97,6 +97,7 @@ NiAnimationKey* NiTCBPosKey::CreateFromStream(NiStream& stream, unsigned int uiN
 }   // namespace ns_NiTCBPosKey_CreateFromStream
 
 // @f4 0x141c53260  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:71
+// src: PDB 1.10.155 name NiTCBPosKey::CreateArray.
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -122,8 +123,7 @@ struct Elem {
 };
 
 // Allocates an array of 76-byte elements initialized to -1.0f using MemoryManager.
-// src: reasoned name
-Elem* AllocFloatElemArray(uint32_t count)
+Elem* NiTCBPosKey_CreateArray(uint32_t count)
 {
     return new Elem[count];
 }

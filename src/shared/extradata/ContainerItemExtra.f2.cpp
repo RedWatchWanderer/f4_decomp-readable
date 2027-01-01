@@ -56,13 +56,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;     // cbuffer
 extern unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence
 void MemoryManager_UpdateInitState(MemoryManager* manager, unsigned int* state) throw();   // MemoryManager::UpdateInitState
 
-class TESForm
-{
-public:
-    char pad00[0x1a];
-    uint8_t cFormType;       // 0x1a
-};
-
 class TESGlobal;
 class TESBoundObject;
 

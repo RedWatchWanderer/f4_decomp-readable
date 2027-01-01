@@ -2774,7 +2774,7 @@ struct Codec3Axis6 {
 
 struct RaycastCollector {
     virtual uint32_t castA(uint32_t key, const void* data, hkSimdReal& radius) = 0;
-    virtual uint32_t castB(uint32_t key, const void* data, hkSimdReal& radius) = 0;
+    virtual uint32_t processLeaf(uint32_t key, const void* data, hkSimdReal& radius) = 0;
 };
 
 struct WrappedRaycastQuery_hkcdStaticTree_DefaultTreeStorage6 {
@@ -2806,7 +2806,7 @@ void hkcdStaticTree_Tree_processLeaf_SphereCastWrapper(void* tree, hkcdSphereCas
     RaycastCollector* query = state->m_collector;
     hkSimdReal radius = q->m_sphere.getW();
     uint32_t key = leaf->m_node->getData();
-    uint32_t result = query->castB(key, leaf, radius);
+    uint32_t result = query->processLeaf(key, leaf, radius);
     state->m_hasHit |= result;
     q->m_sphere.setW(radius);
 }
@@ -3411,7 +3411,7 @@ struct VTable {
     void* VTMethods_Data_Data;
     void* VTMethods_Data_Size;
     void* VTMethods_Data_Policy_Capacity;
-    void (*unk20)(void* self, void* buffer, int32_t byteCount);
+    void (*bufFree)(void* self, void* buffer, int32_t byteCount);
 };
 
 struct HitProcessor {
@@ -3471,7 +3471,7 @@ hkSimdFloat32* hkcdTreeQueries_rayCast(hkSimdFloat32* output, void* tree,
     stack.m_stack_m_size = 0;
     if (flags >= 0) {
         int32_t index = flags & 0x3fffffff;
-        (*reinterpret_cast<HitProcessor*>(&hkContainerHeapAllocator_s_alloc)).vtable->unk20(&hkContainerHeapAllocator_s_alloc, stack.m_stack_m_data, index * 48);
+        (*reinterpret_cast<HitProcessor*>(&hkContainerHeapAllocator_s_alloc)).vtable->bufFree(&hkContainerHeapAllocator_s_alloc, stack.m_stack_m_data, index * 48);
     }
 
     __m128 d = _mm_load_ps(masterQuery.m_ray.m_direction.v);
@@ -7479,7 +7479,7 @@ void hkcdStaticAabbTree_operator_delete(GameObject* object, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)nbytes);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x141f425a0

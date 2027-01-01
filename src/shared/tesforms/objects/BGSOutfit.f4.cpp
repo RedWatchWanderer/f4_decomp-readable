@@ -501,7 +501,7 @@ public:
     FormType GetFormType() const { return static_cast<FormType>(cFormType); }
 };
 
-void SetDwordBitAt10Mask8(uint32_t* form, bool initialized);
+void TESForm_SetInitialized(uint32_t* form, bool initialized);
 
 enum MEM_CONTEXT { kFormMemoryContext = 0x62 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
@@ -562,7 +562,7 @@ void BGSOutfit::InitItemImpl() {
             OutfitItemA.Remove(i);
             --i;
         }
-        SetDwordBitAt10Mask8(reinterpret_cast<uint32_t*>(static_cast<TESForm*>(this)), true);
+        TESForm_SetInitialized(reinterpret_cast<uint32_t*>(static_cast<TESForm*>(this)), true);
     }
 }
 }   // namespace ns_BGSOutfit_InitItemImpl

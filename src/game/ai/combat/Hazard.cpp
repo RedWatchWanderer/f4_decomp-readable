@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/Hazard in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESObjectREFR.h"
 #include "MemoryManager.h"
@@ -36,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -415,7 +417,7 @@ struct TagScope {
 };
 
 // Erases the element at the given index, compacting the tail.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void Manager::RemoveAtChecked(uint32_t auiIndex)
 {
     TagScope scope;
@@ -946,7 +948,7 @@ struct Hazard {
 
 struct VTable {
     char gap[0x140];
-    void (*Virtual)(void* self, bool arg);
+    void (*SetDelete)(void* self, bool arg);
 };
 
 // src: PC_PDB_2019 0x140fbb980
@@ -959,7 +961,7 @@ void Hazard::Update(float afDelta)
         if (IsFlag20())
             return;
         VTable* vt = *(VTable**)this;
-        vt->Virtual(this, true);
+        vt->SetDelete(this, true);
         return;
     }
 
@@ -1787,7 +1789,7 @@ struct Cls {
 
 struct Vtable {
     void* slot0;
-    void (*dtor)(void*);
+    void (*DeleteThis)(void*);
 };
 
 struct RefCounted {
@@ -1804,7 +1806,7 @@ extern "C" void Hazard_DetachLight(Cls* self)
         if (q != nullptr) {
             self->spLight = nullptr;
             if (_InterlockedDecrement(&q->refCount) == 0) {
-                q->vtable->dtor(q);
+                q->vtable->DeleteThis(q);
             }
         }
     }
@@ -2968,8 +2970,8 @@ bool UIntArray::IsInArray_Hazard(const uint32_t& a_item,
 }
 
 // @f4 0x140fbd220  bscore/bstarrayalg.h:310
-// src: REASONED reports whether an entry has a matching key.
-bool ContainsDwordKeyAt0Stride4(const BSTArrayHeapAllocator* entries, const layout::BSPointerHandle_Hazard* key) {
+// src: PDB 1.10.155 name IsInArray; description (ours): reports whether an entry has a matching key.
+bool IsInArray_BSPointerHandle_Hazard_BSTArrayHeapAllocator(const BSTArrayHeapAllocator* entries, const layout::BSPointerHandle_Hazard* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
@@ -3280,26 +3282,7 @@ void* ScalarDeletingDestructor(Hazard* object, unsigned int flags)
 }   // namespace ns_Hazard_scalar_deleting_dtor
 
 // @f4 0x140fbd900  bscore/BSTArray.inl:584
-struct UInt32Array
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t PushBack(const uint32_t& item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(uint32_t));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<uint32_t*>(allocator.data)[index]) uint32_t(item);
-		return index;
-	}
-};
-
-// Appends one value to the array, growing it through the heap allocator when needed; returns the new index.
-uint32_t BSTArray_Add_Hazard(UInt32Array* array, const layout::BSPointerHandle_Hazard* value)
-{
-	return array->PushBack(value->iBits);
-}
+template unsigned int BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Add(const BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>&);
 
 // @f4 0x140fbd960  bsmain/bspointerhandlemanager.h:383
 namespace ns_BSPointerHandleManagerInterface_Hazard_HandleManager_Destroy {
@@ -3388,35 +3371,10 @@ bool BGSHazard_IsFlagSet_Object::BGSHazard_IsFlagSet(uint32_t aeFlag)
 }
 
 // @f4 0x140fbda90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_Hazard {
-struct BSPointerHandleHazardBSUntypedPointerHandle215;  // BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>
-
-// BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
-struct BSPointerHandleHazardBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSPointerHandleHazardBSUntypedPointerHandle215Array::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 4  /* sizeof(BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>) */);
-}
-}   // namespace ns_BSTArray_MoveItems_Hazard
+template void BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140fbdc00  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_Hazard(void* storage, uint32_t first, uint32_t count)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - first - count;
-    const uint32_t moved = remaining < count ? remaining : count;
-    array->elements.MoveItems(array->allocator.data, first, array->elements.size - moved,
-                              moved, 4);
-    array->elements.size -= count;
-}
+template void BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x142ab5380  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Hazard {
@@ -3638,7 +3596,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Haz
 
 // @f4 0x142be88f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard()
 {
@@ -3647,7 +3605,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Hazard()
 
 // @f4 0x142be8900
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazard {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazard()
 {
@@ -3656,7 +3614,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Hazar
 
 // @f4 0x142be8910
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard()
 {
@@ -3664,7 +3622,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Hazard
 
 // @f4 0x142be8920
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard()
 {
@@ -3672,7 +3630,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Hazard()
 
 // @f4 0x142be8930
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard()
 {
@@ -3681,7 +3639,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Hazard()
 
 // @f4 0x142be8940
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Hazard {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Hazard()
 {

@@ -68,7 +68,7 @@ class NiAVObject;
 // Only the primary virtual slots used by this scene are known.
 struct ReferenceMethods {
     void* formMethods[80];
-    void (*UpdateTransform)(TESObjectREFR*, bool);
+    void (*Update3DPosition)(TESObjectREFR*, bool);
     void* referenceMethods[59];
     NiAVObject* (*Get3D)(TESObjectREFR*);
 };
@@ -86,7 +86,7 @@ struct SceneMethods {
 };
 struct EffectMethods {
     void* referenceEffectMethods[61];
-    void (*Refresh)(ShaderReferenceEffect*);
+    void (*Update3D)(ShaderReferenceEffect*);
 };
 template <class Methods, class Object>
 static inline const Methods& MethodsOf(Object* object) {
@@ -233,7 +233,7 @@ void UpdateGrenadeTrajectory() {
                                        trajectoryOrientation, trajectory)) {
             TESObjectREFR_SetLocationOnReference(spgrenadeTrajectory, trajectoryStartLocation);
             TESObjectREFR_SetOrientation(spgrenadeTrajectory, trajectoryOrientation);
-            MethodsOf<ReferenceMethods>(&*spgrenadeTrajectory).UpdateTransform(spgrenadeTrajectory, true);
+            MethodsOf<ReferenceMethods>(&*spgrenadeTrajectory).Update3DPosition(spgrenadeTrajectory, true);
             NiPointer<NiNode> node = new NiNode(0);
             NiObjectNET_SetName(node, (BSFixedString &&)GrenadeTrajectoryNameC);
             GenerationParams params;
@@ -273,7 +273,7 @@ void UpdateGrenadeTrajectory() {
                 if (PerkGrenadeTrajectoryShader_DO_pForm)
                     PerkUtilities_spGrenadeTrajectoryEffect = ReferenceEffect_InstantiateTransientHitEffect_TESEffectShader(spgrenadeTrajectory, PerkGrenadeTrajectoryShader_DO_pForm, -1.0f, 0, false, false, 0, false);
             } else {
-                MethodsOf<EffectMethods>(&*PerkUtilities_spGrenadeTrajectoryEffect).Refresh(PerkUtilities_spGrenadeTrajectoryEffect);
+                MethodsOf<EffectMethods>(&*PerkUtilities_spGrenadeTrajectoryEffect).Update3D(PerkUtilities_spGrenadeTrajectoryEffect);
             }
             NiUpdateData updateData;
             NiAVObject_Update(sptrajectory3D, updateData);

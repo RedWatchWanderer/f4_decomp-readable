@@ -493,9 +493,9 @@ struct SceneVTable
     void (*destroy)(SceneObject*);
     void (*release)(SceneObject*);
     void (*objectMethods[4])();
-    SceneObject* (*GetFadeNode)(SceneObject*);
+    SceneObject* (*IsFadeNode)(SceneObject*);
     void (*sceneMethods[38])();
-    void (*SetVisibility)(SceneObject*, uint8_t);
+    void (*SetAppCulled)(SceneObject*, uint8_t);
 };
 
 struct SceneObject
@@ -577,13 +577,13 @@ uint32_t VisibilityVisitor::SetCullMarkersFunctor_operator_call(const ReferenceP
              target.Get()->data_pObjectReference->cFormType == 0x1b))
         {
             SceneObject* scene = target.Get()->GetSceneObject();
-            scene->vtable->SetVisibility(scene, bCull);
+            scene->vtable->SetAppCulled(scene, bCull);
         }
 
         SceneObject* scene = target.Get()->GetSceneObject();
         if (scene->IsFadeEnabled())
         {
-            SceneObject* fade = scene->vtable->GetFadeNode(scene);
+            SceneObject* fade = scene->vtable->IsFadeNode(scene);
             if (fade)
             {
                 fade->AddReference();
@@ -661,7 +661,7 @@ static inline void* GetMemMgr() {
 
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
-// src: reasoned name
+// Original: BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>::scalar deleting destructor. src: reasoned name
 void* BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles_vftable;

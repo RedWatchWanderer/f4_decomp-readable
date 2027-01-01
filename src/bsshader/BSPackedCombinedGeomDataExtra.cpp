@@ -32,11 +32,11 @@
 #include "fields/BSPackedCombinedSharedGeomDataExtra.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BSPackedCombinedGeomDataExtra.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "enums/BSContainer.h"
 #include "shared/NiBinaryStream.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x142843080  bsshader/BSPackedCombinedGeomDataExtra.cpp:1516
 namespace ns_BSPackedCombinedGeomDataExtra_LinkObject {
@@ -66,19 +66,6 @@ void BSPackedCombinedGeomDataExtra_RegisterStreamables(void)
 
 // @f4 0x1428430a0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1366
 namespace ns_BSPackedCombinedGeomDataExtra_SaveBinary {
-// src: PC_PDB_2019 0x1428430a0
-class NiBinaryStream {
-public:
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();
-    virtual unsigned __int64 DoWrite(const void* p, unsigned __int64 n);
-    unsigned __int64 m_uiAbsoluteCurrentPos;
-    unsigned __int64 Write(const void* apBuffer, unsigned __int64 auiBytes)
-    {
-        const unsigned __int64 uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 class NiStream {
 public:
     char pad[0x3a0];
@@ -1363,7 +1350,7 @@ unsigned lambda_68707ef3a63e0fe12189b6cce3aa0a0d::operator()(
 
 // @f4 0x1428473d0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1361
 namespace ns_CreateNS_BSPackedCombinedGeomDataExtra_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPackedCombinedGeomDataExtra::Create
 void BSPackedCombinedGeomDataExtra_CreateObject();
 
 void CreateNS_BSPackedCombinedGeomDataExtra_Create(void)
@@ -1515,7 +1502,7 @@ bool BSPackedCombinedGeomDataExtra_lambda_ca936b57_operator_call(Object* object,
 }   // namespace ns_BSPackedCombinedGeomDataExtra_lambda_ca936b57_operator_call
 
 // @f4 0x1428476c0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1637
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPackedCombinedSharedGeomDataExtra::Create
 void BSPackedCombinedSharedGeomDataExtra_CreateObject();
 
 void CreateNS_BSPackedCombinedSharedGeomDataExtra_Create(void)
@@ -1732,11 +1719,11 @@ bool BSPackedCombinedGeomDataExtra_lambda_992ea5f0_operator_call(int64_t* self, 
 
 // @f4 0x142847c40  bscore/BSScrapArray.inl:62
 namespace ns_BSScrapArray_bool_ctor_BSPackedCombinedGeomDataExtra {
-void BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(void* apThis);
+void BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(void* apThis, unsigned int, unsigned int, bool);
 
-void* BSScrapArray_bool_ctor_BSPackedCombinedGeomDataExtra(void* apThis)
+void* BSScrapArray_bool_ctor_BSPackedCombinedGeomDataExtra(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize, bool aP0)
 {
-	BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(apThis);
+	BSTArray_bool_BSScrapArrayAllocator_ctor_BSPackedCombinedGeomDataExtra(apThis, auiReserveSize, auiInitialSize, aP0);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_bool_ctor_BSPackedCombinedGeomDataExtra
@@ -2200,6 +2187,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_989cd099(BSTScatterTableBase* table,
 // @f4 0x142848280  bscore/BSTScatterTable.h:1505
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_992ea5f0 {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 // src: PDB 1.10.155 0x142848280 (the BSTScatterTableBase<BSTScatterTableTraits<BSGraphics::TriShape *,
@@ -2670,43 +2658,8 @@ void BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_ca936b57(BSPackedCombi
 }   // namespace ns_BSPackedCombinedGeomDataExtra_ForEachSrcShape_lambda_ca936b57
 
 // @f4 0x142848540  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra {
-struct BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int {
-    void* Key;
-    uint32_t Value;
-    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint64_t field_08;
-    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pTerminator;
-};
-
-// Looks up a key in a chained table and copies the found value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra(BSTScatterTableKernel* table, BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* apTable, uint32_t auiHashValue, void** aKey, uint32_t* aValue)
-{
-    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* found = 0;
-    if (apTable) {
-        BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* node = &apTable[(table->uiSize - 1) & auiHashValue];
-        if (node && node->pNext) {
-            do {
-                if (node->Key == *aKey) {
-                    found = node;
-                    break;
-                }
-                node = node->pNext;
-            } while (node && node != table->pTerminator);
-        }
-    }
-    bool hit = found != 0;
-    if (hit) {
-        *aValue = found->Value;
-    }
-    return hit;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra
+namespace BSGraphics { class TriShape; }
+template bool BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableEntry*, unsigned int, BSGraphics::TriShape* const&, unsigned int&) const;
 
 // @f4 0x1428485b0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_39f59bf9 {
@@ -2883,202 +2836,20 @@ void Table::BSTScatterTableBase_KillTable_lambda_ac2aa2e0(Killer& aFunctor, bool
 }   // namespace ns_BSTScatterTableBase_KillTable_lambda_ac2aa2e0
 
 // @f4 0x142848740  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry
-{
-    uint64_t Key;
-    uint32_t Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry* pTerminator;
-};
-
-extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(BSTScatterTableKernel* table, BSTScatterTableEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline void Construct(BSTScatterTableEntry* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry* next)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry* Find(BSTScatterTableKernel* table, BSTScatterTableEntry* start, const uint64_t* key)
-{
-    BSTScatterTableEntry* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Construct(phead, aKey, aValue, table->pTerminator);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(table, entries);
-                if (pentry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Construct(pentry, aKey, aValue, phead->pNext);
-                        phead->pNext = pentry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        pcoll->pNext = pentry;
-                        Construct(phead, aKey, aValue, table->pTerminator);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template bool BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableKernel::SetAt(BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableEntry*, unsigned int, BSStaticTriShapeDB::CpuBuffer* const&, const unsigned int&, BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1428488b0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int
-{
-    uint64_t Key;
-    uint32_t Value;
-    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pTerminator;
-};
-
-extern BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntry_TriShape(BSTScatterTableKernel* table, BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline void Construct(BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* next)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* start, const uint64_t* key)
-{
-    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Construct(phead, aKey, aValue, table->pTerminator);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_TriShape(table, entries);
-                if (pentry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Construct(pentry, aKey, aValue, phead->pNext);
-                        phead->pNext = pentry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        pcoll->pNext = pentry;
-                        Construct(phead, aKey, aValue, table->pTerminator);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor
+namespace BSGraphics { class TriShape; }
+template bool BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableKernel::SetAt(BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableEntry*, unsigned int, BSGraphics::TriShape* const&, const unsigned int&, BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x142848a20  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSStaticTriShapeDB_CpuBuffer_uint_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_BSStaticTriShapeDB(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSStaticTriShapeDB_CpuBuffer_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_BSStaticTriShapeDB(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSStaticTriShapeDB_CpuBuffer_uint_BSTScatterTableKernel
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template bool BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableBase::SetAtImpl(BSStaticTriShapeDB::CpuBuffer* const&, const unsigned int&, BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x142848ab0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSGraphics_TriShape_uint_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_TriShape(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSGraphics_TriShape_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_TriShape(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSGraphics_TriShape_uint_BSTScatterTableKernel
+namespace BSGraphics { class TriShape; }
+template bool BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableBase::SetAtImpl(BSGraphics::TriShape* const&, const unsigned int&, BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x142848b50  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_BSPackedCombinedGeomDataExtra_GeomData_BSTAlignedHeapArrayAllocator_16_Allocator_uint {
@@ -3162,7 +2933,7 @@ void MemoryManager_Deallocate(void* pool, void* block, int flags);
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
-// src: reasoned name (scalar deleting destructor of a pooled array)
+// Original: BSTArray<BSPackedCombinedGeomDataExtra::GeomData,BSTAlignedHeapArrayAllocator<16>::Allocator>::scalar deleting destru.... src: reasoned name (scalar deleting destructor of a pooled array)
 PooledArray* DestroyPooledArray(PooledArray* array, uint32_t flags)
 {
     if (array->allocator.pBuffer) {
@@ -3311,46 +3082,12 @@ uint32_t AppendAlignedEntryOfSize10(uint8_t* fields) {
 }   // namespace ns_BSTArray_AddUninitialized_NiBound
 
 // @f4 0x1428493c0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSStaticTriShapeDB {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BSStaticTriShapeDB(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSStaticTriShapeDB
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template BSTScatterTableEntry<BSStaticTriShapeDB::CpuBuffer*, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSStaticTriShapeDB::CpuBuffer*, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x142849410  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_TriShape {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_TriShape(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TriShape
+namespace BSGraphics { class TriShape; }
+template BSTScatterTableEntry<BSGraphics::TriShape*, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSGraphics::TriShape*, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x142849460  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_Builder {
@@ -3407,127 +3144,20 @@ void BSTArray_Clear_BSPackedCombinedGeomDataExtra(BSTArray* array, bool abFreeMe
 }   // namespace ns_BSTArray_Clear_GeomData
 
 // @f4 0x1428496a0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra_2 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSGraphics_TriShape_BSPackedCombinedGeomDataExtra_2
+namespace BSGraphics { class TriShape; }
+template const BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableEntry* BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableEntry*, unsigned int, BSGraphics::TriShape* const&) const;
 
 // @f4 0x142849700  bscore/BSTScatterTable.h:1133
-extern "C" {
-void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-bool BSTScatterTableBase_GetAtImpl_BSGraphics(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
-    uint8_t* found = nullptr;
-    if (table != nullptr) {
-        uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
-        uint8_t* cur = table + static_cast<uint64_t>(hash & (cap - 1)) * 0x18;
-        if (cur != nullptr && *reinterpret_cast<void* const*>(cur + 0x10) != nullptr) {
-            uint64_t key = *keyPtr;
-            do {
-                if (*reinterpret_cast<const uint64_t*>(cur) == key) {
-                    found = cur;
-                    break;
-                }
-                cur = *reinterpret_cast<uint8_t* const*>(cur + 0x10);
-            } while (cur != nullptr && cur != *reinterpret_cast<uint8_t* const*>(self + 0x10));
-        }
-    }
-    bool ok = (found != nullptr);
-    if (ok) {
-        *outVal = *reinterpret_cast<const uint32_t*>(found + 8);
-    }
-    return ok;
-}
+namespace BSGraphics { class TriShape; }
+template bool BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableBase::GetAtImpl(BSGraphics::TriShape* const&, unsigned int&) const;
 
 // @f4 0x1428497a0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB {
-
-
-HashEntry* BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(HashTable* table, HashEntry* apTable)
-{
-    HashEntry* presult = nullptr;
-    if (table->freeCount != 0)
-    {
-        const uint32_t mask = table->capacity - 1;
-        size_t cursor = table->freeCursor;
-        do
-        {
-            const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
-            cursor = index;
-            table->freeCursor = static_cast<uint32_t>(cursor);
-            HashEntry* pentry = &apTable[index];
-            presult = pentry->next == nullptr ? pentry : presult;
-        }
-        while (presult == nullptr);
-        --table->freeCount;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableEntry* BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableEntry*);
 
 // @f4 0x142849800  bscore/BSTScatterTable.h:236
-// BSTScatterTableEntry<BSGraphics::TriShape*, uint>: one slot of the hash table.
-struct BSGraphics_TriShapeUintEntry {
-    void* Key;
-    uint32_t Value;
-    BSGraphics_TriShapeUintEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys BSGraphics::TriShape* and values uint: the counts of a hash table.
-struct BSGraphics_TriShapeUintEntryKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSGraphics_TriShapeUintEntry* GetNewEntry(BSGraphics_TriShapeUintEntry* apTable);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSGraphics_TriShapeUintEntry* BSGraphics_TriShapeUintEntryKernel::GetNewEntry(BSGraphics_TriShapeUintEntry* apTable)
-{
-    BSGraphics_TriShapeUintEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
+namespace BSGraphics { class TriShape; }
+template BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableEntry* BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableEntry*);
 
 // @f4 0x1428498a0  bsshader/BSPackedCombinedGeomDataExtra.h:197
 namespace ns_BSPackedCombinedSharedGeomDataExtra_GetRTTI {
@@ -3543,36 +3173,12 @@ const NiRTTI* BSPackedCombinedSharedGeomDataExtra_GetRTTI(const BSPackedCombined
 }   // namespace ns_BSPackedCombinedSharedGeomDataExtra_GetRTTI
 
 // @f4 0x1428498b0  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_BSStaticTriShapeDB_CpuBuffer_Hash {
-struct BSStaticTriShapeDB_CpuBuffer; // src: PDB 1.10.155
-
-// src: PDB 1.10.155
-struct BSTScatterTableDefaultHashPolicy // empty policy type
-{
-	unsigned int Hash(BSStaticTriShapeDB_CpuBuffer* const* aKey) const;
-};
-
-unsigned int __fastcall BSCRC32_GenerateCRC_uint64(unsigned int* crcOut, unsigned __int64 data, unsigned int flag); // BSCRC32::GenerateCRC
-
-unsigned int BSTScatterTableDefaultHashPolicy::Hash(BSStaticTriShapeDB_CpuBuffer* const* aKey) const
-{
-	unsigned int aiCRC;
-	BSCRC32_GenerateCRC_uint64(&aiCRC, (unsigned __int64)*aKey, 0);
-	return aiCRC;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BSStaticTriShapeDB_CpuBuffer_Hash
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template unsigned int BSTScatterTableDefaultHashPolicy<BSStaticTriShapeDB::CpuBuffer*>::Hash(BSStaticTriShapeDB::CpuBuffer* const&) const;
 
 // @f4 0x1428498d0  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_BSGraphics_TriShape_Hash {
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-uint32_t BSTScatterTableDefaultHashPolicy_BSGraphics_TriShape_Hash(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BSGraphics_TriShape_Hash
+namespace BSGraphics { class TriShape; }
+template unsigned int BSTScatterTableDefaultHashPolicy<BSGraphics::TriShape*>::Hash(BSGraphics::TriShape* const&) const;
 
 // @f4 0x142849970  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_BSPackedCombinedGeomDataExtra {
@@ -3587,205 +3193,16 @@ bool ReserveAlignedArrayFor60ByteEntries(uint8_t* fields, uint32_t aiReserveSize
 }   // namespace ns_BSTArray_InitialReserve_BSPackedCombinedGeomDataExtra
 
 // @f4 0x142849a10  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BSStaticTriShapeDB {
-
-struct BSTScatterTableEntry
-{
-	void* Key;
-	void* value;
-	BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-	uint32_t uiLastFree;
-	BSTScatterTableEntry* pTerminator;
-	void* unk18;
-	BSTScatterTableEntry* pTable;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
-
-// Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BSStaticTriShapeDB(BSTScatterTableBase* table)
-{
-	uint32_t oldCapacity = table->uiSize;
-	BSTScatterTableEntry* poldTable = table->pTable;
-	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry), 0, false));
-	table->uiSize = uinewsize;
-	table->uiFree = uinewsize;
-	table->pTable = entries;
-	table->uiLastFree = uinewsize;
-	if (entries)
-	{
-		BSTScatterTableEntry* slot = entries;
-		for (uint32_t n = uinewsize; n != 0; --n)
-		{
-			slot->pNext = NULL;
-			++slot;
-		}
-	}
-	if (!poldTable)
-		return;
-	BSTScatterTableEntry* pentry = poldTable;
-	uint32_t uioldsize = oldCapacity;
-	while (uioldsize)
-	{
-		--uioldsize;
-		if (pentry->pNext)
-		{
-			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-			BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
-		}
-		++pentry;
-	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BSStaticTriShapeDB
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template void BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableBase::Rehash();
 
 // @f4 0x142849b20  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_TriShape {
-
-struct BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int
-{
-	void* Key;
-	void* value;
-	BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pNext;
-};
-
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-	uint32_t uiLastFree;
-	BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pTerminator;
-	void* unk18;
-	BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pTable;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* entries, uint32_t hash, BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* entry);
-
-// Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_TriShape(BSTScatterTableBase* table)
-{
-	uint32_t oldCapacity = table->uiSize;
-	BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* poldTable = table->pTable;
-	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* entries = static_cast<BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int), 0, false));
-	table->uiSize = uinewsize;
-	table->uiFree = uinewsize;
-	table->pTable = entries;
-	table->uiLastFree = uinewsize;
-	if (entries)
-	{
-		BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* slot = entries;
-		for (uint32_t n = uinewsize; n != 0; --n)
-		{
-			slot->pNext = NULL;
-			++slot;
-		}
-	}
-	if (!poldTable)
-		return;
-	BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pentry = poldTable;
-	uint32_t uioldsize = oldCapacity;
-	while (uioldsize)
-	{
-		--uioldsize;
-		if (pentry->pNext)
-		{
-			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-			BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
-		}
-		++pentry;
-	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_TriShape
+namespace BSGraphics { class TriShape; }
+template void BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableBase::Rehash();
 
 // @f4 0x142849c40  bscore/BSTScatterTable.h:1030
-namespace ns_BSTScatterTableBase_ReserveImpl_BSStaticTriShapeDB {
-struct Slot {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t link;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    uint64_t pTerminator;
-    uint64_t field_18;
-    Slot* pTable;
-};
-
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
-// Allocates the slot array of an empty table, sized to a power of two of at least the requested count.
-void BSTScatterTableBase_ReserveImpl_BSStaticTriShapeDB(BSTScatterTableBase* table, uint32_t auiSize)
-{
-    if (auiSize == 0)
-        return;
-    if (table->pTable != 0 || table->uiSize != 0)
-        return;
-    uint32_t size = 1;
-    uint32_t steps = 31;
-    while (size < auiSize) {
-        if (steps-- == 0)
-            break;
-        size += size;
-    }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Slot* slots = static_cast<Slot*>(MemoryManager_Instance_cbuffer.Allocate(size * sizeof(Slot), 0, false));
-    table->pTable = slots;
-    if (!slots)
-        return;
-    table->uiSize = size;
-    table->uiFree = size;
-    table->uiLastFree = size;
-    for (; size != 0; --size) {
-        slots->link = 0;
-        ++slots;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_ReserveImpl_BSStaticTriShapeDB
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template void BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableBase::ReserveImpl(unsigned int);
 
 // @f4 0x142849d70  bscore/BSTArray.inl:451
 namespace ns_BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_SetAllocSize {
@@ -3809,136 +3226,23 @@ uint64_t BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_SetAllocSize
 }   // namespace ns_BSTArray_NiBound_BSTAlignedHeapArrayAllocator_16_Allocator_SetAllocSize
 
 // @f4 0x142849e10  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHeapAllocator {
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSStaticTriShapeDB(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_BSTScatterTableHeapAllocator
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template bool BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableKernel::SetAt(BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableEntry*);
 
 // @f4 0x142849f60  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocator {
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_TriShape(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_TriShape(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSGraphics_TriShape_BSTScatterTableHeapAllocator
+namespace BSGraphics { class TriShape; }
+template bool BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableKernel::SetAt(BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableEntry*);
 
 // @f4 0x14284a0b0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_BSStaticTriShapeDB(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BSStaticTriShapeDB_CpuBuffer_uint_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSStaticTriShapeDB_CpuBuffer_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_BSStaticTriShapeDB(map);
-}
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template bool BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableBase::SetAtImpl(BSStaticTriShapeDB::CpuBuffer* const&, const unsigned int&);
 
 // @f4 0x14284a140  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSGraphics_TriShape_uint_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_TriShape(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BSGraphics_TriShape_uint_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSGraphics_TriShape_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_TriShape(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSGraphics_TriShape_uint_BSTScatterTableHeapAllocator
+namespace BSGraphics { class TriShape; }
+template bool BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableBase::SetAtImpl(BSGraphics::TriShape* const&, const unsigned int&);
 
 // @f4 0x14284a2e0  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_BSStaticTriShapeDB {
@@ -4025,7 +3329,7 @@ void init_BSPackedCombinedSharedGeomDataExtra_ms_RTTI()
 
 // @f4 0x142c09560
 namespace ns_atexit_BSPackedCombinedGeomDataExtra_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPackedCombinedGeomDataExtra::TagS'
 
 extern char BSPackedCombinedGeomDataExtra_TagS;
 void BSFixedString_dtor(void *object);

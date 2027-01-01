@@ -362,14 +362,6 @@ struct FixedString {
     uint64_t field_8;
 };
 
-struct TESForm {
-    uint64_t field_0;
-    uint64_t SourceFiles;
-    uint64_t field_10;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
-
 extern ScriptVirtualMachine* BSTSingletonSDMBase_pinstanceS_GameVM;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
 
@@ -423,14 +415,6 @@ struct ErrorMessage {
 struct FixedString {
     const char* data;
     uint64_t field_8;
-};
-
-struct TESForm {
-    uint64_t field_0;
-    uint64_t SourceFiles;
-    uint64_t field_10;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
 };
 
 extern ScriptVirtualMachine* BSTSingletonSDMBase_pinstanceS_GameVM;
@@ -705,13 +689,13 @@ struct Object;
 struct Operations
 {
     void* preceding[27];
-    void (*invoke)(Object*);
+    void (*GetKnown)(Object*);
 };
 struct Object { Operations* operations; };
 
 void GameScript_BindTESFormToScript_mem_Form_PlayerKnows_Form_PlayerKnows(void*, void*, Object* apSelf)
 {
-    apSelf->operations->invoke(apSelf);
+    apSelf->operations->GetKnown(apSelf);
 }
 }   // namespace ns_GameScript_BindTESFormToScript_mem_Form_PlayerKnows_Form_PlayerKnows
 
@@ -2575,7 +2559,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFormBindings()
 
 // @f4 0x142bfa040
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
@@ -2585,7 +2569,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESFormBindings() { BSFixedSt
 
 // @f4 0x142bfa050
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
@@ -2595,7 +2579,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFormBindings() { BSFixedSt
 
 // @f4 0x142bfa060
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
@@ -2605,7 +2589,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESFormBindings() { BSFixedStrin
 
 // @f4 0x142bfa070
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);
@@ -2614,7 +2598,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESFormBindings() { BSFixedStri
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESFormBindings
 
 // @f4 0x142bfa080
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESFormBindings;
 void BSFixedString_dtor(void *object);

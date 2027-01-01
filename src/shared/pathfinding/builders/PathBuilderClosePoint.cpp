@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/builders/PathBuilderClosePoint in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <stdint.h>
@@ -7,6 +8,7 @@
 #include <type_traits>
 #include "shared/PolymorphicObject.h"
 #include "NiPoint3.h"
+#include "BSTArray.inl"
 
 // @f4 0x1407990d0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSPathingNode {
@@ -164,11 +166,6 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestClosePoi
 
 // @f4 0x140799330  bspathfinding/BSPathingSolution.h:417
 namespace ns_BSPathingSolution_AddPathingNode {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 struct BSPathingLocation {
     float Location_x;
@@ -212,20 +209,11 @@ uint32_t AddPositionedEntry(PositionedEntryOwner* owner, const BSPathingLocation
 
 // @f4 0x140799380  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_AddUninitialized {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_BSPathingNode_BSTArrayHeapAllocator_AddUninitialized();
+struct BSPathingNode {
+    uint64_t f[9];   // size 0x48
 };
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_BSPathingNode_BSTArrayHeapAllocator_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 72);
-}
 }   // namespace ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_AddUninitialized::BSPathingNode, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407993c0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosePoint {
@@ -345,10 +333,10 @@ extern char autoRegisterPathBuilderClosePointPath[];
 extern char atexit_autoRegisterPathBuilderClosePointPath[];
 }
 
-int init_autoRegisterPathBuilderClosePointPath() {
+void init_autoRegisterPathBuilderClosePointPath() {
     int typeId = PathingRequestClosePoint_GetClassType();
     AutoRegisterPathBuilderFactory_ctor_PathingRequestClosePoint(autoRegisterPathBuilderClosePointPath, typeId);
-    return atexit_atonexit(atexit_autoRegisterPathBuilderClosePointPath);
+    atexit_atonexit(atexit_autoRegisterPathBuilderClosePointPath);
 }
 }   // namespace ns_init_autoRegisterPathBuilderClosePointPath
 
@@ -386,7 +374,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderClosePoint()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderClosePoint
 
 // @f4 0x142bbe5f0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderClosePointPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderClosePointPath;

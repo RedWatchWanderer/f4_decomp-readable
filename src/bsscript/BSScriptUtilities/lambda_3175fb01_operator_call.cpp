@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -7,21 +8,12 @@
 #include <new>
 #include <stdlib.h>
 #include "types/ScrapHeap.h"
+#include "BSFixedString.h"
 
 
 namespace BSStringPool {
     class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString();
-    explicit BSFixedString(const char* text);
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-
-    BSStringPool::Entry* pData;
-};
 
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);

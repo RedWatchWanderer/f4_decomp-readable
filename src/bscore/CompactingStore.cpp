@@ -26,6 +26,8 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/HeapStats.h"
 
+namespace CompactingStore { class BatchDeallocateOperation; }
+
 // @f4 0x141b16bb0  bscore/CompactingStore.cpp:254
 namespace ns_CompactingStore_HandleType_Access {
 namespace CompactingStore
@@ -948,7 +950,7 @@ extern "C" __declspec(dllimport) uint32_t __stdcall GetCurrentThreadId();
 // Runs the locked update step of the object.  src: reasoned name
 extern "C" void CompactingStore_Store_RequestCompact(void* self, uint64_t value);
 
-// A one-word busy flag.  src: reasoned name
+// A one-word busy flag.  src: PDB 1.10.155 (name)
 struct BSNonReentrantSpinLock {
     volatile long uiLock;  // 0x00
 };
@@ -1582,6 +1584,7 @@ void CompactingStore::Store::RemoveFreeBlock(BlockHeader* apFreeBlock, unsigned 
 }   // namespace ns_CompactingStore_Store_RemoveFreeBlock
 
 // @f4 0x141b18410  bscore/CompactingStore.cpp:467
+// src: PDB 1.10.155 name CompactingStore::Store::InsertFreeBlock.
 struct FreeNode {
     void* uiSize;
     FreeNode* pLeft; // here a list link: prev
@@ -1598,7 +1601,7 @@ struct Store {
 };
 }
 
-void __fastcall LocalFn(CompactingStore::Store* self, FreeNode* node, unsigned long long size) {
+void __fastcall CompactingStore_Store_InsertFreeBlock(CompactingStore::Store* self, FreeNode* node, unsigned long long size) {
     unsigned long long idx = (size + 7) >> 3;
     unsigned int b = (unsigned int)idx - 1;
     FreeNode** plist = (b < 0x42) ? &self->pSmallFreeA[b] : &self->pCurrentFree;
@@ -1622,18 +1625,18 @@ void __fastcall LocalFn(CompactingStore::Store* self, FreeNode* node, unsigned l
 namespace ns_CompactingStore_Store_EndBatchDeallocate {
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned long index, void* value);
 
-void CompactingStore_Store_ProcessBatchDeallocate(void* store);
+void CompactingStore_Store_ProcessBatchDeallocate(void* store, CompactingStore::BatchDeallocateOperation&);
 
 struct Store {
     char unk000[0x298];
     unsigned long tlsIndex;  // 298
-    void EndBatchDeallocate();
+    void EndBatchDeallocate(CompactingStore::BatchDeallocateOperation& arBatch);
 };
 
-// src: Windows import (TlsSetValue); CompactingStore_Store_ProcessBatchDeallocate, then clears this thread slot. Name unknown.
-void Store::EndBatchDeallocate()
+// src: Windows import (TlsSetValue); CompactingStore_Store_ProcessBatchDeallocate, then clears this thread slot.
+void Store::EndBatchDeallocate(CompactingStore::BatchDeallocateOperation& arBatch)
 {
-    CompactingStore_Store_ProcessBatchDeallocate(this);
+    CompactingStore_Store_ProcessBatchDeallocate(this, arBatch);
     TlsSetValue(tlsIndex, 0);
 }
 }   // namespace ns_CompactingStore_Store_EndBatchDeallocate
@@ -2742,7 +2745,7 @@ struct BSTObjectArena {
 };
 
 // Clears queued pointer slots and frees all active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -3083,7 +3086,7 @@ struct BSTObjectArena {
 };
 
 // Clears queued uint64 items and optionally releases active and free-list pages.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool abFreeMemory) {
     while (Size != 0) {
         *pCurrHeadPos = 0;
@@ -3230,7 +3233,7 @@ int RegisterExitDestructor_std_Generic_error_category()
 
 // @f4 0x142bfd3b0
 namespace ns_atexit_CompactingStore_NoopMoveCallback_instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'CompactingStore::NoopMoveCallback::instance'
 
 extern char CompactingStore_MoveCallback_vftable;
 extern void* CompactingStore_NoopMoveCallback_instance;

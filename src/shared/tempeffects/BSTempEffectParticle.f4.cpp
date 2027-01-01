@@ -1,4 +1,5 @@
 // Functions of shared/tempeffects/BSTempEffectParticle in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiRefObject.h"
@@ -15,6 +16,7 @@
 #include "types/BGSImpactData.h"
 #include "types/BGSDecalEmitter.h"
 #include "types/NiNode.h"
+#include "BSFixedString.h"
 
 // @f4 0x140734410  shared/tempeffects/BSTempEffectParticle.cpp:375
 namespace ns_BSTempEffectParticle_dtor {
@@ -140,13 +142,6 @@ BSTempEffectParticle::~BSTempEffectParticle() {
 // @f4 0x140734b40  shared/tempeffects/BSTempEffectParticle.cpp:419
 namespace ns_BSTempEffectParticle_PlaySequence {
 // src: PC_PDB_2019 0x140734b40
-class BSFixedString
-{
-public:
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-    const char* pString;
-};
 
 class NiControllerSequence
 {

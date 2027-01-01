@@ -1,4 +1,6 @@
 // Functions of bsmenu/UI in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -22,8 +24,6 @@
 #include "shared/Part.h"
 #include "shared/ScatterTable.h"
 #include "shared/IMenu.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/SWFToCodeFunctionHandler.h"
 #include "shared/BSInputEventUser.h"
 #include "shared/Cursor.h"
@@ -40,6 +40,9 @@
 #include "enums/BSContainer.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "types/UI.h"
+#include "BSTArray.inl"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x1420419c0  bsmenu/UI.cpp:88
 namespace ns_UI_ctor {
@@ -238,8 +241,8 @@ UI::~UI()
 }   // namespace ns_UI_dtor
 
 // @f4 0x142042030  bsmenu/UI.cpp:146
-// src: REASONED compares the selected unsigned field with zero.
-bool IsDwordAt1E4Positive(const uint32_t* fields) {
+// src: PDB 1.10.155 name UI::QItemMenuOpen; description (ours): compares the selected unsigned field with zero.
+bool UI_QItemMenuOpen(const uint32_t* fields) {
     return fields[121] > 0;
 }
 
@@ -464,8 +467,8 @@ extern "C" uint8_t UI_GetMenuOpen_BSTArray(UI* self, void* arMenusNamesA)
 }   // namespace ns_UI_GetMenuOpen_BSTArray
 
 // @f4 0x1420422c0  bsmenu/UI.cpp:1311
-// src: REASONED compares the selected unsigned field with zero.
-bool IsDwordAt1ECPositive(const UI* fields) {
+// src: PDB 1.10.155 name UI::UseFreezeFrameMenuBackground; description (ours): compares the selected unsigned field with zero.
+bool UI_UseFreezeFrameMenuBackground(const UI* fields) {
     return fields->uiFreezeFrameMenuBG > 0;
 }
 
@@ -565,8 +568,8 @@ bool UI::UI_GetSavingAllowed()
 }   // namespace ns_UI_GetSavingAllowed
 
 // @f4 0x142042320  bsmenu/UI.cpp:1216
-// src: REASONED compares the selected unsigned field with zero.
-bool IsDwordAt1FCPositive(const UI* fields) {
+// src: PDB 1.10.155 name UI::QUseLargeCacheRenderMode; description (ours): compares the selected unsigned field with zero.
+bool UI_QUseLargeCacheRenderMode(const UI* fields) {
     return fields->uiLargeCacheRenderModeCount > 0;
 }
 
@@ -1343,10 +1346,6 @@ namespace BSCRC32 {
 }
 
 // The shared BSFixedString header declares only pData, so equality is a free operator here.
-inline bool operator==(const BSFixedString& arLhs, const BSFixedString& arRhs)
-{
-    return arLhs.pData == arRhs.pData;
-}
 
 // The shared BSReadWriteLock header declares no methods, so LockForRead/UnlockRead are called by FUN_ names above.
 
@@ -1716,6 +1715,22 @@ struct UI {
     bool RemoveFromMenuStack(Scaleform_Ptr_IMenu* item);
 };
 
+struct IMenu {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void OnRemovedFromMenuStack();
+};
+
 bool UI::RemoveFromMenuStack(Scaleform_Ptr_IMenu* item)
 {
     void* found;
@@ -1727,7 +1742,7 @@ bool UI::RemoveFromMenuStack(Scaleform_Ptr_IMenu* item)
         BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Remove(arr, ((uint8_t*)found - *arr) >> 3, 1);
         MenuStackRWLock.UnlockWrite();
         ItemBase* b = item->pObject;
-        ((void(*)(ItemBase*))b->vtbl[12])(b);
+        reinterpret_cast<IMenu*>(b)->OnRemovedFromMenuStack();
         UI_OnMenuStackChanged(this);
     }
     if (item->pObject)
@@ -1740,6 +1755,8 @@ bool UI::RemoveFromMenuStack(Scaleform_Ptr_IMenu* item)
 
 // @f4 0x142044af0  bsmenu/UI.cpp:1331
 namespace ns_UI_RemoveMenuEntry {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 class BSAutoReadLock {
 public:
@@ -2327,12 +2344,22 @@ struct Cls {
     void* arCustomRenderName;
 };
 
+struct IMenu {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual bool PassesRenderConditionText(int, void*);
+};
+
 extern "C" int UI_lambda_cac9fe86_operator_call(Cls* self, void* arMenu)
 {
-    void** vtable = *reinterpret_cast<void***>(arMenu);
     void* r8 = self->arCustomRenderName;
     typedef bool (*Fn38)(void*, int, void*);
-    bool ok = reinterpret_cast<Fn38>(vtable[7])(arMenu, 3, r8);
+    bool ok = reinterpret_cast<IMenu*>(arMenu)->PassesRenderConditionText(3, r8);
     if (ok) {
         *self->bFoundAtLeastOneMovieToRender = 1;
         void** vt2 = *reinterpret_cast<void***>(arMenu);
@@ -3044,7 +3071,7 @@ public:
     virtual void MenuSlot4();
     virtual void MenuSlot5();
     virtual void Render();
-    virtual bool ShouldRender(int stage, const BSFixedString& name);
+    virtual bool PassesRenderConditionText(int stage, const BSFixedString& name);
     void DisplayMenu(bool);
 };
 
@@ -3095,7 +3122,7 @@ void UI_EnumerateMenuStack_lambda_ea11dcdf(UI* ui)
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        if (item->ShouldRender(5, BSFixedString_QEmptyString_empty)) {
+        if (item->PassesRenderConditionText(5, BSFixedString_QEmptyString_empty)) {
             BSTSingletonSDMBase_pinstanceS_BSScaleformManager->renderer->BeginScene();
             item->DisplayMenu(false);
             BSTSingletonSDMBase_pinstanceS_BSScaleformManager->renderer->EndScene();
@@ -3302,10 +3329,6 @@ public:
     BSContainer::ForEachResult ForEach(F& functor);
 };
 
-inline bool operator==(const BSFixedString& arLhs, const BSFixedString& arRhs)
-{
-    return arLhs.pData == arRhs.pData;
-}
 
 // src: modding community (IMenu: the menu name at 0x50)
 class IMenu
@@ -3599,6 +3622,8 @@ void MenuTable::BSTScatterTableBase_ForEachImpl_UIMenuEntry<CloseAllMenusFunctor
 
 // @f4 0x142046780  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_UIMenuEntry_UI {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x142046780
 namespace Scaleform
 {
@@ -3874,22 +3899,7 @@ void BSTGlobalEvent_Notify_UIAdvanceMenusFunctionCompleteEvent(Item* arEvent)
 }   // namespace ns_BSTGlobalEvent_Notify_UIAdvanceMenusFunctionCompleteEvent
 
 // @f4 0x142046c10  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_UIMenuEntry_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_UIMenuEntry(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSFixedString_UIMenuEntry_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_UIMenuEntry(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_UIMenuEntry_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<BSFixedString, UIMenuEntry>::TableBase::SetAtImpl(const BSFixedString&, const UIMenuEntry&, BSTDefaultScatterTable<BSFixedString, UIMenuEntry>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x142046ca0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTEventSink_MenuModeChangeEvent_BSTArrayHeapAllocator_ctor {
@@ -4251,6 +4261,7 @@ extern "C" BSFixedString* BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEn
 
 // @f4 0x142047140  bscore/BSTScatterTable.h:70
 namespace ns_BSTScatterTableEntry_ctor_UIMenuEntry {
+struct BSTScatterTableDefaultKVStorage {};
 class BSFixedString
 {
 public:
@@ -5409,83 +5420,21 @@ uint32_t Scaleform_PtrIMenuArray::AddUninitialized()
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_AddUninitialized
 
 // @f4 0x142048370  bscore/BSTScatterTable.h:1665
-struct EntryAllocator;
 struct MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
-
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_UIMenuEntry(EntryAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, static_cast<size_t>(auiCount) * 40, 0, false);
-}
+template BSTScatterTableEntry<BSFixedString, UIMenuEntry, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x142048480  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_MenuModeChangeEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkMenuModeChangeEvent;  // BSTEventSink<MenuModeChangeEvent>
-
-// BSTArray<BSTEventSink<MenuModeChangeEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMenuModeChangeEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkMenuModeChangeEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_MenuModeChangeEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<MenuModeChangeEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1420484b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_MenuModeCounterChangedEvent {
-struct BSTEventSinkMenuModeCounterChangedEvent;  // BSTEventSink<MenuModeCounterChangedEvent>
-
-// BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMenuModeCounterChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkMenuModeCounterChangedEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_MenuModeCounterChangedEvent
+template void BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1420484e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTEventSink_MenuOpenCloseEvent_BSTArrayHeapAllocator_Clear {
-struct BSTEventSinkMenuOpenCloseEvent;  // BSTEventSink<MenuOpenCloseEvent>
-
-// BSTArray<BSTEventSink<MenuOpenCloseEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMenuOpenCloseEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkMenuOpenCloseEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTEventSink_MenuOpenCloseEvent_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTEventSink<MenuOpenCloseEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x142048510  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSScrapArrayAllocator_Clear {
@@ -5613,23 +5562,7 @@ extern "C" void BSTArray_Clear_UIMessage(BSTArray* self, uint8_t abFreeMemory)
 }   // namespace ns_BSTArray_Clear_UIMessage
 
 // @f4 0x142048720  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_UIMenuEntry {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_UIMenuEntry(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_UIMenuEntry
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, UIMenuEntry, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, UIMenuEntry, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x142048760  bscore/BSTScatterTable.h:211
 namespace ns_BSTScatterTableKernel_DestructEntry_UIMenuEntry {
@@ -5728,112 +5661,13 @@ void BSTArray_DestructItems_UIMessage(ElementArray* object, uint32_t aiStartInde
 }
 
 // @f4 0x142048920  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_UIMenuEntry {
-struct HashTable;
-
-void BSCRC32_GenerateCRC_uint64(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_UIMenuEntry_UI(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
-
-struct HashTable
-{
-    bool Lookup(void* const& key, void*& value)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(hash, key, 0);
-        return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_UIMenuEntry_UI(this, entries, hash, key, value);
-    }
-
-    uint8_t unknown000[0x20];
-    void* entries;
-};
-
-struct TableOwner
-{
-    uint8_t unknown000[0x8];
-    HashTable table;
-};
-
-// Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_UIMenuEntry(TableOwner* owner, void* const& aKey, void*& aValue)
-{
-    return owner->table.Lookup(aKey, aValue);
-}
-}   // namespace ns_BSTHashMapBase_GetAt_UIMenuEntry
+template bool BSTHashMap<BSFixedString, UIMenuEntry>::MapBase::GetAt(const BSFixedString&, UIMenuEntry&) const;
 
 // @f4 0x142048980  bscore/BSTScatterTable.h:301
-// A bucket of the chained hash table. Buckets are stored contiguously with a
-// 40-byte stride; the key lives at offset 0 and the chain link at offset 0x20.
-struct LookupNode
-{
-    uint64_t Key;        // +0x00
-    uint64_t Value_spMenu;      // +0x08
-    uint64_t Value_pfCreate;      // +0x10
-    uint64_t Value_pfStaticUpdate;      // +0x18
-    LookupNode* pNext;    // +0x20
-};
-
-// Header of the hash table: the bucket count and the end sentinel.
-struct LookupTable
-{
-    uint32_t unk00;          // +0x00
-    uint32_t uiSize;    // +0x04
-    uint32_t uiFree;          // +0x08
-    uint32_t uiLastFree;          // +0x0c
-    LookupNode* pTerminator;         // +0x10
-};
-
-// Looks up keyPtr in the table, returning the matching bucket or null.
-LookupNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_UIMenuEntry_UI_2(LookupTable* table, LookupNode* buckets, uint32_t hash, uint64_t* keyPtr)
-{
-    LookupNode* presult = nullptr;
-    if (buckets)
-    {
-        uint32_t index = (table->uiSize - 1) & hash;
-        LookupNode* pentry = &buckets[index];
-        if (pentry && pentry->pNext != presult)
-        {
-            uint64_t key = *keyPtr;
-            do
-            {
-                if (pentry->Key == key)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
+template const BSTDefaultScatterTable<BSFixedString, UIMenuEntry>::TableEntry* BSTDefaultScatterTable<BSFixedString, UIMenuEntry>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, UIMenuEntry>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x1420489e0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_UIMenuEntry {
-// BSTScatterTableBase_GetAtImpl_UIMenuEntry: hashes a pointer key and inserts (key, value) into this hash table.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
-
-struct Table
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_UIMenuEntry_UI(void* a_entries, uint32_t a_hash, void* const& a_key, void* a_value);
-	void BSTScatterTableBase_GetAtImpl_UIMenuEntry(void* const& a_key, void* a_value);
-};
-
-void Table::BSTScatterTableBase_GetAtImpl_UIMenuEntry(void* const& aKey, void* aValue)
-{
-	Table* t = this;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	t->BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_UIMenuEntry_UI(t->entries, hash, aKey, aValue);
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_UIMenuEntry
+template bool BSTDefaultScatterTable<BSFixedString, UIMenuEntry>::TableBase::GetAtImpl(const BSFixedString&, UIMenuEntry&) const;
 
 // @f4 0x142048a60  bsmenu/UI.h:248
 void* UI_GetMenuOpen_BSTArrayIterator(void* a, void* b, void* scratch);
@@ -5846,42 +5680,7 @@ void* UI_GetMenuOpen_IMenu(void* a, void* apMenu)
 }
 
 // @f4 0x142048a80  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_UIMenuEntry {
-class BSTScatterTableKernel
-{
-public:
-    struct Entry
-    {
-        unsigned char unknown000[0x20];
-        Entry* pNext;
-    };
-
-    Entry* BSTScatterTableKernel_GetNewEntry_UIMenuEntry(Entry* entries);
-
-    unsigned char unknown000[4];
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-};
-
-BSTScatterTableKernel::Entry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_UIMenuEntry(Entry* apTable)
-{
-    Entry* presult = 0;
-    if (uiFree != 0)
-    {
-        uint32_t mask = uiSize - 1;
-        do
-        {
-            uiLastFree = (uiLastFree - 1) & mask;
-            Entry* pentry = &apTable[uiLastFree];
-            if (pentry->pNext == 0)
-                presult = pentry;
-        } while (presult == 0);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_UIMenuEntry
+template BSTDefaultScatterTable<BSFixedString, UIMenuEntry>::TableEntry* BSTDefaultScatterTable<BSFixedString, UIMenuEntry>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSFixedString, UIMenuEntry>::TableEntry*);
 
 // @f4 0x142048b10  bscore/bsthashmap.h:394
 namespace ns_BSTHashMapBase_GetValue_UIMenuEntry {
@@ -6084,12 +5883,7 @@ void Scaleform_PtrIMenuArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcInde
 }   // namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x142048de0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_UIMenuEntry {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_UIMenuEntry()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_UIMenuEntry
+template void BSTDefaultScatterTable<BSFixedString, UIMenuEntry>::TableKernel::NoOpFunctor(const BSFixedString&, const UIMenuEntry&);
 
 // @f4 0x142048df0  bscore/bstevent.h:207
 namespace ns_BSTEventSource_BlurEvent_Notify {
@@ -6802,82 +6596,7 @@ void BSTEventSource_MenuOpenCloseEvent::BSTEventSource_MenuOpenCloseEvent_Notify
 }   // namespace ns_BSTEventSource_MenuOpenCloseEvent_Notify
 
 // @f4 0x142049dd0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_UIMenuEntry {
-// Hash table grow: doubles the slot count (8 when empty), makes a new slot
-// array, marks every slot empty, then re-inserts each used old slot and frees
-// the old array.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
-
-struct BSTScatterTableEntry_BSFixedString_UIMenuEntry
-{
-    unsigned __int64 Key;
-    void* Value[3];
-    BSTScatterTableEntry_BSFixedString_UIMenuEntry* pNext;
-};
-
-struct Table_BSTScatterTableBase_Rehash_UIMenuEntry
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeIndex;
-    void* pad10;
-    void* sentinel;
-    BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries;
-};
-
-void BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_UIMenuEntry* table, BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries, unsigned int hash, BSTScatterTableEntry_BSFixedString_UIMenuEntry* source);
-
-void BSTScatterTableBase_Rehash_UIMenuEntry(Table_BSTScatterTableBase_Rehash_UIMenuEntry* table)
-{
-    unsigned int uioldsize = table->capacity;
-    BSTScatterTableEntry_BSFixedString_UIMenuEntry* poldTable = table->entries;
-    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries = (BSTScatterTableEntry_BSFixedString_UIMenuEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_BSFixedString_UIMenuEntry), 0, false);
-    table->capacity = uinewsize;
-    table->freeCount = uinewsize;
-    table->entries = entries;
-    table->freeIndex = uinewsize;
-
-    if (entries)
-    {
-        for (unsigned int n = uinewsize; n; --n)
-        {
-            entries->pNext = 0;
-            ++entries;
-        }
-    }
-
-    if (poldTable)
-    {
-        BSTScatterTableEntry_BSFixedString_UIMenuEntry* pentry = poldTable;
-        while (uioldsize)
-        {
-            --uioldsize;
-            if (pentry->pNext)
-            {
-                unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-                BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_UIMenuEntry
+template void BSTDefaultScatterTable<BSFixedString, UIMenuEntry>::TableBase::Rehash();
 
 // @f4 0x142049ee0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Remove {
@@ -7154,76 +6873,13 @@ void BSTArray_BSFixedString_BSTArrayHeapAllocator_RemoveFast(BSTArray_BSFixedStr
 }   // namespace ns_BSTArray_BSFixedString_BSTArrayHeapAllocator_RemoveFast
 
 // @f4 0x14204a270  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_BSTScatterTableHeapAllocator {
-struct BSTScatterTableEntry_BSFixedString_UIMenuEntry
-{
-    uint64_t Key;
-    uint64_t Value_spMenu;
-    uint64_t Value_pfCreate;
-    uint64_t Value_pfStaticUpdate;
-    BSTScatterTableEntry_BSFixedString_UIMenuEntry* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_BSFixedString_UIMenuEntry* pTerminator;
-};
-
-extern BSTScatterTableEntry_BSFixedString_UIMenuEntry* BSTScatterTableKernel_GetNewEntry_UIMenuEntry(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts an entry into a chained scatter table, moving the resident entry when it is not in its home bucket.
-bool BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_UIMenuEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry_BSFixedString_UIMenuEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_BSFixedString_UIMenuEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->pNext = table->pTerminator;
-            --table->uiFree;
-        } else {
-            BSTScatterTableEntry_BSFixedString_UIMenuEntry* pentry = BSTScatterTableKernel_GetNewEntry_UIMenuEntry(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-            BSTScatterTableEntry_BSFixedString_UIMenuEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->pNext = phead->pNext;
-                phead->pNext = pentry;
-            } else {
-                while (pcoll->pNext != phead)
-                    pcoll = pcoll->pNext;
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->pNext = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->pNext = table->pTerminator;
-            }
-        }
-        inserted = true;
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BSFixedString, UIMenuEntry>::TableKernel::SetAt(BSTDefaultScatterTable<BSFixedString, UIMenuEntry>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSFixedString, UIMenuEntry>::TableEntry*);
 
 // @f4 0x14204a3c0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 bool BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
 void BSTScatterTableBase_Rehash_UIMenuEntry(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BSFixedString_UIMenuEntry_BSTScatterTableHeapAllocator(HashMap* map, void** key, void** value)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_UIMenuEntry_NoOpPreviousValueFunctor(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_UIMenuEntry(map);
-}
+template bool BSTDefaultScatterTable<BSFixedString, UIMenuEntry>::TableBase::SetAtImpl(const BSFixedString&, const UIMenuEntry&);
 
 // @f4 0x14204a470  bscore/BSTScatterTable.h:1617
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_UIMenuEntry_SetValue {
@@ -7298,7 +6954,7 @@ extern "C" void BSTScatterTableEntry_SetValue_UIMenuEntry(BSTScatterTableEntry_B
 // @f4 0x142b14e90  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

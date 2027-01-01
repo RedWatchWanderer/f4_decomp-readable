@@ -2039,10 +2039,11 @@ extern "C" void std_Wrap_alloc_destroy_OurReader(void* unused, StructuredError* 
 }   // namespace ns_std_Wrap_alloc_destroy_OurReader_StructuredError
 
 // @f4 0x141486df0  VC/xmemory0:621
+// src: PDB 1.10.155 name std::allocator::destroy.
 extern void FreeDefaultAlignedAllocation(void*);
 
 // src: REASONED frees heap-backed string storage and restores the inline empty-string state.
-void ClearInlineStringAt10(void*, uintptr_t* fields) {
+void std_allocator_StructuredError_destroy_StructuredError(void*, uintptr_t* fields) {
     if (fields[5] >= 16) {
         FreeDefaultAlignedAllocation(reinterpret_cast<void*>(fields[2]));
     }
@@ -2289,10 +2290,11 @@ void ClearInlineStringAt18(void*, uintptr_t* _Ptr) {
 }   // namespace ns_std_Wrap_alloc_destroy_OurReader_ErrorInfo
 
 // @f4 0x1414870f0  VC/xmemory0:621
+// src: PDB 1.10.155 name std::allocator::destroy.
 extern void FreeDefaultAlignedAllocation(void*);
 
 // src: REASONED frees heap-backed string storage and restores the inline empty-string state.
-void ClearInlineStringAt18(void*, uintptr_t* fields) {
+void std_allocator_ErrorInfo_destroy_ErrorInfo(void*, uintptr_t* fields) {
     if (fields[6] >= 16) {
         FreeDefaultAlignedAllocation(reinterpret_cast<void*>(fields[3]));
     }
@@ -4404,7 +4406,7 @@ Json::Value::CZString* Json::Value::CZString::Json_Value_CZString_ctor(const Jso
 }   // namespace ns_Json_Value_CZString_ctor
 
 // @f4 0x141488a50  jsoncpp/src/lib_json/jsoncpp.cpp:2590
-// Same code as 0x14007f520 (matched). Original name unknown.
+// Same code as 0x14007f520 (matched). Original: Json::Value::CommentInfo::CommentInfo
 
 void* Json_Value_CommentInfo_ctor(void** self) { *self = NULL; return self; }
 
@@ -8110,7 +8112,7 @@ void std_basic_ostringstream_vector_deleting_dtor(void* p)
 
 // @f4 0x14148c6e0
 namespace ns_Json_Value_CommentInfo_vector_deleting_dtor {
-// src: reasoned name from the owned buffer released during destruction
+// Original: Json::Value::CommentInfo::vector deleting destructor. src: reasoned name from the owned buffer released during destruction
 struct Json_Value_CommentInfo {
     void* comment_;
 };

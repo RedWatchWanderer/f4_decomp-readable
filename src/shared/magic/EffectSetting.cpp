@@ -1,4 +1,5 @@
 // Functions of shared/magic/EffectSetting in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <wchar.h>
@@ -31,6 +32,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "layout/EffectSetting.h"
 #include "layout/EffectSetting_EffectSettingData.h"
+#include "BSTArray.inl"
 
 // @f4 0x14006e5e0  shared/magic/EffectSetting.cpp:198
 namespace ns_EffectSetting_ctor {
@@ -1853,9 +1855,10 @@ uint32_t EffectSetting_IsAssociatedItemQueued(EffectSetting* setting)
 }   // namespace ns_EffectSetting_IsAssociatedItemQueued
 
 // @f4 0x1400700f0  shared/magic/EffectSetting.cpp:658
+// src: PDB 1.10.155 name EffectSetting::IncAssociatedItemLoadedCount.
 struct S1A4 { char pad[0x1a4]; int iAssociatedItemLoadedCount; };
 
-int FUN_1400700F0(S1A4* self)
+int EffectSetting_IncAssociatedItemLoadedCount(S1A4* self)
 {
     int v = self->iAssociatedItemLoadedCount;
     if (v < 0) { v--; self->iAssociatedItemLoadedCount = v; return v; }
@@ -1921,9 +1924,10 @@ uint32_t EffectSetting_IsEffectQueued(EffectSetting* setting)
 }   // namespace ns_EffectSetting_IsEffectQueued
 
 // @f4 0x1400701d0  shared/magic/EffectSetting.cpp:721
+// src: PDB 1.10.155 name EffectSetting::IncEffectLoadedCount.
 struct S1A0 { char pad[0x1a0]; int iEffectLoadedCount; };
 
-int FUN_1400701D0(S1A0* self)
+int EffectSetting_IncEffectLoadedCount(S1A0* self)
 {
     int v = self->iEffectLoadedCount;
     if (v < 0) { v--; self->iEffectLoadedCount = v; return v; }
@@ -2001,8 +2005,8 @@ void EffectSetting_SoundPair_LoadFrom(Dest* dst, Reader* r)
 }
 
 // @f4 0x140070310  shared/magic/EffectSetting.cpp:56
-// src: reasoned name; clears an eight-byte value and returns its storage.
-void* ClearValueStorage(void* storage)
+// src: PDB 1.10.155 name EffectSettingDataSaveStruct::EffectSettingDataSaveStruct; description (ours): clears an eight-byte value and returns its storage.
+void* EffectSettingDataSaveStruct_ctor(void* storage)
 {
     return memset(storage, 0, sizeof(uint64_t));
 }
@@ -2494,14 +2498,14 @@ bool TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(TESFile* file
 }   // namespace ns_TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair
 
 // @f4 0x140070dc0  shared/formcomponents/TESForm.h:1236
+// src: PDB 1.10.155 name TESForm::InitItemT.
 extern "C" {
 void* TESForm_GetFile(void* context, int32_t index);
 void TESForm_AddCompileIndex(uint32_t* id, void* mapping);
 void* TESForm_GetFormByNumericID(uint32_t id);
 }
 
-// src: reasoned name
-bool ResolveStoredFormID(void* context, uint64_t* apData, uint32_t* auiID)
+bool TESForm_InitItemT_TESForm(void* context, uint64_t* apData, uint32_t* auiID)
 {
     *auiID = static_cast<uint32_t>(*apData);
     if (*auiID && context) {
@@ -3279,28 +3283,11 @@ bool TESForm_Activate()
 
 // @f4 0x140071850  bscore/BSTArray.inl:584
 namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add {
-// One element of the array: two words.  src: reasoned name
-struct SoundPair
-{
-    void* first;
-    void* pSound;
+struct SoundPair {
+    uint64_t f[2];   // size 0x10
 };
-
-// BSTArray<PairEntry, BSTArrayHeapAllocator>
-struct PairEntryArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-// Appends a copy of the element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add(PairEntryArray* array, const SoundPair& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, array->capacity, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-        ::new (static_cast<SoundPair*>(array->data) + iindex) SoundPair(aValue);
-    return iindex;
-}
 }   // namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add::SoundPair, BSTArrayHeapAllocator>::Add(const ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add::SoundPair&);
 
 // @f4 0x1400718c0  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_EffectSetting_AddHead {
@@ -3352,42 +3339,19 @@ void BSSimpleList_EffectSetting_AddHead(EffectNode* head, const EffectNode& item
 
 // @f4 0x140071960  bscore/BSTArray.inl:731
 namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_AddUninitialized {
-struct EffectSetting_SoundPair;  // EffectSetting::SoundPair
-
-// BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>
-struct EffectSetting_SoundPairArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct SoundPair {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t EffectSetting_SoundPairArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(EffectSetting::SoundPair) */);
-}
 }   // namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_AddUninitialized::SoundPair, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1400719a0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Clear {
-struct EffectSetting_SoundPair;  // EffectSetting::SoundPair
-
-// BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>
-struct EffectSetting_SoundPairArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+struct SoundPair {
+    uint64_t f[2];   // size 0x10
 };
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void EffectSetting_SoundPairArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
 }   // namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Clear
+template void BSTArray<ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Clear::SoundPair, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1400719d0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_EffectSetting_21_Create {
@@ -3503,11 +3467,10 @@ struct BGSProjectile
     uint32_t Data_iFlags; // +0xC0
 };
 
-class EffectSetting;
 
-uint32_t BGSProjectile_GetMotionType(const EffectSetting* setting)
+uint32_t BGSProjectile_GetMotionType(const BGSProjectile* projectile)
 {
-    return ((BGSProjectile*)setting)->Data_iFlags & 0x7f0000;
+    return projectile->Data_iFlags & 0x7f0000;
 }
 }   // namespace ns_BGSProjectile_GetMotionType
 
@@ -3604,27 +3567,30 @@ extern "C" BGSSoundTagComponent* TESForm_GetSoundTagComponent(EffectSetting*)
 }   // namespace ns_TESForm_GetSoundTagComponent
 
 // @f4 0x140071b40  shared/magic/EffectSetting.h:318
+// src: PDB 1.10.155 name EffectSetting::GetTaperCurve.
 struct SB40 { char pad[0x70]; uint32_t data_iFlags; char pad2[0xc4 - 0x74]; float data_fTaperCurve; };
 
-float FUN_140071B40(SB40* self)
+float EffectSetting_GetTaperCurve(SB40* self)
 {
     if (!(self->data_iFlags & 0x600)) return self->data_fTaperCurve;
     return 0.0f;
 }
 
 // @f4 0x140071b60  shared/magic/EffectSetting.h:300
+// src: PDB 1.10.155 name EffectSetting::GetTaperDuration.
 struct SB60 { char pad[0x70]; uint32_t data_iFlags; char pad2[0xc8 - 0x74]; float data_fTaperDuration; };
 
-float FUN_140071B60(SB60* self)
+float EffectSetting_GetTaperDuration(SB60* self)
 {
     if (!(self->data_iFlags & 0x600)) return self->data_fTaperDuration;
     return 0.0f;
 }
 
 // @f4 0x140071b80  shared/magic/EffectSetting.h:309
+// src: PDB 1.10.155 name EffectSetting::GetTaperWeight.
 struct SB80 { char pad[0x70]; uint32_t data_iFlags; char pad2[0xa0 - 0x74]; float data_fTaperWeight; };
 
-float FUN_140071B80(SB80* self)
+float EffectSetting_GetTaperWeight(SB80* self)
 {
     if (!(self->data_iFlags & 0x600)) return self->data_fTaperWeight;
     return 0.0f;
@@ -3671,11 +3637,10 @@ struct BGSDualCastData
     uint32_t Data_uiFlags; // +0x90
 };
 
-class EffectSetting;
 
-bool BGSDualCastData_IsFlagSet(const EffectSetting* setting, uint32_t aeFlag)
+bool BGSDualCastData_IsFlagSet(const BGSDualCastData* dualCastData, uint32_t aeFlag)
 {
-    return (((BGSDualCastData*)setting)->Data_uiFlags & aeFlag) != 0;
+    return (dualCastData->Data_uiFlags & aeFlag) != 0;
 }
 }   // namespace ns_BGSDualCastData_IsFlagSet
 
@@ -3687,11 +3652,10 @@ struct BGSExplosion
     uint32_t Data_uiFlags; // +0x134
 };
 
-class EffectSetting;
 
-bool BGSExplosion_IsFlagSet(const EffectSetting* setting, uint32_t aeFlag)
+bool BGSExplosion_IsFlagSet(const BGSExplosion* explosion, uint32_t aeFlag)
 {
-    return (((BGSExplosion*)setting)->Data_uiFlags & aeFlag) != 0;
+    return (explosion->Data_uiFlags & aeFlag) != 0;
 }
 }   // namespace ns_BGSExplosion_IsFlagSet
 
@@ -3733,9 +3697,10 @@ bool EffectSetting_IsSecondaryActorValueUsed(const layout::EffectSetting* object
 }
 
 // @f4 0x140071c40  bscore/BSSimpleList.inl:218
+// src: PDB 1.10.155 name BSSimpleList::ItemsInList.
 struct Node { uint64_t m_item; Node* m_pkNext; };
 
-int FUN_140071C40(Node* p)
+int BSSimpleList_EffectSetting_ptr_ItemsInList(Node* p)
 {
     unsigned int uiItems = 0;
     while (p) {
@@ -3759,40 +3724,19 @@ void TESForm_LoadPreviewTransform()
 
 // @f4 0x140071c80  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_MoveItems {
-struct EffectSetting_SoundPair;  // EffectSetting::SoundPair
-
-// BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>
-struct EffectSetting_SoundPairArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+struct SoundPair {
+    uint64_t f[2];   // size 0x10
 };
-
-// Moves count items from srcIndex to destIndex inside the block.
-void EffectSetting_SoundPairArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(EffectSetting::SoundPair) */);
-}
 }   // namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_MoveItems::SoundPair, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140071e80  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove {
-void BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (aiHowMany == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
-                                  array->elements.size - aiIndex - aiHowMany, 16);
-        array->elements.size -= aiHowMany;
-    }
-}
+struct SoundPair {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove
+template void BSTArray<ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Remove::SoundPair, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140071ee0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_EffectSetting_RemoveAll {
@@ -3878,7 +3822,7 @@ void init_sEffectSettingFactory()
 
 // @f4 0x142b53080
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting()
 {
@@ -3886,7 +3830,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetti
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EffectSetting
 
 // @f4 0x142b53090
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EffectSetting()
 {

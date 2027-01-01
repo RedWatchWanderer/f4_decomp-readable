@@ -6,6 +6,7 @@
 #include "BSTSingletonImplicit.h"
 #include "Actor.h"
 #include "types/TBO_InstanceData.h"
+#include "TESForm.h"
 
 // @f4 0x1406650e0  shared/formulas/GamePlayFormulas.cpp:1626
 extern "C" void* ExtraHealth_HealthPrefixData;
@@ -98,15 +99,6 @@ class PlayerCharacter;
 
 
 class TESFileArray;
-class TESForm : public BaseFormComponent {
-public:
-
-    TESFileArray* SourceFiles;
-    unsigned int iFormFlags;
-    unsigned int iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
 
 class BGSComponent : public TESForm {
 public:

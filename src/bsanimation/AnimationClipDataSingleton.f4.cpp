@@ -1,4 +1,6 @@
 // Functions of bsanimation/AnimationClipDataSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -26,6 +28,7 @@
 #include "shared/ScatterTableEntry.h"
 #include "types/SubgraphClipData.h"
 #include "types/BoundAnimationData.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x14160e050  bsanimation/AnimationClipDataSingleton.cpp:187
 namespace ns_AnimationClipDataSingleton_ctor {
@@ -1355,15 +1358,6 @@ __forceinline MemoryManager *MemoryManager::GetSingleton() {
   return (MemoryManager *)MemoryManager_Instance_cbuffer;
 }
 
-class BSFixedString {
-public:
-  BSFixedString();
-  BSFixedString(const BSFixedString &aRhs);
-  ~BSFixedString();
-  BSFixedString &operator=(const BSFixedString &aRhs);
-  const char *pData;
-};
-
 template <class T1, class T2> struct BSTTuple {
   T1 first;
   T2 second;
@@ -1494,13 +1488,6 @@ namespace ns_BoundAnimationData_Create {
 namespace BSStringPool {
     class Entry;
 }
-
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arOther);
-    BSStringPool::Entry* pData;
-};
-
 
 template <class T, class U>
 struct BSTTuple {
@@ -1712,15 +1699,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& arOther);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;    // 0x00
-};
 
 // src: PC_PDB_2019 (BSTScatterTable: the kernel's counts, sentinel and entry block)
 class BSTScatterTableKernelData
@@ -1819,14 +1797,6 @@ namespace BSStringPool {
 	class Entry;
 }
 
-// The engine's interned string handle (the kit header does not declare its destructor yet).  src: PC_PDB_2019 (layout)
-class BSFixedString
-{
-public:
-	~BSFixedString();
-
-	BSStringPool::Entry* pData;
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1897,33 +1867,5 @@ void AnimBoundDataTemp_dtor_ref(AnimBoundDataTemp* p) { p->~AnimBoundDataTemp();
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1416182e0  bscore/BSTScatterTable.h:209
-namespace ns_BSTScatterTableKernel_ConstructEntry_LoadedGraphData {
-// Placement-constructs a named entry: a BSFixedString name, a copied 8-byte value and an owner pointer.
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& a_rhs);
-
-    const char* pData;
-};
-
-struct NamedEntry
-{
-    NamedEntry(void* a_owner, const BSFixedString& a_name, const uint64_t& a_value) :
-        name(a_name),
-        value(a_value),
-        owner(a_owner)
-    {
-    }
-
-    BSFixedString name;
-    uint64_t value;
-    void* owner;
-};
-
-void BSTScatterTableKernel_ConstructEntry_LoadedGraphData(void* apEntry, void* apNext, const BSFixedString& aKey, const uint64_t& aValue)
-{
-    new (apEntry) NamedEntry(apNext, aKey, aValue);
-}
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_LoadedGraphData
+struct LoadedGraphData;
+template void BSTDefaultScatterTable<BSFixedString, LoadedGraphData const*>::TableKernel::ConstructEntry(BSTDefaultScatterTable<BSFixedString, LoadedGraphData const*>::TableEntry*, BSTDefaultScatterTable<BSFixedString, LoadedGraphData const*>::TableEntry*, const BSFixedString&, const LoadedGraphData* const&);

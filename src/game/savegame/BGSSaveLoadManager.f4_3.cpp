@@ -1,4 +1,5 @@
 // Functions of game/savegame/BGSSaveLoadManager in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -217,16 +218,6 @@ public:
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* pString;
-};
-
-
 
 class NiTexture : public NiRefObject
 {

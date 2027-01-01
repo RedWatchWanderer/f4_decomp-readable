@@ -573,8 +573,8 @@ void Scaleform_Render_RBGenericImpl_RenderTarget_AddRef(RenderTarget* record)
 }   // namespace ns_Scaleform_Render_RBGenericImpl_RenderTarget_AddRef
 
 // @f4 0x14233d130  Scaleform/render/render_types2d.h:90
-// src: REASONED returns the low 32 bits of the product of the two components.
-uint32_t MultiplyTwoComponents(const layout::Render_Size_unsigned_long* components) {
+// src: PDB 1.10.155 name Scaleform::Render::Size::Area; description (ours): returns the low 32 bits of the product of the two components.
+uint32_t Scaleform_Render_Size_unsigned_long_Area(const layout::Render_Size_unsigned_long* components) {
     return components->Height * components->Width;
 }
 

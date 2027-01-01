@@ -1,4 +1,11 @@
 // Functions of shared/tesforms/gameplay/BGSSoundCategory in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -18,6 +25,8 @@
 #include "types/TESFullName.h"
 #include "enums/BSISoundCategoryUtils.h"
 #include "enums/OBJECT_TYPE.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 // @f4 0x1404bd050  shared/tesforms/gameplay/BGSSoundCategory.cpp:98
 namespace ns_BGSSoundCategory_dtor {
@@ -809,8 +818,9 @@ struct C { unsigned char pad[0x40]; unsigned short flags; };
 void SetCategoryMute(C* self, bool abMute, bool abExclusive) { unsigned short bit = abExclusive ? 2 : 1; C* q=self; q->flags = (unsigned short)(abMute ? (q->flags | bit) : (q->flags & ~bit)); }
 
 // @f4 0x1404bd860  shared/tesforms/gameplay/BGSSoundCategory.cpp:275
+// src: PDB 1.10.155 name BGSSoundCategory::GetMinFrequencyMult.
 // src: RTTI for BGSSoundCategory, reasoned maximum along the category chain.
-float GetMaximumSoundCategoryValue(const void *category) {
+float BGSSoundCategory_GetMinFrequencyMult(const void *category) {
   const uint8_t *object = static_cast<const uint8_t *>(category);
   const uint8_t *node = *reinterpret_cast<const uint8_t *const *>(object + 8);
   float value = *reinterpret_cast<const float *>(object + 0x2C);
@@ -1092,61 +1102,12 @@ bool IsInArray_BSTEventSink_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent
 }   // namespace ns_IsInArray_BSTEventSink_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent
 
 // @f4 0x1404bdae0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_BGSSoundCategoryUtils {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_BGSSoundCategoryUtils(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_BGSSoundCategoryUtils
+namespace BGSSoundCategoryUtils { struct MenuCategoryVolumeChangedEvent; }
+template BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1404bdb20  bscore/bstevent.h:126
-namespace ns_BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_ctor {
-// The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource::BSTEventSource() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_ctor
+namespace BGSSoundCategoryUtils { struct MenuCategoryVolumeChangedEvent; }
+template BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>::BSTEventSource();
 
 // @f4 0x1404bdb90  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSSoundCategory_134_ctor {
@@ -1174,84 +1135,12 @@ ConcreteFormFactory<BGSSoundCategory, 134>::ConcreteFormFactory(const char* name
 }   // namespace ns_ConcreteFormFactory_BGSSoundCategory_134_ctor
 
 // @f4 0x1404bdc20  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_BGSSoundCategoryUtils {
-struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent;  // BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BGSSoundCategoryUtils();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray::BSTArray_dtor_BGSSoundCategoryUtils()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_BGSSoundCategoryUtils
+namespace BGSSoundCategoryUtils { struct MenuCategoryVolumeChangedEvent; }
+template BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1404bdc80
-namespace ns_BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_dtor {
-struct BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSink;  // BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
-
-// BSTArrayHeapAllocator: the heap block of a BSTArray.
-struct BSTArrayHeapAllocator {
-    void* data;
-    uint32_t capacity;
-
-    void Deallocate();  // BSTArrayHeapAllocator::Deallocate  // src: modding community (Buffout 4 PDB)
-    void BSTArrayHeapAllocator_dtor();  // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArrayBase: the element count of a BSTArray.
-struct BSTArrayBase {
-    uint32_t size;
-
-    void BSTArrayBase_dtor();  // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*, BSTArrayHeapAllocator>
-struct BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    // ~BSTArray: frees the block, then runs the base destructors.
-    void Destroy()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor();
-        BSTArrayHeapAllocator_dtor();
-    }
-};
-
-
-// BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
-struct BSTEventSource {
-    BSSpinLock mLock;
-    BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSinkPtrArray pSinksA;
-    BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSinkPtrArray pPendingRegistersA;
-    BGSSoundCategoryUtils_MenuCategoryVolumeChangedEventSinkPtrArray pPendingUnregistersA;
-    bool cNotifying;
-
-    void BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the three sink lists in reverse order of declaration.
-void BSTEventSource::BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_dtor()
-{
-    pPendingUnregistersA.Destroy();
-    pPendingRegistersA.Destroy();
-    pSinksA.Destroy();
-}
-}   // namespace ns_BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_dtor
+namespace BGSSoundCategoryUtils { struct MenuCategoryVolumeChangedEvent; }
+template BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>::~BSTEventSource();
 
 // @f4 0x1404bdd20  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSSoundCategory_134_dtor {
@@ -1419,66 +1308,19 @@ void* BSISoundCategory_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 }   // namespace ns_BSISoundCategory_scalar_deleting_dtor
 
 // @f4 0x1404bdfc0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BGSSoundCategoryUtils {
-// Array object: the heap block (data and capacity) followed by the element count.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends one pointer to the array, growing its block as needed, and returns the index it was stored at.
-uint32_t BSTArray_Add_BGSSoundCategoryUtils(PointerArray* array, void* const& aValue) {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xffffffff) {
-        void** elements = static_cast<void**>(array->allocator.data);
-        void** slot = &elements[iindex];
-        if (slot) {
-            *slot = aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BGSSoundCategoryUtils
+template<class T0> class BSTEventSink;
+namespace BGSSoundCategoryUtils { struct MenuCategoryVolumeChangedEvent; }
+template unsigned int BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>* const&);
 
 // @f4 0x1404be020  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSSoundCategoryUtils {
-struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent;  // BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
-
-// BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSSoundCategoryUtils
+template<class T0> class BSTEventSink;
+namespace BGSSoundCategoryUtils { struct MenuCategoryVolumeChangedEvent; }
+template unsigned int BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1404be080  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BGSSoundCategoryUtils {
-struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent;  // BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
-
-// BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BGSSoundCategoryUtils
+template<class T0> class BSTEventSink;
+namespace BGSSoundCategoryUtils { struct MenuCategoryVolumeChangedEvent; }
+template void BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1404be0b0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSSoundCategory_134_Create {
@@ -1544,11 +1386,12 @@ void* ConcreteFormFactory_BGSSoundCategory_134_GetFormName(ConcreteFormFactory_B
 }   // namespace ns_ConcreteFormFactory_BGSSoundCategory_134_GetFormName
 
 // @f4 0x1404be130  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSSoundCategory factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSSoundCategoryFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSSoundCategory_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
@@ -1584,340 +1427,26 @@ bool BSISoundCategoryUtils_IsExclusiveFadeType(unsigned int aeType)
 }
 
 // @f4 0x1404be170  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BGSSoundCategoryUtils {
-struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent;  // BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
-
-// BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent*));
-}
-}   // namespace ns_BSTArray_MoveItems_BGSSoundCategoryUtils
+template<class T0> class BSTEventSink;
+namespace BGSSoundCategoryUtils { struct MenuCategoryVolumeChangedEvent; }
+template void BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1404be1a0  bscore/bstevent.h:207
-namespace ns_BSTEventSource_Notify_BGSSoundCategoryUtils {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-namespace BGSSoundCategoryUtils {
-class MenuCategoryVolumeChangedEvent;
-}
-class BSTEventSource;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent* event, BSTEventSource* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_Notify_BGSSoundCategoryUtils(const BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource::BSTEventSource_Notify_BGSSoundCategoryUtils(const BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_Notify_BGSSoundCategoryUtils
+namespace BGSSoundCategoryUtils { struct MenuCategoryVolumeChangedEvent; }
+template void BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>::Notify(const BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent&);
 
 // @f4 0x1404be550  bscore/bstevent.h:131
-namespace ns_BSTEventSource_RegisterSink_BGSSoundCategoryUtils {
-struct PointerArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-
-	__forceinline uint32_t Find(void* item) const
-	{
-		uint32_t index = 0xFFFFFFFF;
-		for (uint32_t i = 0; i < base.size && index == 0xFFFFFFFF; ++i)
-		{
-			if (static_cast<void**>(allocator.data)[i] == item)
-				index = i;
-		}
-		return index;
-	}
-
-	__forceinline void PushBack(void* item)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-		uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(void*));
-		if (index != 0xFFFFFFFF)
-			new (&static_cast<void**>(allocator.data)[index]) void*(item);
-	}
-
-	__forceinline void AddUnique(void* item)
-	{
-		if (Find(item) == 0xFFFFFFFF)
-			PushBack(item);
-	}
-
-	__forceinline void RemoveAt(uint32_t index)
-	{
-		uint32_t size = base.size;
-		uint32_t after = size - index - 1;
-		uint32_t count = after < 1 ? after : 1;
-		base.MoveItems(allocator.data, index, size - count, count, sizeof(void*));
-		--base.size;
-	}
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
-
-struct BSTEventSource
-{
-	BSSpinLock mLock;
-	PointerArray pSinksA;
-	PointerArray pPendingRegistersA;
-	PointerArray pPendingUnregistersA;
-	uint8_t cNotifying;
-};
-
-// Registers item in the active or inactive list (once) and drops it from the pending list.
-void BSTEventSource_RegisterSink_BGSSoundCategoryUtils(BSTEventSource* lists, void* pSink)
-{
-	if (!pSink)
-		return;
-	BSSpinLock_Lock(&lists->mLock, 0);
-	if (lists->cNotifying > 0)
-		lists->pPendingRegistersA.AddUnique(pSink);
-	else
-		lists->pSinksA.AddUnique(pSink);
-	uint32_t index = lists->pPendingUnregistersA.Find(pSink);
-	if (index != 0xFFFFFFFF)
-		lists->pPendingUnregistersA.RemoveAt(index);
-	lists->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_RegisterSink_BGSSoundCategoryUtils
+namespace BGSSoundCategoryUtils { struct MenuCategoryVolumeChangedEvent; }
+template void BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>::RegisterSink(BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*);
 
 // @f4 0x1404be700  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_RemoveFast_BGSSoundCategoryUtils {
-struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent;  // BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>
-
-// BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_RemoveFast_BGSSoundCategoryUtils(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEventPtrArray::BSTArray_RemoveFast_BGSSoundCategoryUtils(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkBGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_RemoveFast_BGSSoundCategoryUtils
+template<class T0> class BSTEventSink;
+namespace BGSSoundCategoryUtils { struct MenuCategoryVolumeChangedEvent; }
+template void BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1404be780  bscore/bstevent.h:166
-namespace ns_BSTEventSource_UnregisterSink_BGSSoundCategoryUtils {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct BSTEventSource {
-    BSSpinLock mLock;
-    ListedObjectArray pSinksA;
-    ListedObjectArray pPendingRegistersA;
-    ListedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_BGSSoundCategoryUtils(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_UnregisterSink_BGSSoundCategoryUtils(BSTEventSource* lists, ListedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->mLock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->cNotifying > 0) {
-        ListedObjectArray& deferred = lists->pPendingUnregistersA;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->pSinksA;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_BGSSoundCategoryUtils(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pPendingRegistersA;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_UnregisterSink_BGSSoundCategoryUtils
+namespace BGSSoundCategoryUtils { struct MenuCategoryVolumeChangedEvent; }
+template void BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>::UnregisterSink(BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*);
 
 // @f4 0x1429d0780  shared/tesforms/gameplay/BGSSoundCategory.cpp:59
 namespace ns_init_BGSSoundCategoryUtils_MenuVolChangedSrc {
@@ -1973,7 +1502,7 @@ void init_sSoundCategoryFactory()
 }
 
 // @f4 0x142b6bf30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSSoundCategoryUtils::MenuVolChangedSrc'
 
 extern char BGSSoundCategoryUtils_MenuVolChangedSrc;
 void BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_dtor(void *object);

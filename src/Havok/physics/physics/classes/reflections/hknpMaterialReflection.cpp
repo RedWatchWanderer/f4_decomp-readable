@@ -77,7 +77,7 @@ void cleanupLoadedObjecthknpMaterialDescriptor(Object* p)
 }   // namespace ns_cleanupLoadedObjecthknpMaterialDescriptor
 
 // @f4 0x141a5e530  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:242
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpRefMaterial_ctor(void* apThis);
 
@@ -89,7 +89,7 @@ void finishLoadedObjecthknpRefMaterial(void* apThis)
 
 // @f4 0x141a5e550  Havok/physics/physics/classes/reflections/hknpMaterialReflection.cpp:248
 namespace ns_cleanupLoadedObjecthknpRefMaterial {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpRefMaterial;
 

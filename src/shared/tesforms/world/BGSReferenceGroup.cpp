@@ -630,11 +630,12 @@ void* ConcreteFormFactory_BGSReferenceGroup_140_GetFormName(ConcreteFormFactory_
 }   // namespace ns_ConcreteFormFactory_BGSReferenceGroup_140_GetFormName
 
 // @f4 0x14038e7b0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSReferenceGroup factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSReferenceGroupFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSReferenceGroup_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x9);
 }

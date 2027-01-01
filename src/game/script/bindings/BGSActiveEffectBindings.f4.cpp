@@ -7,6 +7,7 @@
 #include "shared/VarType.h"
 
 // @f4 0x141385390  bsscript/bsscripttypetraitsobject.inl:44
+// src: PDB 1.10.155 name BSScript::Internal::CreateVarFromValue.
 struct _141385390_TypeInfo {
     virtual void DeleteThis(uint32_t flags);
     long uiRefCount;
@@ -45,7 +46,7 @@ struct _141385390_VM {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, _141385390_TypeInfo** out);
+    virtual bool GetScriptObjectType(uint32_t kind, _141385390_TypeInfo** out);
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
@@ -59,7 +60,7 @@ struct _141385390_VM {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50();
-    virtual _141385390_Policy* GetPolicy();
+    virtual _141385390_Policy* GetObjectHandlePolicy();
 };
 
 extern "C" {
@@ -112,8 +113,7 @@ static inline void ResetVar_141385390(_141385390_Variable* v, const _141385390_V
 }
 
 // Binds a script object of VM type 0x41 and stores it in the output variable.
-// src: reasoned name
-_141385390_Variable* BindScriptObject_141385390(_141385390_Variable* out, void* obj, _141385390_VM* vm) {
+_141385390_Variable* BSScript_Internal_CreateVarFromValue_Actor(_141385390_Variable* out, void* obj, _141385390_VM* vm) {
     InitType_141385390(&out->VarType);
     out->uiValue = 0;
     if (obj) {
@@ -123,7 +123,7 @@ _141385390_Variable* BindScriptObject_141385390(_141385390_Variable* out, void* 
             _141385390_VarType tmp;
             _141385390_VarType def;
             _141385390_VarType* p;
-            if (vm->ResolveType(0x41, &tp.pPtr)) {
+            if (vm->GetScriptObjectType(0x41, &tp.pPtr)) {
                 p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
             } else {
                 def.raw64 = 0;
@@ -134,11 +134,11 @@ _141385390_Variable* BindScriptObject_141385390(_141385390_Variable* out, void* 
         }
         uint8_t* info = BSScript_TypeInfo_GetObjectTypeInfo(&vt);
         _141385390_ObjPtr objPtr;
-        void* handle = vm->GetPolicy()->GetHandle(0x41, obj);
+        void* handle = vm->GetObjectHandlePolicy()->GetHandle(0x41, obj);
         const char* clsName = BSFixedString_QString(info + 0x10);
         if (!vm->FindBoundObject(handle, clsName, 0, &objPtr.ptr, false)) {
             if (vm->CreateObject(info + 0x10, &objPtr.ptr) && objPtr.ptr) {
-                BSScript_Internal_BindCObject_Actor_BGSActiveEffectBindings(&objPtr.ptr, obj, vm->GetPolicy(), vm);
+                BSScript_Internal_BindCObject_Actor_BGSActiveEffectBindings(&objPtr.ptr, obj, vm->GetObjectHandlePolicy(), vm);
             }
         }
         if (objPtr.ptr) {

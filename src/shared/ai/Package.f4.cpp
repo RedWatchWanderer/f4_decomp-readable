@@ -175,7 +175,6 @@ inline MemoryManager& MemoryManager::GetSingleton()
 	return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
 }
 
-class TESForm;
 class TESPackageData;
 class PackageLocation;
 
@@ -208,18 +207,6 @@ struct PACKAGE_DATA
 };
 
 class TESFileArray;
-class TESForm
-{
-public:
-	const void* const* vtable;
-	TESFileArray* SourceFiles;
-	uint32_t iFormFlags;
-	uint32_t iFormID;
-	uint16_t sInGameFormFlags;
-	uint8_t cFormType;
-	uint8_t pad1B;
-	uint32_t pad1C;
-};
 
 class TESPackage : public TESForm
 {

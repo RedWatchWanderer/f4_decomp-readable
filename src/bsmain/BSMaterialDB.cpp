@@ -31,6 +31,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x141c9cb60  bsmain/BSMaterialDB.cpp:99
 namespace ns_BSMaterialDB_DBTraits_Destroy {
 extern "C" {
@@ -994,7 +996,7 @@ struct BSResource_REntryCache {
     uint32_t MaxActive;
     uint32_t Misses;
 
-    void LockRead(SpinWait& arWait)
+    void AcquireReadCtrl(SpinWait& arWait)
     {
         long iCurrent = Ctrl.value & 0x7fffffff;
         for (;;) {
@@ -1036,7 +1038,7 @@ ShaderEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_BSShaderData
     ShaderEntry* pEntry = 0;
     SpinWait kWait = { 0 };
     do {
-        LockRead(kWait);
+        AcquireReadCtrl(kWait);
         ShaderEntry** ppresult = BSResource_REntryCache_Search_BSShaderData(this, arID, &BSResource_REntryCache_deadbeef_BSShaderData);
         uint32_t uiTombstone = 0;
         if (ppresult) {
@@ -1594,7 +1596,7 @@ void* BSTSmallArray_ctor_BSMaterialDB_2(Object* obj)
 
 // @f4 0x141c9e6b0  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BSShaderData {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -1604,9 +1606,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BSShaderData(void* apArg1)
+void* BSResource_Entry_ctor_BSShaderData(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -2693,7 +2695,7 @@ void BSResource_IEntryDB_PostFlushNotify_dtor(LockBase* lock) throw();
 void BSTArray_Clear_BSMaterialDB_48(HandleArray* array, bool freeMemory) throw();
 void BSTArrayBase_dtor(ArrayBase* base) throw();
 
-// The engine's heap.  src: reasoned name
+// The engine's heap.  Original: BSMaterialDB::QueuedHandles::scalar deleting destructor. src: reasoned name
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
@@ -2771,7 +2773,7 @@ extern "C" {
 struct BSResource_REntryCache {
     VolInt Ctrl;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = Ctrl.v & 0x7FFFFFFF;
         long prev = Cas(&Ctrl.v, cur + 1, cur);
@@ -2802,14 +2804,14 @@ struct BSResource_REntryCache {
 
 #ifdef __clang__
 void* BSResource_REntryCache::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     void* entry = BSResource_REntryCache_AcquireIfAvailImpl_BSShaderData(this, arg);
     _InterlockedDecrement(&Ctrl.v);
     return entry;
 }
 #else
 void BSResource_REntryCache::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfAvailImpl_BSShaderData(this, arg);
     _InterlockedDecrement(&Ctrl.v);
 }
@@ -2878,7 +2880,7 @@ extern "C" {
 struct Lock {
     VolInt lock;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = lock.v & 0x7FFFFFFF;
         long prev = Cas(&lock.v, cur + 1, cur);
@@ -2909,14 +2911,14 @@ struct Lock {
 
 #ifdef __clang__
 void* Lock::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     void* entry = BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BSShaderData(this, arg);
     _InterlockedDecrement(&lock.v);
     return entry;
 }
 #else
 void Lock::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfAvailOrBusyImpl_BSShaderData(this, arg);
     _InterlockedDecrement(&lock.v);
 }
@@ -2981,7 +2983,7 @@ extern "C" {
 struct Lock {
     VolInt lock;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = lock.v & 0x7FFFFFFF;
         long prev = Cas(&lock.v, cur + 1, cur);
@@ -3007,7 +3009,7 @@ struct Lock {
 };
 
 void Lock::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfExistImpl_BSShaderData(this, arg);
     _InterlockedDecrement(&lock.v);
 }
@@ -4178,7 +4180,7 @@ void BSResource_EntryDBBSMaterialDB_DBTraitsSDMBase::KillSDM()
 
 // @f4 0x141ca0a70  bsresource/bsresourceentrycache.h:69
 namespace ns_BSResource_REntryCache_NoOpFunctor_BSShaderData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSResource::REntryCache<BSResource::EntryCacheTraits<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,...
 
 void BSResource_REntryCache_NoOpFunctor_BSShaderData()
 {
@@ -4237,7 +4239,7 @@ struct RBTreeOwner {
     uint32_t count;
 };
 
-extern void BSTIntrusiveRBTree_Remove_BSShaderData(TaggedRBNode* node);
+extern void BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(TaggedRBNode* node);
 
 // src: reasoned name (prune expired RB-tree front entries onto free list)
 TaggedRBNode* PruneExpiredTreeNodes(RBTreeOwner* owner, TaggedRBNode** appDeadHead) {
@@ -4271,7 +4273,7 @@ TaggedRBNode* PruneExpiredTreeNodes(RBTreeOwner* owner, TaggedRBNode** appDeadHe
         if (cur == owner->minNode) {
             owner->minNode = next;
         }
-        BSTIntrusiveRBTree_Remove_BSShaderData(cur);
+        BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(cur);
         *cur->backPtr = owner->sentinel;
         cur->backPtr = 0;
         --owner->count;
@@ -4859,7 +4861,7 @@ namespace LocalSr {
 
 struct StreamVtbl {
     uint64_t f00[3];
-    uint64_t (*GetHash)(void* self);
+    uint64_t (*DoGetKey)(void* self);
 };
 struct Stream {
     StreamVtbl* vtbl;
@@ -4919,7 +4921,7 @@ extern "C" bool BSResource_Streamer_Request_BSShaderData(LocalSr::Streamer* self
         ::new (slot) Slot(*arArgs);
     }
     uint32_t seq = static_cast<uint32_t>(_InterlockedIncrement(&self->seqCounter));
-    uint64_t hash = apEntry->f10 ? apEntry->f10->vtbl->GetHash(apEntry->f10) : 0;
+    uint64_t hash = apEntry->f10 ? apEntry->f10->vtbl->DoGetKey(apEntry->f10) : 0;
     req->f38 = apEntry;
     req->f30 = 0;
     req->f00 = (static_cast<uint64_t>(aPriority) << 32) | (hash >> 32);
@@ -5069,7 +5071,7 @@ struct StreamRequestKey {
 struct Streamer;
 extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BSShaderData;
 extern StreamRequest* BSTIntrusiveRBTree_Search_BSShaderData(StreamRequest*, const StreamRequestKey&);
-extern void BSTIntrusiveRBTree_Remove_BSShaderData(StreamRequest*);
+extern void BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(StreamRequest*);
 extern void BSTIntrusiveRBTree_Insert_BSShaderData(StreamRequest**, StreamRequest*, StreamRequest**);
 extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BSShaderData(IncomingQueue*);
 extern void BSResource_Streamer_ReleaseRequestList_BSShaderData(Streamer*, StreamRequest**);
@@ -5141,7 +5143,7 @@ void BSResource_Streamer_Reschedule_BSShaderData(Streamer* queue, unsigned aOld,
             if (item == queue->first) {
                 queue->first = next;
             }
-            BSTIntrusiveRBTree_Remove_BSShaderData(item);
+            BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(item);
             if (item->active()) {
                 item->setPriority(aNew);
                 item->right = pending;

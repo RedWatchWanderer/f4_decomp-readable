@@ -1,14 +1,7 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/SWFToCodeFunctionHandler.h"
-class BSFixedString {
-    const char *pData;
-
-  public:
-    BSFixedString(const BSFixedString &);
-    ~BSFixedString();
-    BSFixedString &operator=(const BSFixedString &);
-    const char *QString() const;
-};
+#include "BSFixedString.h"
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
@@ -52,7 +45,7 @@ using Scaleform::GFx::Value;
 class ButtonEvent;
 struct ButtonMethods {
     void *reserved[2];
-    const BSFixedString &(*getUserEvent)(const ButtonEvent *);
+    const BSFixedString &(*QUserEvent)(const ButtonEvent *);
 };
 class ButtonEvent {
   public:
@@ -84,7 +77,7 @@ class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
 };
 // src: PC_PDB_2019 0x14210f730
 void IMenu::HandleEvent(const ButtonEvent *apEvent) {
-    BSFixedString strEvent(apEvent->methods->getUserEvent(apEvent));
+    BSFixedString strEvent(apEvent->methods->QUserEvent(apEvent));
     if (apEvent->bDisabled && methods()->useRawEvent(this, apEvent))
         strEvent = apEvent->strUserEvent;
     if (static_cast<unsigned char>(MenuObj.kind()) != 0 &&

@@ -1,4 +1,7 @@
 // Functions of shared/tempeffects/BSDismemberUtils in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include "BSFixedString.h"
@@ -51,6 +54,7 @@
 #include "layout/NiPointer_BSSubIndexTriShape.h"
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/NiPointer_NiCollisionObject.h"
+#include "BSTArray.inl"
 
 // @f4 0x1402991b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSDismemberUtils_lambda_3917b636_operator_call {
@@ -494,152 +498,6 @@ void BSDismember::CalculateBoneOriginOffset(Actor *apActor, BSGeometry *apGeomet
 
 // @f4 0x140299630  shared/tempeffects/BSDismemberUtils.cpp:1270
 namespace ns_BSDismember_CalculateValidDismembermentLocations_bool {
-class Actor
-{
-public:
-    virtual void V0();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void V5();
-    virtual void V6();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void V50();
-    virtual void V51();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID();
-    virtual void GetObjectTypeName();
-    virtual void QAvailableInGame();
-    virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform();
-    virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots();
-    virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual void V76();
-    virtual void V77();
-    virtual void IsTalking();
-    virtual void ForceEditorLocation();
-    virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack();
-    virtual void SetDialoguewithPlayer();
-    virtual void AddDynamicIdleCRC();
-    virtual void GetPreviousDynamicIdleCRCS();
-    virtual void GetFullLODRef();
-    virtual void SetFullLODRef();
-    virtual void GetSequencer();
-    virtual void QCanUpdateSync();
-    virtual void GetAllowPromoteToPersistent();
-    virtual void DoesFloat();
-    virtual void CheckForCurrentAliasPackage();
-    virtual void GetCurrentScene();
-    virtual void SetCurrentScene();
-    virtual void UpdateInDialogue();
-    virtual void GetExclusiveBranch();
-    virtual void SetExclusiveBranch();
-    virtual void StopCurrentDialogue();
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause();
-    virtual void GetActorCause();
-    virtual void GetActorWidthOrRefDiameter();
-    virtual void GetActorHeightOrRefBound();
-    virtual void GetStartingAngle();
-    virtual void GetStartingLocation();
-    virtual void SetStartingPosition();
-    virtual void UpdateRefLight();
-    virtual void RemoveItem();
-    virtual void AddWornOutfitImpl();
-    virtual void AddWornItem();
-    virtual void V112();
-    virtual void V113();
-    virtual void SetEquipStateLocked();
-    virtual void SendContainerChangedEvent();
-    virtual void UnequipArmorFromSlot();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject();
-    virtual void Set3DUpdateFlag();
-    virtual void ClearAll3DUpdateFlags();
-    virtual void AdjustItemWeight();
-    virtual void AddObjecttoContainer();
-    virtual void GetLookingAtLocation();
-    virtual void GetMagicCaster();
-    virtual void GetMagicTarget();
-    virtual void IsChild();
-    virtual void GetTemplateActorBase();
-    virtual void SetTemplateActorBase();
-    virtual void GetFaceNodeSkinned();
-    virtual void GetFaceNode();
-    virtual void ClampToGround();
-    virtual void DetachHavok();
-    virtual void InitHavok();
-    virtual void Load3D();
-    virtual void Release3DRelatedData();
-    virtual void Set3D();
-    virtual void ShouldBackgroundClone();
-    virtual void IsReadyForAttach();
-    virtual void V139();
-    virtual void V140();
-    virtual void* GetFullyLoaded3D() throw();     // 0x468
-};
 
 void BSTObjectArenaScrapAllocBase_ctor(void* self) throw();
 
@@ -1423,16 +1281,6 @@ namespace ns_BSDismemberUtils_lambda_aae1f05c_operator_call {
 extern const __m128 DirectX_g_XMMask3;
 extern const __m128 DirectX_g_XMMaskW;
 
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-    return *this;
-  }
-};
-
 struct PackedRotation {
   __m128 row[3];
   __m128 rotate(__m128 v) const {
@@ -1577,16 +1425,6 @@ int BSDismemberUtils_lambda_aae1f05c_operator_call(const TransformSearch &search
 namespace ns_BSDismemberUtils_lambda_db6fec29_operator_call {
 extern const __m128 DirectX_g_XMMask3;
 extern const __m128 DirectX_g_XMMaskW;
-
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3 &operator=(const NiPoint3 &rhs) {
-    x = rhs.x;
-    y = rhs.y;
-    z = rhs.z;
-    return *this;
-  }
-};
 
 struct PackedRotation {
   __m128 row[3];
@@ -4558,7 +4396,7 @@ struct BSTObjectArena {
 };
 
 // Releases remaining smart-pointer items and returns pages via the queue allocator.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 BSTObjectArena::~BSTObjectArena() {
     while (Size != 0) {
         pCurrHeadPos->~Item();
@@ -5261,72 +5099,27 @@ void* BSDismember_DismembermentData_scalar_deleting_dtor(void* object, uint32_t 
 
 // @f4 0x1402a0b20  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
+struct SortedBoneData {
+    uint64_t f[1];   // size 0x8
 };
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Add::SortedBoneData, BSScrapArrayAllocator>::Add(const ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Add::SortedBoneData&);
 
 // @f4 0x1402a0b80  bscore/BSTArray.inl:731
 namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_AddUninitialized {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    uint32_t BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_AddUninitialized();
+struct ConnectedTRI {
+    uint64_t f[6];   // size 0x30
 };
-
-// Makes room for one more item; returns its index.
-uint32_t Array::BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_AddUninitialized()
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    return AddUninitialized(functor, oldCapacity, 48);
-}
 }   // namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_AddUninitialized::ConnectedTRI, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1402a0bc0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_SortedBoneData {
-struct BSDismember_SortedBoneData;  // BSDismember::SortedBoneData
-class ScrapHeap;
-
-// BSTArray<BSDismember::SortedBoneData, BSScrapArrayAllocator>
-struct BSDismember_SortedBoneDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct SortedBoneData {
+    uint64_t f[1];   // size 0x8
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSDismember_SortedBoneDataArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSDismember::SortedBoneData) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_SortedBoneData
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_SortedBoneData::SortedBoneData, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1402a0c30  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_Clear {
@@ -5387,29 +5180,11 @@ void BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_Clear(ScrapArray<Ar
 
 // @f4 0x1402a0cc0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct SortedBoneData {
+    uint64_t f[1];   // size 0x8
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_BSDismember_SortedBoneData_BSScrapArrayAllocator_Clear::SortedBoneData, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1402a0cf0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Clear {
@@ -5534,7 +5309,7 @@ struct BSTObjectArena {
 };
 
 // Empties the queue: releases every held object, then drains the remaining pages and the free list.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTObjectArena::Clear(bool freePages) {
     while (Size != 0) {
         NiRefObject* obj = pCurrHeadPos->obj;
@@ -6227,8 +6002,8 @@ uint16_t DismembermentData::BSDismember_DismembermentData_QIndex(uint32_t auiInd
 }   // namespace ns_BSDismember_DismembermentData_QIndex
 
 // @f4 0x1402a1950  bscore/bsstring.h:516
-// src: REASONED reads an unsigned field at a fixed offset.
-uint16_t ReadWordAt100A(const uint16_t* fields) {
+// src: PDB 1.10.155 name BSStringT::QMaxLength; description (ours): reads an unsigned field at a fixed offset.
+uint16_t BSStringT_char_FixedLengthMemoryManagementPol_QMaxLength(const uint16_t* fields) {
     return fields[2053];
 }
 
@@ -6253,7 +6028,7 @@ void* TESModel::QModelAsFixedString() {
 
 // @f4 0x1402a1980  gamebryo/corelibs/nimain/NiAVObject.h:257
 namespace ns_NiAVObject_QNoDismemberValidity {
-// An object with packed flags at +0x108.  src: reasoned name
+// src: PDB 1.10.155 (name)
 struct NiAVObject {
     char unknown000[0x108];
     uint64_t m_uFlags;
@@ -7166,35 +6941,15 @@ Item* Allocator::std_allocator_allocate_BSFlattenedBoneTree(size_t _Count)
 }   // namespace ns_std_allocator_allocate_BSFlattenedBoneTree
 
 // @f4 0x1402a24e0  bscore/BSTArray.inl:276
-namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_begin {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_NiTransform_ptr {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_NiTransform_BSTArrayHeapAllocator_begin(BSTArray_NiTransform_ptr* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
-}   // namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_begin
+template BSTArrayConstIterator<NiTransform const*> BSTArray<NiTransform const*, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x1402a2500  bscore/BSTArray.inl:286
 namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_begin {
-struct BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator { char pad0[8]; void* pBuffer; char pad10[8]; uint32_t iSize; };
-void** BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_begin(BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator* self, void** out)
-{
-    if (!self->iSize) { *out = 0; return out; }
-    *out = self->pBuffer;
-    return out;
-}
+struct ConnectedTRI {
+    uint64_t f[6];   // size 0x30
+};
 }   // namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_begin
+template BSTArrayIterator<ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_begin::ConnectedTRI> BSTArray<ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_begin::ConnectedTRI, BSScrapArrayAllocator>::begin();
 
 // @f4 0x1402a2520  VC/xmemory0:585
 class MemoryManager;
@@ -7214,43 +6969,15 @@ void std_allocator_deallocate_BSFlattenedBoneTree(void*, void* block, unsigned _
 }
 
 // @f4 0x1402a2560  bscore/BSTArray.inl:297
-namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_end {
-struct Iterator {
-    Iterator(void** item) : item(item) {}
-
-    void** item;
-};
-
-struct BSTArray_NiTransform_ptr {
-    void** pBuffer;
-    uint32_t iAllocSize;
-    uint32_t unk0C;
-    uint32_t iSize;
-
-    Iterator BSTArray_NiTransform_BSTArrayHeapAllocator_end();
-};
-
-// The position past the last item, or an empty iterator for an empty array.
-Iterator BSTArray_NiTransform_ptr::BSTArray_NiTransform_BSTArrayHeapAllocator_end()
-{
-    if (iSize == 0)
-        return Iterator(nullptr);
-    return Iterator(pBuffer + iSize);
-}
-}   // namespace ns_BSTArray_NiTransform_BSTArrayHeapAllocator_end
+template BSTArrayConstIterator<NiTransform const*> BSTArray<NiTransform const*, BSTArrayHeapAllocator>::end() const;
 
 // @f4 0x1402a2590  bscore/BSTArray.inl:308
 namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_end {
-struct BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator { char pad0[8]; char* pBuffer; char pad10[8]; uint32_t iSize; };
-char** BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_end(BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator* self, char** out)
-{
-    uint32_t n = self->iSize;
-    if (!n) { *out = 0; return out; }
-    uint64_t k = (uint64_t)n * 48;
-    *out = self->pBuffer + k;
-    return out;
-}
+struct ConnectedTRI {
+    uint64_t f[6];   // size 0x30
+};
 }   // namespace ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_end
+template BSTArrayIterator<ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_end::ConnectedTRI> BSTArray<ns_BSTArray_BSDismember_ConnectedTRI_BSScrapArrayAllocator_end::ConnectedTRI, BSScrapArrayAllocator>::end();
 
 // @f4 0x1429bf7a0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismemberUtils {
@@ -7259,7 +6986,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSD
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismemberUtils() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismemberUtils() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -7268,7 +6995,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDism
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismemberUtils);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismemberUtils);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDismemberUtils
 
@@ -7276,8 +7003,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSDism
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSDismemberUtils(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSDismemberUtils(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429bf7e0  bsresource/bsresourcestreamer.h:162
@@ -7295,8 +7022,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDism
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils
 
@@ -7305,8 +7032,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUti
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils
 
@@ -7346,10 +7073,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BSDismemberUtils {
 extern float fHk2BSScaleSC_BSDismemberUtils;
 extern float fBS2HkScaleSC_BSDismemberUtils;
 
-float init_bhkConvert_fBS2HkScaleSC_BSDismemberUtils()
+void init_bhkConvert_fBS2HkScaleSC_BSDismemberUtils()
 {
     fBS2HkScaleSC_BSDismemberUtils = 1.0f / fHk2BSScaleSC_BSDismemberUtils;
-    return 1.0f / fHk2BSScaleSC_BSDismemberUtils;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSDismemberUtils
 
@@ -7393,7 +7119,7 @@ extern "C" float vBS2HkScaleSC_BSDismemberUtils;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BSDismemberUtils;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BSDismemberUtils;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BSDismemberUtils()
 {
     float v = fBS2HkScaleSC_BSDismemberUtils;
@@ -7410,7 +7136,7 @@ extern "C" float vHk2BSScaleSC_BSDismemberUtils;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BSDismemberUtils;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BSDismemberUtils;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BSDismemberUtils()
 {
     float v = fHk2BSScaleSC_BSDismemberUtils;
@@ -7438,7 +7164,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -7455,7 +7181,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b61e30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismemberUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismemberUtils()
 {
@@ -7463,7 +7189,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismember
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDismemberUtils
 
 // @f4 0x142b61e40
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberUtils()
 {
@@ -7471,7 +7197,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSDismemberU
 
 // @f4 0x142b61e50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSDismemberUtils()
 {

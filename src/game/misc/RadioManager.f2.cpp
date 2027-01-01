@@ -15,11 +15,12 @@
 #include <new>
 #include "shared/BSISoundCategory.h"
 #include "shared/BSISoundOutputModel.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BGSSoundCategory.h"
 #include "types/BGSSoundOutput.h"
 #include "types/BSActorPathingMessageQueue.h"
 #include "enums/BSContainer.h"
+#include "BSTSet.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140cc0ed0  game/misc/RadioManager.cpp:1940
 namespace ns_RadioManager_LoadGame {
@@ -856,6 +857,7 @@ BSContainer::ForEachResult RadioManager_lambda_a8793249_operator_call(const Freq
 
 // @f4 0x140cc7f30  game/misc/RadioManager.cpp:2238
 namespace ns_RadioManager_lambda_d5b93287_operator_call {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 class lambda_b575ef25277f41d5d3191f2b66e7ca30;
 
 // src: PDB 1.10.155, radio data and receiver range map layouts
@@ -1172,6 +1174,7 @@ BSContainer::ForEachResult lambda_d5b93287acb593bc9c952549ef45446f::operator()(
 
 // @f4 0x140cc90e0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_float_int {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x140cc90e0
 
 struct BSTScatterTableDefaultKVStorage {
@@ -1467,139 +1470,10 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_float_float_BSTSetKeyValu
 }   // namespace ns_BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
 // @f4 0x140ccccf0  bscore/BSTScatterTable.h:527
-namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_float {
-struct BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy {
-    union {
-        float key;
-        uint32_t keyBits;
-    };
-    uint32_t unk04;
-    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* pNext;
-
-    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(const float& newKey, BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* nextEntry)
-        : key(newKey), pNext(nextEntry) {}
-};
-
-struct BSTScatterTableKernel;
-extern "C" BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* BSTScatterTableKernel_GetNewEntry_float_BSTSetKeyValuePolicy(BSTScatterTableKernel* table, BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* entries);
-extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* pTerminator;
-
-    int32_t SetAtIfNotPresent(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* entries, uint32_t hash, const float* key, const float* unusedVal);
-};
-
-// src: PC_PDB_2019 0x140ccccf0
-int32_t BSTScatterTableKernel::SetAtIfNotPresent(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* entries, uint32_t auiHashValue, const float* aKey, const float* aValue) {
-    int32_t result = 0;
-    if (entries) {
-        BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* phead = &entries[auiHashValue & (uiSize - 1)];
-        if (!phead->pNext) {
-            new (phead) BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(*aKey, pTerminator);
-            --uiFree;
-            result = 1;
-        } else {
-            BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* cur = phead;
-            do {
-                if (cur->key == *aKey) {
-                    result = -1;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != pTerminator);
-            if (!result) {
-                BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* freeEntry = BSTScatterTableKernel_GetNewEntry_float_BSTSetKeyValuePolicy(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, phead->keyBits, 0);
-                    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* pcoll = &entries[existingHash & (uiSize - 1)];
-                    if (phead == pcoll) {
-                        new (freeEntry) BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(*aKey, phead->pNext);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy), phead, sizeof(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy));
-                        pcoll->pNext = freeEntry;
-                        new (phead) BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy(*aKey, pTerminator);
-                    }
-                    result = 1;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_float
+template int BSTSet<float>::TableKernel::SetAtIfNotPresent(BSTSet<float>::TableEntry*, unsigned int, const float&, const float&, BSTSet<float>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140cd1b30  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_float_int {
-// src: PC_PDB_2019 0x140cd1b30
-
-namespace BSCRC32
-{
-    void GenerateCRC(unsigned int& aResult, unsigned int aValue, unsigned int aSeed);
-}
-
-struct BSTScatterTableEntry
-{
-    float Key;                  // +0x00
-    int Value;                  // +0x04
-    BSTScatterTableEntry* pNext; // +0x08
-};
-
-class BSTScatterTableBase
-{
-public:
-    bool GetAtImpl(float const& aKey, int& aValue) const;
-
-    const BSTScatterTableEntry* GetAt(const BSTScatterTableEntry* apTable, unsigned int aHashValue, float const& aKey) const
-    {
-        const BSTScatterTableEntry* pResult = nullptr;
-        const BSTScatterTableEntry* pEntry = apTable ? &apTable[aHashValue & (size_t)(uiSize - 1)] : nullptr;
-        if (pEntry && pEntry->pNext)
-        {
-            do
-            {
-                if (pEntry->Key == aKey)
-                {
-                    pResult = pEntry;
-                    break;
-                }
-                pEntry = pEntry->pNext;
-            } while (pEntry && pEntry != pTerminator);
-        }
-        return pResult;
-    }
-
-private:
-    uint32_t m_unk00;                        // +0x00
-    uint32_t uiSize;                       // +0x04
-    uint32_t uiFree;                        // +0x08
-    uint32_t uiLastFree;                        // +0x0C
-    const BSTScatterTableEntry* pTerminator; // +0x10
-    uint64_t m_unk18;                        // +0x18
-    const BSTScatterTableEntry* pTable;    // +0x20
-};
-
-bool BSTScatterTableBase::GetAtImpl(float const& aKey, int& aValue) const
-{
-    unsigned int hash;
-    BSCRC32::GenerateCRC(hash, reinterpret_cast<unsigned int const&>(aKey), 0);
-
-    const BSTScatterTableEntry* pEntry = GetAt(pTable, hash, aKey);
-    bool result = pEntry != nullptr;
-    if (result)
-        aValue = pEntry->Value;
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_float_int
+template bool BSTDefaultScatterTable<float, int>::TableBase::GetAtImpl(const float&, int&) const;
 
 // @f4 0x140cd2210  game/misc/RadioManager.cpp:311
 namespace ns_ReceiverData_GetTunedFreqDist {

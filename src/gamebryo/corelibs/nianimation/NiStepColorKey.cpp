@@ -112,7 +112,7 @@ void NiStepColorKey::SaveToStream(NiStream* stream, NiAnimationKey* pkKeys, unsi
 
 // @f4 0x141c50810  gamebryo/corelibs/nianimation/NiStepColorKey.cpp:37
 namespace ns_NiStepColorKey_Copy {
-// Same code as 0x1420863b0 (matched). Original name unknown.
+// Same code as 0x1420863b0 (matched). Original: NiStepColorKey::Copy
 
 void NiStepColorKey_Copy(uint32_t *pkNewKey,uint32_t *pkOrigKey)
 {
@@ -189,7 +189,7 @@ void* NiStepColorKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 }
 
 // @f4 0x141c50c70  gamebryo/corelibs/nianimation/NiStepColorKey.inl:28
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiStepColorKey::Equal
 void NiColorKey_Equal();
 
 void NiStepColorKey_Equal(void)

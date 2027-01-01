@@ -1,4 +1,5 @@
 // Functions of bsmain/BSTextureArray in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -13,6 +14,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "types/ScrapHeap.h"
+#include "BSTArray.inl"
 
 // @f4 0x141ce7a00  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_VirtualToPhysicalEntry {
@@ -261,59 +263,12 @@ MasterTextureDB::~MasterTextureDB()
 }   // namespace ns_BSTextureArray_MasterTextureDB_dtor
 
 // @f4 0x141ce8e20  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_Add {
-// BSScrapArrayAllocator: the heap block of a scrap array.  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;
-    void** elements;
-    uint32_t capacity;
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapAllocatorFunctor;
-
-// BSTArray<void*, BSScrapArrayAllocator>
-struct ScrapPointerArray : BSScrapArrayAllocator, BSTArrayBase
-{
-};
-
-// Appends one element and hands back its index, or -1 when the array could not grow.
-uint32_t BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_Add(ScrapPointerArray* array, void* const& aValue)
-{
-    const uint32_t available = array->capacity;
-    ScrapAllocatorFunctor allocator(array);
-    const uint32_t iindex = array->AddUninitialized(allocator, available, sizeof(aValue));
-    if (iindex != uint32_t(-1))
-    {
-        new (array->elements + iindex) void*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_Add
+namespace ns_BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_Add { class MasterTexture; }   // BSTextureArray::MasterTexture
+template unsigned int BSTArray<ns_BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_Add::MasterTexture*, BSScrapArrayAllocator>::Add(ns_BSTArray_BSTextureArray_MasterTexture_BSScrapArrayAllocator_Add::MasterTexture* const&);
 
 // @f4 0x141ce8e80  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_Add {
-// The same machine code as BSTArray<BSTEventSink<AnimationDataCleanupEvent>*,BSTArrayHeapAllocator>::Add(BSTEventSink<AnimationDataCleanupEvent>*&) (0x14002e2d0); the declarations below are named after that copy's types.
-
-struct BSTEventSinkAnimationDataCleanupEvent;  // BSTEventSink<AnimationDataCleanupEvent>
-
-// BSTArray<BSTEventSink<AnimationDataCleanupEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkAnimationDataCleanupEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_Add(BSTEventSinkAnimationDataCleanupEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkAnimationDataCleanupEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkAnimationDataCleanupEvent**>(data)[iindex]) BSTEventSinkAnimationDataCleanupEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_Add
+namespace ns_BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_Add { class MasterTexture; }   // BSTextureArray::MasterTexture
+template unsigned int BSTArray<ns_BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_Add::MasterTexture*, BSTArrayHeapAllocator>::Add(ns_BSTArray_BSTextureArray_MasterTexture_BSTArrayHeapAllocator_Add::MasterTexture* const&);
 
 // @f4 0x141ce8ee0  bscore/BSTArray.inl:602
 struct Object;
@@ -531,59 +486,20 @@ template uint32_t BSTArray<NiPointer<BSTextureArray::MasterTexture>, BSTArrayHea
 }   // namespace ns_BSTArray_Add_BSTextureArray_MasterTexture
 
 // @f4 0x141ce9350  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTextureArray_MasterTexture_BSScrapArrayAllocator {
-struct BSTextureArray_MasterTexture;  // BSTextureArray::MasterTexture
-class ScrapHeap;
-
-// BSTArray<BSTextureArray::MasterTexture*, BSScrapArrayAllocator>
-struct BSTextureArray_MasterTexturePtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTextureArray_MasterTexturePtrArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTextureArray_MasterTexture*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTextureArray_MasterTexture_BSScrapArrayAllocator
+namespace ns_BSTArray_AddUninitialized_BSTextureArray_MasterTexture_BSScrapArrayAllocator { class MasterTexture; }   // BSTextureArray::MasterTexture
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSTextureArray_MasterTexture_BSScrapArrayAllocator::MasterTexture*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141ce9390  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTextureArray {
-struct BSTextureArray_MasterTexture;  // BSTextureArray::MasterTexture
-
-// BSTArray<BSTextureArray::MasterTexture*, BSTArrayHeapAllocator>
-struct BSTextureArray_MasterTexturePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTextureArray_MasterTexturePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTextureArray_MasterTexture*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTextureArray
+namespace ns_BSTArray_AddUninitialized_BSTextureArray { class MasterTexture; }   // BSTextureArray::MasterTexture
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BSTextureArray::MasterTexture*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141ce93d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_VirtualToPhysicalEntry {
-struct BSTextureArray_MasterTexture_VirtualToPhysicalEntry;  // BSTextureArray::MasterTexture::VirtualToPhysicalEntry
-
-// BSTArray<BSTextureArray::MasterTexture::VirtualToPhysicalEntry, BSTArrayHeapAllocator>
-struct BSTextureArray_MasterTexture_VirtualToPhysicalEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct VirtualToPhysicalEntry {
+    uint64_t f[4];   // size 0x20
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTextureArray_MasterTexture_VirtualToPhysicalEntryArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BSTextureArray::MasterTexture::VirtualToPhysicalEntry) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_VirtualToPhysicalEntry
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_VirtualToPhysicalEntry::VirtualToPhysicalEntry, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141ce9410  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NiPointer_BSTextureArray_MasterTexture {
@@ -604,45 +520,16 @@ uint32_t NiPointerBSTextureArray_MasterTextureArray::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_NiPointer_BSTextureArray_MasterTexture
 
 // @f4 0x141cec630  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BSTextureArray_MasterTexture {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_InitialReserve_BSTextureArray_MasterTexture(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_BSTextureArray_MasterTexture(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_InitialReserve_BSTextureArray_MasterTexture
+namespace ns_BSTArray_InitialReserve_BSTextureArray_MasterTexture { class MasterTexture; }   // BSTextureArray::MasterTexture
+template bool BSTArray<ns_BSTArray_InitialReserve_BSTextureArray_MasterTexture::MasterTexture*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141cec670  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_VirtualToPhysicalEntry {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_VirtualToPhysicalEntry(uint32_t count);
+struct VirtualToPhysicalEntry {
+    uint64_t f[4];   // size 0x20
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_VirtualToPhysicalEntry(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 32);
-}
 }   // namespace ns_BSTArray_InitialReserve_VirtualToPhysicalEntry
+template bool BSTArray<ns_BSTArray_InitialReserve_VirtualToPhysicalEntry::VirtualToPhysicalEntry, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141ceda80  bsmain/BSTextureArray.cpp:395
 namespace ns_BSTextureArray_MasterTexture_RecycleVirtual {

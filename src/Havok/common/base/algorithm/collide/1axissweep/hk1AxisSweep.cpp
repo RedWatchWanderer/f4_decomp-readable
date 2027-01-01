@@ -829,121 +829,23 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkRadixSort_SortData32_hkContainerTempAllocator_dtor
 
 // @f4 0x141985ea0  Havok/common/base/container/array/hkarray.inl:361
-namespace ns_hkArrayBase_hkKeyPair_expandOne {
-
-class hkArrayUtil
-{
-public:
-	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-};
-
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	T& _expandOne(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x141985ea0
-template <typename T>
-T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
-{
-	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
-		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	T& ref = m_data[m_size];
-	++m_size;
-	return ref;
-}
-
-template class hkArrayBase<hkKeyPair>;
-}   // namespace ns_hkArrayBase_hkKeyPair_expandOne
+template hkKeyPair& hkArrayBase<hkKeyPair>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141985ef0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x140060630 (twin 0x141985ef0)
-
-
-extern "C" void* hkContainerTempAllocator_s_alloc;
-
-struct Elem {
+struct AabbInt {
     uint64_t f[4];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_clearAndDeallocate
+template void hkArray<ns_hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_clearAndDeallocate::AabbInt, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x141985f50  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkRadixSort_SortData32_hkContainerTempAllocator {
-// src: PC_PDB_2019 0x140060630 (twin 0x141985f50)
-
-
-extern "C" void* hkContainerTempAllocator_s_alloc;
-
-struct Elem {
+struct SortData32 {
     uint64_t f;
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkRadixSort_SortData32_hkContainerTempAllocator
+template void hkArray<ns_hkArray_clearAndDeallocate_hkRadixSort_SortData32_hkContainerTempAllocator::SortData32, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x141985fb0  Havok/common/base/container/array/hkarray.h:351
-namespace ns_hkArray_hkKeyPair_hkContainerHeapAllocator_expandOne {
-struct hkArray_hkKeyPair {
-    uint64_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(void* lockBase, hkArray_hkKeyPair* array, uint32_t itemSize);
-
-uint64_t* hkArray_hkKeyPair_hkContainerHeapAllocator_expandOne(hkArray_hkKeyPair* array)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
-
-    uint64_t* slot = &array->m_data[array->m_size];
-    array->m_size++;
-    return slot;
-}
-}   // namespace ns_hkArray_hkKeyPair_hkContainerHeapAllocator_expandOne
+template hkKeyPair& hkArray<hkKeyPair, hkContainerHeapAllocator>::expandOne();

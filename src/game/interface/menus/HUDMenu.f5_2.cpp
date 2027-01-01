@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/HUDMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -10,6 +11,7 @@
 #include <math.h>
 #include "NiPointer.h"
 #include "types/NiCamera.h"
+#include "BSFixedString.h"
 
 // @f4 0x14127a3e0  game/interface/menus/HUDMenu.cpp:698
 namespace ns_PowerArmorGeometry_UpdatePowerArmorHUD {
@@ -829,15 +831,6 @@ namespace ns_PowerArmorGeometry_InitializePAHUDGeom {
 // Engine types this unit's own headers provide.
 // ---------------------------------------------------------------------------
 
-// Interned string handle. The shared header does not declare its members yet.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_string);
-    ~BSFixedString();
-
-    const void* pData;
-};
 
 class NiColor
 {

@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptPathingCallbackMgr in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSSpinLock.h"
@@ -18,6 +19,8 @@
 #include "BSTSingletonSDM.h"
 #include "BSTArray_inst.h"
 #include "enums/BSStorageDefs.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct BSPathEvent;
@@ -1210,43 +1213,10 @@ void* GameScript_PathingCallbackMgr_scalar_deleting_dtor(PathingCallbackMgr* apA
 }   // namespace ns_GameScript_PathingCallbackMgr_scalar_deleting_dtor
 
 // @f4 0x1413415b0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_Add {
-struct BSTEventSinkBSPathEvent;  // BSTEventSink<BSPathEvent>
-
-// BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSPathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(BSTEventSinkBSPathEvent* const& item);  // Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Appends a copy of item, growing the block when it is full; returns its index, or -1 when it could not grow.
-uint32_t BSTEventSinkBSPathEventPtrArray::Add(BSTEventSinkBSPathEvent* const& aValue)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = AddUninitialized(allocator, capacity, sizeof(BSTEventSinkBSPathEvent*));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTEventSinkBSPathEvent**>(data)[iindex]) BSTEventSinkBSPathEvent*(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSPathEvent>* const&);
 
 // @f4 0x141341610  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_AddUninitialized {
-struct BSTEventSinkBSPathEvent;  // BSTEventSink<BSPathEvent>
-
-// BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSPathEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkBSPathEventPtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkBSPathEvent*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141341650  bscore/BSTScatterTable.h:1665
 class MemoryManager;
@@ -1379,7 +1349,7 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_LatentPathingCallback(BS
 
 // @f4 0x141341940  bscore/BSTScatterTable.h:171
 // An entry in the scanned table: four qwords, the last one holding a handle.
-// src: reasoned from the 0x20-byte stride and the qword test at offset 0x18.
+// src: PDB 1.10.155 name BSTScatterTableKernel::GetOccupied; description (ours): from the 0x20-byte stride and the qword test at offset 0x18.
 struct ScanEntry {
     uint64_t unk00;
     uint64_t unk08;
@@ -1389,7 +1359,7 @@ struct ScanEntry {
 
 // Returns the first entry in [begin, end) with a nonzero handle, or end.
 // src: reasoned from the table walk and the handle-field test.
-ScanEntry* FindFirstMarkedEntry(ScanEntry* apStart, ScanEntry* apEnd) {
+ScanEntry* BSTScatterTableKernel_unsigned_int_LatentPathingCallback_GetOccupied(ScanEntry* apStart, ScanEntry* apEnd) {
     uint64_t h;
     do {
         if (apStart >= apEnd) {
@@ -1469,17 +1439,7 @@ void BSTScatterTableKernel_InitializeTable_GameScript(char* apThis, Entry20* apT
 }
 
 // @f4 0x1413419d0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x141341a00  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
@@ -1592,99 +1552,7 @@ void* BSTScatterTableEntry_QValue_LatentPathingCallback(UnkObject* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_LatentPathingCallback
 
 // @f4 0x141341ab0  bscore/bstevent.h:131
-namespace ns_BSTEventSource_BSPathEvent_RegisterSink {
-extern "C" void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-static inline void LockSpinLock(BSSpinLock& lock, const char* name = nullptr) {
-    BSSpinLock_Lock(&lock, name);
-}
-
-static inline void UnlockSpinLock(BSSpinLock& lock) {
-    lock.Unlock();
-}
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator {
-public:
-    BSTArrayBase base;
-
-    static const uint32_t kInvalidIndex = 0xFFFFFFFFu;
-
-    T* Data() const {
-        return static_cast<T*>(data);
-    }
-
-    uint32_t Find(const T& value) const {
-        uint32_t found = kInvalidIndex;
-        uint32_t count = base.size;
-        for (uint32_t i = 0; i < count && found == kInvalidIndex; ++i) {
-            if (Data()[i] == value) {
-                found = i;
-            }
-        }
-        return found;
-    }
-
-    void Push(const T& value) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t idx = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (idx != kInvalidIndex) {
-            T* slot = Data() + idx;
-            if (slot != nullptr) {
-                ::new (slot) T(value);
-            }
-        }
-    }
-
-    void RemoveFast(uint32_t index, uint32_t removeCount = 1) {
-        uint32_t count = base.size;
-        uint32_t tailCount = count - index - removeCount;
-        uint32_t moveCount = (tailCount < removeCount) ? tailCount : removeCount;
-        base.MoveItems(data, index, count - moveCount, moveCount, sizeof(T));
-        base.size -= removeCount;
-    }
-};
-
-struct BSTEventSink;
-
-// BSTEventSource<T>  // src: modding community
-class BSTEventSource {
-public:
-    BSSpinLock mLock;
-    BSTArray<BSTEventSink*> pSinksA;
-    BSTArray<BSTEventSink*> pPendingRegistersA;
-    BSTArray<BSTEventSink*> pPendingUnregistersA;
-    uint8_t cNotifying;
-
-    // BSTEventSource<T>::RegisterSink instantiation; exact owner unverified
-    void RegisterSink(BSTEventSink* sink);
-};
-
-void BSTEventSource::RegisterSink(BSTEventSink* pSink) {
-    if (!pSink) {
-        return;
-    }
-
-    LockSpinLock(mLock);
-
-    if (cNotifying > 0) {
-        if (pPendingRegistersA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pPendingRegistersA.Push(pSink);
-        }
-    } else {
-        if (pSinksA.Find(pSink) == BSTArray<BSTEventSink*>::kInvalidIndex) {
-            pSinksA.Push(pSink);
-        }
-    }
-
-    uint32_t unregIdx = pPendingUnregistersA.Find(pSink);
-    if (unregIdx != BSTArray<BSTEventSink*>::kInvalidIndex) {
-        pPendingUnregistersA.RemoveFast(unregIdx);
-    }
-
-    UnlockSpinLock(mLock);
-}
-}   // namespace ns_BSTEventSource_BSPathEvent_RegisterSink
+template void BSTEventSource<BSPathEvent>::RegisterSink(BSTEventSink<BSPathEvent>*);
 
 // @f4 0x141341c60  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_LatentPathingCallback {
@@ -1806,21 +1674,7 @@ uintptr_t BSTScatterTableKernel_Remove_LatentPathingCallback(void* self, void* a
 }
 
 // @f4 0x141341de0  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast {
-void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-    const uint32_t remaining = array->elements.size - aiIndex - aiHowMany;
-    const uint32_t moved = remaining < aiHowMany ? remaining : aiHowMany;
-    array->elements.MoveItems(array->allocator.data, aiIndex, array->elements.size - moved,
-                              moved, 8);
-    array->elements.size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast
+template void BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141341e40  bscore/BSTScatterTable.h:1159
 namespace ns_BSTScatterTableBase_RemoveImpl_LatentPathingCallback {
@@ -1938,88 +1792,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_GameScript_BGSGame
 }
 
 // @f4 0x141342150  bscore/bstevent.h:166
-namespace ns_BSTEventSource_BSPathEvent_UnregisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_BSPathEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pPendingRegistersA;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast(SinkArray* list, uint32_t index, uint32_t count);
-
-// Removes a sink (or queues the removal while an event is being sent) and drops it from the pending additions.
-void BSTEventSource_BSPathEvent_UnregisterSink(BSTEventSource_BSPathEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pPendingUnregistersA;
-        if (source->pPendingUnregistersA.Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        uint32_t found = list->Find(pSink);
-        if (found != 0xFFFFFFFF)
-            BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_RemoveFast(list, found, 1);
-    }
-    uint32_t index = source->pPendingRegistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingRegistersA.RemoveAt(index);
-    uint32_t count = source->mLock.lockCount;
-    if (count - 1 == 0)
-    {
-        source->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&source->mLock.lockCount, 0, count);
-    }
-    else
-    {
-        _InterlockedDecrement((long*)&source->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_BSPathEvent_UnregisterSink
+template void BSTEventSource<BSPathEvent>::UnregisterSink(BSTEventSink<BSPathEvent>*);
 
 // @f4 0x142ad3f30  bsscript/bsscriptconstants.h:46
 namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSGameScriptPathingCallbackMgr {

@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/ExamineConfirmMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -27,6 +28,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140b14ba0  game/interface/menus/ExamineConfirmMenu.cpp:37
 namespace ns_ExamineConfirmMenu_InitData_ctor {
@@ -1404,81 +1406,10 @@ void BGSTypedFormValuePair_ForEachPair_lambda_fb438109(void* arFunc, BSTArray_BS
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_fb438109
 
 // @f4 0x140b16a50  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_ExamineConfirmMenu {
-struct BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int {
-    uint64_t Key;
-    uint32_t Value;
-    uint32_t pad;
-    BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* pNext;
-};
-struct BSTScatterTableKernel {
-    uint32_t pad0;
-    uint32_t uiSize;
-    void* pad8;
-    BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* pTerminator;
-};
-bool BSTScatterTableKernel_GetAt_ExamineConfirmMenu(BSTScatterTableKernel* t, BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
-    BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* found = 0;
-    if (apTable) {
-        BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* e = &apTable[auiHashValue & (t->uiSize - 1)];
-        if (e && e->pNext) {
-            uint64_t k = *aKey;
-            do {
-                if (e->Key == k) {
-                    found = e;
-                    break;
-                }
-                e = e->pNext;
-            } while (e && e != t->pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *aValue = found->Value;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_ExamineConfirmMenu
+template bool BSTDefaultScatterTable<TESBoundObject*, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<TESBoundObject*, unsigned int>::TableEntry*, unsigned int, TESBoundObject* const&, unsigned int&) const;
 
 // @f4 0x140b16ac0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_ExamineConfirmMenu {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_ExamineConfirmMenu(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_ExamineConfirmMenu
+template void BSTDefaultScatterTable<TESBoundObject*, unsigned int>::TableBase::KillTable(void (&)(TESBoundObject* const&, const unsigned int&), bool);
 
 // @f4 0x140b16b80  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_ctor_ExamineConfirmMenu {
@@ -1519,56 +1450,7 @@ Registration* TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_ctor(Re
 }   // namespace ns_TMenuFactory_ExamineConfirmMenu_g_pExamineConfirmMenuNameA_ctor
 
 // @f4 0x140b16d10  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_ExamineConfirmMenu {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_ExamineConfirmMenu(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_ExamineConfirmMenu(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_ExamineConfirmMenu(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_ExamineConfirmMenu
+template BSTDefaultScatterTable<TESBoundObject*, unsigned int>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140b16e00  game/interface/menus/ExamineConfirmMenu.h:72
 namespace ns_ExamineConfirmMenu_InitData_dtor {
@@ -1587,12 +1469,6 @@ void ExamineConfirmMenu_InitData_dtor(char* self)
 
 // @f4 0x140b16e30
 namespace ns_ExamineConfirmMenu_InitDataBuild_dtor {
-class BSFixedString
-{
-public:
-    ~BSFixedString() throw();
-    void* pData;
-};
 
 class BSFixedStringCS
 {
@@ -1943,90 +1819,16 @@ void* ExamineConfirmMenu_InitDataScrap_scalar_deleting_dtor(void* apArg1, int ap
 }   // namespace ns_ExamineConfirmMenu_InitDataScrap_scalar_deleting_dtor
 
 // @f4 0x140b172a0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_ExamineConfirmMenu {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_ExamineConfirmMenu(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_ExamineConfirmMenu
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject*, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<TESBoundObject*, unsigned int, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140b17300  bscore/BSTScatterTable.h:301
-struct HashTable {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_ExamineConfirmMenu_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_ExamineConfirmMenu_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
-    TableEntry* presult = 0;
-    if (table) {
-        TableEntry* pentry = &table[hash & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = key;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
+template const BSTDefaultScatterTable<TESBoundObject*, unsigned int>::TableEntry* BSTDefaultScatterTable<TESBoundObject*, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<TESBoundObject*, unsigned int>::TableEntry*, unsigned int, TESBoundObject* const&) const;
 
 // @f4 0x140b17360  bscore/BSTScatterTable.h:1133
-extern "C" {
-void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-bool BSTScatterTableBase_GetAtImpl_ExamineConfirmMenu(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
-    uint8_t* found = nullptr;
-    if (table != nullptr) {
-        uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
-        uint8_t* cur = table + static_cast<uint64_t>(hash & (cap - 1)) * 0x18;
-        if (cur != nullptr && *reinterpret_cast<void* const*>(cur + 0x10) != nullptr) {
-            uint64_t key = *keyPtr;
-            do {
-                if (*reinterpret_cast<const uint64_t*>(cur) == key) {
-                    found = cur;
-                    break;
-                }
-                cur = *reinterpret_cast<uint8_t* const*>(cur + 0x10);
-            } while (cur != nullptr && cur != *reinterpret_cast<uint8_t* const*>(self + 0x10));
-        }
-    }
-    bool ok = (found != nullptr);
-    if (ok) {
-        *outVal = *reinterpret_cast<const uint32_t*>(found + 8);
-    }
-    return ok;
-}
+template bool BSTDefaultScatterTable<TESBoundObject*, unsigned int>::TableBase::GetAtImpl(TESBoundObject* const&, unsigned int&) const;
 
 // @f4 0x140b17450  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ExamineConfirmMenu {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_ExamineConfirmMenu()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ExamineConfirmMenu
+template void BSTDefaultScatterTable<TESBoundObject*, unsigned int>::TableKernel::NoOpFunctor(TESBoundObject* const&, const unsigned int&);
 
 // @f4 0x140b17460  bsdevices/UserEventDefines.h:100
 namespace ns_UserEvents_QAccept {
@@ -2100,7 +1902,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_E
 // @f4 0x142a835f0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2185,7 +1987,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Exa
 
 // @f4 0x142bcbf70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu()
 {
@@ -2193,7 +1995,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConf
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExamineConfirmMenu
 
 // @f4 0x142bcbf80
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfirmMenu()
 {
@@ -2201,7 +2003,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExamineConfi
 
 // @f4 0x142bcbf90
 namespace ns_atexit_UserEvents_QAccept_AcceptStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QAccept::AcceptStr'
 
 extern char UserEvents_QAccept_AcceptStr;
 void BSFixedString_dtor(void *object);
@@ -2211,7 +2013,7 @@ void atexit_UserEvents_QAccept_AcceptStr() { BSFixedString_dtor(&UserEvents_QAcc
 
 // @f4 0x142bcbfa0
 namespace ns_atexit_UserEvents_QLeftStick_LeftStickStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QLeftStick::LeftStickStr'
 
 extern char UserEvents_QLeftStick_LeftStickStr;
 void BSFixedString_dtor(void *object);

@@ -18,6 +18,7 @@
 #include "types/NiTimeController.h"
 #include "types/OBJ_LIGH.h"
 #include "TESObjectREFR.h"
+#include "NiPointer.h"
 
 // @f4 0x14031fec0  shared/tesforms/objects/TESLight.cpp:312
 namespace ns_TESObjectLIGH_Load {
@@ -362,15 +363,6 @@ public:
     uint8_t unknown188[0x8];
 };
 
-// src: PDB 1.10.155 (class template, member, the size, 0x8)
-template <class T>
-class NiPointer
-{
-public:
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
 
@@ -417,7 +409,7 @@ inline void NiSinCosQ(float afRadians, float& arSin, float& arCos)
 
 void TESObjectLIGH::Update(const NiPointer<NiLight>& aspLight, TESObjectREFR* apRequester, float afDeltaTime)
 {
-    NiPointLight* ppointLight = static_cast<NiPointLight*>(aspLight.m_pObject);
+    NiPointLight* ppointLight = static_cast<NiPointLight*>(aspLight.getPtr());
     if (data.flags & 8)
     {
         float foffset0 = 1.0f;
@@ -450,7 +442,7 @@ void TESObjectLIGH::Update(const NiPointer<NiLight>& aspLight, TESObjectREFR* ap
         if (!(fMovement + fMovementAmplitude > 0.0f))
             fMovement = 0.0f;
 
-        NiLight* pLight = aspLight.m_pObject;
+        NiLight* pLight = aspLight;
         NiPoint3 kTranslate(fMovement * fsin1, fMovement * fSin1, fMovement * fSin2); // Q14: holds the flicker movement translation, kept for the bytes (1198 B either way, but without it the translation component stores come out in field order instead of the game's order; the PDB lists no such local)
         pLight->m_kLocal.m_Translate.x = kTranslate.x;
         pLight->m_kLocal.m_Translate.y = kTranslate.y;
@@ -497,7 +489,7 @@ void TESObjectLIGH::Update(const NiPointer<NiLight>& aspLight, TESObjectREFR* ap
         float fcosdim;
         NiSinCosQ(foffset0, fsindim, fcosdim);
 
-        NiLight* pLight = aspLight.m_pObject;
+        NiLight* pLight = aspLight;
         pLight->m_fDimmer = (fcosdim * dimmerDelta + (1.0f - dimmerDelta)) * fFadeValue;
 
         float fMovementAmplitude = data.fFlickerMovementAmplitude;

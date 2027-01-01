@@ -5,28 +5,12 @@
 #include "MemoryManager.h"
 #include <math.h>
 #include <cmath>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141bd2420  gamebryo/corelibs/nimain/NiParticlesData.cpp:254
 // NiParticlesData_LoadBinary: geometry data LoadBinary: reads the vertex count and flags, the vertex, normal,
 // bound, colour, texture-coordinate and extra data arrays from the stream (older stream versions keep
 // some arrays inline), then the consistency flags and the two radius values.
-
-struct NiBinaryStream
-{
-    virtual void v00();
-    virtual void v01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void* buffer, size_t bytes);
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 struct NiStream
 {

@@ -293,7 +293,7 @@ bool* hkBufferedStreamWriter_seekTellSupported(hkBufferedStreamWriter* holder, b
 
 // @f4 0x1418974a0  Havok/common/base/system/io/writer/buffered/hkBufferedStreamWriter.cpp:145
 namespace ns_hkBufferedStreamWriter_seek {
-// hkBufferedStreamWriter_seek: 155 bytes, hkBufferedStreamWriter, virtual function slot 8.
+// hkBufferedStreamWriter::seek: 155 bytes, hkBufferedStreamWriter, virtual function slot 8.
 // Real name (PC_PDB_2019): hkBufferedStreamWriter::seek
 // Declaration: virtual hkResult hkBufferedStreamWriter::seek(int relOffset, hkStreamWriter::SeekWhence whence)
 // Decorated: ?seek@hkBufferedStreamWriter@@UEAA?AUhkResult@@HW4SeekWhence@hkStreamWriter@@@Z
@@ -466,7 +466,7 @@ void hkBufferedStreamWriter_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141897660

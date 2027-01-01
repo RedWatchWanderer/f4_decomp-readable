@@ -269,9 +269,9 @@ extern void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(Na
 struct PapyrusVM;
 struct VMDispatch {
   void (*precedingMethods[27])();
-  void (*bindNativeMethod)(PapyrusVM *, NativeFunctionBase *);
+  void (*BindNativeMethod)(PapyrusVM *, NativeFunctionBase *);
   void (*nextMethod)();
-  void (*setCallableFromTasklets)(PapyrusVM *, const char *, const char *,
+  void (*SetCallableFromTasklets)(PapyrusVM *, const char *, const char *,
                                   bool);
 };
 struct PapyrusVM {
@@ -408,9 +408,9 @@ void GameScript_BindBGSRefCollectionAliasToScript(PapyrusVM **apVM) {
     NativeFunctionBase *function =
         memory ? BSScript_NativeFunction1_BGSRefCollectionAlias_void_TESObjectREFR_ctor(memory, "AddRef", object, GameScript_mem_RefCollectionAlias_AddRef, apVM)
                : 0;
-    (*apVM)->methods->bindNativeMethod(*apVM, function);
+    (*apVM)->methods->BindNativeMethod(*apVM, function);
   }
-  (*apVM)->methods->setCallableFromTasklets(*apVM, object, "AddRef",
+  (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "AddRef",
                                                true);
   {
     void *memory = NativeFunctionBase::operator new(
@@ -418,27 +418,27 @@ void GameScript_BindBGSRefCollectionAliasToScript(PapyrusVM **apVM) {
     NativeFunctionBase *function =
         memory ? BSScript_NativeFunction1_BGSRefCollectionAlias_int_TESObjectREFR_ctor(memory, "Find", object, GameScript_mem_RefCollectionAlias_Find, apVM)
                : 0;
-    (*apVM)->methods->bindNativeMethod(*apVM, function);
+    (*apVM)->methods->BindNativeMethod(*apVM, function);
   }
-  (*apVM)->methods->setCallableFromTasklets(*apVM, object, "Find", true);
+  (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "Find", true);
   {
     void *memory = NativeFunctionBase::operator new(
         sizeof(NativeFunction0<BGSRefCollectionAlias, void>));
     NativeFunctionBase *function =
         memory ? BSScript_NativeFunction1_ctor_BGSRefCollectionAlias(memory, "GetAt", object, GameScript_mem_RefCollectionAlias_GetAt, apVM)
                : 0;
-    (*apVM)->methods->bindNativeMethod(*apVM, function);
+    (*apVM)->methods->BindNativeMethod(*apVM, function);
   }
-  (*apVM)->methods->setCallableFromTasklets(*apVM, object, "GetAt", true);
-  (*apVM)->methods->bindNativeMethod(
+  (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "GetAt", true);
+  (*apVM)->methods->BindNativeMethod(
       *apVM, new NativeFunction0<BGSRefCollectionAlias, unsigned>(
                     "GetCount", object, GameScript_mem_RefCollectionAlias_GetCount, BSScript_NativeFunction0_BGSRefCollectionAlias_unsigned_int_vftable));
-  (*apVM)->methods->setCallableFromTasklets(*apVM, object, "GetCount",
+  (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "GetCount",
                                                true);
-  (*apVM)->methods->bindNativeMethod(
+  (*apVM)->methods->BindNativeMethod(
       *apVM, new NativeFunction0<BGSRefCollectionAlias, void>(
                     "RemoveAll", object, GameScript_mem_RefCollectionAlias_RemoveAll, BSScript_NativeFunction0_BGSRefCollectionAlias_void_vftable));
-  (*apVM)->methods->setCallableFromTasklets(*apVM, object, "RemoveAll",
+  (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "RemoveAll",
                                                true);
   {
     void *memory = NativeFunctionBase::operator new(
@@ -447,9 +447,9 @@ void GameScript_BindBGSRefCollectionAliasToScript(PapyrusVM **apVM) {
         memory
             ? BSScript_NativeFunction1_BGSRefCollectionAlias_void_TESObjectREFR_ctor(memory, "RemoveRef", object, GameScript_mem_RefCollectionAlias_RemoveRef, apVM)
             : 0;
-    (*apVM)->methods->bindNativeMethod(*apVM, function);
+    (*apVM)->methods->BindNativeMethod(*apVM, function);
   }
-  (*apVM)->methods->setCallableFromTasklets(*apVM, object, "RemoveRef",
+  (*apVM)->methods->SetCallableFromTasklets(*apVM, object, "RemoveRef",
                                                true);
   registration.restore();
 }
@@ -974,7 +974,7 @@ void* BSScript_TypeTraits_BGSRefCollectionAlias_ExtractFromVariable(const void* 
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0xa5u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0xa5u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -983,7 +983,7 @@ void* BSScript_TypeTraits_BGSRefCollectionAlias_ExtractFromVariable(const void* 
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0xa5u, handle);
             }
         }
@@ -1540,7 +1540,7 @@ void init_ScriptShared_sUserFlagConditional_BGSBGSRefCollectionAliasBindings()
 
 // @f4 0x142bf8ec0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSRefCollectionAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSRefCollectionAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1550,7 +1550,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSRefCollectionAliasBindings
 
 // @f4 0x142bf8ed0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSRefCollectionAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSRefCollectionAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1560,7 +1560,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSRefCollectionAliasBindings
 
 // @f4 0x142bf8ee0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSRefCollectionAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSRefCollectionAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1570,7 +1570,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSRefCollectionAliasBindings() 
 
 // @f4 0x142bf8ef0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSRefCollectionAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSRefCollectionAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1580,7 +1580,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSRefCollectionAliasBindings()
 
 // @f4 0x142bf8f00
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefCollectionAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSRefCollectionAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1590,7 +1590,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefCollectionA
 
 // @f4 0x142bf8f10
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSBGSRefCollectionAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSBGSRefCollectionAliasBindings;
 void BSFixedString_dtor(void *object);

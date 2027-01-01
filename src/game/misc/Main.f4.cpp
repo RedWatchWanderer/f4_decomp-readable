@@ -1,4 +1,5 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -679,16 +680,6 @@ void Main::Shutdown() {
 
 // @f4 0x140d37830  game/misc/Main.cpp:3319
 namespace ns_Main_Main_AudioInit {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char *apString);
-    ~BSFixedString();
-    BSFixedString &operator=(BSFixedString &&aRhs);
-
-    void *pData;
-};
 
 extern void BSAudioCallbacks_DoNothingPostProcessFunc();
 extern void TESAudio_AudioThreadPostProc();
@@ -816,14 +807,6 @@ static inline void* HeapAllocate(size_t size, uint32_t alignment, bool aligned)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Instance_cbuffer.Allocate(size, alignment, aligned);
 }
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* text);
-    ~BSFixedString();
-    void* pData;
-};
 
 struct Flags64 { void Set(uint64_t m) { bits |= m; } uint64_t bits; };
 struct SceneObj
@@ -2226,7 +2209,7 @@ public:
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-bool IsDwordAt1ECPositive(const unsigned int* apValue);
+bool UI_UseFreezeFrameMenuBackground(const unsigned int* apValue);
 
 
 namespace InterfaceStrings { const BSFixedString& QPipboyMenu(); }
@@ -2317,7 +2300,7 @@ void Main::DrawWorld_And_UI(bool abBackground)
         {
             DrawWorld::Begin();
             bool bFreezeFrame;
-            if (!(bPauseMenuDrawOptimization_uValue_str && IsDwordAt1ECPositive((const unsigned int*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) && !bFreezeFrameForced)
+            if (!(bPauseMenuDrawOptimization_uValue_str && UI_UseFreezeFrameMenuBackground((const unsigned int*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) && !bFreezeFrameForced)
             {
                 bFreezeFrame = false;
                 if (taaSavedS)
@@ -3576,7 +3559,7 @@ struct RefArray {
     RefIterator end() const { return RefIterator(empty() ? 0 : pBuffer + iSize); }
 };
 
-static inline bool AlwaysTrue() {
+static inline bool Scaleform_Render_TGA_TGAFileImageSource_GetMipmapCount() {
     return true;
 }
 
@@ -3586,7 +3569,7 @@ extern void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Remove(RefArr
 
 void BSTArray_ConditionalRemove_lambda_5101354c(RefArray* arr, void*, bool removeFast) {
     RefIterator it = arr->begin();
-    while (AlwaysTrue() && it != arr->end()) {
+    while (Scaleform_Render_TGA_TGAFileImageSource_GetMipmapCount() && it != arr->end()) {
         if (*it && (((void* (*)(ObjectRef*))(*it)->vtable[0x460 / 8])(*it) != 0 || (*it)->flag == 1) && (*it)->cell) {
             if ((*it)->cell->state == 8) {
                 ++Main_iSceneIsComplex;

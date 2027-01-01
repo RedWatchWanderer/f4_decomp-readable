@@ -201,7 +201,7 @@ struct ThreadContext {
 
 struct AllocatorVtable {
     void* unk00;
-    void* (*unk08)(void* allocator, uint32_t size);
+    void* (*blockAlloc)(void* allocator, uint32_t size);
 };
 
 struct Allocator {
@@ -224,7 +224,7 @@ void* hkWin32FileSystem_createIterator(void* owner, Win32Impl** out, const void*
 {
     ThreadContext* context = (ThreadContext*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Allocator* allocator = (Allocator*)context->allocator;
-    Win32Impl* impl = (Win32Impl*)allocator->vtable->unk08(allocator, 0x30);
+    Win32Impl* impl = (Win32Impl*)allocator->vtable->blockAlloc(allocator, 0x30);
 
     if (impl)
     {
@@ -447,7 +447,7 @@ void Win32Impl_dtor(Win32Impl* object)
 
 // @f4 0x1416dd9f0  Havok/common/base/system/io/filesystem/hkFileSystem.h:180
 namespace ns_hkFileSystem_Iterator_Impl_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -487,7 +487,7 @@ void hkFileSystem_Iterator_Impl_operator_delete(GameObject* object, uint64_t ind
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1416ddaa0

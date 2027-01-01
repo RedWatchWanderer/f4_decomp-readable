@@ -1,4 +1,5 @@
 // Functions of bsresource/BSResourceLooseFiles in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <string.h>
@@ -42,16 +43,6 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
-};
-
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-    const char* QString() const;
-
-    const char* pData;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -166,16 +157,6 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
 
     uint32_t uiPrevious;
-};
-
-class BSFixedString {
-public:
-    BSFixedString(const char* apString);
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-    const char* QString() const;
-
-    const char* pData;
 };
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -436,13 +417,6 @@ namespace BSStringPool {
 
 // Q5: private copy of the layout-only shared BSFixedString (the shared header declares no members yet); methods by
 // their symbol-map names
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& arString);
-    ~BSFixedString();
-
-    BSStringPool::Entry* pData;   // 0x0
-};
 
 // src: PC_PDB_2019 BSSystemFile (16 bytes)
 class BSSystemFile {
@@ -532,11 +506,6 @@ LooseFileStream::LooseFileStream(const BSFixedString& aPrefix, const BSFixedStri
 
 // @f4 0x141b85830  bsresource/BSResourceLooseFiles.cpp:796
 namespace ns_BSResource_LooseFileStream_dtor {
-struct BSFixedString
-{
-    ~BSFixedString();
-    const char* data;
-};
 
 class BSSystemFile
 {
@@ -611,13 +580,6 @@ namespace ns_BSResource_LooseFileStreamBase_dtor {
 // BSResource::(anonymous namespace)::LooseFileStreamBase::~LooseFileStreamBase() (BSResource/BSResourceLooseFiles.cpp):
 // closes the file by moving an empty BSSystemFile into it, then destroys the members.
 
-// src: PC_PDB_2019 (BSFixedString)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* pData;
-};
 
 // src: PC_PDB_2019 (BSSystemFile)
 class BSSystemFile

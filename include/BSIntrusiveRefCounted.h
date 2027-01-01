@@ -7,7 +7,7 @@
 // is written inline.
 #pragma once
 #include "f4_common.h"
-#if defined(BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS)
+#if defined(BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS) || defined(BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS)
 #include <intrin.h>
 #endif
 
@@ -23,7 +23,11 @@ public:
     unsigned int DecRef();   // 0x140003ed0
 #endif
 
+#if defined(BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS)
+    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<volatile long*>(&uiRefCount)); }   // 0x14000e100; opt-in like DecRef
+#else
     unsigned int IncRef();   // 0x14000e100
+#endif
 
 protected:
     ~BSIntrusiveRefCounted() {}   // 0x14000d6e0 (empty)

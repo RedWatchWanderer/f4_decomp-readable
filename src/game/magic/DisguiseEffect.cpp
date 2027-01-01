@@ -309,6 +309,7 @@ void DisguiseEffect::InitiateDetectionCheck()
 }   // namespace ns_DisguiseEffect_InitiateDetectionCheck
 
 // @f4 0x140c5b4f0  game/magic/DisguiseEffect.cpp:154
+// src: PDB 1.10.155 name DisguiseEffect::Instantiate.
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -334,7 +335,7 @@ struct Effect {
 
 // Allocates, constructs, and initializes an active effect instance under guarded TLS tag 0x5c.
 // src: PC_PDB_2019 0x140c5b4f0
-void* CreateEffect(void* a, void* b, void* c) {
+void* DisguiseEffect_Instantiate(void* a, void* b, void* c) {
     AutoTag guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1201,7 +1202,7 @@ void init_bhkConvert_vHk2BSScaleSC_DisguiseEffect()
 // @f4 0x142bd4ed0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1215,7 +1216,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bd4f30
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisguiseEffect()
 {
@@ -1223,7 +1224,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisguiseEff
 
 // @f4 0x142bd4f40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisguiseEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisguiseEffect()
 {
@@ -1232,7 +1233,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisguiseEffe
 
 // @f4 0x142bd4f50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisguiseEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisguiseEffect()
 {

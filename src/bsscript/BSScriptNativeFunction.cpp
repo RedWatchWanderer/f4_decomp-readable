@@ -1,4 +1,5 @@
 // Functions of bsscript/BSScriptNativeFunction in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdlib.h>
@@ -309,10 +310,6 @@ void BSScript_NF_util_NativeFunctionBase_SetCallableFromTasklets(layout::NF_util
 
 // @f4 0x14270d970  bsscript/BSScriptNativeFunction.cpp:165
 namespace ns_BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction {
-class BSFixedString {
-public:
-    void* pData;
-};
 
 void BSFixedString_ctor_char(BSFixedString* self, const char* text);
 void BSFixedString_ctor_2(BSFixedString* self, const BSFixedString* source);
@@ -383,9 +380,6 @@ NativeFunctionBase* BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunct
 
 // @f4 0x14270da50  bsscript/BSScriptNativeFunction.cpp:184
 namespace ns_BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2 {
-struct BSFixedString {
-    void* pData;
-};
 
 struct VDescTable {
     uint64_t pEntries;
@@ -983,7 +977,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptNativeFunction
 
 // @f4 0x142c07610
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptNativeFunction {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptNativeFunction;
 void BSFixedString_dtor(void *object);
@@ -992,7 +986,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptNativeFunction() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptNativeFunction
 
 // @f4 0x142c07620
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptNativeFunction;
 void BSFixedString_dtor(void *object);
@@ -1001,7 +995,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptNativeFunction() { BSFix
 
 // @f4 0x142c07630
 namespace ns_atexit_sNativeFilenameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sNativeFilenameC'
 
 extern char sNativeFilenameC;
 void BSFixedString_dtor(void *object);
@@ -1011,7 +1005,7 @@ void atexit_sNativeFilenameC() { BSFixedString_dtor(&sNativeFilenameC); }
 
 // @f4 0x142c07640
 namespace ns_atexit_sNativeParam10NameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sNativeParam10NameC'
 
 extern char sNativeParam10NameC;
 void BSFixedString_dtor(void *object);
@@ -1021,7 +1015,7 @@ void atexit_sNativeParam10NameC() { BSFixedString_dtor(&sNativeParam10NameC); }
 
 // @f4 0x142c07650
 namespace ns_atexit_sNativeParam11NameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sNativeParam11NameC'
 
 extern char sNativeParam11NameC;
 void BSFixedString_dtor(void *object);
@@ -1031,7 +1025,7 @@ void atexit_sNativeParam11NameC() { BSFixedString_dtor(&sNativeParam11NameC); }
 
 // @f4 0x142c07660
 namespace ns_atexit_sNativeParam1NameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sNativeParam1NameC'
 
 extern char sNativeParam1NameC;
 void BSFixedString_dtor(void *object);
@@ -1041,7 +1035,7 @@ void atexit_sNativeParam1NameC() { BSFixedString_dtor(&sNativeParam1NameC); }
 
 // @f4 0x142c07670
 namespace ns_atexit_sNativeParam2NameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sNativeParam2NameC'
 
 extern char sNativeParam2NameC;
 void BSFixedString_dtor(void *object);
@@ -1051,7 +1045,7 @@ void atexit_sNativeParam2NameC() { BSFixedString_dtor(&sNativeParam2NameC); }
 
 // @f4 0x142c07680
 namespace ns_atexit_sNativeParam3NameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sNativeParam3NameC'
 
 extern char sNativeParam3NameC;
 void BSFixedString_dtor(void *object);
@@ -1061,7 +1055,7 @@ void atexit_sNativeParam3NameC() { BSFixedString_dtor(&sNativeParam3NameC); }
 
 // @f4 0x142c07690
 namespace ns_atexit_sNativeParam4NameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sNativeParam4NameC'
 
 extern char sNativeParam4NameC;
 void BSFixedString_dtor(void *object);
@@ -1070,7 +1064,7 @@ void atexit_sNativeParam4NameC() { BSFixedString_dtor(&sNativeParam4NameC); }
 }   // namespace ns_atexit_sNativeParam4NameC
 
 // @f4 0x142c076a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sNativeParam5NameC'
 
 extern char sNativeParam5NameC;
 void BSFixedString_dtor(void *object);
@@ -1079,7 +1073,7 @@ void atexit_sNativeParam5NameC() { BSFixedString_dtor(&sNativeParam5NameC); }
 
 // @f4 0x142c076b0
 namespace ns_atexit_sNativeParam6NameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sNativeParam6NameC'
 
 extern char sNativeParam6NameC;
 void BSFixedString_dtor(void *object);
@@ -1089,7 +1083,7 @@ void atexit_sNativeParam6NameC() { BSFixedString_dtor(&sNativeParam6NameC); }
 
 // @f4 0x142c076c0
 namespace ns_atexit_sNativeParam7NameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sNativeParam7NameC'
 
 extern char sNativeParam7NameC;
 void BSFixedString_dtor(void *object);
@@ -1099,7 +1093,7 @@ void atexit_sNativeParam7NameC() { BSFixedString_dtor(&sNativeParam7NameC); }
 
 // @f4 0x142c076d0
 namespace ns_atexit_sNativeParam8NameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sNativeParam8NameC'
 
 extern char sNativeParam8NameC;
 void BSFixedString_dtor(void *object);
@@ -1109,7 +1103,7 @@ void atexit_sNativeParam8NameC() { BSFixedString_dtor(&sNativeParam8NameC); }
 
 // @f4 0x142c076e0
 namespace ns_atexit_sNativeParam9NameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sNativeParam9NameC'
 
 extern char sNativeParam9NameC;
 void BSFixedString_dtor(void *object);
@@ -1119,7 +1113,7 @@ void atexit_sNativeParam9NameC() { BSFixedString_dtor(&sNativeParam9NameC); }
 
 // @f4 0x142c076f0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptNativeFunction {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptNativeFunction;
 void BSFixedString_dtor(void *object);
@@ -1129,7 +1123,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptNativeFunction() { BSFixedS
 
 // @f4 0x142c07700
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptNativeFunction {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptNativeFunction;
 void BSFixedString_dtor(void *object);
@@ -1139,7 +1133,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptNativeFunction() { BSFixed
 
 // @f4 0x142c07710
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptNativeFunction {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptNativeFunction;
 void BSFixedString_dtor(void *object);

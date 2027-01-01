@@ -1,4 +1,5 @@
 // Functions of bshavok/bhkCharRigidBodyController in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -26,6 +27,7 @@
 #include "types/ScrapHeap.h"
 #include "types/NiRTTI.h"
 #include "types/bhkCharacterRigidBody.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1599,7 +1601,7 @@ struct hknpSetBodyShapeCommand
     void* m_shape;
 };
 
-void* hkPrimaryCommandDispatcher_exec(void*, void*);
+void hkPrimaryCommandDispatcher_exec(void*, void*);
 
 bool bhkCharRigidBodyController_SetShapeImpl(bhkCharRigidBodyController* apArg1, void* apShape)
 {
@@ -4309,25 +4311,8 @@ void*bhkCharacterRigidBody::GethkLinearVelocity() const
 }   // namespace ns_bhkCharacterRigidBody_GethkLinearVelocity
 
 // @f4 0x141dcd850  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_bhkCharProxyController {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_InitialReserve_bhkCharProxyController(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_bhkCharProxyController(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_InitialReserve_bhkCharProxyController
+class bhkCharProxyController;
+template bool BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x141dcd8e0  bshavok/bhkCharacterRigidBody.h:138
 namespace ns_bhkCharacterRigidBody_SetPosition {

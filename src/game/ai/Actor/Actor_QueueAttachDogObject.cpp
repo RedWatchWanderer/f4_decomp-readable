@@ -1,3 +1,4 @@
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -29,6 +30,7 @@
 #include "BSHandleRefObject.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "BSFixedString.h"
 
 // src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
 inline void operator delete(void* apPtr)
@@ -72,7 +74,6 @@ class BSAnimationGraphManager;
 struct BSAnimationUpdateData;
 enum BSEventNotifyControl;
 class BSFaceGenNiNode;
-class BSFixedString;
 struct BSMovementDataChangedEvent;
 class BSPathingRequest;
 struct BSSubGraphActivationUpdate;
@@ -315,18 +316,6 @@ namespace BSStringPool
     class Entry;
 }
 
-// src: PDB 1.10.155 (members, the constructors, the destructor, the assignment)
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const char* apString);
-    ~BSFixedString();
-
-    BSFixedString& operator=(const BSFixedString& arString);
-
-    BSStringPool::Entry* pData;
-};
 
 // src: PDB 1.10.155 (member, the size, 0x18)
 struct MovementHandlerOutputDataLargeDelta
@@ -449,7 +438,6 @@ class BGSLoadFormBuffer;
 class BGSPreviewTransform;
 class BGSSaveFormBuffer;
 class BGSSoundTagComponent;
-class BSFixedString;
 class TESFile;
 struct FORM;
 struct FORM_GROUP;

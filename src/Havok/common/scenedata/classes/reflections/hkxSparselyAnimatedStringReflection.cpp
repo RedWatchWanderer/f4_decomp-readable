@@ -11,7 +11,7 @@
 
 // @f4 0x141ab9150  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedStringReflection.cpp:71
 namespace ns_finishLoadedObjecthkxSparselyAnimatedString {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
+// Same code as 0x1417b9d40 (matched).
 
 extern uint8_t hkxSparselyAnimatedString_vftable;
 
@@ -26,7 +26,7 @@ void finishLoadedObjecthkxSparselyAnimatedString(void* p)
 
 // @f4 0x141ab9170  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedStringReflection.cpp:77
 namespace ns_cleanupLoadedObjecthkxSparselyAnimatedString {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkxSparselyAnimatedString;
 
@@ -80,7 +80,7 @@ void hkxSparselyAnimatedString_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkxSparselyAnimatedString_operator_delete
 

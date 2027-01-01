@@ -706,7 +706,7 @@ struct StrokePath
     size_t Path_MaxPages;
     StrokeVertex** Path_Pages;
 
-    void Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_allocPage(size_t page);
+    void Scaleform_Render_ArrayPaged_StrokeVertex_allocPage(size_t page);
     void Scaleform_Render_StrokePath_AddVertex(const StrokeVertex& vertex);
 };
 
@@ -725,7 +725,7 @@ void StrokePath::Scaleform_Render_StrokePath_AddVertex(const StrokeVertex& v)
     }
     size_t page = Path_Size >> 4;
     if (page >= Path_NumPages)
-        Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_allocPage(page);
+        Scaleform_Render_ArrayPaged_StrokeVertex_allocPage(page);
     Path_Pages[page][Path_Size & 15] = v;
     ++Path_Size;
 }
@@ -2323,14 +2323,14 @@ struct Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16
     StrokeVertex** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_allocPage(Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16* container, uint64_t index);
+void Scaleform_Render_ArrayPaged_StrokeVertex_allocPage(Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16* container, uint64_t index);
 
 void Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_PushBack(Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16* container, StrokeVertex* val)
 {
     uint64_t index = container->Size >> 4;
     if (index >= container->NumPages)
     {
-        Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_allocPage(container, index);
+        Scaleform_Render_ArrayPaged_StrokeVertex_allocPage(container, index);
     }
     uint32_t slot = (uint32_t)container->Size & 0xf;
     StrokeVertex* block = container->Pages[index];
@@ -2410,8 +2410,8 @@ extern "C" void Scaleform_Render_ArrayUnsafe_Resize_StrokeSorter(Scaleform_Rende
 }   // namespace ns_Scaleform_Render_ArrayUnsafe_Resize_StrokeSorter
 
 // @f4 0x142387db0  Scaleform/render/Render_Stroker.cpp:92
-// src: REASONED copies the observed fields in order.
-void CopyDword4To4CAndCTo50(uint32_t* dest, const uint32_t* src) {
+// src: PDB 1.10.155 name Scaleform::Render::Stroker::SetToleranceParam; description (ours): copies the observed fields in order.
+void Scaleform_Render_Stroker_SetToleranceParam(uint32_t* dest, const uint32_t* src) {
     dest[19] = src[1];
     dest[20] = src[3];
 }
@@ -2839,10 +2839,11 @@ void* Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType(Scaleform_Rend
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_PathType
 
 // @f4 0x142388690  Scaleform/render/render_containers.h:250
+// src: PDB 1.10.155 name Scaleform::Render::ArrayPaged::allocPage.
 extern void* Scaleform_Render_LinearHeap_Alloc(void*, size_t);
 
 // src: REASONED allocates or grows the arena-backed pointer table and installs the allocated block at the requested index.
-void InsertArenaPointerTableBlockOfSizeC0(layout::Render_ArrayPaged_StrokeVertex* fields, size_t index) {
+void Scaleform_Render_ArrayPaged_StrokeVertex_allocPage(layout::Render_ArrayPaged_StrokeVertex* fields, size_t index) {
     if (index >= fields->MaxPages) {
         if (fields->Pages) {
             void* table = Scaleform_Render_LinearHeap_Alloc(reinterpret_cast<void*>(fields->pHeap), 16 * fields->MaxPages);
@@ -3521,14 +3522,14 @@ struct Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16
     StrokeVertex** Pages;
 };
 
-void Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_allocPage(Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16* object, uint64_t blockIndex);
+void Scaleform_Render_ArrayPaged_StrokeVertex_allocPage(Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16* object, uint64_t blockIndex);
 
 StrokeVertex* Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_dataPtr(Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16* object)
 {
     uint64_t blockIndex = object->Size >> 4;
     if (blockIndex >= object->NumPages)
     {
-        Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_allocPage(object, blockIndex);
+        Scaleform_Render_ArrayPaged_StrokeVertex_allocPage(object, blockIndex);
     }
     uint32_t slot = (uint32_t)object->Size & 0xf;
     StrokeVertex* block = object->Pages[blockIndex];
@@ -3537,6 +3538,7 @@ StrokeVertex* Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_dat
 }   // namespace ns_Scaleform_Render_ArrayPaged_Scaleform_Render_StrokeVertex_4_16_dataPtr
 
 // @f4 0x142389670  Scaleform/render/render_containers.h:271
+// src: PDB 1.10.155 name Scaleform::Render::ArrayPaged::dataPtr.
 class MemoryHeap;
 
 // A 16-byte element of the paged array (16 elements per 256-byte page).
@@ -3549,7 +3551,7 @@ struct PagedArrayItem
 // Scaleform-style ArrayPaged (PageShift 4) whose pages come from a heap.
 struct PagedItemArray
 {
-    PagedArrayItem* GetNextFreeItem();
+    PagedArrayItem* dataPtr();
     void Scaleform_Render_ArrayPaged_allocPage_StrokeSorter_VertexType(size_t pageIndex);
 
     MemoryHeap* heap;         // 00
@@ -3559,9 +3561,9 @@ struct PagedItemArray
     PagedArrayItem** Pages;   // 20
 };
 
-// src: reasoned name: makes sure the page for index `size` exists (allocating it through the heap) and
+// description (ours): makes sure the page for index `size` exists (allocating it through the heap) and
 // returns the slot one past the last element, as Scaleform's ArrayPaged does before a push.
-PagedArrayItem* PagedItemArray::GetNextFreeItem()
+PagedArrayItem* PagedItemArray::dataPtr()
 {
     size_t pageIndex = Size >> 4;
     if (pageIndex >= NumPages) {

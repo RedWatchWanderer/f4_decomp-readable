@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 // @f4 0x141de16b0  Havok/behavior/behavior/classes/reflections/hkbDampingModifierReflection.cpp:273
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbDampingModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjecthkbDampingModifier(void* apThis)
 
 // @f4 0x141de16d0  Havok/behavior/behavior/classes/reflections/hkbDampingModifierReflection.cpp:279
 namespace ns_cleanupLoadedObjecthkbDampingModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbDampingModifier;
 

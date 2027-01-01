@@ -17,7 +17,7 @@ void BSTScatterTableBase_dtor_uint_BSFixedString(void* ptr);
 
 struct ReleaseVTable {
     void* reserved;
-    void (*release)(void* object);
+    void (*DeleteThis)(void* object);
 };
 
 struct RefObj {
@@ -71,14 +71,14 @@ void NiSkinInstance_dtor(NiSkinInstance* self) {
     if (first) {
         long remaining = _InterlockedDecrement(&first->m_uiRefCount);
         if (!remaining)
-            first->vtable->release(first);
+            first->vtable->DeleteThis(first);
     }
 
     RefObj* second = self->m_spSkinData;
     if (second) {
         long remaining = _InterlockedDecrement(&second->m_uiRefCount);
         if (!remaining)
-            second->vtable->release(second);
+            second->vtable->DeleteThis(second);
     }
 
     self->vftable = NiRefObject_vftable;

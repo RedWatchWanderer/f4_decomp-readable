@@ -1,4 +1,10 @@
 // Functions of bsscript/BSScriptUtilities in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <stdlib.h>
@@ -42,9 +48,6 @@
 #include "shared/MapEntry.h"
 #include "shared/BSStorage.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableScrapAllocator.h"
 #include "shared/StreamBuffer.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/ScrapHeap.h"
@@ -59,6 +62,10 @@
 #include "layout/BSScript_StructTypeInfo.h"
 #include "layout/BSTSmartPointer_ObjectTypeInfo.h"
 #include "layout/BSTSmartPointer_StructTypeInfo.h"
+#include "BSTArray.inl"
+#include "BSTSmartPointer.h"
+#include "BSTScrapHashMap.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x14270deb0  bsscript/BSScriptUtilities.cpp:262
 struct TargetStruct
@@ -1004,6 +1011,14 @@ BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>& WritableStringTable
 
 // @f4 0x14270eb40  bsscript/BSScriptUtilities.cpp:487
 namespace ns_BSScript_Internal_WritableStringTable_GetReferenceMap {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> class BSTScatterTableScrapAllocator {};
 // src: PC_PDB_2019 0x14270eb40
 // BSScript/BSScriptUtilities.cpp
 
@@ -1253,6 +1268,14 @@ unsigned char BSScript_Internal_ReadableTypeTable_ReadObjTable(__int64, __int64,
 unsigned char BSScript_Internal_ReadableTypeTable_ReadStructTable(__int64, __int64, __int64, __int64, int);
 void BSTScatterTableBase_ReserveImpl_ReadableTypeTable(__int64, int);
 
+struct BSStorage {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual int Read(int, __int64);
+};
+
 unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aInput, __int64 arSaveLoadInterface, __int64 arVM)
 {
     __int64 v1008;
@@ -1294,14 +1317,14 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
 
 
     uistructTypeCount = (unsigned int)(uiobjTypeCount);
-    v1022 = (int)((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1008) + 32)))((__int64)(aInput), (int)((int)(v1013)), (__int64)(v1014));
+    v1022 = (int)reinterpret_cast<BSStorage*>(aInput)->Read((int)((int)(v1013)), (__int64)(v1014));
     if (v1022 == (unsigned int)0) {
         v1031 = (__int64)(*(__int64*)((char*)(aInput)));
         uiobjTypeCount = (unsigned int)(v_lh1);
         v1032 = (__int64)((__int64)&v_lh1);
         v1033 = (unsigned int)((int)4);
 
-        v1039 = (int)((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1031) + 32)))((__int64)(aInput), (int)((int)(v1033)), (__int64)(v1032));
+        v1039 = (int)reinterpret_cast<BSStorage*>(aInput)->Read((int)((int)(v1033)), (__int64)(v1032));
         if (v1039 == (unsigned int)0) {
             uistructTypeCount = (unsigned int)(v_lh1);
             bretVal = ((unsigned char)1);
@@ -1405,6 +1428,13 @@ void* ReadableTypeTable::BSScript_Internal_ReadableTypeTable_GetSaveTypeInfo() {
 
 // @f4 0x14270f3e0  bsscript/BSScriptUtilities.cpp:658
 namespace ns_BSScript_Internal_ReadableTypeTable_ReadObjTable {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
 // src: PC_PDB_2019 0x141b41ca0
 class BSFixedString {
 public:
@@ -1937,6 +1967,7 @@ void BSScript_Internal_WritableTypeTable_dtor(uint64_t self)
 
 // @f4 0x14270faa0  bsscript/BSScriptUtilities.cpp:784
 namespace ns_BSScript_Internal_WritableTypeTable_AddToTypeTable_ObjectTypeInfo {
+template <class Entry> class BSTScatterTableScrapAllocator {};
 // src: PC_PDB_2019 0x14270faa0 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration, template argument and layout names of the
 // stand-in types; the typedef names in the scatter-table traits and the local name for the object map are
@@ -3864,10 +3895,6 @@ struct ObjectTypeInfo {
     long uiRefCount;
     void* sName;
     ObjectTypeInfo* pParentTypeInfo;
-};
-
-struct BSFixedString {
-    void* pData;
 };
 
 struct BSScript_Object {
@@ -6357,26 +6384,11 @@ InitializedOwner* BSScrapArray_BSScript_Internal_ReadableStringTable_StringEntry
 
 // @f4 0x1427144f0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_ReadableStringTable {
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
-
-struct BSTArray {
-    void* pScrapHeap;                      // 0x00
-    BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
-    BSTArrayBase base;                // 0x18 size
+struct StringEntry {
+    uint64_t f[2];   // size 0x10
 };
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-
-BSTArray* BSTArray_ctor_ReadableStringTable(BSTArray* self)
-{
-    self->pScrapHeap = 0;
-    self->allocator.data = 0;
-    self->allocator.capacity = 0;
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
 }   // namespace ns_BSTArray_ctor_ReadableStringTable
+template BSTArray<ns_BSTArray_ctor_ReadableStringTable::StringEntry, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x142714520  bscore/bstscraphashmap.h:61
 namespace ns_BSTDefaultScrapScatterTable_ctor_ObjectTypeInfo {
@@ -6880,15 +6892,8 @@ void* BSTScatterTableScrapAllocator_ctor_ObjectTypeInfo(BSTScatterTableScrapAllo
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_ObjectTypeInfo
 
 // @f4 0x142714b10  bscore/bstscraphashmap.h:32
-namespace ns_BSTScatterTableScrapAllocator_ctor_Internal {
-struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
-
-void* BSTScatterTableScrapAllocator_ctor_Internal(BSTScatterTableScrapAllocator* apArg1)
-{
-    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableScrapAllocator_ctor_Internal
+namespace ns_BSTScatterTableScrapAllocator_ctor_Internal { class SaveTypeInfo; }   // BSScript::Internal::ReadableTypeTable::SaveTypeInfo
+template BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ns_BSTScatterTableScrapAllocator_ctor_Internal::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
 
 // @f4 0x142714b50  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_StructTypeInfo {
@@ -8605,40 +8610,8 @@ void BSTScatterTableKernel_DestructEntry_BSScript_StructTypeInfo_BSTScatterTable
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator
 
 // @f4 0x1427168a0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSScriptUtilities_2 {
-
-struct HashTable
-{
-    uint32_t count;
-    uint32_t capacity;
-    HashEntry* freeEntry;
-    HashEntry* end;
-};
-
-HashEntry* BSTScatterTableKernel_GetAt_BSScriptUtilities_2(const HashTable* table, HashEntry* apTable, uint32_t aHashValue, const uintptr_t& aKey)
-{
-    HashEntry* presult = 0;
-    if (apTable)
-    {
-        size_t index = size_t(table->capacity - 1) & size_t(aHashValue);
-        HashEntry* pentry = apTable + index;
-        if (pentry && pentry->next)
-        {
-            uintptr_t searchKey = aKey;
-            do
-            {
-                if (pentry->key == searchKey)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != table->end);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSScriptUtilities_2
+namespace ns_BSTScatterTableKernel_GetAt_BSScriptUtilities_2 { class SaveTypeInfo; }   // BSScript::Internal::ReadableTypeTable::SaveTypeInfo
+template const BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_GetAt_BSScriptUtilities_2::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_GetAt_BSScriptUtilities_2::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_GetAt_BSScriptUtilities_2::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x142716900  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_ReadableTypeTable {
@@ -8876,38 +8849,8 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator
 
 // @f4 0x142716e70  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_ReadableTypeTable {
-
-// Hash-map bookkeeping: bucket count (power of two), free bucket count and the free-search cursor.
-struct BSTScatterTableKernel
-{
-    uint32_t unk00;
-    uint32_t uiSize;    // 0x04
-    uint32_t uiFree;   // 0x08
-    uint32_t uiLastFree;  // 0x0c
-
-    HashEntry* BSTScatterTableKernel_GetNewEntry_ReadableTypeTable(HashEntry* entries);
-};
-
-// Walks the cursor backwards to the next free bucket and takes it; returns null when none are left.
-HashEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_ReadableTypeTable(HashEntry* apTable)
-{
-    HashEntry* presult = nullptr;
-    if (uiFree)
-    {
-        uint32_t mask = uiSize - 1;
-        do
-        {
-            uiLastFree = (uiLastFree - 1) & mask;
-            HashEntry* pentry = apTable + uiLastFree;
-            if (!pentry->next)
-                presult = pentry;
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_ReadableTypeTable
+namespace ns_BSTScatterTableKernel_GetNewEntry_ReadableTypeTable { class SaveTypeInfo; }   // BSScript::Internal::ReadableTypeTable::SaveTypeInfo
+template BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_GetNewEntry_ReadableTypeTable::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_GetNewEntry_ReadableTypeTable::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetNewEntry(BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_GetNewEntry_ReadableTypeTable::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x142716ed0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator {
@@ -8956,12 +8899,8 @@ void BSTScatterTableKernel_NoOpFunctor_BSScript_ObjectTypeInfo_BSTScatterTableSc
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator
 
 // @f4 0x1427170b0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_ReadableTypeTable {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_ReadableTypeTable()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_ReadableTypeTable
+namespace ns_BSTScatterTableKernel_NoOpFunctor_ReadableTypeTable { class SaveTypeInfo; }   // BSScript::Internal::ReadableTypeTable::SaveTypeInfo
+template void BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_NoOpFunctor_ReadableTypeTable::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpFunctor(const BSFixedString&, const BSTSmartPointer<ns_BSTScatterTableKernel_NoOpFunctor_ReadableTypeTable::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1427170c0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator {
@@ -8988,11 +8927,8 @@ Holder* BSTScatterTableDefaultKVStorage_QKey_ObjectTypeInfo(Holder* self)
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_ObjectTypeInfo
 
 // @f4 0x1427170f0  bscore/BSTScatterTable.h:1615
-// Returns its argument unchanged.
-void* BSTScatterTableDefaultKVStorage_QKey_ReadableTypeTable(void* value)
-{
-    return value;
-}
+namespace ns_BSTScatterTableDefaultKVStorage_1427170f0 { class SaveTypeInfo; }   // BSScript::Internal::ReadableTypeTable::SaveTypeInfo
+template const BSFixedString& BSTScatterTableDefaultKVStorage<BSFixedString, BSTSmartPointer<ns_BSTScatterTableDefaultKVStorage_1427170f0::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>>::QKey() const;
 
 // @f4 0x142717100  bscore/BSTScatterTable.h:1615
 // Returns the pointer it is given (identity).
@@ -9009,11 +8945,8 @@ void* BSTScatterTableEntry_QKey_ObjectTypeInfo(void* object)
 }
 
 // @f4 0x142717120  bscore/BSTScatterTable.h:77
-// Returns the pointer it is given (identity).
-void* BSTScatterTableEntry_QKey_ReadableTypeTable(void* object)
-{
-    return object;
-}
+namespace ns_BSTScatterTableEntry_142717120 { class SaveTypeInfo; }   // BSScript::Internal::ReadableTypeTable::SaveTypeInfo
+template const BSFixedString& BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ns_BSTScatterTableEntry_142717120::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x142717130  bscore/BSTScatterTable.h:77
 // Returns the pointer it is given (identity).
@@ -9039,11 +8972,7 @@ uint16_t BSScript_Internal_VDescTable_QParamCount(BSScript::Internal::VDescTable
 }
 
 // @f4 0x142717150  bscore/bsthashmap.h:309
-// Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
-int BSTHashMapBase_QSize_BSFixedString_BSTDefaultScrapScatterTable(const int* bounds)
-{
-    return bounds[3] - bounds[4];
-}
+template unsigned int BSTScrapHashMap<BSFixedString, unsigned int>::MapBase::QSize() const;
 
 // @f4 0x142717160  bscore/bsthashmap.h:309
 // Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
@@ -9060,14 +8989,7 @@ int BSTHashMapBase_QSize_StructTypeInfo_BSTDefaultScrapScatterTable(const int* b
 }
 
 // @f4 0x142717180  bscore/BSTScatterTable.h:1243
-namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_BSTScatterTableScrapAllocator {
-struct BSTScatterTableBase { char pad00[0x4]; unsigned int uiSize; unsigned int uiFree; };   // the members used here
-
-// src: REASONED combines the two unsigned fields with the observed arithmetic operation.
-uint32_t SubtractDwordFieldsAt4And8(const BSTScatterTableBase* fields) {
-    return fields->uiSize - fields->uiFree;
-}
-}   // namespace ns_BSTScatterTableBase_QSizeImpl_BSFixedString_BSTScatterTableScrapAllocator
+template unsigned int BSTDefaultScrapScatterTable<BSFixedString, unsigned int>::TableBase::QSizeImpl() const;
 
 // @f4 0x142717190  bscore/BSTScatterTable.h:1243
 namespace ns_BSTScatterTableBase_QSizeImpl_ObjectTypeInfo_BSTScatterTableScrapAllocator {
@@ -9156,16 +9078,8 @@ void* BSTScatterTableDefaultKVStorage_QValue_ObjectTypeInfo(UnkObject* self) {
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_ObjectTypeInfo
 
 // @f4 0x142717200  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_ReadableTypeTable {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_ReadableTypeTable(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_ReadableTypeTable
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_ReadableTypeTable { class SaveTypeInfo; }   // BSScript::Internal::ReadableTypeTable::SaveTypeInfo
+template const BSTSmartPointer<ns_BSTScatterTableDefaultKVStorage_QValue_ReadableTypeTable::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableDefaultKVStorage<BSFixedString, BSTSmartPointer<ns_BSTScatterTableDefaultKVStorage_QValue_ReadableTypeTable::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>>::QValue() const;
 
 // @f4 0x142717210  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_StructTypeInfo {
@@ -9192,16 +9106,8 @@ void* BSTScatterTableEntry_QValue_ObjectTypeInfo(UnkObject* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_ObjectTypeInfo
 
 // @f4 0x142717230  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_ReadableTypeTable {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_ReadableTypeTable(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_ReadableTypeTable
+namespace ns_BSTScatterTableEntry_QValue_ReadableTypeTable { class SaveTypeInfo; }   // BSScript::Internal::ReadableTypeTable::SaveTypeInfo
+template const BSTSmartPointer<ns_BSTScatterTableEntry_QValue_ReadableTypeTable::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>& BSTScatterTableEntry<BSFixedString, BSTSmartPointer<ns_BSTScatterTableEntry_QValue_ReadableTypeTable::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x142717240  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_StructTypeInfo {
@@ -9292,63 +9198,8 @@ void BSTScatterTableBase_Rehash_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllo
 }   // namespace ns_BSTScatterTableBase_Rehash_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator
 
 // @f4 0x142717330  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_ReadableTypeTable {
-struct BSTScatterTableEntry {
-    void* Key;
-    void* Value;
-    void* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    void* pThreadScrapHeap;
-    BSTScatterTableEntry* pTable;
-};
-
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, int flags);
-extern BSTScatterTableEntry* ScrapHeap_Allocate(void* allocator, size_t bytes, int alignment);
-extern void ScrapHeap_Deallocate(void* allocator, void* memory);
-extern void BSTScatterTableKernel_SetAt_BSScriptUtilities_2(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
-
-// Grows a hash table's entry array and reinserts the old entries.
-void BSTScatterTableBase_Rehash_ReadableTypeTable(BSTScatterTableBase* table) {
-    uint32_t oldCount = table->uiSize;
-    BSTScatterTableEntry* poldTable = table->pTable;
-    uint32_t uinewsize = oldCount != 0 ? oldCount * 2 : 8;
-    BSTScatterTableEntry* fresh = ScrapHeap_Allocate(table->pThreadScrapHeap, uinewsize * sizeof(BSTScatterTableEntry), 16);
-    table->uiSize = uinewsize;
-    table->uiFree = uinewsize;
-    table->pTable = fresh;
-    table->uiLastFree = uinewsize;
-    if (fresh != 0 && uinewsize != 0) {
-        BSTScatterTableEntry* entry = fresh;
-        uint32_t remaining = uinewsize;
-        do {
-            entry->pNext = 0;
-            ++entry;
-            --remaining;
-        } while (remaining != 0);
-    }
-    if (poldTable != 0) {
-        BSTScatterTableEntry* entry = poldTable;
-        uint32_t uioldsize = oldCount;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (entry->pNext != 0) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, entry->Key, 0);
-                BSTScatterTableKernel_SetAt_BSScriptUtilities_2(table, table->pTable, hash, entry);
-            }
-            ++entry;
-        }
-        ScrapHeap_Deallocate(table->pThreadScrapHeap, poldTable);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_ReadableTypeTable
+namespace ns_BSTScatterTableBase_Rehash_ReadableTypeTable { class SaveTypeInfo; }   // BSScript::Internal::ReadableTypeTable::SaveTypeInfo
+template void BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableBase_Rehash_ReadableTypeTable::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableBase::Rehash();
 
 // @f4 0x142717400  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator {
@@ -9470,61 +9321,8 @@ void* PoolAlloc(BSTObjectArena* pool)
 }   // namespace ns_BSTObjectArena_Reserve_ReadableStringTable
 
 // @f4 0x1427175d0  bscore/BSTScatterTable.h:1030
-namespace ns_BSTScatterTableBase_ReserveImpl_ReadableTypeTable {
-// BSTScatterTableBase_ReserveImpl_ReadableTypeTable: gives an empty scatter table its first entry block: room for the requested count rounded up to a power
-// of two (at most 31 doublings), taken from the table's allocator, with every entry marked free. Does nothing for a
-// zero count or a table that already has entries. The table is a private stand-in of BSTScatterTable (field names
-// after CommonLibF4 BSTHashMap.h) until include/ has the type.
-
-class TableAllocator;
-
-void* ScrapHeap_Allocate(TableAllocator* allocator, uint64_t size, uint32_t alignment);   // allocates a block
-
-class BSTScatterTableBase
-{
-public:
-    struct Entry
-    {
-        uint64_t Key;
-        uint64_t Value;
-        Entry* pNext;
-    };
-
-    void BSTScatterTableBase_ReserveImpl_ReadableTypeTable(uint32_t count);
-
-    unsigned char unknown000[4];
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    Entry* pTerminator;  // ends every chain
-    TableAllocator* pThreadScrapHeap;
-    Entry* pTable;
-};
-
-void BSTScatterTableBase::BSTScatterTableBase_ReserveImpl_ReadableTypeTable(uint32_t auiSize)
-{
-    if (auiSize && !pTable && !uiSize)
-    {
-        uint32_t newCapacity = 1;
-        uint32_t doublings = 31;
-        while (newCapacity < auiSize && doublings--)
-            newCapacity *= 2;
-        pTable = static_cast<Entry*>(ScrapHeap_Allocate(pThreadScrapHeap, newCapacity * sizeof(Entry), 0x10));
-        if (pTable)
-        {
-            uiSize = newCapacity;
-            uiFree = newCapacity;
-            uiLastFree = newCapacity;
-            Entry* entry = pTable;
-            for (uint32_t left = newCapacity; left; --left)
-            {
-                entry->pNext = 0;
-                ++entry;
-            }
-        }
-    }
-}
-}   // namespace ns_BSTScatterTableBase_ReserveImpl_ReadableTypeTable
+namespace ns_BSTScatterTableBase_ReserveImpl_ReadableTypeTable { class SaveTypeInfo; }   // BSScript::Internal::ReadableTypeTable::SaveTypeInfo
+template void BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableBase_ReserveImpl_ReadableTypeTable::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableBase::ReserveImpl(unsigned int);
 
 // @f4 0x1427176b0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator {
@@ -9577,54 +9375,8 @@ bool BSTScatterTableKernel_SetAt_BSScript_ObjectTypeInfo_BSTScatterTableScrapAll
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSScript_ObjectTypeInfo_BSTScatterTableScrapAllocator
 
 // @f4 0x142717800  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSScriptUtilities_2 {
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_ReadableTypeTable(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSScriptUtilities_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_ReadableTypeTable(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSScriptUtilities_2
+namespace ns_BSTScatterTableKernel_SetAt_BSScriptUtilities_2 { class SaveTypeInfo; }   // BSScript::Internal::ReadableTypeTable::SaveTypeInfo
+template bool BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_SetAt_BSScriptUtilities_2::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableKernel::SetAt(BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_SetAt_BSScriptUtilities_2::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, BSTDefaultScrapScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTableKernel_SetAt_BSScriptUtilities_2::SaveTypeInfo, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x142717950  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSScript_StructTypeInfo_BSTScatterTableScrapAllocator {
@@ -10315,7 +10067,7 @@ void init_BSScript_sVarTypeC_BSScriptUtilities()
 
 // @f4 0x142c07720
 namespace ns_atexit_BSScript_sBadTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sBadTypeC'
 
 extern char sBadTypeC;
 void BSFixedString_dtor(void *object);
@@ -10325,7 +10077,7 @@ void atexit_BSScript_sBadTypeC() { BSFixedString_dtor(&sBadTypeC); }
 
 // @f4 0x142c07730
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10335,7 +10087,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptUtilities() { BSFixedStr
 
 // @f4 0x142c07740
 namespace ns_atexit_BSScript_sBoolArrayTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sBoolArrayTypeC'
 
 extern char sBoolArrayTypeC;
 void BSFixedString_dtor(void *object);
@@ -10345,7 +10097,7 @@ void atexit_BSScript_sBoolArrayTypeC() { BSFixedString_dtor(&sBoolArrayTypeC); }
 
 // @f4 0x142c07750
 namespace ns_atexit_BSScript_sBoolTypeC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sBoolTypeC'
 
 extern char sBoolTypeC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10355,7 +10107,7 @@ void atexit_BSScript_sBoolTypeC_BSScriptUtilities() { BSFixedString_dtor(&sBoolT
 
 // @f4 0x142c07760
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10365,7 +10117,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptUtilities() { BSFixedStr
 
 // @f4 0x142c07770
 namespace ns_atexit_BSScript_sFloatArrayTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sFloatArrayTypeC'
 
 extern char sFloatArrayTypeC;
 void BSFixedString_dtor(void *object);
@@ -10375,7 +10127,7 @@ void atexit_BSScript_sFloatArrayTypeC() { BSFixedString_dtor(&sFloatArrayTypeC);
 
 // @f4 0x142c07780
 namespace ns_atexit_BSScript_sFloatTypeC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sFloatTypeC'
 
 extern char sFloatTypeC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10385,7 +10137,7 @@ void atexit_BSScript_sFloatTypeC_BSScriptUtilities() { BSFixedString_dtor(&sFloa
 
 // @f4 0x142c07790
 namespace ns_atexit_BSScript_sIntArrayTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sIntArrayTypeC'
 
 extern char sIntArrayTypeC;
 void BSFixedString_dtor(void *object);
@@ -10395,7 +10147,7 @@ void atexit_BSScript_sIntArrayTypeC() { BSFixedString_dtor(&sIntArrayTypeC); }
 
 // @f4 0x142c077a0
 namespace ns_atexit_BSScript_sIntTypeC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sIntTypeC'
 
 extern char sIntTypeC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10405,7 +10157,7 @@ void atexit_BSScript_sIntTypeC_BSScriptUtilities() { BSFixedString_dtor(&sIntTyp
 
 // @f4 0x142c077b0
 namespace ns_atexit_BSScript_Internal_sNativeFileNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Internal::(anonymous namespace)::sNativeFileNameC'
 
 extern char sNativeFileNameC;
 void BSFixedString_dtor(void *object);
@@ -10415,7 +10167,7 @@ void atexit_BSScript_Internal_sNativeFileNameC() { BSFixedString_dtor(&sNativeFi
 
 // @f4 0x142c077c0
 namespace ns_atexit_BSScript_sNoneTypeC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sNoneTypeC'
 
 extern char sNoneTypeC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10425,7 +10177,7 @@ void atexit_BSScript_sNoneTypeC_BSScriptUtilities() { BSFixedString_dtor(&sNoneT
 
 // @f4 0x142c077d0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10435,7 +10187,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptUtilities() { BSFixedString
 
 // @f4 0x142c077e0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10445,7 +10197,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptUtilities() { BSFixedStrin
 
 // @f4 0x142c077f0
 namespace ns_atexit_BSScript_sStringArrayTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sStringArrayTypeC'
 
 extern char sStringArrayTypeC;
 void BSFixedString_dtor(void *object);
@@ -10455,7 +10207,7 @@ void atexit_BSScript_sStringArrayTypeC() { BSFixedString_dtor(&sStringArrayTypeC
 
 // @f4 0x142c07800
 namespace ns_atexit_BSScript_sStringTypeC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sStringTypeC'
 
 extern char sStringTypeC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10465,7 +10217,7 @@ void atexit_BSScript_sStringTypeC_BSScriptUtilities() { BSFixedString_dtor(&sStr
 
 // @f4 0x142c07810
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);
@@ -10475,7 +10227,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptUtilities() 
 
 // @f4 0x142c07820
 namespace ns_atexit_BSScript_sVarArrayTypeC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sVarArrayTypeC'
 
 extern char sVarArrayTypeC;
 void BSFixedString_dtor(void *object);
@@ -10485,7 +10237,7 @@ void atexit_BSScript_sVarArrayTypeC() { BSFixedString_dtor(&sVarArrayTypeC); }
 
 // @f4 0x142c07830
 namespace ns_atexit_BSScript_sVarTypeC_BSScriptUtilities {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::(anonymous namespace)::sVarTypeC'
 
 extern char sVarTypeC_BSScriptUtilities;
 void BSFixedString_dtor(void *object);

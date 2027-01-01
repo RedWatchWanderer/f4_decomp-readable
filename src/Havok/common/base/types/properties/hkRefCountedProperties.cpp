@@ -57,7 +57,7 @@ hkRefCountedProperties* hkRefCountedProperties_ctor_2(hkRefCountedProperties* ap
 }   // namespace ns_hkRefCountedProperties_ctor_2
 
 // @f4 0x1414d73b0  Havok/common/base/types/properties/hkRefCountedProperties.cpp:37
-// Same code as 0x1400d9fc0 (matched). Original name unknown.
+// Same code as 0x1400d9fc0 (matched). Original: hkRefCountedProperties::hkRefCountedProperties
 void* hkRefCountedProperties_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
@@ -398,6 +398,7 @@ void hkRefCountedProperties::addPropertyInternal(PropertyKey propertyKey, hkRefe
 }   // namespace ns_hkRefCountedProperties_addPropertyInternal
 
 // @f4 0x1414d79a0  Havok/common/base/container/array/hkArrayUtil.inl:52
+// src: PDB 1.10.155 name hkArrayUtil::constructWithArray.
 
 // An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
 struct LocalHkRefPtr {
@@ -420,8 +421,8 @@ struct hkRefPtrWithValues {
     uint16_t second;
 };
 
-// src: reasoned name (copy-constructs count elements in place, as hkArrayUtil does)
-void CopyConstructHavokReferences(hkRefPtrWithValues* destination, int count, const hkRefPtrWithValues* source)
+// description (ours): (copy-constructs count elements in place, as hkArrayUtil does)
+void hkArrayUtil_constructWithArray_Entry(hkRefPtrWithValues* destination, int count, const hkRefPtrWithValues* source)
 {
     for (int i = 0; i < count; i++)
         new (&destination[i]) hkRefPtrWithValues(source[i]);
@@ -672,127 +673,17 @@ void* Entry::hkRefCountedProperties_Entry_scalar_deleting_dtor(uint32_t flags)
 
 // @f4 0x1414d7f10  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefCountedProperties_Entry_clearAndDeallocate {
-// _clearAndDeallocate: empties an array of 16-byte entries that each hold a reference-counted object pointer, releasing each
-// reference from the last entry to the first, and gives the buffer back to the given allocator unless the array does
-// not own it.
-// Written after the Havok 2014.1.0 SDK headers (hkArrayBase, hkArrayUtil, hkRefPtr, hkReferencedObject,
-// hkMemoryAllocator), whose HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins of those classes until
-// include/ has them.
-
-
-
-// src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
-class hkClass;
-
-
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-            t[i].~T();
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = (int)0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-    {
-        int numBytes = getCapacity() * sizeof(T);
-        alloc.bufFree(m_data, numBytes);
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-
 struct Entry
 {
     hkRefPtr<hkReferencedObject> object;
     uint8_t unknown008[0x8];
 };
-
-template void hkArrayBase<Entry>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkRefCountedProperties_Entry_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkRefCountedProperties_Entry_clearAndDeallocate::Entry>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1414d7fe0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkRefCountedProperties_Entry_expandOne {
 typedef unsigned short hkUint16;
-
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    // Default-constructs n elements (the non-POD path).
-    template<typename T>
-    static void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T();
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // Appends one default-constructed element and returns it.
-    // src: PC_PDB_2019 0x1414d7fe0
-    T& _expandOne(hkMemoryAllocator& alloc)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::construct(m_data + m_size, 1);
-        return m_data[m_size++];
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
 class hkRefCountedProperties
 {
 public:
@@ -810,9 +701,8 @@ public:
         hkUint16                     m_flags;
     };
 };
-
-template hkRefCountedProperties::Entry& hkArrayBase<hkRefCountedProperties::Entry>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkRefCountedProperties_Entry_expandOne
+template ns_hkArrayBase_hkRefCountedProperties_Entry_expandOne::hkRefCountedProperties::Entry& hkArrayBase<ns_hkArrayBase_hkRefCountedProperties_Entry_expandOne::hkRefCountedProperties::Entry>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1414d8040  Havok/common/base/container/array/hkarray.inl:76
 extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
@@ -836,10 +726,6 @@ int32_t* hkArrayBase_hkRefCountedProperties_Entry_reserve(hkArray16* self, int32
 
 // @f4 0x1414d80c0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkRefCountedProperties_Entry_clear {
-
-
-
-
 // class key unknown (no RTTI)
 class hkRefCountedProperties {
 public:
@@ -850,41 +736,8 @@ public:
         uint8_t pad08[0x8];  // src: reasoned (the loop step)
     };
 };
-
-// Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
-namespace hkTrait {
-template <int VALUE>
-struct TraitBool {
-};
-}
-
-
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void clear();
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Destroys every item; keeps the block.  src: modding community (Buffout 4 PDB)
-template <>
-void hkArrayBase<hkRefCountedProperties::Entry>::clear()
-{
-    hkRefCountedProperties::Entry* elements = m_data;
-    for (int i = m_size - 1; i >= 0; i--) {
-        elements[i].~Entry();
-    }
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_hkRefCountedProperties_Entry_clear
+template void hkArrayBase<ns_hkArrayBase_hkRefCountedProperties_Entry_clear::hkRefCountedProperties::Entry>::clear();
 
 // @f4 0x1414d8170  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkRefCountedProperties {
@@ -998,56 +851,6 @@ void __fastcall hkArray_clearAndDeallocate_hkRefCountedProperties(hkArray<hkRefC
 // @f4 0x1414d8240  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkRefCountedProperties_Entry_hkContainerHeapAllocator_expandOne {
 typedef unsigned short hkUint16;
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    // Default-constructs n elements (the non-POD path).
-    template<typename T>
-    static void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T();
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // Appends one default-constructed element and returns it.
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline T& _expandOne(hkMemoryAllocator& alloc)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::construct(m_data + m_size, 1);
-        return m_data[m_size++];
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
 class hkRefCountedProperties
 {
 public:
@@ -1065,159 +868,11 @@ public:
         hkUint16                     m_flags;
     };
 };
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-template<typename T, typename Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    // src: PC_PDB_2019 0x1414d8240
-    T& expandOne()
-    {
-        return this->_expandOne(Allocator::get(this));
-    }
-};
-
-template hkRefCountedProperties::Entry& hkArray<hkRefCountedProperties::Entry, hkContainerHeapAllocator>::expandOne();
 }   // namespace ns_hkArray_hkRefCountedProperties_Entry_hkContainerHeapAllocator_expandOne
+template ns_hkArray_hkRefCountedProperties_Entry_hkContainerHeapAllocator_expandOne::hkRefCountedProperties::Entry& hkArray<ns_hkArray_hkRefCountedProperties_Entry_hkContainerHeapAllocator_expandOne::hkRefCountedProperties::Entry, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x1414d82d0  Havok/common/base/container/array/hkarray.inl:202
 namespace ns_hkArrayBase_hkRefCountedProperties_Entry_removeAt {
-typedef uint16_t hkUint16;
-typedef uint32_t hkUint32;
-
-
-
-
-
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // (Havok declares these HK_FORCE_INLINE.)
-    template<typename T>
-    static __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-
-    template<typename T>
-    static __forceinline void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T();
-        }
-    }
-};
-
-namespace hkMemUtil
-{
-    // Copies one SIZE-byte object as 64-bit words.
-    template<int SIZE, int ALIGN>
-    inline void memCpyOneAligned(void* dst, const void* src)
-    {
-        for (int i = 0; i < SIZE; i += 8)
-        {
-            *reinterpret_cast<unsigned __int64*>(static_cast<char*>(dst) + i) = *reinterpret_cast<const unsigned __int64*>(static_cast<const char*>(src) + i);
-        }
-    }
-}
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // Destroys element index and moves the last element into its place.
-    // src: PC_PDB_2019 0x1414d82d0
-    void removeAt(int index)
-    {
-        hkArrayUtil::destruct(m_data + index, 1);
-        m_size--;
-        if (m_size != index)
-        {
-            hkMemUtil::memCpyOneAligned<sizeof(T), 8>(m_data + index, m_data + m_size);
-        }
-    }
-
-    void _setSize(hkMemoryAllocator& alloc, int n)
-    {
-        _reserve(alloc, n);
-        hkArrayUtil::destruct(m_data + n, m_size - n);
-        hkArrayUtil::construct(m_data + m_size, n - m_size);
-        m_size = n;
-    }
-
-    // Destroys the elements and frees the buffer (unless it is not owned).
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-
-
-
-
-
 class hkRefCountedProperties
 {
 public:
@@ -1228,9 +883,8 @@ public:
         unsigned short               m_flags;
     };
 };
-
-template void hkArrayBase<hkRefCountedProperties::Entry>::removeAt(int index);
 }   // namespace ns_hkArrayBase_hkRefCountedProperties_Entry_removeAt
+template void hkArrayBase<ns_hkArrayBase_hkRefCountedProperties_Entry_removeAt::hkRefCountedProperties::Entry>::removeAt(int);
 
 // @f4 0x1414d8390  Havok/common/base/types/hkrefptr.inl:139
 // Replaces the held object pointer without adding a reference to the new one; the old object loses a reference

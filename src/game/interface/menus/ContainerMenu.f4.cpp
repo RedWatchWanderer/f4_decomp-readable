@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/ContainerMenu in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -221,14 +222,6 @@ ContainerMenu::ContainerMenu(const UIMessage&)
 // @f4 0x1412638c0  game/interface/menus/ContainerMenu.cpp:365
 namespace ns_ContainerMenu_ProcessMessage {
 // ContainerMenu_ProcessMessage: the container menu's message handler (open, close, item changes, updates).
-
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    BSFixedString(const BSFixedString& other);
-    ~BSFixedString();
-    void* pData;
-};
 
 struct TutorialEvent {
     TutorialEvent(const BSFixedString& text) : EventName(text), pAssocMsg(0) {}
@@ -940,7 +933,7 @@ inline TESObjectREFR *ResolveRef(const ObjectRefHandle &ahRef) {
   return pref;
 }
 extern TBO_InstanceData *BGSInventoryItem_GetInstanceData(const BGSInventoryItem *, unsigned int);
-extern bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem *, unsigned int);
+extern bool BGSInventoryItem_IsEquipped(const BGSInventoryItem *, unsigned int);
 extern const BGSInventoryItem::Stack *BGSInventoryItem_GetStackAt(const BGSInventoryItem *, unsigned int);
 extern bool BGSInventoryItem_IsQuestObject(const BGSInventoryItem *, unsigned int);
 extern void BGSInventoryItem_SetEquipStateLocked(BGSInventoryItem *, bool);
@@ -1074,7 +1067,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
   if (pitem) {
     TBO_InstanceData *pinst = BGSInventoryItem_GetInstanceData(pitem, arEntry.usStackIndexA[0]);
     pobj = pitem->pObject;
-    bwasEquipped &= BGSInventoryItem_IsEquipped_uint(pitem, arEntry.usStackIndexA[0]);
+    bwasEquipped &= BGSInventoryItem_IsEquipped(pitem, arEntry.usStackIndexA[0]);
     eresult = (pobj && spcontainer) ? SUCCESS : INVALID_CONTAINER;
     if (!abFromContainer && eresult == SUCCESS) {
       TESBoundObject *pcontainerObject = spcontainer->pObjectReference;
@@ -1741,38 +1734,6 @@ class BSPointerHandle : public Handle
 {
 };
 
-// src: PDB 1.10.155 (class template, member, the constructors, the destructor, the conversion, the dereference, the assignment
-// of a pointer and getPtr)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    ~NiPointer()
-    {
-        if (m_pObject) m_pObject->DecRefCount();
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    NiPointer& operator=(T* apObject)
-    {
-        if (m_pObject != apObject)
-        {
-            T* pReleased = m_pObject;
-            if (apObject) apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pReleased) pReleased->DecRefCount();
-        }
-        return *this;
-    }
-
-    T* getPtr() const { return m_pObject; }
-
-protected:
-    T* m_pObject;
-};
 
 // src: PDB 1.10.155 (class template, the nested class Entry with its constants, members, IsValid with its parameter aiAge, QAge
 // and IsInUse)

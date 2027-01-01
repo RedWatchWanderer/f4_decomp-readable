@@ -28,7 +28,7 @@ struct Holder {
 // Reports entry 48 as "Potion".  src: STRING "Potion"
 void GameScript_BindAlchemyItemTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(48, "Potion");
+    holder->pPtr->RegisterObjectType(48, "Potion");
 }
 
 // @f4 0x1413a5060  game/script/bindings/BGSAlchemyItemBindings.cpp:29
@@ -358,7 +358,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
     if (valid) {
         void* obj = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj) {
-            valid = BSScript_Object_pHandlePolicy->IsHandleObjectAvailable(0x30u, BSScript_Object_GetHandle(obj));
+            valid = BSScript_Object_pHandlePolicy->HandleIsType(0x30u, BSScript_Object_GetHandle(obj));
         } else {
             valid = false;
         }
@@ -367,7 +367,7 @@ void* UnpackScriptForm(const void* akVar, BSScript::IVirtualMachine& arVM) {
         void* obj2 = BSScript_Variable_AsObjectReference(akVar)->obj;
         if (obj2) {
             uint64_t handle = BSScript_Object_GetHandle(obj2);
-            if (BSScript_Object_pHandlePolicy->HandleIsType(handle)) {
+            if (BSScript_Object_pHandlePolicy->IsHandleLoaded(handle)) {
                 result = BSScript_Object_pHandlePolicy->GetObjectForHandle(0x30u, handle);
             }
         }
@@ -539,7 +539,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAlchemyItemBindings
 
 // @f4 0x142bf8610
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSAlchemyItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSAlchemyItemBindings;
 void BSFixedString_dtor(void *object);
@@ -549,7 +549,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSAlchemyItemBindings() { BSFix
 
 // @f4 0x142bf8620
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSAlchemyItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSAlchemyItemBindings;
 void BSFixedString_dtor(void *object);
@@ -558,7 +558,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSAlchemyItemBindings() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSAlchemyItemBindings
 
 // @f4 0x142bf8630
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSAlchemyItemBindings;
 void BSFixedString_dtor(void *object);
@@ -567,7 +567,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSAlchemyItemBindings() { BSFixedS
 
 // @f4 0x142bf8640
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSAlchemyItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSAlchemyItemBindings;
 void BSFixedString_dtor(void *object);
@@ -577,7 +577,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSAlchemyItemBindings() { BSFixed
 
 // @f4 0x142bf8650
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSAlchemyItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSAlchemyItemBindings;
 void BSFixedString_dtor(void *object);

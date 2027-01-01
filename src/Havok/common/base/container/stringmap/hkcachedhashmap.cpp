@@ -12,11 +12,18 @@ typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 extern void hkString_memSet(uint64_t, uint64_t, uint64_t);
 
+namespace hkContainerHeapAllocator {
+struct Allocator {
+    virtual void Unk00();
+    virtual uint64_t blockAlloc(uint64_t);
+};
+}
+
 uint64_t * hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(uint64_t *self)
 {
   uint64_t value1;
 
-  value1 = ((Callback2R)(*(uint64_t *)(hkContainerHeapAllocator_s_alloc + 8)))((uint64_t)(&hkContainerHeapAllocator_s_alloc), (uint64_t)(0x180));
+  value1 = reinterpret_cast<hkContainerHeapAllocator::Allocator*>(&hkContainerHeapAllocator_s_alloc)->blockAlloc((uint64_t)(0x180));
   *self = value1;
   hkString_memSet((uint64_t)(value1), (uint64_t)(0xff), (uint64_t)(0x180));
   *(uint32_t *)(self + 1) = 0;

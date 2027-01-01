@@ -1,21 +1,16 @@
 // Functions of bsmain/BSBoneMap in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiExtraData.h"
 #include "shared/BSTScatterTableBase.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "NiAVObject.h"
+#include "BSFixedString.h"
 
 // @f4 0x141cdd7d0  bsmain/BSBoneMap.cpp:39
 namespace ns_BSBoneMap_dtor {
 // src: PC_PDB_2019 0x141cdd7d0
 
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    const char* pData;
-};
 
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy

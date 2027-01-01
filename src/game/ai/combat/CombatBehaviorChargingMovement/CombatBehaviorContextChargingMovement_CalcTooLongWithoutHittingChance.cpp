@@ -11,11 +11,11 @@ public:
     uint64_t unk40, unk48;
     float fTimeNearTargetWithoutHitting;   // 0x50
     bool bKeepTryingToFlipThrow;
-    float CalcGoCloseChance() const;
+    float CalcTooLongWithoutHittingChance() const;
 };
 
 // src: reasoned name (the chance of the combat behavior tree node "Charging Close Movement (Too Long Without Hitting Target)"; reads fCombatChargingGoCloseIfNotHittingTime)
-float CombatBehaviorContextChargingMovement::CalcGoCloseChance() const
+float CombatBehaviorContextChargingMovement::CalcTooLongWithoutHittingChance() const
 {
     if (bKeepTryingToFlipThrow || fCombatChargingGoCloseIfNotHittingTime.Float() > fTimeNearTargetWithoutHitting)
         return 0.0f;

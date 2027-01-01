@@ -754,7 +754,7 @@ class TESBoundObject : public TESForm
 {
 };
 
-bool HasIndexedStackActivity(const void* apItem, unsigned int auiIndex);
+bool BGSInventoryItem_IsEquipped(const void* apItem, unsigned int auiIndex);
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -844,7 +844,7 @@ float BGSInventoryList::ModTorchTimer(float afDelta)
     for (BSTArray<BGSInventoryItem>::iterator it = DataA.begin(), itEnd = DataA.end(); it != itEnd; ++it)
     {
         BGSInventoryItem& rItem = *it;
-        if (rItem.pObject && rItem.pObject->formType == 0x22 && HasIndexedStackActivity(&rItem, 0))
+        if (rItem.pObject && rItem.pObject->formType == 0x22 && BGSInventoryItem_IsEquipped(&rItem, 0))
         {
             BGSInventoryItem::HasExtraDataFunctor compare(0x27);
             ModTimeLeftFunctor write(afDelta);

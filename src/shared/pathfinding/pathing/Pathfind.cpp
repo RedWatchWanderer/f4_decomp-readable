@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/pathing/Pathfind in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -85,6 +86,11 @@
 #include "layout/BSTSmartPointer_IValidateGoalFunctor.h"
 #include "layout/PathingRequestClosePoint.h"
 #include "layout/PathingRequestSafeStraightLine.h"
+#include "BSTArray.inl"
+#include "TESForm.h"
+#include "BSTSmartPointer.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -783,7 +789,7 @@ struct LookupKey {
     uint32_t second;  // 0x04
 };
 
-// The object that supplies the first key half at 0x14.  src: reasoned name
+// The object that supplies the first key half at 0x14.  src: PDB 1.10.155 (name)
 struct TESWorldSpace {
     char pad00[0x14];
     uint32_t iFormID;  // 0x14
@@ -1343,12 +1349,6 @@ namespace ns_Pathing_FindTeleportDoorsForLocation {
 void* TESWorldSpace_FindTeleportDoorsForLocation(void* obj, void* a, float f, uint64_t e);
 void* TESObjectCELL_FindTeleportDoorsForLocation(void* obj, void* a, float f, uint64_t e);
 
-class TESForm {
-public:
-    uint8_t pad0[0x1a];
-    uint8_t cFormType;
-};
-
 class Handler {
 public:
     void* Dispatch(TESForm* obj, void* a, float f, uint64_t e);
@@ -1742,7 +1742,7 @@ extern "C" bool BSPathingLocation_ResolveNavMeshInfo(void* object);
 extern "C" bool Pathing_CheckNavmeshesConnected(void* owner, void* first, void* second);
 
 // The state object whose first field at +0x10 is used.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 struct BSPathingLocation {
     char pad0[0x10];
     void* pNavMesh;  // +0x10
@@ -1853,7 +1853,7 @@ float Pathing_GetExteriorCellWidth()
 
 // @f4 0x14076c070  shared/pathfinding/pathing/Pathfind.cpp:1974
 namespace ns_Pathing_GetPathingCell_TESObjectREFR {
-// Pathing_GetPathingCell_TESObjectREFR: 186 bytes.
+// Pathing::GetPathingCell: 186 bytes.
 // Real name (PC_PDB_2019): Pathing::GetPathingCell
 // Declaration: bool Pathing::GetPathingCell(TESObjectREFR const* apRef, BSTSmartPointer<BSPathingCell,BSTSmartPointerIntrusiveRefCount>& aspRetCell)
 // Decorated: ?GetPathingCell@Pathing@@QEAA_NPEBVTESObjectREFR@@AEAV?$BSTSmartPointer@VBSPathingCell@@UBSTSmartPointerIntrusiveRefCount@@@@@Z
@@ -3427,16 +3427,6 @@ void BSTArray_ConstructItems_ParentSpaceNode(Holder* self, uint32_t aiStartIndex
 // @f4 0x14076dc00  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_ConstructItems_TeleportLink {
 
-// A point in 3D space: three floats, copied member by member (members and the copy
-// constructor inferred; same shape as the confirmed Library claim on the 3-float point).
-class NiPoint3 {
-public:
-	NiPoint3(const NiPoint3& pt) : x(pt.x), y(pt.y), z(pt.z) {}
-
-	float x;
-	float y;
-	float z;
-};
 
 // A door and where it teleports to, 24 bytes.  src: PC_PDB_2019 0x14076dc00
 struct TeleportLink {
@@ -3590,7 +3580,7 @@ uint32_t Find_PathingCell(const BSTArray* arArray, const PathingCellInfo* arValu
 
 // @f4 0x14076e270  bscore/bstarrayalg.h:226
 // Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
-// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+// src: PDB 1.10.155 name Find; description (ours): layout (block walk at +0x100, cursors at +0x28/+0x30)
 struct PointerBlock {
     void* items[32];
     PointerBlock* next;
@@ -3630,8 +3620,8 @@ struct SegmentedPointerArray {
     }
 };
 
-// src: reasoned name (index of the element equal to *value in read order, -1 when absent)
-int SegmentedPointerArray_IndexOf(SegmentedPointerArray* array, void* const* value,
+// description (ours): (index of the element equal to *value in read order, -1 when absent)
+int Find_BSTSmartPointer_BSNavmesh_ArrayEqualFunctor_BSTSmartPointer_BSNavmesh(SegmentedPointerArray* array, void* const* value,
     const ArrayEqualFunctor<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount> >& arFunctor)
 {
     unsigned int iretIndex = 0;
@@ -5349,34 +5339,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_Pa
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_Pathfind
 
 // @f4 0x140771eb0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_Pathfind {
-// Header of a scatter (open hash) table: only the slot array pointer is used here.
-struct BSTScatterTableBase {
-    uint8_t pad00[0x20];  // 00
-    void* pTable;      // 20  slot array
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);  // hashes a 64-bit key
-bool BSTScatterTableKernel_SetAt_Pathfind(BSTScatterTableBase* table, void* entries, uint32_t hash, const uint64_t* key, void* arg1, void* arg2);  // tries to insert
-void BSTScatterTableBase_Rehash_PathingCellInfo(BSTScatterTableBase* table);  // grows the table
-
-// The table's hash of a key.
-inline uint32_t HashKey(uint64_t key)
-{
-    uint32_t result;
-    BSCRC32_GenerateCRC_uint64(&result, key, 0);
-    return result;
-}
-
-// src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
-void BSTScatterTableBase_SetAtImpl_Pathfind(BSTScatterTableBase* table, const uint64_t* aKey, void* aValue, void* arPreviousValue)
-{
-    const uint32_t hash = HashKey(*aKey);
-    while (!BSTScatterTableKernel_SetAt_Pathfind(table, table->pTable, hash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_PathingCellInfo(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_Pathfind
+template bool BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableBase::SetAtImpl(const PathingCellInfo&, const BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>&, BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140771f40  bscore/bstarrayalg.inl:372
 namespace ns_SortedFind_BSNavmeshInfo {
@@ -5502,12 +5465,13 @@ uint32_t SortedFind_BSNavmeshInfo_BSScrapArrayAllocator(BSTArray_BSNavmeshInfo_p
 namespace ns_SortedInsert_BSNavmeshInfo {
 class SortedArray;
 
-extern int32_t FindFirstGreaterEqualSorted_BSNavmeshInfo(const SortedArray* entries, const uint64_t& entry);
+extern int32_t FindFirstGreaterEqualSorted_BSNavmeshInfo(const SortedArray* entries, const uint64_t& entry,
+    const ArrayQuickSortFunctor<BSNavmeshInfo const*>&);
 extern void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert(SortedArray* entries, uint32_t index, const uint64_t& entry);
 
-int32_t SortedInsert_BSNavmeshInfo(SortedArray* arArray, const uint64_t& arValue)
+int32_t SortedInsert_BSNavmeshInfo(SortedArray* arArray, const uint64_t& arValue, const ArrayQuickSortFunctor<BSNavmeshInfo const*>& arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_BSNavmeshInfo(arArray, arValue);
+    const int32_t index = FindFirstGreaterEqualSorted_BSNavmeshInfo(arArray, arValue, arFunctor);
     if (index != -1)
         BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert(arArray, index, arValue);
     return index;
@@ -5637,11 +5601,11 @@ BSPathfindingTemporary_PathingRequestSafeStraightLine* BSPathfindingTemporary_Pa
 }   // namespace ns_BSPathfindingTemporary_PathingRequestSafeStraightLine_ctor
 
 // @f4 0x140772240  bscore/BSScrapArray.inl:48
-void BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind(void* apThis);
+void BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_float_ctor_Pathfind(void* apThis)
+void* BSScrapArray_float_ctor_Pathfind(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind(apThis);
+	BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
@@ -5709,11 +5673,11 @@ BSScrapArray_BSFastNavmeshEdgeHandle* BSScrapArray_BSFastNavmeshEdgeHandle::BSSc
 }   // namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_Pathfind
 
 // @f4 0x1407722e0  bscore/BSScrapArray.inl:48
-void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_uint(void* apThis);
+void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_uint(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_BSFastNavmeshTriLocation_ctor_uint(void* apThis)
+void* BSScrapArray_BSFastNavmeshTriLocation_ctor_uint(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_uint(apThis);
+	BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_uint(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
@@ -5913,114 +5877,19 @@ BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator* __fastcall BSTArray_BSF
 
 // @f4 0x140772590  bscore/BSTScatterTable.h:1679
 void BSTScatterTableBase_ctor_PathingCellInfo(void* apThis);
-
-void* BSTDefaultScatterTable_ctor_PathingCellInfo(void* apThis)
-{
-	BSTScatterTableBase_ctor_PathingCellInfo(apThis);
-	return apThis;
-}
+template BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::BSTDefaultScatterTable(unsigned int);
 
 // @f4 0x1407725c0  bscore/bsthashmap.h:455
-namespace ns_BSTHashMap_ctor_PathingCellInfo {
-void BSTScatterTableBase_ctor_PathingCellInfo(void*);
-
-void* BSTHashMap_ctor_PathingCellInfo(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_PathingCellInfo(ptr);
-    return apArg1;
-}
-}   // namespace ns_BSTHashMap_ctor_PathingCellInfo
+template BSTHashMap<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::BSTHashMap(unsigned int);
 
 // @f4 0x1407725e0  bscore/bsthashmap.h:153
-namespace ns_BSTHashMapBase_ctor_PathingCellInfo {
-void BSTScatterTableBase_ctor_PathingCellInfo(void*);
-
-void* BSTHashMapBase_ctor_PathingCellInfo(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_PathingCellInfo(ptr);
-    return apArg1;
-}
-}   // namespace ns_BSTHashMapBase_ctor_PathingCellInfo
+template BSTHashMapBase<BSTHashMapTraits<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>>>::BSTHashMapBase(unsigned int);
 
 // @f4 0x140772600  bscore/BSTScatterTable.h:1593
-namespace ns_BSTScatterTable_ctor_PathingCellInfo {
-void BSTScatterTableBase_ctor_PathingCellInfo(void* apThis);
-
-void* BSTScatterTable_ctor_PathingCellInfo(void* apThis)
-{
-	BSTScatterTableBase_ctor_PathingCellInfo(apThis);
-	return apThis;
-}
-}   // namespace ns_BSTScatterTable_ctor_PathingCellInfo
+template BSTScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
 
 // @f4 0x140772620  bscore/BSTScatterTable.h:1012
-namespace ns_BSTScatterTableBase_ctor_PathingCellInfo {
-extern char BSTScatterTableKernel_deadbeef_PathingCellInfo;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* manager, void* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-struct BSTScatterTableEntry {
-    uint64_t Key;
-    uint64_t Value;
-    void* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    uint64_t field_18;
-    BSTScatterTableEntry* pTable;
-};
-
-// Constructs a table with a power-of-two capacity and an entry array.
-BSTScatterTableBase* BSTScatterTableBase_ctor_PathingCellInfo(BSTScatterTableBase* table, uint32_t auiSize)
-{
-    uint32_t capacity;
-    if (auiSize != 0) {
-        capacity = 1;
-        uint32_t steps = 31;
-        while (capacity < auiSize) {
-            if (steps-- == 0)
-                break;
-            capacity += capacity;
-        }
-    } else {
-        capacity = 0;
-    }
-    table->uiSize = capacity;
-    table->uiFree = capacity;
-    table->uiLastFree = capacity;
-    table->pTerminator = &BSTScatterTableKernel_deadbeef_PathingCellInfo;
-    BSTScatterTableEntry* entries;
-    if (auiSize != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        entries = static_cast<BSTScatterTableEntry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, capacity * sizeof(BSTScatterTableEntry), 0, false));
-    } else {
-        entries = 0;
-    }
-    table->pTable = entries;
-    if (auiSize != 0 && entries != 0) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            BSTScatterTableEntry* entry = entries;
-            do {
-                entry->pNext = 0;
-                --remaining;
-                ++entry;
-            } while (remaining != 0);
-        }
-    }
-    return table;
-}
-}   // namespace ns_BSTScatterTableBase_ctor_PathingCellInfo
+template BSTScatterTableBase<BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableTraits>::BSTScatterTableBase(unsigned int);
 
 // @f4 0x140772ad0
 namespace ns_PathingCoverLocation_ctor_Pathfind {
@@ -7213,122 +7082,27 @@ void* PathingCoverLocation_scalar_deleting_dtor(void** self, uint32_t flags) {
 }
 
 // @f4 0x140774360  bscore/BSTArray.inl:602
-namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_Add_Pathfind {
-struct Object;
-struct Arg1;
-struct Elem2_8;
-
-struct Object
-{
-	BSScrapArrayAllocator k0;
-	BSTArrayBase k18;
-};
-
-struct Arg1
-{
-	unsigned __int64 u0;
-};
-
-struct Elem2_8
-{
-	unsigned __int64 u0;
-};
-
-unsigned int BSTArray_TESObjectCELL_BSScrapArrayAllocator_Add_Pathfind(Object* apThis, Arg1* amValue)
-{
-	unsigned int capacity2 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
-	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
-	Elem2_8* v1 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
-	if (v1)
-	{
-	v1->u0 = amValue->u0;
-	}
-	return iindex;
-}
-}   // namespace ns_BSTArray_TESObjectCELL_BSScrapArrayAllocator_Add_Pathfind
+template unsigned int BSTArray<TESObjectCELL*, BSScrapArrayAllocator>::Add(TESObjectCELL*&&);
 
 // @f4 0x1407743c0  bscore/BSTArray.inl:602
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_Pathfind {
-// src: modding community (Buffout 4 PDB)
-class BSNavmeshInfo;
-
-class ScrapHeap;
-
-// BSTArray<BSNavmeshInfo*, BSScrapArrayAllocator>
-struct BSNavmeshInfoPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(BSNavmeshInfo*&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t BSNavmeshInfoPtrArrayScrap::Add(BSNavmeshInfo*&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSNavmeshInfo*));
-    new (&static_cast<BSNavmeshInfo**>(data)[iindex]) BSNavmeshInfo*(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Add_Pathfind
+template unsigned int BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::Add(const BSNavmeshInfo*&&);
 
 // @f4 0x140774420  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
-struct Keyword;
-
-// The array object: the heap block and its capacity, followed by the element count.
-struct KeywordPointerArray
-{
-    BSTArrayHeapAllocator storage;  // 0x00
-    BSTArrayBase base;              // 0x10
-};
-
-// Appends one keyword pointer, growing the array first when it is full, and returns its index.
-uint32_t BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_Add_Pathfind(KeywordPointerArray* array, Keyword* const& keyword)
-{
-    const uint32_t capacity = array->storage.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->storage);
-    const uint32_t iindex = array->base.AddUninitialized(allocator, capacity, 8);
-    new (static_cast<Keyword**>(array->storage.data) + iindex) Keyword*(keyword);
-    return iindex;
-}
+template unsigned int BSTArray<BSNavmeshInfo const*, BSTArrayHeapAllocator>::Add(const BSNavmeshInfo*&&);
 
 // @f4 0x140774480  bscore/BSTArray.inl:584
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Add {
-
-// BSTArray<ParentSpaceNode, BSTArrayHeapAllocator>
-struct ParentSpaceNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const ParentSpaceNode& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+struct ParentSpaceNode {
+    uint64_t f[3];   // size 0x18
 };
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t ParentSpaceNodeArray::Add(const ParentSpaceNode& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(ParentSpaceNode));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<ParentSpaceNode*>(data)[iindex]) ParentSpaceNode(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Add::ParentSpaceNode, BSTArrayHeapAllocator>::Add(const ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_Add::ParentSpaceNode&);
 
 // @f4 0x140774500  bscore/BSTArray.inl:584
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_Add {
 // addr: 0x140774500
 // src: public symbol PC_PDB_2019 0x140774500
 // BSTArray<TeleportLink,BSTArrayHeapAllocator>::Add(aValue)
-
-struct NiPoint3
-{
-    float x;  // 0x00
-    float y;  // 0x04
-    float z;  // 0x08
-
-    NiPoint3(const NiPoint3& arOther)
-        : x(arOther.x), y(arOther.y), z(arOther.z) // member-wise copy
-    { }
-};
 
 struct TeleportLink
 {
@@ -7468,24 +7242,7 @@ uint32_t BSTObjectArena_Add_Pathfind(BSTObjectArena* object, RefCounted** arElem
 }   // namespace ns_BSTObjectArena_Add_Pathfind
 
 // @f4 0x1407746a0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_AddUninitialized_Pathfind {
-// Element type of the array; only its pointer is ever stored.
-struct BSNavmeshInfo;
-
-// A BSTArray of BSNavmeshInfo pointers: the heap block followed by the element count.
-struct BSNavmeshInfoArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_AddUninitialized(BSNavmeshInfoArray* array)
-{
-    uint32_t currentCapacity = array->heap.capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->heap);
-    return array->base.AddUninitialized(allocator, currentCapacity, sizeof(BSNavmeshInfo*));
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_AddUninitialized_Pathfind
+template unsigned int BSTArray<BSNavmeshInfo const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407746e0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PathingCell {
@@ -7507,39 +7264,19 @@ uint32_t BSTTupleUInt64BSTSmartPointerPathingCellBSTSmartPointerIntrusiveRefCoun
 
 // @f4 0x140774720  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_AddUninitialized {
-struct ParentSpaceNode;  // ParentSpaceNode
-
-// BSTArray<ParentSpaceNode, BSTArrayHeapAllocator>
-struct ParentSpaceNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct ParentSpaceNode {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t ParentSpaceNodeArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(ParentSpaceNode) */);
-}
 }   // namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_AddUninitialized::ParentSpaceNode, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140774760  bscore/BSTArray.inl:731
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_AddUninitialized {
-struct TeleportLink;  // TeleportLink
-
-// BSTArray<TeleportLink, BSTArrayHeapAllocator>
-struct TeleportLinkArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct TeleportLink {
+    uint64_t f[3];   // size 0x18
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t TeleportLinkArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 24  /* sizeof(TeleportLink) */);
-}
 }   // namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_AddUninitialized::TeleportLink, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407747a0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator {
@@ -7579,51 +7316,10 @@ uint32_t BSTSmartPointerBSNavmeshBSTSmartPointerIntrusiveRefCountArray::AddUnini
 }   // namespace ns_BSTArray_AddUninitialized_Pathfind
 
 // @f4 0x140774820  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_PathingCellInfo {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_PathingCellInfo(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PathingCellInfo
+template BSTScatterTableEntry<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140774890  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_float_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_float_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_float_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_float_BSScrapArrayAllocator_Clear
+template void BSTArray<float, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1407748c0  bscore/BSTArray.inl:1188
 // BSTArray_Clear_PathingCell: empties a heap array of keyed entries: when it has a buffer, releases each entry's counted object
@@ -7680,74 +7376,22 @@ void KeyedEntryArray::BSTArray_Clear_PathingCell(bool release)
 
 // @f4 0x140774940  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Clear::BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140774970  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
+struct BSFastNavmeshTriLocation {
+    uint64_t f[4];   // size 0x20
 };
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Clear
+template void BSTArray<ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Clear::BSFastNavmeshTriLocation, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140774a30  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_PathingCellInfo {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_PathingCellInfo(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PathingCellInfo
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140774ac0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_PathingCell {
@@ -7775,106 +7419,13 @@ void BSTArray_DestructItems_PathingCell(BSTArray* array, uint32_t aiStartIndex, 
 }   // namespace ns_BSTArray_DestructItems_PathingCell
 
 // @f4 0x140774b70  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_PathingCellInfo {
-struct HashTable;
-
-void BSCRC32_GenerateCRC_uint64(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_GetAt_Pathfind(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
-
-struct HashTable
-{
-    bool Lookup(void* const& key, void*& value)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(hash, key, 0);
-        return BSTScatterTableKernel_GetAt_Pathfind(this, entries, hash, key, value);
-    }
-
-    uint8_t unknown000[0x20];
-    void* entries;
-};
-
-struct TableOwner
-{
-    uint8_t unknown000[0x8];
-    HashTable table;
-};
-
-// Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_PathingCellInfo(TableOwner* owner, void* const& aKey, void*& aValue)
-{
-    return owner->table.Lookup(aKey, aValue);
-}
-}   // namespace ns_BSTHashMapBase_GetAt_PathingCellInfo
+template bool BSTHashMap<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::MapBase::GetAt(const PathingCellInfo&, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>&) const;
 
 // @f4 0x140774bd0  bscore/BSTScatterTable.h:301
-struct FormPair {
-    __forceinline bool operator==(const FormPair& rhs) const { return WorldSpaceID == rhs.WorldSpaceID && second == rhs.second; }
-
-    uint32_t WorldSpaceID;
-    uint32_t second;
-};
-
-struct PairEntry {
-    FormPair Key;
-    void* Value;
-    PairEntry* pNext;
-};
-
-struct PairMap {
-    PairEntry* BSTScatterTableKernel_GetAt_Pathfind_2(PairEntry* entries, uint32_t hash, const FormPair* key);
-
-    uint32_t unk00;
-    uint32_t capacity;
-    uint64_t unk08;
-    PairEntry* pTerminator;
-};
-
-// Finds the entry for key in its hash chain.
-PairEntry* PairMap::BSTScatterTableKernel_GetAt_Pathfind_2(PairEntry* entries, uint32_t hash, const FormPair* key) {
-    PairEntry* presult = 0;
-    if (entries) {
-        PairEntry* pentry = &entries[hash & (capacity - 1)];
-        if (pentry && pentry->pNext) {
-            do {
-                if (pentry->Key == *key) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
+template const BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const PathingCellInfo&) const;
 
 // @f4 0x140774c40  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_PathingCellInfo {
-// BSTScatterTableBase_GetAtImpl_PathingCellInfo: hashes a pointer key and inserts (key, value) into this hash table.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
-
-struct Table
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_GetAt_Pathfind(void* a_entries, uint32_t a_hash, void* const& a_key, void* a_value);
-	void BSTScatterTableBase_GetAtImpl_PathingCellInfo(void* const& a_key, void* a_value);
-};
-
-void Table::BSTScatterTableBase_GetAtImpl_PathingCellInfo(void* const& aKey, void* aValue)
-{
-	Table* t = this;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	t->BSTScatterTableKernel_GetAt_Pathfind(t->entries, hash, aKey, aValue);
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_PathingCellInfo
+template bool BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableBase::GetAtImpl(const PathingCellInfo&, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>&) const;
 
 // @f4 0x140774da0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmesh {
@@ -7915,75 +7466,13 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSNavmesh(BSTScatterTabl
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSNavmesh
 
 // @f4 0x140774e00  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_PathingCellInfo {
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct BSTScatterTableEntry {
-    uint64_t Key;          // 00
-    uint64_t Value;        // 08
-    BSTScatterTableEntry* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct BSTScatterTableKernel {
-    uint32_t pad00;            // 00
-    uint32_t uiSize;         // 04  power of two
-    uint32_t uiFree;        // 08
-    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
-    BSTScatterTableEntry* pTerminator;  // 10  end-of-chain marker
-};
-
-// src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_PathingCellInfo(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = NULL;
-    const uint32_t freeCount = table->uiFree;
-    if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
-            if (!pentry->pNext) {
-                presult = pentry;
-            }
-        } while (!presult);
-        table->uiFree = freeCount - 1;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_PathingCellInfo
+template BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetNewEntry(BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x140774eb0  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_PathingCellInfo_Hash {
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-uint32_t BSTScatterTableDefaultHashPolicy_PathingCellInfo_Hash(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_PathingCellInfo_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<PathingCellInfo>::Hash(const PathingCellInfo&) const;
 
 // @f4 0x140774f50  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_float_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_float_BSScrapArrayAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_float_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 4);
-}
-}   // namespace ns_BSTArray_float_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<float, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140774f90  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_uint64 {
@@ -8007,188 +7496,44 @@ void Array::BSTArray_InitialReserve_uint64(uint32_t aiReserveSize)
 
 // @f4 0x140774fd0  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialReserve(uint32_t count);
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 24);
-}
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialReserve::BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140775010  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialReserve(uint32_t count);
+struct BSFastNavmeshTriLocation {
+    uint64_t f[4];   // size 0x20
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 32);
-}
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialReserve::BSFastNavmeshTriLocation, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140775050  bscore/BSTArray.inl:1495
-namespace ns_BSTArray_float_BSScrapArrayAllocator_InitialSetup {
-extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED resets the count and reserves at least the new count before restoring it on success.
-void ResetAndReserveScrapArrayFor4ByteEntries(uint8_t* fields, uint32_t aiReserveSize, uint32_t aiInitialSize) {
-    uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
-    entries->size = 0;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, fields};
-    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0x4) && aiInitialSize) {
-        entries->size = aiInitialSize;
-    }
-}
-}   // namespace ns_BSTArray_float_BSScrapArrayAllocator_InitialSetup
+template bool BSTArray<float, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x1407750b0  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup {
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vftable, addressed directly
-// (the checker compares resolved addresses).
-extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-
-// Stand-ins (Q5 flagged until include/ has the classes).
-struct Base {
-    uint32_t iSize;          // +0x00
+struct BSFastNavmeshEdgeHandle {
+    uint64_t f[3];   // size 0x18
 };
-
-class Cls {
-public:
-    void* pScrapHeap;            // +0x00
-    void* pBuffer;            // +0x08
-    void* unk10;            // +0x10
-    Base f18;      // +0x18
-
-    void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup(uint32_t a2, uint32_t a3);
-};
-
-struct FunctorF {
-    void* vtbl;
-    void* owner;
-};
-
-extern bool BSTArrayBase_InitialReserve(Base*, FunctorF*, uint32_t, uint32_t);
-
-void Cls::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup(uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    FunctorF functor;
-    functor.owner = this;
-    f18.iSize = 0;
-    functor.vtbl = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t m = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    bool bres = BSTArrayBase_InitialReserve(&f18, &functor, m, 0x18);
-    if (bres && aiInitialSize != 0) {
-        f18.iSize = aiInitialSize;
-    }
-}
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup
+template bool BSTArray<ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_InitialSetup::BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x140775110  bscore/BSTArray.inl:1495
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialSetup {
-extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
-
-// src: REASONED resets the count and reserves at least the new count before restoring it on success.
-void ResetAndReserveScrapArrayFor20ByteEntries(uint8_t* fields, uint32_t aiReserveSize, uint32_t aiInitialSize) {
-    uint32_t capacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
-    entries->size = 0;
-    const void* callback[] = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, fields};
-    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0x20) && aiInitialSize) {
-        entries->size = aiInitialSize;
-    }
-}
+struct BSFastNavmeshTriLocation {
+    uint64_t f[4];   // size 0x20
+};
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialSetup
+template bool BSTArray<ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_InitialSetup::BSFastNavmeshTriLocation, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x1407751b0  bscore/BSTArray.inl:745
-namespace ns_BSTArray_float_BSScrapArrayAllocator_Insert {
-// addr: 0x1407751b0
-// src: PC_PDB_2019 0x1407751b0
-// src: public symbol name BSTArray<float, BSScrapArrayAllocator>::Insert
-
-class BSScrapArrayAllocator;
-
-// BSTArrayBase::InsertUninitialized
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& allocator, void* items, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-struct BSTArray_float_BSScrapArrayAllocator
-{
-    bool BSTArray_float_BSScrapArrayAllocator_Insert(uint32_t aiIndex, const float& aValue);
-
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t pad14;
-    BSTArrayBase base;
-};
-
-bool BSTArray_float_BSScrapArrayAllocator::BSTArray_float_BSScrapArrayAllocator_Insert(uint32_t aiIndex, const float& aValue)
-{
-    bool bres = BSTArrayBase_InsertUninitialized(&base, BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(reinterpret_cast<BSScrapArrayAllocator*>(this)), pBuffer, uiAllocSize, aiIndex, sizeof(float));
-    if (bres)
-        new (&static_cast<float*>(pBuffer)[aiIndex]) float(aValue);
-    return bres;
-}
-}   // namespace ns_BSTArray_float_BSScrapArrayAllocator_Insert
+template bool BSTArray<float, BSScrapArrayAllocator>::Insert(unsigned int, const float&);
 
 // @f4 0x140775220  bscore/BSTArray.inl:745
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert {
-// The array allocator that hands out blocks from a scrap heap.  src: RTTI (class key)
-class BSScrapArrayAllocator {
-public:
-    ScrapHeap* scrapHeap;      // 0x00
-    void* items;          // 0x08
-    uint32_t capacity;    // 0x10
-};
-
-typedef BSTArrayAllocatorFunctor<BSScrapArrayAllocator> ScrapArrayAllocatorFunctor;
-
-// The engine's array whose storage comes from a scrap heap.  src: reasoned name
-class ScrapArray : public BSScrapArrayAllocator {
-public:
-    BSTArrayBase base;    // 0x18
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void** items,
-                   uint32_t capacity, uint32_t position, uint32_t itemSize);
-
-bool BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert(ScrapArray* array, uint32_t aiIndex, void* const& aValue)
-{
-    ScrapArrayAllocatorFunctor allocator(array);
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, allocator, static_cast<void**>(array->items),
-                                  array->capacity, aiIndex, sizeof(void*));
-    if (bres)
-    {
-        void** slot = static_cast<void**>(array->items) + aiIndex;
-        if (slot)
-            *slot = aValue;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert
+template bool BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::Insert(unsigned int, const BSNavmeshInfo* const&);
 
 // @f4 0x1407752a0  bscore/BSTArray.inl:745
 namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Insert {
@@ -8230,70 +7575,18 @@ int BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Insert(BSTArray_PathingC
 }   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_Insert
 
 // @f4 0x140775330  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_float_BSScrapArrayAllocator_InsertUninitialized {
-uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
-
-extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-uint64_t BSTArray_float_BSScrapArrayAllocator_InsertUninitialized(uint64_t self, uint64_t aiIndex)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    localState1.value2 = self;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 4);
-    return callResult1;
-}
-}   // namespace ns_BSTArray_float_BSScrapArrayAllocator_InsertUninitialized
+template bool BSTArray<float, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140775370  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InsertUninitialized {
-uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
-
-extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-uint64_t BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InsertUninitialized(uint64_t self, uint64_t aiIndex)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    localState1.value2 = self;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 8);
-    return callResult1;
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_InsertUninitialized
+template bool BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1407753b0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_InsertUninitialized {
-uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
-
-extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-uint64_t BSTArray_PathingCoverLocation_BSScrapArrayAllocator_InsertUninitialized(uint64_t self, uint64_t aiIndex)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    localState1.value2 = self;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, value1, static_cast<uint32_t>(aiIndex), 0x68);
-    return callResult1;
-}
+struct PathingCoverLocation {
+    uint64_t f[13];   // size 0x68
+};
 }   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_InsertUninitialized
+template bool BSTArray<ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_InsertUninitialized::PathingCoverLocation, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1407753f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_PathingCell {
@@ -8312,11 +7605,10 @@ void BSTTupleUInt64BSTSmartPointerPathingCellBSTSmartPointerIntrusiveRefCountArr
 }   // namespace ns_BSTArray_MoveItems_PathingCell
 
 // @f4 0x140775420  bscore/BSTScatterTable.h:148
-// Same code as 0x140043a30 (matched). Original name unknown.
-
 void BSTScatterTableKernel_NoOpFunctor_PathingCellInfo()
 {
 }
+template void BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpFunctor(const PathingCellInfo&, const BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1407755b0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BSNavmesh {
@@ -8347,7 +7639,7 @@ static inline BSTScatterTableEntry* AllocEntries(void* alloc, uint32_t n) {
 }
 
 // Doubles scatter table capacity, clears buckets, and re-inserts active entries.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BSTScatterTableBase::Rehash()
 {
     uint32_t uioldsize = uiSize;
@@ -8384,130 +7676,13 @@ void BSTScatterTableBase::Rehash()
 }   // namespace ns_BSTScatterTableBase_Rehash_BSNavmesh
 
 // @f4 0x140775680  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_PathingCellInfo {
-struct MemoryManager;
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
-
-struct BSTScatterTable;
-extern "C" void BSTScatterTableKernel_SetAt_Pathfind_2(
-    BSTScatterTable* table,
-    ScatterEntry* entries,
-    uint32_t hash,
-    ScatterEntry* sourceEntry);
-
-struct BSTScatterTable {
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    const ScatterEntry* sentinel;
-    uint64_t allocatorTag;
-    ScatterEntry* entries;
-
-    // BSTScatterTable::Grow  // src: reasoned
-    void Grow();
-};
-
-void BSTScatterTable::Grow() {
-    uint32_t oldCapacity = capacity;
-    ScatterEntry* poldTable = entries;
-    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
-    capacity = uinewsize;
-    freeCount = uinewsize;
-    entries = newEntries;
-    lastFree = uinewsize;
-
-    if (newEntries) {
-        ScatterEntry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        ScatterEntry* pentry = poldTable;
-        uint32_t uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_Pathfind_2(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_PathingCellInfo
+template void BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableBase::Rehash();
 
 // @f4 0x140775810  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_PathingCellInfo {
-struct UnkTable
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* pTable;
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkTable table;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_PathingCellInfo(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove_PathingCellInfo(UnkOwner* owner, uint64_t* aKey)
-{
-    UnkTable* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_PathingCellInfo(table, table->pTable, hash, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_PathingCellInfo
+template bool BSTHashMap<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::MapBase::Remove(const PathingCellInfo&);
 
 // @f4 0x140775860  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_PathingCellInfo {
-struct ScatterTable64;
-struct ScatterTableEntry64;
-
-bool BSTScatterTableKernel_ConditionalRemoveAt_PathingCellInfo(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
-
-// Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_PathingCellInfo(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
-{
-    RemovedEntry functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_PathingCellInfo(table, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_PathingCellInfo
+template bool BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableKernel::Remove(BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const PathingCellInfo&);
 
 // @f4 0x140775880  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_RemoveFast_PathingCell {
@@ -8556,18 +7731,7 @@ void BSTArray_RemoveFast_PathingCell(BSTArray* self, uint32_t aiIndex, uint32_t 
 }   // namespace ns_BSTArray_RemoveFast_PathingCell
 
 // @f4 0x140775940  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_PathingCellInfo {
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_PathingCellInfo(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
-
-bool BSTScatterTableBase_RemoveImpl_PathingCellInfo(HashMap* a_map, void** aKey)
-{
-	uint32_t hash;
-	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_PathingCellInfo(a_map, a_map->entries, hash, aKey, &result);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_PathingCellInfo
+template bool BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableBase::RemoveImpl(const PathingCellInfo&);
 
 // @f4 0x140775990  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BSNavmesh {
@@ -8602,61 +7766,27 @@ void** BSTObjectArena_Reserve_BSNavmesh(BlockPool* pool)
 
 // @f4 0x140775a70  bscore/BSTArray.inl:451
 namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct ParentSpaceNode {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 24);
-}
 }   // namespace ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_ParentSpaceNode_BSTArrayHeapAllocator_SetAllocSize::ParentSpaceNode, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140775ab0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_SetAllocSize {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_TeleportLink_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+struct TeleportLink {
+    uint64_t f[3];   // size 0x18
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_TeleportLink_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 24);
-}
 }   // namespace ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_TeleportLink_BSTArrayHeapAllocator_SetAllocSize::TeleportLink, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140775af0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_SetAllocSize {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_PathingCoverLocation_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+struct PathingCoverLocation {
+    uint64_t f[13];   // size 0x68
 };
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_PathingCoverLocation_BSScrapArrayAllocator_SetAllocSize(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 104);
-}
 }   // namespace ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_SetAllocSize
+template bool BSTArray<ns_BSTArray_PathingCoverLocation_BSScrapArrayAllocator_SetAllocSize::PathingCoverLocation, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140775b50  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh_Pathfind_2 {
@@ -8710,42 +7840,7 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSTSmartPointer_BSNavmesh_Pathfind_2
 
 // @f4 0x140775ca0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_Pathfind_2 {
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_PathingCellInfo(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-bool BSTScatterTableKernel_SetAt_Pathfind_2(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
-        } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_PathingCellInfo(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead)
-                    pcoll = pcoll->next;
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
-            }
-        }
-        inserted = true;
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_Pathfind_2
+template bool BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableKernel::SetAt(BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x140775df0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_Pathfind_2 {
@@ -8772,21 +7867,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_Pa
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmartPointer_Pathfind_2
 
 // @f4 0x140775e80  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_Pathfind_2 {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_Pathfind(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_PathingCellInfo(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_Pathfind_2(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_Pathfind(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_PathingCellInfo(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_Pathfind_2
+template bool BSTDefaultScatterTable<PathingCellInfo, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>>::TableBase::SetAtImpl(const PathingCellInfo&, const BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x142a652c0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pathfind {
@@ -8996,7 +8077,7 @@ void init_bhkConvert_vHk2BSScaleSC_Pathfind()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pathfind {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -9012,7 +8093,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbdfc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Pathfind {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Pathfind()
 {
@@ -9021,7 +8102,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Pathfind()
 
 // @f4 0x142bbdfd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Pathfind {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Pathfind()
 {
@@ -9030,7 +8111,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Pathf
 
 // @f4 0x142bbdfe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Pathfind {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Pathfind()
 {
@@ -9039,7 +8120,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Pathfind()
 
 // @f4 0x142bbdff0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Pathfind {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Pathfind()
 {
@@ -9048,7 +8129,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Pathfind()
 
 // @f4 0x142bbe000
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Pathfind {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Pathfind()
 {
@@ -9057,7 +8138,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Pathfind()
 
 // @f4 0x142bbe010
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Pathfind {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Pathfind()
 {

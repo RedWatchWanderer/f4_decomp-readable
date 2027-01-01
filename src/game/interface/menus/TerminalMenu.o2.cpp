@@ -9,6 +9,7 @@
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140bd3040  bscore/BSTObjectArena.h:105
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
@@ -191,79 +192,11 @@ void HolotapeMenuItemHandler_SetActiveHolotape()
 }
 
 // @f4 0x140bd3360  bscore/BSTScatterTable.h:370
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-class BSTScatterTable {
-public:
-    // src: modding community
-    struct Entry {
-        uint64_t Key;
-        uint64_t value;
-        Entry* next;
-    };
-
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    Entry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertNoGrow instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_TerminalMenu_2(Entry* entries, uint32_t hash, const Entry* entry);
-};
-
-extern "C" {
-// src: reasoned
-BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_TerminalMenu(BSTScatterTable* table, BSTScatterTable::Entry* entries);
-// src: reasoned
-void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_TerminalMenu_2(Entry* entries, uint32_t hash, const Entry* entry) {
-    bool result = false;
-    if (entries) {
-        Entry* phead = &entries[hash & (capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(Entry), entry, sizeof(Entry));
-            phead->next = sentinel;
-            --freeCount;
-        } else {
-            Entry* freeSlot = BSTScatterTableKernel_GetNewEntry_TerminalMenu(this, entries);
-            uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-            Entry* pcoll = &entries[existingHash & (capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(freeSlot, sizeof(Entry), entry, sizeof(Entry));
-                freeSlot->next = phead->next;
-                phead->next = freeSlot;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(freeSlot, sizeof(Entry), phead, sizeof(Entry));
-                pcoll->next = freeSlot;
-                memcpy_s(phead, sizeof(Entry), entry, sizeof(Entry));
-                phead->next = sentinel;
-            }
-        }
-        result = true;
-    }
-    return result;
-}
+template bool BSTDefaultScatterTable<void*, unsigned int>::TableKernel::SetAt(BSTDefaultScatterTable<void*, unsigned int>::TableEntry*, unsigned int, BSTDefaultScatterTable<void*, unsigned int>::TableEntry*);
 
 // @f4 0x140bd34b0  bscore/BSTScatterTable.h:1077
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_TerminalMenu(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_TerminalMenu(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_TerminalMenu_2(HashMap* map, void** key, void** value)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TerminalMenu(map, map->entries, keyHash, key, value, &result))
-        BSTScatterTableBase_Rehash_TerminalMenu(map);
-}
+template bool BSTDefaultScatterTable<void*, unsigned int>::TableBase::SetAtImpl(void* const&, const unsigned int&);
 
 // @f4 0x140bd35c0  shared/tesforms/world/TESObjectREFR_Events.h:115
 // Replaces the item held at +0x58; when one was held, the new item is first told about it (virtual slot 4).

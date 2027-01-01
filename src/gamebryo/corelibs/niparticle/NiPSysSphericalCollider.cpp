@@ -645,7 +645,7 @@ void NiPSysSphericalCollider_ProcessClone(NiPSysSphericalCollider* self, NiCloni
 }   // namespace ns_NiPSysSphericalCollider_ProcessClone
 
 // @f4 0x141c7ac20  gamebryo/corelibs/niparticle/NiPSysSphericalCollider.cpp:215
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysSphericalCollider::Create
 void NiPSysSphericalCollider_CreateObject();
 
 void CreateNS_NiPSysSphericalCollider_Create(void)

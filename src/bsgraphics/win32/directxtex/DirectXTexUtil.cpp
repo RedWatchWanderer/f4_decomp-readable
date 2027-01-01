@@ -662,7 +662,7 @@ void ScopedObject_IWICComponentInfo_dtor(ObjectHolder* holder)
     VirtualObject* object = holder->_pointer;
     if (object != NULL)
     {
-        object->unknown010();
+        object->Release();
         holder->_pointer = NULL;
     }
 }

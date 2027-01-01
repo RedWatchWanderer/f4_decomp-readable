@@ -8,7 +8,7 @@
 
 // @f4 0x141e06590  Havok/physics/physics/classes/reflections/hknpMaskedShapeReflection.cpp:71
 namespace ns_finishLoadedObjecthknpMaskedShapeMaskWrapper {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpMaskedShape_MaskWrapper_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -21,7 +21,7 @@ void finishLoadedObjecthknpMaskedShapeMaskWrapper(void* p)
 
 // @f4 0x141e065b0  Havok/physics/physics/classes/reflections/hknpMaskedShapeReflection.cpp:77
 namespace ns_cleanupLoadedObjecthknpMaskedShapeMaskWrapper {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct MaskWrapper;
 
@@ -66,7 +66,7 @@ void* getVtablehknpMaskedShapeMaskWrapper()
 }   // namespace ns_getVtablehknpMaskedShapeMaskWrapper
 
 // @f4 0x141e065e0  Havok/physics/physics/classes/reflections/hknpMaskedShapeReflection.cpp:149
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hknpMaskedShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -78,7 +78,7 @@ void finishLoadedObjecthknpMaskedShape(void* apThis)
 
 // @f4 0x141e06600  Havok/physics/physics/classes/reflections/hknpMaskedShapeReflection.cpp:155
 namespace ns_cleanupLoadedObjecthknpMaskedShape {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hknpMaskedShape;
 

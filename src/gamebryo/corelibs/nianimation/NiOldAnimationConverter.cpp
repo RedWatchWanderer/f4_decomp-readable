@@ -8,7 +8,7 @@
 #include "types/NiPosKey.h"
 
 // @f4 0x141c30190  gamebryo/corelibs/nianimation/NiOldAnimationConverter.cpp:32
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiOldAnimationConverter::Convert
 
 void NiOldAnimationConverter_Convert()
 {
@@ -165,7 +165,7 @@ void NiPointer_NiTransformController_dtor(RefCounted** apObject)
 // with 1 in edx to free).
 struct NiTransformController {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -186,7 +186,7 @@ RefCell42a* NiPointer_NiTransformController_operator_assign_NiOldAnimationConver
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

@@ -13,7 +13,7 @@ void* BSAudioManager_QInstance();  // the audio manager
 
 void BSAudioManager_Play(void* manager, int id);
 
-// src: reasoned; marks the handle state 1 and tells the manager (BSAudioManager_Play); false for an empty handle. Name unknown.
+// src: reasoned; marks the handle state 1 and tells the manager (BSAudioManager_Play); false for an empty handle.
 bool BSSoundHandle::Play()
 {
     int id = iSoundID;
@@ -50,7 +50,7 @@ void* BSAudioManager_QInstance();  // the audio manager
 
 void BSAudioManager_Pause(void* manager, int id);
 
-// src: reasoned; marks the handle state 3 and tells the manager (BSAudioManager_Pause); false for an empty handle. Name unknown.
+// src: reasoned; marks the handle state 3 and tells the manager (BSAudioManager_Pause); false for an empty handle.
 bool BSSoundHandle::Pause()
 {
     int id = iSoundID;
@@ -68,7 +68,7 @@ void* BSAudioManager_QInstance();  // the audio manager
 
 void BSAudioManager_Stop(void* manager, int id);
 
-// src: reasoned; marks the handle state 2 and tells the manager (BSAudioManager_Stop); false for an empty handle. Name unknown.
+// src: reasoned; marks the handle state 2 and tells the manager (BSAudioManager_Stop); false for an empty handle.
 bool BSSoundHandle::Stop()
 {
     int id = iSoundID;
@@ -151,7 +151,7 @@ void* BSAudioManager_QInstance();  // the audio manager
 
 bool BSAudioManager_IsValid(void* manager, int id);
 
-// src: reasoned; the manager value for the handle (BSAudioManager_IsValid), or false for an empty handle. Name unknown.
+// src: reasoned; the manager value for the handle (BSAudioManager_IsValid), or false for an empty handle.
 bool BSSoundHandle::IsValid() const
 {
     int id = iSoundID;
@@ -194,7 +194,7 @@ void* BSAudioManager_QInstance();  // the audio manager
 
 unsigned int BSAudioManager_GetSoundType(void* manager, int id);
 
-// src: reasoned; the handle kind from the manager flags (0x800: 1, 0x1000: 2, 0x2000: 3, otherwise 0). Name unknown.
+// src: reasoned; the handle kind from the manager flags (0x800: 1, 0x1000: 2, 0x2000: 3, otherwise 0).
 int BSSoundHandle::GetLoopType() const
 {
     int id = iSoundID;
@@ -286,7 +286,7 @@ struct BSSoundHandle {
 
 void BSAudioManager_SetEffectChain(void* manager, int id, void* value);
 
-// src: reasoned; passes the value to the manager for the handle (BSAudioManager_SetEffectChain). Name unknown.
+// src: reasoned; passes the value to the manager for the handle (BSAudioManager_SetEffectChain).
 void BSSoundHandle::SetEffectChain(void* apEffectChain) const
 {
     int id = iSoundID;
@@ -316,7 +316,7 @@ void* BSAudioManager_QInstance();  // the audio manager
 
 float BSAudioManager_GetVolume(void* manager, int id);
 
-// src: reasoned; the manager value for the handle (BSAudioManager_GetVolume), or 0.0f for an empty handle. Name unknown.
+// src: reasoned; the manager value for the handle (BSAudioManager_GetVolume), or 0.0f for an empty handle.
 float BSSoundHandle::GetVolume() const
 {
     int id = iSoundID;
@@ -340,7 +340,7 @@ struct BSSoundHandle {
 
 void BSAudioManager_SetVolume(void* manager, int id, float value);
 
-// src: reasoned; passes the float value to the manager for the handle (BSAudioManager_SetVolume); false for an empty handle. Name unknown.
+// src: reasoned; passes the float value to the manager for the handle (BSAudioManager_SetVolume); false for an empty handle.
 bool BSSoundHandle::SetVolume(float aiNewVolume) const
 {
     int id = iSoundID;
@@ -366,7 +366,7 @@ struct BSSoundHandle {
 
 void BSAudioManager_FadeVolume(void* manager, int id, float value, unsigned short a, unsigned short b, unsigned short c);
 
-// src: reasoned; passes the value and three 16-bit parameters to the manager for the handle (BSAudioManager_FadeVolume). Name unknown.
+// src: reasoned; passes the value and three 16-bit parameters to the manager for the handle (BSAudioManager_FadeVolume).
 bool BSSoundHandle::FadeVolume(float afTargetVolume, unsigned short ausFadeDurMS, unsigned short ausDuckDurMS, unsigned short ausReturnDurMS) const
 {
     int id = iSoundID;
@@ -392,7 +392,7 @@ struct BSSoundHandle {
 
 void BSAudioManager_SetFrequency(void* manager, int id, float value);
 
-// src: reasoned; passes the float value to the manager for the handle (BSAudioManager_SetFrequency); false for an empty handle. Name unknown.
+// src: reasoned; passes the float value to the manager for the handle (BSAudioManager_SetFrequency); false for an empty handle.
 bool BSSoundHandle::SetFrequency(float afNewFrequency) const
 {
     int id = iSoundID;
@@ -433,7 +433,7 @@ struct BSSoundHandle {
 
 void BSAudioManager_SetStaticAttenuation(void* manager, int id, unsigned short value);
 
-// src: reasoned; passes the 16-bit value to the manager for the handle (BSAudioManager_SetStaticAttenuation); false for an empty handle. Name unknown.
+// src: reasoned; passes the 16-bit value to the manager for the handle (BSAudioManager_SetStaticAttenuation); false for an empty handle.
 bool BSSoundHandle::SetStaticAttenuation(unsigned short aiStaticAttenuation) const
 {
     int id = iSoundID;
@@ -459,7 +459,7 @@ struct BSSoundHandle {
 
 unsigned int BSAudioManager_GetDuration(void* manager, int id);
 
-// src: reasoned; the manager value for the handle (BSAudioManager_GetDuration), or 0 for an empty handle. Name unknown.
+// src: reasoned; the manager value for the handle (BSAudioManager_GetDuration), or 0 for an empty handle.
 unsigned int BSSoundHandle::GetDuration() const
 {
     int id = iSoundID;
@@ -519,7 +519,7 @@ struct BSSoundHandle {
 
 void BSAudioManager_SetPosition(void* manager, int id, void* value);
 
-// src: reasoned; passes the pointer value to the manager for the handle (BSAudioManager_SetPosition); false for an empty handle. Name unknown.
+// src: reasoned; passes the pointer value to the manager for the handle (BSAudioManager_SetPosition); false for an empty handle.
 bool BSSoundHandle::SetPosition(void* arPos) const
 {
     int id = iSoundID;
@@ -605,7 +605,7 @@ struct BSSoundHandle {
 
 void BSAudioManager_Seek(void* manager, int id, void* value);
 
-// src: reasoned; passes the value to the manager for the handle (BSAudioManager_Seek). Name unknown.
+// src: reasoned; passes the value to the manager for the handle (BSAudioManager_Seek).
 void BSSoundHandle::Seek(void* aiMilliseconds) const
 {
     int id = iSoundID;
@@ -629,7 +629,7 @@ struct BSSoundHandle {
 
 unsigned int BSAudioManager_GetPlaybackPosition(void* manager, int id);
 
-// src: reasoned; the manager value for the handle (BSAudioManager_GetPlaybackPosition), or 0 for an empty handle. Name unknown.
+// src: reasoned; the manager value for the handle (BSAudioManager_GetPlaybackPosition), or 0 for an empty handle.
 unsigned int BSSoundHandle::GetPlaybackPosition() const
 {
     int id = iSoundID;
@@ -835,7 +835,7 @@ struct BSSoundHandle {
 
 void BSAudioManager_FadeTo(void* manager, int id, unsigned short a, unsigned short b, int extra);
 
-// src: reasoned; passes two 16-bit parameters (and 0) to the manager for the handle (BSAudioManager_FadeTo). Name unknown.
+// src: reasoned; passes two 16-bit parameters (and 0) to the manager for the handle (BSAudioManager_FadeTo).
 bool BSSoundHandle::FadeTo(unsigned short ausTargetAttenuation, unsigned short ausMilliseconds) const
 {
     int id = iSoundID;
@@ -940,7 +940,7 @@ struct BSSoundHandle {
 
 void BSAudioManager_CloneSound(void* manager, unsigned int value, int id);
 
-// src: reasoned; passes the value to the manager for the handle (BSAudioManager_CloneSound, value first). Name unknown.
+// src: reasoned; passes the value to the manager for the handle (BSAudioManager_CloneSound, value first).
 void BSSoundHandle::CloneState(unsigned int auiIDToClone) const
 {
     int id = iSoundID;

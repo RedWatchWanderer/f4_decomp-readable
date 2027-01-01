@@ -233,7 +233,7 @@ public:
     virtual void Unk07();
     virtual void Unk08();
     virtual void Unk09();
-    virtual void ReadBool(bool* value);       // 10
+    virtual void DoRead(bool* value);       // 10
     virtual void Unk11();
     virtual void DoReadNumericID(uint32_t* id);    // 12
 };
@@ -258,7 +258,7 @@ void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead& str
     PathingRequest_Read(request, &stream);
     char* self = reinterpret_cast<char*>(request);
     bool bhasRef = false;
-    stream.ReadBool(&bhasRef);
+    stream.DoRead(&bhasRef);
     if (bhasRef) {
         uint32_t formID;
         stream.DoReadNumericID(&formID);
@@ -278,7 +278,7 @@ void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead& str
         *reinterpret_cast<uint32_t*>(self + 0x140) = handle;
     }
     bool bhasIdle = false;
-    stream.ReadBool(&bhasIdle);
+    stream.DoRead(&bhasIdle);
     if (bhasIdle) {
         uint32_t formID;
         stream.DoReadNumericID(&formID);
@@ -290,7 +290,7 @@ void PathingRequestFly_Read(PathingRequestFly* request, BSPathingStreamRead& str
         *reinterpret_cast<TESForm**>(self + 0x148) = furniture;
     }
     stream.Read4(self + 0x150);
-    stream.ReadBool(reinterpret_cast<bool*>(self + 0x15C));
+    stream.DoRead(reinterpret_cast<bool*>(self + 0x15C));
     stream.Read4(self + 0x154);
     stream.Read4(self + 0x158);
 }
@@ -849,7 +849,7 @@ void init_autoRegisterPathingRequestFly()
 // @f4 0x142bbe3b0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -864,7 +864,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbe430
 namespace ns_atexit_autoRegisterPathingRequestFly {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestFly'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestFly;

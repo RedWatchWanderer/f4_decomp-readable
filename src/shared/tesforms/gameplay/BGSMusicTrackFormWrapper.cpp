@@ -539,7 +539,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_ClearData()
 
 // @f4 0x1404baae0  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:117
 namespace ns_BGSMusicTrackFormWrapper_DoUpdate {
-// BGSMusicTrackFormWrapper_DoUpdate: calls virtual function 1 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_DoUpdate: calls DoUpdate of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -563,7 +563,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoUpdate()
 
 // @f4 0x1404bab00  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:123
 namespace ns_BGSMusicTrackFormWrapper_DoPlay {
-// BGSMusicTrackFormWrapper_DoPlay: calls virtual function 2 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_DoPlay: calls DoPlay of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -588,7 +588,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoPlay()
 
 // @f4 0x1404bab20  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:129
 namespace ns_BGSMusicTrackFormWrapper_DoPause {
-// BGSMusicTrackFormWrapper_DoPause: calls virtual function 3 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_DoPause: calls DoPause of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -614,7 +614,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoPause()
 
 // @f4 0x1404bab40  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:135
 namespace ns_BGSMusicTrackFormWrapper_DoFinish {
-// BGSMusicTrackFormWrapper_DoFinish: calls virtual function 4 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_DoFinish: calls DoFinish of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -641,7 +641,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoFinish()
 
 // @f4 0x1404bab60  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:141
 namespace ns_BGSMusicTrackFormWrapper_GetDurationImpl {
-// BGSMusicTrackFormWrapper_GetDurationImpl: calls virtual function 5 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_GetDurationImpl: calls GetDurationImpl of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -669,7 +669,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetDurationImpl()
 
 // @f4 0x1404bab80  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:147
 namespace ns_BGSMusicTrackFormWrapper_GetType {
-// BGSMusicTrackFormWrapper_GetType: calls virtual function 6 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_GetType: calls GetType of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -698,7 +698,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetType()
 
 // @f4 0x1404baba0  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:153
 namespace ns_BGSMusicTrackFormWrapper_TestCanPlay {
-// BGSMusicTrackFormWrapper_TestCanPlay: calls virtual function 7 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_TestCanPlay: calls TestCanPlay of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -728,7 +728,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_TestCanPlay()
 
 // @f4 0x1404babc0  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:159
 namespace ns_BGSMusicTrackFormWrapper_GetMusicStatus {
-// BGSMusicTrackFormWrapper_GetMusicStatus: calls virtual function 8 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_GetMusicStatus: calls GetMusicStatus of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -759,7 +759,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_GetMusicStatus()
 
 // @f4 0x1404babe0  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:165
 namespace ns_BGSMusicTrackFormWrapper_DoSetDuckingAttenuation {
-// BGSMusicTrackFormWrapper_DoSetDuckingAttenuation: calls virtual function 9 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_DoSetDuckingAttenuation: calls DoSetDuckingAttenuation of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -791,7 +791,7 @@ void BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper_DoSetDuckingAttenuation(
 
 // @f4 0x1404bac00  shared/tesforms/gameplay/BGSMusicTrackFormWrapper.cpp:171
 namespace ns_BGSMusicTrackFormWrapper_DoClearDucking {
-// BGSMusicTrackFormWrapper_DoClearDucking: calls virtual function 10 of the object held at +0x10.
+// BGSMusicTrackFormWrapper_DoClearDucking: calls DoClearDucking of the object held at +0x10.
 // src: reasoned (name unknown)
 class BSIMusicTrack {
 public:
@@ -1239,11 +1239,12 @@ void* ScatterTableFindValue(Owner* table, const uint32_t& arName)
 }   // namespace ns_BSTFactoryManager_GetFactory_BSIMusicTrack
 
 // @f4 0x1404bb1a0  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: BGSMusicTrackFormWrapper factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetBGSMusicTrackFormWrapperFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_BGSMusicTrackFormWrapper_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x78);
 }
@@ -1261,11 +1262,12 @@ void* ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName(ConcreteFormF
 }   // namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName
 
 // @f4 0x1404bb1c0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSMusicTrackFormWrapper factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSMusicTrackFormWrapperFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSMusicTrackFormWrapper_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
 }
@@ -1283,11 +1285,12 @@ void* ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper(ConcreteO
 }   // namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper
 
 // @f4 0x1404bb1e0  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: BGSMusicTrackFormWrapper factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetBGSMusicTrackFormWrapperFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_BGSMusicTrackFormWrapper_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x4d);
 }

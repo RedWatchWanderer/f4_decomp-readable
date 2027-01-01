@@ -38,7 +38,7 @@ void hkcdSimdTree_aabbOverlaps_OutOfLine(void* self, void* aabb, hkcdSimdTree::L
 // @f4 0x14184be90  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:429
 struct hkcdSimdTree_LeafCollector {
     virtual void unk00() = 0;
-    virtual void unk08(void* data, int32_t count) = 0;
+    virtual void addLeaves(void* data, int32_t count) = 0;
 };
 
 struct Context {
@@ -57,7 +57,7 @@ void hkcdSimdTree_aabbOverlapsNearMiss_OutOfLine(void* first, void* aabb, hkcdSi
     hkcdSimdTree_aabbOverlapsNearMiss_hkcdSimdTreeUtils_LeafCollectorQuery(first, aabb, query.m_leaves, nmp, root);
     int32_t count = query.m_numLeaves;
     if (count > 0)
-        query.m_collector->unk08(query.m_leaves, count);
+        query.m_collector->addLeaves(query.m_leaves, count);
 }
 
 // @f4 0x14184bef0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine.cpp:413

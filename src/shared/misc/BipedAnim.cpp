@@ -1,4 +1,6 @@
 // Functions of shared/misc/BipedAnim in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
 #include <intrin.h>
@@ -72,6 +74,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_NiAVObject.h"
 #include "layout/hkRefPtr_hclBSWorld.h"
+#include "BSTArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1277,7 +1280,7 @@ struct BipedAnim {
 
 bool IAnimationGraphManagerHolder_SetGraphVariable_float(void* target, void* argument, float value);
 
-// BipedAnim_SetBipObjectGraphVar_float: forwards to the target of an indexed entry, or fails when there is none.  src: reasoned name (placeholder kept)
+// BipedAnim::SetBipObjectGraphVar: forwards to the target of an indexed entry, or fails when there is none.  src: PDB 1.10.155 (name)
 bool BipedAnim::SetBipObjectGraphVar(int aeBipedObject, void* arVariable, float afValue)
 {
     BIPOBJECT* pbipObj = &entries[aeBipedObject];
@@ -2354,7 +2357,7 @@ class NiAVObject;
 extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_79cae000(void* aObject, int** aValue);
 
 // Forwards the parameter by address to the callee.
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 void BipedAnim::HideHeadTri(NiAVObject* apObj, int aeBipedObject)
 {
     int* pCount = &aeBipedObject;
@@ -2872,7 +2875,7 @@ unsigned int BipedAnim_lambda_61e0ec46_operator_call(Object* apThis, unsigned __
 namespace ns_BipedAnim_lambda_bf3ef7aa_operator_call {
 struct Vtbl {
     uint64_t unk_field_1[8];
-    void* (__fastcall* func40)(void*);
+    void* (__fastcall* IsGeometry)(void*);
 };
 
 struct Obj {
@@ -2886,7 +2889,7 @@ struct Result {
 
 extern "C" bool BipedAnim_lambda_bf3ef7aa_operator_call(uint8_t** out, Obj* apObject)
 {
-    Result* pgeom = static_cast<Result*>(apObject->vtable->func40(apObject));
+    Result* pgeom = static_cast<Result*>(apObject->vtable->IsGeometry(apObject));
     if (pgeom != nullptr) {
         uint8_t* p = *out;
         *p = (pgeom->unk140 != 0) ? 1 : 0;
@@ -3019,7 +3022,7 @@ bool BipedAnim_lambda_9ebca2b1_operator_call(const uint32_t& key, void* const& a
 
 // @f4 0x1401c5830  bsmain/BSQueuedResourceCollection.h:234
 namespace ns_BipedAnim_lambda_7e5edb20_helper_func_cdecl {
-// Same code as 0x141a02b80 (matched). Original name unknown.
+// Same code as 0x141a02b80 (matched). Original: <lambda>::<helper_func_cdecl>
 
 bool BipedAnim_lambda_7e5edb20_helper_func_cdecl()
 {
@@ -3717,14 +3720,6 @@ struct ArrayElementDeleter {
 
 // The collision object of a scene-graph object.  src: RTTI
 
-// A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
-template <class T>
-class NiPointer {
-public:
-    T* get() const { return ptr; }
-
-    T* ptr;
-};
 
 // An object in the scene graph.  src: RTTI; layout src: modding community (CommonLibF4 NiAVObject)
 class NiAVObject {
@@ -3785,7 +3780,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_61e0ec46<AddBones6
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (uint32_t uicurChild = 0; result == BSContainer::Continue && uicurChild < m_kChildren.m_usSize; ++uicurChild) {
-        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild].get();
+        NiAVObject* pchild = m_kChildren.m_pBase[uicurChild];
         if (pchild) {
             result = aFunctor(pchild);
         }
@@ -4766,9 +4761,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    Node* (*getOwner)(Node* self);
+    Node* (*IsNode)(Node* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(Node* self);
+    void* (*IsbhkNPCollisionObject)(Node* self);
 };
 
 struct Node {
@@ -4790,13 +4785,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_1de7ca08(Node* apAVObject, Cont
     int result = 0;
     if (apAVObject) {
         Node* child = apAVObject->child;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             result = BipedAnim_lambda_1de7ca08_operator_call(visitor, child);
         }
         if (result == 2) {
             result = 0;
         } else {
-            Node* owner = apAVObject->vtable->getOwner(apAVObject);
+            Node* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int count = owner->itemCount;
                 for (; index < count && result != 1; ++index) {
@@ -5216,7 +5211,7 @@ OwnedRef** NiPointer_ModelReferenceEffect_operator_assign_BipedAnim(OwnedRef** d
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5229,7 +5224,7 @@ namespace ns_NiPointer_ModelReferenceEffect_operator_assign_BipedAnim_2 {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5250,7 +5245,7 @@ NiPointer_ModelReferenceEffect* NiPointer_ModelReferenceEffect_operator_assign_B
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5271,7 +5266,7 @@ OwnedRef** NiPointer_NiNode_operator_assign_BipedAnim(OwnedRef** destination, Ow
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5285,7 +5280,7 @@ namespace ns_NiPointer_NiObject_operator_assign_BipedAnim {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -5306,7 +5301,7 @@ NiPointer_NiObject* NiPointer_NiObject_operator_assign_BipedAnim(NiPointer_NiObj
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -5327,7 +5322,7 @@ OwnedRef** NiPointer_NiTexture_operator_assign_BipedAnim(OwnedRef** destination,
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -5802,89 +5797,13 @@ uint32_t BSTArray_AddUninitialized_BSConnectPoint(BhkNPCollisionObjectPtrArray* 
 }   // namespace ns_BSTArray_AddUninitialized_BSConnectPoint
 
 // @f4 0x1401c8410  bscore/BSTArray.inl:731
-namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_AddUninitialized {
-struct NiPointerNiAVObject;  // NiPointer<NiAVObject>
-class ScrapHeap;
-
-// BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>
-struct NiPointerNiAVObjectArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerNiAVObjectArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<NiAVObject>) */);
-}
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1401c8450  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_AddUninitialized {
-struct BGSObjectInstance;  // BGSObjectInstance
-
-// BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>
-struct BGSObjectInstanceArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSObjectInstanceArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSObjectInstance) */);
-}
-}   // namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_AddUninitialized
+template unsigned int BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1401c8530  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Clear {
-struct NiRefObject {
-    virtual void DeleteThis();
-    virtual void DeleteThisWithFlag();
-    uint32_t m_uiRefCount;
-
-    uint32_t DecRefCount()
-    {
-        uint32_t count = static_cast<uint32_t>(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)));
-        if (count == 0) {
-            DeleteThisWithFlag();
-        }
-        return count;
-    }
-};
-
-struct RefCountedArray {
-    uint64_t pScrapHeap;
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-void BSScrapArrayAllocator_Deallocate(void*);
-
-void BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Clear(RefCountedArray* array, bool abFreeMemory)
-{
-    if (array->allocator.data) {
-        uint32_t count = array->base.size;
-        if (count != 0) {
-            size_t remaining = count;
-            NiRefObject** entry = static_cast<NiRefObject**>(array->allocator.data);
-            do {
-                NiRefObject* object = *entry;
-                if (object) {
-                    object->DecRefCount();
-                }
-                ++entry;
-            } while (--remaining != 0);
-        }
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(array);
-        }
-        array->base.size = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_Clear
+template void BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1401c85b0  bsmain/BSModelDB.h:385
 namespace ns_BSModelDB_HandleListHead_Clear {
@@ -6174,11 +6093,7 @@ void BSFlattenedBoneRef::DemandBoneNode()
 }
 
 // @f4 0x1401c88d0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_DestructItems {
-class NiRefObject { public: virtual ~NiRefObject(); virtual void DeleteThis(); volatile long refCount; };
-struct BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator { void* pScrapHeap; NiRefObject** pBuffer; void ReleaseRange(uint32_t index, uint32_t count); };
-void BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator::ReleaseRange(uint32_t aiStartIndex, uint32_t aiCount) { NiRefObject** p = pBuffer + aiStartIndex; for (uint32_t i = 0; i < aiCount; i++) { NiRefObject* o = p[i]; if (o && _InterlockedDecrement(&o->refCount) == 0) o->DeleteThis(); } }
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_DestructItems
+template void BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1401c8930  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_DynamicCast_BipedAnim {
@@ -6245,25 +6160,7 @@ finish:
 }   // namespace ns_NiObject_DynamicCast_BipedAnim_2
 
 // @f4 0x1401c8af0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1401c8c10  shared/tesforms/gameplay/BGSTextureSet.h:79
 namespace ns_BGSTextureSet_QHasMaterial {
@@ -6467,39 +6364,10 @@ void TESRace::TESRace_UseBipedObjectFor1stPerson()
 }   // namespace ns_TESRace_UseBipedObjectFor1stPerson
 
 // @f4 0x1401c8f20  bscore/BSTArray.inl:276
-namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BipedAnim {
-// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
-struct BSTArray_NiAVObject_ptr {
-    void* pBuffer;       // +0x00
-    void* unk08;       // +0x08
-    uint32_t iSize;      // +0x10
-};
-
-void* BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BipedAnim(BSTArray_NiAVObject_ptr* self, void** dst)
-{
-    if (self->iSize == 0) {
-        *dst = 0;
-        return dst;
-    }
-    *dst = self->pBuffer;
-    return dst;
-}
-}   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_begin_BipedAnim
+template BSTArrayConstIterator<NiAVObject const*> BSTArray<NiAVObject const*, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x1401c8f40  bscore/BSTArray.inl:297
-extern "C" uint64_t* BSTArray_NiAVObject_BSTArrayHeapAllocator_end_BipedAnim(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
+template BSTArrayConstIterator<NiAVObject const*> BSTArray<NiAVObject const*, BSTArrayHeapAllocator>::end() const;
 
 // @f4 0x1401c8f70  Havok/common/base/types/hkrefptr.inl:127
 namespace ns_hkRefPtr_hclBSWorld_val {
@@ -6677,7 +6545,7 @@ extern "C" float vBS2HkScaleSC_BipedAnim;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BipedAnim;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BipedAnim;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BipedAnim()
 {
     float v = fBS2HkScaleSC_BipedAnim;
@@ -6693,7 +6561,7 @@ extern "C" float vHk2BSScaleSC_BipedAnim;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BipedAnim;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BipedAnim;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BipedAnim()
 {
     float v = fHk2BSScaleSC_BipedAnim;
@@ -6720,7 +6588,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -6737,7 +6605,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b59a70
 namespace ns_atexit_AmmoWornKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AmmoWornKeyword'
 
 extern char AmmoWornKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -6747,7 +6615,7 @@ void atexit_AmmoWornKeyword() { BGSDefaultObject_dtor(&AmmoWornKeyword); }
 
 // @f4 0x142b59a80
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_BipedAnim;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -6757,7 +6625,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim() { BSTScatterTableBas
 
 // @f4 0x142b59a90
 namespace ns_atexit_SkipSegmentChecksKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SkipSegmentChecksKeyword'
 
 extern char SkipSegmentChecksKeyword;
 void BGSDefaultObject_dtor(void *object);

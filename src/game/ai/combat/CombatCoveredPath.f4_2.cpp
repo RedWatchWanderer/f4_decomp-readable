@@ -1,10 +1,12 @@
 // Functions of game/ai/combat/CombatCoveredPath in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPointer.h"
 #include "shared/BSPathingSolution.h"
 #include "types/CombatObjectBase.h"
+#include "BSFixedString.h"
 
 // @f4 0x1408aef90  game/ai/combat/CombatCoveredPath.cpp:1245
 namespace ns_CombatCoveredPathDebugData_ctor {
@@ -40,15 +42,6 @@ public:
     unsigned int m_uiRefCount;
 };
 
-
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& kString);
-    ~BSFixedString();
-
-    void* pData;  // BSStringPool::Entry*
-};
 
 template <class T, class RefManager>
 class BSTSmartPointer

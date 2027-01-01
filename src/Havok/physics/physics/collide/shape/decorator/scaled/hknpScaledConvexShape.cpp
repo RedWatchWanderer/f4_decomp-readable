@@ -144,9 +144,9 @@ struct hknpScaledConvexShapeBase
 
 
 
-void hknpScaledConvexShapeBase_getNumberOfSupportVertices(const hknpScaledConvexShapeBase* apArg1)
+int hknpScaledConvexShapeBase_getNumberOfSupportVertices(const hknpScaledConvexShapeBase* apArg1)
 {
-    apArg1->m_coreShape->getNumberOfSupportVertices();
+    return apArg1->m_coreShape->getNumberOfSupportVertices();
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getNumberOfSupportVertices
 
@@ -300,9 +300,9 @@ struct hknpScaledConvexShapeBase
 
 
 
-void hknpScaledConvexShapeBase_getNumberOfFaces(const hknpScaledConvexShapeBase* apArg1)
+int hknpScaledConvexShapeBase_getNumberOfFaces(const hknpScaledConvexShapeBase* apArg1)
 {
-    apArg1->m_coreShape->getNumberOfFaces();
+    return apArg1->m_coreShape->getNumberOfFaces();
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getNumberOfFaces
 
@@ -1317,7 +1317,7 @@ void hknpScaledConvexShape_operator_delete(GameObject* object, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)nbytes);
+    handler->blockFree(object, (unsigned int)nbytes);
 }
 
 // @f4 0x1416e2fa0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.h:35
@@ -1332,7 +1332,7 @@ void hknpScaledConvexShapeBase_operator_delete(GameObject* object, uint64_t inde
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1416e2ff0  Havok/physics/physics/collide/shape/decorator/scaled/hknpScaledConvexShape.cpp:32

@@ -59,23 +59,6 @@ namespace ns_NiPSysSpawnModifier_LoadBinary {
 // NiPSysSpawnModifier::LoadBinary (vtable slot 27): loads the base modifier
 // data, then the spawn generations, percentage, counts, speed and life values.
 
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
 	char pad000[0x200];
@@ -312,7 +295,7 @@ extern "C" NiPSysSpawnModifier* NiPSysSpawnModifier_ctor(NiPSysSpawnModifier* se
 }   // namespace ns_NiPSysSpawnModifier_ctor
 
 // @f4 0x141c79380  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:270
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysSpawnModifier::Create
 void NiPSysSpawnModifier_CreateObject();
 
 void CreateNS_NiPSysSpawnModifier_Create(void)

@@ -569,7 +569,7 @@ void BSPSysRecycleBoundModifier::ProcessClone(NiCloningProcess& arCloning) {
 
 // @f4 0x141c7f560  gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier.cpp:116
 namespace ns_CreateNS_BSPSysRecycleBoundModifier_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPSysRecycleBoundModifier::Create
 void BSPSysRecycleBoundModifier_CreateObject();
 
 void CreateNS_BSPSysRecycleBoundModifier_Create(void)
@@ -663,7 +663,7 @@ void init_BSPSysRecycleBoundModifier_ms_RTTI()
 }   // namespace ns_init_BSPSysRecycleBoundModifier_ms_RTTI
 
 // @f4 0x142bfe2c0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSPSysRecycleBoundModifier::ModifierTagS'
 
 extern char BSPSysRecycleBoundModifier_ModifierTagS;
 void BSFixedString_dtor(void *object);

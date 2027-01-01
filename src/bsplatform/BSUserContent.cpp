@@ -757,7 +757,7 @@ struct BSUserContent
 
 extern "C" void BSTArray_Add_BSUserContent(NameTable* table, const char* name);
 
-// src: reasoned name — registers a name unless the table already holds it.
+// src: PDB 1.10.155 (name) — registers a name unless the table already holds it.
 void BSUserContent::AddRequiredMod(const char* name)
 {
     if (!name || !*name)

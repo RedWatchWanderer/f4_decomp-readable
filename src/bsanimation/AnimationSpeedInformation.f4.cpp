@@ -675,6 +675,7 @@ bool SaveLoadBinaryHelpers::LoadContourArray(NiBinaryStream& arStream, unsigned 
 #pragma pop_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 
 // @f4 0x1416ec6d0  bscore/BSTObjectArena.h:195
+// src: PDB 1.10.155 name BSTObjectArena::Add.
 
 struct NamedStateEntry {
   explicit NamedStateEntry(const BSFixedString &value)
@@ -687,7 +688,7 @@ struct NamedStateEntry {
 extern void *BSTObjectArena_Reserve_AnimationSpeedInformationTypes(void *owner);
 
 // src: reasoned append of a named state entry, returning its new index.
-uint32_t AppendNamedStateEntry(void *owner, const BSFixedString &name) {
+uint32_t BSTObjectArena_AnimationStateAdjustment_BSTObjectArenaScrapAlloc_Add_BSFixedString(void *owner, const BSFixedString &name) {
   void *storage = BSTObjectArena_Reserve_AnimationSpeedInformationTypes(owner);
   if (storage)
     new (storage) NamedStateEntry(name);

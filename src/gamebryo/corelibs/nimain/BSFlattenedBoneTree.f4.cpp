@@ -138,48 +138,6 @@ namespace BSStringPool
 }
 
 
-// src: PDB 1.10.155 (class template: the member, the constructors, the destructor, the conversion and the dereference)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : m_pObject(0) {}
-    NiPointer(T* apObject) : m_pObject(apObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    NiPointer(const NiPointer& arPtr) : m_pObject(arPtr.m_pObject)
-    {
-        if (m_pObject)
-            m_pObject->IncRefCount();
-    }
-    ~NiPointer()
-    {
-        if (m_pObject)
-            m_pObject->DecRefCount();
-    }
-
-    NiPointer& operator=(T* apObject)
-    {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
-            if (apObject)
-                apObject->IncRefCount();
-            m_pObject = apObject;
-            if (pOld)
-                pOld->DecRefCount();
-        }
-        return *this;
-    }
-
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-    T* getPtr() const { return m_pObject; }
-
-    T* m_pObject;
-};
 
 
 
@@ -340,7 +298,7 @@ void BSFlattenedBoneTree::CopyMembers(BSFlattenedBoneTree* apDest, NiCloningProc
         if (apDest->pBoneA[i].spGBNode)
         {
             NiObject* pClonedObject = 0;
-            arCloning.m_kCloneMap.GetAt(apDest->pBoneA[i].spGBNode.getPtr(), pClonedObject);
+            arCloning.m_kCloneMap.GetAt(apDest->pBoneA[i].spGBNode, pClonedObject);
             apDest->pBoneA[i].spGBNode = (NiNode*)pClonedObject;
         }
     }

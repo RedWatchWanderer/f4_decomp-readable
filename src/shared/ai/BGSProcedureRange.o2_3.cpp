@@ -1,45 +1,23 @@
 // Functions of shared/ai/BGSProcedureRange in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include "BSTArray.h"
 #include <intrin.h>
 #include <xmmintrin.h>
+#include "BSTArray.inl"
 
 // @f4 0x1400221b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_MovementMessageUpdateRequestImmediate {
-struct BSTEventSinkMovementMessageUpdateRequestImmediate;  // BSTEventSink<MovementMessageUpdateRequestImmediate>
-
-// BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTArrayHeapAllocator>
-struct BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTEventSinkMovementMessageUpdateRequestImmediatePtrArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTEventSinkMovementMessageUpdateRequestImmediate*));
-}
-}   // namespace ns_BSTArray_AddUninitialized_MovementMessageUpdateRequestImmediate
+class MovementMessageUpdateRequestImmediate;
+template unsigned int BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1400221f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSProcedureRangeExecState {
-struct BGSProcedureRangeExecState_WaypointRecord;  // BGSProcedureRangeExecState::WaypointRecord
-
-// BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>
-struct BGSProcedureRangeExecState_WaypointRecordArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct WaypointRecord {
+    uint32_t f[7];   // size 0x1c
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSProcedureRangeExecState_WaypointRecordArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 28  /* sizeof(BGSProcedureRangeExecState::WaypointRecord) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BGSProcedureRangeExecState
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140022230  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSProcedureRange {

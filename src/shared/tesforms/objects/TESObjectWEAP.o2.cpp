@@ -1,4 +1,9 @@
 // Functions of shared/tesforms/objects/TESObjectWEAP in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -32,6 +37,11 @@
 #include "layout/TESObjectWEAP.h"
 #include "layout/TESObjectWEAP_Data.h"
 #include "layout/TESObjectWEAP_InstanceData.h"
+#include "BSTArray.inl"
+#include "BSTEventSource.inl"
+#include "enums/MELEE_ATTACK_SPEED.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x1403592e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear {
@@ -79,27 +89,7 @@ void BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear(BSTArray_NiPointe
 }   // namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear
 
 // @f4 0x140359370  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_Clear {
-struct BSTArray_NiPoint2_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t pad14;
-    uint32_t iSize;
-};
-
-extern void BSScrapArrayAllocator_Deallocate(BSTArray_NiPoint2_BSScrapArrayAllocator* buffer);
-
-// src: reasoned name (empties the buffer, optionally releasing its storage)
-void BSTArray_NiPoint2_BSScrapArrayAllocator_Clear(BSTArray_NiPoint2_BSScrapArrayAllocator* buffer, bool abFreeMemory)
-{
-    if (buffer->pBuffer) {
-        if (abFreeMemory)
-            BSScrapArrayAllocator_Deallocate(buffer);
-        buffer->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_Clear
+template void BSTArray<NiPoint2, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1403593d0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectWEAP_43_Create {
@@ -141,23 +131,7 @@ TESObjectWEAP* ConcreteFormFactory<TESObjectWEAP, static_cast<ENUM_FORM_ID>(43)>
 }   // namespace ns_ConcreteFormFactory_TESObjectWEAP_43_Create
 
 // @f4 0x140359420  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_MELEE_ATTACK_SPEED {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_MELEE_ATTACK_SPEED(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_MELEE_ATTACK_SPEED
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, MELEE_ATTACK_SPEED, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, MELEE_ATTACK_SPEED, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140359480  bscore/BSTArray.inl:1452
 struct NiRef {
@@ -227,39 +201,7 @@ extern "C" uint32_t WeaponUtils_CollectCalculationIdentifiers_ForEachOperator(Co
 }   // namespace ns_WeaponUtils_CollectCalculationIdentifiers_ForEachOperator
 
 // @f4 0x1403595f0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_MELEE_ATTACK_SPEED {
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-bool BSTScatterTableBase_GetAtImpl_MELEE_ATTACK_SPEED(const layout::BSTScatterTableBase_unsigned_int_MELEE_ATTACK_SPEED* table, const uint32_t* aKey, uint32_t* aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-
-    const layout::BSTScatterTableBase_unsigned_int_MELEE_ATTACK_SPEED* base = table;
-    layout::BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* entries = base->pTable;
-    const uint8_t* found = nullptr;
-
-    if (entries != nullptr) {
-        uint32_t capacity = base->uiSize;
-        const uint8_t* entry = reinterpret_cast<uint8_t*>(entries) + (static_cast<size_t>(hash & (capacity - 1)) << 4);
-        if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x8) != nullptr) {
-            do {
-                if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x8);
-            } while (entry != nullptr && entry != reinterpret_cast<uint8_t*>(base->pTerminator));
-        }
-    }
-
-    bool ok = (found != nullptr);
-    if (ok) {
-        *aValue = *reinterpret_cast<const uint32_t*>(found + 0x4);
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_MELEE_ATTACK_SPEED
+template bool BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableBase::GetAtImpl(const unsigned int&, MELEE_ATTACK_SPEED&) const;
 
 // @f4 0x140359720  shared/tesforms/objects/TESObjectWEAP.h:387
 namespace ns_TESObjectWEAP_GetBaseInstanceData {
@@ -268,8 +210,8 @@ TESObjectWEAP* TESObjectWEAP_GetBaseInstanceData(const TESObjectWEAP* self) { re
 }   // namespace ns_TESObjectWEAP_GetBaseInstanceData
 
 // @f4 0x140359730  shared/tesforms/objects/TESObjectWEAP.h:566
-// src: reasoned — reads a nested scalar from instance data or the base object.
-float GetNestedInstanceOrBaseScalar(const void *owner, const void *instance) {
+// src: PDB 1.10.155 name TESObjectWEAP::GetBoltChargeSeconds; description (ours): — reads a nested scalar from instance data or the base object.
+float TESObjectWEAP_GetBoltChargeSeconds(const void *owner, const void *instance) {
   const void *data = 0;
   if (instance)
     data = *reinterpret_cast<void *const *>(
@@ -617,44 +559,15 @@ BSTArray_InteractionUtils_InteractionData_BSScrapArrayAllocator_GetLast_Entry* B
 }
 
 // @f4 0x1403598e0  bscore/BSTScatterTable.h:236
-struct HashEntry
-{
-    uint64_t value;     // 00
-    HashEntry* pNext;    // 08
-};
-
-struct HashTable
-{
-    uint32_t unk00;       // 00
-    uint32_t uiSize;    // 04
-    uint32_t freeCount;   // 08
-    uint32_t freeOffset;  // 0C
-};
-
-// Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED(HashTable* table, HashEntry* apTable)
-{
-    HashEntry* presult = 0;
-    if (table->freeCount != 0) {
-        uint32_t mask = table->uiSize - 1;
-        do {
-            table->freeOffset = (table->freeOffset - 1) & mask;
-            HashEntry* pentry = &apTable[table->freeOffset];
-            if (pentry->pNext == 0) {
-                presult = pentry;
-            }
-        } while (presult == 0);
-        --table->freeCount;
-    }
-    return presult;
-}
+template BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableEntry* BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableEntry*);
 
 // @f4 0x140359930  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: TESObjectWEAP factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetTESObjectWEAPFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_TESObjectWEAP_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x1);
 }
@@ -694,8 +607,8 @@ const char* TESObjectWEAP_GetObjectTypeName(const layout::TESObjectWEAP* weapon)
 }
 
 // @f4 0x140359980  shared/tesforms/objects/TESObjectWEAP.h:599
-// src: reasoned — reads a nested pointer from instance data or the base object.
-void *GetNestedInstanceOrBasePointer(const layout::TESObjectWEAP* owner, const layout::TESObjectWEAP_InstanceData* instance) {
+// src: PDB 1.10.155 name TESObjectWEAP::GetOverrideProjectile; description (ours): — reads a nested pointer from instance data or the base object.
+void *TESObjectWEAP_GetOverrideProjectile(const layout::TESObjectWEAP* owner, const layout::TESObjectWEAP_InstanceData* instance) {
   if (instance) {
     const void *data = instance->pRangedData;
     if (data)
@@ -1130,6 +1043,7 @@ bool Main_GetSceneIsComplex()
 }
 
 // @f4 0x140359c50  bsmain/bspointerhandlemanager.h:427
+// src: PDB 1.10.155 name BSPointerHandleManagerInterface::GetSmartPointer.
 struct RefBase {
     virtual ~RefBase();
     virtual void DeleteThis();
@@ -1185,8 +1099,7 @@ struct SmartPtr {
 };
 
 // Resolves a handle into a ref-counted smart pointer and clears stale entries.
-// src: reasoned name
-bool __fastcall ResolveHandle(const layout::BSPointerHandle_Projectile* handle, SmartPtr& out) {
+bool __fastcall BSPointerHandleManagerInterface_Projectile_HandleManager_GetSmartPointer(const layout::BSPointerHandle_Projectile* handle, SmartPtr& out) {
     uint32_t id = handle->iBits;
     if (id != 0) {
         uint32_t iindex = id & 0x1FFFFF;
@@ -1212,7 +1125,7 @@ struct WeaponPropertyBridge;
 struct WeaponPropertyOperations
 {
     std::aligned_storage<0x10, 8>::type baseOperations;
-    const char* (*getEncodedName)(const WeaponPropertyBridge*);
+    const char* (*GetPropertyName)(const WeaponPropertyBridge*);
 };
 
 struct WeaponPropertyBridge
@@ -1224,7 +1137,7 @@ struct WeaponPropertyBridge
 
 const char* WeaponPropertyBridge::BGSMod_Property_Bridge_GetViewablePropertyName_TESObjectWEAP() const
 {
-    const char* name = operations->getEncodedName(this);
+    const char* name = operations->GetPropertyName(this);
     switch (name[0])
     {
     case 'e':
@@ -1240,13 +1153,6 @@ const char* WeaponPropertyBridge::BGSMod_Property_Bridge_GetViewablePropertyName
 namespace ns_TESLeveledList_HasObject {
 // src: PC_PDB_2019 0x140359dc0
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
-
-class TESForm
-{
-public:
-    char pad[0x14];
-    unsigned int iFormID; // +0x14
-};
 
 struct LEVELED_OBJECT
 {
@@ -1366,17 +1272,8 @@ void WeaponUtils_InitializeArrays()
 }   // namespace ns_WeaponUtils_InitializeArrays
 
 // @f4 0x14035a0d0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_MoveItems {
-// BSTArray<char*, BSTArrayHeapAllocator>
-struct CharPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    array->MoveItems(array->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(char*));
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_MoveItems
+class WeaponFiredEvent;
+template void BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14035a100  bscore/bstbtree.h:952
 // Copies a run of elements to the destination, then the matching run seven elements further on.
@@ -1436,450 +1333,34 @@ PoolNode* BSTBTreePolicy::BSTBTreePolicy_NewNode_SubgraphIdentifier()
 }   // namespace ns_BSTBTreePolicy_NewNode_SubgraphIdentifier
 
 // @f4 0x14035a1d0  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_MELEE_ATTACK_SPEED()
-{
-}
+template void BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableKernel::NoOpFunctor(const unsigned int&, const MELEE_ATTACK_SPEED&);
 
 // @f4 0x14035a1e0  bscore/bstevent.h:207
-namespace ns_BSTEventSource_WeaponFiredEvent_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
 class WeaponFiredEvent;
-class BSTEventSource_WeaponFiredEvent;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const WeaponFiredEvent* event, BSTEventSource_WeaponFiredEvent* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_WeaponFiredEvent {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_WeaponFiredEvent_Notify(const WeaponFiredEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_WeaponFiredEvent::BSTEventSource_WeaponFiredEvent_Notify(const WeaponFiredEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_WeaponFiredEvent_Notify
+template void BSTEventSource<WeaponFiredEvent>::Notify(const WeaponFiredEvent&);
 
 // @f4 0x14035a900  bscore/bstevent.h:131
-namespace ns_BSTEventSource_WeaponFiredEvent_RegisterSink {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-
-// A BSTArray of pointers: heap block, then the count.
-struct SinkArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    uint32_t Find(void* item) const
-    {
-        uint32_t index = 0xFFFFFFFF;
-        for (uint32_t i = 0; i < size && index == 0xFFFFFFFF; ++i)
-        {
-            if (static_cast<void**>(data)[i] == item)
-                index = i;
-        }
-        return index;
-    }
-
-    void RemoveAt(uint32_t index)
-    {
-        uint32_t after = size - index - 1;
-        uint32_t count = after < 1 ? after : 1;
-        MoveItems(data, index, size - count, count, sizeof(void*));
-        --size;
-    }
-};
-
-// Event source: lock, the sinks, sinks added and removed while an event is being sent, and the "sending" flag.
-struct BSTEventSource_WeaponFiredEvent
-{
-    BSSpinLock mLock;
-    SinkArray sinks;
-    SinkArray pendingRegisters;
-    SinkArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-// Adds a sink once (to the pending list while an event is being sent) and drops it from the pending removals.
-void BSTEventSource_WeaponFiredEvent_RegisterSink(BSTEventSource_WeaponFiredEvent* source, void* pSink)
-{
-    if (!pSink)
-        return;
-    BSSpinLock_Lock(&source->mLock, 0);
-    if (source->cNotifying > 0)
-    {
-        SinkArray* list = &source->pendingRegisters;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    else
-    {
-        SinkArray* list = &source->sinks;
-        if (list->Find(pSink) == 0xFFFFFFFF)
-        {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(list);
-            uint32_t slotIndex = list->AddUninitialized(functor, list->capacity, sizeof(void*));
-            if (slotIndex != 0xFFFFFFFF)
-            {
-                void** slot = &static_cast<void**>(list->data)[slotIndex];
-                if (slot)
-                    *slot = pSink;
-            }
-        }
-    }
-    uint32_t index = source->pPendingUnregistersA.Find(pSink);
-    if (index != 0xFFFFFFFF)
-        source->pPendingUnregistersA.RemoveAt(index);
-    source->mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_WeaponFiredEvent_RegisterSink
+class WeaponFiredEvent;
+template void BSTEventSource<WeaponFiredEvent>::RegisterSink(BSTEventSink<WeaponFiredEvent>*);
 
 // @f4 0x14035aab0  bscore/BSTScatterTable.h:916
-#pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
-#pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_MELEE_ATTACK_SPEED {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator(unsigned char* table, void* entries, uint32_t hash, const void* item);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-#ifndef F4_SCATTER_GROW_SLOT_DEFINED
-#define F4_SCATTER_GROW_SLOT_DEFINED
-#endif
-
-void BSTScatterTableBase_Rehash_MELEE_ATTACK_SPEED(unsigned char* table)
-{
-    typedef ScatterGrowSlot<uint32_t, 8> Slot;
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* poldTable = entries;
-    uint32_t oldCapacity = counts.capacity;
-    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
-    counts.capacity = uinewsize;
-    counts.freeCount = uinewsize;
-    entries = allocated;
-    counts.freeOffset = uinewsize;
-    if (allocated) {
-        Slot* slot = allocated;
-        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
-            slot->next = 0;
-        }
-    }
-    if (poldTable) {
-        Slot* slot = poldTable;
-        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
-            if (slot->next) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
-            }
-        }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_MELEE_ATTACK_SPEED
-#pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
-#pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+template void BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableBase::Rehash();
 
 // @f4 0x14035ac10  bscore/bsthashmap.h:228
-namespace ns_BSTHashMapBase_RemoveAt_MELEE_ATTACK_SPEED {
-// BSTHashMapBase_RemoveAt_MELEE_ATTACK_SPEED: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
-
-struct Table
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt_MELEE_ATTACK_SPEED(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
-};
-
-struct Owner
-{
-	void*           vtbl;   // 00
-	Table table;  // 08
-
-	void BSTHashMapBase_RemoveAt_MELEE_ATTACK_SPEED(const uint32_t& a_key, void* a_value);
-};
-void Owner::BSTHashMapBase_RemoveAt_MELEE_ATTACK_SPEED(const uint32_t& aKey, void* a_value)
-{
-	Table* t = &table;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, aKey, 0);
-	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_MELEE_ATTACK_SPEED(t->entries, hash, aKey, value);
-}
-}   // namespace ns_BSTHashMapBase_RemoveAt_MELEE_ATTACK_SPEED
+template bool BSTHashMap<unsigned int, MELEE_ATTACK_SPEED>::MapBase::RemoveAt(const unsigned int&, MELEE_ATTACK_SPEED&);
 
 // @f4 0x14035ac70  bscore/BSTScatterTable.h:681
-namespace ns_BSTScatterTableKernel_RemoveAt_MELEE_ATTACK_SPEED {
-struct Arg;
-
-// An 8-byte value passed by copy.  src: reasoned name
-struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
-    void* pValueStore;
-};
-
-void BSTScatterTableKernel_ConditionalRemoveAt_MELEE_ATTACK_SPEED(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
-
-// Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_MELEE_ATTACK_SPEED(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
-{
-    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
-    functor.pValueStore = aValue;
-    BSTScatterTableKernel_ConditionalRemoveAt_MELEE_ATTACK_SPEED(a, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_MELEE_ATTACK_SPEED
+template bool BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableKernel::RemoveAt(BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableEntry*, unsigned int, const unsigned int&, MELEE_ATTACK_SPEED&);
 
 // @f4 0x14035aca0  bscore/BSTScatterTable.h:1150
-namespace ns_BSTScatterTableBase_RemoveAtImpl_MELEE_ATTACK_SPEED {
-// BSTScatterTableBase_RemoveAtImpl_MELEE_ATTACK_SPEED: hashes a 32-bit key and inserts (key, value) into this hash table.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_2(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
-
-struct Table
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt_MELEE_ATTACK_SPEED(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
-	void BSTScatterTableBase_RemoveAtImpl_MELEE_ATTACK_SPEED(const uint32_t& a_key, void* a_value);
-};
-
-void Table::BSTScatterTableBase_RemoveAtImpl_MELEE_ATTACK_SPEED(const uint32_t& aKey, void* a_value)
-{
-	Table* t = this;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_2(&hash, aKey, 0);
-	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_MELEE_ATTACK_SPEED(t->entries, hash, aKey, value);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_MELEE_ATTACK_SPEED
+template bool BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableBase::RemoveAtImpl(const unsigned int&, MELEE_ATTACK_SPEED&);
 
 // @f4 0x14035ad00  bscore/BSTArray.inl:1146
-namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast {
-struct BSTEventSinkWeaponFiredEvent;  // BSTEventSink<WeaponFiredEvent>
-
-// BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkWeaponFiredEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
-};
-
-// Removes count items at index by moving the last items into the gap; the order is not kept.
-void BSTEventSinkWeaponFiredEventPtrArray::BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast(uint32_t aiIndex, uint32_t aiHowMany)
-{
-    uint32_t remaining = size - aiIndex - aiHowMany;
-    uint32_t moveCount = remaining < aiHowMany ? remaining : aiHowMany;
-    MoveItems(data, aiIndex, size - moveCount, moveCount, sizeof(BSTEventSinkWeaponFiredEvent*));
-    size -= aiHowMany;
-}
-}   // namespace ns_BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast
+class WeaponFiredEvent;
+template void BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14035add0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator {
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
-{
-    SetEntry* result = 0;
-    if (table->freeCount) {
-        do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        --table->freeCount;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
-{
-    if (entries) {
-    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!phead->next) {
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-        --table->freeCount;
-        return true;
-    }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (phead == pcoll) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = phead->next;
-        phead->next = freeEntry;
-    } else {
-        while (pcoll->next != phead) {
-            pcoll = pcoll->next;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->next = freeEntry;
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableEntry*);
 
 // @f4 0x14035af70  bscore/bstbtree.h:291
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet {
@@ -2001,67 +1482,10 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(BSTBTre
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet
 
 // @f4 0x14035b0a0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_MELEE_ATTACK_SPEED(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_MELEE_ATTACK_SPEED(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableBase::SetAtImpl(const unsigned int&, const MELEE_ATTACK_SPEED&);
 
 // @f4 0x14035b240  bscore/BSTArray.inl:380
-namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_SetSize {
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<NiPoint2, BSScrapArrayAllocator>
-struct NiPoint2ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool NiPoint2ArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 8  /* sizeof(NiPoint2) */);
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 8  /* sizeof(NiPoint2) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_NiPoint2_BSScrapArrayAllocator_SetSize
+template bool BSTArray<NiPoint2, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x14035b330  bscore/bstbtree.h:883
 // Shifts the slots above index up by one in both 64-bit arrays.
@@ -2076,91 +1500,8 @@ void BSTBTreePolicy_ShiftRight_SubgraphIdentifier(uint64_t* items, uint32_t inde
 }
 
 // @f4 0x14035b3d0  bscore/bstevent.h:166
-namespace ns_BSTEventSource_WeaponFiredEvent_UnregisterSink {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct BSTEventSource_WeaponFiredEvent {
-    BSSpinLock mLock;
-    ListedObjectArray pSinksA;
-    ListedObjectArray pPendingRegistersA;
-    ListedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_WeaponFiredEvent_UnregisterSink(BSTEventSource_WeaponFiredEvent* lists, ListedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->mLock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->cNotifying > 0) {
-        ListedObjectArray& deferred = lists->pPendingUnregistersA;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->pSinksA;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_RemoveFast(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pPendingRegistersA;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_WeaponFiredEvent_UnregisterSink
+class WeaponFiredEvent;
+template void BSTEventSource<WeaponFiredEvent>::UnregisterSink(BSTEventSink<WeaponFiredEvent>*);
 
 // @f4 0x1429c6650  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_TESObjectWEAP {
@@ -2276,7 +1617,7 @@ void BSTArrayHeapAllocator_ctor(void *object);
 void BSTArrayBase_ctor(void *object);
 void atexit_atonexit(void *object);
 
-// src: reasoned name: initializes a group of global engine objects.
+// Original: dynamic initializer for 'WeaponUtils::WeaponFiredEventSource'. src: reasoned name: initializes a group of global engine objects.
 void init_WeaponUtils_WeaponFiredEventSource() {
   WeaponUtils_WeaponFiredEventSource_mLock_uiLockCount = 0;
   (void)WeaponUtils_WeaponFiredEventSource;
@@ -2308,10 +1649,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectWEAP {
 extern float fHk2BSScaleSC_TESObjectWEAP;
 extern float fBS2HkScaleSC_TESObjectWEAP;
 
-float init_bhkConvert_fBS2HkScaleSC_TESObjectWEAP()
+void init_bhkConvert_fBS2HkScaleSC_TESObjectWEAP()
 {
     fBS2HkScaleSC_TESObjectWEAP = 1.0f / fHk2BSScaleSC_TESObjectWEAP;
-    return 1.0f / fHk2BSScaleSC_TESObjectWEAP;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectWEAP
 
@@ -4410,13 +3750,13 @@ void atexit_WeaponProperties_sPropModNameWeapEnchantment();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapEnchantment; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapEnchantment() {
+void RegisterSPropModNameWeapEnchantment() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapEnchantment);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapEnchantment);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapEnchantment);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapEnchantment
 
@@ -4436,13 +3776,13 @@ void atexit_WeaponProperties_sPropModNameWeapcAccuracyBonus();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapcAccuracyBonus; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapcAccuracyBonus() {
+void RegisterSPropModNameWeapcAccuracyBonus() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapcAccuracyBonus);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapcAccuracyBonus);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapcAccuracyBonus);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapcAccuracyBonus
 
@@ -4462,13 +3802,13 @@ void atexit_WeaponProperties_sPropModNameWeapcNumProjectiles();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapcNumProjectiles; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapcNumProjectiles() {
+void RegisterSPropModNameWeapcNumProjectiles() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapcNumProjectiles);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapcNumProjectiles);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapcNumProjectiles);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapcNumProjectiles
 
@@ -4488,13 +3828,13 @@ void atexit_WeaponProperties_sPropModNameWeapeHitBehavior();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapeHitBehavior; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapeHitBehavior() {
+void RegisterSPropModNameWeapeHitBehavior() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapeHitBehavior);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapeHitBehavior);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapeHitBehavior);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapeHitBehavior
 
@@ -4514,13 +3854,13 @@ void atexit_WeaponProperties_sPropModNameWeapeSoundLevel();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapeSoundLevel; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapeSoundLevel() {
+void RegisterSPropModNameWeapeSoundLevel() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapeSoundLevel);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapeSoundLevel);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapeSoundLevel);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapeSoundLevel
 
@@ -4540,13 +3880,13 @@ void atexit_WeaponProperties_sPropModNameWeapeStaggerValue();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapeStaggerValue; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapeStaggerValue() {
+void RegisterSPropModNameWeapeStaggerValue() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapeStaggerValue);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapeStaggerValue);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapeStaggerValue);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapeStaggerValue
 
@@ -4566,13 +3906,13 @@ void atexit_WeaponProperties_sPropModNameWeapeType();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapeType; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapeType() {
+void RegisterSPropModNameWeapeType() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapeType);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapeType);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapeType);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapeType
 
@@ -4592,13 +3932,13 @@ void atexit_WeaponProperties_sPropModNameWeapfAimModelBaseStability();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfAimModelBaseStability; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfAimModelBaseStability() {
+void RegisterSPropModNameWeapfAimModelBaseStability() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelBaseStability);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelBaseStability);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelBaseStability);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelBaseStability
 
@@ -4618,13 +3958,13 @@ void atexit_WeaponProperties_sPropModNameWeapfAimModelConeDecreasePerSec();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfAimModelConeDecreasePerSec; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfAimModelConeDecreasePerSec() {
+void RegisterSPropModNameWeapfAimModelConeDecreasePerSec() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelConeDecreasePerSec);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelConeDecreasePerSec);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelConeDecreasePerSec);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelConeDecreasePerSec
 
@@ -4644,13 +3984,13 @@ void atexit_WeaponProperties_sPropModNameWeapfAimModelConeIncreasePerShot();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfAimModelConeIncreasePerShot; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfAimModelConeIncreasePerShot() {
+void RegisterSPropModNameWeapfAimModelConeIncreasePerShot() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelConeIncreasePerShot);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelConeIncreasePerShot);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelConeIncreasePerShot);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelConeIncreasePerShot
 
@@ -4670,13 +4010,13 @@ void atexit_WeaponProperties_sPropModNameWeapfAimModelConeIronSightsMultiplier()
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfAimModelConeIronSightsMultiplier; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfAimModelConeIronSightsMultiplier() {
+void RegisterSPropModNameWeapfAimModelConeIronSightsMultiplier() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelConeIronSightsMultiplier);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelConeIronSightsMultiplier);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelConeIronSightsMultiplier);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelConeIronSightsMultiplier
 
@@ -4696,13 +4036,13 @@ void atexit_WeaponProperties_sPropModNameWeapfAimModelConeSneakMultiplier();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfAimModelConeSneakMultiplier; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfAimModelConeSneakMultiplier() {
+void RegisterSPropModNameWeapfAimModelConeSneakMultiplier() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelConeSneakMultiplier);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelConeSneakMultiplier);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelConeSneakMultiplier);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelConeSneakMultiplier
 
@@ -4722,13 +4062,13 @@ void atexit_WeaponProperties_sPropModNameWeapfAimModelMaxConeDegrees();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfAimModelMaxConeDegrees; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfAimModelMaxConeDegrees() {
+void RegisterSPropModNameWeapfAimModelMaxConeDegrees() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelMaxConeDegrees);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelMaxConeDegrees);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelMaxConeDegrees);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelMaxConeDegrees
 
@@ -4748,13 +4088,13 @@ void atexit_WeaponProperties_sPropModNameWeapfAimModelMinConeDegrees();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfAimModelMinConeDegrees; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfAimModelMinConeDegrees() {
+void RegisterSPropModNameWeapfAimModelMinConeDegrees() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelMinConeDegrees);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelMinConeDegrees);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelMinConeDegrees);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelMinConeDegrees
 
@@ -4774,13 +4114,13 @@ void atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilArcDeg();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfAimModelRecoilArcDeg; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfAimModelRecoilArcDeg() {
+void RegisterSPropModNameWeapfAimModelRecoilArcDeg() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelRecoilArcDeg);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilArcDeg);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilArcDeg);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilArcDeg
 
@@ -4800,13 +4140,13 @@ void atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilArcRotateDeg();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfAimModelRecoilArcRotateDeg; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfAimModelRecoilArcRotateDeg() {
+void RegisterSPropModNameWeapfAimModelRecoilArcRotateDeg() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelRecoilArcRotateDeg);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilArcRotateDeg);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilArcRotateDeg);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilArcRotateDeg
 
@@ -4826,13 +4166,13 @@ void atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSightsMult()
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfAimModelRecoilDiminishSightsMult; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfAimModelRecoilDiminishSightsMult() {
+void RegisterSPropModNameWeapfAimModelRecoilDiminishSightsMult() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSightsMult);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSightsMult);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSightsMult);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSightsMult
 
@@ -4852,13 +4192,13 @@ void atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSpringForce(
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfAimModelRecoilDiminishSpringForce; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfAimModelRecoilDiminishSpringForce() {
+void RegisterSPropModNameWeapfAimModelRecoilDiminishSpringForce() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSpringForce);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSpringForce);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSpringForce);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilDiminishSpringForce
 
@@ -4878,13 +4218,13 @@ void atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilHipMult();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfAimModelRecoilHipMult; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfAimModelRecoilHipMult() {
+void RegisterSPropModNameWeapfAimModelRecoilHipMult() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelRecoilHipMult);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilHipMult);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilHipMult);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilHipMult
 
@@ -4904,13 +4244,13 @@ void atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilMaxDegPerShot();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfAimModelRecoilMaxDegPerShot; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfAimModelRecoilMaxDegPerShot() {
+void RegisterSPropModNameWeapfAimModelRecoilMaxDegPerShot() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelRecoilMaxDegPerShot);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilMaxDegPerShot);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilMaxDegPerShot);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilMaxDegPerShot
 
@@ -4930,13 +4270,13 @@ void atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilMinDegPerShot();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfAimModelRecoilMinDegPerShot; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfAimModelRecoilMinDegPerShot() {
+void RegisterSPropModNameWeapfAimModelRecoilMinDegPerShot() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAimModelRecoilMinDegPerShot);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilMinDegPerShot);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAimModelRecoilMinDegPerShot);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAimModelRecoilMinDegPerShot
 
@@ -4984,13 +4324,13 @@ void atexit_WeaponProperties_sPropModNameWeapfAttackDelaySec();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfAttackDelaySec; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfAttackDelaySec() {
+void RegisterSPropModNameWeapfAttackDelaySec() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAttackDelaySec);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAttackDelaySec);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAttackDelaySec);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAttackDelaySec
 
@@ -5010,13 +4350,13 @@ void atexit_WeaponProperties_sPropModNameWeapfAttackSeconds();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfAttackSeconds; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfAttackSeconds() {
+void RegisterSPropModNameWeapfAttackSeconds() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfAttackSeconds);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAttackSeconds);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfAttackSeconds);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfAttackSeconds
 
@@ -5036,13 +4376,13 @@ void atexit_WeaponProperties_sPropModNameWeapfColorRemappingIndex();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfColorRemappingIndex; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfColorRemappingIndex() {
+void RegisterSPropModNameWeapfColorRemappingIndex() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfColorRemappingIndex);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfColorRemappingIndex);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfColorRemappingIndex);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfColorRemappingIndex
 
@@ -5062,13 +4402,13 @@ void atexit_WeaponProperties_sPropModNameWeapfCriticalChargeBonus();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfCriticalChargeBonus; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfCriticalChargeBonus() {
+void RegisterSPropModNameWeapfCriticalChargeBonus() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfCriticalChargeBonus);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfCriticalChargeBonus);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfCriticalChargeBonus);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfCriticalChargeBonus
 
@@ -5088,13 +4428,13 @@ void atexit_WeaponProperties_sPropModNameWeapfCriticalDamageMult();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfCriticalDamageMult; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfCriticalDamageMult() {
+void RegisterSPropModNameWeapfCriticalDamageMult() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfCriticalDamageMult);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfCriticalDamageMult);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfCriticalDamageMult);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfCriticalDamageMult
 
@@ -5114,13 +4454,13 @@ void atexit_WeaponProperties_sPropModNameWeapfDamageToWeaponMult();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfDamageToWeaponMult; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfDamageToWeaponMult() {
+void RegisterSPropModNameWeapfDamageToWeaponMult() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfDamageToWeaponMult);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfDamageToWeaponMult);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfDamageToWeaponMult);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfDamageToWeaponMult
 
@@ -5140,13 +4480,13 @@ void atexit_WeaponProperties_sPropModNameWeapfFOVMult();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfFOVMult; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfFOVMult() {
+void RegisterSPropModNameWeapfFOVMult() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfFOVMult);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfFOVMult);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfFOVMult);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfFOVMult
 
@@ -5166,13 +4506,13 @@ void atexit_WeaponProperties_sPropModNameWeapfFireSeconds();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfFireSeconds; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfFireSeconds() {
+void RegisterSPropModNameWeapfFireSeconds() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfFireSeconds);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfFireSeconds);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfFireSeconds);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfFireSeconds
 
@@ -5192,13 +4532,13 @@ void atexit_WeaponProperties_sPropModNameWeapfFullPowerSeconds();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfFullPowerSeconds; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfFullPowerSeconds() {
+void RegisterSPropModNameWeapfFullPowerSeconds() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfFullPowerSeconds);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfFullPowerSeconds);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfFullPowerSeconds);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfFullPowerSeconds
 
@@ -5218,13 +4558,13 @@ void atexit_WeaponProperties_sPropModNameWeapfMaxRange();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfMaxRange; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfMaxRange() {
+void RegisterSPropModNameWeapfMaxRange() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfMaxRange);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfMaxRange);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfMaxRange);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfMaxRange
 
@@ -5244,13 +4584,13 @@ void atexit_WeaponProperties_sPropModNameWeapfMinPowerPerShot();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfMinPowerPerShot; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfMinPowerPerShot() {
+void RegisterSPropModNameWeapfMinPowerPerShot() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfMinPowerPerShot);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfMinPowerPerShot);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfMinPowerPerShot);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfMinPowerPerShot
 
@@ -5270,13 +4610,13 @@ void atexit_WeaponProperties_sPropModNameWeapfMinRange();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfMinRange; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfMinRange() {
+void RegisterSPropModNameWeapfMinRange() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfMinRange);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfMinRange);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfMinRange);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfMinRange
 
@@ -5296,13 +4636,13 @@ void atexit_WeaponProperties_sPropModNameWeapfOutOfRangeDamageMult();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfOutOfRangeDamageMult; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfOutOfRangeDamageMult() {
+void RegisterSPropModNameWeapfOutOfRangeDamageMult() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfOutOfRangeDamageMult);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfOutOfRangeDamageMult);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfOutOfRangeDamageMult);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfOutOfRangeDamageMult
 
@@ -5322,13 +4662,13 @@ void atexit_WeaponProperties_sPropModNameWeapfReach();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfReach; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfReach() {
+void RegisterSPropModNameWeapfReach() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfReach);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfReach);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfReach);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfReach
 
@@ -5348,13 +4688,13 @@ void atexit_WeaponProperties_sPropModNameWeapfReloadSpeed();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfReloadSpeed; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfReloadSpeed() {
+void RegisterSPropModNameWeapfReloadSpeed() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfReloadSpeed);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfReloadSpeed);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfReloadSpeed);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfReloadSpeed
 
@@ -5398,13 +4738,13 @@ void atexit_WeaponProperties_sPropModNameWeapfSightedTransitionSeconds();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfSightedTransitionSeconds; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfSightedTransitionSeconds() {
+void RegisterSPropModNameWeapfSightedTransitionSeconds() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfSightedTransitionSeconds);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfSightedTransitionSeconds);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfSightedTransitionSeconds);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfSightedTransitionSeconds
 
@@ -5424,13 +4764,13 @@ void atexit_WeaponProperties_sPropModNameWeapfSoundLevelMult();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfSoundLevelMult; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfSoundLevelMult() {
+void RegisterSPropModNameWeapfSoundLevelMult() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfSoundLevelMult);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfSoundLevelMult);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfSoundLevelMult);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfSoundLevelMult
 
@@ -5450,13 +4790,13 @@ void atexit_WeaponProperties_sPropModNameWeapfSpeed();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfSpeed; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfSpeed() {
+void RegisterSPropModNameWeapfSpeed() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfSpeed);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfSpeed);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfSpeed);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfSpeed
 
@@ -5476,13 +4816,13 @@ void atexit_WeaponProperties_sPropModNameWeapfWeight();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapfWeight; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapfWeight() {
+void RegisterSPropModNameWeapfWeight() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapfWeight);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfWeight);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapfWeight);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapfWeight
 
@@ -5502,13 +4842,13 @@ void atexit_WeaponProperties_sPropModNameWeappAmmo();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeappAmmo; registers the game setting and its exit handler.
-int RegisterSPropModNameWeappAmmo() {
+void RegisterSPropModNameWeappAmmo() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappAmmo);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappAmmo);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappAmmo);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappAmmo
 
@@ -5528,13 +4868,13 @@ void atexit_WeaponProperties_sPropModNameWeappAttackFailSound();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeappAttackFailSound; registers the game setting and its exit handler.
-int RegisterSPropModNameWeappAttackFailSound() {
+void RegisterSPropModNameWeappAttackFailSound() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappAttackFailSound);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappAttackFailSound);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappAttackFailSound);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappAttackFailSound
 
@@ -5554,13 +4894,13 @@ void atexit_WeaponProperties_sPropModNameWeappAttackLoop();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeappAttackLoop; registers the game setting and its exit handler.
-int RegisterSPropModNameWeappAttackLoop() {
+void RegisterSPropModNameWeappAttackLoop() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappAttackLoop);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappAttackLoop);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappAttackLoop);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappAttackLoop
 
@@ -5580,13 +4920,13 @@ void atexit_WeaponProperties_sPropModNameWeappAttackSound2D();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeappAttackSound2D; registers the game setting and its exit handler.
-int RegisterSPropModNameWeappAttackSound2D() {
+void RegisterSPropModNameWeappAttackSound2D() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappAttackSound2D);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappAttackSound2D);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappAttackSound2D);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappAttackSound2D
 
@@ -5606,13 +4946,13 @@ void atexit_WeaponProperties_sPropModNameWeappAttackSound();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeappAttackSound; registers the game setting and its exit handler.
-int RegisterSPropModNameWeappAttackSound() {
+void RegisterSPropModNameWeappAttackSound() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappAttackSound);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappAttackSound);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappAttackSound);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappAttackSound
 
@@ -5632,13 +4972,13 @@ void atexit_WeaponProperties_sPropModNameWeappEffect();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeappEffect; registers the game setting and its exit handler.
-int RegisterSPropModNameWeappEffect() {
+void RegisterSPropModNameWeappEffect() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappEffect);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappEffect);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappEffect);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappEffect
 
@@ -5658,13 +4998,13 @@ void atexit_WeaponProperties_sPropModNameWeappEquipSlot();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeappEquipSlot; registers the game setting and its exit handler.
-int RegisterSPropModNameWeappEquipSlot() {
+void RegisterSPropModNameWeappEquipSlot() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappEquipSlot);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappEquipSlot);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappEquipSlot);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappEquipSlot
 
@@ -5684,13 +5024,13 @@ void atexit_WeaponProperties_sPropModNameWeappEquipSound();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeappEquipSound; registers the game setting and its exit handler.
-int RegisterSPropModNameWeappEquipSound() {
+void RegisterSPropModNameWeappEquipSound() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappEquipSound);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappEquipSound);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappEquipSound);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappEquipSound
 
@@ -5710,13 +5050,13 @@ void atexit_WeaponProperties_sPropModNameWeappFastEquipSound();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeappFastEquipSound; registers the game setting and its exit handler.
-int RegisterSPropModNameWeappFastEquipSound() {
+void RegisterSPropModNameWeappFastEquipSound() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappFastEquipSound);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappFastEquipSound);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappFastEquipSound);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappFastEquipSound
 
@@ -5736,13 +5076,13 @@ void atexit_WeaponProperties_sPropModNameWeappIdleSound();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeappIdleSound; registers the game setting and its exit handler.
-int RegisterSPropModNameWeappIdleSound() {
+void RegisterSPropModNameWeappIdleSound() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappIdleSound);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappIdleSound);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappIdleSound);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappIdleSound
 
@@ -5762,13 +5102,13 @@ void atexit_WeaponProperties_sPropModNameWeappImpactDataSet();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeappImpactDataSet; registers the game setting and its exit handler.
-int RegisterSPropModNameWeappImpactDataSet() {
+void RegisterSPropModNameWeappImpactDataSet() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappImpactDataSet);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappImpactDataSet);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappImpactDataSet);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappImpactDataSet
 
@@ -5788,13 +5128,13 @@ void atexit_WeaponProperties_sPropModNameWeappNPCAddAmmoList();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeappNPCAddAmmoList; registers the game setting and its exit handler.
-int RegisterSPropModNameWeappNPCAddAmmoList() {
+void RegisterSPropModNameWeappNPCAddAmmoList() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappNPCAddAmmoList);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappNPCAddAmmoList);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappNPCAddAmmoList);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappNPCAddAmmoList
 
@@ -5814,13 +5154,13 @@ void atexit_WeaponProperties_sPropModNameWeappUnEquipSound();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeappUnEquipSound; registers the game setting and its exit handler.
-int RegisterSPropModNameWeappUnEquipSound() {
+void RegisterSPropModNameWeappUnEquipSound() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeappUnEquipSound);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappUnEquipSound);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeappUnEquipSound);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeappUnEquipSound
 
@@ -5840,13 +5180,13 @@ void atexit_WeaponProperties_sPropModNameWeapuAimModelConeDecreaseDelayMs();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapuAimModelConeDecreaseDelayMs; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapuAimModelConeDecreaseDelayMs() {
+void RegisterSPropModNameWeapuAimModelConeDecreaseDelayMs() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapuAimModelConeDecreaseDelayMs);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapuAimModelConeDecreaseDelayMs);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapuAimModelConeDecreaseDelayMs);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapuAimModelConeDecreaseDelayMs
 
@@ -5866,13 +5206,13 @@ void atexit_WeaponProperties_sPropModNameWeapuAimModelRecoilShotsForRunaway();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapuAimModelRecoilShotsForRunaway; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapuAimModelRecoilShotsForRunaway() {
+void RegisterSPropModNameWeapuAimModelRecoilShotsForRunaway() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapuAimModelRecoilShotsForRunaway);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapuAimModelRecoilShotsForRunaway);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapuAimModelRecoilShotsForRunaway);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapuAimModelRecoilShotsForRunaway
 
@@ -5892,13 +5232,13 @@ void atexit_WeaponProperties_sPropModNameWeapuiValue();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapuiValue; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapuiValue() {
+void RegisterSPropModNameWeapuiValue() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapuiValue);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapuiValue);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapuiValue);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapuiValue
 
@@ -5918,13 +5258,13 @@ void atexit_WeaponProperties_sPropModNameWeapusAmmoCapacity();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapusAmmoCapacity; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapusAmmoCapacity() {
+void RegisterSPropModNameWeapusAmmoCapacity() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapusAmmoCapacity);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapusAmmoCapacity);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapusAmmoCapacity);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapusAmmoCapacity
 
@@ -5944,13 +5284,13 @@ void atexit_WeaponProperties_sPropModNameWeapusAttackDamage();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapusAttackDamage; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapusAttackDamage() {
+void RegisterSPropModNameWeapusAttackDamage() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapusAttackDamage);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapusAttackDamage);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapusAttackDamage);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapusAttackDamage
 
@@ -5970,13 +5310,13 @@ void atexit_WeaponProperties_sPropModNameWeapusRank();
 int atexit_atonexit(void (*callback)());
 
 // src: string sPropModNameWeapusRank; registers the game setting and its exit handler.
-int RegisterSPropModNameWeapusRank() {
+void RegisterSPropModNameWeapusRank() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(WeaponProperties_sPropModNameWeapusRank);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapusRank);
+    atexit_atonexit(atexit_WeaponProperties_sPropModNameWeapusRank);
 }
 }   // namespace ns_init_WeaponProperties_sPropModNameWeapusRank
 
@@ -6005,7 +5345,7 @@ extern "C" float vBS2HkScaleSC_TESObjectWEAP;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectWEAP;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESObjectWEAP;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESObjectWEAP()
 {
     float v = fBS2HkScaleSC_TESObjectWEAP;
@@ -6021,7 +5361,7 @@ extern "C" float vHk2BSScaleSC_TESObjectWEAP;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectWEAP;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESObjectWEAP;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESObjectWEAP()
 {
     float v = fHk2BSScaleSC_TESObjectWEAP;
@@ -6055,7 +5395,7 @@ void init_WeaponUtils_weaponToWeaponBoneName()
 // @f4 0x142b65650
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -6070,7 +5410,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b656f0
 namespace ns_atexit_MeleeAttackSpeedMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MeleeAttackSpeedMap'
 
 extern char MeleeAttackSpeedMap_at_8;
 void BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED(void *object);
@@ -6080,7 +5420,7 @@ void atexit_MeleeAttackSpeedMap() { BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED(
 
 // @f4 0x142b65700
 namespace ns_atexit_WEAPON_PROJECTILE_NODE {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::WEAPON_PROJECTILE_NODE'
 
 extern char WEAPON_PROJECTILE_NODE;
 void BSFixedString_dtor(void *object);
@@ -6090,7 +5430,7 @@ void atexit_WEAPON_PROJECTILE_NODE() { BSFixedString_dtor(&WEAPON_PROJECTILE_NOD
 
 // @f4 0x142b65710
 namespace ns_atexit_WEAPON_PROJECTILE_NODE_BACKUP {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::WEAPON_PROJECTILE_NODE_BACKUP'
 
 extern char WEAPON_PROJECTILE_NODE_BACKUP;
 void BSFixedString_dtor(void *object);
@@ -6100,7 +5440,7 @@ void atexit_WEAPON_PROJECTILE_NODE_BACKUP() { BSFixedString_dtor(&WEAPON_PROJECT
 
 // @f4 0x142b65720
 namespace ns_atexit_WeaponEquipSlot {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WeaponEquipSlot'
 
 extern char WeaponEquipSlot;
 void BGSDefaultObject_dtor(void *object);
@@ -6109,7 +5449,7 @@ void atexit_WeaponEquipSlot() { BGSDefaultObject_dtor(&WeaponEquipSlot); }
 }   // namespace ns_atexit_WeaponEquipSlot
 
 // @f4 0x142b65730
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WeaponUtils::WeaponFiredEventSource'
 
 extern char WeaponUtils_WeaponFiredEventSource;
 void BSTEventSource_WeaponFiredEvent_dtor(void *object);
@@ -6118,7 +5458,7 @@ void atexit_WeaponUtils_WeaponFiredEventSource() { BSTEventSource_WeaponFiredEve
 
 // @f4 0x142b65740
 namespace ns_atexit_WeaponRequiresMods {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'WeaponRequiresMods'
 
 extern char WeaponRequiresMods;
 void BGSDefaultObject_dtor(void *object);
@@ -9798,7 +9138,7 @@ void SettingDestructor_sPropModNameWeapusRank()
 
 // @f4 0x142b67b00
 namespace ns_atexit_TESObjectWEAP_EjectShellCasing_strCasingConnect {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESObjectWEAP::EjectShellCasing::strCasingConnect'
 
 extern char strCasingConnect;
 void BSFixedString_dtor(void *object);

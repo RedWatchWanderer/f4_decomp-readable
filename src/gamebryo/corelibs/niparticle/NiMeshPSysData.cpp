@@ -786,7 +786,7 @@ NiMeshPSysData* NiMeshPSysData_ctor(NiMeshPSysData* apThis)
 }   // namespace ns_NiMeshPSysData_ctor
 
 // @f4 0x141c670b0  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:207
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiMeshPSysData::Create
 void NiMeshPSysData_CreateObject();
 
 void CreateNS_NiMeshPSysData_Create(void)

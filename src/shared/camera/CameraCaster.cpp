@@ -101,7 +101,7 @@ class OwnedHeldObject;
 
 void CameraCollisionRigImpl_scalar_deleting_dtor(OwnedHeldObject* object, uint32_t flags);  // the object's deleting destructor
 
-// src: reasoned name. A holder owning one object.
+// src: PDB 1.10.155 (name). A holder owning one object.
 struct CameraCollisionRig {
     OwnedHeldObject* pImpl;  // 00
 };
@@ -154,13 +154,13 @@ class OwnedHeldObject;
 
 void CameraCollisionRigImpl_scalar_deleting_dtor(OwnedHeldObject* object, uint32_t flags);  // the object's deleting destructor
 
-// src: reasoned name. A holder owning one object.
+// src: PDB 1.10.155 (name). A holder owning one object.
 struct CameraCollisionRig {
     OwnedHeldObject* pImpl;  // 00
     void Destroy();
 };
 
-// src: reasoned name (one instance of a template). Deletes the held object when there is one and forgets it.
+// src: PDB 1.10.155 (name) (one instance of a template). Deletes the held object when there is one and forgets it.
 void CameraCollisionRig::Destroy()
 {
     if (pImpl) {
@@ -191,7 +191,7 @@ struct StampScratch {
 class CameraCollisionRigImpl;
 const uint64_t* CameraCollisionRigImpl_CalculateAdjustment(CameraCollisionRigImpl* thing, StampScratch* scratch);  // the thing's stamp
 
-// src: reasoned name. A handle holding the thing (may be empty).
+// src: PDB 1.10.155 (name). A handle holding the thing (may be empty).
 struct CameraCollisionRig {
     CameraCollisionRigImpl* pImpl;  // 00
 };
@@ -249,13 +249,13 @@ struct CameraCollisionRigImpl {
     float AdjustmentSpring_fSpringConstant;       // 200
 };
 
-// src: reasoned name. A handle holding the object (may be empty).
+// src: PDB 1.10.155 (name). A handle holding the object (may be empty).
 struct CameraCollisionRig {
     CameraCollisionRigImpl* pImpl;  // 00
     void Reset();
 };
 
-// src: reasoned name. Restarts the held object's stamps at now with a rate of one.
+// src: PDB 1.10.155 (name). Restarts the held object's stamps at now with a rate of one.
 void CameraCollisionRig::Reset()
 {
     CameraCollisionRigImpl* object = pImpl;
@@ -690,7 +690,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 
 // @f4 0x140825120  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:467
 namespace ns_hknpClosestPointFuncs_convexVsCompressedMesh_CameraCaster {
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::convexVsCompressedMesh
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToConvex(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -702,7 +702,7 @@ void hknpClosestPointFuncs_convexVsCompressedMesh_CameraCaster(void* queryContex
 
 // @f4 0x140825140  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:482
 namespace ns_hknpClosestPointFuncs_convexVsExternMesh_CameraCaster {
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::convexVsExternMesh
 
 void hknpExternMeshShapeUtil_getClosestPointsToConvex(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -713,7 +713,7 @@ void hknpClosestPointFuncs_convexVsExternMesh_CameraCaster(void* queryContext, v
 }   // namespace ns_hknpClosestPointFuncs_convexVsExternMesh_CameraCaster
 
 // @f4 0x140825160  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:497
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::convexVsHeightField
 
 void hknpHeightFieldShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -724,7 +724,7 @@ void hknpClosestPointFuncs_convexVsHeightField_CameraCaster(void* apA, void* apB
 
 // @f4 0x140825180  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:512
 namespace ns_hknpClosestPointFuncs_convexVsStaticCompound_CameraCaster {
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::convexVsStaticCompound
 
 void hknpStaticCompoundShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -736,7 +736,7 @@ void hknpClosestPointFuncs_convexVsStaticCompound_CameraCaster(void* queryContex
 
 // @f4 0x1408251a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:527
 namespace ns_hknpClosestPointFuncs_convexVsDynamicCompound_CameraCaster {
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::convexVsDynamicCompound
 
 void hknpDynamicCompoundShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -748,7 +748,7 @@ void hknpClosestPointFuncs_convexVsDynamicCompound_CameraCaster(void* queryConte
 
 // @f4 0x1408251c0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:542
 namespace ns_hknpClosestPointFuncs_compressedMeshVsCompressedMesh_CameraCaster {
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::compressedMeshVsCompressedMesh
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -759,7 +759,7 @@ void hknpClosestPointFuncs_compressedMeshVsCompressedMesh_CameraCaster(void* que
 }   // namespace ns_hknpClosestPointFuncs_compressedMeshVsCompressedMesh_CameraCaster
 
 // @f4 0x1408251e0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:557
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::heightFieldVsCompressedMesh
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -770,7 +770,7 @@ void hknpClosestPointFuncs_heightFieldVsCompressedMesh_CameraCaster(void* apA, v
 
 // @f4 0x140825200  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:572
 namespace ns_hknpClosestPointFuncs_heightFieldVsHeightfield_CameraCaster {
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::heightFieldVsHeightfield
 
 void hknpHeightFieldShape_getClosestPointsToHeightfieldImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -6862,7 +6862,7 @@ void init_bhkConvert_vHk2BSScaleSC_CameraCaster()
 // @f4 0x142bc2bc0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

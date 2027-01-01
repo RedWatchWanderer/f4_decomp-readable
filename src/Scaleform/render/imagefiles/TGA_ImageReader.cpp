@@ -106,7 +106,7 @@ struct Heap;
 struct HeapDispatch
 {
     void* precedingMethods[12];
-    void (*free)(Heap* heap, SharedBuffer* buffer);
+    void (*Free)(Heap* heap, SharedBuffer* buffer);
 };
 struct Heap
 {
@@ -127,7 +127,7 @@ BufferOwner& BufferOwner::Scaleform_Ptr_Scaleform_Render_Palette_operator_assign
     if (previous && !_InterlockedDecrement(&previous->references))
     {
         Heap* heap = Scaleform_Memory_pGlobalHeap;
-        heap->dispatch->free(heap, previous);
+        heap->dispatch->Free(heap, previous);
     }
     buffer = src;
     return *this;
@@ -318,8 +318,8 @@ int Scaleform_Render_ImageFileHandler_GetFormat()
 
 // @f4 0x14241ff80  Scaleform/render/imagefiles/TGA_ImageReader.cpp:43
 // Returns a constant nonzero status value.
-// src: reasoned name -- unconditional "true"/success predicate.
-int AlwaysTrue()
+// src: PDB 1.10.155 name Scaleform::Render::TGA::TGAFileImageSource::GetMipmapCount; description (ours): - unconditional "true"/success predicate.
+int Scaleform_Render_TGA_TGAFileImageSource_GetMipmapCount()
 {
     return 1;
 }
@@ -906,7 +906,7 @@ struct MemoryHeap {
     virtual void s7();
     virtual void s8();
     virtual void s9();
-    virtual __int64 s10(int, int);
+    virtual __int64 Alloc(int, int);
 };
 
 extern unsigned char Scaleform_Render_TGA_TGAFileImageSource_vftable[];
@@ -950,7 +950,7 @@ __int64 Scaleform_Render_TGA_FileReader_ReadImageSource(__int64 self, __int64 fi
             v1022 = (unsigned int)((unsigned int)0);
             v1023 = (__int64)(*(__int64*)((char*)(v1021)));
             v1024 = (unsigned int)(v1022 + (unsigned int)72);
-            v1029 = (__int64)((MemoryHeap*)(v1021))->s10((int)((int)(v1024)), (int)((int)(v1022)));
+            v1029 = (__int64)((MemoryHeap*)(v1021))->Alloc((int)((int)(v1024)), (int)((int)(v1022)));
             v1038 = (__int64)(v1029);
             if (v1029 != (__int64)0) {
                 v1039 = (unsigned int)(*(int*)((char*)(v1004) + 32));
@@ -996,7 +996,7 @@ void init_Scaleform_Render_TGA_FileReader_Instance()
 
 // @f4 0x142c01b90
 namespace ns_atexit_Scaleform_Render_TGA_FileReader_Instance {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::TGA::FileReader::Instance'
 
 extern char Scaleform_Render_ImageFileHandler_vftable;
 extern void* Scaleform_Render_TGA_FileReader_Instance;

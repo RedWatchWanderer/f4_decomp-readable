@@ -15,7 +15,7 @@ struct Holder {
 // Reports entry 41 as "Flora".  src: STRING "Flora"
 void GameScript_BindTESFloraTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(41, "Flora");
+    holder->pPtr->RegisterObjectType(41, "Flora");
 }
 
 // @f4 0x142ada720  bsscript/bsscriptconstants.h:46
@@ -94,7 +94,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFloraBindings()
 
 // @f4 0x142bf9fd0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESFloraBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESFloraBindings;
 void BSFixedString_dtor(void *object);
@@ -104,7 +104,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESFloraBindings() { BSFixedS
 
 // @f4 0x142bf9fe0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFloraBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESFloraBindings;
 void BSFixedString_dtor(void *object);
@@ -113,7 +113,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFloraBindings() { BSFixedS
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESFloraBindings
 
 // @f4 0x142bf9ff0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESFloraBindings;
 void BSFixedString_dtor(void *object);
@@ -122,7 +122,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESFloraBindings() { BSFixedStri
 
 // @f4 0x142bfa000
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESFloraBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESFloraBindings;
 void BSFixedString_dtor(void *object);
@@ -132,7 +132,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESFloraBindings() { BSFixedStr
 
 // @f4 0x142bfa010
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESFloraBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESFloraBindings;
 void BSFixedString_dtor(void *object);

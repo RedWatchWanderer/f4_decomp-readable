@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 // @f4 0x141df1790  Havok/behavior/custom/classes/reflections/BSLimbIKModifierReflection.cpp:178
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void BSLimbIKModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -15,7 +15,7 @@ void finishLoadedObjectBSLimbIKModifier(void* apThis)
 
 // @f4 0x141df17b0  Havok/behavior/custom/classes/reflections/BSLimbIKModifierReflection.cpp:184
 namespace ns_cleanupLoadedObjectBSLimbIKModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct BSLimbIKModifier;
 

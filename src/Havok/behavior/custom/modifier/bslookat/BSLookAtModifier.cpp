@@ -845,110 +845,26 @@ void* DeleteBSLookAtModifier(void* object, uint32_t flags) {
 
 // @f4 0x141f6edd0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_BSLookAtModifierBoneData_clearAndDeallocate {
-
-struct Element
+struct BSLookAtModifierBoneData
 {
     char data[0x210];
 };
-
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    void clearAndDeallocate(hkMemoryAllocator& allocator)
-    {
-        m_size = 0;
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            allocator.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    T* m_data;                  // 0x00
-    int m_size;                 // 0x08
-    int m_capacityAndFlags;     // 0x0C
-};
-
-void hkArrayBase_BSLookAtModifierBoneData_clearAndDeallocate(hkArray<Element>* array, hkMemoryAllocator* alloc)
-{
-    array->clearAndDeallocate(*alloc);
-}
 }   // namespace ns_hkArrayBase_BSLookAtModifierBoneData_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_BSLookAtModifierBoneData_clearAndDeallocate::BSLookAtModifierBoneData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f6ee30  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_BSLookAtModifierBoneData_reserve {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-
-
-
-
 // class key unknown (no RTTI)
 struct BSLookAtModifierBoneData {
     uint8_t data[0x210];  // src: reasoned (the size the code uses)
 };
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    hkResult _reserve(hkMemoryAllocator& allocator, int n);
-    T& _expandOne(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Grows the block to room for at least n items (doubling).  src: modding community (Buffout 4 PDB)
-template <>
-hkResult hkArrayBase<BSLookAtModifierBoneData>::_reserve(hkMemoryAllocator& alloc, int n)
-{
-    int capacity = getCapacity();
-    if (capacity < n) {
-        int doubled = capacity * 2;
-        int newCapacity = n < doubled ? doubled : n;
-        return hkArrayUtil::_reserve(alloc, this, newCapacity, sizeof(BSLookAtModifierBoneData));
-    }
-    return HK_SUCCESS;
-}
 }   // namespace ns_hkArrayBase_BSLookAtModifierBoneData_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_BSLookAtModifierBoneData_reserve::BSLookAtModifierBoneData>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141f6ee90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BSLookAtModifierBoneData {
-extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_BSLookAtModifierBoneData {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    // Resets element count to zero and deallocates owned array storage.
-    // src: reasoned name
-    void ClearAndDeallocate();
+struct BSLookAtModifierBoneData {
+    uint64_t f[66];   // size 0x210
 };
-
-void hkArray_BSLookAtModifierBoneData::ClearAndDeallocate() {
-    int32_t cap = m_capacityAndFlags;
-    m_size = 0;
-    if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x210);
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    } else {
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    }
-}
 }   // namespace ns_hkArray_clearAndDeallocate_BSLookAtModifierBoneData
+template void hkArray<ns_hkArray_clearAndDeallocate_BSLookAtModifierBoneData::BSLookAtModifierBoneData, hkContainerHeapAllocator>::clearAndDeallocate();

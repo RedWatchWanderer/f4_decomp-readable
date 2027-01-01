@@ -547,24 +547,8 @@ struct Element {
     int unk00;
 };
 }
-
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    int popBack(int numToRemove);
-};
-
-template <typename T>
-int hkArrayBase<T>::popBack(int numToRemove) {
-    return m_size;
-}
-
-// src: PC_PDB_2019 0x141e20ed0
-template int hkArrayBase<hkSolverAllocator::Element>::popBack(int numToRemove);
 }   // namespace ns_hkArrayBase_hkSolverAllocator_Element_getSize
+template int hkArrayBase<ns_hkArrayBase_hkSolverAllocator_Element_getSize::hkSolverAllocator::Element>::getSize() const;
 
 // @f4 0x141e20ee0  Havok/common/base/container/array/hkarray.inl:266
 namespace ns_hkArrayBase_hkSolverAllocator_Element_popBack {
@@ -575,42 +559,11 @@ namespace hkSolverAllocator
         int value;
     };
 }
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void popBack(int numToRemove);
-};
-
-// src: PC_PDB_2019 0x141e20ee0
-template <typename T>
-void hkArrayBase<T>::popBack(int numToRemove)
-{
-    m_size -= numToRemove;
-}
-
-template class hkArrayBase<hkSolverAllocator::Element>;
 }   // namespace ns_hkArrayBase_hkSolverAllocator_Element_popBack
+template void hkArrayBase<ns_hkArrayBase_hkSolverAllocator_Element_popBack::hkSolverAllocator::Element>::popBack(int);
 
 // @f4 0x141e20ef0  Havok/common/base/container/array/hkarray.inl:215
 namespace ns_hkArrayBase_hkSolverAllocator_Element_removeAtAndCopy {
-namespace hkMemUtil
-{
-    // Copies forward in 8-byte words; safe for overlapping ranges when dst is below src.
-    inline void memCpy8(void* dst, const void* src, int nbytes)
-    {
-        int64_t* d = (int64_t*)dst;
-        const int64_t* s = (const int64_t*)src;
-        for (int i = 0, j = 0; i < nbytes; i += sizeof(int64_t), j++)
-            d[j] = s[j];
-    }
-}
-
 class hkSolverAllocator
 {
 public:
@@ -620,26 +573,8 @@ public:
         int64_t m_size;
     };
 };
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    void removeAtAndCopy(int index);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x141e20ef0
-template <>
-void hkArrayBase<hkSolverAllocator::Element>::removeAtAndCopy(int index)
-{
-    m_size--;
-    hkMemUtil::memCpy8(m_data + index, m_data + index + 1, (m_size - index) * sizeof(hkSolverAllocator::Element));
-}
 }   // namespace ns_hkArrayBase_hkSolverAllocator_Element_removeAtAndCopy
+template void hkArrayBase<ns_hkArrayBase_hkSolverAllocator_Element_removeAtAndCopy::hkSolverAllocator::Element>::removeAtAndCopy(int);
 
 // @f4 0x141e20f40  Havok/common/base/container/array/hkarray.inl:521
 struct hkSolverAllocator_Element

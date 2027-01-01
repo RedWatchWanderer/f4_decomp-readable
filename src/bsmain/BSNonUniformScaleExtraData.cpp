@@ -180,7 +180,7 @@ ScaleExtraData* BSNonUniformScaleExtraData_CreateObject()
 
 // @f4 0x141cff810  bsmain/BSNonUniformScaleExtraData.cpp:116
 namespace ns_CreateNS_BSNonUniformScaleExtraData_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSNonUniformScaleExtraData::Create
 void BSNonUniformScaleExtraData_CreateObject();
 
 void CreateNS_BSNonUniformScaleExtraData_Create(void)
@@ -319,7 +319,7 @@ void init_BSNonUniformScaleExtraData_ms_RTTI()
 
 // @f4 0x142bfec50
 namespace ns_atexit_BSNonUniformScaleExtraData_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSNonUniformScaleExtraData::TagS'
 
 extern char BSNonUniformScaleExtraData_TagS;
 void BSFixedString_dtor(void *object);

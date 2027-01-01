@@ -304,7 +304,7 @@ void MovementHandlerAgentSprintActionTrigger::UpdateSmallDelta(MovementHandlerAg
                             static_cast<IMovementQueryPathFollowing*>(pThis->pRegisterInterface->GetInterface(&IMovementQueryPathFollowing_TypeString));
                         if (pfollowPath) {
                             if (!bsprinting) {
-                                NiPoint3 currentRotationSpeed;
+                                NiPoint3A currentRotationSpeed;
                                 float fsprintSpeed = 0.0f;
                                 pMovementController->DoGetRotationSpeed(currentRotationSpeed);
                                 if (pfollowPath->GetSprintSpeed(maxSpeeds.Speeds[2][3], currentRotationSpeed.z,

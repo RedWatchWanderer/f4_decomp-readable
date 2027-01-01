@@ -479,7 +479,7 @@ hkpWrappedConstraintData* hknpMalleableConstraintData::deepClone() const
 
 // @f4 0x141f93740  Havok/physics/physics/dynamics/constraint/bridge/hknpBridgeConstraintAtom.h:56
 namespace ns_hknpMalleableConstraintData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -519,7 +519,7 @@ void hknpMalleableConstraintData_operator_delete(GameObject* object, uint64_t in
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f937c0

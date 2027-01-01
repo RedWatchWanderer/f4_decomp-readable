@@ -12,6 +12,9 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiPointer_TESObjectREFR.h"
+#include "NiPointer.h"
+
+namespace BSScript { class IVirtualMachine; }
 
 // @f4 0x1412c57a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptArgumentHelpers_lambda_3917b636_operator_call {
@@ -105,12 +108,6 @@ struct AllocationTagScope
 	AllocationTagScope(int tag) : saved(etMemContextS) { etMemContextS = tag; }
 };
 
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-};
-
 namespace BSScript
 {
 	class IComplexType;
@@ -190,7 +187,7 @@ bool GameScript_SingleObjectRefrHandleArgument_operator_call(GameScript::SingleO
 
 	BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, 1);
 
-	BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptArgumentHelpers(&varValue, pThis->pArg.m_pObject, pThis->rVM);
+	BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptArgumentHelpers(&varValue, pThis->pArg, pThis->rVM);
 	BSScript::Variable& dest = arArgs->pBuffer[0];
 	varValue.Swap(dest);
 	BSScript_Variable_Cleanup(&varValue);
@@ -836,7 +833,7 @@ struct SinkVTable {
     void* slot_20;
     void* slot_28;
     void* (*current)(IObjectHandlePolicy* self);
-    void* (*open)(IObjectHandlePolicy* self, uint32_t kind, void* context);
+    void* (*GetHandleForObject)(IObjectHandlePolicy* self, uint32_t kind, void* context);
 };
 struct IObjectHandlePolicy {
     SinkVTable* vtable;
@@ -856,7 +853,7 @@ struct SourceVTable {
     void* slot_48;
     void* slot_50;
     void* slot_58;
-    bool (*probe)(IVirtualMachine* self, void* payload, uint32_t* result);
+    bool (*GetTypeIDForScriptObject)(IVirtualMachine* self, void* payload, uint32_t* result);
     void* slot_0x68;
     void* slot_70;
     void* slot_78;
@@ -897,7 +894,7 @@ struct SourceVTable {
     void* slot_190;
     void* slot_198;
     void* slot_1a0;
-    void* (*target)(IVirtualMachine* self);
+    void* (*GetObjectBindPolicy)(IVirtualMachine* self);
 };
 struct IVirtualMachine {
     SourceVTable* vtable;
@@ -914,10 +911,10 @@ void BSScript_Internal_BindCObject_Actor_BGSGameScriptArgumentHelpers(BSTSmartPo
         held = holder->pPtr->pType;
         _InterlockedIncrement(reinterpret_cast<long*>(&held->uiRefCount));
     }
-    if (arVM->vtable->probe(arVM, &held->sName, &value)) {
-        void* item = akHandlePolicy->vtable->open(akHandlePolicy, 0x41, akCObj);
+    if (arVM->vtable->GetTypeIDForScriptObject(arVM, &held->sName, &value)) {
+        void* item = akHandlePolicy->vtable->GetHandleForObject(akHandlePolicy, 0x41, akCObj);
         if (akHandlePolicy->vtable->accept(akHandlePolicy, value, item) || item == akHandlePolicy->vtable->current(akHandlePolicy)) {
-            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->target(arVM), holder, item);
+            BSScript_ObjectBindPolicy_BindObject(arVM->vtable->GetObjectBindPolicy(arVM), holder, item);
         }
     }
     if (held) {
@@ -941,11 +938,11 @@ void* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptArgument
 
 // @f4 0x1412c6320  bsscript/bsscripttypetraitsobject.inl:433
 namespace ns_BSScript_TypeTraits_Actor_CreateVarFromValue_BGSGameScriptArgumentHelpers {
-void BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptArgumentHelpers(void* apThis);
+void BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptArgumentHelpers(void* apThis, const Actor*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_Actor_CreateVarFromValue_BGSGameScriptArgumentHelpers(void* apThis)
+void* BSScript_TypeTraits_Actor_CreateVarFromValue_BGSGameScriptArgumentHelpers(void* apThis, const Actor* akValue, BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptArgumentHelpers(apThis);
+	BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptArgumentHelpers(apThis, akValue, arVM);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_Actor_CreateVarFromValue_BGSGameScriptArgumentHelpers
@@ -1223,7 +1220,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSGameScriptArgumentHelpers
 
 // @f4 0x142bf6b70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptArgumentHelpers()
 {
@@ -1231,7 +1228,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScri
 
 // @f4 0x142bf6b80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptArgumentHelpers()
 {
@@ -1240,7 +1237,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScrip
 
 // @f4 0x142bf6b90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptArgumentHelpers {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptArgumentHelpers()
 {
@@ -1249,7 +1246,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGameScriptArgumen
 
 // @f4 0x142bf6ba0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptArgumentHelpers {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptArgumentHelpers;
 void BSFixedString_dtor(void *object);
@@ -1259,7 +1256,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptArgumentHelpers() {
 
 // @f4 0x142bf6bb0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptArgumentHelpers {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptArgumentHelpers;
 void BSFixedString_dtor(void *object);
@@ -1269,7 +1266,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptArgumentHelpers() {
 
 // @f4 0x142bf6bc0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptArgumentHelpers {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptArgumentHelpers;
 void BSFixedString_dtor(void *object);
@@ -1279,7 +1276,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptArgumentHelpers() { BS
 
 // @f4 0x142bf6bd0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptArgumentHelpers {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptArgumentHelpers;
 void BSFixedString_dtor(void *object);
@@ -1289,7 +1286,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptArgumentHelpers() { B
 
 // @f4 0x142bf6be0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptArgumentHelpers {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptArgumentHelpers;
 void BSFixedString_dtor(void *object);

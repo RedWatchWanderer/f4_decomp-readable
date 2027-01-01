@@ -664,7 +664,7 @@ struct NumericRangeInfo {
 };
 
 // Reads the range type and bounds when the info carries a numeric range
-// src: reasoned name
+// src: PDB 1.10.155 (name)
 uint32_t png_get_sCAL(void* context, NumericRangeInfo* info, uint32_t* rangeType, double* minValue, double* maxValue)
 {
     if (!context || !info || !(info->flags & 0x4000)) {

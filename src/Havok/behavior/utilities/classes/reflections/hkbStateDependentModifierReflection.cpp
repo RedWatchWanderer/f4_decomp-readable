@@ -6,7 +6,7 @@
 #include "types/hkFinishLoadedObjectFlag.h"
 
 // @f4 0x141def4a0  Havok/behavior/utilities/classes/reflections/hkbStateDependentModifierReflection.cpp:73
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched).
 
 void hkbStateDependentModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
 
@@ -18,7 +18,7 @@ void finishLoadedObjecthkbStateDependentModifier(void* apThis)
 
 // @f4 0x141def4c0  Havok/behavior/utilities/classes/reflections/hkbStateDependentModifierReflection.cpp:79
 namespace ns_cleanupLoadedObjecthkbStateDependentModifier {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbStateDependentModifier;
 

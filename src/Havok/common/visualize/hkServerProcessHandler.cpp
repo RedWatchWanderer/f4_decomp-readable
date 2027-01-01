@@ -786,7 +786,7 @@ void* hkDisplaySerializeOStream::operator new(size_t nbytes)
 
 // @f4 0x141a77ee0  Havok/common/visualize/serialize/hkDisplaySerializeOStream.h:27
 namespace ns_hkDisplaySerializeOStream_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -816,7 +816,7 @@ void hkDisplaySerializeOStream_operator_new(unsigned long long nbytes)
 
 // @f4 0x141a77f10  Havok/common/visualize/hkServerDebugDisplayHandler.h:20
 namespace ns_hkServerDebugDisplayHandler_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -856,7 +856,7 @@ void hkCommandRouter_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141a77f90  Havok/common/visualize/hkServerProcessHandler.h:31
@@ -871,45 +871,11 @@ void hkServerProcessHandler_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141a77fe0  Havok/common/base/container/array/hkarray.inl:583
-namespace ns_hkArray_hkProcessContext_hkContainerHeapAllocator_operator_assign {
-
-extern "C" {
-    extern char hkContainerHeapAllocator_s_alloc[];
-}
-
-struct hkArray {
-    void** m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    hkArray& operator=(const hkArray& a);
-};
-
-// src: PC_PDB_2019 0x141a77fe0
-hkArray& hkArray::operator=(const hkArray& a) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < a.m_size) {
-        if (m_capacityAndFlags >= 0) {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, cap * (int)sizeof(void*));
-        }
-        int req = a.m_size * (int)sizeof(void*);
-        m_data = (void**)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(req);
-        m_capacityAndFlags = req / (int)sizeof(void*);
-    }
-    int n = a.m_size;
-    m_size = n;
-    void** dst = m_data;
-    void** src = a.m_data;
-    for (int i = 0; i < n; ++i) {
-        dst[i] = src[i];
-    }
-    return *this;
-}
-}   // namespace ns_hkArray_hkProcessContext_hkContainerHeapAllocator_operator_assign
+template hkArray<hkProcessContext*,hkContainerHeapAllocator>& hkArray<hkProcessContext*, hkContainerHeapAllocator>::operator=(const hkArray<hkProcessContext*,hkContainerHeapAllocator>&);
 
 // @f4 0x141a780c0
 namespace ns_hkCommandRouter_scalar_deleting_dtor {
@@ -1007,91 +973,10 @@ void* hkServerProcessHandler_scalar_deleting_dtor(hkServerProcessHandler* self, 
 }   // namespace ns_hkServerProcessHandler_scalar_deleting_dtor
 
 // @f4 0x141a781c0  Havok/common/base/container/array/hkarray.inl:274
-namespace ns_hkArrayBase_hkProcess_pushBack {
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
-class hkProcess;
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // src: PC_PDB_2019 0x141a781c0
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<hkProcess*>::_pushBack(hkMemoryAllocator& alloc, hkProcess* const& t);
-}   // namespace ns_hkArrayBase_hkProcess_pushBack
+template void hkArrayBase<hkProcess*>::_pushBack(hkMemoryAllocator&, hkProcess* const&);
 
 // @f4 0x141a78240  Havok/common/base/container/array/hkarray.inl:119
-namespace ns_hkArrayBase_hkProcessContext_copyFromArray {
-// src: PC_PDB_2019 0x141a78240
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void* bufAlloc(int32_t& reqNumBytesInOut);
-    virtual void bufFree(void* p, int32_t numBytes);
-};
-
-struct hkArrayBase {
-    void** m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& a) {
-    uint32_t capFlags = self->m_capacityAndFlags;
-    int32_t cap = static_cast<int32_t>(capFlags & 0x3FFFFFFFu);
-    if (cap < a.m_size) {
-        if (static_cast<int32_t>(capFlags) >= 0) {
-            alloc.bufFree(self->m_data, cap * 8);
-        }
-        int32_t req = a.m_size * 8;
-        self->m_data = static_cast<void**>(alloc.bufAlloc(req));
-        self->m_capacityAndFlags = static_cast<uint32_t>(req / 8);
-    }
-    int32_t n = a.m_size;
-    self->m_size = n;
-    void** dst = self->m_data;
-    void* const* src = a.m_data;
-    for (int32_t i = 0; i < n; ++i) {
-        dst[i] = src[i];
-    }
-    return self;
-}
-}   // namespace ns_hkArrayBase_hkProcessContext_copyFromArray
+template hkArrayBase<hkProcessContext*>& hkArrayBase<hkProcessContext*>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<hkProcessContext*>&, hkTrait::TraitBool<1>);
 
 // @f4 0x141a78300  Havok/common/visualize/hkServerProcessHandler.h:50
 class hkProcessFactory;
@@ -1127,65 +1012,4 @@ int hkServerProcessHandler::getProcessTag() {
 }
 
 // @f4 0x141a78330  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkProcess_hkContainerHeapAllocator_pushBack {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_hkProcess_hkContainerHeapAllocator_pushBack
+template void hkArray<hkProcess*, hkContainerHeapAllocator>::pushBack(hkProcess* const&);

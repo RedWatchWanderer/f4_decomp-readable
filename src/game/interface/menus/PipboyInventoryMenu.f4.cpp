@@ -111,7 +111,7 @@ struct PipboyArray
     PipboyObject** Elements_pBuffer;        // 18
 };
 
-uint32_t ReadValue28(const PipboyArray* object);
+uint32_t PipboyArray_GetSize(const PipboyArray* object);
 
 const char* BSFixedStringCS_QString(const BSFixedStringCS* text);
 
@@ -317,7 +317,7 @@ void PipboyInventoryMenu::UpdateData()
         Value scaleformComponentArray;
         rDataObj->GetMember(BSFixedStringCS_QString(&PipboyInventoryMenu_ScaleformInvComponentKeySC), &scaleformComponentArray);
         scaleformComponentArray.ClearElements();
-        for (uint32_t i = 0; i < ReadValue28(items); ++i) {
+        for (uint32_t i = 0; i < PipboyArray_GetSize(items); ++i) {
             PipboyObject* item = items->Elements_pBuffer[i];
             Value flashEntry;
             Scaleform_GFx_Movie_CreateObject(spMovie.pObject, &flashEntry, 0, 0, 0);
@@ -332,7 +332,7 @@ void PipboyInventoryMenu::UpdateData()
             Value ownerFlashEntry;
             Scaleform_GFx_Movie_CreateArray(spMovie.pObject, &ownersFlashArray);
             PipboyArray* subs = (PipboyArray*)item->Find(PipboyInventoryData_ComponentOwnersKeySC);
-            for (uint32_t j = 0; j < ReadValue28(subs); ++j) {
+            for (uint32_t j = 0; j < PipboyArray_GetSize(subs); ++j) {
                 PipboyObject* subItem = subs->Elements_pBuffer[j];
                 Scaleform_GFx_Movie_CreateObject(spMovie.pObject, &ownerFlashEntry, 0, 0, 0);
                 {
@@ -1576,7 +1576,7 @@ struct PipboyArray {
     uint32_t Elements_iAllocSize;
     uint32_t unk28;
 };
-unsigned int ReadValue28(const PipboyArray* object);
+unsigned int PipboyArray_GetSize(const PipboyArray* object);
 
 struct PipboyPrimitiveValue_bool {
     void* unk00;
@@ -1610,7 +1610,7 @@ void PipboyInventoryMenu::PipboyInventoryMenu_PopulatePaperdollInfo(PipboyObject
         bool inverted = state->Value;
         bool blocked = (!inverted && PowerArmor_QActorInPowerArmor(pPlayer)) || (inverted && !PowerArmor_QActorInPowerArmor(pPlayer));
         if (ppaperdollSection) {
-            for (uint32_t index = 0; index < ReadValue28(ppaperdollSection); ++index) {
+            for (uint32_t index = 0; index < PipboyArray_GetSize(ppaperdollSection); ++index) {
                 Value value(ppaperdollSection->Elements_pBuffer[index]->unk18 && !blocked);
                 arPaperDollInfoObj->pObjectInterface->Scaleform_GFx_Value_ObjectInterface_PushBack(arPaperDollInfoObj->mValue.pointer, value);
             }

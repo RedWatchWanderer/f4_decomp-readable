@@ -276,7 +276,7 @@ struct NiTexture;
 struct NiTextureVtbl
 {
     void* unk00;
-    void (*Release)(NiTexture* texture);
+    void (*DeleteThis)(NiTexture* texture);
 };
 
 struct NiTexture
@@ -326,7 +326,7 @@ bool BSScaleformExternalTexture::LoadPNG(BSFixedString const& arTexturePath)
         spGamebryoTexture = nullptr;
         long count0 = _InterlockedDecrement(&texture->m_uiRefCount);
         if (count0 == 0)
-            texture->vtbl->Release(texture);
+            texture->vtbl->DeleteThis(texture);
     }
 
     BSFixedString_operator_shl(&TexturePath, nullptr);

@@ -15,7 +15,7 @@ struct Holder {
 // Reports entry 5 as "LocationRefType".  src: STRING "LocationRefType"
 void GameScript_BindBGSLocationRefTypeTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(5, "LocationRefType");
+    holder->pPtr->RegisterObjectType(5, "LocationRefType");
 }
 
 // @f4 0x142ad7010  bsscript/bsscriptconstants.h:46
@@ -94,7 +94,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationRefTypeB
 
 // @f4 0x142bf8a90
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationRefTypeBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSLocationRefTypeBindings;
 void BSFixedString_dtor(void *object);
@@ -104,7 +104,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSLocationRefTypeBindings() 
 
 // @f4 0x142bf8aa0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationRefTypeBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSLocationRefTypeBindings;
 void BSFixedString_dtor(void *object);
@@ -113,7 +113,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationRefTypeBindings() 
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocationRefTypeBindings
 
 // @f4 0x142bf8ab0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSLocationRefTypeBindings;
 void BSFixedString_dtor(void *object);
@@ -122,7 +122,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSLocationRefTypeBindings() { B
 
 // @f4 0x142bf8ac0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocationRefTypeBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSLocationRefTypeBindings;
 void BSFixedString_dtor(void *object);
@@ -132,7 +132,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocationRefTypeBindings() { 
 
 // @f4 0x142bf8ad0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocationRefTypeBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSLocationRefTypeBindings;
 void BSFixedString_dtor(void *object);

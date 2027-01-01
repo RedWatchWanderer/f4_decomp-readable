@@ -14,15 +14,15 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fSafeZoneX();
 extern "C" uint8_t fSafeZoneX[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fSafeZoneX'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSafeZoneX);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&fSafeZoneX);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSafeZoneX);
 }
@@ -35,15 +35,15 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fSafeZoneXWide16x10();
 extern "C" uint8_t fSafeZoneXWide16x10[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fSafeZoneXWide16x10'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSafeZoneXWide16x10);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&fSafeZoneXWide16x10);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSafeZoneXWide16x10);
 }
@@ -56,15 +56,15 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fSafeZoneXWide();
 extern "C" uint8_t fSafeZoneXWide[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fSafeZoneXWide'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSafeZoneXWide);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&fSafeZoneXWide);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSafeZoneXWide);
 }
@@ -76,15 +76,15 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fSafeZoneY();
 extern "C" uint8_t fSafeZoneY[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fSafeZoneY'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSafeZoneY);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&fSafeZoneY);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSafeZoneY);
 }
@@ -96,15 +96,15 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fSafeZoneYWide16x10();
 extern "C" uint8_t fSafeZoneYWide16x10[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fSafeZoneYWide16x10'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSafeZoneYWide16x10);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&fSafeZoneYWide16x10);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSafeZoneYWide16x10);
 }
@@ -117,15 +117,15 @@ extern "C" void SettingT_INISettingCollection_InitCollection();
 extern "C" int atexit_atonexit(void (*fn)());
 extern "C" void __cdecl atexit_fSafeZoneYWide();
 extern "C" uint8_t fSafeZoneYWide[];
-extern "C" void** SettingT_INISettingCollection_pCollection;
+extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fSafeZoneYWide'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    ((INISettingCollection *)SettingT_INISettingCollection_pCollection)->Add((Setting *)&fSafeZoneYWide);
+    SettingT_INISettingCollection_pCollection->Add((Setting *)&fSafeZoneYWide);
     etMemContextS = prev;
     atexit_atonexit(atexit_fSafeZoneYWide);
 }

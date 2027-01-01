@@ -511,7 +511,7 @@ void* hkMemoryMeshTexture_Sampler_dtor(Sampler* apArg1)
 
 // @f4 0x141f5d840  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.h:27
 namespace ns_hkMemoryMeshTexture_Sampler_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -551,7 +551,7 @@ void hkMemoryMeshTexture_Sampler_operator_delete(GameObject* object, uint64_t in
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f5d950
@@ -609,61 +609,4 @@ void* hkMemoryMeshTexture::Sampler::hkMemoryMeshTexture_Sampler_scalar_deleting_
 }   // namespace ns_hkMemoryMeshTexture_Sampler_scalar_deleting_dtor
 
 // @f4 0x141f5d9c0  Havok/common/base/container/array/hkarray.inl:406
-namespace ns_hkArrayBase_unsigned_char_append {
-
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    template<typename T>
-    static void copy(T* dst, const T* src, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            dst[i] = src[i];
-        }
-    }
-};
-
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // src: PC_PDB_2019 0x141f5d9c0
-    void _append(hkMemoryAllocator& alloc, const T* a, int numtoinsert)
-    {
-        const int newsize = m_size + numtoinsert;
-        if (newsize > getCapacity())
-        {
-            _reserve(alloc, newsize);
-        }
-        hkArrayUtil::copy<T>(m_data + m_size, a, numtoinsert);
-        m_size = newsize;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<unsigned char>::_append(hkMemoryAllocator& alloc, unsigned char const* a, int numtoinsert);
-}   // namespace ns_hkArrayBase_unsigned_char_append
+template void hkArrayBase<unsigned char>::_append(hkMemoryAllocator&, const unsigned char*, int);

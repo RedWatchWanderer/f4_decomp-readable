@@ -1469,7 +1469,7 @@ void* ScrapHeap::ScrapHeap_scalar_deleting_dtor(uint32_t flags)
 // @f4 0x141b152e0  bscore/win32/bscorememory_win32.inl:36
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* address, unsigned long long size, unsigned long allocationType, unsigned long protect);
 
-// src: Windows import (VirtualAlloc with MEM_COMMIT, PAGE_READWRITE); true when the pages were committed. Name unknown.
+// src: Windows import (VirtualAlloc with MEM_COMMIT, PAGE_READWRITE); true when the pages were committed.
 bool BSPlatformVirtualCommit(void* apNameC, void* apPtr, unsigned long long aiCommitSize, unsigned int aiPageSizeFlag, bool abGPU)
 {
     return VirtualAlloc(apPtr, aiCommitSize, 0x1000, 4) != 0;
@@ -1478,7 +1478,7 @@ bool BSPlatformVirtualCommit(void* apNameC, void* apPtr, unsigned long long aiCo
 // @f4 0x141b15310  bscore/win32/bscorememory_win32.inl:44
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, unsigned long long size, unsigned long freeType);
 
-// src: Windows import (VirtualFree with MEM_DECOMMIT); true when the pages were decommitted. Name unknown.
+// src: Windows import (VirtualFree with MEM_DECOMMIT); true when the pages were decommitted.
 bool BSPlatformVirtualDeCommit(void* apPtr, unsigned long long aiDecommitSize)
 {
     return VirtualFree(apPtr, aiDecommitSize, 0x4000) == 1;

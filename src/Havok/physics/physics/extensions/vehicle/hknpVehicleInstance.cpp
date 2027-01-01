@@ -5637,31 +5637,11 @@ WheelBreakingOutput::~WheelBreakingOutput()
 
 // @f4 0x141f9b8e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleWheelCollide {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141f9b8e0)
-
-
-struct Elem {
+struct CollisionDetectionWheelOutput {
     uint64_t f[8];
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleWheelCollide
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hknpVehicleWheelCollide::CollisionDetectionWheelOutput>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f9b940  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
@@ -5700,30 +5680,11 @@ LocalHashSlot* hkArrayBase_hknpVehicleInstance_WheelInfo_reserve(LocalHashTable*
 
 // @f4 0x141f9b990  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpVehicleInstance_WheelInfo_setSize {
-struct Elem {
+struct WheelInfo {
     uint8_t unk00[192];
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141f9b990
-template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
 }   // namespace ns_hkArrayBase_hknpVehicleInstance_WheelInfo_setSize
+template void hkArrayBase<ns_hkArrayBase_hknpVehicleInstance_WheelInfo_setSize::WheelInfo>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141f9b9f0  Havok/physics/physics/extensions/vehicle/hknpVehicleInstance.inl:21
 #pragma push_macro("g_vectorfConstants")
@@ -5754,70 +5715,16 @@ hknpMotion& hknpVehicleInstance::accessChassisMotion() {return world->accessMoti
 
 // @f4 0x141f9baa0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpVehicleWheelCollide {
-// src: PC_PDB_2019 0x140060630 (twin 0x141f9baa0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
+struct CollisionDetectionWheelOutput {
     uint64_t f[8];
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleWheelCollide
+template void hkArray<ns_hkArray_clearAndDeallocate_hknpVehicleWheelCollide::CollisionDetectionWheelOutput, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f9bc30  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpVehicleInstance_WheelInfo_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
+struct WheelInfo {
     uint8_t unk00[192];
 };
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x141f9bc30
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_hknpVehicleInstance_WheelInfo_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hknpVehicleInstance_WheelInfo_hkContainerHeapAllocator_setSize::WheelInfo, hkContainerHeapAllocator>::setSize(int);

@@ -1939,26 +1939,26 @@ void hknpBodyManager::clearAllScheduledBodyChanges()
 }   // namespace ns_hknpBodyManager_clearAllScheduledBodyChanges
 
 // @f4 0x1416e52b0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
-// src: REASONED returns the larger of two signed integers.
-int MaximumSignedInt(int a, int b) {
+// src: PDB 1.10.155 name hkMath::max2; description (ours): returns the larger of two signed integers.
+int hkMath_max2_int_2(int a, int b) {
     return a > b ? a : b;
 }
 
 // @f4 0x1416e52c0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-// src: REASONED returns the smaller of two signed integers.
-int MinimumSignedInt(int a, int b) {
+// src: PDB 1.10.155 name hkMath::min2; description (ours): returns the smaller of two signed integers.
+int hkMath_min2_int(int a, int b) {
     return a < b ? a : b;
 }
 
 // @f4 0x1416e52d0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:856
-// src: REASONED returns the smaller of two unsigned integers.
-unsigned MinimumUnsignedInt(unsigned a, unsigned b) {
+// src: PDB 1.10.155 name hkMath::min2; description (ours): returns the smaller of two unsigned integers.
+unsigned hkMath_min2_unsigned_int(unsigned a, unsigned b) {
     return a < b ? a : b;
 }
 
 // @f4 0x1416e52e0  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:823
-// src: REASONED returns the larger of two unsigned integers.
-unsigned MaximumUnsignedInt(unsigned a, unsigned b) {
+// src: PDB 1.10.155 name hkMath::max2; description (ours): returns the larger of two unsigned integers.
+unsigned hkMath_max2_unsigned_int(unsigned a, unsigned b) {
     return a > b ? a : b;
 }
 
@@ -1966,14 +1966,14 @@ unsigned MaximumUnsignedInt(unsigned a, unsigned b) {
 namespace ns_hkMemoryAllocator_blockAlloc_unsigned_char {
 struct hkMemoryAllocator {
     virtual void s0();
-    virtual void s1();
+    virtual void blockAlloc();
 };
 
 
 void hkMemoryAllocator_blockAlloc_unsigned_char(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((hkMemoryAllocator*)((__int64)(self)))->s1();
+    ((hkMemoryAllocator*)((__int64)(self)))->blockAlloc();
     return;
 }
 }   // namespace ns_hkMemoryAllocator_blockAlloc_unsigned_char
@@ -1983,14 +1983,14 @@ namespace ns_hkMemoryAllocator_blockFree_unsigned_char {
 struct hkMemoryAllocator {
     virtual void s0();
     virtual void s1();
-    virtual void s2();
+    virtual void blockFree();
 };
 
 
 void hkMemoryAllocator_blockFree_unsigned_char(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((hkMemoryAllocator*)((__int64)(self)))->s2();
+    ((hkMemoryAllocator*)((__int64)(self)))->blockFree();
     return;
 }
 }   // namespace ns_hkMemoryAllocator_blockFree_unsigned_char
@@ -2164,11 +2164,11 @@ hkMap::hkMap(int32_t nelem) : m_elem(NULL), m_numElems(0), m_hashMod(0xFFFFFFFF)
 
 // @f4 0x1416e55c0  Havok/common/base/container/pointermap/hkMap.cxx:33
 namespace ns_hkMapBase_ctor_ushort {
-void hkMapBase_init_ushort(void* apThis);
+void hkMapBase_init_ushort(void* apThis, void*, int);
 
-void* hkMapBase_ctor_ushort(void* apThis)
+void* hkMapBase_ctor_ushort(void* apThis, void* ptr, int sizeInBytes)
 {
-	hkMapBase_init_ushort(apThis);
+	hkMapBase_init_ushort(apThis, ptr, sizeInBytes);
 	return apThis;
 }
 }   // namespace ns_hkMapBase_ctor_ushort
@@ -2316,105 +2316,23 @@ void hkMapBase_operator_delete_ushort(void* p)
 
 // @f4 0x1416e5850  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate {
-// Clears the count and returns owned storage through the allocator.
-struct hkMemoryAllocator {
- virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
- virtual void bufFree(void*, int);
+struct ScheduledBodyChange {
+    uint32_t f[3];   // size 0xc
 };
-struct hkArrayBase_hknpBodyManager_ScheduledBodyChange {
- void* m_data; int m_size; int m_capacityAndFlags;
- void hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate(hkMemoryAllocator& memory);
-};
-void hkArrayBase_hknpBodyManager_ScheduledBodyChange::hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate(hkMemoryAllocator& alloc) {
- m_size=0;
- if((m_capacityAndFlags&0x80000000)==0) alloc.bufFree(m_data,(m_capacityAndFlags&0x3fffffff)*12);
- m_data=0; m_capacityAndFlags=0x80000000;
-}
 }   // namespace ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate::ScheduledBodyChange>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1416e58a0  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hkAabb16_clearAndDeallocate {
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hkAabb16
-{
-    hkAabb16* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hkAabb16_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hkAabb16::hkArrayBase_hkAabb16_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(hkAabb16));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
-}   // namespace ns_hkArrayBase_hkAabb16_clearAndDeallocate
+template void hkArrayBase<hkAabb16>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1416e5900  Havok/common/base/container/array/hkarray.inl:169
-namespace ns_hkArrayBase_hknpBody_clearAndDeallocate {
-// Clears the count and returns owned storage through the allocator.
-struct hkMemoryAllocator {
- virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
- virtual void bufFree(void*, int);
-};
-struct hkArrayBase_hknpBody {
- void* m_data; int m_size; int m_capacityAndFlags;
- void hkArrayBase_hknpBody_clearAndDeallocate(hkMemoryAllocator& memory);
-};
-void hkArrayBase_hknpBody::hkArrayBase_hknpBody_clearAndDeallocate(hkMemoryAllocator& alloc) {
- m_size=0;
- if((m_capacityAndFlags&0x80000000)==0) alloc.bufFree(m_data,(m_capacityAndFlags&0x3fffffff)*144);
- m_data=0; m_capacityAndFlags=0x80000000;
-}
-}   // namespace ns_hkArrayBase_hknpBody_clearAndDeallocate
+template void hkArrayBase<hknpBody>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1416e5950  Havok/common/base/container/array/hkarray.inl:76
-namespace ns_hkArrayBase_hkAabb16_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hkAabb16 {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-int32_t* hkArrayBase_hkAabb16_reserve(hkArrayBase_hkAabb16* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x10);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
-}   // namespace ns_hkArrayBase_hkAabb16_reserve
+template hkResult hkArrayBase<hkAabb16>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1416e59c0  Havok/common/base/container/array/hkarray.inl:310
-namespace ns_hkArrayBase_hkAabb16_setSize {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-struct hkArrayBase_hkAabb16 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArrayBase_hkAabb16_setSize(hkArrayBase_hkAabb16* self, void* alloc, int numElem) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
-        int32_t res;
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, alloc, self, (numElem < cap2) ? cap2 : numElem, 0x10);
-    }
-    self->m_size = numElem;
-}
-}   // namespace ns_hkArrayBase_hkAabb16_setSize
+template void hkArrayBase<hkAabb16>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1416e5b50  Havok/common/base/container/pointermap/hkMap.cxx:56
 namespace ns_hkMapBase_clear_ushort {
@@ -2460,90 +2378,17 @@ void hkMapBase_clear_ushort(hkMapBase* self)
 
 // @f4 0x1416e5b90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpBodyManager {
-// src: reasoned name unknown; kept as the placeholder.
-
-// Allocator interface whose fifth virtual releases a block of a given byte size.
-struct hkMemoryAllocator {
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* block, uint32_t bytes);
+struct ScheduledBodyChange {
+    uint32_t f[3];   // size 0xc
 };
-
-extern uint8_t hkContainerHeapAllocator_s_alloc[];
-
-// Array of 12-byte elements; the top bit of the capacity marks storage it does not own.
-struct hkArray_hknpBodyManager_ScheduledBodyChange {
-    void* m_data;
-    uint32_t m_size;
-    uint32_t m_capacityAndFlags;
-
-    void FreeBuffer() {
-        if (!(m_capacityAndFlags & 0x80000000)) {
-            reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * 12);
-        }
-        m_data = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-
-    void hkArray_clearAndDeallocate_hknpBodyManager();
-};
-
-// Empties the array and releases its buffer when it owns one.
-void hkArray_hknpBodyManager_ScheduledBodyChange::hkArray_clearAndDeallocate_hknpBodyManager()
-{
-    m_size = 0;
-    FreeBuffer();
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hknpBodyManager
+template void hkArray<ns_hkArray_clearAndDeallocate_hknpBodyManager::ScheduledBodyChange, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1416e5bf0  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hkAabb16_hkContainerHeapAllocator_clearAndDeallocate {
-struct hkArray_hkAabb16 {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hkAabb16_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hkAabb16* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
-}   // namespace ns_hkArray_hkAabb16_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<hkAabb16, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1416e5c50  Havok/common/base/container/array/hkarray.h:343
-namespace ns_hkArray_hknpBody_hkContainerHeapAllocator_clearAndDeallocate {
-
-extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hknpBody {
-    void* m_data;
-    uint32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    // src: reasoned name
-    void Clear();
-};
-
-void hkArray_hknpBody::Clear() {
-    int32_t cap = m_capacityAndFlags;
-    m_size = 0;
-    if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (uint32_t)(cap & 0x3fffffff) * 0x90);
-    }
-    m_data = 0;
-    m_capacityAndFlags = (int32_t)0x80000000u;
-}
-}   // namespace ns_hkArray_hknpBody_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<hknpBody, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1416e5cb0  Havok/common/base/container/pointermap/hkMap.cxx:67
 namespace ns_hkMapBase_clearAndDeallocate_ushort {
@@ -3046,21 +2891,7 @@ template void hkMapBase<unsigned short, hknpBodyManager::PropertyBuffer*, hkMapO
 }   // namespace ns_hkMapBase_remove_ushort_hknpBodyManager_PropertyBuffer_Dummy
 
 // @f4 0x1416e64b0  Havok/common/base/container/array/hkarray.h:346
-namespace ns_hkArray_hknpBodyId_hkContainerHeapAllocator_reserve {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray_hknpBodyId { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hknpBodyId_hkContainerHeapAllocator_reserve(hkArray_hknpBodyId* self, int32_t* res, int size) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 4);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
-}   // namespace ns_hkArray_hknpBodyId_hkContainerHeapAllocator_reserve
+template hkResult hkArray<hknpBodyId, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x1416e6520  Havok/common/base/container/pointermap/hkMap.cxx:316
 void* hkMapBase_resizeTable_ushort(void* a1, int* out, void* a2, int cap);
@@ -3080,7 +2911,7 @@ namespace ns_hkMapBase_resizeTable_ushort {
 // src: PC_PDB_2019 0x1416e6550 hkMapBase<u16,PropertyBuffer*,...>::resizeTable
 struct hkResult { int m_enum; };
 struct hkMemoryAllocator;
-struct hkAllocVT { void* v0; void* (*bufAlloc)(hkMemoryAllocator*, int); void (*bufFree)(hkMemoryAllocator*, void*, int); };
+struct hkAllocVT { void* v0; void* (*blockAlloc)(hkMemoryAllocator*, int); void (*blockFree)(hkMemoryAllocator*, void*, int); };
 struct hkMemoryAllocator { hkAllocVT* vt; };
 struct hkMapBase_Pair { uint16_t key; uint64_t val; };
 struct hkMapBase { hkMapBase_Pair* m_elem; int m_numElems; int m_hashMod; };
@@ -3093,7 +2924,7 @@ hkResult* hkMapBase_resizeTable_ushort(hkMapBase* self, hkResult* ret, hkMemoryA
   int cap = newcap > 8 ? newcap : 8;
   int numElems = flags & 0x80000000;
   int oldcap = hashMod + 1;
-  hkMapBase_Pair* e = (hkMapBase_Pair*)alloc->vt->bufAlloc(alloc, cap * 16);
+  hkMapBase_Pair* e = (hkMapBase_Pair*)alloc->vt->blockAlloc(alloc, cap * 16);
   if (!e) { ret->m_enum = 1; return ret; }
   self->m_elem = e;
   for (int i = 0; i < cap; i++) self->m_elem[i].key = 0xffff;
@@ -3102,27 +2933,14 @@ hkResult* hkMapBase_resizeTable_ushort(hkMapBase* self, hkResult* ret, hkMemoryA
   for (int i = 0; i < oldcap; i++) {
     if (oldElem[i].key != 0xffff) hkMapBase_insert_ushort(self, alloc, oldElem[i].key, oldElem[i].val);
   }
-  if (!numElems) alloc->vt->bufFree(alloc, oldElem, oldcap * 16);
+  if (!numElems) alloc->vt->blockFree(alloc, oldElem, oldcap * 16);
   ret->m_enum = 0;
   return ret;
 }
 }   // namespace ns_hkMapBase_resizeTable_ushort
 
 // @f4 0x1416e66b0  Havok/common/base/container/array/hkarray.h:348
-namespace ns_hkArray_hkAabb16_hkContainerHeapAllocator_setSize {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray_hkAabb16 { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_hkAabb16_hkContainerHeapAllocator_setSize(hkArray_hkAabb16* self, int numElem) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
-        int32_t res;
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 0x10);
-    }
-    self->m_size = numElem;
-}
-}   // namespace ns_hkArray_hkAabb16_hkContainerHeapAllocator_setSize
+template void hkArray<hkAabb16, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x1416e6710  Havok/common/base/container/array/hkarray.h:349
 namespace ns_hkArray_hkStringPtr_hkContainerHeapAllocator_setSize_hknpBodyManager {

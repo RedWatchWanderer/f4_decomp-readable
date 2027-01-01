@@ -523,7 +523,7 @@ int Date_CalculateDate_FullDate(uint64_t aFullDate)
 
 // @f4 0x1401ce920  shared/misc/Date.cpp:443
 namespace ns_Date_CalculateFullDate {
-// Field names: src: reasoned name
+// Field names: src: PDB 1.10.155 (name)
 struct FullDate
 {
     uint32_t month;
@@ -560,8 +560,8 @@ FullDate Date::CalculateFullDate(uint16_t aDate)
 }   // namespace ns_Date_CalculateFullDate
 
 // @f4 0x1401ce9d0  bscore/bscoremath.inl:47
-// src: reasoned — clamps a stored unsigned word to an inclusive interval.
-void ClampStoredWord(uint16_t *aVal, uint16_t aMin, uint16_t aMax) {
+// src: PDB 1.10.155 name BSClamp; description (ours): — clamps a stored unsigned word to an inclusive interval.
+void BSClamp_unsigned_short(uint16_t *aVal, uint16_t aMin, uint16_t aMax) {
   if (*aVal > aMax) {
     *aVal = aMax;
   } else if (*aVal < aMin) {

@@ -7,7 +7,7 @@
 
 // @f4 0x141a6b6b0  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorChildReflection.cpp:115
 namespace ns_finishLoadedObjecthkbBlenderGeneratorChild {
-// Same code as 0x141de4830 (matched). Original name unknown.
+// Same code as 0x141de4830 (matched).
 
 extern uint8_t hkbBlenderGeneratorChild_vftable[];
 
@@ -25,7 +25,7 @@ void finishLoadedObjecthkbBlenderGeneratorChild(uint64_t *p)
 
 // @f4 0x141a6b6e0  Havok/behavior/behavior/classes/reflections/hkbBlenderGeneratorChildReflection.cpp:121
 namespace ns_cleanupLoadedObjecthkbBlenderGeneratorChild {
-// Same code as 0x14174c600 (matched). Original name unknown.
+// Same code as 0x14174c600 (matched).
 
 struct hkbBlenderGeneratorChild;
 

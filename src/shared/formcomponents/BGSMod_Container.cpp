@@ -1,4 +1,9 @@
 // Functions of shared/formcomponents/BGSMod_Container in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <typeinfo>
 #include <stdint.h>
@@ -16,6 +21,9 @@
 #include "types/BGSKeyword.h"
 #include "enums/BSContainer.h"
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
+#include "BSTArray.inl"
+#include "shared/BSTTuple.h"
+#include "BSScrapArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0, class T1> struct BSTTuple;
@@ -2961,69 +2969,10 @@ bool RemoveFirstEqual_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSMod_Contain
 }   // namespace ns_RemoveFirstEqual_BGSKeyword_BSScrapArrayAllocator_BGSKeyword_BGSMod_Container
 
 // @f4 0x14004d960  bscore/BSScrapArray.inl:35
-#pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSScrapArray_unsigned_int_ctor_BGSMod_Container {
-#ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-#define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-class ScrapHeap;
-
-#endif
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                          uint32_t count, uint32_t elementSize);
-
-#ifndef F4_ARRAY_STORAGE_DECLARED
-#define F4_ARRAY_STORAGE_DECLARED
-template <class Allocator>
-struct ArrayStorage {
-    Allocator allocator;
-    BSTArrayBase array;
-};
-#endif
-
-// Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_unsigned_int_ctor_BGSMod_Container(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t auiReserveSize)
-{
-    storage->allocator.heap = 0;
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
-    BSTArrayBase_ctor(&storage->array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, auiReserveSize, 4);
-    return storage;
-}
-}   // namespace ns_BSScrapArray_unsigned_int_ctor_BGSMod_Container
-#pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
+template BSScrapArray<unsigned int>::BSScrapArray(unsigned int);
 
 // @f4 0x14004d9d0  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BSTTuple_BGSKeyword_unsigned_int_ctor_BGSMod_Container {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_BSTTuple_BGSKeyword_unsigned_int {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_BSTTuple_BGSKeyword_unsigned_int* BSScrapArray_BSTTuple_BGSKeyword_unsigned_int_ctor_BGSMod_Container();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_BSTTuple_BGSKeyword_unsigned_int* BSScrapArray_BSTTuple_BGSKeyword_unsigned_int::BSScrapArray_BSTTuple_BGSKeyword_unsigned_int_ctor_BGSMod_Container()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_BSTTuple_BGSKeyword_unsigned_int_ctor_BGSMod_Container
+template BSScrapArray<BSTTuple<BGSKeyword const*,unsigned int> >::BSScrapArray();
 
 // @f4 0x14004da00  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BGSMod_Attachment_Instance_ctor {
@@ -3052,97 +3001,28 @@ BSScrapArray_BGSMod_Attachment_Instance* BSScrapArray_BGSMod_Attachment_Instance
 }   // namespace ns_BSScrapArray_BGSMod_Attachment_Instance_ctor
 
 // @f4 0x14004da30  bscore/BSTArray.inl:56
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BGSMod_Container {
-// The scrap heap a scratch array takes its blocks from.
-class ScrapHeap;
-
-void* BSTArrayBase_ctor(BSTArrayBase* base);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* functor,
-                   uint32_t count, uint32_t itemSize);
-
-// An array of 32-bit items taken from a scrap heap.
-class UintScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase
-{
-};
-
-// Builds an empty array with room for count items and returns it.
-UintScrapBSTArray* BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BGSMod_Container(UintScrapBSTArray* array, uint32_t aiReserveSize)
-{
-    array->heap = nullptr;
-    array->data = nullptr;
-    array->capacity = 0;
-    BSTArrayBase_ctor(array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    BSTArrayBase_InitialReserve(array, &functor, aiReserveSize, sizeof(uint32_t));
-    return array;
-}
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BGSMod_Container
+template BSTArray<unsigned int, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x14004daa0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_ctor_BGSMod_Container {
-struct BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator
-{
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-};
-
-
-ArrayCount* BSTArrayBase_ctor(ArrayCount* size);
-
-struct ScrapArray
-{
-    BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator allocator;
-    ArrayCount size;
-
-    ScrapArray* BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_ctor_BGSMod_Container();
-};
-
-ScrapArray* ScrapArray::BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_ctor_BGSMod_Container()
-{
-    allocator.pScrapHeap = 0;
-    allocator.pBuffer = 0;
-    allocator.uiAllocSize = 0;
-    BSTArrayBase_ctor(&size);
-    return this;
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_ctor_BGSMod_Container
+template BSTArray<BSTTuple<BGSKeyword const*,unsigned int>, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x14004dad0  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_ctor {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator* BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_ctor();
+struct Instance {
+    uint64_t f[2];   // size 0x10
 };
-
-extern void BSTArrayBase_ctor(void*);
-
-BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator* BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator::BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
 }   // namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_ctor
+template BSTArray<ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_ctor::Instance, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x14004db00  bsmain/bsdatabuffer.h:97
 namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_ctor {
-extern "C" void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(void*);
+extern "C" void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(void*, unsigned int);
 struct S { char* pBuffer; uint32_t uiSize; };
-S* BSTDataBuffer_2_BSDataBufferHeapAllocator_ctor(S* self)
+S* BSTDataBuffer_2_BSDataBufferHeapAllocator_ctor(S* self, unsigned int auiSize)
 {
     self->pBuffer = 0;
     self->uiSize = 0;
-    BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(self);
+    BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(self, auiSize);
     return self;
 }
 }   // namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_ctor
@@ -3236,28 +3116,7 @@ Mod* BGSMod_Property_Mod_ctor(Mod* self, uint32_t auiTarget)
 }   // namespace ns_BGSMod_Property_Mod_ctor
 
 // @f4 0x14004dd10
-namespace ns_BSScrapArray_BSTTuple_BGSKeyword_unsigned_int_dtor_BGSMod_Container {
-struct BSTTupleBGSKeywordUint;  // BSTTuple<BGSKeyword*,uint>
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BSTTuple<BGSKeyword*,uint>, BSScrapArrayAllocator>
-struct BSTTupleBGSKeywordUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BSTTuple_BGSKeyword_unsigned_int_dtor_BGSMod_Container();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BSTTupleBGSKeywordUintArrayScrap::BSScrapArray_BSTTuple_BGSKeyword_unsigned_int_dtor_BGSMod_Container()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BSTTuple_BGSKeyword_unsigned_int_dtor_BGSMod_Container
+template BSScrapArray<BSTTuple<BGSKeyword const*,unsigned int> >::~BSScrapArray();
 
 // @f4 0x14004dd40
 namespace ns_BSScrapArray_BGSMod_Attachment_Instance_dtor {
@@ -3284,34 +3143,15 @@ void BGSMod_Attachment_InstanceArrayScrap::BSScrapArray_BGSMod_Attachment_Instan
 }   // namespace ns_BSScrapArray_BGSMod_Attachment_Instance_dtor
 
 // @f4 0x14004dd70  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_dtor_BGSMod_Container {
-extern "C" void BSScrapArrayAllocator_Deallocate(void*);
-extern "C" void BSTArrayBase_dtor(void*);
-struct BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator { char pad00[8]; void* pBuffer; char pad10[8]; uint32_t iSize; };
-void BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_dtor_BGSMod_Container(BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator* self)
-{
-    if (self->pBuffer) {
-        BSScrapArrayAllocator_Deallocate(self);
-        self->iSize = 0;
-    }
-    return BSTArrayBase_dtor(&self->iSize);
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_dtor_BGSMod_Container
+template BSTArray<BSTTuple<BGSKeyword const*,unsigned int>, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x14004dda0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_dtor {
-extern "C" void BSScrapArrayAllocator_Deallocate(void*);
-extern "C" void BSTArrayBase_dtor(void*);
-struct BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator { char pad00[8]; void* pBuffer; char pad10[8]; uint32_t iSize; };
-void BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_dtor(BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator* self)
-{
-    if (self->pBuffer) {
-        BSScrapArrayAllocator_Deallocate(self);
-        self->iSize = 0;
-    }
-    return BSTArrayBase_dtor(&self->iSize);
-}
+struct Instance {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_dtor
+template BSTArray<ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_dtor::Instance, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x14004dde0  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_dtor_Instance {
@@ -3394,102 +3234,21 @@ BGSMod::Attachment::Mod* TESForm_DefaultFormIDResolver_BGSMod_Attachment_Mod_ope
 }   // namespace ns_TESForm_DefaultFormIDResolver_BGSMod_Attachment_Mod_operator_call
 
 // @f4 0x14004e010  bscore/BSTArray.inl:584
-struct Outer { char pad[8]; void* pBuffer; uint32_t uiAllocSize; uint32_t f14; BSTArrayBase array; };
-uint32_t BSTArray_unsigned_int_BSScrapArrayAllocator_Add(Outer* self, uint32_t* value)
-{
-    uint32_t count = self->uiAllocSize;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> f((BSScrapArrayAllocator*)self);
-    uint32_t iindex = self->array.AddUninitialized(f, count, 4);
-    if (iindex != 0xFFFFFFFFu) {
-        uint32_t* slot = &((uint32_t*)self->pBuffer)[iindex];
-        if (slot) *slot = *value;
-    }
-    return iindex;
-}
+template unsigned int BSTArray<unsigned int, BSScrapArrayAllocator>::Add(const unsigned int&);
 
 // @f4 0x14004e070  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_BGSMod_Container {
-struct ScrapArray {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Appends a pointer-sized element to a scrap-allocated array and returns its index.
-uint32_t BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_BGSMod_Container(ScrapArray* array, void** aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
-    uint32_t iindex = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
-    if (iindex != 0xFFFFFFFF) {
-        void** slot = &static_cast<void**>(array->allocator.data)[iindex];
-        if (slot) {
-            *slot = *aValue;
-        }
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BGSKeyword_BSScrapArrayAllocator_Add_BGSMod_Container
+template unsigned int BSTArray<BGSKeyword const*, BSScrapArrayAllocator>::Add(const BGSKeyword* const&);
 
 // @f4 0x14004e0d0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Add_BGSMod_Container {
-// The same machine code as BSTArray<BSTTuple<BGSKeyword*,uint>,BSScrapArrayAllocator>::Add(BSTTuple<BGSKeyword*,uint>&) (0x14015f120); the declarations below are named after that copy's types.
-
-// BSTTuple<BGSKeyword*,uint>
-struct BSTTuple_BGSKeyword_ptr_unsigned_int {
-    BSTTuple_BGSKeyword_ptr_unsigned_int(const BSTTuple_BGSKeyword_ptr_unsigned_int& other)
-    {
-        First = other.First;
-        Second = other.Second;
-    }
-
-    uint64_t First;
-    uint32_t Second;
-};
-class ScrapHeap;
-
-// BSTArray<BSTTuple<BGSKeyword*,uint>, BSScrapArrayAllocator>
-struct BSTTupleBGSKeywordUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Add(const BSTTuple_BGSKeyword_ptr_unsigned_int& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleBGSKeywordUintArrayScrap::BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Add(const BSTTuple_BGSKeyword_ptr_unsigned_int& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_BGSKeyword_ptr_unsigned_int));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTuple_BGSKeyword_ptr_unsigned_int*>(data)[iindex]) BSTTuple_BGSKeyword_ptr_unsigned_int(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Add_BGSMod_Container
+template unsigned int BSTArray<BSTTuple<BGSKeyword const*,unsigned int>, BSScrapArrayAllocator>::Add(const BSTTuple<BGSKeyword const*,unsigned int>&);
 
 // @f4 0x14004e140  bscore/BSTArray.inl:584
 namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add {
-// BGSMod::Attachment::Instance
 struct Instance {
-    uint64_t pMod;
-    uint64_t value1;
+    uint64_t f[2];   // size 0x10
 };
-class ScrapHeap;
-
-// BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>
-struct BGSMod_Attachment_InstanceArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const Instance& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BGSMod_Attachment_InstanceArrayScrap::Add(const Instance& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(Instance));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<Instance*>(data)[iindex]) Instance(aValue);
-    }
-    return iindex;
-}
 }   // namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add::Instance, BSScrapArrayAllocator>::Add(const ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add::Instance&);
 
 // @f4 0x14004e1b0  bscore/BSTObjectArena.h:176
 extern "C" void* BSTObjectArena_Reserve_Instance(void*);
@@ -3502,60 +3261,18 @@ uint32_t BSTObjectArena_Add_Instance(S* self, uint64_t* arElem)
 }
 
 // @f4 0x14004e1f0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_AddUninitialized {
-class ScrapHeap;
-
-// BSTArray<uint, BSScrapArrayAllocator>
-struct UintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t UintArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(uint) */);
-}
-}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<unsigned int, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14004e230  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSMod_Container {
-struct BSTTupleBGSKeywordUint;  // BSTTuple<BGSKeyword*,uint>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<BGSKeyword*,uint>, BSScrapArrayAllocator>
-struct BSTTupleBGSKeywordUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleBGSKeywordUintArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<BGSKeyword*,uint>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSMod_Container
+template unsigned int BSTArray<BSTTuple<BGSKeyword const*,unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14004e270  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSMod_Attachment {
-struct BGSMod_Attachment_Instance;  // BGSMod::Attachment::Instance
-class ScrapHeap;
-
-// BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>
-struct BGSMod_Attachment_InstanceArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+struct Instance {
+    uint64_t f[2];   // size 0x10
 };
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BGSMod_Attachment_InstanceArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BGSMod::Attachment::Instance) */);
-}
 }   // namespace ns_BSTArray_AddUninitialized_BGSMod_Attachment
+template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BGSMod_Attachment::Instance, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14004e320  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_Instance {
@@ -3605,18 +3322,7 @@ CursorPair BSTObjectArena::BSTObjectArena_Begin_Instance() {
 }   // namespace ns_BSTObjectArena_Begin_Instance
 
 // @f4 0x14004e390  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Clear_BGSMod_Container {
-extern "C" void BSScrapArrayAllocator_Deallocate(void*);
-struct BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator { char pad[8]; void* pBuffer; char pad10[8]; uint32_t iSize; };
-void BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Clear_BGSMod_Container(BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator* self, uint8_t abFreeMemory)
-{
-    if (self->pBuffer) {
-        if (abFreeMemory)
-            BSScrapArrayAllocator_Deallocate(self);
-        self->iSize = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_Clear_BGSMod_Container
+template void BSTArray<BSTTuple<BGSKeyword const*,unsigned int>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14004e3c0  bscore/BSTArray.inl:1188
 extern "C" void BSScrapArrayAllocator_Deallocate(void* a);
@@ -3894,48 +3600,19 @@ uint64_t BGSMod_Attachment_Mod_GetData(uint64_t self, uint64_t arDest)
 
 // @f4 0x14004e7f0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_MoveItems {
-struct Array
-{
-	BSTArrayHeapAllocator kAlloc;
-	BSTArrayBase kBase;
+struct Instance {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_MoveItems(char* apThis, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-	Array* pArray = reinterpret_cast<Array*>(apThis + 8);
-	pArray->kBase.MoveItems(pArray->kAlloc.data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
-}
 }   // namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_MoveItems
+template void BSTArray<ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_MoveItems::Instance, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14004e8d0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Remove {
-struct ArrayStorage
-{
-    void* allocator;
-    void* entries;
-    uint32_t capacity;
-    uint32_t growth;
-    uint32_t size;
+struct Instance {
+    uint64_t f[2];   // size 0x10
 };
-
-void BSTArrayBase_MoveItems(uint32_t* size, void* entries, uint32_t destination,
-                   uint32_t source, uint32_t count, uint32_t entrySize);
-
-void BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Remove(ArrayStorage* array, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    if (aiHowMany == array->size)
-    {
-        if (array->entries)
-            array->size = 0;
-    }
-    else
-    {
-        BSTArrayBase_MoveItems(&array->size, array->entries, aiIndex, aiIndex + aiHowMany,
-                      array->size - aiIndex - aiHowMany, 16);
-        array->size -= aiHowMany;
-    }
-}
 }   // namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Remove
+template void BSTArray<ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Remove::Instance, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x14004e940  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_Instance {
@@ -4058,13 +3735,13 @@ void* PoolAlloc(BSTObjectArena* pool)
 }   // namespace ns_BSTObjectArena_Reserve_Instance
 
 // @f4 0x14004ea50  bsmain/bsdatabuffer.h:128
-extern "C" void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(void* a);
+extern "C" void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(void* a, unsigned int);
 
-bool BSTDataBuffer_2_BSDataBufferHeapAllocator_SetSize(uint32_t* self)
+bool BSTDataBuffer_2_BSDataBufferHeapAllocator_SetSize(uint32_t* self, unsigned int auiSize)
 {
     bool bret = (*(uint32_t*)((char*)self + 8) == 0);
     if (bret)
-        BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(self);
+        BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(self, auiSize);
     return bret;
 }
 
@@ -4242,21 +3919,21 @@ void RegisterILootJoyEpicCollectionLevelsAllowedBelow() {
 }   // namespace ns_init_iLootJoyEpicCollectionLevelsAllowedBelow
 
 // @f4 0x142b527c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container()
 {
 }
 
 // @f4 0x142b527d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container()
 {
 }
 
 // @f4 0x142b527e0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container()
 {

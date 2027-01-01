@@ -1,4 +1,6 @@
 // Functions of bsanimation/BSBehaviorGraphSwapSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -20,9 +22,6 @@
 #include <locale.h>
 #include "shared/ArenaPage.h"
 #include "shared/BSTArrayIterator.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BSTSmallArrayHeapAllocatorCore.h"
 #include "shared/BlockPool.h"
 #include "shared/ChainNode.h"
@@ -53,6 +52,8 @@
 #include "layout/BSTLocklessQueue_PtrMultiProdCons_GlobalTransitionData.h"
 #include "layout/BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc.h"
 #include "layout/hkMap_unsigned_int64.h"
+#include "BSTSmartPointer.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x1416f3220  bsanimation/BSBehaviorGraphSwapSingleton.cpp:230
 namespace ns_BSBehaviorGraphSwapSingleton_dtor {
@@ -1346,6 +1347,14 @@ void CalculateStateIndexLookup(Object4* arSubA, hkbStateMachine* __restrict apSt
 
 // @f4 0x1416f6c40  bsanimation/BSBehaviorGraphSwapSingleton.cpp:1107
 namespace ns_AddStateMachineTemplateToMap {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 class hkbStateMachine;
 
 namespace BSCRC32
@@ -1956,6 +1965,14 @@ template unsigned Find<BehaviorGraphSwapData, SwapPredicate, BSTArrayHeapAllocat
 
 // @f4 0x1416f7400  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_hkbStateMachine {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 class hkbStateMachine;
 
 namespace BSCRC32
@@ -4237,7 +4254,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)
@@ -5848,39 +5865,7 @@ void BSTArray<BehaviorGraphSwapData, BSTArrayHeapAllocator>::DestructItems(
 }   // namespace ns_BSTArray_BehaviorGraphSwapData_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1416fadf0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton_2 {
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    HashNode* pTerminator;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
-{
-    HashNode* presult = NULL;
-    if (apTable != NULL)
-    {
-        uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* pentry = &apTable[bucket];
-        if (pentry != NULL && pentry->next != NULL)
-        {
-            void* target = aKey->pointer;
-            do
-            {
-                if (pentry->key == target)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry != NULL && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSBehaviorGraphSwapSingleton_2
+template const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableEntry* BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x1416fae50  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BSBehaviorGraphSwapSingleton {
@@ -5963,46 +5948,11 @@ uint32_t BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_hkRefPtr(uint64_t se
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_GetNumQueuedElements_hkRefPtr
 
 // @f4 0x1416faf80  bscore/BSTScatterTable.h:171
-namespace ns_BSTScatterTableKernel_GetOccupied_hkbStateMachine {
-// addr: 0x140cd2190
-// src: reasoned name
-
-struct BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr {
-    char pad[0x10];
-    void* pNext;
-};
-
-BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr* BSTScatterTableKernel_GetOccupied_hkbStateMachine(BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr* apStart, BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr* apEnd)
-{
-    auto keepGoing = [](BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr* c, BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr* e) {
-        return c < e && c->pNext == nullptr;
-    };
-    while (keepGoing(apStart, apEnd))
-        apStart = (BSTScatterTableEntry_unsigned_short_hkbStateMachine_ptr*)((char*)apStart + 0x18);
-    return apStart;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_hkbStateMachine
+class hkbStateMachine;
+template BSTDefaultScatterTable<unsigned short, hkbStateMachine*>::TableEntry* BSTDefaultScatterTable<unsigned short, hkbStateMachine*>::TableKernel::GetOccupied(BSTDefaultScatterTable<unsigned short, hkbStateMachine*>::TableEntry*, const BSTDefaultScatterTable<unsigned short, hkbStateMachine*>::TableEntry*);
 
 // @f4 0x1416fafa0  bscore/BSTScatterTable.h:171
-namespace ns_BSTScatterTableKernel_GetOccupied_hkbAnimationBindingWithTriggers {
-// addr: 0x140cd2190
-// src: reasoned name
-
-struct BSTScatterTableEntry {
-    char pad[0x10];
-    void* pNext;
-};
-
-BSTScatterTableEntry* BSTScatterTableKernel_GetOccupied_hkbAnimationBindingWithTriggers(BSTScatterTableEntry* apStart, BSTScatterTableEntry* apEnd)
-{
-    auto keepGoing = [](BSTScatterTableEntry* c, BSTScatterTableEntry* e) {
-        return c < e && c->pNext == nullptr;
-    };
-    while (keepGoing(apStart, apEnd))
-        apStart = (BSTScatterTableEntry*)((char*)apStart + 0x18);
-    return apStart;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_hkbAnimationBindingWithTriggers
+template BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableEntry* BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableKernel::GetOccupied(BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableEntry*, const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableEntry*);
 
 // @f4 0x1416fafc0  bssystem/BSTSmartPointer.h:74
 __int64 GetPtr_hkbAnimationBindingWithTriggers(const __int64* aPtr)
@@ -6115,24 +6065,10 @@ bool QueueWithOverflow::QueueWithOverflow_HasItems() const
 }   // namespace ns_QueueWithOverflow_HasItems_hkRefPtr
 
 // @f4 0x1416fb0a0  bscore/BSTScatterTable.h:215
-struct Entry18
-{
-	void* Key;
-	void* Value;
-	void* pNext;
-};
-
-Entry18* BSTScatterTableKernel_HashToEntry_hkbAnimationBindingWithTriggers(char* apThis, Entry18* apTable, unsigned int auiHashValue)
-{
-	return &apTable[auiHashValue & (*reinterpret_cast<unsigned int*>(apThis + 4) - 1)];
-}
+template const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableEntry* BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableKernel::HashToEntry(const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableEntry*, unsigned int) const;
 
 // @f4 0x1416fb0c0  bscore/BSTScatterTable.h:213
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_hkbAnimationBindingWithTriggers(unsigned int* ring, unsigned int auiHashValue)
-{
-    return (ring[1] - 1) & auiHashValue;
-}
+template unsigned int BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<hkbAnimationBindingWithTriggers, BSTSmartPointerHavokRefCount>>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x1416fb0d0  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_GlobalTransitionDataQueuePolicy {
@@ -6610,9 +6546,10 @@ int DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_QueueSize()
 }   // namespace ns_DoNothingProcessPolicy_GlobalTransitionDataQueuePolicy_QueueSize
 
 // @f4 0x1416fbd20  bssystem/BSTSmartPointer.h:509
+// src: PDB 1.10.155 name BSTSmartPointerHavokRefCount::Release.
 
-// src: reasoned name (drops one reference of a Havok object, if any)
-void RemoveHavokReference(hkReferencedObject* apPtr)
+// description (ours): (drops one reference of a Havok object, if any)
+void BSTSmartPointerHavokRefCount_hkbAnimationBindingWithTriggers_Release(hkReferencedObject* apPtr)
 {
     if (apPtr)
         apPtr->removeReference();
@@ -6948,96 +6885,10 @@ void QueueInternals_ClearItem_Run_hkRefPtr(SharedObject** arItem)
 }   // namespace ns_QueueInternals_ClearItem_Run_hkRefPtr
 
 // @f4 0x1416fc1e0  Havok/common/base/container/array/hkarray.inl:406
-namespace ns_hkArrayBase_short_append {
-// _append: appends a run of 16-bit elements to a Havok array (the SDK's hkArrayBase::_append): the array grows
-// first when the new size passes its capacity (to the larger of the new size and twice the capacity, through
-// hkArrayUtil::_reserve, hkArrayUtil_reserve), then the elements are copied in and the size grows. Written after the Havok
-// 2014.1.0 SDK headers (hkArray.h/.inl, hkArrayUtil.h/.inl, hkBaseTypes.h), whose HK_FORCE_INLINE is __forceinline
-// on this compiler; private stand-ins of those classes until include/ has them. The element type is 16-bit plain
-// data; which one cannot be told from this code.
-
-typedef unsigned short hkUint16;   // src: Havok 2014.1.0 SDK, Common/Base/Types/hkBaseTypes.h
-
-
-// The SDK's type traits, as far as this plain-data element needs them.
-namespace hkTrait
-{
-    struct TypeIsPod {};
-
-    template <typename T>
-    struct IsPodType
-    {
-        typedef TypeIsPod type;
-    };
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl
-struct hkArrayUtil
-{
-    template <typename T>
-    static __forceinline void constructWithArray(T* t, int n, const T* tcopy, hkTrait::TypeIsPod)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy[i];
-        }
-    }
-
-    static hkResult hkArrayUtil_reserve(hkMemoryAllocator& a, void* array, int reqElem, int sizeElem);   // hkArrayUtil::_reserve
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = int(0x3FFFFFFF),
-        DONT_DEALLOCATE_FLAG = int(0x80000000)
-    };
-
-    __forceinline int getCapacity() const { return (m_capacityAndFlags & static_cast<int>(CAPACITY_MASK)); }
-
-    __forceinline hkResult _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            return hkArrayUtil::hkArrayUtil_reserve(alloc, this, newSize, sizeof(T));
-        }
-
-        return HK_SUCCESS;
-    }
-
-    // The SDK's _append.
-    void _append(hkMemoryAllocator& alloc, const T* a, int numtoinsert);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <typename T>
-void hkArrayBase<T>::_append(hkMemoryAllocator& alloc, const T* a, int numtoinsert)
-{
-    const int newsize = m_size + numtoinsert;
-    if (newsize > getCapacity())
-    {
-        _reserve(alloc, newsize);
-    }
-    hkArrayUtil::constructWithArray(m_data + m_size, numtoinsert, a, typename hkTrait::IsPodType<T>::type());
-    m_size = newsize;
-}
-
-template void hkArrayBase<hkUint16>::_append(hkMemoryAllocator& alloc, const hkUint16* a, int numtoinsert);
-}   // namespace ns_hkArrayBase_short_append
+template void hkArrayBase<short>::_append(hkMemoryAllocator&, const short*, int);
 
 // @f4 0x1416fc280  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_clearAndDeallocate {
-
 // src: RTTI (class key)
 class hkbBehaviorGraph {
 public:
@@ -7046,85 +6897,14 @@ public:
         uint8_t data[0x30];  // src: reasoned (the size the code uses)
     };
 };
-
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
-template <>
-void hkArrayBase<hkbBehaviorGraph::StateMachineInfo>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if (m_capacityAndFlags >= 0) {
-        alloc.bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * static_cast<int>(sizeof(hkbBehaviorGraph::StateMachineInfo)));
-    }
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
 }   // namespace ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_clearAndDeallocate::hkbBehaviorGraph::StateMachineInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1416fc350  Havok/common/base/container/array/hkarray.inl:76
-namespace ns_hkArrayBase_short_reserve {
-// Moves the elements of the container into a new block.  src: reasoned name
-extern "C" void hkArrayUtil_reserve(void* container, void* source, void* table, int32_t count,
-                              int32_t elementSize);
-
-// The table whose capacity word is at 0x0c.  src: reasoned name
-struct hkArrayBase_short {
-    uint8_t pad000[0x0c];
-    uint32_t m_capacityAndFlags;  // 0x0c
-};
-
-// The container being grown: its element count is the first word.  src: reasoned name
-struct hkResult {
-    uint32_t m_enum;  // 0x00
-};
-
-// Appends one element, doubling the table capacity when it is too small.  src: reasoned name
-hkResult* hkArrayBase_short_reserve(hkArrayBase_short* table, hkResult* container, void* alloc, int32_t n)
-{
-    int32_t capacity = (int32_t)(table->m_capacityAndFlags & 0x3fffffff);
-    if (capacity < n) {
-        int32_t grown = capacity + capacity;
-        if (n < grown)
-            n = grown;
-
-        hkArrayUtil_reserve(container, alloc, table, n, 2);
-        return container;
-    }
-
-    container->m_enum = 0;
-    return container;
-}
-}   // namespace ns_hkArrayBase_short_reserve
+template hkResult hkArrayBase<short>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1416fc3a0  Havok/common/base/container/array/hkarray.inl:65
-namespace ns_hkArrayBase_int_reserveExactly {
-struct hkArrayBase_int { char pad00[0xc]; int m_capacityAndFlags; };   // the members used here
-
-uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, void*, uint64_t, uint32_t);
-
-uint64_t hkArrayBase_int_reserveExactly(hkArrayBase_int* arg1, uint64_t arg2, uint64_t alloc, uint64_t n)
-{
-    const uint32_t value1 = arg1->m_capacityAndFlags;
-    if (!(static_cast<int32_t>((value1 & 0x3fffffff)) >= static_cast<int32_t>(static_cast<uint32_t>(n)))) {
-        hkArrayUtil_reserve(arg2, alloc, arg1, n, 4);
-        return arg2;
-    }
-    *reinterpret_cast<uint32_t*>(arg2) = 0;
-    return arg2;
-}
-}   // namespace ns_hkArrayBase_int_reserveExactly
+template hkResult hkArrayBase<int>::_reserveExactly(hkMemoryAllocator&, int);
 
 // @f4 0x1416fc440  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_BShkbAnimationGraph_BSTObjectArenaScrapAlloc_32_begin {
@@ -7254,40 +7034,7 @@ uint32_t hkbBehaviorGraph::getInternalEventId(int externalEventId)
 }   // namespace ns_hkbBehaviorGraph_getInternalEventId
 
 // @f4 0x1416fc6a0  Havok/common/base/container/pointermap/hkpointermap.h:245
-namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getIterator {
-struct hkMapBase_Pair
-{
-    uint64_t key;
-    uint8_t unknown008[0x8];
-};
-
-struct hkPointerMap_int_short
-{
-    hkMapBase_Pair* m_map_m_elem;
-    uint8_t unknown008[0x4];
-    int32_t m_map_m_hashMod;
-};
-
-int64_t hkPointerMap_int_short_hkContainerHeapAllocator_getIterator(hkPointerMap_int_short* object)
-{
-    int64_t count = object->m_map_m_hashMod;
-    int32_t index = 0;
-    int64_t i = 0;
-    if (count >= 0)
-    {
-        hkMapBase_Pair* entry = object->m_map_m_elem;
-        do
-        {
-            if (entry->key != -1)
-                break;
-            ++i;
-            ++index;
-            ++entry;
-        } while (i <= count);
-    }
-    return index;
-}
-}   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getIterator
+template Dummy*hkPointerMap<int, short, hkContainerHeapAllocator>::getIterator() const;
 
 // @f4 0x1416fc6d0  Havok/common/base/container/pointermap/hkpointermap.h:251
 uint32_t hkPointerMap_int_short_hkContainerHeapAllocator_getKey(uint64_t self, uint64_t i)
@@ -7298,40 +7045,7 @@ uint32_t hkPointerMap_int_short_hkContainerHeapAllocator_getKey(uint64_t self, u
 }
 
 // @f4 0x1416fc6e0  Havok/common/base/container/pointermap/hkpointermap.h:269
-namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getNext {
-struct hkMapBase_Pair
-{
-    uint64_t key;
-    uint8_t unknown008[0x8];
-};
-
-struct hkPointerMap_int_short
-{
-    hkMapBase_Pair* m_map_m_elem;
-    uint8_t unknown008[0x4];
-    int32_t m_map_m_hashMod;
-};
-
-int64_t hkPointerMap_int_short_hkContainerHeapAllocator_getNext(hkPointerMap_int_short* object, int32_t i)
-{
-    int64_t count = object->m_map_m_hashMod;
-    int32_t nextIndex = i + 1;
-    int64_t index = nextIndex;
-    if (index <= count)
-    {
-        hkMapBase_Pair* entry = object->m_map_m_elem + index;
-        do
-        {
-            if (entry->key != -1)
-                break;
-            ++index;
-            ++nextIndex;
-            ++entry;
-        } while (index <= count);
-    }
-    return nextIndex;
-}
-}   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getNext
+template Dummy*hkPointerMap<int, short, hkContainerHeapAllocator>::getNext(Dummy*) const;
 
 // @f4 0x1416fc720  Havok/behavior/behavior/statemachine/hkbStateMachine.inl:235
 namespace ns_hkbStateMachine_getNumStates {
@@ -7372,31 +7086,19 @@ int hkArrayBase_hkbStateMachine_StateInfo_getSize(const hkArrayBase_hkbStateMach
 
 // @f4 0x1416fc750  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_getSize {
-struct hkArrayBase_hkbStateMachine_ActiveTransitionInfo
-{
-    int unk00;
-    int unk04;
-    int m_size;
+struct ActiveTransitionInfo {
+    uint64_t f[5];   // size 0x28
 };
-int hkArrayBase_hkbStateMachine_ActiveTransitionInfo_getSize(const hkArrayBase_hkbStateMachine_ActiveTransitionInfo* record)
-{
-    return record->m_size;
-}
 }   // namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_getSize
+template int hkArrayBase<ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_getSize::ActiveTransitionInfo>::getSize() const;
 
 // @f4 0x1416fc760  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_getSize {
-struct hkArrayBase_hkbBehaviorGraph_StateMachineInfo
-{
-    int unk00;
-    int unk04;
-    int m_size;
+struct StateMachineInfo {
+    uint64_t f[6];   // size 0x30
 };
-int hkArrayBase_hkbBehaviorGraph_StateMachineInfo_getSize(const hkArrayBase_hkbBehaviorGraph_StateMachineInfo* record)
-{
-    return record->m_size;
-}
 }   // namespace ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_getSize
+template int hkArrayBase<ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_getSize::StateMachineInfo>::getSize() const;
 
 // @f4 0x1416fc770  Havok/behavior/behavior/statemachine/hkbStateMachine.inl:103
 namespace ns_hkbStateMachine_StateInfo_getStateId {
@@ -7591,16 +7293,7 @@ unsigned int hkbStateMachine::isInTransition() const
 }   // namespace ns_hkbStateMachine_isInTransition
 
 // @f4 0x1416fc860  Havok/common/base/container/pointermap/hkpointermap.h:275
-namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_isValid {
-struct hkPointerMap_int_short { layout::hkMap_unsigned_int64 m_map; };   // the members used here
-
-uint64_t hkPointerMap_int_short_hkContainerHeapAllocator_isValid(hkPointerMap_int_short* arg1, uint64_t arg2, uint64_t i)
-{
-    const uint32_t value1 = arg1->m_map.m_hashMod;
-    *reinterpret_cast<uint8_t*>(arg2) = static_cast<uint8_t>(static_cast<int32_t>(static_cast<uint32_t>(i)) <= static_cast<int32_t>(value1));
-    return arg2;
-}
-}   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_isValid
+template hkBool hkPointerMap<int, short, hkContainerHeapAllocator>::isValid(Dummy*) const;
 
 // @f4 0x1416fc870  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_StateMachineInfo {
@@ -7613,73 +7306,11 @@ struct StateMachineInfo
     uint64_t m_childStateMachineInfoIndices;
     uint64_t unk28;
 };
-
-struct hkArray_hkbBehaviorGraph_StateMachineInfo
-{
-    StateMachineInfo* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern uint8_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
-
-void hkArray_pushBack_StateMachineInfo(hkArray_hkbBehaviorGraph_StateMachineInfo* array, const StateMachineInfo* e)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 0x30);
-
-    StateMachineInfo* slot = array->m_data + array->m_size;
-    if (slot != 0)
-        *slot = *e;
-
-    array->m_size++;
-}
 }   // namespace ns_hkArray_pushBack_StateMachineInfo
+template void hkArray<ns_hkArray_pushBack_StateMachineInfo::StateMachineInfo, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_StateMachineInfo::StateMachineInfo&);
 
 // @f4 0x1416fc8f0  Havok/common/base/container/array/hkarray.h:347
-namespace ns_hkArray_int_hkContainerHeapAllocator_reserveExactly {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator;
-
-
-// Havok's untyped array growth.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // hkArrayUtil::_reserve  // src: modding community (Buffout 4 PDB)
-    static hkResult hkArrayUtil_reserve(hkMemoryAllocator& allocator, void* array, int requestedCapacity, int elementSize);
-    // hkArrayUtil::_reserveMore  // src: modding community (Buffout 4 PDB)
-    static void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-
-// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator Havok containers use)
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n);
-    hkResult reserveExactly(int n);
-    void setSize(int n);
-};
-
-// Grows the block to room for exactly n items.  src: modding community (Buffout 4 PDB)
-template <>
-hkResult hkArray<int, hkContainerHeapAllocator>::reserveExactly(int size)
-{
-    if (getCapacity() < size) {
-        return hkArrayUtil::hkArrayUtil_reserve(hkContainerHeapAllocator::get(), this, size, sizeof(int));
-    }
-    return HK_SUCCESS;
-}
-}   // namespace ns_hkArray_int_hkContainerHeapAllocator_reserveExactly
+template hkResult hkArray<int, hkContainerHeapAllocator>::reserveExactly(int);
 
 // @f4 0x1416fc940  Havok/common/base/types/hkrefptr.inl:139
 namespace ns_hkRefPtr_setAndDontIncrementRefCount {
