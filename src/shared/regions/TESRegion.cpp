@@ -406,9 +406,7 @@ bool TESRegion::Load(TESFile* apFile)
                             list->item = second->item;
                             second->next = 0;
                             BSSimpleList_TESRegionPointList_dtor(second);
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Instance_cbuffer.Deallocate(second, false);
+                            MemoryManager::Instance().Deallocate(second, false);
                         } else {
                             list->item = 0;
                         }
@@ -416,9 +414,7 @@ bool TESRegion::Load(TESFile* apFile)
                         prev->next = cur->next;
                         cur->next = 0;
                         BSSimpleList_TESRegionPointList_dtor(cur);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Instance_cbuffer.Deallocate(cur, false);
+                        MemoryManager::Instance().Deallocate(cur, false);
                     }
                 }
             }
