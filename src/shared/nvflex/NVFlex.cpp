@@ -1711,7 +1711,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVF
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVFlex() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVFlex() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1720,7 +1720,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVFlex
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVFlex);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVFlex);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVFlex
 
@@ -1728,8 +1728,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NVFlex
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NVFlex(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NVFlex(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429bd860  bsresource/bsresourcestreamer.h:162
@@ -1737,8 +1737,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFle
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFlex;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFlex(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFlex);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFlex(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFlex);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NVFlex
 
@@ -1747,8 +1747,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NVFlex;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NVFlex(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NVFlex);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NVFlex(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NVFlex);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_NVFlex
 
@@ -1757,8 +1757,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NVFlex
 
@@ -1767,8 +1767,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_NVFlex
 
@@ -1777,8 +1777,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NVFlex
 
@@ -1787,8 +1787,8 @@ namespace ns_init_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_ins
 extern uint8_t atexit_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance;
 void* atexit_atonexit(void*);
 
-void* init_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance(void) {
-    return atexit_atonexit(&atexit_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance);
+void init_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance(void) {
+    atexit_atonexit(&atexit_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance);
 }
 }   // namespace ns_init_NVFlex_SingletonSDMOpShared_NVFlex_DebrisInstanceManager_s_instance
 

@@ -333,7 +333,7 @@ public:
     virtual uint64_t DoWrite(uint32_t) = 0;
 };
 
-uint64_t PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
+void PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Write();
     const float value3 = *reinterpret_cast<const float*>(self + 0x178);
@@ -348,7 +348,7 @@ uint64_t PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
     const uint8_t value16 = *reinterpret_cast<const uint8_t*>(self + 0x182);
     reinterpret_cast<DispatchInterface_73*>(arStream)->DoWrite(static_cast<uint32_t>(value16));
     const uint8_t value19 = *reinterpret_cast<const uint8_t*>(self + 0x183);
-    return reinterpret_cast<DispatchInterface_8d*>(arStream)->DoWrite(static_cast<uint32_t>(value19));
+    reinterpret_cast<DispatchInterface_8d*>(arStream)->DoWrite(static_cast<uint32_t>(value19));
 }
 
 // @f4 0x14078e920  shared/pathfinding/searches/PathingRequestClosePoint.cpp:119

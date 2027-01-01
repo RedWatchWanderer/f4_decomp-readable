@@ -1567,7 +1567,7 @@ static inline void InsertEntry(BSTScatterTable* table, const uint32_t& key, void
     }
 }
 
-int init_registerPathingCell() {
+void init_registerPathingCell() {
     {
         if (icrc_PathingCell == 0) {
             BSCRC32_GenerateCRC_char_ForceCaseMode(&icrc_PathingCell, "PathingCell", BSCRC32::FORCE_CASE_NONE, 0);
@@ -1579,7 +1579,7 @@ int init_registerPathingCell() {
         InsertEntry(&mgr.table, key, creator);
         registerPathingCell = const_cast<void*>(static_cast<const void*>(AutoRegisterCreator_vftable_PathingCell));
     }
-    return atexit_atonexit(&atexit_registerPathingCell);
+    atexit_atonexit(&atexit_registerPathingCell);
 }
 
 // @f4 0x142bbe020

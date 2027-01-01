@@ -633,11 +633,11 @@ extern unsigned char atexit_autoRegisterPathBuilderPathingRequest[];
 
 // src: reasoned name (dynamic initializer of the AutoRegisterPathBuilderFactory
 // object for PathingRequest; RTTI names the registered builder class)
-int RegisterPathingRequestBuilderFactory()
+void RegisterPathingRequestBuilderFactory()
 {
     uint32_t classID = PathingRequest_GetClassType();
     AutoRegisterPathBuilderFactory_ctor_PathingRequest(autoRegisterPathBuilderPathingRequest, classID);
-    return atexit_atonexit(atexit_autoRegisterPathBuilderPathingRequest);
+    atexit_atonexit(atexit_autoRegisterPathBuilderPathingRequest);
 }
 
 // @f4 0x142a66780  shared/pathfinding/builders/PathBuilderCommonRequests.cpp:75

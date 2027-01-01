@@ -14446,7 +14446,7 @@ struct ActorProcessData
 	Actor* spActor;
 	float fDelta;
 	unsigned char bRunMovement;
-    Actor* Process(unsigned int auiArg1);
+    void Process(unsigned int auiArg1);
 };
 
 class Actor
@@ -14624,7 +14624,7 @@ void Actor_UpdatePickNodes(Actor*);
 void ProcessLists_RunActorUpdate(unsigned __int64, Actor*, unsigned int, float);
 Actor* Actor_UpdateMagic(Actor*, float);
 
-Actor*ActorProcessData::Process(unsigned int auiArg1)
+void ActorProcessData::Process(unsigned int auiArg1)
 {
 	Actor* v0 = spActor;
 	if (v0)
@@ -14640,11 +14640,11 @@ Actor*ActorProcessData::Process(unsigned int auiArg1)
 	spActor->UpdateAnimation(fDelta);
 	Actor_UpdatePickNodes(spActor);
 	ProcessLists_RunActorUpdate(BSTSingletonSDMBase_pinstanceS_ProcessLists, spActor, 0, 0.0f);
-	return Actor_UpdateMagic(spActor, 0.0f);
+	Actor_UpdateMagic(spActor, 0.0f);
+	return;
 
 	}
 	}
-	return v0;
 }
 }   // namespace ns_ProcessListJobs_ActorProcessData_Process
 

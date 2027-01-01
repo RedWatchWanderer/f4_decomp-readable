@@ -109271,12 +109271,12 @@
 },
 {
 "address":"0x1422aaf10",
-"symbol":"?exit@System@ns_Scaleform_GFx_AS3_Classes_fl_system_System_exit@@QEAAPEAXXZ",
+"symbol":"?exit@System@ns_Scaleform_GFx_AS3_Classes_fl_system_System_exit@@QEAAXXZ",
 "size":33
 },
 {
 "address":"0x1422aaf40",
-"symbol":"?gc@System@ns_Scaleform_GFx_AS3_Classes_fl_system_System_gc@@QEAAPEAXXZ",
+"symbol":"?gc@System@ns_Scaleform_GFx_AS3_Classes_fl_system_System_gc@@QEAAXXZ",
 "size":26
 },
 {
@@ -114950,7 +114950,7 @@
 },
 {
 "address":"0x1423b6ab0",
-"symbol":"?mouseWheelEnabledSet@TextField@ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledSet@@QEAAPEAXPEAX_N@Z",
+"symbol":"?mouseWheelEnabledSet@TextField@ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledSet@@QEAAXPEAX_N@Z",
 "size":31
 },
 {

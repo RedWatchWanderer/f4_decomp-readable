@@ -606,12 +606,11 @@ public:
 
 extern unsigned char ClearPrecomputedPathFlag_vftable[];
 
-uint64_t NavMeshInfoMap_ClearAllPrecomputedPathFlags(uint64_t self)
+void NavMeshInfoMap_ClearAllPrecomputedPathFlags(uint64_t self)
 {
     uint64_t outputValue1;
     outputValue1 = reinterpret_cast<uintptr_t>(ClearPrecomputedPathFlag_vftable);
-    const uint64_t callResult1 = reinterpret_cast<NavMeshInfoMap*>((self + 0x20))->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult1;
+    reinterpret_cast<NavMeshInfoMap*>((self + 0x20))->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_NavMeshInfoMap_ClearAllPrecomputedPathFlags
 
@@ -4321,7 +4320,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Nav
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfoMap() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfoMap() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4330,7 +4329,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMes
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfoMap);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshInfoMap);
 }
 
 // @f4 0x142a64bc0  bsmain/bspointerhandlemanager.h:614

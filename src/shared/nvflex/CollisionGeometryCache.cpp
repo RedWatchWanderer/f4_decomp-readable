@@ -5217,14 +5217,13 @@ void std_List_buy_Freenode(void*, void* _Pnode)
 // @f4 0x14025d030  VC/list:1949
 namespace ns_std_list_Incsize {
 
-uint64_t std_list_Incsize(layout::std_list_pair_double* self, uint64_t _Count)
+void std_list_Incsize(layout::std_list_pair_double* self, uint64_t _Count)
 {
     const uint64_t value1 = self->_Mysize;
     if (!((0x7fffffffffffffeULL - value1) >= _Count)) {
         std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("list<T> too long")));
     }
     self->_Mysize = value1 + _Count;
-    return value1 + _Count;
 }
 }   // namespace ns_std_list_Incsize
 
@@ -6384,8 +6383,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Colli
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache
 
@@ -6394,8 +6393,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Collis
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache
 
@@ -6413,10 +6412,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache {
 extern float fHk2BSScaleSC_CollisionGeometryCache;
 extern float fBS2HkScaleSC_CollisionGeometryCache;
 
-float init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache()
+void init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache()
 {
     fBS2HkScaleSC_CollisionGeometryCache = 1.0f / fHk2BSScaleSC_CollisionGeometryCache;
-    return 1.0f / fHk2BSScaleSC_CollisionGeometryCache;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache
 

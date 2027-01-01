@@ -989,16 +989,15 @@ done:
 uint64_t Workshop_FreeBuild();
 uint64_t Workshop_ForEachScrapRewardItem_lambda_36dd993d(uint64_t, uint32_t, uint64_t);
 
-uint64_t Workshop_CollectScrapRewards(uint64_t arRef, uint64_t arRewardsA)
+void Workshop_CollectScrapRewards(uint64_t arRef, uint64_t arRewardsA)
 {
     uint64_t outputValue1;
     const uint64_t callResult1 = Workshop_FreeBuild();
     if (static_cast<uint8_t>(callResult1) != 0) {
-        return callResult1;
+        return;
     }
     outputValue1 = arRewardsA;
-    const uint64_t callResult2 = Workshop_ForEachScrapRewardItem_lambda_36dd993d(arRef, 0, reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult2;
+    Workshop_ForEachScrapRewardItem_lambda_36dd993d(arRef, 0, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 
 // @f4 0x1401f4bd0  shared/misc/Workshop.cpp:7655

@@ -1443,8 +1443,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debri
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRenderer
 
@@ -1452,8 +1452,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DebrisRender
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisRenderer);
 }
 
 // @f4 0x1429bd5f0  bsresource/bsresourcestreamer.h:162
@@ -1461,8 +1461,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DebrisRenderer
 
@@ -1471,8 +1471,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisRenderer
 
@@ -1554,10 +1554,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_DebrisRenderer {
 extern float fHk2BSScaleSC_DebrisRenderer;
 extern float fBS2HkScaleSC_DebrisRenderer;
 
-float init_bhkConvert_fBS2HkScaleSC_DebrisRenderer()
+void init_bhkConvert_fBS2HkScaleSC_DebrisRenderer()
 {
     fBS2HkScaleSC_DebrisRenderer = 1.0f / fHk2BSScaleSC_DebrisRenderer;
-    return 1.0f / fHk2BSScaleSC_DebrisRenderer;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DebrisRenderer
 

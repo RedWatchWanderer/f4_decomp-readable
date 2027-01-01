@@ -4673,7 +4673,7 @@ struct BSTSetBase {
 };
 
 extern int Workshop_lambda_5067e6c8_operator_call(void* context, Slot* slot);
-int BSTSetBase_ForEach_lambda_5067e6c8(BSTSetBase* table, void* arFunctor) {
+void BSTSetBase_ForEach_lambda_5067e6c8(BSTSetBase* table, void* arFunctor) {
     Slot* begin = table->pTable;
     Slot* current = nullptr;
     Slot* end = nullptr;
@@ -4694,7 +4694,6 @@ int BSTSetBase_ForEach_lambda_5067e6c8(BSTSetBase* table, void* arFunctor) {
             ++current;
         } while (current < end && current->key == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_5067e6c8
 
@@ -8080,7 +8079,7 @@ static bool IsEmpty(const BSTScatterTableEntry* current, const BSTScatterTableEn
 }
 
 // Calls a function on every key and value of a hash table while the result stays 1.
-int BSTScatterTableBase_ForEachImpl_BSTTuple3(BSTScatterTableBase* table, Target* aFunctor)
+void BSTScatterTableBase_ForEachImpl_BSTTuple3(BSTScatterTableBase* table, Target* aFunctor)
 {
     BSTScatterTableEntry* begin = 0;
     BSTScatterTableEntry* end = 0;
@@ -8099,7 +8098,6 @@ int BSTScatterTableBase_ForEachImpl_BSTTuple3(BSTScatterTableBase* table, Target
             ++begin;
         } while (begin < end && begin->pNext == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BSTTuple3
 
@@ -16124,9 +16122,9 @@ void hknpCastShapeFuncs_castShapeFunc_hknpDynamicCompoundShape_Workshop(void* ob
 void* hknpExternMeshShape_castShapeImpl(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, bool a7, void* a8, void* a9);
 
 // Forwards to the full form, dropping the seventh argument.
-void* hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* unused, bool queryAndTargetSwapped, void* collector, void* startCollector)
+void hknpCastShapeFuncs_castShapeFunc_hknpExternMeshShape_Workshop(void* queryContext, void* query, void* queryShapeInfo, void* targetShape, void* targetShapeFilterData, void* targetShapeInfo, void* unused, bool queryAndTargetSwapped, void* collector, void* startCollector)
 {
-    return hknpExternMeshShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
+    hknpExternMeshShape_castShapeImpl(queryContext, query, queryShapeInfo, targetShape, targetShapeFilterData, targetShapeInfo, queryAndTargetSwapped, collector, startCollector);
 }
 
 // @f4 0x14022e2d0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:771

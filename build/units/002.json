@@ -116839,7 +116839,7 @@
 },
 {
 "address":"0x141b78e10",
-"symbol":"?InsertHashIndexWithGrowth@ns_BSTSmallIndexScatterTable_Insert_BSResource@@YA_NPEAUBSTSmallIndexScatterTable@1@IPEBVIndexedHashEntries@1@@Z",
+"symbol":"?InsertHashIndexWithGrowth@ns_BSTSmallIndexScatterTable_Insert_BSResource@@YAXPEAUBSTSmallIndexScatterTable@1@IPEBVIndexedHashEntries@1@@Z",
 "size":108
 },
 {
@@ -199774,12 +199774,12 @@
 },
 {
 "address":"0x142883210",
-"symbol":"?InsertHashIndexWithGrowth@ns_BSTSmallIndexScatterTable_Insert_CommandBufferPassesDataEntry@@YA_NPEAUBSTSmallIndexScatterTable@1@IPEBVIndexedHashEntries@1@@Z",
+"symbol":"?InsertHashIndexWithGrowth@ns_BSTSmallIndexScatterTable_Insert_CommandBufferPassesDataEntry@@YAXPEAUBSTSmallIndexScatterTable@1@IPEBVIndexedHashEntries@1@@Z",
 "size":108
 },
 {
 "address":"0x142883280",
-"symbol":"?InsertHashIndexWithGrowth@ns_BSTSmallIndexScatterTable_Insert_PassGroup@@YA_NPEAUBSTSmallIndexScatterTable@1@IPEBVIndexedHashEntries@1@@Z",
+"symbol":"?InsertHashIndexWithGrowth@ns_BSTSmallIndexScatterTable_Insert_PassGroup@@YAXPEAUBSTSmallIndexScatterTable@1@IPEBVIndexedHashEntries@1@@Z",
 "size":108
 },
 {
@@ -200054,7 +200054,7 @@
 "?InitializeToUnoccupied@BSTSmallIndexScatterTableUtil@@SAXPEAII@Z":"0x141b16980",
 "?InitializeToUnoccupied@BSTSmallIndexScatterTableUtil@ns_BSBatchRenderer_ClearPassGroups@@SAXPEAII@Z":"0x141b16980",
 "?Insert@?$BSTSmallIndexScatterTable@U?$BSTSmallIndexScatterTableTraits@V?$BSTArray@UCommandBufferPassesDataEntry@BSBatchRenderer@ns_BSBatchRenderer_UpdateCommandBufferPasses@@VBSTArrayHeapAllocator@@@ns_BSBatchRenderer_UpdateCommandBufferPasses@@UCommandBufferPassesMapAccess@BSBatchRenderer@2@@ns_BSBatchRenderer_UpdateCommandBufferPasses@@@ns_BSBatchRenderer_UpdateCommandBufferPasses@@QEAAXIAEBV?$BSTArray@UCommandBufferPassesDataEntry@BSBatchRenderer@ns_BSBatchRenderer_UpdateCommandBufferPasses@@VBSTArrayHeapAllocator@@@2@@Z":"0x142883210",
-"?InsertHashIndexWithGrowth@ns_BSBatchRenderer_AddToPassMap@@YA_NPEAUIndexHashTable@1@IPEBVIndexedHashEntries@1@@Z":"0x142883280",
+"?InsertHashIndexWithGrowth@ns_BSBatchRenderer_AddToPassMap@@YAXPEAUIndexHashTable@1@IPEBVIndexedHashEntries@1@@Z":"0x142883280",
 "?LockForRead@BSReadWriteLock@@QEAAXXZ":"0x141b10930",
 "?LockForRead@BSReadWriteLock@ns_BSBatchRenderer_RenderPassImmediately@@QEAAXXZ":"0x141b10930",
 "?LockForRead@BSReadWriteLock@ns_BSBatchRenderer_RenderPassImmediatelySameTechnique@@QEAAXXZ":"0x141b10930",

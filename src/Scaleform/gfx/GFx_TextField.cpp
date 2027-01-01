@@ -8899,12 +8899,12 @@ struct TextField
     uint32_t slots[0x1b];
     uint8_t BlendMode;
     uint8_t AvmObjOffset;
-    void* NotifyChanged();
+    void NotifyChanged();
 };
 void* Scaleform_GFx_DisplayObjectBase_GetRenderNode(Outer*);
 extern void* Scaleform_Render_TreeText_NotifyLayoutChanged(void* value);
 
-void* TextField::NotifyChanged()
+void TextField::NotifyChanged()
 {
     uint8_t selector = this->AvmObjOffset;
     if (selector != 0)
@@ -8913,7 +8913,7 @@ void* TextField::NotifyChanged()
         AvmTextFieldBase* result = child->ToAvmTextFieldBase();
         result->NotifyChanged();
     }
-    return Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode((Outer*)this));
+    Scaleform_Render_TreeText_NotifyLayoutChanged(Scaleform_GFx_DisplayObjectBase_GetRenderNode((Outer*)this));
 }
 }   // namespace ns_Scaleform_GFx_TextField_NotifyChanged
 

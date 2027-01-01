@@ -2072,12 +2072,12 @@ namespace ns_BSPathingSolution_PresizePathingNodes {
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase*, void*, uint32_t, uint32_t, uint32_t);
 // src: REASONED from the nested heap array and reserve call.
-bool ReserveNestedHeapArray(uint8_t* fields, uint32_t auiSize) {
+void ReserveNestedHeapArray(uint8_t* fields, uint32_t auiSize) {
     uint8_t* array = fields + 0x90;
     auto* storage = reinterpret_cast<BSTArrayHeapAllocator*>(array);
     auto* entries = reinterpret_cast<BSTArrayBase*>(array + 0x10);
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, array};
-    return BSTArrayBase_SetAllocSize(entries, callback, storage->capacity, auiSize, 72);
+    BSTArrayBase_SetAllocSize(entries, callback, storage->capacity, auiSize, 72);
 }
 }   // namespace ns_BSPathingSolution_PresizePathingNodes
 
@@ -2179,7 +2179,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pat
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2188,7 +2188,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBu
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight
 

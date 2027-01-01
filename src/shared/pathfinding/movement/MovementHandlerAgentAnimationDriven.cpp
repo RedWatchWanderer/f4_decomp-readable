@@ -325,7 +325,7 @@ public:
     virtual uint64_t DoWrite(float) = 0;
 };
 
-uint64_t MovementHandlerAgentAnimationDriven_SaveGame(uint64_t self, uint64_t arStream)
+void MovementHandlerAgentAnimationDriven_SaveGame(uint64_t self, uint64_t arStream)
 {
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x20);
     reinterpret_cast<DispatchInterface_19*>(arStream)->DoWrite(value2);
@@ -340,7 +340,7 @@ uint64_t MovementHandlerAgentAnimationDriven_SaveGame(uint64_t self, uint64_t ar
     const float value17 = *reinterpret_cast<const float*>(self + 0x4c);
     reinterpret_cast<DispatchInterface_5f*>(arStream)->DoWrite(value17);
     const float value20 = *reinterpret_cast<const float*>(self + 0x50);
-    return reinterpret_cast<DispatchInterface_77*>(arStream)->DoWrite(value20);
+    reinterpret_cast<DispatchInterface_77*>(arStream)->DoWrite(value20);
 }
 
 // @f4 0x1402812c0  shared/pathfinding/movement/MovementHandlerAgentAnimationDriven.cpp:243
@@ -1882,7 +1882,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mov
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentAnimationDriven() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentAnimationDriven() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1891,7 +1891,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentAnimationDriven);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentAnimationDriven);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentAnimationDriven
 
@@ -1900,8 +1900,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Movem
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentAnimationDriven;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentAnimationDriven(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentAnimationDriven);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentAnimationDriven(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentAnimationDriven);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentAnimationDriven
 
@@ -1910,8 +1910,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Moveme
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentAnimationDriven;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentAnimationDriven(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentAnimationDriven);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentAnimationDriven(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentAnimationDriven);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentAnimationDriven
 

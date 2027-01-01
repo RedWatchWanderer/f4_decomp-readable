@@ -268,7 +268,7 @@ public:
     virtual uint64_t DoWrite(float) = 0;
 };
 
-uint64_t PathingRequestLOS_Write(uint64_t self, uint64_t arStream)
+void PathingRequestLOS_Write(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Write();
     BSPathingStream_Trait_BSTArray_NiPoint3_BSTArrayHeapAllocator_Write(arStream, self + 0x148);
@@ -281,7 +281,7 @@ uint64_t PathingRequestLOS_Write(uint64_t self, uint64_t arStream)
     const float value13 = *reinterpret_cast<const float*>(self + 0x16c);
     reinterpret_cast<DispatchInterface_65*>(arStream)->DoWrite(value13);
     const float value16 = *reinterpret_cast<const float*>(self + 0x170);
-    return reinterpret_cast<DispatchInterface_80*>(arStream)->DoWrite(value16);
+    reinterpret_cast<DispatchInterface_80*>(arStream)->DoWrite(value16);
 }
 }   // namespace ns_PathingRequestLOS_Write
 

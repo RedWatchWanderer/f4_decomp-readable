@@ -1600,7 +1600,7 @@ struct TextField
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void* mouseWheelEnabledSet(void* apArg2, bool apArg3);
+    void mouseWheelEnabledSet(void* apArg2, bool apArg3);
 };
 
 struct Object2
@@ -1610,17 +1610,14 @@ struct Object2
 };
 
 
-void*TextField::mouseWheelEnabledSet(void* result, bool apArg3)
+void TextField::mouseWheelEnabledSet(void* result, bool apArg3)
 {
     if (apArg3 != 0)
     {
-        void* value = pDispObj;
         pDispObj->mfc |= 0x80;
-        return value;
+        return;
     }
-    void* value2 = pDispObj;
     pDispObj->mfc &= -0x81;
-    return value2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextField_mouseWheelEnabledSet
 

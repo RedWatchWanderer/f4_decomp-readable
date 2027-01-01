@@ -1449,7 +1449,7 @@ struct CombatCoverSearchData
     void* SecondaryThreatArray_pBuffer; // +0x58
     uint8_t pad60[0x10];
     CombatAimController* spAimController; // +0x70
-    CombatObject* LoadGame(BGSLoadGameBuffer* apArg2);
+    void LoadGame(BGSLoadGameBuffer* apArg2);
 };
 
 struct CombatObject
@@ -1474,7 +1474,7 @@ int BGSLoadGameBuffer_LoadVariableSizedValue(void*);
 void* BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
 CombatObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void*);
 
-CombatObject*CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+void CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, this);
     CombatFlagsT_int_LoadGame(&m4, apLoadGameBuffer);
@@ -1526,11 +1526,11 @@ CombatObject*CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer
             long count0 = _InterlockedDecrement((long*)&value28->m_uiRefCount);
             if (count0 == 0)
             {
-                return value28->DeleteThis();
+                value28->DeleteThis();
+                return;
             }
         }
     }
-    return result23;
 }
 }   // namespace ns_CombatCoverSearchData_LoadGame
 
@@ -2253,7 +2253,7 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 void* BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
-void* CombatCoverSearchData_LoadGame(void*, void*);
+void CombatCoverSearchData_LoadGame(void*, void*);
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void*);
 void* CombatObjectT_LoadGame_CombatObject(void*, void*);
 

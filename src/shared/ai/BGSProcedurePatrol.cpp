@@ -3095,10 +3095,9 @@ struct PointerAtStart {
   char *rParams;
 };
 
-char *BGSProcessContext_SetProcedureControlsSpeedAtPathEnd(PointerAtStart *object) {
+void BGSProcessContext_SetProcedureControlsSpeedAtPathEnd(PointerAtStart *object) {
   char *target = object->rParams;
   target[0x33] = 1;
-  return target;
 }
 
 // @f4 0x1406f2110  shared/ai/BGSProcessContext.h:196

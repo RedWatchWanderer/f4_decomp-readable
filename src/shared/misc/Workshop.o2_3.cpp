@@ -1868,9 +1868,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object kReferenceEventSink is statically initialised with the Workshop::WorkshopReferenceEventSink vtable)
 // Registers the exit-time destructor of that Workshop::WorkshopReferenceEventSink object.
-int RegisterExitDestructor_Workshop_WorkshopReferenceEventSink()
+void RegisterExitDestructor_Workshop_WorkshopReferenceEventSink()
 {
-    return atexit_atonexit(atexit_Workshop_kReferenceEventSink);
+    atexit_atonexit(atexit_Workshop_kReferenceEventSink);
 }
 }   // namespace ns_init_Workshop_kReferenceEventSink
 
@@ -1910,13 +1910,13 @@ void atexit_Workshop_sWorkshopCannotRepairItemPrompt();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopCannotRepairItemPrompt; registers the game setting and its exit handler.
-int RegisterSWorkshopCannotRepairItemPrompt() {
+void RegisterSWorkshopCannotRepairItemPrompt() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopCannotRepairItemPrompt);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopCannotRepairItemPrompt);
+    atexit_atonexit(atexit_Workshop_sWorkshopCannotRepairItemPrompt);
 }
 }   // namespace ns_init_Workshop_sWorkshopCannotRepairItemPrompt
 
@@ -1936,13 +1936,13 @@ void atexit_Workshop_sWorkshopContainerContentsTransferred();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopContainerContentsTransferred; registers the game setting and its exit handler.
-int RegisterSWorkshopContainerContentsTransferred() {
+void RegisterSWorkshopContainerContentsTransferred() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopContainerContentsTransferred);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopContainerContentsTransferred);
+    atexit_atonexit(atexit_Workshop_sWorkshopContainerContentsTransferred);
 }
 }   // namespace ns_init_Workshop_sWorkshopContainerContentsTransferred
 
@@ -1962,13 +1962,13 @@ void atexit_Workshop_sWorkshopItemStored();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopItemStored; registers the game setting and its exit handler.
-int RegisterSWorkshopItemStored() {
+void RegisterSWorkshopItemStored() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopItemStored);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopItemStored);
+    atexit_atonexit(atexit_Workshop_sWorkshopItemStored);
 }
 }   // namespace ns_init_Workshop_sWorkshopItemStored
 
@@ -1988,13 +1988,13 @@ void atexit_Workshop_sWorkshopItemsUsed();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopItemsUsed; registers the game setting and its exit handler.
-int RegisterSWorkshopItemsUsed() {
+void RegisterSWorkshopItemsUsed() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopItemsUsed);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopItemsUsed);
+    atexit_atonexit(atexit_Workshop_sWorkshopItemsUsed);
 }
 }   // namespace ns_init_Workshop_sWorkshopItemsUsed
 
@@ -2014,13 +2014,13 @@ void atexit_sWorkshopMenuScrapText();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopMenuScrapText; registers the game setting and its exit handler.
-int RegisterSWorkshopMenuScrapText() {
+void RegisterSWorkshopMenuScrapText() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sWorkshopMenuScrapText);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sWorkshopMenuScrapText);
+    atexit_atonexit(atexit_sWorkshopMenuScrapText);
 }
 }   // namespace ns_init_sWorkshopMenuScrapText
 
@@ -2040,13 +2040,13 @@ void atexit_Workshop_sWorkshopRatingBeds();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRatingBeds; registers the game setting and its exit handler.
-int RegisterSWorkshopRatingBeds() {
+void RegisterSWorkshopRatingBeds() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopRatingBeds);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopRatingBeds);
+    atexit_atonexit(atexit_Workshop_sWorkshopRatingBeds);
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingBeds
 
@@ -2066,13 +2066,13 @@ void atexit_Workshop_sWorkshopRatingFood();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRatingFood; registers the game setting and its exit handler.
-int RegisterSWorkshopRatingFood() {
+void RegisterSWorkshopRatingFood() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopRatingFood);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopRatingFood);
+    atexit_atonexit(atexit_Workshop_sWorkshopRatingFood);
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingFood
 
@@ -2092,13 +2092,13 @@ void atexit_Workshop_sWorkshopRatingHappiness();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRatingHappiness; registers the game setting and its exit handler.
-int RegisterSWorkshopRatingHappiness() {
+void RegisterSWorkshopRatingHappiness() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopRatingHappiness);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopRatingHappiness);
+    atexit_atonexit(atexit_Workshop_sWorkshopRatingHappiness);
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingHappiness
 
@@ -2118,13 +2118,13 @@ void atexit_Workshop_sWorkshopRatingPopulation();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRatingPopulation; registers the game setting and its exit handler.
-int RegisterSWorkshopRatingPopulation() {
+void RegisterSWorkshopRatingPopulation() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopRatingPopulation);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopRatingPopulation);
+    atexit_atonexit(atexit_Workshop_sWorkshopRatingPopulation);
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingPopulation
 
@@ -2144,13 +2144,13 @@ void atexit_Workshop_sWorkshopRatingPower();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRatingPower; registers the game setting and its exit handler.
-int RegisterSWorkshopRatingPower() {
+void RegisterSWorkshopRatingPower() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopRatingPower);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopRatingPower);
+    atexit_atonexit(atexit_Workshop_sWorkshopRatingPower);
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingPower
 
@@ -2170,13 +2170,13 @@ void atexit_Workshop_sWorkshopRatingSafety();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRatingSafety; registers the game setting and its exit handler.
-int RegisterSWorkshopRatingSafety() {
+void RegisterSWorkshopRatingSafety() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopRatingSafety);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopRatingSafety);
+    atexit_atonexit(atexit_Workshop_sWorkshopRatingSafety);
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingSafety
 
@@ -2196,13 +2196,13 @@ void atexit_Workshop_sWorkshopRatingWater();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRatingWater; registers the game setting and its exit handler.
-int RegisterSWorkshopRatingWater() {
+void RegisterSWorkshopRatingWater() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopRatingWater);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopRatingWater);
+    atexit_atonexit(atexit_Workshop_sWorkshopRatingWater);
 }
 }   // namespace ns_init_Workshop_sWorkshopRatingWater
 
@@ -2222,13 +2222,13 @@ void atexit_Workshop_sWorkshopRedundantWiresRemoved();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRedundantWiresRemoved; registers the game setting and its exit handler.
-int RegisterSWorkshopRedundantWiresRemoved() {
+void RegisterSWorkshopRedundantWiresRemoved() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopRedundantWiresRemoved);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopRedundantWiresRemoved);
+    atexit_atonexit(atexit_Workshop_sWorkshopRedundantWiresRemoved);
 }
 }   // namespace ns_init_Workshop_sWorkshopRedundantWiresRemoved
 
@@ -2248,13 +2248,13 @@ void atexit_Workshop_sWorkshopRepairItemPrompt();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopRepairItemPrompt; registers the game setting and its exit handler.
-int RegisterSWorkshopRepairItemPrompt() {
+void RegisterSWorkshopRepairItemPrompt() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopRepairItemPrompt);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopRepairItemPrompt);
+    atexit_atonexit(atexit_Workshop_sWorkshopRepairItemPrompt);
 }
 }   // namespace ns_init_Workshop_sWorkshopRepairItemPrompt
 
@@ -2274,13 +2274,13 @@ void atexit_Workshop_sWorkshopScrapItemPrompt();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopScrapItemPrompt; registers the game setting and its exit handler.
-int RegisterSWorkshopScrapItemPrompt() {
+void RegisterSWorkshopScrapItemPrompt() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopScrapItemPrompt);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopScrapItemPrompt);
+    atexit_atonexit(atexit_Workshop_sWorkshopScrapItemPrompt);
 }
 }   // namespace ns_init_Workshop_sWorkshopScrapItemPrompt
 
@@ -2300,13 +2300,13 @@ void atexit_Workshop_sWorkshopScrapPrompt();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopScrapPrompt; registers the game setting and its exit handler.
-int RegisterSWorkshopScrapPrompt() {
+void RegisterSWorkshopScrapPrompt() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopScrapPrompt);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopScrapPrompt);
+    atexit_atonexit(atexit_Workshop_sWorkshopScrapPrompt);
 }
 }   // namespace ns_init_Workshop_sWorkshopScrapPrompt
 
@@ -2326,13 +2326,13 @@ void atexit_Workshop_sWorkshopStoreItemPrompt();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopStoreItemPrompt; registers the game setting and its exit handler.
-int RegisterSWorkshopStoreItemPrompt() {
+void RegisterSWorkshopStoreItemPrompt() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopStoreItemPrompt);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopStoreItemPrompt);
+    atexit_atonexit(atexit_Workshop_sWorkshopStoreItemPrompt);
 }
 }   // namespace ns_init_Workshop_sWorkshopStoreItemPrompt
 
@@ -2352,13 +2352,13 @@ void atexit_Workshop_sWorkshopWallItemsStored();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopWallItemsStored; registers the game setting and its exit handler.
-int RegisterSWorkshopWallItemsStored() {
+void RegisterSWorkshopWallItemsStored() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopWallItemsStored);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopWallItemsStored);
+    atexit_atonexit(atexit_Workshop_sWorkshopWallItemsStored);
 }
 }   // namespace ns_init_Workshop_sWorkshopWallItemsStored
 
@@ -2378,13 +2378,13 @@ void atexit_Workshop_sWorkshopWire();
 int atexit_atonexit(void (*callback)());
 
 // src: string sWorkshopWire; registers the game setting and its exit handler.
-int RegisterSWorkshopWire() {
+void RegisterSWorkshopWire() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(Workshop_sWorkshopWire);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_Workshop_sWorkshopWire);
+    atexit_atonexit(atexit_Workshop_sWorkshopWire);
 }
 }   // namespace ns_init_Workshop_sWorkshopWire
 

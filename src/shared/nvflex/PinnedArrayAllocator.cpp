@@ -129,17 +129,16 @@ struct PinnedArrayAllocator { void* pBuffer; unsigned int uiAllocSize; };   // t
 
 uint64_t flexFree_2(uint64_t);
 
-uint32_t NVFlex_PinnedArrayAllocator_Deallocate(PinnedArrayAllocator* self)
+void NVFlex_PinnedArrayAllocator_Deallocate(PinnedArrayAllocator* self)
 {
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->pBuffer);
     if (!(value1 == 0)) {
         flexFree_2(value1);
         self->pBuffer = 0;
         self->uiAllocSize = 0;
-        return 0;
+        return;
     }
     self->uiAllocSize = 0;
-    return 0;
 }
 }   // namespace ns_NVFlex_PinnedArrayAllocator_Deallocate
 
@@ -244,8 +243,8 @@ bool PinnedArrayAllocator_lambda_3ee16899_helper_func_cdecl(void** aHandle)
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PinnedArrayAllocator);
 }
 
 // @f4 0x1429bdce0  bsresource/bsresourcestreamer.h:162
@@ -253,8 +252,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Pinned
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PinnedArrayAllocator
 

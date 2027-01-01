@@ -681,12 +681,11 @@ void VatsEffectControl_ClearTargets(void)
 namespace ns_VatsEffectControl_FindAvailableParts {
 uint64_t BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(uint64_t, uint64_t);
 
-uint64_t VatsEffectControl_FindAvailableParts(uint64_t auiParts_out, uint64_t apObject)
+void VatsEffectControl_FindAvailableParts(uint64_t auiParts_out, uint64_t apObject)
 {
     uint64_t outputValue1;
     outputValue1 = auiParts_out;
-    const uint64_t callResult1 = BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(apObject, reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult1;
+    BSVisit_TraverseScenegraphGeometries_lambda_ae99e279(apObject, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_VatsEffectControl_FindAvailableParts
 
@@ -5624,8 +5623,8 @@ namespace ns_init_VatsEffectControl_ScreenEffects {
 extern uint8_t VatsEffectControl_ScreenEffects;
 void* OldScreenEffectControl_ctor(void*);
 
-void* init_VatsEffectControl_ScreenEffects(void) {
-    return OldScreenEffectControl_ctor(&VatsEffectControl_ScreenEffects);
+void init_VatsEffectControl_ScreenEffects(void) {
+    OldScreenEffectControl_ctor(&VatsEffectControl_ScreenEffects);
 }
 }   // namespace ns_init_VatsEffectControl_ScreenEffects
 
@@ -5661,8 +5660,8 @@ namespace ns_init_spAccumulator {
 extern uint8_t atexit_spAccumulator;
 void* atexit_atonexit(void*);
 
-void* init_spAccumulator(void) {
-    return atexit_atonexit(&atexit_spAccumulator);
+void init_spAccumulator(void) {
+    atexit_atonexit(&atexit_spAccumulator);
 }
 }   // namespace ns_init_spAccumulator
 
@@ -5671,8 +5670,8 @@ namespace ns_init_spCustomCamera {
 extern uint8_t atexit_spCustomCamera;
 void* atexit_atonexit(void*);
 
-void* init_spCustomCamera(void) {
-    return atexit_atonexit(&atexit_spCustomCamera);
+void init_spCustomCamera(void) {
+    atexit_atonexit(&atexit_spCustomCamera);
 }
 }   // namespace ns_init_spCustomCamera
 

@@ -66551,7 +66551,7 @@
 },
 {
 "address":"0x141b66da0",
-"symbol":"?UnregisterQueue@IDDQueueCollection@ns_IDDQueueCollection_UnregisterQueue@@QEAAPEAXPEAX@Z",
+"symbol":"?UnregisterQueue@IDDQueueCollection@ns_IDDQueueCollection_UnregisterQueue@@QEAAXPEAX@Z",
 "size":28
 },
 {

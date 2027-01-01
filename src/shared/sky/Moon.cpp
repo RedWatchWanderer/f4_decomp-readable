@@ -988,11 +988,10 @@ BitFieldMerge* BitFieldMerge::Merge(unsigned short aVal, unsigned short aMask, u
 }
 
 // @f4 0x140648c50  gamebryo/corelibs/nimain/NiBillboardNode.h:37
-uint64_t NiBillboardNode_SetField(uint64_t self, uint64_t uVal, uint64_t uMask, uint64_t uPos)
+void NiBillboardNode_SetField(uint64_t self, uint64_t uVal, uint64_t uMask, uint64_t uPos)
 {
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x140);
     *reinterpret_cast<uint16_t*>(self + 0x140) = ((static_cast<uint16_t>(uVal) << static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(uPos)))) | ((~static_cast<uint16_t>(uMask)) & value1));
-    return self;
 }
 
 // @f4 0x140648c80  gamebryo/corelibs/nimain/NiBillboardNode.inl:25

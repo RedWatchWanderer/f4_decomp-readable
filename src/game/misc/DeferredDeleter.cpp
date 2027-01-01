@@ -5436,7 +5436,7 @@ extern unsigned char BSTSingletonSDMBase_pinstanceS_Actor3DQueuePolicy[];
 
 __int64 BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_256_dtor(__int64);
 unsigned char QueueWithOverflow_NiPointer_NiAVObject_64_Pop(__int64, __int64);
-int IDDQueueCollection_UnregisterQueue(__int64, __int64);
+void IDDQueueCollection_UnregisterQueue(__int64, __int64);
 
 __int64 CleanupQueue_dtor_Actor3DQueuePolicy(__int64 self)
 {
@@ -5584,7 +5584,7 @@ extern unsigned char BSTSingletonSDMBase_pinstanceS_CloneReserverQueuePolicy[];
 
 __int64 BSTObjectArena_dtor_BSCloneReserver(__int64);
 unsigned char QueueWithOverflow_NiPointer_BSCloneReserver_64_Pop(__int64, __int64);
-int IDDQueueCollection_UnregisterQueue(__int64, __int64);
+void IDDQueueCollection_UnregisterQueue(__int64, __int64);
 
 __int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 self)
 {
@@ -5650,7 +5650,7 @@ extern unsigned char BSTSingletonSDMBase_pinstanceS_QueuedFileQueuePolicy[];
 
 __int64 BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAlloc_256_dtor(__int64) throw();
 unsigned char QueueWithOverflow_NiPointer_QueuedFile_64_Pop(__int64, __int64);
-int IDDQueueCollection_UnregisterQueue(__int64, __int64);
+void IDDQueueCollection_UnregisterQueue(__int64, __int64);
 
 __int64 CleanupQueue_dtor_QueuedFileQueuePolicy(__int64 self)
 {

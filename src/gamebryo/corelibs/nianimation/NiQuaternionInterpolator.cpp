@@ -797,7 +797,7 @@ extern unsigned char NiKeyBasedInterpolator_ms_RTTI[];  // NiQuaternionInterpola
 
 void *NiRTTI_ctor(void *thisPtr, const char *name, void *parentRTTI);
 
-void *init_NiQuaternionInterpolator_ms_RTTI(void)
+void init_NiQuaternionInterpolator_ms_RTTI(void)
 {
-    return NiRTTI_ctor(NiQuaternionInterpolator_ms_RTTI, "NiQuaternionInterpolator", NiKeyBasedInterpolator_ms_RTTI);
+    NiRTTI_ctor(NiQuaternionInterpolator_ms_RTTI, "NiQuaternionInterpolator", NiKeyBasedInterpolator_ms_RTTI);
 }

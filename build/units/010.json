@@ -31343,7 +31343,7 @@
 },
 {
 "address":"0x142ae4260",
-"symbol":"?init_hkRangeRealAttributeClass@ns_init_hkRangeRealAttributeClass@@YAPEAXXZ",
+"symbol":"?init_hkRangeRealAttributeClass@ns_init_hkRangeRealAttributeClass@@YAXXZ",
 "size":93
 },
 {
@@ -42571,7 +42571,7 @@
 },
 {
 "address":"0x1417699f0",
-"symbol":"?exec@hkPrimaryCommandDispatcher@ns_hkPrimaryCommandDispatcher_exec@@QEBAPEAXPEBUhkCommand@2@@Z",
+"symbol":"?exec@hkPrimaryCommandDispatcher@ns_hkPrimaryCommandDispatcher_exec@@QEBAXPEBUhkCommand@2@@Z",
 "size":15
 },
 {

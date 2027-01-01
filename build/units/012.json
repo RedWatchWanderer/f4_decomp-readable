@@ -75680,7 +75680,7 @@
 "functions":[
 {
 "address":"0x141884710",
-"symbol":"?loosenConstraints@hknpEaseConstraintsAction@ns_hknpEaseConstraintsAction_loosenConstraints@@QEAAPEAXPEAX@Z",
+"symbol":"?loosenConstraints@hknpEaseConstraintsAction@ns_hknpEaseConstraintsAction_loosenConstraints@@QEAAXPEAX@Z",
 "size":29
 },
 {

@@ -276,9 +276,9 @@ struct hkAabb16 {
     uint16_t maxZ;
 };
 
-int NVFlex_printInt(const hkAabb16& a)
+void NVFlex_printInt(const hkAabb16& a)
 {
-    return printf("[(%i, %i, %i), (%i, %i, %i)]",
+    printf("[(%i, %i, %i), (%i, %i, %i)]",
                   a.minX, a.minY, a.minZ,
                   a.maxX, a.maxY, a.maxZ);
 }
@@ -2843,10 +2843,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_utility {
 extern float fHk2BSScaleSC_utility;
 extern float fBS2HkScaleSC_utility;
 
-float init_bhkConvert_fBS2HkScaleSC_utility()
+void init_bhkConvert_fBS2HkScaleSC_utility()
 {
     fBS2HkScaleSC_utility = 1.0f / fHk2BSScaleSC_utility;
-    return 1.0f / fHk2BSScaleSC_utility;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_utility
 

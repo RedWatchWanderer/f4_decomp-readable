@@ -5762,7 +5762,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5771,15 +5771,15 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky() 
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sky);
 }
 
 // @f4 0x1429da5a0  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Sky(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Sky(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429da5b0  bscore/bstsingleton.h:138
@@ -5801,8 +5801,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sky
 
@@ -5811,8 +5811,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sky
 
@@ -5821,8 +5821,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sky
 
@@ -5831,8 +5831,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sky
 
@@ -5841,8 +5841,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Sky
 
@@ -5887,8 +5887,8 @@ void InitGameSetting_fDaytimeColorExtension()
 extern uint8_t atexit_BSAttachTechniques_AttachTechniqueM_Sky;
 void* atexit_atonexit(void*);
 
-void* init_BSAttachTechniques_AttachTechniqueM_Sky(void) {
-    return atexit_atonexit(&atexit_BSAttachTechniques_AttachTechniqueM_Sky);
+void init_BSAttachTechniques_AttachTechniqueM_Sky(void) {
+    atexit_atonexit(&atexit_BSAttachTechniques_AttachTechniqueM_Sky);
 }
 
 // @f4 0x1429da6d0  bscore/bscoremath.h:47
@@ -5965,10 +5965,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_Sky {
 extern float fHk2BSScaleSC_Sky;
 extern float fBS2HkScaleSC_Sky;
 
-float init_bhkConvert_fBS2HkScaleSC_Sky()
+void init_bhkConvert_fBS2HkScaleSC_Sky()
 {
     fBS2HkScaleSC_Sky = 1.0f / fHk2BSScaleSC_Sky;
-    return 1.0f / fHk2BSScaleSC_Sky;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Sky
 
@@ -5976,10 +5975,9 @@ float init_bhkConvert_fBS2HkScaleSC_Sky()
 extern float fUnderwaterFullDepth_uValue_str;
 extern float fFullDepthReciprocal;
 
-float init_fFullDepthReciprocal()
+void init_fFullDepthReciprocal()
 {
     fFullDepthReciprocal = 1.0f / fUnderwaterFullDepth_uValue_str;
-    return 1.0f / fUnderwaterFullDepth_uValue_str;
 }
 
 // @f4 0x1429dad20  bspathfinding/MovementDefines.h:247

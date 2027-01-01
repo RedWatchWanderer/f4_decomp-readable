@@ -2523,7 +2523,7 @@ extern unsigned char BSTSingletonSDMBase_pinstanceS_BSSubBehaviorGraphSingletonD
 
 __int64 BSTObjectArena_dtor_BSSubBehaviorGraphSingletonData(__int64) throw();
 unsigned char QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Pop(__int64, __int64);
-int IDDQueueCollection_UnregisterQueue(__int64, __int64);
+void IDDQueueCollection_UnregisterQueue(__int64, __int64);
 
 __int64 CleanupQueue_dtor_BSSubBehaviorGraphSingletonDataQueuePolicy(__int64 self)
 {

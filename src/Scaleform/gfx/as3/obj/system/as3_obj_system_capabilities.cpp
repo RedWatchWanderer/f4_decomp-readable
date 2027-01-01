@@ -3772,7 +3772,7 @@ struct System
 {
     uint8_t pad0[0x28];
     Traits* pTraits; // +0x28
-    void* exit();
+    void exit();
 };
 
 struct Traits
@@ -3800,11 +3800,9 @@ struct Object5
 };
 
 
-void*System::exit()
+void System::exit()
 {
-    void* value = pTraits->pVM->m2d0;
     pTraits->pVM->m2d0->m10->m2f80 |= 0x200000;
-    return value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_exit
 
@@ -3821,7 +3819,7 @@ struct System
 {
     uint8_t pad0[0x28];
     Traits* pTraits; // +0x28
-    void* gc();
+    void gc();
 };
 
 struct Traits
@@ -3843,11 +3841,9 @@ struct ASRefCountCollector
 };
 
 
-void*System::gc()
+void System::gc()
 {
-    void* value = pTraits->pVM->m18;
     pTraits->pVM->m18->CollectionScheduledFlags = 0x28;
-    return value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_gc
 

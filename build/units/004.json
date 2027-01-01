@@ -165182,7 +165182,7 @@
 },
 {
 "address":"0x14100a6d0",
-"symbol":"?LoadGame@CombatCoverSearchData@ns_CombatCoverSearchData_LoadGame@@QEAAPEAUCombatObject@2@PEAVBGSLoadGameBuffer@2@@Z",
+"symbol":"?LoadGame@CombatCoverSearchData@ns_CombatCoverSearchData_LoadGame@@QEAAXPEAVBGSLoadGameBuffer@2@@Z",
 "size":545
 },
 {
@@ -167598,7 +167598,7 @@
 "?CombatCoverSearchData_GetCoverHeight@CombatCoverSearchData@ns_CombatCoverSearchData_CheckUseCoverType@@QEAAEXZ":"0x141009ac0",
 "?CombatCoverSearchData_GetCoverHeight@Obj@ns_CombatCoverSearchData_CheckUseCoverType@@QEAAEXZ":"0x141009ac0",
 "?CombatCoverSearchData_GetCoverType@ns_CombatCoverSearchData_GetActorStance@@YA?AW4COVER_TYPE@1@PEBVCombatCoverSearchData@1@EM@Z":"0x141009b70",
-"?CombatCoverSearchData_LoadGame@ns_CombatCoverSearch_LoadGame@@YAPEAXPEAX0@Z":"0x14100a6d0",
+"?CombatCoverSearchData_LoadGame@ns_CombatCoverSearch_LoadGame@@YAXPEAX0@Z":"0x14100a6d0",
 "?CombatCoverSearchDebugData_GetClassType_local_static_guard@ns_AutoRegisterCombatObject_CombatCoverSearchDebugData_ctor@@3IA":"0x145ad74f4",
 "?CombatCoverSearchDebugData_GetClassType_local_static_guard@ns_CombatCoverSearchDebugData_GetClassType@@3IA":"0x145ad74f4",
 "?CombatCoverSearchDebugData_GetClassType_local_static_guard@ns_CombatCoverSearchDebugData_GetObjectType@@3IA":"0x145ad74f4",

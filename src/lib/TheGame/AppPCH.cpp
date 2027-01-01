@@ -433,9 +433,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object std_Error_objects_int_Generic_object is statically initialised with the std::_Generic_error_category vtable)
 // Registers the exit-time destructor of that std::_Generic_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Generic_error_category()
+void RegisterExitDestructor_std_Generic_error_category()
 {
-    return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_AppPCH);
+    atexit_atonexit(atexit_std_Error_objects_int_Generic_object_AppPCH);
 }
 }   // namespace ns_init_std_Error_objects_int_Generic_object_AppPCH
 
@@ -446,9 +446,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object std_Error_objects_int_Iostream_object is statically initialised with the std::_Iostream_error_category vtable)
 // Registers the exit-time destructor of that std::_Iostream_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Iostream_error_category()
+void RegisterExitDestructor_std_Iostream_error_category()
 {
-    return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_AppPCH);
+    atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_AppPCH);
 }
 }   // namespace ns_init_std_Error_objects_int_Iostream_object_AppPCH
 
@@ -459,9 +459,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object std_Error_objects_int_System_object is statically initialised with the std::_System_error_category vtable)
 // Registers the exit-time destructor of that std::_System_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_System_error_category()
+void RegisterExitDestructor_std_System_error_category()
 {
-    return atexit_atonexit(atexit_std_Error_objects_int_System_object_AppPCH);
+    atexit_atonexit(atexit_std_Error_objects_int_System_object_AppPCH);
 }
 }   // namespace ns_init_std_Error_objects_int_System_object_AppPCH
 

@@ -21,14 +21,14 @@ void DestroyINISetting_fObstacleManagerMinHeight_Pathfinding();  // src: symbol 
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fObstacleManagerMinHeightS()
+void init_fObstacleManagerMinHeightS()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fObstacleManagerMinHeightS);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fObstacleManagerMinHeight_Pathfinding);
+	atexit_atonexit(DestroyINISetting_fObstacleManagerMinHeight_Pathfinding);
 }
 }   // namespace ns_init_fObstacleManagerMinHeightS
 

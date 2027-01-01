@@ -3574,12 +3574,12 @@ uint64_t ClearArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator(uint64_t, uin
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern uint32_t Workshop_hLastWorkshop;
 
-uint64_t Workshop_ExtraData_Revert(uint64_t self)
+void Workshop_ExtraData_Revert(uint64_t self)
 {
     const uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
     Workshop_hLastWorkshop = value1;
     ClearArray_PowerUtils_PowerGrid_BSTArrayHeapAllocator((self + 0x20), 1);
-    return ClearArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator(self + 0x38, 1);
+    ClearArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator(self + 0x38, 1);
 }
 }   // namespace ns_Workshop_ExtraData_Revert
 
@@ -3835,7 +3835,7 @@ ContextData* ContextData::Workshop_ContextData_ctor(Actor* arActor)
 // @f4 0x1401f8940  shared/misc/Workshop.cpp:7034
 uint64_t ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator(uint64_t, uint8_t);
 
-uint64_t Workshop_WorkshopMenuNode_Clear(layout::Workshop_WorkshopMenuNode* self)
+void Workshop_WorkshopMenuNode_Clear(layout::Workshop_WorkshopMenuNode* self)
 {
     self->pFilterKeyword = nullptr;
     self->pParent = nullptr;
@@ -3845,9 +3845,9 @@ uint64_t Workshop_WorkshopMenuNode_Clear(layout::Workshop_WorkshopMenuNode* self
     self->bSelected = false;
     const uint32_t value6 = self->ChildA.iSize;
     if (value6 <= 0) {
-        return static_cast<uint64_t>(0);
+        return;
     }
-    return ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator((reinterpret_cast<uint64_t>(&self->ChildA)), 1);
+    ClearArray_Workshop_WorkshopMenuNode_BSTArrayHeapAllocator((reinterpret_cast<uint64_t>(&self->ChildA)), 1);
 }
 
 // @f4 0x1401f8970  shared/misc/Workshop.cpp:7055
@@ -14723,7 +14723,7 @@ public:
     virtual uint64_t DoRead(uint64_t, uint32_t) = 0;
 };
 
-uint64_t ReadReference(layout::BSFile* arFile, uint64_t arFormID, uint64_t arBaseObjectID, uint64_t arParentCellID, uint64_t arWorldSpaceID, uint64_t arTransform)
+void ReadReference(layout::BSFile* arFile, uint64_t arFormID, uint64_t arBaseObjectID, uint64_t arParentCellID, uint64_t arWorldSpaceID, uint64_t arTransform)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_21*>(arFile)->DoRead(arFormID, 4);
     arFile->m_uiAbsoluteCurrentPos = (arFile->m_uiAbsoluteCurrentPos + callResult1);
@@ -14739,7 +14739,6 @@ uint64_t ReadReference(layout::BSFile* arFile, uint64_t arFormID, uint64_t arBas
     arFile->uiResult = callResult4;
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_99*>(arFile)->DoRead(arTransform, 0x40);
     arFile->m_uiAbsoluteCurrentPos = (arFile->m_uiAbsoluteCurrentPos + callResult5);
-    return callResult5;
 }
 
 // @f4 0x14021ba50  shared/misc/Workshop.cpp:17602

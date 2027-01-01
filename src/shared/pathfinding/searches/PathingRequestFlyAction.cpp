@@ -179,7 +179,7 @@ void* PathingRequestFlyAction_operator_assign(void* apOut, Virtual3* arRequest)
 // @f4 0x1407931d0  shared/pathfinding/searches/PathingRequestFlyAction.cpp:60
 uint64_t PathingRequestFly_CopyTo(uint64_t, uint64_t, uint64_t, uint64_t);
 
-uint64_t PathingRequestFlyAction_CopyTo(uint64_t self, uint64_t apDest, uint64_t arg3, uint64_t arg4)
+void PathingRequestFlyAction_CopyTo(uint64_t self, uint64_t apDest, uint64_t arg3, uint64_t arg4)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x160);
     *reinterpret_cast<uint32_t*>(apDest + 0x160) = value1;
@@ -201,7 +201,7 @@ uint64_t PathingRequestFlyAction_CopyTo(uint64_t self, uint64_t apDest, uint64_t
     *reinterpret_cast<uint8_t*>(apDest + 0x190) = static_cast<uint8_t>(static_cast<uint32_t>(value17));
     const uint32_t value19 = *reinterpret_cast<const uint32_t*>(self + 0x194);
     *reinterpret_cast<uint32_t*>(apDest + 0x194) = value19;
-    return PathingRequestFly_CopyTo(self, apDest, arg3, arg4);
+    PathingRequestFly_CopyTo(self, apDest, arg3, arg4);
 }
 
 // @f4 0x140793260  shared/pathfinding/searches/PathingRequestFlyAction.cpp:75

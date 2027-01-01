@@ -1405,7 +1405,7 @@ struct ActivePassIndexList {
 
 struct IndexHashTable;
 class IndexedHashEntries;
-bool InsertHashIndexWithGrowth(IndexHashTable* pTable, unsigned int auiIndex, IndexedHashEntries const* pEntries);
+void InsertHashIndexWithGrowth(IndexHashTable* pTable, unsigned int auiIndex, IndexedHashEntries const* pEntries);
 
 class BSBatchRenderer {
 public:
@@ -4031,7 +4031,7 @@ bool BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(BSTSmallI
 void BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry(BSTSmallIndexScatterTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
+void InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
     if (table->pTableA == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
@@ -4040,12 +4040,12 @@ bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiInd
     } else {
         const bool inserted = BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, auiIndex, arContainer);
         if (inserted) {
-            return inserted;
+            return;
         }
         BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry(table, arContainer);
     }
 
-    return BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, auiIndex, arContainer);
+    BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, auiIndex, arContainer);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Insert_CommandBufferPassesDataEntry
 
@@ -4068,7 +4068,7 @@ bool BSTSmallIndexScatterTable_BaseInsert_PassGroup(BSTSmallIndexScatterTable* t
 void BSTSmallIndexScatterTable_Resize_PassGroup(BSTSmallIndexScatterTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
+void InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
     if (table->pTableA == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
@@ -4077,12 +4077,12 @@ bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiInd
     } else {
         const bool inserted = BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, auiIndex, arContainer);
         if (inserted) {
-            return inserted;
+            return;
         }
         BSTSmallIndexScatterTable_Resize_PassGroup(table, arContainer);
     }
 
-    return BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, auiIndex, arContainer);
+    BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, auiIndex, arContainer);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Insert_PassGroup
 

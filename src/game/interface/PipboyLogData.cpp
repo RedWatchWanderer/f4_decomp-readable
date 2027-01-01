@@ -1129,9 +1129,9 @@ struct SubgraphIdentifier; // src: PDB 1.10.155
 extern SubgraphIdentifier *SubgraphIdentifier_ctor_uint64(void *a1, int a2); // src: PDB 1.10.155
 extern unsigned char EmptyIdentifierSC_PipboyLogData[];
 
-SubgraphIdentifier *init_SubgraphDataUtils_EmptyIdentifierSC_PipboyLogData(void) // src: PDB 1.10.155
+void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyLogData(void) // src: PDB 1.10.155
 {
-    return SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_PipboyLogData, 0);
+    SubgraphIdentifier_ctor_uint64(&EmptyIdentifierSC_PipboyLogData, 0);
 }
 
 // @f4 0x142a8fc90  bshavok/bhkconvert.h:58

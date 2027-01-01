@@ -589,7 +589,7 @@ public:
     virtual bool DoRead(uint64_t) = 0;
 };
 
-uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arStream)
+void MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arStream)
 {
     bool bunused;
     uint32_t outputValue2;
@@ -609,11 +609,11 @@ uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t self, uint64_t arS
     }
     const uint64_t callResult1161 = reinterpret_cast<DispatchInterface_74*>(arStream)->GetDynamicDataVersionNumber();
     if (static_cast<uint32_t>(callResult1161) >= 2) {
-        return callResult1161;
+        return;
     } else {
         const uint64_t value1271 = *reinterpret_cast<const uint64_t*>(arStream);
-        const uint64_t callResult1381 = reinterpret_cast<DispatchInterface_8a*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&bunused));
-        return callResult1381;
+        reinterpret_cast<DispatchInterface_8a*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&bunused));
+        return;
     }
 }
 

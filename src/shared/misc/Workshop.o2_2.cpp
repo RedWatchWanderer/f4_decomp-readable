@@ -14231,7 +14231,7 @@ struct hknpWorkshopCastCollector
 
 extern __m128 g_vectorfConstants_34_m128_f32_0;
 
-int Workshop_hknpWorkshopCastCollector_reset(hknpWorkshopCastCollector* apArg1)
+void Workshop_hknpWorkshopCastCollector_reset(hknpWorkshopCastCollector* apArg1)
 {
     apArg1->pSettledRef = 0;
     (&apArg1->m_earlyOutThreshold)[0] = g_vectorfConstants_34_m128_f32_0;
@@ -14250,7 +14250,6 @@ int Workshop_hknpWorkshopCastCollector_reset(hknpWorkshopCastCollector* apArg1)
     (&apArg1->m_hit_m_hitBodyInfo_m_shapeCollisionFilterInfo)[0] = 0;
     apArg1->m_hit_m_hitBodyInfo_m_shapeUserData = 0;
     apArg1->m_hasHit = 0;
-    return 0xffff;
 }
 }   // namespace ns_Workshop_hknpWorkshopCastCollector_reset
 
@@ -14425,8 +14424,8 @@ namespace ns_init_Workshop_BuildableItemsMap {
 extern uint8_t atexit_Workshop_BuildableItemsMap;
 void* atexit_atonexit(void*);
 
-void* init_Workshop_BuildableItemsMap(void) {
-    return atexit_atonexit(&atexit_Workshop_BuildableItemsMap);
+void init_Workshop_BuildableItemsMap(void) {
+    atexit_atonexit(&atexit_Workshop_BuildableItemsMap);
 }
 }   // namespace ns_init_Workshop_BuildableItemsMap
 
@@ -14591,8 +14590,8 @@ namespace ns_init_Workshop_EditItemAABB {
 extern uint8_t Workshop_EditItemAABB;
 void* hkAabb_ctor(void*);
 
-void* init_Workshop_EditItemAABB(void) {
-    return hkAabb_ctor(&Workshop_EditItemAABB);
+void init_Workshop_EditItemAABB(void) {
+    hkAabb_ctor(&Workshop_EditItemAABB);
 }
 }   // namespace ns_init_Workshop_EditItemAABB
 
@@ -14887,8 +14886,8 @@ void init_Workshop_RecalculateResourcesA()
 extern uint8_t Workshop_RecalculateResourcesALock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_Workshop_RecalculateResourcesALock(void) {
-    return BSReadWriteLock_ctor(&Workshop_RecalculateResourcesALock);
+void init_Workshop_RecalculateResourcesALock(void) {
+    BSReadWriteLock_ctor(&Workshop_RecalculateResourcesALock);
 }
 
 // @f4 0x1429b9ac0  shared/misc/Workshop.cpp:5769
@@ -14934,8 +14933,8 @@ namespace ns_init_Workshop_ScrappableItemsMap {
 extern uint8_t atexit_Workshop_ScrappableItemsMap;
 void* atexit_atonexit(void*);
 
-void* init_Workshop_ScrappableItemsMap(void) {
-    return atexit_atonexit(&atexit_Workshop_ScrappableItemsMap);
+void init_Workshop_ScrappableItemsMap(void) {
+    atexit_atonexit(&atexit_Workshop_ScrappableItemsMap);
 }
 }   // namespace ns_init_Workshop_ScrappableItemsMap
 
@@ -15562,10 +15561,10 @@ __int64 atexit_atonexit(__int64 func); // src: PDB 1.10.155 (atexit)
 void atexit_Workshop_WorkshopPlacementWaterOnlyAV(void); // src: PDB 1.10.155 (dynamic atexit destructor for 'WorkshopPlacementWaterOnlyAV')
 
 // dynamic initializer for 'WorkshopPlacementWaterOnlyAV'  // src: PDB 1.10.155
-__int64 init_Workshop_WorkshopPlacementWaterOnlyAV()
+void init_Workshop_WorkshopPlacementWaterOnlyAV()
 {
     BGSDefaultObject_ctor(&Workshop_WorkshopPlacementWaterOnlyAV, "WorkshopPlacementWaterOnlyAV", 0x62, "Actor Value to indicate a workshop item can only be placed in water.");
-    return atexit_atonexit((__int64)atexit_Workshop_WorkshopPlacementWaterOnlyAV);
+    atexit_atonexit((__int64)atexit_Workshop_WorkshopPlacementWaterOnlyAV);
 }
 }   // namespace ns_init_Workshop_WorkshopPlacementWaterOnlyAV
 
@@ -15625,10 +15624,10 @@ void BGSDefaultObject_ctor(WorkshopRatingKey* setting, const char* name, uint8_t
                   const WorkshopRatingDefault* initialValue);
 int atexit_atonexit(CleanupCallback callback);
 
-int init_Workshop_WorkshopRatingHappiness()
+void init_Workshop_WorkshopRatingHappiness()
 {
     BGSDefaultObject_ctor(&Workshop_WorkshopRatingHappiness, "WorkshopRatingHappinessKey", 4, &str_Keyword_to_link_workshop_happiness_ratin);
-    return atexit_atonexit(atexit_Workshop_WorkshopRatingHappiness);
+    atexit_atonexit(atexit_Workshop_WorkshopRatingHappiness);
 }
 }   // namespace ns_init_Workshop_WorkshopRatingHappiness
 
@@ -15752,11 +15751,11 @@ extern void atexit_Workshop_WorkshopResourceVendorBarAVObject();
 void BGSDefaultObject_ctor(ActorValue*, const char*, uint8_t, const char*);
 int atexit_atonexit(void (*)());
 
-int init_Workshop_WorkshopResourceVendorBarAVObject()
+void init_Workshop_WorkshopResourceVendorBarAVObject()
 {
     BGSDefaultObject_ctor(&Workshop_WorkshopResourceVendorBarAVObject, "WorkshopResourceVendorBarAVObject", 0x62,
                   "Actor Value used for a bar vendor in Workshop.");
-    return atexit_atonexit(atexit_Workshop_WorkshopResourceVendorBarAVObject);
+    atexit_atonexit(atexit_Workshop_WorkshopResourceVendorBarAVObject);
 }
 }   // namespace ns_init_Workshop_WorkshopResourceVendorBarAVObject
 
@@ -15815,11 +15814,11 @@ void BGSDefaultObject_ctor(ActorValue* value, const char* name, uint8_t formType
 int atexit_atonexit(void (*cleanup)());
 void atexit_Workshop_WorkshopResourceVendorWeaponsAVObject();
 
-int init_Workshop_WorkshopResourceVendorWeaponsAVObject()
+void init_Workshop_WorkshopResourceVendorWeaponsAVObject()
 {
     BGSDefaultObject_ctor(&Workshop_WorkshopResourceVendorWeaponsAVObject, "WorkshopResourceVendorWeaponsAVObject", 0x62,
                   "Actor Value used for a weapons vendor in Workshop.");
-    return atexit_atonexit(atexit_Workshop_WorkshopResourceVendorWeaponsAVObject);
+    atexit_atonexit(atexit_Workshop_WorkshopResourceVendorWeaponsAVObject);
 }
 }   // namespace ns_init_Workshop_WorkshopResourceVendorWeaponsAVObject
 

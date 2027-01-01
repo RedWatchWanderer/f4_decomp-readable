@@ -345,10 +345,10 @@ extern char autoRegisterPathBuilderClosePointPath[];
 extern char atexit_autoRegisterPathBuilderClosePointPath[];
 }
 
-int init_autoRegisterPathBuilderClosePointPath() {
+void init_autoRegisterPathBuilderClosePointPath() {
     int typeId = PathingRequestClosePoint_GetClassType();
     AutoRegisterPathBuilderFactory_ctor_PathingRequestClosePoint(autoRegisterPathBuilderClosePointPath, typeId);
-    return atexit_atonexit(atexit_autoRegisterPathBuilderClosePointPath);
+    atexit_atonexit(atexit_autoRegisterPathBuilderClosePointPath);
 }
 }   // namespace ns_init_autoRegisterPathBuilderClosePointPath
 

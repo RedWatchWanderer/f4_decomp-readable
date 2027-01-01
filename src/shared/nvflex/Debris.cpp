@@ -3284,8 +3284,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debri
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Debris
 
@@ -3294,8 +3294,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Debris
 
@@ -3306,9 +3306,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object std_Error_objects_int_Iostream_object is statically initialised with the std::_Iostream_error_category vtable)
 // Registers the exit-time destructor of that std::_Iostream_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Iostream_error_category()
+void RegisterExitDestructor_std_Iostream_error_category()
 {
-    return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_Debris);
+    atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_Debris);
 }
 }   // namespace ns_init_std_Error_objects_int_Iostream_object_Debris
 
@@ -3439,10 +3439,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_Debris {
 extern float fHk2BSScaleSC_Debris;
 extern float fBS2HkScaleSC_Debris;
 
-float init_bhkConvert_fBS2HkScaleSC_Debris()
+void init_bhkConvert_fBS2HkScaleSC_Debris()
 {
     fBS2HkScaleSC_Debris = 1.0f / fHk2BSScaleSC_Debris;
-    return 1.0f / fHk2BSScaleSC_Debris;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Debris
 

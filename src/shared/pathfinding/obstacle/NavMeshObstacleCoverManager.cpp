@@ -1568,8 +1568,8 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_NiPointer
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NavMeshObstacleCoverManager);
 }
 
 // @f4 0x1429bf410  bsresource/bsresourcestreamer.h:162
@@ -1577,8 +1577,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMes
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NavMeshObstacleCoverManager
 
@@ -1596,10 +1596,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleCoverManager {
 extern float fHk2BSScaleSC_NavMeshObstacleCoverManager;
 extern float fBS2HkScaleSC_NavMeshObstacleCoverManager;
 
-float init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleCoverManager()
+void init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleCoverManager()
 {
     fBS2HkScaleSC_NavMeshObstacleCoverManager = 1.0f / fHk2BSScaleSC_NavMeshObstacleCoverManager;
-    return 1.0f / fHk2BSScaleSC_NavMeshObstacleCoverManager;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleCoverManager
 
