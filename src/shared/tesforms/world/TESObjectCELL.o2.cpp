@@ -221,7 +221,7 @@ static bool IsEmpty(const BSTScatterTableEntry* current, const BSTScatterTableEn
     return current < end && current->pNext == 0;
 }
 
-int BSTScatterTableBase_ForEachImpl_BSMultiBoundNode(BSTScatterTableBase* self, void* aFunctor) {
+void BSTScatterTableBase_ForEachImpl_BSMultiBoundNode(BSTScatterTableBase* self, void* aFunctor) {
     BSTScatterTableEntry* limit = 0;
     BSTScatterTableEntry* it = 0;
     BSTScatterTableEntry* end = 0;
@@ -240,7 +240,6 @@ int BSTScatterTableBase_ForEachImpl_BSMultiBoundNode(BSTScatterTableBase* self, 
             ++it;
         } while (it < end && it->pNext == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_BSMultiBoundNode
 

@@ -5591,7 +5591,7 @@ __int64 atexit_atonexit(__int64);          // register an atexit callback
 void atexit_TESObjectLAND_sDefaultLandDiffuseTexture();                    // atexit destructor for the setting
 
 
-__int64 init_TESObjectLAND_sDefaultLandDiffuseTexture()
+void init_TESObjectLAND_sDefaultLandDiffuseTexture()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 99;
@@ -5603,7 +5603,7 @@ __int64 init_TESObjectLAND_sDefaultLandDiffuseTexture()
 
     etMemContextS = savedGuard;
 
-    return atexit_atonexit((__int64)atexit_TESObjectLAND_sDefaultLandDiffuseTexture);
+    atexit_atonexit((__int64)atexit_TESObjectLAND_sDefaultLandDiffuseTexture);
 }
 }   // namespace ns_init_TESObjectLAND_sDefaultLandDiffuseTexture
 
@@ -5677,10 +5677,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLand {
 extern float fHk2BSScaleSC_TESLand;
 extern float fBS2HkScaleSC_TESLand;
 
-float init_bhkConvert_fBS2HkScaleSC_TESLand()
+void init_bhkConvert_fBS2HkScaleSC_TESLand()
 {
     fBS2HkScaleSC_TESLand = 1.0f / fHk2BSScaleSC_TESLand;
-    return 1.0f / fHk2BSScaleSC_TESLand;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLand
 

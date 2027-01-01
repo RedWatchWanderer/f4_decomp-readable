@@ -2279,8 +2279,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWa
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWaterAudio
 
@@ -2289,8 +2289,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWaterAudio
 
@@ -2299,8 +2299,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWat
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio
 
@@ -2308,8 +2308,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSWaterAudio
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWaterAudio);
 }
 
 // @f4 0x142a67f10  shared/water/BGSWaterAudio.cpp:70
@@ -2348,8 +2348,8 @@ void init_LastPosition()
 extern uint8_t atexit_PlacedWaterEmittersA;
 void* atexit_atonexit(void*);
 
-void* init_PlacedWaterEmittersA(void) {
-    return atexit_atonexit(&atexit_PlacedWaterEmittersA);
+void init_PlacedWaterEmittersA(void) {
+    atexit_atonexit(&atexit_PlacedWaterEmittersA);
 }
 
 // @f4 0x142a67f80  shared/water/BGSWaterAudio.cpp:73
@@ -2361,10 +2361,10 @@ void atexit_SoundNodeNameC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "SoundNode" string and schedules its release.  src: STRING "SoundNode"
-int init_SoundNodeNameC()
+void init_SoundNodeNameC()
 {
     BSFixedString_ctor_char(&SoundNodeNameC, "SoundNode");
-    return atexit_atonexit(atexit_SoundNodeNameC);
+    atexit_atonexit(atexit_SoundNodeNameC);
 }
 }   // namespace ns_init_SoundNodeNameC
 
@@ -2377,10 +2377,10 @@ void atexit_WaterPointsA();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_WaterPointsA()
+void init_WaterPointsA()
 {
     BSTArrayBase_ctor(&WaterPointsA_iSize);
-    return atexit_atonexit(atexit_WaterPointsA);
+    atexit_atonexit(atexit_WaterPointsA);
 }
 }   // namespace ns_init_WaterPointsA
 

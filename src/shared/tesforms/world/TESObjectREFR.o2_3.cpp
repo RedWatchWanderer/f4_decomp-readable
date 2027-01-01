@@ -76,7 +76,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -85,7 +85,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR
 
@@ -620,13 +620,13 @@ void atexit_bDogmeatDropNonCarryItem();
 int atexit_atonexit(void (*callback)());
 
 // src: string bDogmeatDropNonCarryItem; registers the game setting and its exit handler.
-int RegisterBDogmeatDropNonCarryItem() {
+void RegisterBDogmeatDropNonCarryItem() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(bDogmeatDropNonCarryItem);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_bDogmeatDropNonCarryItem);
+    atexit_atonexit(atexit_bDogmeatDropNonCarryItem);
 }
 }   // namespace ns_init_bDogmeatDropNonCarryItem
 
@@ -651,10 +651,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR {
 extern float fHk2BSScaleSC_TESObjectREFR;
 extern float fBS2HkScaleSC_TESObjectREFR;
 
-float init_bhkConvert_fBS2HkScaleSC_TESObjectREFR()
+void init_bhkConvert_fBS2HkScaleSC_TESObjectREFR()
 {
     fBS2HkScaleSC_TESObjectREFR = 1.0f / fHk2BSScaleSC_TESObjectREFR;
-    return 1.0f / fHk2BSScaleSC_TESObjectREFR;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR
 

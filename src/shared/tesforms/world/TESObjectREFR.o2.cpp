@@ -18407,7 +18407,7 @@ struct BSTScatterTableBase {
 
 typedef void (*ReleaseCallback)(uint32_t* key, RefrLoopingSoundEntry** shared);
 
-int BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(BSTScatterTableBase* self, ReleaseCallback aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(BSTScatterTableBase* self, ReleaseCallback aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
@@ -18452,7 +18452,6 @@ int BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(BSTScatte
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry
 
@@ -18468,7 +18467,7 @@ struct BGSSaveGameBuffer
 	unsigned __int64 Buffer;
 	unsigned int iBufferSize;
 	unsigned int iBufferPosition;
-    unsigned int SaveSimpleData(Arg1* apArg1);
+    void SaveSimpleData(Arg1* apArg1);
 };
 
 struct Arg1
@@ -18489,7 +18488,7 @@ struct Blob2
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer*, unsigned int);
 
-unsigned int BGSSaveGameBuffer::SaveSimpleData(Arg1* aData)
+void BGSSaveGameBuffer::SaveSimpleData(Arg1* aData)
 {
 	unsigned int v0 = iBufferPosition + 0x10;
 	if ((v0) > iBufferSize)
@@ -18503,7 +18502,6 @@ unsigned int BGSSaveGameBuffer::SaveSimpleData(Arg1* aData)
 	unsigned int v2 = aData->m_fZ;
 	u142->uc = v2;
 	iBufferPosition = v0;
-	return v2;
 }
 }   // namespace ns_BGSSaveGameBuffer_SaveSimpleData_NiQuaternion
 

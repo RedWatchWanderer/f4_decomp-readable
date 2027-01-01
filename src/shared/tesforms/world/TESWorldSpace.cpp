@@ -2370,15 +2370,14 @@ namespace ns_TESWorldSpace_UpdateLargeRefData {
 uint64_t BGSLargeRefData_ClearAllOverlapData(uint64_t);
 uint64_t TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(uint64_t, uint64_t, uint32_t);
 
-uint64_t TESWorldSpace_UpdateLargeRefData(uint64_t self)
+void TESWorldSpace_UpdateLargeRefData(uint64_t self)
 {
     uint64_t outputValue1;
     uint64_t outputValue2;
     BGSLargeRefData_ClearAllOverlapData(self + 0x258);
     outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
     outputValue1 = self + 0x258;
-    const uint64_t callResult2 = TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(self, reinterpret_cast<uintptr_t>(&outputValue2), 0);
-    return callResult2;
+    TESWorldSpace_ForEachCell_ForEachReferenceFunc_LargeRefDataUpdateFunc(self, reinterpret_cast<uintptr_t>(&outputValue2), 0);
 }
 }   // namespace ns_TESWorldSpace_UpdateLargeRefData
 
@@ -11450,10 +11449,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESWorldSpace {
 extern float fHk2BSScaleSC_TESWorldSpace;
 extern float fBS2HkScaleSC_TESWorldSpace;
 
-float init_bhkConvert_fBS2HkScaleSC_TESWorldSpace()
+void init_bhkConvert_fBS2HkScaleSC_TESWorldSpace()
 {
     fBS2HkScaleSC_TESWorldSpace = 1.0f / fHk2BSScaleSC_TESWorldSpace;
-    return 1.0f / fHk2BSScaleSC_TESWorldSpace;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESWorldSpace
 
@@ -11550,13 +11548,13 @@ void atexit_uDefaultLevelZone01max();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone01max; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone01max() {
+void RegisteruDefaultLevelZone01max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone01max);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone01max);
+    atexit_atonexit(atexit_uDefaultLevelZone01max);
 }
 }   // namespace ns_init_uDefaultLevelZone01max
 
@@ -11577,14 +11575,14 @@ void atexit_uDefaultLevelZone01min();
 int atexit_atonexit(void (*func)());
 
 // src: reasoned name (static initializer: registers an entry under a scoped thread context, then queues its cleanup)
-int RegisterStaticEntry()
+void RegisterStaticEntry()
 {
     uint32_t savedContext = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone01min);
     etMemContextS = savedContext;
-    return atexit_atonexit(atexit_uDefaultLevelZone01min);
+    atexit_atonexit(atexit_uDefaultLevelZone01min);
 }
 }   // namespace ns_init_uDefaultLevelZone01min
 
@@ -11604,13 +11602,13 @@ void atexit_uDefaultLevelZone02max();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone02max; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone02max() {
+void RegisteruDefaultLevelZone02max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone02max);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone02max);
+    atexit_atonexit(atexit_uDefaultLevelZone02max);
 }
 }   // namespace ns_init_uDefaultLevelZone02max
 
@@ -11630,13 +11628,13 @@ void atexit_uDefaultLevelZone02min();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone02min; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone02min() {
+void RegisteruDefaultLevelZone02min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone02min);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone02min);
+    atexit_atonexit(atexit_uDefaultLevelZone02min);
 }
 }   // namespace ns_init_uDefaultLevelZone02min
 
@@ -11656,13 +11654,13 @@ void atexit_uDefaultLevelZone03max();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone03max; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone03max() {
+void RegisteruDefaultLevelZone03max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone03max);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone03max);
+    atexit_atonexit(atexit_uDefaultLevelZone03max);
 }
 }   // namespace ns_init_uDefaultLevelZone03max
 
@@ -11682,13 +11680,13 @@ void atexit_uDefaultLevelZone03min();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone03min; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone03min() {
+void RegisteruDefaultLevelZone03min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone03min);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone03min);
+    atexit_atonexit(atexit_uDefaultLevelZone03min);
 }
 }   // namespace ns_init_uDefaultLevelZone03min
 
@@ -11708,13 +11706,13 @@ void atexit_uDefaultLevelZone04max();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone04max; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone04max() {
+void RegisteruDefaultLevelZone04max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone04max);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone04max);
+    atexit_atonexit(atexit_uDefaultLevelZone04max);
 }
 }   // namespace ns_init_uDefaultLevelZone04max
 
@@ -11734,13 +11732,13 @@ void atexit_uDefaultLevelZone04min();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone04min; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone04min() {
+void RegisteruDefaultLevelZone04min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone04min);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone04min);
+    atexit_atonexit(atexit_uDefaultLevelZone04min);
 }
 }   // namespace ns_init_uDefaultLevelZone04min
 
@@ -11807,13 +11805,13 @@ void atexit_uDefaultLevelZone05min();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone05min; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone05min() {
+void RegisteruDefaultLevelZone05min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone05min);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone05min);
+    atexit_atonexit(atexit_uDefaultLevelZone05min);
 }
 }   // namespace ns_init_uDefaultLevelZone05min
 
@@ -11833,13 +11831,13 @@ void atexit_uDefaultLevelZone06max();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone06max; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone06max() {
+void RegisteruDefaultLevelZone06max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone06max);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone06max);
+    atexit_atonexit(atexit_uDefaultLevelZone06max);
 }
 }   // namespace ns_init_uDefaultLevelZone06max
 
@@ -11859,13 +11857,13 @@ void atexit_uDefaultLevelZone06min();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone06min; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone06min() {
+void RegisteruDefaultLevelZone06min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone06min);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone06min);
+    atexit_atonexit(atexit_uDefaultLevelZone06min);
 }
 }   // namespace ns_init_uDefaultLevelZone06min
 
@@ -11885,13 +11883,13 @@ void atexit_uDefaultLevelZone07max();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone07max; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone07max() {
+void RegisteruDefaultLevelZone07max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone07max);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone07max);
+    atexit_atonexit(atexit_uDefaultLevelZone07max);
 }
 }   // namespace ns_init_uDefaultLevelZone07max
 
@@ -11911,13 +11909,13 @@ void atexit_uDefaultLevelZone07min();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone07min; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone07min() {
+void RegisteruDefaultLevelZone07min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone07min);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone07min);
+    atexit_atonexit(atexit_uDefaultLevelZone07min);
 }
 }   // namespace ns_init_uDefaultLevelZone07min
 
@@ -11937,13 +11935,13 @@ void atexit_uDefaultLevelZone08max();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone08max; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone08max() {
+void RegisteruDefaultLevelZone08max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone08max);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone08max);
+    atexit_atonexit(atexit_uDefaultLevelZone08max);
 }
 }   // namespace ns_init_uDefaultLevelZone08max
 
@@ -11963,13 +11961,13 @@ void atexit_uDefaultLevelZone08min();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone08min; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone08min() {
+void RegisteruDefaultLevelZone08min() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone08min);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone08min);
+    atexit_atonexit(atexit_uDefaultLevelZone08min);
 }
 }   // namespace ns_init_uDefaultLevelZone08min
 
@@ -11989,13 +11987,13 @@ void atexit_uDefaultLevelZone09max();
 int atexit_atonexit(void (*callback)());
 
 // src: string uDefaultLevelZone09max; registers the game setting and its exit handler.
-int RegisteruDefaultLevelZone09max() {
+void RegisteruDefaultLevelZone09max() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(uDefaultLevelZone09max);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_uDefaultLevelZone09max);
+    atexit_atonexit(atexit_uDefaultLevelZone09max);
 }
 }   // namespace ns_init_uDefaultLevelZone09max
 

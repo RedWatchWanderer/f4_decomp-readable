@@ -408,7 +408,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -417,7 +417,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL
 
@@ -627,13 +627,13 @@ void atexit_TESObjectCELL_iHoursToClearCorpses();
 int atexit_atonexit(void (*callback)());
 
 // src: string iHoursToClearCorpses; registers the game setting and its exit handler.
-int RegisterIHoursToClearCorpses() {
+void RegisterIHoursToClearCorpses() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESObjectCELL_iHoursToClearCorpses);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESObjectCELL_iHoursToClearCorpses);
+    atexit_atonexit(atexit_TESObjectCELL_iHoursToClearCorpses);
 }
 }   // namespace ns_init_TESObjectCELL_iHoursToClearCorpses
 
@@ -653,13 +653,13 @@ void atexit_TESObjectCELL_iHoursToRespawnCell();
 int atexit_atonexit(void (*callback)());
 
 // src: string iHoursToRespawnCell; registers the game setting and its exit handler.
-int RegisterIHoursToRespawnCell() {
+void RegisterIHoursToRespawnCell() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESObjectCELL_iHoursToRespawnCell);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESObjectCELL_iHoursToRespawnCell);
+    atexit_atonexit(atexit_TESObjectCELL_iHoursToRespawnCell);
 }
 }   // namespace ns_init_TESObjectCELL_iHoursToRespawnCell
 
@@ -681,7 +681,7 @@ void SettingT_GameSettingCollection_InitCollection();
 void atexit_TESObjectCELL_iHoursToRespawnCellCleared();
 int atexit_atonexit(void (*cleanup)());
 
-int init_TESObjectCELL_iHoursToRespawnCellCleared()
+void init_TESObjectCELL_iHoursToRespawnCellCleared()
 {
     int32_t* context = &etMemContextS;
     int32_t previous = etMemContextS;
@@ -690,7 +690,7 @@ int init_TESObjectCELL_iHoursToRespawnCellCleared()
     SettingT_GameSettingCollection_pCollection->Add(&TESObjectCELL_iHoursToRespawnCellCleared);
     *context = previous;
 
-    return atexit_atonexit(atexit_TESObjectCELL_iHoursToRespawnCellCleared);
+    atexit_atonexit(atexit_TESObjectCELL_iHoursToRespawnCellCleared);
 }
 }   // namespace ns_init_TESObjectCELL_iHoursToRespawnCellCleared
 
@@ -710,13 +710,13 @@ void atexit_TESObjectCELL_sDefaultCellName();
 int atexit_atonexit(void (*callback)());
 
 // src: string sDefaultCellName; registers the game setting and its exit handler.
-int RegisterSDefaultCellName() {
+void RegisterSDefaultCellName() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESObjectCELL_sDefaultCellName);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESObjectCELL_sDefaultCellName);
+    atexit_atonexit(atexit_TESObjectCELL_sDefaultCellName);
 }
 }   // namespace ns_init_TESObjectCELL_sDefaultCellName
 
@@ -736,13 +736,13 @@ void atexit_TESObjectCELL_sDefaultInteriorCubeMapName();
 int atexit_atonexit(void (*callback)());
 
 // src: string sDefaultCubeMap; registers the game setting and its exit handler.
-int RegisterSDefaultCubeMap() {
+void RegisterSDefaultCubeMap() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESObjectCELL_sDefaultInteriorCubeMapName);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESObjectCELL_sDefaultInteriorCubeMapName);
+    atexit_atonexit(atexit_TESObjectCELL_sDefaultInteriorCubeMapName);
 }
 }   // namespace ns_init_TESObjectCELL_sDefaultInteriorCubeMapName
 

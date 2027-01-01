@@ -3907,7 +3907,7 @@ extern "C" int32_t TESObjectCELL_GetDataY(const TESObjectCELL* self)
 }   // namespace ns_TESObjectCELL_GetDataY
 
 // @f4 0x1403b1080  shared/tesforms/world/TESObjectCELL.cpp:3707
-uint32_t TESObjectCELL_GetDataXandY(uint64_t self, uint64_t arX, uint64_t arY)
+void TESObjectCELL_GetDataXandY(uint64_t self, uint64_t arX, uint64_t arY)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x40);
     if (!((value1 & 1) != 0)) {
@@ -3917,15 +3917,14 @@ uint32_t TESObjectCELL_GetDataXandY(uint64_t self, uint64_t arX, uint64_t arY)
             *reinterpret_cast<uint32_t*>(arX) = value3;
             const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value2 + 0x4);
             *reinterpret_cast<uint32_t*>(arY) = value5;
-            return value5;
+            return;
         }
         *reinterpret_cast<uint32_t*>(arX) = 0;
         *reinterpret_cast<uint32_t*>(arY) = 0;
-        return 0;
+        return;
     }
     *reinterpret_cast<uint32_t*>(arX) = 0;
     *reinterpret_cast<uint32_t*>(arY) = 0;
-    return 0;
 }
 
 // @f4 0x1403b10b0  shared/tesforms/world/TESObjectCELL.cpp:3741
@@ -9297,18 +9296,18 @@ uint64_t ProcessLists_ChangeProcessLevel(uint64_t, uint64_t, uint32_t, uint32_t)
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_ProcessLists;
 
-uint64_t TESObjectCELL_ChangeProcessLevel(uint64_t self, uint64_t abChangeLevel, uint64_t abForceLastSeenTime)
+void TESObjectCELL_ChangeProcessLevel(uint64_t self, uint64_t abChangeLevel, uint64_t abForceLastSeenTime)
 {
     const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
     if (!(value1 == 0)) {
         const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0x100d);
         if (!(value2 != 0)) {
             const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-            return ProcessLists_ChangeProcessLevel(value3, self, static_cast<uint32_t>(static_cast<uint8_t>(abChangeLevel)), static_cast<uint32_t>(static_cast<uint8_t>(abForceLastSeenTime)));
+            ProcessLists_ChangeProcessLevel(value3, self, static_cast<uint32_t>(static_cast<uint8_t>(abChangeLevel)), static_cast<uint32_t>(static_cast<uint8_t>(abForceLastSeenTime)));
+            return;
         }
-        return value1;
+        return;
     }
-    return value1;
 }
 
 // @f4 0x1403b8620  shared/tesforms/world/TESObjectCELL.cpp:6014
@@ -11162,7 +11161,7 @@ public:
 
 void TESForm_SetAltered();
 
-unsigned int TESObjectCELL_SetAltered(TESObjectCELL* apThis)
+void TESObjectCELL_SetAltered(TESObjectCELL* apThis)
 {
 	TESForm_SetAltered();
 	unsigned int u102 = apThis->iFormFlags;
@@ -11175,13 +11174,13 @@ unsigned int TESObjectCELL_SetAltered(TESObjectCELL* apThis)
 	TESWorldSpace* pWorld = apThis->pWorldSpace;
 	if (pWorld)
 	{
-	return pWorld->SetAltered(1);
+	pWorld->SetAltered(1);
+	return;
 
 	}
 	}
 	}
 	}
-	return u102 >> 0xe;
 }
 }   // namespace ns_TESObjectCELL_SetAltered
 
@@ -14872,7 +14871,7 @@ struct TESObjectCELL
 {
     uint8_t pad0[0xd0];
     LOADED_CELL_DATA* pLoadedData; // +0xd0
-    void* ShowGrass(bool apArg2);
+    void ShowGrass(bool apArg2);
 };
 
 struct LOADED_CELL_DATA
@@ -14884,14 +14883,14 @@ struct LOADED_CELL_DATA
 extern void* BSTSingletonSDMBase_pinstanceS_BGSGrassManager;
 void* BGSGrassManager_ShowCellGrass(void*, TESObjectCELL*, int);
 
-void* TESObjectCELL::ShowGrass(bool abShow)
+void TESObjectCELL::ShowGrass(bool abShow)
 {
     if (pLoadedData != 0 && pLoadedData->bGrassIsShown != abShow)
     {
         pLoadedData->bGrassIsShown = abShow;
-        return BGSGrassManager_ShowCellGrass(BSTSingletonSDMBase_pinstanceS_BGSGrassManager, this, abShow);
+        BGSGrassManager_ShowCellGrass(BSTSingletonSDMBase_pinstanceS_BGSGrassManager, this, abShow);
+        return;
     }
-    return pLoadedData;
 }
 }   // namespace ns_TESObjectCELL_ShowGrass
 

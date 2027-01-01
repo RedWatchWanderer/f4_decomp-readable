@@ -1520,13 +1520,12 @@ uint64_t TESObjectCELL_IDecalRefFunctor_dtor(uint64_t);
 
 extern unsigned char UpdateAllDecalsRefFunctor_vftable[];
 
-uint64_t TESObjectCELL_UpdateAllDecals(uint64_t self)
+void TESObjectCELL_UpdateAllDecals(uint64_t self)
 {
     uint64_t func;
     func = reinterpret_cast<uintptr_t>(UpdateAllDecalsRefFunctor_vftable);
     TESObjectCELL_ForEachDecalRef(self, reinterpret_cast<uintptr_t>(&func));
-    const uint64_t callResult2 = TESObjectCELL_IDecalRefFunctor_dtor(reinterpret_cast<uintptr_t>(&func));
-    return callResult2;
+    TESObjectCELL_IDecalRefFunctor_dtor(reinterpret_cast<uintptr_t>(&func));
 }
 }   // namespace ns_TESObjectCELL_UpdateAllDecals
 
@@ -9324,7 +9323,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL_Reference() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL_Reference() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -9333,7 +9332,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL_Reference);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL_Reference);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCELL_Reference
 
@@ -9524,10 +9523,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectCELL_Reference {
 extern float fHk2BSScaleSC_TESObjectCELL_Reference;
 extern float fBS2HkScaleSC_TESObjectCELL_Reference;
 
-float init_bhkConvert_fBS2HkScaleSC_TESObjectCELL_Reference()
+void init_bhkConvert_fBS2HkScaleSC_TESObjectCELL_Reference()
 {
     fBS2HkScaleSC_TESObjectCELL_Reference = 1.0f / fHk2BSScaleSC_TESObjectCELL_Reference;
-    return 1.0f / fHk2BSScaleSC_TESObjectCELL_Reference;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectCELL_Reference
 

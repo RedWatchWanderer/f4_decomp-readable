@@ -12072,14 +12072,13 @@ uint64_t ExtraDataList_SetOriginalReferenceHandle(ExtraDataList*, uint64_t);
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-uint64_t ClearOriginalReferenceFunctor_WriteDataImpl(uint64_t self, uint64_t arg2, layout::BGSInventoryItem_Stack* arStack)
+void ClearOriginalReferenceFunctor_WriteDataImpl(uint64_t self, uint64_t arg2, layout::BGSInventoryItem_Stack* arStack)
 {
     uint32_t outputValue1;
     const uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
     ExtraDataList* value2 = arStack->spExtra.pPtr;
     outputValue1 = value1;
-    const uint64_t callResult1 = ExtraDataList_SetOriginalReferenceHandle(value2, reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult1;
+    ExtraDataList_SetOriginalReferenceHandle(value2, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_ClearOriginalReferenceFunctor_WriteDataImpl
 
@@ -12104,9 +12103,9 @@ struct hkSignal2_GlobalSlot {
     hknpEvent* (*m_method)(hknpEventHandlerInput*, hknpEvent*);
 };
 
-hknpEvent* hkSignal2_GlobalSlot_void_cdecl_hknpEventHandlerInput_hknpEvent_call(hkSignal2_GlobalSlot* holder, hknpEventHandlerInput* p0, hknpEvent* p1)
+void hkSignal2_GlobalSlot_void_cdecl_hknpEventHandlerInput_hknpEvent_call(hkSignal2_GlobalSlot* holder, hknpEventHandlerInput* p0, hknpEvent* p1)
 {
-    return holder->m_method(p0, p1);
+    holder->m_method(p0, p1);
 }
 
 hknpEvent* computeEnd_14042f980(hknpEventHandlerInput* source, hknpEvent* out)

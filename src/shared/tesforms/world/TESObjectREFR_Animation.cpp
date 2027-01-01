@@ -2464,12 +2464,12 @@ namespace ns_BipedAnim_ForEachBipedObject_UpdateAnimationBIPObjectVisitor {
 struct BipedAnim {
     char pad[0x10];
     BIPOBJECT object[0x2c];
-    bool ForEachBipedObject(void* dest);
+    void ForEachBipedObject(void* dest);
 };
 
 bool UpdateAnimationBIPObjectVisitor_operator_call(void* dest, uint32_t* index, BIPOBJECT* item);
 
-bool BipedAnim::ForEachBipedObject(void* visitor)
+void BipedAnim::ForEachBipedObject(void* visitor)
 {
     bool ok = true;
     for (uint32_t i = 0; i < 0x2c; ++i) {
@@ -2478,7 +2478,6 @@ bool BipedAnim::ForEachBipedObject(void* visitor)
         uint32_t index = i;
         ok = UpdateAnimationBIPObjectVisitor_operator_call(visitor, &index, &object[i]);
     }
-    return ok;
 }
 }   // namespace ns_BipedAnim_ForEachBipedObject_UpdateAnimationBIPObjectVisitor
 
@@ -3291,7 +3290,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Animation() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Animation() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3300,7 +3299,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Animation);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Animation);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_Animation
 
@@ -3397,10 +3396,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_Animation {
 extern float fHk2BSScaleSC_TESObjectREFR_Animation;
 extern float fBS2HkScaleSC_TESObjectREFR_Animation;
 
-float init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_Animation()
+void init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_Animation()
 {
     fBS2HkScaleSC_TESObjectREFR_Animation = 1.0f / fHk2BSScaleSC_TESObjectREFR_Animation;
-    return 1.0f / fHk2BSScaleSC_TESObjectREFR_Animation;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_Animation
 

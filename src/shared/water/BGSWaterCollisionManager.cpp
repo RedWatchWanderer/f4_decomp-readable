@@ -3699,8 +3699,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSWaterCollisionManager()
 extern uint8_t atexit_BGSWaterCollisionManager_FrameProcessedBodySet;
 void* atexit_atonexit(void*);
 
-void* init_BGSWaterCollisionManager_FrameProcessedBodySet(void) {
-    return atexit_atonexit(&atexit_BGSWaterCollisionManager_FrameProcessedBodySet);
+void init_BGSWaterCollisionManager_FrameProcessedBodySet(void) {
+    atexit_atonexit(&atexit_BGSWaterCollisionManager_FrameProcessedBodySet);
 }
 
 // @f4 0x142a682c0  shared/water/BGSWaterCollisionManager.cpp:104
@@ -3708,8 +3708,8 @@ namespace ns_init_BGSWaterCollisionManager_UnderwaterBodySet {
 extern uint8_t atexit_BGSWaterCollisionManager_UnderwaterBodySet;
 void* atexit_atonexit(void*);
 
-void* init_BGSWaterCollisionManager_UnderwaterBodySet(void) {
-    return atexit_atonexit(&atexit_BGSWaterCollisionManager_UnderwaterBodySet);
+void init_BGSWaterCollisionManager_UnderwaterBodySet(void) {
+    atexit_atonexit(&atexit_BGSWaterCollisionManager_UnderwaterBodySet);
 }
 }   // namespace ns_init_BGSWaterCollisionManager_UnderwaterBodySet
 

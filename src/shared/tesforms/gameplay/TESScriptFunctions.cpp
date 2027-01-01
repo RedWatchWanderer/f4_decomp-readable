@@ -15162,7 +15162,7 @@ public:
     int32_t BGSOpenCloseForm_GetOpenState();            // the open state (1-2 opening or open, 3-4 closing or closed)
     void ActivateRef(TESObjectREFR* actionRef, TESForm* item, int32_t count, bool defaultProcessingOnly,
         bool fromScript, bool looping);  // activates the reference
-    bool SetLastFinishedSequence(const char* eventName);  // sends an animation graph event
+    void SetLastFinishedSequence(const char* eventName);  // sends an animation graph event
 
     void* m_vtable;                     // 00
     uint8_t pad08[0x100 - 0x08];

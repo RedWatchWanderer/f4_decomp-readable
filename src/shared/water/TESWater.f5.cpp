@@ -42,14 +42,14 @@ void DestroyINISetting_fExteriorWaterReflectionThreshold_Water();  // src: symbo
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_TESWaterSystem_fExteriorWaterReflectionThreshold()
+void init_TESWaterSystem_fExteriorWaterReflectionThreshold()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&TESWaterSystem_fExteriorWaterReflectionThreshold);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fExteriorWaterReflectionThreshold_Water);
+	atexit_atonexit(DestroyINISetting_fExteriorWaterReflectionThreshold_Water);
 }
 }   // namespace ns_init_TESWaterSystem_fExteriorWaterReflectionThreshold
 
@@ -91,14 +91,14 @@ void DestroyINISetting_fSurfaceTileSize_Water();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_TESWaterSystem_fSurfaceTileSize()
+void init_TESWaterSystem_fSurfaceTileSize()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&TESWaterSystem_fSurfaceTileSize);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fSurfaceTileSize_Water);
+	atexit_atonexit(DestroyINISetting_fSurfaceTileSize_Water);
 }
 }   // namespace ns_init_TESWaterSystem_fSurfaceTileSize
 
@@ -121,14 +121,14 @@ void DestroyINISetting_fTileTextureDivisor_Water();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_TESWaterSystem_fTileTextureDivisor()
+void init_TESWaterSystem_fTileTextureDivisor()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&TESWaterSystem_fTileTextureDivisor);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fTileTextureDivisor_Water);
+	atexit_atonexit(DestroyINISetting_fTileTextureDivisor_Water);
 }
 }   // namespace ns_init_TESWaterSystem_fTileTextureDivisor
 
@@ -172,14 +172,14 @@ void DestroyINISetting_fWadingWaterTextureRes_Water();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_TESWaterSystem_fWadingWaterTextureRes()
+void init_TESWaterSystem_fWadingWaterTextureRes()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&TESWaterSystem_fWadingWaterTextureRes);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fWadingWaterTextureRes_Water);
+	atexit_atonexit(DestroyINISetting_fWadingWaterTextureRes_Water);
 }
 }   // namespace ns_init_TESWaterSystem_fWadingWaterTextureRes
 
@@ -202,14 +202,14 @@ void DestroyINISetting_fWaterGroupHeightRange_Water();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_TESWaterSystem_fWaterGroupHeightRange()
+void init_TESWaterSystem_fWaterGroupHeightRange()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&TESWaterSystem_fWaterGroupHeightRange);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fWaterGroupHeightRange_Water);
+	atexit_atonexit(DestroyINISetting_fWaterGroupHeightRange_Water);
 }
 }   // namespace ns_init_TESWaterSystem_fWaterGroupHeightRange
 

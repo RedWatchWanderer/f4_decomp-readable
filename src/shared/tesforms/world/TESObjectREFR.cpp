@@ -374,9 +374,9 @@ bool TESObjectREFR_Util::ExistInSameSpace(const TESObjectREFR* apRef1, const TES
 extern "C" unsigned long long SAttach_QAttachMap(unsigned long long a, unsigned long long b, unsigned long long c, unsigned long long d);
 extern "C" unsigned long long NiTMapBase_RemoveAll_TESObjectREFR(unsigned long long a);
 
-unsigned long long AttachMapManager_KillSDM(unsigned long long a, unsigned long long b, unsigned long long c, unsigned long long d)
+void AttachMapManager_KillSDM(unsigned long long a, unsigned long long b, unsigned long long c, unsigned long long d)
 {
-    return NiTMapBase_RemoveAll_TESObjectREFR(SAttach_QAttachMap(a, b, c, d));
+    NiTMapBase_RemoveAll_TESObjectREFR(SAttach_QAttachMap(a, b, c, d));
 }
 
 // @f4 0x1403eb380  shared/tesforms/world/TESObjectREFR.cpp:398
@@ -1534,7 +1534,7 @@ class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk000[0x100];
     ExtraDataList* spExtraList;
-    void* SetLastFinishedSequence(void* arg);
+    void SetLastFinishedSequence(void* arg);
 };
 
 extern Settings* pSaveLoadGame;
@@ -1542,16 +1542,16 @@ extern Settings* pSaveLoadGame;
 void* ExtraDataList_GetLastFinishedSequence(void* child);
 void* ExtraDataList_SetLastFinishedSequence(void* child, void* arg);
 
-void* TESObjectREFR::SetLastFinishedSequence(void* apSequenceName)
+void TESObjectREFR::SetLastFinishedSequence(void* apSequenceName)
 {
     uint32_t flags = pSaveLoadGame->flags;
     uint8_t bit = (uint8_t)(flags >> 1) & 1;
     if (bit) {
         void* result = ExtraDataList_GetLastFinishedSequence(spExtraList);
         if (result != 0)
-            return result;
+            return;
     }
-    return ExtraDataList_SetLastFinishedSequence(spExtraList, apSequenceName);
+    ExtraDataList_SetLastFinishedSequence(spExtraList, apSequenceName);
 }
 }   // namespace ns_TESObjectREFR_SetLastFinishedSequence
 
@@ -3743,19 +3743,18 @@ bool TESObjectREFR_GetNeverFades(const TESForm* reference)
 }   // namespace ns_TESObjectREFR_GetNeverFades
 
 // @f4 0x1403f3a10  shared/tesforms/world/TESObjectREFR.cpp:4753
-uint64_t TESObjectREFR_SetNeverFades(layout::TESObjectREFR* self, uint64_t abVal)
+void TESObjectREFR_SetNeverFades(layout::TESObjectREFR* self, uint64_t abVal)
 {
     TESBoundObject* value1 = self->data.pObjectReference;
     const uint8_t value2 = value1->cFormType;
     if (!(value2 != 0x22)) {
         if (!(static_cast<uint8_t>(abVal) == 0)) {
             self->iFormFlags = (self->iFormFlags | 0x10000);
-            return reinterpret_cast<uint64_t>(value1);
+            return;
         }
         self->iFormFlags = (self->iFormFlags & 0xfffeffffu);
-        return reinterpret_cast<uint64_t>(value1);
+        return;
     }
-    return reinterpret_cast<uint64_t>(value1);
 }
 
 // @f4 0x1403f3a40  shared/tesforms/world/TESObjectREFR.cpp:4767
@@ -3787,19 +3786,18 @@ bool TESObjectREFR::TESObjectREFR_GetVolumetric() const
 }   // namespace ns_TESObjectREFR_GetVolumetric
 
 // @f4 0x1403f3a60  shared/tesforms/world/TESObjectREFR.cpp:4781
-uint64_t TESObjectREFR_SetVolumetric(layout::TESObjectREFR* self, uint64_t abVal)
+void TESObjectREFR_SetVolumetric(layout::TESObjectREFR* self, uint64_t abVal)
 {
     TESBoundObject* value1 = self->data.pObjectReference;
     const uint8_t value2 = value1->cFormType;
     if (!(value2 != 0x22)) {
         if (!(static_cast<uint8_t>(abVal) == 0)) {
             self->iFormFlags = (self->iFormFlags | 0x40000);
-            return reinterpret_cast<uint64_t>(value1);
+            return;
         }
         self->iFormFlags = (self->iFormFlags & 0xfffbffffu);
-        return reinterpret_cast<uint64_t>(value1);
+        return;
     }
-    return reinterpret_cast<uint64_t>(value1);
 }
 
 // @f4 0x1403f3a90  shared/tesforms/world/TESObjectREFR.cpp:4794
@@ -3860,19 +3858,18 @@ bool TESObjectREFR::GetMotionBlur() const
 }   // namespace ns_TESObjectREFR_GetMotionBlur
 
 // @f4 0x1403f3ab0  shared/tesforms/world/TESObjectREFR.cpp:4810
-uint64_t TESObjectREFR_SetMotionBlur(layout::TESObjectREFR* self, uint64_t abVal)
+void TESObjectREFR_SetMotionBlur(layout::TESObjectREFR* self, uint64_t abVal)
 {
     TESBoundObject* value1 = self->data.pObjectReference;
     const uint8_t value2 = value1->cFormType;
     if (!(value2 != 0x26)) {
         if (!(static_cast<uint8_t>(abVal) == 0)) {
             self->iFormFlags = (self->iFormFlags | 0x200);
-            return reinterpret_cast<uint64_t>(value1);
+            return;
         }
         self->iFormFlags = (self->iFormFlags & 0xfffffdffu);
-        return reinterpret_cast<uint64_t>(value1);
+        return;
     }
-    return reinterpret_cast<uint64_t>(value1);
 }
 
 // @f4 0x1403f3ae0  shared/tesforms/world/TESObjectREFR.cpp:4819
@@ -5173,19 +5170,18 @@ bool TESObjectREFR::TESObjectREFR_GetIsHiddenDoor() const
 }   // namespace ns_TESObjectREFR_GetIsHiddenDoor
 
 // @f4 0x1403f4b10  shared/tesforms/world/TESObjectREFR.cpp:15359
-uint64_t TESObjectREFR_SetIsHiddenDoor(layout::TESObjectREFR* self, uint64_t abVal)
+void TESObjectREFR_SetIsHiddenDoor(layout::TESObjectREFR* self, uint64_t abVal)
 {
     TESBoundObject* value1 = self->data.pObjectReference;
     const uint8_t value2 = value1->cFormType;
     if (!(value2 != 0x20)) {
         if (!(static_cast<uint8_t>(abVal) == 0)) {
             self->iFormFlags = (self->iFormFlags | 0x40);
-            return reinterpret_cast<uint64_t>(value1);
+            return;
         }
         self->iFormFlags = (self->iFormFlags & 0xffffffbfu);
-        return reinterpret_cast<uint64_t>(value1);
+        return;
     }
-    return reinterpret_cast<uint64_t>(value1);
 }
 
 // @f4 0x1403f4b40  shared/tesforms/world/TESObjectREFR.cpp:15369
@@ -15560,7 +15556,7 @@ public:
 };
 uint64_t BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(uint64_t, uint64_t);
 
-uint64_t TESObjectREFR_SetBaseActorValue(uint64_t self, uint64_t arInfo, float afValue)
+void TESObjectREFR_SetBaseActorValue(uint64_t self, uint64_t arInfo, float afValue)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -15573,8 +15569,7 @@ uint64_t TESObjectREFR_SetBaseActorValue(uint64_t self, uint64_t arInfo, float a
     reinterpret_cast<DispatchInterface_4d*>(self - 0x58)->AddChange(0x80000000u);
     localState1.value1 = arInfo;
     localState1.value2 = self - 0x58;
-    const uint64_t callResult5 = BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(self + 0x8, reinterpret_cast<uintptr_t>(&localState1));
-    return callResult5;
+    BSTEventSource_ActorValueEvents_ActorValueChangedEvent_Notify(self + 0x8, reinterpret_cast<uintptr_t>(&localState1));
 }
 
 // @f4 0x1404009d0  shared/tesforms/world/TESObjectREFR.cpp:22770

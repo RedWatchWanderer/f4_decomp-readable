@@ -3558,12 +3558,12 @@ public:
 uint64_t ExtraDataList_SetLeveledCreature(ExtraDataList*, uint64_t, uint64_t);
 uint64_t TESForm_ForceChange(uint64_t, uint32_t);
 
-uint64_t TESObjectREFR_SetLeveledCreature(layout::TESObjectREFR* self, uint64_t apOriginalBase, uint64_t appTemplateA)
+void TESObjectREFR_SetLeveledCreature(layout::TESObjectREFR* self, uint64_t apOriginalBase, uint64_t appTemplateA)
 {
     TESBoundObject* value151 = self->data.pObjectReference;
     const uint8_t value281 = value151->cFormType;
     if (value281 != 0x2d) {
-        return reinterpret_cast<uint64_t>(value151);
+        return;
     } else {
         if ((apOriginalBase == 0) || (appTemplateA == 0)) {
             const uint64_t value591 = *reinterpret_cast<const uint64_t*>(self);
@@ -3572,8 +3572,8 @@ uint64_t TESObjectREFR_SetLeveledCreature(layout::TESObjectREFR* self, uint64_t 
             TESForm_ForceChange(reinterpret_cast<uint64_t>(self), 0x40000);
         }
         ExtraDataList* value701 = self->spExtraList.pPtr;
-        const uint64_t callResult831 = ExtraDataList_SetLeveledCreature(value701, apOriginalBase, appTemplateA);
-        return callResult831;
+        ExtraDataList_SetLeveledCreature(value701, apOriginalBase, appTemplateA);
+        return;
     }
 }
 
@@ -9414,7 +9414,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_ExtraData() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_ExtraData() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -9423,7 +9423,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_ExtraData);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_ExtraData);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectREFR_ExtraData
 
@@ -9556,10 +9556,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_ExtraData {
 extern float fHk2BSScaleSC_TESObjectREFR_ExtraData;
 extern float fBS2HkScaleSC_TESObjectREFR_ExtraData;
 
-float init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_ExtraData()
+void init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_ExtraData()
 {
     fBS2HkScaleSC_TESObjectREFR_ExtraData = 1.0f / fHk2BSScaleSC_TESObjectREFR_ExtraData;
-    return 1.0f / fHk2BSScaleSC_TESObjectREFR_ExtraData;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectREFR_ExtraData
 
