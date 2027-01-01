@@ -4,7 +4,7 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
@@ -36,7 +36,7 @@ NiStringsExtraData* NiStringsExtraData::CreateClone(void* kCloning)
 {
     AllocationScope scope;
 
-    NiStringsExtraData* pkObject = static_cast<NiStringsExtraData*>(MemoryManager::Instance().Allocate(sizeof(NiStringsExtraData), 0, false));
+    NiStringsExtraData* pkObject = static_cast<NiStringsExtraData*>(operator new(sizeof(NiStringsExtraData)));
     if (pkObject) {
         NiExtraData_ctor(pkObject);
         pkObject->m_ppcValue = 0;

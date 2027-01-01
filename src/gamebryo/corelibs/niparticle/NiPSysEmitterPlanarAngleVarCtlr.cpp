@@ -6,7 +6,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
 #include "types/NiPSysEmitterPlanarAngleVarCtlr.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c714e0  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleVarCtlr.cpp:61
 namespace ns_NiPSysEmitterPlanarAngleVarCtlr_CreateClone {
@@ -37,7 +37,7 @@ struct NiPSysEmitterPlanarAngleVarCtlr
 NiObject* NiPSysEmitterPlanarAngleVarCtlr_CreateClone(NiPSysEmitterPlanarAngleVarCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysEmitterPlanarAngleVarCtlr_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysEmitterPlanarAngleVarCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysEmitterPlanarAngleVarCtlr));
 	NiPSysEmitterPlanarAngleVarCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -270,7 +270,7 @@ void* NiPSysEmitterPlanarAngleVarCtlr_scalar_deleting_dtor(void* apArg1, int apA
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

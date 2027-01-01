@@ -36,7 +36,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406e1a80  bsmain/BSModelDB.h:365
 namespace ns_BGSProcedureGuard_lambda_3763db3e_ctor {
@@ -2639,7 +2639,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureGuard_ScalarDeletingDes
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2656,7 +2656,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureGuardArea(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2674,7 +2674,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureGuard(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2692,7 +2692,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureGuardArea(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2708,7 +2708,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureGuardAreaParamTypes(void*
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2723,7 +2723,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureGuardParamTypes(void* apA
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2740,7 +2740,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureGuardExecState(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2765,7 +2765,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureGuard_ScalarDeletingDestr
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2789,7 +2789,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureGuardArea_ScalarDeletingD
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2813,7 +2813,7 @@ void* BGSProcedureGuard::BGSProcedureGuard_scalar_deleting_dtor(unsigned int fla
 {
 	this->BGSProcedureGuard::~BGSProcedureGuard();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2837,7 +2837,7 @@ void* BGSProcedureGuardArea::BGSProcedureGuardArea_scalar_deleting_dtor(unsigned
 {
 	this->BGSProcedureGuardArea::~BGSProcedureGuardArea();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2864,7 +2864,7 @@ BGSProcedureGuardExecState_scalar_deleting_dtor::BGSProcedureGuardExecState_scal
     BGSProcedureGuardExecState_RecycleChildren(this);
     vptr = IProcedureTreeExecState_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 

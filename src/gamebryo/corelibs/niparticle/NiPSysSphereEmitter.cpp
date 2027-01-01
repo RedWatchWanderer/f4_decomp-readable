@@ -4,7 +4,7 @@
 #include <float.h>
 #include "shared/NiColorA.h"
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c794f0  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:75
 struct Object;
@@ -236,7 +236,7 @@ void* NiPSysSphereEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

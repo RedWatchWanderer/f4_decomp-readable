@@ -26,7 +26,7 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "layout/BSUntypedPointerHandle.h"
 #include "layout/NiPointer_TESObjectREFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1400089f0  shared/ai/BGSAIWorldLocationPrimitive.cpp:48
 namespace ns_BGSAIWorldLocationPrimitive_ctor {
@@ -1044,7 +1044,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationPrimitive(void* object
     BGSAIWorldLocation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1060,7 +1060,7 @@ void* BGSAIWorldLocationPrimitive_scalar_deleting_dtor(void* object, uint32_t fl
     BGSAIWorldLocation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1077,7 +1077,7 @@ void* FindTriangleForLocationFilter_scalar_deleting_dtor(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1095,7 +1095,7 @@ void* FindTriangleForLocationFilterCheckDeltaZ_scalar_deleting_dtor(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

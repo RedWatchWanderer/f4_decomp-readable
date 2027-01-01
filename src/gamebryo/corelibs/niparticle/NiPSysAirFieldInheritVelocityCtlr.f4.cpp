@@ -3,7 +3,7 @@
 #include "NiObject.h"
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c67f70  gamebryo/corelibs/niparticle/NiPSysAirFieldInheritVelocityCtlr.cpp:74
 struct Object {
@@ -25,7 +25,7 @@ struct AllocationTagScope {
 Object* NiPSysAirFieldInheritVelocityCtlr_CreateObject()
 {
     AllocationTagScope scope(0x3e);
-    Object* object = static_cast<Object*>(MemoryManager::Instance().Allocate(0x60, 0, false));    Object* result = 0;
+    Object* object = static_cast<Object*>(operator new(0x60));    Object* result = 0;
     if (object) {
         NiPSysModifierFloatCtlr_ctor(object);
         object->vtable = &NiPSysAirFieldInheritVelocityCtlr_vftable;

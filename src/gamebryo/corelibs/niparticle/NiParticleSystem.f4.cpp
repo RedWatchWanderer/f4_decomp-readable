@@ -27,6 +27,7 @@
 #include "types/NiSwitchNode.h"
 #include "types/BSFadeNode.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c56f90  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:406
 namespace ns_NiParticleSystem_CopyMembers {
@@ -328,10 +329,6 @@ class NiPSysData {
 public:
     NiPSysData(unsigned short maxParticles, bool hasColors, bool hasRotations);
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* storage);
 };
 

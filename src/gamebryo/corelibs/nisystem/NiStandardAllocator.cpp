@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nisystem/NiStandardAllocator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -298,7 +299,7 @@ void NiStandardAllocator_DeallocateExternal(NiStandardAllocator* allocator, void
         if (eEventType != NI_EXTERNAL_ALIGNEDFREE) {
             MemoryManager::Instance().Deallocate(pvMemory, false);
         } else {
-            MemoryManager::Instance().Deallocate(pvMemory, true);
+            ourMemalignFree(pvMemory);
         }
     }
 }
@@ -357,7 +358,7 @@ void* NiSmallObjectAllocator_ctor(void*, uint32_t);
 
 void NiStandardAllocator_Initialize()
 {
-    void* result = MemoryManager::Instance().Allocate(0x6800, 0, false);
+    void* result = operator new(0x6800);
     if (result != 0) {
         NiStandardAllocator_ms_pkSmallAlloc = NiSmallObjectAllocator_ctor(result, 0x6400);
         return;
@@ -389,7 +390,7 @@ void NiStandardAllocator_Shutdown(NiStandardAllocator* allocator)
             --pool;
             NiFixedAllocator_dtor(pool);
         }
-        MemoryManager::Instance().Deallocate(pools, false);
+        operator delete(pools);
     }
     NiStandardAllocator_ms_pkSmallAlloc = 0;
 }
@@ -477,7 +478,7 @@ void* NiSmallObjectAllocator_scalar_deleting_dtor(void* a_object, int a_flags)
         NiFixedAllocator_dtor(item);
     }
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(a_object, false);
+        operator delete(a_object);
     }
     return a_object;
 }

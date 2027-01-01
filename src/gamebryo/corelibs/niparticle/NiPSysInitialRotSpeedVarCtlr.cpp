@@ -5,7 +5,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c74a50  gamebryo/corelibs/niparticle/NiPSysInitialRotSpeedVarCtlr.cpp:62
 namespace ns_NiPSysInitialRotSpeedVarCtlr_CreateClone {
@@ -36,7 +36,7 @@ struct NiPSysInitialRotSpeedVarCtlr
 NiObject* NiPSysInitialRotSpeedVarCtlr_CreateClone(NiPSysInitialRotSpeedVarCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysInitialRotSpeedVarCtlr_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysInitialRotSpeedVarCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysInitialRotSpeedVarCtlr));
 	NiPSysInitialRotSpeedVarCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -262,7 +262,7 @@ void* NiPSysInitialRotSpeedVarCtlr_scalar_deleting_dtor(void* apArg1, int apArg2
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

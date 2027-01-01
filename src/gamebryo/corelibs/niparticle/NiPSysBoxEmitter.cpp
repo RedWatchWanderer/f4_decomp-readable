@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include <new>
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiColorA.h"
 #include "NiAVObject.h"
 #include "types/NiPSysVolumeEmitter.h"
@@ -345,7 +345,7 @@ void* NiPSysBoxEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

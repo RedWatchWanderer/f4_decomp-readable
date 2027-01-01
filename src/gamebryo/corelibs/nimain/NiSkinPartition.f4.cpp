@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiSkinPartition in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include "shared/NiBinaryStream.h"
@@ -66,7 +67,6 @@ public:
     class Partition
     {
     public:
-        static void* operator new[](size_t size) throw() { return MemoryManager::Instance().Allocate(size, 0, false); }
         BSGraphics::TriShape* pRendererData;
         unsigned __int64 uiVertexDesc;
         void* buffers[8];
@@ -173,11 +173,7 @@ public:
 NiObject* NiSkinPartition::CreateObject()
 {
     MemoryContextScope context(0x3D);
-    void* memory = MemoryManager::Instance().Allocate(sizeof(NiSkinPartition), 0, false);
-    if (memory) {
-        return new (memory) NiSkinPartition;
-    }
-    return 0;
+    return new NiSkinPartition;
 }
 }   // namespace ns_NiSkinPartition_CreateObject
 
@@ -210,9 +206,6 @@ struct BSGeometrySegmentData {
     char data[0x40 - 12];
     BSGeometrySegmentData();
     void EnableAllSegments();
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 struct BSRendererMethods {

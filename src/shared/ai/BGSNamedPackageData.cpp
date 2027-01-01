@@ -19,6 +19,7 @@
 #include "shared/IBSTCreator.h"
 #include "shared/IPackageData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "types/ScrapHeap.h"
 #include "BSTSingletonImplicit.h"
@@ -352,9 +353,9 @@ extern "C" void BGSPackageDataList_DeleteData(BGSPackageDataList* self)
             }
         }
         void** data = self->pDataA;
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete[](data);
         void* unk08 = self->pUIDsA;
-        MemoryManager::Instance().Deallocate(unk08, false);
+        operator delete[](unk08);
     }
     self->pDataA = nullptr;
     self->pUIDsA = nullptr;
@@ -1622,7 +1623,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IPackageData(void* apArg1, int a
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1644,7 +1645,7 @@ NameMapData* NameMapData::BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor
     BSFixedString_dtor(this);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

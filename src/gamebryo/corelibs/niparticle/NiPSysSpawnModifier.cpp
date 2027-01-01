@@ -5,7 +5,7 @@
 #include <float.h>
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c78df0  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:253
 struct Object;
@@ -179,7 +179,7 @@ void* NiPSysSpawnModifier_CreateObject()
 {
     AllocationContext context;
     context.Enter(0x3e);
-    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* memory = operator new(0x50);
     if (memory) {
         NiPSysModifier_ctor(memory);
         NiPSysSpawnModifier* object = (NiPSysSpawnModifier*)memory;
@@ -303,7 +303,7 @@ void* NiPSysSpawnModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

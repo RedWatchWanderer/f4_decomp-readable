@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
 #include "Setting.h"
@@ -30,7 +31,6 @@ class TESWorldSpace;
 
 // The game's own operator new: the memory manager's default alignment
 // @f4-second-body 0x1400030d0
-inline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
 // The infinity of every lane
 extern const __m128 DirectX_g_XMInfinity;

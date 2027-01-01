@@ -13,7 +13,7 @@
 #include <float.h>
 #include "Setting.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BGSTypedItem.h"
 #include "shared/IProcedureTreeExecState.h"
 #include "Actor.h"
@@ -82,16 +82,12 @@ public:
     MovementParameters() : speedRun(-1.0f), speedSprint(-1.0f), speedSneak(-1.0f),
                            rotateWalk(-1.0f), rotateRun(-1.0f), rotateSprint(-1.0f) {}
     virtual ~MovementParameters();
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
     uint32_t padC;
     DefaultFloat speedWalk;
     float speedRun, speedSprint, speedSneak, rotateWalk, rotateRun, rotateSprint;
 };
 // An actor's queue of pathing messages, with its lock.  src: PC_PDB_2019 (class name); layout src: reasoned
 struct BSActorPathingMessageQueue : public BSIntrusiveRefCounted {
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
     SmallArray messages;     // +08
     BSReadWriteLock lock;    // +30
 };
@@ -556,7 +552,7 @@ void BGSRangeFormationsSingleton::AddFollower(ActorHandle ahFollower, ActorHandl
     RangeLeaderInfo* pinfo = 0;
     LeaderInfoMap.GetAt(ahLeader, pinfo);
     if (!pinfo) {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(RangeLeaderInfo), 0, false);
+        void* memory = operator new(sizeof(RangeLeaderInfo));
         pinfo = memory ? new (memory) RangeLeaderInfo : 0;
         LeaderInfoMap.SetAt(ahLeader, pinfo);
     }
@@ -592,10 +588,6 @@ struct ParameterArray
 class BGSProcedureBase
 {
 public:
-    void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     void operator delete(void* memory);
 
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}

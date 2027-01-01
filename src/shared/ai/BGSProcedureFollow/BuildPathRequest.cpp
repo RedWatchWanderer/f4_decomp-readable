@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "MagicTarget.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "TESForm.h"
@@ -9,18 +9,6 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSPathingLocation.h"
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x1406df100 (function name, parameter and local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts and

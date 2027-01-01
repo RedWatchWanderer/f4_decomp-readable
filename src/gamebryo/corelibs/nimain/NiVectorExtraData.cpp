@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiVectorExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include "types/NiRTTI.h"
@@ -272,7 +272,7 @@ void* NiVectorExtraData::NiVectorExtraData_scalar_deleting_dtor(unsigned int fla
 {
 	this->NiVectorExtraData::~NiVectorExtraData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

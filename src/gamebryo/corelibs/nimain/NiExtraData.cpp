@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <atomic>
 #include <windows.h>
@@ -760,7 +760,7 @@ extern "C" NiExtraData* NiExtraData_scalar_deleting_dtor(NiExtraData* self, uint
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

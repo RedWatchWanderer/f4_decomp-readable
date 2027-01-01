@@ -15,7 +15,7 @@
 #include "NiObjectNET.h"
 #include "types/NiInterpolator.h"
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c74e00  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:67
 namespace ns_NiPSysModifierActiveCtlr_CreateClone {
@@ -47,7 +47,7 @@ struct NiPSysModifierActiveCtlr
 NiObject* NiPSysModifierActiveCtlr_CreateClone(NiPSysModifierActiveCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysModifierActiveCtlr_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysModifierActiveCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysModifierActiveCtlr));
 	NiPSysModifierActiveCtlr* clone;
 	if (memory) {
 		NiPSysModifierBoolCtlr_ctor(memory);
@@ -414,7 +414,7 @@ void* NiPSysModifierActiveCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

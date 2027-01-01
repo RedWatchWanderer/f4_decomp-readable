@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include <new>
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c67620  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:124
 void NiTimeController_LoadBinary();
@@ -198,7 +198,7 @@ void* NiPSysUpdateCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiTimeController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -12,7 +12,7 @@
 #include "shared/NiColor.h"
 #include "NiExtraData.h"
 #include "types/NiRTTI.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bd0e80  gamebryo/corelibs/nimain/NiColorExtraData.cpp:54
 struct Object;
@@ -282,7 +282,7 @@ void* NiColorExtraData::NiColorExtraData_scalar_deleting_dtor(unsigned int flags
 {
 	this->NiColorExtraData::~NiColorExtraData();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

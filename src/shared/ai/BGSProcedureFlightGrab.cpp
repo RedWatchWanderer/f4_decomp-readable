@@ -38,7 +38,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "NiPoint3.h"
 #include "Actor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406d8760  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1316,7 +1316,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureFlightGrab(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1334,7 +1334,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFlightGrab(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1350,7 +1350,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureFlightGrabParamTypes(void
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1367,7 +1367,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureFlightGrabExecState(Polymorp
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1392,7 +1392,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureFlightGrab_ScalarDeleting
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1416,7 +1416,7 @@ void* BGSProcedureFlightGrab::BGSProcedureFlightGrab_scalar_deleting_dtor(unsign
 {
 	this->BGSProcedureFlightGrab::~BGSProcedureFlightGrab();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1454,7 +1454,7 @@ extern "C" BGSProcedureFlightGrabExecState* BGSProcedureFlightGrabExecState_scal
     }
     self->vtable = (void**)&IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

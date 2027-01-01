@@ -57,6 +57,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406d3c10  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -3348,7 +3349,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureFlee_ScalarDeletingDest
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3365,7 +3366,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureFlee(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3381,7 +3382,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureFleeParamTypes(void* apAr
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3398,7 +3399,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureFleeExecState(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3436,7 +3437,7 @@ BSTArrayRefCounted_BSPathingAvoidNode* BSTArrayRefCounted_scalar_deleting_dtor_B
     BSTArrayHeapAllocator_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3460,7 +3461,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureFlee_ScalarDeletingDestru
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -3483,7 +3484,7 @@ BGSProcedureFlee* BGSProcedureFlee_scalar_deleting_dtor(BGSProcedureFlee* self, 
     self->vftable = BGSProcedureFlee_vftable;
     BGSProcedureBase_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3498,7 +3499,7 @@ void* BGSProcedureFleeExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSProcedureFleeExecState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

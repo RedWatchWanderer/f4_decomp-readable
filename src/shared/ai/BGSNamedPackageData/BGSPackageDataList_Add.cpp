@@ -1,10 +1,7 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IPackageData.h"
 
-// The game's global array operators, inlined.  src: symbol map (??_U, ??_V)
-inline void* operator new[](size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-inline void operator delete[](void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 
 // src: PC_PDB_2019

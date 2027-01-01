@@ -9,7 +9,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c6e0a0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:219
 namespace ns_NiPSysDragFieldModifier_CreateClone {
@@ -45,7 +45,7 @@ struct NiPSysDragFieldModifier
 NiObject* NiPSysDragFieldModifier_CreateClone(NiPSysDragFieldModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysDragFieldModifier_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysDragFieldModifier), 0, false);
+	void* memory = operator new(sizeof(NiPSysDragFieldModifier));
 	NiPSysDragFieldModifier* clone;
 	if (memory) {
 		NiPSysFieldModifier_ctor(memory);
@@ -223,7 +223,7 @@ NiPSysDragFieldModifier* NiPSysDragFieldModifier_CreateObject()
     SavedState saved;
     saved.value = etMemContextS;
     etMemContextS = 0x3e;
-    NiPSysDragFieldModifier* pkObject = (NiPSysDragFieldModifier*)MemoryManager::Instance().Allocate(0x60, 0, false);
+    NiPSysDragFieldModifier* pkObject = (NiPSysDragFieldModifier*)operator new(0x60);
     if (pkObject)
     {
         NiPSysFieldModifier_ctor(pkObject);
@@ -465,7 +465,7 @@ void* NiPSysDragFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

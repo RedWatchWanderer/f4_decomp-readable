@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stddef.h>
 #include <stdint.h>
@@ -269,7 +269,7 @@ extern "C" NiBinaryExtraData* NiBinaryExtraData_scalar_deleting_dtor(NiBinaryExt
     self->m_pcBinaryData = nullptr;
     NiExtraData_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

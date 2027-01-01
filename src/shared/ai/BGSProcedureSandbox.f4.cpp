@@ -15,6 +15,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/BGSTypedItem.h"
@@ -941,8 +942,6 @@ public:
 };
 // An actor's queue of pathing messages, with its lock.  src: PC_PDB_2019 (class name); layout src: reasoned
 struct BSActorPathingMessageQueue : public BSIntrusiveRefCounted {
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     SmallArray messages;     // +08
     BSReadWriteLock lock;    // +30
@@ -2183,7 +2182,7 @@ void BSTArrayBase_ctor(BSTArrayBase* array);
 
 inline void* AllocateMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // The reference-counted part of a reference.
@@ -2916,10 +2915,6 @@ class BSActorPathingMessageQueue {
 public:
   long uiRefCount;
 
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size,
-                         0, false);
-  }
   struct Messages {
     unsigned capacity;
     __declspec(align(8)) char localMessages[24];
@@ -3196,10 +3191,6 @@ struct ParameterArray
 class BGSProcedureBase
 {
 public:
-    void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     void operator delete(void* memory);
 
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}

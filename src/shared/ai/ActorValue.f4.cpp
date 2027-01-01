@@ -8,6 +8,7 @@
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "Setting.h"
 #include "shared/BGSLocalizedString.h"
@@ -137,7 +138,7 @@ ActorValueInfo* ActorValue::RegisterActorValue(int aiOldActorValue, const char* 
                                                uint32_t auiSortIndex, uint32_t auFlags, DerivationFunction apDerivationFunction,
                                                uint32_t auiNumDependentActorValues, ...)
 {
-    ActorValueInfo* pMemory = reinterpret_cast<ActorValueInfo*>(MemoryManager::Instance().Allocate(0x190, 0, false));
+    ActorValueInfo* pMemory = reinterpret_cast<ActorValueInfo*>(operator new(0x190));
     ActorValueInfo* pinfo;
     if (pMemory != nullptr)
         pinfo = ActorValueInfo_ctor_int(pMemory, aiOldActorValue, apEditorID, aeAVType, auFlags);

@@ -5,7 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <type_traits>
 #include "BSFixedString.h"
@@ -1271,10 +1271,6 @@ struct MemoryContext {
 
 struct BranchData {
     BranchData() : a(0), b(0), c(0) {}
-    void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     unsigned __int64 a;
     unsigned b;
     unsigned char c;
@@ -2866,7 +2862,7 @@ extern "C" void BGSProcedureTreeSimultaneous_SetFlagOverrides(BGSProcedureTreeSi
 {
     void* oldPtr = self->pFlagOverrides;
     if (oldPtr != nullptr) {
-        MemoryManager::Instance().Deallocate(oldPtr, false);
+        operator delete(oldPtr);
     }
     self->pFlagOverrides = apOverrides;
 }
@@ -2944,11 +2940,11 @@ void BGSProcedureTreeSimultaneous::Load(TESFile* apFile)
     BGSProcedureTreeBranch::Load(apFile);
     const CHUNK_ID echunkID = apFile->GetTESChunk();
     if (echunkID == CHUNK_PFO2) {
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(BGSPackageFlagOverrides), 0, false);
+        void* pMemory = operator new(sizeof(BGSPackageFlagOverrides));
         pFlagOverrides = pMemory ? new (pMemory) BGSPackageFlagOverrides : 0;
         pFlagOverrides->Load(apFile);
     } else if (echunkID == CHUNK_PFOR) {
-        void* pMemory = MemoryManager::Instance().Allocate(sizeof(BGSPackageFlagOverrides), 0, false);
+        void* pMemory = operator new(sizeof(BGSPackageFlagOverrides));
         pFlagOverrides = pMemory ? new (pMemory) BGSPackageFlagOverrides : 0;
         pFlagOverrides->Load_DEPRECATED(apFile);
     }
@@ -4816,7 +4812,7 @@ void* DeleteBGSTypedItemOfBGSProcedureTreeProcedure(void* object, uint32_t flags
     TESCondition_dtor(static_cast<unsigned char*>(object) + 8);
     *static_cast<const void* const**>(object) = IProcedureTreeItem_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4856,7 +4852,7 @@ void* BGSProcedureTreeProcedure_scalar_deleting_dtor(BGSProcedureTreeProcedure* 
     apArg1->m0 = IProcedureTreeItem_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

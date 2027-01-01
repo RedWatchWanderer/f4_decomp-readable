@@ -8,6 +8,7 @@
 #include "Setting.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint4.h"
 #include "NiAVObject.h"
 #include "types/NiPlane.h"
@@ -42,11 +43,6 @@ public:
 
     MEM_CONTEXT eOldContext;
 };
-
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
 // The points (1, 0, 0) and (0, 1, 0) in .data; likely the unit X and Y axis constants (guess).
 extern const NiPoint3 NiPoint3_UNIT_X;

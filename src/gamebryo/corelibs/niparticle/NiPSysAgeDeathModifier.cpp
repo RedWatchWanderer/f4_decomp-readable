@@ -10,6 +10,7 @@
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c69ee0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:104
 namespace ns_NiPSysAgeDeathModifier_CreateClone {
@@ -44,7 +45,7 @@ struct ContextSave_NiPSysAgeDeathModifier_CreateClone
 NiObject* NiPSysAgeDeathModifier_CreateClone(NiPSysAgeDeathModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysAgeDeathModifier_CreateClone save(0x3E);
-	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysAgeDeathModifier), 0, false);
+	void* memory = operator new(sizeof(NiPSysAgeDeathModifier));
 	NiPSysAgeDeathModifier* clone;
 	if (memory) {
 		NiPSysModifier_ctor(memory);
@@ -446,7 +447,7 @@ void* NiPSysAgeDeathModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

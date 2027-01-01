@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nisystem/NiFile in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -244,7 +244,7 @@ extern "C" void* NiFile_ctor_char(void* mem, void* src, uint32_t a, uint64_t b);
 
 extern "C" void* NiFile_DefaultFileCreateFunc(void* pcName, uint32_t eMode, uint32_t uiSize)
 {
-    void* mem = MemoryManager::Instance().Allocate(0x50, 0, false);
+    void* mem = operator new(0x50);
     if (mem != nullptr) {
         return NiFile_ctor_char(mem, pcName, eMode, uiSize);
     }

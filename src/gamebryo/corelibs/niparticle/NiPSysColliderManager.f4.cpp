@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysColliderManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "types/NiCloningProcess.h"
@@ -84,11 +84,6 @@ class NiPSysColliderManager : public NiPSysModifier_ctor_
 {
 public:
     NiPSysColliderManager() throw() { m_spColliders.m_pObject = 0; }
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
 

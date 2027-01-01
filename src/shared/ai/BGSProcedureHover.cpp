@@ -25,7 +25,7 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/BSPathingRequest.h"
 #include "shared/IProcedureTreeExecState.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESObjectCELL.h"
 #include "AIProcess.h"
 #include "Actor.h"
@@ -1431,7 +1431,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureHover(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1449,7 +1449,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureHover(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1465,7 +1465,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureHoverParamTypes(void* apA
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1482,7 +1482,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureHoverExecState(PolymorphicOb
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1495,7 +1495,7 @@ namespace ns_BSTDerivedCreator_BGSProcedureHover_IProcedure_scalar_deleting_dtor
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -1542,7 +1542,7 @@ void* BGSProcedureHover::BGSProcedureHover_scalar_deleting_dtor(unsigned int fla
 {
 	this->BGSProcedureHover::~BGSProcedureHover();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1586,7 +1586,7 @@ void* BGSProcedureHoverExecState_scalar_deleting_dtor(BGSProcedureHoverExecState
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

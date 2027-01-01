@@ -15,7 +15,7 @@
 #include "types/NiNode.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
 #include "shared/NiBinaryStream.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c65330  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:110
 namespace ns_NiPSysMeshUpdateModifier_CreateClone {
@@ -86,7 +86,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_CreateClone(NiPSysMeshUpdateM
     context.Enter(0x3e);
 
     NiPSysMeshUpdateModifier* allocation = static_cast<NiPSysMeshUpdateModifier*>(
-        MemoryManager::Instance().Allocate(sizeof(NiPSysMeshUpdateModifier), 0, false));
+        operator new(sizeof(NiPSysMeshUpdateModifier)));
     NiPSysMeshUpdateModifier* clone = allocation ? InitializeMeshModifier(allocation) : 0;
     NiPSysMeshUpdateModifier_CopyMembers(source, clone, kCloning);
 
@@ -598,7 +598,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_scalar_deleting_dtor(NiPSysMe
     NiPSysModifier_dtor(modifier);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(modifier, false);
+        operator delete(modifier);
     }
     return modifier;
 }

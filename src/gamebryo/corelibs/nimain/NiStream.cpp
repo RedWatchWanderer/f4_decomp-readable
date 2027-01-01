@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <cstring>
 #include "NiObject.h"
@@ -3643,7 +3644,7 @@ void* NiTArray_scalar_deleting_dtor_NiStream(ArrayObject* self, uint32_t flags)
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3669,7 +3670,7 @@ void* NiTLargeArray_scalar_deleting_dtor_NiTMallocInterface(NiTLargeArray_unsign
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3695,7 +3696,7 @@ void* NiTLargeArray_scalar_deleting_dtor_NiPointer(NiTLargeArray* self, uint32_t
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3721,7 +3722,7 @@ void* NiTLargeArray_scalar_deleting_dtor_BSFixedString(NiTLargeArray_BSFixedStri
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3747,7 +3748,7 @@ void* NiTLargeObjectArray_NiPointer_NiObject_scalar_deleting_dtor(NiTLargeObject
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3773,7 +3774,7 @@ void* NiTLargeObjectArray_BSFixedString_scalar_deleting_dtor(NiTLargeObjectArray
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3799,7 +3800,7 @@ void* NiTLargePrimitiveArray_unsigned_int_scalar_deleting_dtor(NiTLargePrimitive
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -3831,7 +3832,7 @@ NiTMapBase* NiTMapBase::NiTMapBase_scalar_deleting_dtor_ushort(uint32_t flags)
     NiFree_NiMemoryDefines(m_ppkHashTable);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3859,7 +3860,7 @@ void* NiTMapBase_scalar_deleting_dtor_char_NiObject(NiTMapBase* apArg1, int apAr
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3887,7 +3888,7 @@ void* NiTMapBase_scalar_deleting_dtor_NiTPointerAllocator_NiObject(NiTMapBase* a
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3918,7 +3919,7 @@ void* NiTPointerMap_char_unsigned_short_scalar_deleting_dtor(NiTPointerMap_char_
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3949,7 +3950,7 @@ void* NiTPointerMap_char_NiObject_cdecl_void_scalar_deleting_dtor(NiTPointerMap_
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3983,7 +3984,7 @@ void* NiTPointerMap_NiObject_unsigned_int_scalar_deleting_dtor(NiTMap* self, uns
     NiFree(self->m_pData);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -4008,7 +4009,7 @@ void* NiTPrimitiveArray_void_cdecl_NiStream_NiObject_scalar_deleting_dtor(ArrayO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -4027,7 +4028,7 @@ void* ScalarDeletingDestructor(NiTStringPointerMap<unsigned short>* object, unsi
 {
     NiTStringTemplateMap_dtor_ushort(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4047,7 +4048,7 @@ void* ScalarDeletingDestructor(NiTStringPointerMap<NiObject* (*)()>* object, uns
 {
     NiTStringTemplateMap_dtor_NiObject(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4067,7 +4068,7 @@ void* ScalarDeletingDestructor(NiTStringTemplateMap<NiTPointerMap<const char*, u
 {
     NiTStringTemplateMap_dtor_ushort(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4089,7 +4090,7 @@ void* ScalarDeletingDestructor(NiTStringTemplateMap<NiTPointerMap<const char*, N
 {
     NiTStringTemplateMap_dtor_NiObject(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4107,7 +4108,7 @@ void* ScalarDeletingDestructor(NiStream* object, unsigned int flags)
 {
     NiStream_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4534,7 +4535,7 @@ void NiTMallocInterface_void_cdecl_NiStream_NiObject_Deallocate(void)
 namespace ns_NiTNewInterface_BSFixedString_Deallocate {
 inline void Free_141bbe410(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete[](memory);
 }
 
 void NiTNewInterface_BSFixedString_Deallocate(BSFixedString_dtor_* pArray)

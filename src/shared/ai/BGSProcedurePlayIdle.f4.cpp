@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include "shared/BGSTypedItem.h"
@@ -323,7 +323,7 @@ void* BGSActionData_scalar_deleting_dtor(BGSActionData* p, unsigned int uiFlags)
 {
     p->BGSActionData::~BGSActionData();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BGSActionData_scalar_deleting_dtor
@@ -367,7 +367,7 @@ void* TESActionData_scalar_deleting_dtor(TESActionData* p, unsigned int uiFlags)
 {
     p->TESActionData::~TESActionData();
     if (uiFlags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_TESActionData_scalar_deleting_dtor
@@ -400,10 +400,6 @@ struct ParameterArray
 class BGSProcedureBase
 {
 public:
-    void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     void operator delete(void* memory);
 
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
@@ -466,7 +462,6 @@ struct ActionOutput
 class BGSActionData : public ActionInput, public ActionOutput
 {
 public:
-	__forceinline static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 	virtual BGSActionData* CreateCopy() const;
 	unsigned int uiFlags;
 protected:
