@@ -16192,7 +16192,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SndCallbackEntry(Object* apObjec
 // @f4 0x141ae0570
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CategoryChangeCrossfade {
 // The object holding the block and a slot cleared on destruction.
-// src: reasoned name
+// Original: BSTScatterTableEntry<unsigned int,BSTSmartPointer<(anonymous namespace)::CategoryChangeCrossfade,BSTSmartPointerIntru.... src: reasoned name
 struct RefOwner {
     char pad00[8];              // +0x00
     RefCountedBlock* Value;     // +0x08
@@ -16557,7 +16557,7 @@ extern "C" void QueuedFile_dtor(AudioLoadTask* self);
 
 // Scalar deleting destructor: publishes the task's vtable, drops the live-task
 // count, runs the teardown and, when flag bit 0 is set, frees the task.
-// src: RTTI (??_7AudioLoadTask@@6B@) + reasoned name
+// Original: AudioLoadForPlaybackTask::scalar deleting destructor. src: RTTI (??_7AudioLoadTask@@6B@) + reasoned name
 AudioLoadTask* AudioLoadTask_Delete(AudioLoadTask* self, uint32_t aFlags)
 {
     *(void**)self = AudioLoadTask_vftable;

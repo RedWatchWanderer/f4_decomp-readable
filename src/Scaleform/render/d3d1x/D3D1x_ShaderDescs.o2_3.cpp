@@ -1561,7 +1561,7 @@ extern "C" void *ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dYUVEAlphaTexDensity_At
 extern "C" void *ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dYUVEAlphaTexDensity_Attributes_3_SemanticName;
 extern "C" void *ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dYUVEAlphaTexDensity_Attributes_3_SemanticIndex;
 
-// src: reasoned name - seeds one setting from its default and clears the eight following handles.
+// Original: dynamic initializer for 'Scaleform::Render::D3D1x::ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dYUVEAlphaTexDensity'. src: reasoned name - seeds one setting from its default and clears the eight following handles.
 void ResetSettingsBlock()
 {
     ShaderDesc_VS_D3D1xFL10X_VBatchPosition3dYUVEAlphaTexDensity_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VBatchPosition3dTexTGEAlpha_size;
@@ -2939,7 +2939,7 @@ extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedTexTGCxform_
 extern uint32_t ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGCxform_BinarySize;
 extern char ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGCxform_Attributes_1_Name[0x60];
 
-// src: reasoned name (static initializer: copies the default value and clears the 0x60-byte table)
+// Original: dynamic initializer for 'Scaleform::Render::D3D1x::ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGCxform'. src: reasoned name (static initializer: copies the default value and clears the 0x60-byte table)
 void InitStaticTable()
 {
     ShaderDesc_VS_D3D1xFL10X_VInstancedTexTGCxform_BinarySize = Scaleform_Render_D3D1x_pBinary_D3D1xFL10X_VInstancedTexTGCxform_size;
@@ -6051,7 +6051,7 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTe
 
 // @f4 0x142b2d530  Scaleform/render/d3d1x/D3D1x_ShaderDescs.cpp:37553
 // Reloads the cached counter and clears the active result slots.
-// src: reasoned name - resets a block of global state to a fresh counter value.
+// Original: dynamic initializer for 'Scaleform::Render::D3D1x::ShaderDesc_VS_D3D1xFL11X_VInstancedPosition3dTexTGCxformEAlpha'. src: reasoned name - resets a block of global state to a fresh counter value.
 void ResetGlobalSearchState()
 {
     extern int32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedPosition3dTexTGCxformEAlpha_size;
@@ -7129,7 +7129,7 @@ void init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedYUVCxformEAl
 
 // @f4 0x142b2e130  Scaleform/render/d3d1x/D3D1x_ShaderDescs.cpp:38809
 namespace ns_init_Scaleform_Render_D3D1x_ShaderDesc_VS_D3D1xFL11X_VInstancedYUVEAlpha {
-// Globals this routine touches, each bound to its original address.  src: reasoned name (the mirrored counter and the
+// Globals this routine touches, each bound to its original address.  Original: dynamic initializer for 'Scaleform::Render::D3D1x::ShaderDesc_VS_D3D1xFL11X_VInstancedYUVEAlpha'. src: reasoned name (the mirrored counter and the
 // cleared cache slots are the only state this reset writes).
 extern uint32_t Scaleform_Render_D3D1x_pBinary_D3D1xFL11X_VInstancedTexTGEAlpha_size;  // live value copied into the mirror
 extern uint32_t ShaderDesc_VS_D3D1xFL11X_VInstancedYUVEAlpha_BinarySize;  // mirrored copy of the live value

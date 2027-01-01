@@ -1671,7 +1671,7 @@ struct OwnedMember140e8 {
     char member[8];
 };
 
-// src: reasoned name (scalar deleting destructor: destroys the member at +8, then frees to the heap pool)
+// Original: BSTTuple<unsigned int,AnimationStanceFireLocationData<NiPoint3> >::scalar deleting destructor. src: reasoned name (scalar deleting destructor: destroys the member at +8, then frees to the heap pool)
 OwnedMember140e8* BSTTuple_scalar_deleting_dtor_AnimationStanceFireLocationData_NiPoint3(OwnedMember140e8* obj, unsigned int flags)
 {
     AnimationStanceFireLocationData_NiPoint3_dtor(obj->member);
@@ -3429,7 +3429,7 @@ namespace ns_init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProce
 // init_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProcess_MiddleHigh: 32 bytes.
 // One-time registration hook: registers the global state object, then hands
 // the dispatcher its work item in tail position.
-// src: reasoned name from call graph (init hook -> dispatch).
+// Original: dynamic initializer for 'BGSTypedItem<BGSProcedureTreeStackedExecState,BGSProcedureTreeOneChildExecState>::TypeName'. src: reasoned name from call graph (init hook -> dispatch).
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 extern char atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_AIProcess_MiddleHigh;
@@ -3705,7 +3705,7 @@ void atexit_EditorDeadClothCacheExtraData_ExtraDataStr() { BSFixedString_dtor(&E
 // @f4 0x142bdfa00
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

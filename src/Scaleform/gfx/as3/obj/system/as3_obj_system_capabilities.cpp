@@ -4779,7 +4779,7 @@ void* Scaleform_GFx_AS3_Classes_fl_system_Capabilities_manufacturerGet();
 
 extern HavokCreateEntry Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_17;
 
-// src: reasoned name (static initializer storing a create function and cleared flags)
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Classes::fl_system::Capabilities,17,Scaleform::GFx::ASString>::M...'. src: reasoned name (static initializer storing a create function and cleared flags)
 void init_Scaleform_GFx_AS3_ThunkFunc0_Method_Capabilities_17()
 {
     HavokCreateEntry entry = {Scaleform_GFx_AS3_Classes_fl_system_Capabilities_manufacturerGet, HavokCreateFlags()};

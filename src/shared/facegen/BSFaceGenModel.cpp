@@ -1217,7 +1217,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenModel(void) {
 
 // @f4 0x142a53a90  shared/facegen/BSFaceGenModel.cpp:58
 namespace ns_init_BSFaceGenModelExtraData_ms_RTTI {
-// src: reasoned name
+// Original: dynamic initializer for 'BSFaceGenModelExtraData::ms_RTTI'. src: reasoned name
 
 extern unsigned char BSFaceGenModelExtraData_ms_RTTI[];
 extern unsigned char NiExtraData_ms_RTTI[];

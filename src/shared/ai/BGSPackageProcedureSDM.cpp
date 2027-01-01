@@ -5191,7 +5191,7 @@ void MemoryManager_Deallocate(void* pool, void* block, int flags);
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
-// src: reasoned name (an exec-state creator scalar deleting destructor; the base IBSTCreator destructor is inline)
+// Original: AutoRegisterCreator<BGSProcedureEatExecState,BGSProcedureTreeExecStateFactory>::scalar deleting destructor. src: reasoned name (an exec-state creator scalar deleting destructor; the base IBSTCreator destructor is inline)
 IBSTCreator<IProcedureTreeExecState>* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEatExecState(IBSTCreator<IProcedureTreeExecState>* creator, uint32_t flags)
 {
     creator->IBSTCreator<IProcedureTreeExecState>::~IBSTCreator();

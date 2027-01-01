@@ -1246,7 +1246,7 @@ BSWaterShader* BSWaterShader_ScalarDeletingDestructor(BSWaterShader* object, uin
 }   // namespace ns_BSWaterShader_scalar_deleting_dtor
 
 // @f4 0x142b4e380  bsresource/bsresourcestreamer.h:162
-// src: reasoned name (thin registration thunk: forwards the address of a
+// Original: dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'. src: reasoned name (thin registration thunk: forwards the address of a
 // callback object/function to a registrar)
 void atexit_atonexit(void (*callback)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSWaterShader();

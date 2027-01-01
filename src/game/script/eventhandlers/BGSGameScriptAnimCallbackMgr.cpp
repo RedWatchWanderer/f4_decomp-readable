@@ -6152,7 +6152,7 @@ void GameScript_Internal_AnimationEventCallback_dtor(GameScript_Internal_Animati
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-// src: reasoned name from dropping shared script storage and optionally freeing its owner.
+// Original: BSTScatterTableEntry<BSScript::Object *,BSTSmartPointer<GameScript::Internal::AnimationEventCallback,BSTSmartPointerI.... src: reasoned name from dropping shared script storage and optionally freeing its owner.
 BSTScatterTableEntry* DestroySharedScriptStorageOwner(BSTScatterTableEntry* owner, uint32_t flags)
 {
     GameScript_Internal_AnimationEventCallback* storage = owner->Value;

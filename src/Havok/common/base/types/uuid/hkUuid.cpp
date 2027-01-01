@@ -533,7 +533,7 @@ extern "C" Quad* hkUuid_ctor_uint(Quad* self, int32_t first, int32_t second, int
                                int32_t fourth);
 extern "C" Quad s_nilUuid;
 
-// Zeroes the shared quad.  src: reasoned name
+// Zeroes the shared quad.  Original: dynamic initializer for 's_nilUuid'. src: reasoned name
 void ResetQuad()
 {
     hkUuid_ctor_uint(&s_nilUuid, 0, 0, 0, 0);

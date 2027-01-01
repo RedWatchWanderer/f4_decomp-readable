@@ -6991,7 +6991,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x8.
+// Original: BSTValueEventSink<PlayerAmmoCountEvent>::BSTEventValueData::scalar deleting destructor. src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x8.
 struct BSTValueEventSink_PlayerAmmoCountEvent_BSTEventValueData {
     char unk00[0x8];
     bool OptionalValue_hasValue;  // 8
@@ -9512,7 +9512,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a784e0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -9557,7 +9557,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDAmmoCounter()
 // @f4 0x142bc8030
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

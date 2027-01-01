@@ -139,7 +139,7 @@ extern float DEG_1_NiSystemPCH;   // live scale input
 extern float DEG_15_NiSystemPCH;   // cached output
 
 // RecomputeCachedScale — caches the product of a live engine float and a fixed factor.
-// src: reasoned name (multiplies two engine globals and stores the cached result).
+// Original: dynamic initializer for 'DEG_15'. src: reasoned name (multiplies two engine globals and stores the cached result).
 void RecomputeCachedScale() {
     DEG_15_NiSystemPCH = 15.0f * DEG_1_NiSystemPCH;
 }

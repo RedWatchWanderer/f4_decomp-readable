@@ -1609,7 +1609,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 // @f4 0x1429c5a70  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1839,7 +1839,7 @@ extern "C" float vHk2BSScaleSC_TESObjectCONT;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectCONT;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESObjectCONT;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESObjectCONT()
 {
     float v = fHk2BSScaleSC_TESObjectCONT;

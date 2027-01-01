@@ -202,7 +202,7 @@ bool BSiStateTaggingListenerSingleton_lambda_de6effba_helper_func_cdecl(ManagedO
 
 // @f4 0x1416fd800
 namespace ns_BSiStateTaggingListenerSingleton_scalar_deleting_dtor {
-// The singleton's virtual interface.  src: reasoned name
+// The singleton's virtual interface.  Original: BSiStateTaggingListenerSingleton::scalar deleting destructor. src: reasoned name
 struct BSiStateTaggingListenerSingletonVtable {
     void* slot0;
 };

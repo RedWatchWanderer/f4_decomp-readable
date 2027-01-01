@@ -4196,7 +4196,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x1.
+// Original: BSTValueEventSink<RolloverSuppressedEvent>::BSTEventValueData::scalar deleting destructor. src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x1.
 struct BSTValueEventSink_RolloverSuppressedEvent_BSTEventValueData {
     char unk00[0x1];
     bool OptionalValue_hasValue;  // 1
@@ -11205,7 +11205,7 @@ struct HandleTableEntry
 
 extern HandleTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
-// src: reasoned name (exit-time destructor: releases every object reference in the handle table, back to front)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (exit-time destructor: releases every object reference in the handle table, back to front)
 void ReleaseHandleTableReferences()
 {
     int i = 0x1fffff;

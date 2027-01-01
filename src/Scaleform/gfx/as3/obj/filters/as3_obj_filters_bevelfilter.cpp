@@ -4444,7 +4444,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::BevelFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -4559,7 +4559,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::BitmapFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -4838,7 +4838,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::BlurFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -4978,7 +4978,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::ColorMatrixFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -5179,7 +5179,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::DisplacementMapFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -5400,7 +5400,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::DropShadowFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -5539,7 +5539,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_filters::GlowFilter::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();

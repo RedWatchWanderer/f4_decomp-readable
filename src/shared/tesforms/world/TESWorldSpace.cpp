@@ -11519,7 +11519,7 @@ void SettingT_GameSettingCollection_InitCollection();
 void atexit_uDefaultLevelZone01min();
 int atexit_atonexit(void (*func)());
 
-// src: reasoned name (static initializer: registers an entry under a scoped thread context, then queues its cleanup)
+// Original: dynamic initializer for '(anonymous namespace)::uDefaultLevelZone01min'. src: reasoned name (static initializer: registers an entry under a scoped thread context, then queues its cleanup)
 int RegisterStaticEntry()
 {
     uint32_t savedContext = etMemContextS;
@@ -11973,7 +11973,7 @@ extern "C" float vBS2HkScaleSC_TESWorldSpace;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESWorldSpace;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESWorldSpace;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESWorldSpace()
 {
     float v = fBS2HkScaleSC_TESWorldSpace;
@@ -11990,7 +11990,7 @@ extern "C" float vHk2BSScaleSC_TESWorldSpace;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESWorldSpace;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESWorldSpace;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESWorldSpace()
 {
     float v = fHk2BSScaleSC_TESWorldSpace;
@@ -12003,7 +12003,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESWorldSpace()
 // @f4 0x142b6adb0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

@@ -12,7 +12,7 @@ extern "C" uint8_t BSSceneGraph_fDefault1stPersonFOV[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'BSSceneGraph::fDefault1stPersonFOV'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -33,7 +33,7 @@ extern "C" uint8_t BSSceneGraph_fDefaultWorldFOV[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'BSSceneGraph::fDefaultWorldFOV'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -54,7 +54,7 @@ extern "C" uint8_t BSSceneGraph_fNear1stPersonDistance[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'BSSceneGraph::fNear1stPersonDistance'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -75,7 +75,7 @@ extern "C" uint8_t BSSceneGraph_fNearDistance[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'BSSceneGraph::fNearDistance'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -95,7 +95,7 @@ extern "C" uint8_t BSSceneGraph_fNoLODFarDistanceMax[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'BSSceneGraph::fNoLODFarDistanceMax'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -115,7 +115,7 @@ extern "C" uint8_t BSSceneGraph_fNoLODFarDistanceMin[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'BSSceneGraph::fNoLODFarDistanceMin'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -136,7 +136,7 @@ extern "C" uint8_t BSSceneGraph_fNoLODFarDistancePct[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'BSSceneGraph::fNoLODFarDistancePct'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

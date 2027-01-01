@@ -663,7 +663,7 @@ extern "C" uint8_t IPackageData_vftable[];
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
-// The package-data object.  src: reasoned name
+// The package-data object.  Original: BGSPackageDataTopic::scalar deleting destructor. src: reasoned name
 struct BGSPackageDataTopic
 {
     void* m_pVtable;      // 0x00

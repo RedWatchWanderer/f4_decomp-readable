@@ -2806,7 +2806,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_J
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_JobListManager {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -3815,7 +3815,7 @@ namespace ns_atexit_JobListManager_pPostPhysicsUpdateJobList {
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" int32_t MemoryManager_Instance_uiinitFence;
 
-// The session singleton; its second member is the OS handle.  src: reasoned name
+// The session singleton; its second member is the OS handle.  Original: dynamic atexit destructor for 'JobListManager::pPostPhysicsUpdateJobList'. src: reasoned name
 struct Session {
     uint8_t m_pad00[8];
     void* m_handle;  // +0x08

@@ -5043,7 +5043,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct PowerArmorModMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: PowerArmorModMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *PowerArmorModMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -5823,7 +5823,7 @@ void init_bhkConvert_vHk2BSScaleSC_PowerArmorModMenu()
 // @f4 0x142bcfb10
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

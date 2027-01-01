@@ -12,7 +12,7 @@ extern "C" uint8_t fUnsupportCastLengthS[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fUnsupportCastLengthS'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -32,7 +32,7 @@ extern "C" uint8_t fUnsupportedGravMultS[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fUnsupportedGravMultS'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

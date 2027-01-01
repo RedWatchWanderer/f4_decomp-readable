@@ -184,7 +184,7 @@ void init_DEG_75_BSHavokPCH()
 extern float DEG_1_BSHavokPCH;
 extern float DEG_90_BSHavokPCH;
 
-// src: reasoned name; dynamic initializer computing a scaled global from another global.
+// Original: dynamic initializer for 'DEG_90'. src: reasoned name; dynamic initializer computing a scaled global from another global.
 void InitScaledGlobal()
 {
     DEG_90_BSHavokPCH = 90.0f * DEG_1_BSHavokPCH;

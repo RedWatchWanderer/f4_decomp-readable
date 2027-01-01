@@ -5914,7 +5914,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGrassManager(void) 
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSGrassManager
 
 // @f4 0x1429ae3b0  shared/misc/BGSGrassManager.cpp:90
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::CellGrassDir'. src: reasoned name
 
 extern unsigned char CellGrassDir[];
 void* BSResource_ID_ctor_char_BSResourceID(void*, void*);
@@ -5982,7 +5982,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;

@@ -5639,7 +5639,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 // @f4 0x142a94500  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -5836,7 +5836,7 @@ extern float vBS2HkScaleSC_ActorMagicCaster;
 extern float vBS2HkScaleSC_m128_f32_1_ActorMagicCaster;
 extern float vBS2HkScaleSC_m128_f32_2_ActorMagicCaster;
 
-// src: reasoned name (static initializer: fills a uniform three-component value from a scalar)
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name (static initializer: fills a uniform three-component value from a scalar)
 void InitUniformVector()
 {
     vBS2HkScaleSC_ActorMagicCaster = fBS2HkScaleSC_ActorMagicCaster;

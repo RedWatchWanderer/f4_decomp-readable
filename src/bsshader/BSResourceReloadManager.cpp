@@ -1254,7 +1254,7 @@ void BSTList_NiAVObject_BSTListHeapAllocator_RemoveFirst(BSTList_NiAVObject_ptr_
 
 // @f4 0x142b4f520  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSResourceReloadManager {
-// src: reasoned name (thin registration thunk: forwards the address of a
+// Original: dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'. src: reasoned name (thin registration thunk: forwards the address of a
 // callback object/function to a registrar)
 void atexit_atonexit(void (*callback)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BSResourceReloadManager();

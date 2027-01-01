@@ -5240,7 +5240,7 @@ extern BSSpinLock MemoryManager_Instance_uiinitFence;
 
 // ReleaseSubobjectsAndFree: tears down the two owned subobjects of a tracked
 // allocation and, when the caller requests it, returns that allocation to the
-// global block manager.  // src: reasoned name
+// global block manager.  // Original: PathIdleData::scalar deleting destructor. src: reasoned name
 void* ReleaseSubobjectsAndFree(void* object, uint32_t flags)
 {
     char* self = static_cast<char*>(object);

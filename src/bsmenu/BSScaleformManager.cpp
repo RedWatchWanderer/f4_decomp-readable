@@ -1242,7 +1242,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct LoggingDisabler
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: (anonymous namespace)::LoggingDisabler::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *LoggingDisabler_scalar_deleting_dtor(unsigned int flag);
 };
 

@@ -4203,7 +4203,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 // @f4 0x142a5e980  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -4280,7 +4280,7 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureSa
 extern "C" int atexit_atonexit(void* function);
 extern "C" char atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureSandbox;
 
-void register_onexit_handler()  // src: reasoned name - onexit registration thunk
+void register_onexit_handler()  // Original: dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'. src: reasoned name - onexit registration thunk
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedureSandbox);
 }

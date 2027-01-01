@@ -6007,7 +6007,7 @@ void VatsEffectTarget_dtor(VatsEffectTarget* storage);
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
-// src: reasoned name from dropping shared script storage and optionally freeing its owner.
+// Original: BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<VatsEffectTarget,BS.... src: reasoned name from dropping shared script storage and optionally freeing its owner.
 BSTScatterTableEntry* DestroySharedScriptStorageOwner(BSTScatterTableEntry* owner, uint32_t flags)
 {
     VatsEffectTarget* storage = owner->Value;
@@ -6178,7 +6178,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hknpBSMouseSpringAction>::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)

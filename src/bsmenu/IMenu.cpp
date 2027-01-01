@@ -1111,7 +1111,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct IMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: IMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *IMenu_scalar_deleting_dtor(unsigned int flag);
 };
 

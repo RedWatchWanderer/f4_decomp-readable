@@ -8601,7 +8601,7 @@ void ModManager_ReportMod_CategoryCallback_operator_call(uint64_t arg1, uint64_t
 // @f4 0x140b78760
 namespace ns_ModManager_DownloadedTextureData_vector_deleting_dtor {
 // DestroyAndFreeBlock: destroys one object or a counted run of objects, then releases the
-// storage through the global manager.  // src: reasoned name
+// storage through the global manager.  // Original: ModManager::DownloadedTextureData::vector deleting destructor. src: reasoned name
 void BSScaleformExternalTexture_dtor(void* object);
 void MemoryManager_UpdateInitState(void* manager, BSSpinLock* lock);
 void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
@@ -11050,7 +11050,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 // @f4 0x142a86060  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -11524,7 +11524,7 @@ void atexit_ModManager_LoginObj()
 
 // @f4 0x142bcdc30
 namespace ns_atexit_ModManager_ManagerObj {
-// src: reasoned name — releases a globally cached block, then clears its state word.
+// Original: dynamic atexit destructor for 'ModManager::ManagerObj'. src: reasoned name — releases a globally cached block, then clears its state word.
 extern void* ModManager_ManagerObj;
 extern volatile uint32_t ModManager_ManagerObj_Type;   // shared state: bit 6 says the block is live
 extern void* ModManager_ManagerObj_mValue_IValue;

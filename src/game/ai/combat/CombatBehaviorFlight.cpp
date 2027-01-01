@@ -12568,7 +12568,7 @@ void atexit_registerDiveBombPathController()
 
 // @f4 0x142bec740
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_FLY_STATE {
-// src: reasoned name (thin dispatch thunk: passes a static object's address
+// Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Ac...'. src: reasoned name (thin dispatch thunk: passes a static object's address
 // to a start-up routine and lets it return straight to the caller)
 extern unsigned char CombatBehaviorTreeConditionalNode_type_FLY_STATE[];
 void BSFixedString_dtor(void* object);
@@ -12581,7 +12581,7 @@ void atexit_CombatBehaviorTreeConditionalNode_type_FLY_STATE()
 
 // @f4 0x142bec750
 namespace ns_atexit_CombatBehaviorTreeConditionalNode_type_CombatBehaviorUnaryExpression_CombatBehaviorFunc2 {
-// src: reasoned name (thin dispatch thunk: passes a static object's address
+// Original: dynamic atexit destructor for 'CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorFunc2<bool (__...'. src: reasoned name (thin dispatch thunk: passes a static object's address
 // to a start-up routine and lets it return straight to the caller)
 void BSFixedString_dtor(void*);
 extern unsigned char CombatBehaviorTreeConditionalNode_type_CombatBehaviorUnaryExpression_CombatBehaviorFunc2;

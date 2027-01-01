@@ -7554,7 +7554,7 @@ struct DamageImpactData {
 };
 
 // Destroys the object, releasing its payload and freeing the memory.
-// src: reasoned name
+// Original: DamageImpactData::scalar deleting destructor. src: reasoned name
 void* DeleteOwned(DamageImpactData* self, uint32_t flags)
 {
     NiRefObject* payload = self->spColObj;
@@ -7694,7 +7694,7 @@ struct hkMemoryRouter {
     hkMemoryAllocator* m_heap;
 };
 
-// src: reasoned name (scalar deleting destructor of a Havok referenced object freed to the thread's heap with its
+// Original: bhkCharacterStateClimbing::scalar deleting destructor. src: reasoned name (scalar deleting destructor of a Havok referenced object freed to the thread's heap with its
 // recorded size)
 hkReferencedObject* hkReferencedObject_ScalarDeletingDestructor(hkReferencedObject* object, unsigned int flags)
 {

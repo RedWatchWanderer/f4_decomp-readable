@@ -791,7 +791,7 @@ void QuestMarker::HUDFloatingQuestMarkers_QuestMarker_dtor()
 
 // @f4 0x140a37f70
 namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDFloatingQuestMarkers {
-// src: reasoned name. An object owned outright and deleted through its virtual destructor.
+// Original: std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker,std::default_delete<HUDFloatingQuestMarkers::QuestMarker> >::sca.... src: reasoned name. An object owned outright and deleted through its virtual destructor.
 class QuestMarker {
 public:
     virtual ~QuestMarker();
@@ -1104,7 +1104,7 @@ void init_bhkConvert_vHk2BSScaleSC_HUDFloatingQuestMarkers()
 // @f4 0x142bc8d10
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

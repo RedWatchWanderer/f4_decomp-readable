@@ -2521,7 +2521,7 @@ struct HandleEntry142be {
 
 extern HandleEntry142be BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
-// src: reasoned name (exit-time destructor releasing every object of a 0x200000-entry handle array)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (exit-time destructor releasing every object of a 0x200000-entry handle array)
 void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatMagicCaster()
 {
     int i = 0x1fffff;

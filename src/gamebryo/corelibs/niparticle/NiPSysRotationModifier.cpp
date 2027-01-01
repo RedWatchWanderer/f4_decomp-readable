@@ -486,7 +486,7 @@ extern "C" unsigned char MemoryManager_Instance_cbuffer[8];
 
 struct ObjStub
 {
-    // src: reasoned name - runs the base teardown, then returns the block to the pool when the flag asks for it.
+    // Original: NiPSysRotationModifier::scalar deleting destructor. src: reasoned name - runs the base teardown, then returns the block to the pool when the flag asks for it.
     void *DestroyAndRelease(unsigned int mode);
 };
 

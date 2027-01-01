@@ -3681,7 +3681,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
+// Original: CombatBehaviorMovementRequest::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
 CountedRefHolder* CombatBehaviorMovementRequest_scalar_deleting_dtor(CountedRefHolder* holder, uint32_t flags)
@@ -3812,7 +3812,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object that holds a counted reference at +0x18 on top of its base part.
+// Original: CombatMovementRequestFollowActor::scalar deleting destructor. src: reasoned name. An object that holds a counted reference at +0x18 on top of its base part.
 struct CombatMovementRequestFollowActor {
     char base[0x18];          // 00 (destroyed by the base destructor)
     CountedRefObject* spPath;  // 18
@@ -6020,7 +6020,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatBehaviorMovementRequest()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMovementRequest {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

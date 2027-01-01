@@ -8722,7 +8722,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
+// Original: NiPointer<CombatArea>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
 NiPointer* NiPointer_CombatArea_scalar_deleting_dtor(NiPointer* holder, uint32_t flags)
@@ -8762,7 +8762,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
+// Original: NiPointer<CombatObject>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
 NiPointer* NiPointer_CombatObject_scalar_deleting_dtor(NiPointer* holder, uint32_t flags)
@@ -11480,7 +11480,7 @@ extern int32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern int32_t CombatEventT_CombatAreaChangedEvent_uiEventID;
 
 // Snapshots the global counter and advances it by one.
-// src: reasoned name from behaviour (post-increment of a global counter)
+// Original: dynamic initializer for 'CombatEventT<CombatAreaChangedEvent>::uiEventID'. src: reasoned name from behaviour (post-increment of a global counter)
 void AdvanceGlobalCounter() {
     int32_t previous = CombatEvent_GenerateEventID_uiEventTypeCounter;
     CombatEventT_CombatAreaChangedEvent_uiEventID = previous;

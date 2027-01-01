@@ -1147,7 +1147,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a78b70  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1296,7 +1296,7 @@ extern float fHk2BSScaleSC_HUDCompassMarker;
 extern float vHk2BSScaleSC_HUDCompassMarker;
 extern float vHk2BSScaleSC_m128_f32_1_HUDCompassMarker;
 extern float vHk2BSScaleSC_m128_f32_2_HUDCompassMarker;
-// src: reasoned name; initializes three floating-point components from one default.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name; initializes three floating-point components from one default.
 void InitializeUniformFloatComponents()
 {
     float value = fHk2BSScaleSC_HUDCompassMarker;
@@ -1309,7 +1309,7 @@ void InitializeUniformFloatComponents()
 // @f4 0x142bc82c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

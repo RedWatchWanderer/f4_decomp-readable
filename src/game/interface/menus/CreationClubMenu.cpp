@@ -9248,7 +9248,7 @@ void CreationChanged_ConfirmResetCallback::CreationClub_CreationChanged_ConfirmR
 // @f4 0x140b5bd50
 namespace ns_CreationClub_DownloadedTextureData_vector_deleting_dtor {
 // CreationClub_DownloadedTextureData_vector_deleting_dtor: destroys one object or a counted run of objects, then releases the
-// storage through the global manager.  // src: reasoned name
+// storage through the global manager.  // Original: CreationClub::DownloadedTextureData::vector deleting destructor. src: reasoned name
 void BSScaleformExternalTexture_dtor(void* object);
 void MemoryManager_UpdateInitState(void* manager, BSSpinLock* lock);
 void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
@@ -9925,7 +9925,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct CreationClubMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: CreationClubMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *CreationClubMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -13260,7 +13260,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_C
 // @f4 0x142a85900  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -13596,7 +13596,7 @@ void init_CreationClub_strLastUsername()
 // @f4 0x142bcd0d0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

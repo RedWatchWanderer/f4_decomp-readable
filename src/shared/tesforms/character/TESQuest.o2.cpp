@@ -3220,7 +3220,7 @@ void MemoryManager_Deallocate(void* pool, void* block, int flags);
 extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 
-// src: reasoned name (scalar deleting destructor of a pooled object with an empty destructor)
+// Original: BSTScrapSet<TESQuest const *>::Entry::scalar deleting destructor. src: reasoned name (scalar deleting destructor of a pooled object with an empty destructor)
 void* PooledObject_DeletingDestructor(void* object, unsigned int flags)
 {
     if (flags & 1) {
@@ -9804,7 +9804,7 @@ void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_
 // @f4 0x1429d7070  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -10163,7 +10163,7 @@ void init_sQuestFactory()
 // @f4 0x1429d74e0  bshavok/bhkconvert.h:61
 namespace ns_init_bhkConvert_vBS2HkScaleSC_TESQuest {
 // Fills a three-float global (x, y, z) with one value from another global.
-// src: reasoned name unknown; kept as the placeholder.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name: a placeholder.
 
 extern float fBS2HkScaleSC_TESQuest;
 extern float vBS2HkScaleSC_TESQuest;
@@ -10198,7 +10198,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESQuest()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESQuest {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

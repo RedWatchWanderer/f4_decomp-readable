@@ -4408,7 +4408,7 @@ extern "C" char AutoRegisterCombatPathingRequestGeneric_vftable_79;
 extern "C" char AutoRegisterCombatPathingRequestGeneric_vftable_80;
 extern "C" char atexit_autoRegisterCombatPathingRequestInvestigateLocation;
 
-// src: reasoned name - static initializer that registers the investigate-location combat pathing request types.
+// Original: dynamic initializer for 'autoRegisterCombatPathingRequestInvestigateLocation'. src: reasoned name - static initializer that registers the investigate-location combat pathing request types.
 void InitInvestigateLocationPathingRegistrations()
 {
     AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingGoalPolicyInvestigateLocation(&autoRegisterCombatPathingRequestInvestigateLocation, CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyInvestigateLocation());

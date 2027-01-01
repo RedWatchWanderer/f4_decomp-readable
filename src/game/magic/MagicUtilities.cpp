@@ -1860,7 +1860,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 extern "C" void atexit_atonexit(void *callback);
 extern "C" char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilities;
 
-// src: reasoned name - registers the static callback with the global registrar.
+// Original: dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'. src: reasoned name - registers the static callback with the global registrar.
 void RegisterStaticCallback()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicUtilities);
@@ -1996,7 +1996,7 @@ void init_bhkConvert_vHk2BSScaleSC_MagicUtilities()
 // @f4 0x142bd5730
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

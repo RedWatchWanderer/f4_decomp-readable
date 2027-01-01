@@ -3019,7 +3019,7 @@ extern "C" float vBS2HkScaleSC_TESObjectBOOK;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectBOOK;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESObjectBOOK;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESObjectBOOK()
 {
     float v = fBS2HkScaleSC_TESObjectBOOK;
@@ -3036,7 +3036,7 @@ extern "C" float vHk2BSScaleSC_TESObjectBOOK;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectBOOK;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESObjectBOOK;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESObjectBOOK()
 {
     float v = fHk2BSScaleSC_TESObjectBOOK;
@@ -3065,7 +3065,7 @@ struct HandleTableEntry
 
 extern HandleTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
-// src: reasoned name (exit-time destructor: releases every object reference in the handle table, back to front)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (exit-time destructor: releases every object reference in the handle table, back to front)
 void ReleaseHandleTableReferences()
 {
     int i = 0x1fffff;

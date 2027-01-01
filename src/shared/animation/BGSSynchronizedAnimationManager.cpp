@@ -6019,7 +6019,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
+// Original: BSTSmartPointer<BGSSynchronizedAnimationInstance,BSTSmartPointerIntrusiveRefCount>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
 BSTSmartPointer_BGSSynchronizedAnimationInstance* BSTSmartPointer_scalar_deleting_dtor_BGSSynchronizedAnimationInstance(BSTSmartPointer_BGSSynchronizedAnimationInstance* holder, uint32_t flags)
@@ -6045,7 +6045,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
-// src: reasoned name. An object seen only as the parts its destructor destroys.
+// Original: BSTTuple<SubgraphIdentifier,BGSSynchronizedAnimationManager::SceneEventData>::scalar deleting destructor. src: reasoned name. An object seen only as the parts its destructor destroys.
 struct DeletedObject {
     char unk000[0x58];
     char Second_BehaviorGraphName[8];  // 58
@@ -6077,7 +6077,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 
 void BSFixedString_dtor(void* string);  // BSFixedString's destructor (releases the handle)
 
-// src: reasoned name. A heap object holding BSFixedStrings at +0 and +0x58.
+// Original: BSTTuple<BSFixedString,BGSSynchronizedAnimationManager::SceneEventData>::scalar deleting destructor. src: reasoned name. A heap object holding BSFixedStrings at +0 and +0x58.
 struct BSTTuple {
     void* First;          // 00 (a BSFixedString)
     char unk08[0x50];

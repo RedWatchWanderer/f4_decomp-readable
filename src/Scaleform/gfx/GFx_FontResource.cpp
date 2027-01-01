@@ -6324,7 +6324,7 @@ struct Scaleform_GFx_CompactedFont {
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_RefCountNTSImplCore_dtor(Scaleform_GFx_CompactedFont* self);
 
-// src: reasoned name (deregister/reset with optional re-dispatch)
+// Original: Scaleform::GFx::CompactedFont<Scaleform::ArrayPagedLH_POD<unsigned char,12,256,261> >::scalar deleting destructor. src: reasoned name (deregister/reset with optional re-dispatch)
 void* Scaleform_GFx_CompactedFont_scalar_deleting_dtor_ArrayPagedLH_POD(Scaleform_GFx_CompactedFont* self, int flag)
 {
     if (self->Name_Data != 0)
@@ -6364,7 +6364,7 @@ struct Scaleform_GFx_CompactedFont {
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 extern void Scaleform_RefCountNTSImplCore_dtor(Scaleform_GFx_CompactedFont* self);
 
-// src: reasoned name (deregister/reset with optional re-dispatch)
+// Original: Scaleform::GFx::CompactedFont<Scaleform::ArrayUnsafeLH_POD<unsigned char,261> >::scalar deleting destructor. src: reasoned name (deregister/reset with optional re-dispatch)
 void* Scaleform_GFx_CompactedFont_scalar_deleting_dtor_ArrayUnsafeLH_POD(Scaleform_GFx_CompactedFont* self, int flag)
 {
     if (self->Name_Data != 0)
@@ -6668,7 +6668,7 @@ void* Scaleform_GFx_FontData_scalar_deleting_dtor(void* apThis, unsigned int aui
 // @f4 0x1423085c0
 namespace ns_Scaleform_GFx_FontDataBound_scalar_deleting_dtor {
 // The class's vtable as it stands while its own members are torn down.
-// src: reasoned name
+// Original: Scaleform::GFx::FontDataBound::scalar deleting destructor. src: reasoned name
 extern "C" unsigned char Scaleform_Render_Font_vftable[];
 
 // Refcount releases of the two handle members, the destructor of the sub-object

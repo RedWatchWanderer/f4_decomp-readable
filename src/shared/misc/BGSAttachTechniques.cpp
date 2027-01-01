@@ -2374,7 +2374,7 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" unsigned char MemoryManager_Instance_cbuffer[8];
 
 // Stand-in for the object this unit builds: its two parts are set up by the calls below, so no table of its own here.
-// src: reasoned name - it registers itself with the same pool and the same mode bit as BSExtraData does.
+// Original: BGSMultiTechniqueAttach::scalar deleting destructor. src: reasoned name - it registers itself with the same pool and the same mode bit as BSExtraData does.
 struct ExtraDataStub
 {
     ExtraDataStub(unsigned int mode);
@@ -4363,7 +4363,7 @@ extern "C" float vBS2HkScaleSC_BGSAttachTechniques;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSAttachTechniques;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSAttachTechniques;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSAttachTechniques()
 {
     float v = fBS2HkScaleSC_BGSAttachTechniques;
@@ -4379,7 +4379,7 @@ extern "C" float vHk2BSScaleSC_BGSAttachTechniques;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSAttachTechniques;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSAttachTechniques;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSAttachTechniques()
 {
     float v = fHk2BSScaleSC_BGSAttachTechniques;

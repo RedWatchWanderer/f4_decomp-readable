@@ -1292,7 +1292,7 @@ namespace ns_TESShout_scalar_deleting_dtor {
 extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" int MemoryManager_Instance_uiinitFence;
 
-// Prepares the memory manager before its first use.  src: reasoned name
+// Prepares the memory manager before its first use.  Original: TESShout::scalar deleting destructor. src: reasoned name
 extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
 
 // The vtables the shout's subobjects point at.  src: RTTI

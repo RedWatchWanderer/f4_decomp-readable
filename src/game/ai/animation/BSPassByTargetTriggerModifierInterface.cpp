@@ -635,7 +635,7 @@ public:
 };
 
 // One slot of the process-wide reference handle table: a flags word and the
-// object the handle points at.  src: reasoned name (handle table entry)
+// object the handle points at.  Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (handle table entry)
 struct ReferenceHandleEntry {
     uint32_t flags;                  // +0x00
     uint32_t pad04;                  // +0x04

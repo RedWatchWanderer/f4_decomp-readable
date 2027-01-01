@@ -1764,7 +1764,7 @@ void hkRefPtr_hkbAssetBundle_operator_assign(SharedObject** slot, SharedObject* 
 
 // @f4 0x1418b6340
 namespace ns_hkbBehaviorLinkingUtils_BundleBindingInfo_scalar_deleting_dtor {
-// Destroys the member embedded at self+8.  src: reasoned name
+// Destroys the member embedded at self+8.  Original: hkbBehaviorLinkingUtils::BundleBindingInfo::scalar deleting destructor. src: reasoned name
 extern "C" void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(void* member);
 
 // The TLS slot holding this thread's data block.  src: reasoned name

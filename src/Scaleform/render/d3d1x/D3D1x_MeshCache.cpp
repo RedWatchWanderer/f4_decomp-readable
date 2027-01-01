@@ -473,7 +473,7 @@ void Scaleform_Render_D3D1x_VertexBuffer_dtor(VertexBuffer* self)
 
 // @f4 0x1423373c0
 namespace ns_Scaleform_Render_D3D1x_MeshBufferImpl_scalar_deleting_dtor_IndexBuffer {
-// The class's vtable, installed by the deleting destructor.  src: reasoned name
+// The class's vtable, installed by the deleting destructor.  Original: Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer,Scaleform::Render::D3D1x::IndexBuffer>::scalar deleting destructor. src: reasoned name
 extern "C" uint8_t Scaleform_Render_MeshBuffer_vftable[];
 
 // The allocation manager singleton that frees the object.  src: reasoned name
@@ -562,7 +562,7 @@ extern "C" Scaleform_Render_D3D1x_MeshBufferImpl* Scaleform_Render_D3D1x_MeshBuf
 
 // @f4 0x142337460
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSetImpl_scalar_deleting_dtor_IndexBuffer {
-// The class's vtable, whose deleting-destructor slot is installed here.  src: reasoned name
+// The class's vtable, whose deleting-destructor slot is installed here.  Original: Scaleform::Render::D3D1x::MeshBufferSetImpl<Scaleform::Render::D3D1x::IndexBuffer>::scalar deleting destructor. src: reasoned name
 extern "C" uint8_t Scaleform_Render_D3D1x_MeshBufferSet_vftable[];
 
 // Destroys the sub-object embedded at 0x20.  src: reasoned name
@@ -617,7 +617,7 @@ void* TrackedObject_ScalarDelete(Scaleform_Render_D3D1x_MeshBufferSetImpl* self,
 
 // @f4 0x1423374b0
 namespace ns_Scaleform_Render_D3D1x_MeshBufferSetImpl_scalar_deleting_dtor_VertexBuffer {
-// The class's vtable, whose deleting-destructor slot is installed here.  src: reasoned name
+// The class's vtable, whose deleting-destructor slot is installed here.  Original: Scaleform::Render::D3D1x::MeshBufferSetImpl<Scaleform::Render::D3D1x::VertexBuffer>::scalar deleting destructor. src: reasoned name
 extern "C" uint8_t Scaleform_Render_D3D1x_MeshBufferSet_vftable[];
 
 // Destroys the sub-object embedded at 0x20.  src: reasoned name

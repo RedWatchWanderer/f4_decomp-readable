@@ -12,7 +12,7 @@ extern "C" uint8_t fPowerArmorLimbArmorBase[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fPowerArmorLimbArmorBase'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -71,7 +71,7 @@ extern "C" uint8_t fPowerArmorLimbArmorFactor[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fPowerArmorLimbArmorFactor'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -92,7 +92,7 @@ extern "C" uint8_t fPowerArmorLimbDamageBase[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fPowerArmorLimbDamageBase'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -142,7 +142,7 @@ extern "C" uint8_t fPowerArmorLimbMaxDamageReduction[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fPowerArmorLimbMaxDamageReduction'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -162,7 +162,7 @@ extern "C" uint8_t fPowerArmorLimbMinDamageReduction[];
 extern "C" void** SettingT_GameSettingCollection_pCollection;
 
 // Initializes and registers the static GameSetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fPowerArmorLimbMinDamageReduction'. src: reasoned name
 void RegisterGameSetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

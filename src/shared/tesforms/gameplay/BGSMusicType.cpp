@@ -1418,7 +1418,7 @@ int atexit_atonexit(void* callback);
 void atexit_sMusicTypeFactory();
 
 // Dynamic initializer of the BGSMusicType form factory: registers the singleton with the form-type table, installs its
-// vtable and queues its destructor.  src: reasoned name (RTTI: ConcreteObjectFormFactory<BGSMusicType, ...>)
+// vtable and queues its destructor.  Original: dynamic initializer for '(anonymous namespace)::sMusicTypeFactory'. src: reasoned name (RTTI: ConcreteObjectFormFactory<BGSMusicType, ...>)
 void initializeMusicTypeFormFactory()
 {
     IFormFactory_RegisterFormFactory(0x71, sMusicTypeFactory);

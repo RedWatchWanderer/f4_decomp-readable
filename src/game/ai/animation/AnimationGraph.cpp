@@ -199,8 +199,8 @@ extern unsigned char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriSha
 // Consumes the global instance passed in rcx.  src: call target of this thunk.
 void atexit_atonexit(unsigned char* instance);
 
-// Forwards the global instance to atexit_atonexit without building a stack frame.
-// Name unknown; this is the address-only placeholder.
+// Original: dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'. Forwards the global instance to atexit_atonexit without building a stack frame.
+// This is the address-only placeholder.
 void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationGraph()
 {
     atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationGraph);

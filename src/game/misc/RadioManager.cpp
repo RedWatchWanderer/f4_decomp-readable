@@ -11801,7 +11801,7 @@ void* RangeInfo_scalar_deleting_dtor(RangeInfo* apArg1, int apArg2)
 namespace ns_ReceiverData_scalar_deleting_dtor {
 // Deletes an object that holds two small containers, the first at offset 0 and
 // the second at 8; the deleting destructor destroys both and returns the block
-// to the engine heap when the low flag bit is set.  src: reasoned name
+// to the engine heap when the low flag bit is set.  Original: (anonymous namespace)::ReceiverData::scalar deleting destructor. src: reasoned name
 struct Container { void* pad; };
 
 struct ReceiverData

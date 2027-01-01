@@ -8108,7 +8108,7 @@ void std_basic_ostringstream_vector_deleting_dtor(void* p)
 
 // @f4 0x14148c6e0
 namespace ns_Json_Value_CommentInfo_vector_deleting_dtor {
-// src: reasoned name from the owned buffer released during destruction
+// Original: Json::Value::CommentInfo::vector deleting destructor. src: reasoned name from the owned buffer released during destruction
 struct Json_Value_CommentInfo {
     void* comment_;
 };

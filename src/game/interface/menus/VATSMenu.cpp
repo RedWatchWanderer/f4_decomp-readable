@@ -9838,7 +9838,7 @@ extern "C" void* Scaleform_RefCountBaseStatImpl_scalar_deleting_dtor_RefCountImp
 
 // @f4 0x140be52b0
 namespace ns_std_unique_ptr_scalar_deleting_dtor_VATSMenuPrivate {
-// src: reasoned name. An object owned outright and deleted through its virtual destructor.
+// Original: std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo,std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo.... src: reasoned name. An object owned outright and deleted through its virtual destructor.
 class FXPartInfo {
 public:
     virtual ~FXPartInfo();
@@ -9879,7 +9879,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ASFunctionHandler
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: VATSMenuPrivate::ASFunctionHandler::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *VATSMenuPrivate_ASFunctionHandler_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -10198,7 +10198,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct SWFToCodeFunctionHandler
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: SWFToCodeFunctionHandler::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *SWFToCodeFunctionHandler_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -10221,7 +10221,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct VATSMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: VATSMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *VATSMenu_scalar_deleting_dtor(unsigned int flag);
 };
 

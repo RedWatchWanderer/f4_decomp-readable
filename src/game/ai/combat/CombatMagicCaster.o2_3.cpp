@@ -4512,7 +4512,7 @@ void CombatObjectBase_dtor(TargetItem *item);
 void MemoryManager_UpdateInitState(char *manager, int *counter);
 void MemoryManager_Deallocate(char *manager, void *memory, unsigned int flags);
 
-// src: RTTI class and reasoned name for scalar deleting destruction.
+// Original: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterCloak>::scalar deleting destructor. src: RTTI class and reasoned name for scalar deleting destruction.
 void *DestroyCombatInventoryItemMagicT(TargetItem *item, unsigned int flags) {
   TBO_InstanceData *caster = item->Item_spInstanceData;
   if (caster) {

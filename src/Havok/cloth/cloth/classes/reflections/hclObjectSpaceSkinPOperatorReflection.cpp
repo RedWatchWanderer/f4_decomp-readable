@@ -93,7 +93,7 @@ namespace ns_hclObjectSpaceSkinPOperator_scalar_deleting_dtor {
 extern void hclObjectSpaceSkinPOperator_dtor(void* object);
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-// src: reasoned name; deletes a sized object through the thread-local memory router.
+// Original: hclObjectSpaceSkinPOperator::scalar deleting destructor. src: reasoned name; deletes a sized object through the thread-local memory router.
 void* DeleteThreadAllocatedSizedObject(void* object, unsigned int flags)
 {
     hclObjectSpaceSkinPOperator_dtor(object);

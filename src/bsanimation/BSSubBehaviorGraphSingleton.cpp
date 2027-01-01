@@ -3189,7 +3189,7 @@ static inline void* GetMemMgr() {
 
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
-// src: reasoned name
+// Original: BSAutoQueuedResourceCollection<(anonymous namespace)::QueuedSubBehaviorHandles>::scalar deleting destructor. src: reasoned name
 void* QueuedCollection::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_QueuedSubBehaviorHandles_vftable;

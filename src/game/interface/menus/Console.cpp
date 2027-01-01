@@ -3227,7 +3227,7 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char ConsoleHotkeyManager_vftable[];
 extern char* BSTSingletonSDMBase_pinstanceS_ConsoleHotkeyManager;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// Original: (anonymous namespace)::ConsoleHotkeyManager::scalar deleting destructor. src: reasoned name (a short helper written out from its behaviour).
 char* ConsoleHotkeyManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     *reinterpret_cast<char**>(arg0) = ConsoleHotkeyManager_vftable;
@@ -4797,7 +4797,7 @@ public:
 
 extern SettingT<INISettingCollection> rConsoleHistoryTextColor;
 
-// Exit-time destructor of one INI setting; its name is not known yet.
+// Original: dynamic atexit destructor for '(anonymous namespace)::rConsoleHistoryTextColor'. Exit-time destructor of one INI setting.
 void atexit_rConsoleHistoryTextColor()
 {
     rConsoleHistoryTextColor.~SettingT();

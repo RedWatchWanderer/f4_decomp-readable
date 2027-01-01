@@ -8735,7 +8735,7 @@ static inline void* GetMemMgr() {
 
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
-// src: reasoned name
+// Original: BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>::scalar deleting destructor. src: reasoned name
 void* BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_vftable;
@@ -8786,7 +8786,7 @@ static inline void* GetMemMgr() {
 
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
-// src: reasoned name
+// Original: BSAutoQueuedResourceCollection<BShkbHkxDB::QueuedHandles>::scalar deleting destructor. src: reasoned name
 void* BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_BShkbHkxDB_QueuedHandles_vftable;
@@ -8837,7 +8837,7 @@ static inline void* GetMemMgr() {
 
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
-// src: reasoned name
+// Original: BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandlesWithCallback>::scalar deleting destructor. src: reasoned name
 void* BSAutoQueuedResourceCollection::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_vftable_BSTextureDB;
@@ -16723,7 +16723,7 @@ struct Vec4 {
 extern Vec4 Scaleform_Render_Matrix3x4_float_Identity;
 
 // Resets the global 3x4 matrix to identity.
-// src: reasoned name
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name
 void init_Scaleform_Render_Matrix3x4_float_Identity_ModelLoader()
 {
     float* m = (float*)&Scaleform_Render_Matrix3x4_float_Identity;
@@ -16939,7 +16939,7 @@ extern "C" float vBS2HkScaleSC_ModelLoader;
 extern "C" float vBS2HkScaleSC_m128_f32_1_ModelLoader;
 extern "C" float vBS2HkScaleSC_m128_f32_2_ModelLoader;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_ModelLoader()
 {
     float v = fBS2HkScaleSC_ModelLoader;
@@ -16956,7 +16956,7 @@ extern "C" float vHk2BSScaleSC_ModelLoader;
 extern "C" float vHk2BSScaleSC_m128_f32_1_ModelLoader;
 extern "C" float vHk2BSScaleSC_m128_f32_2_ModelLoader;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_ModelLoader()
 {
     float v = fHk2BSScaleSC_ModelLoader;
@@ -16984,7 +16984,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;

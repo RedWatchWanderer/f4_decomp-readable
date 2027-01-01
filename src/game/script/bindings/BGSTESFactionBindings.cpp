@@ -4402,7 +4402,7 @@ bool BSScript::NativeFunction3<TESFaction, void, TESFaction*, bool, bool>::Marsh
 // @f4 0x142ada480  bscore/bscoremath.h:47
 extern float DEG_1_BGSTESFactionBindings;
 extern float DEG_15_BGSTESFactionBindings;
-// src: reasoned name; initializes a scaled floating-point setting.
+// Original: dynamic initializer for 'DEG_15'. src: reasoned name; initializes a scaled floating-point setting.
 void InitializeScaledFloatSetting()
 {
     DEG_15_BGSTESFactionBindings = 15.0f * DEG_1_BGSTESFactionBindings;
@@ -4641,7 +4641,7 @@ extern Slot BSTSingletonSDMBase_pinstanceS_Pathing[1];
 } // namespace
 
 // Walks the slot table and releases every outstanding lock; when a slot's
-// count reaches zero, its release callback runs.  // src: reasoned name
+// count reaches zero, its release callback runs.  // Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name
 void ReleaseSlotLocks()
 {
     int index = 0x1fffff;

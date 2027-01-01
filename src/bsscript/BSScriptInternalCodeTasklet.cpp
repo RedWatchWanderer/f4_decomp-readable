@@ -11960,7 +11960,7 @@ CachedErrorMessageImpl_ea75c84e* CachedErrorMessageImpl_ea75c84e::ScalarDeleting
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_eaaf9a1e {
 // Deleting destructor: releases the fixed string at +0x10, runs the base destructor and frees the object on the
 // engine heap when asked.
-// src: reasoned name unknown; kept as the placeholder.
+// Original: BSScript::Internal::CachedErrorMessageImpl<<lambda> >::scalar deleting destructor. src: reasoned name: a placeholder.
 
 struct Object {
     uint8_t unk00[0x10];

@@ -1154,7 +1154,7 @@ void BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(SharedValueA
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
-// src: reasoned name from releasing the shared array before optionally freeing its owner.
+// Original: BSTScatterTableEntry<unsigned int,BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts,BSTSmartPointer.... src: reasoned name from releasing the shared array before optionally freeing its owner.
 BSTScatterTableEntry* DestroySharedValueArrayOwner(BSTScatterTableEntry* owner, uint32_t flags)
 {
     GameScript_SoundMgrInternal_WaitingOnSoundScripts* control = owner->Value;

@@ -4658,7 +4658,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hknpShape const >::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)
@@ -5349,7 +5349,7 @@ extern "C" float vBS2HkScaleSC_TESLand;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESLand;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESLand;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESLand()
 {
     float v = fBS2HkScaleSC_TESLand;
@@ -5366,7 +5366,7 @@ extern "C" float vHk2BSScaleSC_TESLand;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESLand;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESLand;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESLand()
 {
     float v = fHk2BSScaleSC_TESLand;

@@ -12,7 +12,7 @@ extern "C" uint8_t BSClothUtils_fMaxBoneSpeedBeforeDefaultStiffness[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'BSClothUtils::fMaxBoneSpeedBeforeDefaultStiffness'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -33,7 +33,7 @@ extern "C" uint8_t BSClothUtils_fMaxRootAngleBeforeTeleport[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'BSClothUtils::fMaxRootAngleBeforeTeleport'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -53,7 +53,7 @@ extern "C" uint8_t BSClothUtils_fMaxRootDistanceBeforeTeleport[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'BSClothUtils::fMaxRootDistanceBeforeTeleport'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

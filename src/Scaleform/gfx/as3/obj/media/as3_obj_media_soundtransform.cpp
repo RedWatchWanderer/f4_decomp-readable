@@ -2820,7 +2820,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_media::ID3Info::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -3021,7 +3021,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_media::Sound::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -3039,7 +3039,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: Scaleform::GFx::AS3::Instances::fl_media::Sound::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *Destroy(unsigned int flag);
 };
 
@@ -3150,7 +3150,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_media::SoundChannel::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -3164,7 +3164,7 @@ void* Owner_Destroy(Owner* object, unsigned int flags)
 namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_scalar_deleting_dtor {
 struct Deletable;
 
-// The allocator singleton: a virtual interface whose Free slot the deleting destructor uses.  src: reasoned name
+// The allocator singleton: a virtual interface whose Free slot the deleting destructor uses.  Original: Scaleform::GFx::AS3::Instances::fl_media::SoundChannel::scalar deleting destructor. src: reasoned name
 class MemoryHeap {
 public:
     virtual void unknown00();
@@ -3273,7 +3273,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_media::SoundLoaderContext::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -3424,7 +3424,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_media::SoundTransform::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -4275,7 +4275,7 @@ void SoundTransform::volumeSet() const
 // @f4 0x142b335b0  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));
@@ -4667,7 +4667,7 @@ public:
 };
 
 // Handler-table entry initialized here: the callback and its zero adjustment.
-// src: reasoned name (a handler-table entry whose callback is Scaleform_GFx_AS3_Instances_fl_media_Sound_load)
+// Original: dynamic initializer for 'Scaleform::GFx::AS3::ThunkFunc2<Scaleform::GFx::AS3::Instances::fl_media::Sound,7,Scaleform::GFx::AS3::Value const ,S...'. src: reasoned name (a handler-table entry whose callback is Scaleform_GFx_AS3_Instances_fl_media_Sound_load)
 extern void (Handler::*Scaleform_GFx_AS3_ThunkFunc2_Method_fl_media)();
 
 void init_Scaleform_GFx_AS3_ThunkFunc2_Method_fl_media()

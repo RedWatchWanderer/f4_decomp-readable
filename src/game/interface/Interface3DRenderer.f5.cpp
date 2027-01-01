@@ -31,7 +31,7 @@ extern "C" uint8_t Interface3D_fUIMaskRectEdgeSharpness[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'Interface3D::(anonymous namespace)::fUIMaskRectEdgeSharpness'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

@@ -1055,7 +1055,7 @@ namespace ns_init_bhkConvert_vHk2BSScaleSC_FurnitureCameraState {
 extern float fHk2BSScaleSC_FurnitureCameraState;
 extern float vHk2BSScaleSC_FurnitureCameraState[3];
 
-// src: reasoned name (static initializer filling a global float triple from a shared constant)
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name (static initializer filling a global float triple from a shared constant)
 void InitPoint()
 {
     vHk2BSScaleSC_FurnitureCameraState[0] = fHk2BSScaleSC_FurnitureCameraState;

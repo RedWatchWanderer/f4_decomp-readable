@@ -1400,7 +1400,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSRefAliasBindings()
 
 // @f4 0x142ad7a50  bsscript/bsscriptconstants.h:42
 // Dynamic initializer: builds a global fixed string from "" and schedules its release at exit.
-// src: reasoned name unknown; kept as the placeholder.
+// Original: dynamic initializer for 'BSScript::Constants::sEmptyStateNameC'. src: reasoned name: a placeholder.
 
 extern uint8_t sEmptyStateNameC_BGSBGSRefAliasBindings[];
 
@@ -1489,7 +1489,7 @@ struct RecordSlot {
 // src: global handle table at 0x1438cd038 (2^21 slots of 16 bytes).
 extern "C" RecordSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 
-// src: reasoned name - sweeps the global handle table, dropping one use per live record and notifying on 1024-use boundaries.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name - sweeps the global handle table, dropping one use per live record and notifying on 1024-use boundaries.
 void ReleaseAllHandleRecords()
 {
     int i = 0x1fffff;

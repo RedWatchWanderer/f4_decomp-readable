@@ -263,7 +263,7 @@ namespace ns_BGSMessageIcon_scalar_deleting_dtor {
 extern "C" uint8_t BGSMessageIcon_vftable[];
 extern "C" uint8_t BaseFormComponent_vftable[];
 
-// src: reasoned name
+// Original: BGSMessageIcon::scalar deleting destructor. src: reasoned name
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 

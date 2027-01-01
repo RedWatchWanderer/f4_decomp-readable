@@ -1194,7 +1194,7 @@ extern "C" float vBS2HkScaleSC_BGSStandardSoundDef;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSStandardSoundDef;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSStandardSoundDef;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSStandardSoundDef()
 {
     float v = fBS2HkScaleSC_BGSStandardSoundDef;
@@ -1210,7 +1210,7 @@ extern "C" float vHk2BSScaleSC_BGSStandardSoundDef;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSStandardSoundDef;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSStandardSoundDef;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSStandardSoundDef()
 {
     float v = fHk2BSScaleSC_BGSStandardSoundDef;
@@ -1222,7 +1222,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSStandardSoundDef()
 // @f4 0x142b6bff0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

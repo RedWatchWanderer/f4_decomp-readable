@@ -1265,7 +1265,7 @@ namespace ns_NiTArray_scalar_deleting_dtor_NiGeometry {
 // The NiTArray vtable address installed by the deleting destructor.  src: RTTI (class key) via the shared symbol map
 extern "C" uint8_t NiTArray_vftable_NiGeometry[];
 
-// Releases the array's elements and its backing block.  src: reasoned name
+// Releases the array's elements and its backing block.  Original: NiTArray<NiPointer<NiGeometry>,NiTNewInterface<NiPointer<NiGeometry> > >::scalar deleting destructor. src: reasoned name
 extern "C" void NiTNewInterface_NiPointer_NiGeometry_Deallocate(void* elements);
 
 extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);

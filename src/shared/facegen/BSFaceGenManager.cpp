@@ -3396,7 +3396,7 @@ static inline void* GetMemMgr() {
 
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
-// src: reasoned name
+// Original: BSAutoQueuedResourceCollection<BSFaceGenDB::TRI::QueuedHandles>::scalar deleting destructor. src: reasoned name
 void* BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles::DeletingDtor(uint32_t flags)
 {
     vtbl = BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles_vftable;
@@ -3784,7 +3784,7 @@ struct QueueBase {
     char unknown008[0x58];
 };
 
-// src: reasoned name
+// Original: BSFaceGenDB::TRI::QueuedHandles::scalar deleting destructor. src: reasoned name
 struct LockBase {
     ~LockBase() { BSResource_IEntryDB_PostFlushNotify_dtor(this); }
     void** vtable;

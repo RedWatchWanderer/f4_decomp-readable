@@ -12,7 +12,7 @@ extern "C" uint8_t bhkRagdollPenetrationUtil_fDesiredVel[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'bhkRagdollPenetrationUtil::fDesiredVel'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -33,7 +33,7 @@ extern "C" uint8_t bhkRagdollPenetrationUtil_fDetectionUpdateTimeSec[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'bhkRagdollPenetrationUtil::fDetectionUpdateTimeSec'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -53,7 +53,7 @@ extern "C" uint8_t bhkRagdollPenetrationUtil_fImpulseLimit[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'bhkRagdollPenetrationUtil::fImpulseLimit'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

@@ -1411,7 +1411,7 @@ struct HKClassEnum;
 struct HKClassMember;
 
 // Fills in a class description in place.
-// src: reasoned name (twin of 0x142b01ea0 RegisterHkClass_hkcdPlanarGeometryPrimitivesPlane)
+// Original: dynamic initializer for 'hkbnpRagdollSkeletonRemapDataClass::sInstance'. src: reasoned name (twin of 0x142b01ea0 RegisterHkClass_hkcdPlanarGeometryPrimitivesPlane)
 extern void hkClass_ctor(HKClass* self, const char* name, const HKClass* parent, int objectSize,
                           const HKClass** interfaces, int numInterfaces,
                           const HKClassEnum* enums, int numEnums,

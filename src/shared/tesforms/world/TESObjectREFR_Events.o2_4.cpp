@@ -775,7 +775,7 @@ extern "C" float vBS2HkScaleSC_TESObjectREFR_Events;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectREFR_Events;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESObjectREFR_Events;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESObjectREFR_Events()
 {
     float v = fBS2HkScaleSC_TESObjectREFR_Events;

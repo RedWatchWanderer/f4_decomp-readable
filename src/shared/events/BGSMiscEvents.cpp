@@ -4156,7 +4156,7 @@ void RegisterArrestEvent()
 // @f4 0x142a6a050  shared/events/BGSMiscEvents.cpp:460
 namespace ns_init_RegisterBGSAttractionObject {
 // Thread-local event dispatch guard: save the depth, mark it, dispatch, restore.
-// src: reasoned name (TLS slot at .tls+0x9c0 holds the event-dispatch guard value).
+// Original: dynamic initializer for 'RegisterBGSAttractionObject'. src: reasoned name (TLS slot at .tls+0x9c0 holds the event-dispatch guard value).
 extern __declspec(thread) int etMemContextS;
 extern int BGSAttractionObject_uiIndex;
 extern const char BGSAttractionObject_MemberArray[];
@@ -4650,7 +4650,7 @@ void RegisterActorHelloEvent()
 
 // @f4 0x142a6a6e0  shared/events/BGSMiscEvents.cpp:228
 namespace ns_init_RegisterBGSIncreaseLevelEvent {
-// src: reasoned name -- sets a thread-local context before reporting a scripted level change
+// Original: dynamic initializer for 'RegisterBGSIncreaseLevelEvent'. src: reasoned name -- sets a thread-local context before reporting a scripted level change
 extern "C" void BGSIncreaseLevelEvent_CreateMembers();
 extern "C" void* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 extern "C" int BGSStoryEventManager_RegisterEvent(void* a1, const char* a2, const char* a3, const void* a4, bool a5);

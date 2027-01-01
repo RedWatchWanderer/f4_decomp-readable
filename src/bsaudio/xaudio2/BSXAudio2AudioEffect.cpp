@@ -2085,7 +2085,7 @@ void init_BSDelayEffect_XAPO_RegPropC()
 // @f4 0x142aec3f0  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:460
 namespace ns_init_BSOverdrive_XAPOCache {
 // Dynamic initializer: constructs a global object in place, then schedules its destructor at exit.
-// src: reasoned name unknown; kept as the placeholder.
+// Original: dynamic initializer for '(anonymous namespace)::BSOverdrive_XAPOCache'. src: reasoned name: a placeholder.
 
 extern uint8_t BSOverdrive_XAPOCache[];
 
