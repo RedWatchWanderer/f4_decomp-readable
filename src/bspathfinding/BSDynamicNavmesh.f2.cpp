@@ -335,7 +335,7 @@ float ValidPortalLink::CalculateScore()
                 edgeBDir = edgeBPoint1 - edgeBPoint0;
                 float edgeBLength = edgeBDir.UnitizeGetLength();
 
-                float fAlignment = fabsf(edgeADir.x * edgeBDir.x + edgeADir.y * edgeBDir.y + edgeADir.z * edgeBDir.z);
+                float fAlignment = fabsf(edgeADir.Dot(edgeBDir));
 
                 float e0t = FLT_MAX;
                 float e1t = FLT_MAX;

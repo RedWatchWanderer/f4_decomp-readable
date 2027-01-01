@@ -199,11 +199,11 @@ void NiFrustumPlanes::CopyToViewOffset(NiFrustumPlanes& aTarget, const NiPoint3&
     aTarget = *this;
     if (m_uiActivePlanes & 1) {
         aTarget.m_akCullingPlanes[0].m_fConstant = m_akCullingPlanes[0].m_fConstant -
-            (aOffset.x * m_akCullingPlanes[0].m_kNormal.x + aOffset.y * m_akCullingPlanes[0].m_kNormal.y + aOffset.z * m_akCullingPlanes[0].m_kNormal.z);
+            (aOffset.Dot(m_akCullingPlanes[0].m_kNormal));
     }
     if (m_uiActivePlanes & 2) {
         aTarget.m_akCullingPlanes[1].m_fConstant = m_akCullingPlanes[1].m_fConstant -
-            (m_akCullingPlanes[1].m_kNormal.x * aOffset.x + m_akCullingPlanes[1].m_kNormal.y * aOffset.y + m_akCullingPlanes[1].m_kNormal.z * aOffset.z);
+            (m_akCullingPlanes[1].m_kNormal.Dot(aOffset));
     }
     aTarget.m_akCullingPlanes[2].m_fConstant = 0.0f;
     aTarget.m_akCullingPlanes[3].m_fConstant = 0.0f;

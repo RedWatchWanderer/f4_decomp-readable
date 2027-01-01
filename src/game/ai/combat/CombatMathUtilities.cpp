@@ -3283,6 +3283,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box(const SweptBou
 // @f4 0x14091d7b0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -3307,7 +3308,7 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -3356,6 +3357,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, LocalA* arShape1, LocalB* arShape2
 // @f4 0x14091d9a0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -3380,7 +3382,7 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -3429,6 +3431,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, LocalA* arShape1, LocalB* arShape2
 // @f4 0x14091db90  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -3453,7 +3456,7 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -3637,6 +3640,7 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_SweptShape& arShape1, cons
 // @f4 0x14091e370  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -3660,7 +3664,7 @@ void CombatMathUtilities_CalculateSupport_Box(NiPoint3* out, void* obj, const Ni
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -3698,6 +3702,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Box_2(NiPoint3* o
 // @f4 0x14091e520  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -3721,7 +3726,7 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -3759,6 +3764,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_2(NiPoint
 // @f4 0x14091e6d0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -3782,7 +3788,7 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -3820,6 +3826,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_2(NiPoint3* 
 // @f4 0x14091e880  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -3843,7 +3850,7 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -4072,6 +4079,7 @@ NiPoint3 CalculateSupport(const SweptShape<SweptShape<AABB> >& arShape1, const B
 // @f4 0x14091ee10  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_3 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -4089,7 +4097,7 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -4116,6 +4124,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Capsule_3(NiPoint
 // @f4 0x14091ef40  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_3 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -4133,7 +4142,7 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -4160,6 +4169,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_AABB_Cone_3(NiPoint3* 
 // @f4 0x14091f070  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_AABB_HalfSpace_3 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -4177,7 +4187,7 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_CombatMathUtilities_AABB(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -4254,6 +4264,7 @@ Point3 CombatMathUtilities_CalculateSupport_SweptShape_AABB_Point_3(const Combat
 // @f4 0x14091f260  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -4280,12 +4291,12 @@ void CombatMathUtilities_CalculateSupport_Box(NiPoint3* out, void* obj, const Ni
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -4802,6 +4813,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_2(const Combat
 // @f4 0x140920530  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -4826,12 +4838,12 @@ void CombatMathUtilities_CalculateSupport_Box(NiPoint3* out, void* obj, const Ni
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -4869,6 +4881,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_2(NiPoint3* out, C
 // @f4 0x140920730  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -4894,12 +4907,12 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -4937,6 +4950,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_2(NiPoint3
 // @f4 0x140920930  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -4962,12 +4976,12 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -5005,6 +5019,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape* ar
 // @f4 0x140920b30  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -5030,12 +5045,12 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -5256,6 +5271,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_AABB_3(const Combat
 // @f4 0x1409210b0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_3 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -5274,12 +5290,12 @@ void CombatMathUtilities_CalculateSupport_Box(NiPoint3* out, void* obj, const Ni
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -5306,6 +5322,7 @@ NiPoint3* SupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape* arShape1, v
 // @f4 0x140921250  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_3 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -5325,12 +5342,12 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -5357,6 +5374,7 @@ NiPoint3* SupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape* arShape1, v
 // @f4 0x1409213f0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_3 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -5376,12 +5394,12 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -5408,6 +5426,7 @@ NiPoint3* SupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape* arShape1, v
 // @f4 0x140921590  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_3 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -5427,12 +5446,12 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -6011,6 +6030,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Capsule_AABB_2(const Co
 // @f4 0x140922aa0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -6035,12 +6055,12 @@ void CombatMathUtilities_CalculateSupport_Box(NiPoint3* out, void* obj, const Ni
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -6078,6 +6098,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_2(NiPoint3
 // @f4 0x140922c90  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -6101,12 +6122,12 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -6144,6 +6165,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_2(NiPoint3* ou
 // @f4 0x140922e80  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -6168,12 +6190,12 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -6211,6 +6233,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_2(NiPoint
 // @f4 0x140923070  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -6235,12 +6258,12 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -6539,6 +6562,7 @@ NiPoint3 CalculateSupport(const SweptShape<SweptShape<Capsule> >& arShape1, cons
 // @f4 0x140923730  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_3 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -6556,12 +6580,12 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -6588,6 +6612,7 @@ NiPoint3* SupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape* arShape1, v
 // @f4 0x1409238b0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_3 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -6606,12 +6631,12 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -6638,6 +6663,7 @@ NiPoint3* SupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape* arShape1, v
 // @f4 0x140923a30  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_3 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -6656,12 +6682,12 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -7281,6 +7307,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_AABB_2(const Comba
 // @f4 0x140924f00  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -7305,12 +7332,12 @@ void CombatMathUtilities_CalculateSupport_Box(NiPoint3* out, void* obj, const Ni
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -7348,6 +7375,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape* ar
 // @f4 0x1409250f0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -7372,12 +7400,12 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -7415,6 +7443,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape* ar
 // @f4 0x1409252e0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -7438,12 +7467,12 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -7481,6 +7510,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape* ar
 // @f4 0x1409254d0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -7505,12 +7535,12 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -7809,6 +7839,7 @@ NiPoint3 CalculateSupport(const SweptShape<SweptShape<Cone> >& arShape1, const B
 // @f4 0x140925b90  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_3 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -7827,12 +7858,12 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -7859,6 +7890,7 @@ NiPoint3* SupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape* arShape1, v
 // @f4 0x140925d10  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_3 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -7876,12 +7908,12 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -7908,6 +7940,7 @@ NiPoint3* SupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape* arShape1, v
 // @f4 0x140925e90  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_3 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -7926,12 +7959,12 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -8526,6 +8559,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_AABB_2(const 
 // @f4 0x140927360  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -8550,12 +8584,12 @@ void CombatMathUtilities_CalculateSupport_Box(NiPoint3* out, void* obj, const Ni
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -8593,6 +8627,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape* ar
 // @f4 0x140927550  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -8617,12 +8652,12 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -8660,6 +8695,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape* ar
 // @f4 0x140927740  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -8684,12 +8720,12 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -8727,6 +8763,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape* ar
 // @f4 0x140927930  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_2 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -8750,12 +8787,12 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -9055,6 +9092,7 @@ NiPoint3 CalculateSupport(const SweptShape<SweptShape<HalfSpace> >& arShape1, co
 // @f4 0x140927ff0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_3 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -9073,12 +9111,12 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -9105,6 +9143,7 @@ NiPoint3* SupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape* arShape1, v
 // @f4 0x140928170  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_3 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -9123,12 +9162,12 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -9155,6 +9194,7 @@ NiPoint3* SupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape* arShape1, v
 // @f4 0x1409282f0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_3 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -9172,12 +9212,12 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static __forceinline NiPoint3 SupA(void* inner, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
     }
-    if (v2.x * dir.x + v2.y * dir.y + v2.z * dir.z > 0.0f) {
+    if (v2.Dot(dir) > 0.0f) {
         s.x += v2.x;
         s.y += v2.y;
         s.z += v2.z;
@@ -11269,6 +11309,7 @@ uint64_t CombatMathUtilities_CalculateSupport_SweptShape_Box_4(uint64_t arg1, Sw
 // @f4 0x14092e6e0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_5 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -11292,7 +11333,7 @@ void CombatMathUtilities_CalculateSupport_Box(NiPoint3* out, void* obj, const Ni
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -11472,6 +11513,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Box_6(const CombatMathU
 // @f4 0x14092ece0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_4 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -11496,7 +11538,7 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -11545,6 +11587,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape_Com
 // @f4 0x14092eed0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_4 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -11569,7 +11612,7 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -11618,6 +11661,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape_Com
 // @f4 0x14092f0c0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_4 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -11642,7 +11686,7 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -11826,6 +11870,7 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_SweptShape_CombatMathUtili
 // @f4 0x14092f8a0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_5 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -11849,7 +11894,7 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -11887,6 +11932,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_5(NiPoint3
 // @f4 0x14092fa50  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_5 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -11910,7 +11956,7 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -11948,6 +11994,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_5(NiPoint3* o
 // @f4 0x14092fc00  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_5 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -11971,7 +12018,7 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -12135,6 +12182,7 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_SweptShape_CombatMathUtili
 // @f4 0x140930060  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_7 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -12152,7 +12200,7 @@ void CombatMathUtilities_CalculateSupport_Box(NiPoint3* out, void* obj, const Ni
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -12179,6 +12227,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_7(NiPoint3* out, C
 // @f4 0x140930190  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_6 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -12196,7 +12245,7 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -12223,6 +12272,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Capsule_6(NiPoint3
 // @f4 0x1409302c0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_6 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -12240,7 +12290,7 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -12267,6 +12317,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Box_Cone_6(NiPoint3* o
 // @f4 0x1409303f0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Box_HalfSpace_6 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -12284,7 +12335,7 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Box(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -12408,6 +12459,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_4(NiPoint3* re
 // @f4 0x140930670  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_5 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -12431,7 +12483,7 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -12614,6 +12666,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_4(const Com
 // @f4 0x140930c70  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_6 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -12637,7 +12690,7 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -12686,6 +12739,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape_Com
 // @f4 0x140930e60  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_4 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -12710,7 +12764,7 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -12759,6 +12813,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape_Com
 // @f4 0x140931050  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_4 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -12783,7 +12838,7 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -12967,6 +13022,7 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_SweptShape_CombatMathUtili
 // @f4 0x140931830  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_5 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -12990,7 +13046,7 @@ void CombatMathUtilities_CalculateSupport_Box(NiPoint3* out, void* obj, const Ni
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -13028,6 +13084,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_5(NiPoint3
 // @f4 0x1409319e0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_5 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -13051,7 +13108,7 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -13089,6 +13146,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_5(NiPoint
 // @f4 0x140931b90  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_5 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -13112,7 +13170,7 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -13276,6 +13334,7 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_SweptShape_CombatMathUtili
 // @f4 0x140931ff0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_6 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -13293,7 +13352,7 @@ void CombatMathUtilities_CalculateSupport_Box(NiPoint3* out, void* obj, const Ni
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -13320,6 +13379,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Box_6(NiPoint3
 // @f4 0x140932120  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_7 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -13337,7 +13397,7 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -13364,6 +13424,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_7(NiPoint3* ou
 // @f4 0x140932250  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_6 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -13381,7 +13442,7 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -13408,6 +13469,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Capsule_Cone_6(NiPoint
 // @f4 0x140932380  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Capsule_HalfSpace_6 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -13425,7 +13487,7 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Capsule(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -13522,6 +13584,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_4(NiPoint3* resul
 // @f4 0x140932600  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_5 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -13545,7 +13608,7 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -13742,6 +13805,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_4(const Combat
 // @f4 0x140932c00  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_4 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -13766,7 +13830,7 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -13815,6 +13879,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape_Com
 // @f4 0x140932df0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_6 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -13838,7 +13903,7 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -13887,6 +13952,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape_Com
 // @f4 0x140932fe0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_4 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -13911,7 +13977,7 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -14095,6 +14161,7 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_SweptShape_CombatMathUtili
 // @f4 0x1409337c0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_5 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -14118,7 +14185,7 @@ void CombatMathUtilities_CalculateSupport_Box(NiPoint3* out, void* obj, const Ni
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -14156,6 +14223,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_5(NiPoint3* o
 // @f4 0x140933970  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_5 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -14179,7 +14247,7 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -14217,6 +14285,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_5(NiPoint
 // @f4 0x140933b20  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_5 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -14240,7 +14309,7 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -14404,6 +14473,7 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_SweptShape_CombatMathUtili
 // @f4 0x140933f80  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_6 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -14421,7 +14491,7 @@ void CombatMathUtilities_CalculateSupport_Box(NiPoint3* out, void* obj, const Ni
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -14448,6 +14518,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Box_6(NiPoint3* o
 // @f4 0x1409340b0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_6 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -14465,7 +14536,7 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -14492,6 +14563,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_Capsule_6(NiPoint
 // @f4 0x1409341e0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_7 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -14509,7 +14581,7 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -14536,6 +14608,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_Cone_7(NiPoint3* out, 
 // @f4 0x140934310  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Cone_HalfSpace_6 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -14553,7 +14626,7 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_Cone(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -14666,6 +14739,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_4(const Swept
 // @f4 0x140934590  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_5 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -14689,7 +14763,7 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -14874,6 +14948,7 @@ NiPoint3 CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_4(const C
 // @f4 0x140934b90  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_4 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -14898,7 +14973,7 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -14947,6 +15022,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape_Com
 // @f4 0x140934d80  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_4 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -14971,7 +15047,7 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -15020,6 +15096,7 @@ NiPoint3* GetNestedSupportDiff(NiPoint3* out, CombatMathUtilities_SweptShape_Com
 // @f4 0x140934f70  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_6 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -15043,7 +15120,7 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -15227,6 +15304,7 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_SweptShape_CombatMathUtili
 // @f4 0x140935750  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_5 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -15250,7 +15328,7 @@ void CombatMathUtilities_CalculateSupport_Box(NiPoint3* out, void* obj, const Ni
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -15288,6 +15366,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_5(NiPoin
 // @f4 0x140935900  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_5 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -15311,7 +15390,7 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -15349,6 +15428,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_5(Ni
 // @f4 0x140935ab0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_5 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -15372,7 +15452,7 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -15536,6 +15616,7 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_SweptShape_CombatMathUtili
 // @f4 0x140935f10  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_6 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -15553,7 +15634,7 @@ void CombatMathUtilities_CalculateSupport_Box(NiPoint3* out, void* obj, const Ni
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -15580,6 +15661,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Box_6(NiPoin
 // @f4 0x140936040  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_6 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -15597,7 +15679,7 @@ void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void* obj, cons
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -15624,6 +15706,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Capsule_6(Ni
 // @f4 0x140936170  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_6 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -15641,7 +15724,7 @@ void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* obj, const N
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -15668,6 +15751,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_Cone_6(NiPoi
 // @f4 0x1409362a0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_HalfSpace_7 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -15685,7 +15769,7 @@ void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, void* obj, co
 static inline NiPoint3 SupA(void* inner, const NiPoint3& v, const NiPoint3& dir) {
     NiPoint3 s;
     CombatMathUtilities_CalculateSupport_HalfSpace(&s, inner, &dir);
-    if (v.x * dir.x + v.y * dir.y + v.z * dir.z > 0.0f) {
+    if (v.Dot(dir) > 0.0f) {
         s.x += v.x;
         s.y += v.y;
         s.z += v.z;
@@ -16000,6 +16084,7 @@ NiPoint3 CalculateSupport<
 // @f4 0x140936870  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Box_4 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -16021,7 +16106,7 @@ extern "C" void CombatMathUtilities_CalculateSupport_Box(NiPoint3* out, void* ob
 
 static __forceinline NiPoint3 SupA(const NiPoint3& c08, const NiPoint3& v1, const NiPoint3& dir) {
     NiPoint3 s = c08;
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
@@ -16070,6 +16155,7 @@ NiPoint3* SupportDiff(NiPoint3* out, const CombatMathUtilities_SweptShape_Combat
 // @f4 0x140936a60  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Capsule_4 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -16090,7 +16176,7 @@ extern "C" void CombatMathUtilities_CalculateSupport_Capsule(NiPoint3* out, void
 
 static __forceinline NiPoint3 SupA(const NiPoint3& c08, const NiPoint3& v1, const NiPoint3& dir) {
     NiPoint3 s = c08;
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
@@ -16139,6 +16225,7 @@ NiPoint3* SupportDiff(NiPoint3* out, const CombatMathUtilities_SweptShape_Combat
 // @f4 0x140936c30  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_Cone_4 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -16159,7 +16246,7 @@ extern "C" void CombatMathUtilities_CalculateSupport_Cone(NiPoint3* out, void* o
 
 static __forceinline NiPoint3 SupA(const NiPoint3& c08, const NiPoint3& v1, const NiPoint3& dir) {
     NiPoint3 s = c08;
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;
@@ -16208,6 +16295,7 @@ NiPoint3* SupportDiff(NiPoint3* out, const CombatMathUtilities_SweptShape_Combat
 // @f4 0x140936e00  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_SweptShape_Point_HalfSpace_4 {
 struct NiPoint3 {
+    float Dot(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
     float x, y, z;
 };
 
@@ -16228,7 +16316,7 @@ extern "C" void CombatMathUtilities_CalculateSupport_HalfSpace(NiPoint3* out, vo
 
 static __forceinline NiPoint3 SupA(const NiPoint3& c08, const NiPoint3& v1, const NiPoint3& dir) {
     NiPoint3 s = c08;
-    if (v1.x * dir.x + v1.y * dir.y + v1.z * dir.z > 0.0f) {
+    if (v1.Dot(dir) > 0.0f) {
         s.x += v1.x;
         s.y += v1.y;
         s.z += v1.z;

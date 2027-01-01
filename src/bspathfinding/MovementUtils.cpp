@@ -100,7 +100,7 @@ namespace MovementUtils
 {
     float ComputeAngleBetweenVectors(const NiPoint3& aVector1, const NiPoint3& aVector2)
     {
-        float fDot = aVector1.x * aVector2.x + aVector1.y * aVector2.y + aVector1.z * aVector2.z;
+        float fDot = aVector1.Dot(aVector2);
         if (fDot > -1.0f)
         {
             if (fDot < 1.0f)
