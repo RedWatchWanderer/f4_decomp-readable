@@ -1103,7 +1103,7 @@ void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 class BSPathingStreamRead
 {
 public:
-    virtual void Unk00();
+    virtual ~BSPathingStreamRead() {}
 };
 
 class PathingStreamMasterFileRead : public BSPathingStreamRead

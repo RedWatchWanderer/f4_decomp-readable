@@ -3206,7 +3206,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned)
 class BSPathingStreamRead
 {
 public:
-	virtual void Unk00();
+	virtual ~BSPathingStreamRead() {}
 
 	void* BSPathingStreamSimpleBufferRead_scalar_deleting_dtor(unsigned int flags);
 };

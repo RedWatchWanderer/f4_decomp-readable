@@ -2306,7 +2306,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned)
 class BSPathingStreamWrite
 {
 public:
-	virtual void Unk00();
+	virtual ~BSPathingStreamWrite() {}
 
 	void* BSPathingStreamSimpleBufferWrite_scalar_deleting_dtor(unsigned int flags);
 };
@@ -2336,7 +2336,7 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned)
 class BSPathingStreamWrite
 {
 public:
-	virtual void Unk00();
+	virtual ~BSPathingStreamWrite() {}
 
 	void* BSPathingStreamWrite_scalar_deleting_dtor(unsigned int flags);
 };

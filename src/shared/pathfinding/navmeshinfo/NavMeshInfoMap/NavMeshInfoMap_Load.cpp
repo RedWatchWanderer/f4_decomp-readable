@@ -32,7 +32,7 @@ public:
 
 class BSPathingStreamRead {
 public:
-    virtual void Unk00();
+    virtual ~BSPathingStreamRead() {}
     virtual bool DoReadNumericID(unsigned&, bool&);
 };
 
