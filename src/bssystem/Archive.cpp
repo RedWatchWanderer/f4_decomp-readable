@@ -189,30 +189,20 @@ void ArchiveManager_SetInvalidation(bool abInvalidate, const char* apInvalidatio
 
 // @f4 0x141b5a2e0  bssystem/Archive.cpp:379
 namespace ns_ArchiveManager_Shutdown {
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-void MemoryManager_Deallocate(void* pool, void* block, int alignment);
 
 extern void* ArchiveManager_sArchiveInvalidationFile;
 extern void* ArchiveManager_sMasterArchiveList;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 // Releases the two global buffers through the pool allocator.
 void ArchiveManager_Shutdown()
 {
     void* first = ArchiveManager_sArchiveInvalidationFile;
     if (first) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, first, 0);
+        MemoryManager::Instance().Deallocate(first, 0);
     }
     void* second = ArchiveManager_sMasterArchiveList;
     if (second) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, second, 0);
+        MemoryManager::Instance().Deallocate(second, 0);
     }
 }
 }   // namespace ns_ArchiveManager_Shutdown

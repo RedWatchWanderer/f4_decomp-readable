@@ -45,18 +45,10 @@ void BSTObjectArenaHeapAlloc_Deallocate(void*, void* apBlock)
 
 // @f4 0x141b13830  bscore/BSTObjectArena.cpp:17
 namespace ns_BSTObjectArenaScrapAllocBase_ctor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    void* result = MemoryManager::Instance().GetThreadScrapHeap();
     apArg1->pScrapHeap = result;
     return apArg1;
 }

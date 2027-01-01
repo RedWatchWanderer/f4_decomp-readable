@@ -1772,6 +1772,7 @@ struct Owner_140da99e0 {
 };
 
 struct Actor {
+    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
     virtual void unk00() = 0;
     virtual void GetFormComponentType() = 0;
     virtual void InitializeDataComponent() = 0;
@@ -2075,7 +2076,7 @@ void Actor_SoundFileCallBack(Owner_140da99e0* apContext, bool abSucceeded)
     Actor* object = TESForm_GetFormByNumericID(apContext);
     if (object == 0)
         return;
-    Actor* pactor = object->cFormType == ACHR_ID ? object : 0;
+    Actor* pactor = object->IsActor();
     if (pactor == 0)
         return;
     uint8_t flagBit = (uint8_t)(pactor->flags >> 28);

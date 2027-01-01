@@ -2206,6 +2206,7 @@ struct TESObjectREFR;
 
 struct TESObjectREFR
 {
+    Actor* IsActor() { return cFormType == 0x41 ? reinterpret_cast<Actor*>(this) : 0; }
     uint8_t pad0[0x1a];
     unsigned char cFormType; // +0x1a
     uint8_t pad1b[0xd];
@@ -2229,7 +2230,7 @@ void SetHeadTrackTargetActorsOnly(void* arData, void* arMHData, void* apForActor
     unsigned char bisactor;
     if (apRef != 0)
     {
-        if ((apRef->cFormType == 0x41 ? apRef : 0) == 0)
+        if (apRef->IsActor() == 0)
         {
             goto L_38;
         }

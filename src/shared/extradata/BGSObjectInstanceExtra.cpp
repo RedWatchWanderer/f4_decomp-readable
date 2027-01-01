@@ -6999,8 +6999,6 @@ ScratchScatterTable* ScratchScatterTable::BSTScatterTableBase_ctor_BGSAttachPare
 // @f4 0x140042320  bscore/bstscraphashmap.h:32
 namespace ns_BSTScatterTableScrapAllocator_ctor_BGSAttachParentArray {
 struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 extern void* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 
@@ -7012,9 +7010,7 @@ struct BSTScatterTableScrapAllocator {
 // src: reasoned name; initializes the memory manager and acquires its context.
 BSTScatterTableScrapAllocator::BSTScatterTableScrapAllocator()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    pThreadScrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    pThreadScrapHeap = ::MemoryManager::Instance().GetThreadScrapHeap();
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_BGSAttachParentArray
 

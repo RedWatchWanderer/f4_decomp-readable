@@ -31,6 +31,7 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/TES.h"
 #include "layout/TESObjectCELL.h"
+#include "MemoryManager.h"
 
 // @f4 0x1407c0e20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSTerrainManager_lambda_3917b636_operator_call {
@@ -1312,11 +1313,7 @@ uint8_t* BGSTerrainManager::InitChildNodeBuffer()
 
 // @f4 0x1407c39e0  shared/distantterrain/BGSTerrainManager.cpp:986
 namespace ns_BGSTerrainManager_KillChildNodeBuffer {
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
 
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);   // MemoryManager::Deallocate
 void BGSTerrainNode_dtor(void* entry);    // destructor of the 0x50-byte pool entry
 
 // A 0x50-byte entry of the pool; its destructor is not bound yet.
@@ -1347,9 +1344,7 @@ void BGSTerrainManager::FreeEntries()
             ++p;
         } while (p < pend);
         void* block = pChildNodeBufferStart;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         pChildNodeBufferCurr = 0;
         pChildNodeBufferEnd = 0;
         pChildNodeBufferStart = 0;

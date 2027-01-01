@@ -4073,18 +4073,10 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_BGSDamageType(BSTScatterTableBase*
 }   // namespace ns_BSTScatterTableBase_ctor_BGSDamageType
 
 // @f4 0x140ca9540  bscore/bstscraphashmap.h:32
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTScatterTableScrapAllocator_ctor_BGSDamageType(void* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    void* result = MemoryManager::Instance().GetThreadScrapHeap();
     *reinterpret_cast<void**>(apArg1) = result;
     return apArg1;
 }

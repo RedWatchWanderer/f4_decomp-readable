@@ -10676,17 +10676,9 @@ struct BSTScatterTableScrapAllocator
     void* pThreadScrapHeap;
 };
 
-extern NodePool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
-void* MemoryManager_GetThreadScrapHeap(NodePool* pool);
-
 BSTScatterTableScrapAllocator* BSTScatterTableScrapAllocator_ctor_char(BSTScatterTableScrapAllocator* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    object->pThreadScrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    object->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     return object;
 }
 }   // namespace ns_BSTScatterTableScrapAllocator_ctor_char
