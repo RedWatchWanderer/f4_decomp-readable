@@ -202,11 +202,11 @@ bool NiPathInterpolator::Update(float sampleTime, NiObjectNET* pkInterpTarget,
     float fraction;
     NiPoint3 point;
   };
-  Sample fNormTime;
-  GetLoc(fPct, ui1, second, fNormTime.fraction);
+  Sample sample;
+  GetLoc(fPct, ui1, second, sample.fraction);
   if (follow()) {
     NiMatrix3 kRefFrame;
-    CalcRefFrame(ui1, second, fNormTime.fraction, kRefFrame);
+    CalcRefFrame(ui1, second, sample.fraction, kRefFrame);
     rotation.FromRotation(kRefFrame);
   }
   keys = 0;
@@ -218,9 +218,9 @@ bool NiPathInterpolator::Update(float sampleTime, NiObjectNET* pkInterpTarget,
     type = 0;
     stride = 0;
   }
-  NiAnimationKey_ms_interps_6[type](fNormTime.fraction, keys + ui1 * stride,
-                      keys + second * stride, fNormTime.point);
-  position = fNormTime.point;
+  NiAnimationKey_ms_interps_6[type](sample.fraction, keys + ui1 * stride,
+                      keys + second * stride, sample.point);
+  position = sample.point;
   kValue.m_kTranslate = position;
   if (follow())
     kValue.m_kRotate = rotation;

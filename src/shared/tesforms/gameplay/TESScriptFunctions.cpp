@@ -741,16 +741,16 @@ bool Script_DropItemFunction(void* apParameters, void* apCompiledParams, TESObje
                    void* apContainer, void* apScript, void* apScriptLocals, void* afReturnValue, void* auiOffset)
 {
     void* pItem = 0;
-    CallResult iCount;
+    CallResult locals;
 
-    iCount.code = 0;
+    locals.code = 0;
 
-    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pItem, &iCount))
+    if (!Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pItem, &locals))
         return false;
 
     if (apRefObject != 0) {
         void* owner = pItem;
-        uint32_t code = iCount.code;
+        uint32_t code = locals.code;
         DataArray data;
         BSTSmallArrayHeapAllocatorCore* bits = &data.flags;
         bits->capacity = 0;
@@ -765,7 +765,7 @@ bool Script_DropItemFunction(void* apParameters, void* apCompiledParams, TESObje
         data.type = 3;
         data.unk40 = 0;
 
-        apRefObject->invoke(&iCount.subcode, &data.flags);
+        apRefObject->invoke(&locals.subcode, &data.flags);
 
         if (data.flags.local || data.cleanup != 0) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(&data.flags);
@@ -17730,15 +17730,15 @@ void Script_IsInCombatConditionFunction(void*, unsigned __int64, unsigned int, u
 
 unsigned char Script_IsInCombatFunction(unsigned __int64 apParameters, unsigned __int64 apCompiledParams, unsigned __int64 apRefObject, unsigned __int64 apContainer, unsigned __int64 apScript, unsigned __int64 apScriptLocals, unsigned __int64 afReturnValue, unsigned __int64 auiOffset)
 {
-	Localm88 iflag;
-	iflag.u0 = 0;
-	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &iflag);
+	Localm88 locals;
+	locals.u0 = 0;
+	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &locals);
 	if (!(unsigned char)parseParameters)
 	{
 	return (unsigned char)parseParameters;
 	}
-	ConditionCheckParams_ctor_TESObjectREFR(&iflag.k10, apRefObject);
-	Script_IsInCombatConditionFunction(&iflag.k10, iflag.u0, 0, afReturnValue);
+	ConditionCheckParams_ctor_TESObjectREFR(&locals.k10, apRefObject);
+	Script_IsInCombatConditionFunction(&locals.k10, locals.u0, 0, afReturnValue);
 	return 1;
 }
 }   // namespace ns_Script_IsInCombatFunction
