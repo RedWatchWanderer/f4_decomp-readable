@@ -5239,7 +5239,7 @@ struct BGSListForm {
 
 uint32_t RobotModMenu_lambda_6230ca1a_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
-// src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
+// src: PDB 1.10.155 (name) (one instance of a walk template). Hands each item to the visitor until it answers 0.
 void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 {
     WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
@@ -5269,7 +5269,7 @@ struct BGSListForm {
 
 uint32_t RobotModMenu_lambda_ffce3b7b_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
-// src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
+// src: PDB 1.10.155 (name) (one instance of a walk template). Hands each item to the visitor until it answers 0.
 void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 {
     WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;

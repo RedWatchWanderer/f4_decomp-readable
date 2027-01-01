@@ -2115,7 +2115,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_6b1d99af(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -2478,7 +2478,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_dbc67aaa(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c72a0 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c72a0 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -2654,7 +2654,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_e152ac11(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c73e0 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c73e0 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {

@@ -8172,7 +8172,7 @@ struct BGSListForm {
 
 uint32_t BuildABot_lambda_7f379cf0_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
-// src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
+// src: PDB 1.10.155 (name) (one instance of a walk template). Hands each item to the visitor until it answers 0.
 void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 {
     WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
@@ -8202,7 +8202,7 @@ struct BGSListForm {
 
 uint32_t BuildABot_lambda_c21c5f34_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
-// src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
+// src: PDB 1.10.155 (name) (one instance of a walk template). Hands each item to the visitor until it answers 0.
 void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 {
     WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
@@ -8443,7 +8443,7 @@ struct BGSListForm {
 
 uint32_t BuildABot_lambda_f060e465_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
-// src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
+// src: PDB 1.10.155 (name) (one instance of a walk template). Hands each item to the visitor until it answers 0.
 void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 {
     WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;
@@ -8473,7 +8473,7 @@ struct BGSListForm {
 
 uint32_t BuildABot_lambda_f3564348_operator_call(WalkVisitor* visitor, WalkItem* item);  // visits one item; 0 stops the walk
 
-// src: reasoned name (one instance of a walk template). Hands each item to the visitor until it answers 0.
+// src: PDB 1.10.155 (name) (one instance of a walk template). Hands each item to the visitor until it answers 0.
 void BGSListForm::ForEachInList(WalkVisitor* arFunc)
 {
     WalkItem** it = ArrayOfForms_iSize == 0 ? 0 : ArrayOfForms_pBuffer;

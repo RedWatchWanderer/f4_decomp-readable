@@ -5139,7 +5139,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -5275,7 +5275,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -5349,7 +5349,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -5391,7 +5391,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -5513,7 +5513,7 @@ struct BGSInventoryList {
     void ForEach(LockedVisitor& visitor);
 };
 
-// src: reasoned name (one instance of a locked-container visit template). Visits the container while holding the
+// src: PDB 1.10.155 (name) (one instance of a locked-container visit template). Visits the container while holding the
 // read lock.
 void BGSInventoryList::ForEach(LockedVisitor& arFunctor)
 {
@@ -6719,7 +6719,7 @@ struct CountContext {
 
 void BSTArray_ConditionalRemove_lambda_af13aa08(void* list, CountContext* context, uint32_t start);  // the walk
 
-// src: reasoned name. Walks the owner's list for the subject, counting into a local.
+// src: PDB 1.10.155 (name). Walks the owner's list for the subject, counting into a local.
 void InventoryUserUIInterface::RemoveEntries(void* arRemovalFunc)
 {
     uint32_t uiremoveIndex = 0;

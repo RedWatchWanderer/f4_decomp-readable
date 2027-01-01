@@ -1339,7 +1339,7 @@ extern "C" void MemoryLevelManager_EndMemoryFree(MemoryLevelManager* self, MEM_F
 // The global whose subsystem is reinitialised.  src: reasoned name
 extern "C" void* tes;
 
-// Reinitialises the subsystem and its status block.  src: reasoned name
+// Reinitialises the subsystem and its status block.  src: PDB 1.10.155 (name)
 void MemoryLevelManager::OnMemoryFree(void* arBeforeFreeFun)
 {
     MEM_FREE_DATA freedata;

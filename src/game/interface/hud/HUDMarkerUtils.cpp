@@ -835,7 +835,7 @@ struct PlayerCharacter {
 
 void BSTArray_ForEach_lambda_67e68ebd(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x140a3d2f0 on the part at +0xc80 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x140a3d2f0 on the part at +0xc80 with the argument while
 // holding the object's lock.
 void PlayerCharacter::ForEachActorToDisplayOnTheHUD(void* arFunc)
 {

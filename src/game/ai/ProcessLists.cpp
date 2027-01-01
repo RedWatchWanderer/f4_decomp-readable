@@ -10245,7 +10245,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_4ce17ca0(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -10588,7 +10588,7 @@ struct ScopedLock
     BSSpinLock* m_pLock;
 };
 
-// Reloads the owner's body under its lock.  src: reasoned name
+// Reloads the owner's body under its lock.  src: PDB 1.10.155 (name)
 void ProcessLists::ForEachGlobalEffect(void* aVisitor)
 {
     ScopedLock guard(&GlobalEffectsLock);

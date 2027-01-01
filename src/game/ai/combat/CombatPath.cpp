@@ -7165,7 +7165,7 @@ struct CombatPath {
     void ForEachPathController(void** value);
 };
 
-// Visits every node of the owner's list with the value held by the argument.  src: reasoned name
+// Visits every node of the owner's list with the value held by the argument.  src: PDB 1.10.155 (name)
 void CombatPath::ForEachPathController(void** arFunctor)
 {
     CombatPathController* pcurrentPathController = spPathController;
