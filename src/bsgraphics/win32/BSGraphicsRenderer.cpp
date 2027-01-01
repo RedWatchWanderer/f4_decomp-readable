@@ -6373,7 +6373,7 @@ uint64_t BSGraphics_Renderer_CreateStructuredBuffer(layout::BSGraphics_Renderer*
         uint8_t value7;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->Data.D3DResourceCreator);
+    const uint64_t d3DResourceCreator = reinterpret_cast<uint64_t>(self->Data.D3DResourceCreator);
     localState1.value4 = static_cast<uint32_t>(auiElementCount);
     localState1.value1 = static_cast<uint64_t>(0);
     localState1.value2 = static_cast<uint64_t>(0);
@@ -6381,7 +6381,7 @@ uint64_t BSGraphics_Renderer_CreateStructuredBuffer(layout::BSGraphics_Renderer*
     localState1.value6 = static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(abCPUReadback)));
     localState1.value5 = static_cast<uint8_t>(abCreateUAV);
     localState1.value7 = static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(abDynamic)));
-    const uint64_t callResult1 = BSD3DResourceCreator_AddStructuredBufferToCreate(value1, reinterpret_cast<uintptr_t>(&localState1), apData);
+    const uint64_t callResult1 = BSD3DResourceCreator_AddStructuredBufferToCreate(d3DResourceCreator, reinterpret_cast<uintptr_t>(&localState1), apData);
     return callResult1;
 }
 

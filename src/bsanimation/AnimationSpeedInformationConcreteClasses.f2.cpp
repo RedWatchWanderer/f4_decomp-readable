@@ -154,7 +154,7 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
 {
     float fpercentModifyC;
     __int64 v1010;
-    unsigned char v1013;
+    unsigned char result;
     float zAngleFromVector;
     float v1027;
     float v1028;
@@ -176,7 +176,7 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
     fpercentModifyC = (float)0;
     v1010 = (__int64)(self) + (__int64)88;
     if (fpercentModifyC == *(float*)((char*)(v1010)) && fpercentModifyC == *(float*)((char*)(v1010) + 4)) {
-        v1013 = (unsigned char)0;
+        result = (unsigned char)0;
     } else {
         zAngleFromVector = NiPoint3_GetZAngleFromVector(v1010);
         v1027 = *(float*)real_40490fdb;
@@ -206,9 +206,9 @@ unsigned char IndividualClipAnimationSpeedContour_CreateDirectionalMinAndMaxArra
         v1130 = arDirectionMaxA;
         v1131 = (unsigned int)(*(int*)((char*)(v1120)));
         animationSpeedInformationConcreteClasses = BSTArray_Add_AnimationSpeedInformationConcreteClasses(v1130, v1028, (int)(v1131));
-        v1013 = (unsigned char)1;
+        result = (unsigned char)1;
     }
-    return v1013;
+    return result;
 }
 
 // @f4 0x1416ef570  bsanimation/AnimationSpeedInformationConcreteClasses.cpp:257

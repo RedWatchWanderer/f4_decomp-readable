@@ -2229,7 +2229,7 @@ int BSAudioManager_IsValid(__int64 self)
 {
     unsigned int multisoundMasterID;
     __int64 soundStateMapTable;
-    unsigned int v1049;
+    unsigned int soundStateMapSize;
     __int64 v1050;
     int v_lh0;
     __int64 v1051;
@@ -2244,9 +2244,9 @@ int BSAudioManager_IsValid(__int64 self)
     BSCRC32_GenerateCRC_2((__int64)&v_lh0, (int)(multisoundMasterID), (int)(0));
     soundStateMapTable = *(__int64*)((char*)(self) + 128);
     if (soundStateMapTable != (__int64)0) {
-        v1049 = (unsigned int)(*(int*)((char*)(self) + 100));
+        soundStateMapSize = (unsigned int)(*(int*)((char*)(self) + 100));
         v1050 = (unsigned int)(v_lh0);
-        v1051 = v1049 - (unsigned int)1;
+        v1051 = soundStateMapSize - (unsigned int)1;
         v1041 = v1051 & v1050;
         t6 = v1041 << 1;
         t7 = (v1041 + t6) << 3;

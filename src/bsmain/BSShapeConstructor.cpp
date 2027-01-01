@@ -538,14 +538,14 @@ void AllocateSufficient_NiPoint3_BSScrapArrayAllocator(uint64_t arArray, uint64_
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arArray + 0x18);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arArray + 0x10);
-    if ((value1 + static_cast<uint32_t>(auiNumToAdd)) <= value2) {
+    const uint32_t size = *reinterpret_cast<const uint32_t*>(arArray + 0x18);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(arArray + 0x10);
+    if ((size + static_cast<uint32_t>(auiNumToAdd)) <= allocSize) {
         return;
     }
     localState1.value2 = arArray;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    BSTArrayBase_SetAllocSize((arArray + 0x18), reinterpret_cast<uintptr_t>(&localState1), value2, (value1 + static_cast<uint32_t>(auiNumToAdd)), 12);
+    BSTArrayBase_SetAllocSize((arArray + 0x18), reinterpret_cast<uintptr_t>(&localState1), allocSize, (size + static_cast<uint32_t>(auiNumToAdd)), 12);
 }
 }   // namespace ns_AllocateSufficient_NiPoint3_BSScrapArrayAllocator
 

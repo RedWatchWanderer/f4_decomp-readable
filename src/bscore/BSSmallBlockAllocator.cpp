@@ -1298,21 +1298,21 @@ void BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t self, uint64_t a
     *reinterpret_cast<uint16_t*>(apOwner + 0x1ffff8) = (*reinterpret_cast<const uint16_t*>(apOwner + 0x1ffff8) + 1);
     *reinterpret_cast<uint64_t*>(apOwner + 0x1ffff0) = apPage;
     *reinterpret_cast<uint16_t*>(apPage + 0x1e) = static_cast<uint16_t>(0xfeed);
-    const uint16_t value6 = *reinterpret_cast<const uint16_t*>(apOwner + 0x1ffff8);
-    if (value6 == 1) {
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe8);
-        if (value7 != apOwner) {
+    const uint16_t freeBlockPages = *reinterpret_cast<const uint16_t*>(apOwner + 0x1ffff8);
+    if (freeBlockPages == 1) {
+        const uint64_t oldRight = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe8);
+        if (oldRight != apOwner) {
             const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x1250);
             if (apOwner != value8) {
-                *reinterpret_cast<uint64_t*>(value7 + 0x1fffe0) = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe0);
-                const uint64_t value11 = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe0);
-                *reinterpret_cast<uint64_t*>(value11 + 0x1fffe8) = value7;
+                *reinterpret_cast<uint64_t*>(oldRight + 0x1fffe0) = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe0);
+                const uint64_t oldLeft = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe0);
+                *reinterpret_cast<uint64_t*>(oldLeft + 0x1fffe8) = oldRight;
                 *reinterpret_cast<uint64_t*>(apOwner + 0x1fffe8) = *reinterpret_cast<const uint64_t*>(self + 0x1250);
                 const uint64_t value15 = *reinterpret_cast<const uint64_t*>(self + 0x1250);
                 *reinterpret_cast<uint64_t*>(apOwner + 0x1fffe0) = *reinterpret_cast<const uint64_t*>(value15 + 0x1fffe0);
                 const uint64_t value18 = *reinterpret_cast<const uint64_t*>(self + 0x1250);
-                const uint64_t value19 = *reinterpret_cast<const uint64_t*>(value18 + 0x1fffe0);
-                *reinterpret_cast<uint64_t*>(value19 + 0x1fffe8) = apOwner;
+                const uint64_t left = *reinterpret_cast<const uint64_t*>(value18 + 0x1fffe0);
+                *reinterpret_cast<uint64_t*>(left + 0x1fffe8) = apOwner;
                 const uint64_t value21 = *reinterpret_cast<const uint64_t*>(self + 0x1250);
                 *reinterpret_cast<uint64_t*>(value21 + 0x1fffe0) = apOwner;
                 *reinterpret_cast<uint64_t*>(self + 0x1250) = apOwner;

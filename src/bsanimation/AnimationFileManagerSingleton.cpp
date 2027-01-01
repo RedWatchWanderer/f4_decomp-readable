@@ -1128,10 +1128,10 @@ uint32_t SendEventForLoadedIdles(uint64_t arSendEventA)
     };
     LocalHelperState1 localState1;
     localState1.value1 = arSendEventA;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arSendEventA + 0x20);
+    const uint64_t manager = *reinterpret_cast<const uint64_t*>(arSendEventA + 0x20);
     bool bsent = false;
     localState1.value2 = reinterpret_cast<uintptr_t>(&bsent);
-    BSAnimationGraphManager_VisitActiveGraph_lambda_24438e4e(value2, reinterpret_cast<uintptr_t>(&localState1));
+    BSAnimationGraphManager_VisitActiveGraph_lambda_24438e4e(manager, reinterpret_cast<uintptr_t>(&localState1));
     return static_cast<uint32_t>(bsent);
 }
 }   // namespace ns_SendEventForLoadedIdles

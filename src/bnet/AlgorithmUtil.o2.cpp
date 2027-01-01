@@ -22,7 +22,7 @@ __int64 bnet_impl_AlgorithmUtil_BinaryFind(__int64 a0, __int64 a1, __int64 a2)
     __int64 v1034;
     unsigned int v1040;
     __int64 v1049;
-    __int64 v1052;
+    __int64 result;
     v1005 = *(__int64*)((char*)(a0));
     v1006 = (unsigned int)(*(int*)((char*)(a2)));
     {
@@ -46,10 +46,10 @@ __int64 bnet_impl_AlgorithmUtil_BinaryFind(__int64 a0, __int64 a1, __int64 a2)
         v1040 = bnet_impl_StringUtil_Compare_char(v1034, *(__int64*)((char*)(v1033) + v1019));
         if ((int)(v1040) < 0) {
             v1049 = *(__int64*)((char*)(a0));
-            v1052 = ((v1049 << (unsigned char)4) + (__int64)8) + a0;
-            return v1052;
+            result = ((v1049 << (unsigned char)4) + (__int64)8) + a0;
+            return result;
         }
     }
-    v1052 = v1019;
-    return v1052;
+    result = v1019;
+    return result;
 }
