@@ -11539,7 +11539,7 @@ struct Object3
     int m24; // +0x24
     int m28; // +0x28
     int m2c; // +0x2c
-    float ShadowParams_Offset_y; // +0x30
+    float m30; // +0x30
     int m34; // +0x34
     int m38; // +0x38
     int m3c; // +0x3c
@@ -11567,7 +11567,7 @@ bool DocView::SetFilters(TextFilter* f)
     sub->m28 = f->ShadowParams_BlurY;
     float value2 = f->ShadowParams_Offset_y;
     sub->m2c = f->ShadowParams_Offset_x;
-    sub->ShadowParams_Offset_y = value2;
+    sub->m30 = value2;
     sub->m34 = f->ShadowParams_Strength;
     sub->m38 = f->m38;
     sub->m3c = f->m3c;

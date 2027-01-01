@@ -5977,7 +5977,7 @@ struct Object2
 {
     void* m0; // +0x0
     void* pRequest; // +0x8
-    int bBackwardSearch; // +0x10
+    int m10; // +0x10
     unsigned char bCanFloat; // +0x14
     uint8_t pad15[0x3];
     float m18; // +0x18
@@ -6016,7 +6016,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingSearchPolicyCovered(CombatPathBuild
     sub->m0 = 0;
     sub->pRequest = 0;
     sub->bCanFloat = 0;
-    sub->bBackwardSearch = 0x10000;
+    sub->m10 = 0x10000;
     sub->m18 = NiPoint3_ZERO;
     sub->m1c = NiPoint3_ZERO_y;
     sub->m20 = NiPoint3_ZERO_z;

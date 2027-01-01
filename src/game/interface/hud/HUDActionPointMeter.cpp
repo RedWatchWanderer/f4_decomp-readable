@@ -1492,7 +1492,7 @@ struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    int ValidHUDModesA_iSize; // +0x10
+    int m10; // +0x10
 };
 
 void BSTArrayBase_dtor(void*);
@@ -1508,10 +1508,10 @@ void HUDComponentBase_dtor(HUDComponentBase* apArg1)
     if (sub->m0 != 0)
     {
         void* value6 = sub->m0;
-        if (sub->ValidHUDModesA_iSize != 0)
+        if (sub->m10 != 0)
         {
             void* value2 = sub->m0;
-            int value3 = sub->ValidHUDModesA_iSize;
+            int value3 = sub->m10;
             void* cur = value2;
             unsigned __int64 cur2 = (unsigned int)value3;
             do
@@ -1523,10 +1523,10 @@ void HUDComponentBase_dtor(HUDComponentBase* apArg1)
             value6 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->ValidHUDModesA_iSize = 0;
+        sub->m10 = 0;
         value7 = value6;
     }
-    BSTArrayBase_dtor(&sub->ValidHUDModesA_iSize);
+    BSTArrayBase_dtor(&sub->m10);
     BSTArrayHeapAllocator_dtor(sub);
     BSGFxShaderFXTarget_dtor(apArg1);
 }

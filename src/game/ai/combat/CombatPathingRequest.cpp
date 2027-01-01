@@ -4736,7 +4736,7 @@ struct Object2
 {
     void* pBuffer; // +0x0
     uint8_t pad8[0x8];
-    int iSize; // +0x10
+    int m10; // +0x10
 };
 
 void CombatPathingRequest_dtor(CombatPathingRequestMultiGoal*);
@@ -4759,9 +4759,9 @@ void CombatPathingRequestMultiGoal_dtor(CombatPathingRequestMultiGoal* apArg1)
     if (sub->pBuffer != 0)
     {
         void* value10 = sub->pBuffer;
-        if (sub->iSize != 0)
+        if (sub->m10 != 0)
         {
-            int value5 = sub->iSize;
+            int value5 = sub->m10;
             void* value6 = sub->pBuffer;
             void* cur = value6;
             unsigned __int64 cur2 = (unsigned int)value5;
@@ -4774,10 +4774,10 @@ void CombatPathingRequestMultiGoal_dtor(CombatPathingRequestMultiGoal* apArg1)
             value10 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->iSize = 0;
+        sub->m10 = 0;
         value12 = value10;
     }
-    BSTArrayBase_dtor(&sub->iSize);
+    BSTArrayBase_dtor(&sub->m10);
     BSTArrayHeapAllocator_dtor(sub);
     CombatPathingRequest_dtor(apArg1);
 }

@@ -4720,7 +4720,7 @@ void hkbInternal_hks_HashTable_insertInteger(HashTable* state, lua_State* s, int
 namespace ns_hkbInternal_hks_HashTable_getValue {
 struct HksObject {
     union {
-        uint64_t t;
+        uint64_t m0;
         uint32_t m0lo;
     };
     uint64_t v;
@@ -4753,11 +4753,11 @@ HksObject* hkbInternal_hks_HashTable_getValue(HashTable* apThis, HksObject* resu
     }
     Node* node = hkbInternal_hks_HashTable_findKeyPosition(apThis, key);
     if (node != 0) {
-        result->t = node->m10;
+        result->m0 = node->m10;
         result->v = node->m18;
         return result;
     }
-    result->t = hkbInternal_hks_NilValue;
+    result->m0 = hkbInternal_hks_NilValue;
     result->v = hkbInternal_hks_NilValue_v_cClosure;
     return result;
 }

@@ -1984,7 +1984,7 @@ namespace ns_hkArray_pushBack_OptimizeStruct {
 struct Entry
 {
     __m128 unk00;
-    __m128 m_leafStartIdx;
+    __m128 unk10;
 };
 
 struct hkArray_OptimizeStruct_unsigned_int_unsigned_int_hkAabb16
@@ -2006,7 +2006,7 @@ void hkArray_pushBack_OptimizeStruct(hkArray_OptimizeStruct_unsigned_int_unsigne
     if (slot != 0)
     {
         slot->unk00 = e->unk00;
-        slot->m_leafStartIdx = e->m_leafStartIdx;
+        slot->unk10 = e->unk10;
     }
 
     ++array->m_size;

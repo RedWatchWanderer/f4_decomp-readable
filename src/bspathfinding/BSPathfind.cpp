@@ -909,7 +909,7 @@ struct BSPathing
 struct Object2
 {
     uint8_t pad0[0x10];
-    int iSize; // +0x10
+    int m10; // +0x10
 };
 
 struct Object3
@@ -941,10 +941,10 @@ void BSPathing::UnlockExpiredNavMeshesForRead()
         {
             Object2* sub = (Object2*)&ExpiredNavmeshArray_pBuffer;
             Object3* value7 = (Object3*)ExpiredNavmeshArray_pBuffer;
-            if (sub->iSize != 0)
+            if (sub->m10 != 0)
             {
                 void* value2 = ExpiredNavmeshArray_pBuffer;
-                int value3 = sub->iSize;
+                int value3 = sub->m10;
                 Object3* cur = (Object3*)value2;
                 unsigned __int64 cur2 = (unsigned int)value3;
                 do
@@ -963,7 +963,7 @@ void BSPathing::UnlockExpiredNavMeshesForRead()
                 value7 = cur;
             }
             BSTArrayHeapAllocator_Deallocate(sub);
-            sub->iSize = 0;
+            sub->m10 = 0;
             value8 = value7;
             value9 = sub;
         }

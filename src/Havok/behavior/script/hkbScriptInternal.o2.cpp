@@ -1058,7 +1058,7 @@ struct hkbInternal_hks_CodeGenerator_ExpDescription
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t m_trueExitsJumpList;
+    uint64_t unk38;
     Node m_structLookupChain;
     uint32_t m_inferredType;
     uint32_t unk64;
@@ -1074,7 +1074,7 @@ void hkbInternal_hks_CodeGenerator_onExpressionNumber(void* context, float n)
 
     Node* node = &entry->m_structLookupChain;
     entry->m_kind = 5;
-    entry->m_trueExitsJumpList = (uint64_t)-1;
+    entry->unk38 = (uint64_t)-1;
     node->next = node;
     node->prev = (uint8_t*)node - 1;
     entry->m_inferredType = 3;
@@ -1238,7 +1238,7 @@ struct InitTarget
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    uint64_t m_trueExitsJumpList;
+    uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
@@ -1265,7 +1265,7 @@ void hkbInternal_hks_CodeGenerator_onExpressionNil()
 
     uint8_t* base = (uint8_t*)target + 0x40;
     target->unk00 = 1;
-    target->m_trueExitsJumpList = 0xffffffffffffffffULL;
+    target->unk38 = 0xffffffffffffffffULL;
     *(uint64_t*)(base + 0x10) = (uint64_t)base;
     *(uint64_t*)(base + 0x18) = (uint64_t)(base - 1);
     target->m_inferredProto = 0;
@@ -1285,7 +1285,7 @@ struct Node
     uint32_t unk08;
     uint32_t unk0c;
     uint8_t unk10[0x28];
-    uint64_t m_trueExitsJumpList;
+    uint64_t unk38;
     uint8_t unk40[0x20];
     uint32_t unk60;
     uint32_t unk64;
@@ -1308,7 +1308,7 @@ void hkbInternal_hks_CodeGenerator_onExpressionTrue()
     {
         uint8_t* inner = (uint8_t*)node + 0x40;
         node->unk00 = 2;
-        node->m_trueExitsJumpList = 0xffffffffffffffffULL;
+        node->unk38 = 0xffffffffffffffffULL;
         *(uint64_t*)(inner + 0x10) = (uint64_t)inner;
         *(uint64_t*)(inner + 0x18) = (uint64_t)inner - 1;
         node->unk60 = 1;
@@ -1332,7 +1332,7 @@ struct Target
     uint32_t unk04;
     uint32_t unk08;
     uint8_t unk0c[0x2c];
-    uint64_t m_trueExitsJumpList;
+    uint64_t unk38;
     uint8_t unk40[0x10];
     void* unk50;
     void* unk58;
@@ -1350,7 +1350,7 @@ void hkbInternal_hks_CodeGenerator_onExpressionFalse()
     {
         uint8_t* base = (uint8_t*)target + 0x40;
         target->unk00 = 3;
-        target->m_trueExitsJumpList = 0xffffffffffffffff;
+        target->unk38 = 0xffffffffffffffff;
         *(void**)(base + 0x10) = base;
         *(void**)(base + 0x18) = base - 1;
         *(uint32_t*)((uint8_t*)target + 0x60) = 1;

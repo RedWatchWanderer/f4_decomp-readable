@@ -77,7 +77,7 @@ struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    int iSize; // +0x10
+    int m10; // +0x10
 };
 
 extern unsigned char BSParticleSystemManager_vftable[];
@@ -95,9 +95,9 @@ void BSParticleSystemManager_dtor(BSParticleSystemManager* apArg1)
     if (sub->m0 != 0)
     {
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->iSize = 0;
+        sub->m10 = 0;
     }
-    BSTArrayBase_dtor(&sub->iSize);
+    BSTArrayBase_dtor(&sub->m10);
     BSTArrayHeapAllocator_dtor(sub);
     NiNode_dtor(apArg1);
 }

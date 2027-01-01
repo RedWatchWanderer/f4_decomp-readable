@@ -6940,7 +6940,7 @@ struct Object3
 {
     void* pBuffer; // +0x0
     uint8_t pad8[0x8];
-    int iSize; // +0x10
+    int m10; // +0x10
 };
 
 
@@ -6968,10 +6968,10 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(N
     if (sub->pBuffer != 0)
     {
         void* value7 = sub->pBuffer;
-        if (sub->iSize != 0)
+        if (sub->m10 != 0)
         {
             void* value3 = sub->pBuffer;
-            int value4 = sub->iSize;
+            int value4 = sub->m10;
             void* cur = value3;
             unsigned __int64 cur2 = (unsigned int)value4;
             do
@@ -6983,10 +6983,10 @@ void nsInventory3DManager_NewInventoryMenuItemMaterialSwapTextureLoadTask_dtor(N
             value7 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->iSize = 0;
+        sub->m10 = 0;
         value8 = value7;
     }
-    BSTArrayBase_dtor(&sub->iSize);
+    BSTArrayBase_dtor(&sub->m10);
     BSTArrayHeapAllocator_dtor(sub);
     BSTArray_Clear_BSTextureDB_1(&apArg1->m88, 1);
     BSTArrayBase_dtor(&apArg1->ma8);

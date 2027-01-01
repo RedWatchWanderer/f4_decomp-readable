@@ -650,14 +650,14 @@ void Scaleform_ConstructorMov_Scaleform_GFx_ButtonRecord_DestructArray(ResourceE
 namespace ns_Scaleform_GFx_ButtonDef_GetBoundsLocal {
 struct Object
 {
-    uint64_t x1;
-    uint64_t x2;
+    uint64_t unknown000;
+    uint64_t unknown008;
 };
 
 Object* Scaleform_GFx_ButtonDef_GetBoundsLocal(void* context, Object* object)
 {
-    object->x1 = 0;
-    object->x2 = 0;
+    object->unknown000 = 0;
+    object->unknown008 = 0;
     return object;
 }
 }   // namespace ns_Scaleform_GFx_ButtonDef_GetBoundsLocal

@@ -103,7 +103,7 @@ struct PlayBinkMenuButtonView {
     void* unk0C0;
     void* unk0C8;
     void* unk0D0;
-    uint64_t MenuHUDMode_hasValue;            // D8
+    uint64_t unkD8;            // D8
     uint64_t unkE0;            // E0
 };
 
@@ -115,7 +115,7 @@ void OnButtonEvent(PlayBinkMenuButtonView* menu, BinkButtonEvent* apEvent)
     if (apEvent->fValue == 0.0f && !(0.0f > apEvent->fHeldDownSecs)) {
         if (menu->unkE0 == 0) {
             menu->menuObject.SetMember("allowConfirm", BinkMenuValue(true));
-            menu->unkE0 = menu->MenuHUDMode_hasValue;
+            menu->unkE0 = menu->unkD8;
         } else {
             MoviePlayer_StopSequence(pMoviePlayer);
         }

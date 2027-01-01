@@ -753,7 +753,7 @@ namespace ns_hkArray_pushBack_IntersectionPoint {
 struct IntersectionPoint
 {
     __m128 unk00;
-    __m128 m_planeA;
+    __m128 unk10;
 };
 
 struct hkArray_hkPlaneEquationUtil_IntersectionPoint
@@ -775,7 +775,7 @@ void hkArray_pushBack_IntersectionPoint(hkArray_hkPlaneEquationUtil_Intersection
     if (slot != 0)
     {
         slot->unk00 = e->unk00;
-        slot->m_planeA = e->m_planeA;
+        slot->unk10 = e->unk10;
     }
 
     ++array->m_size;
@@ -789,7 +789,7 @@ namespace ns_hkArray_pushBack_VisitedEdge {
 
 struct VisitedEdge
 {
-    __m128 m_planeA;
+    __m128 unk00;
     __m128 unk10;
 };
 
@@ -811,7 +811,7 @@ void hkArray_pushBack_VisitedEdge(hkArray_hkPlaneEquationUtil_VisitedEdge* array
     VisitedEdge* slot = array->m_data + array->m_size;
     if (slot != 0)
     {
-        slot->m_planeA = e->m_planeA;
+        slot->unk00 = e->unk00;
         slot->unk10 = e->unk10;
     }
 

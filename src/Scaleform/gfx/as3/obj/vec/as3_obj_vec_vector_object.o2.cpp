@@ -7088,7 +7088,7 @@ struct Queue {
     void** data;
     uint64_t size;
     uint64_t capacity;
-    uint64_t Data_pHeap;
+    uint64_t unk18;
 };
 
 struct Vector_String {
@@ -7123,7 +7123,7 @@ void Vector_String::PushBack(ASStringNode* v)
     if (!V_Fixed)
     {
         Queue* queue = &this->queue;
-        Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(queue, (void*)queue->Data_pHeap, queue->size + 1);
+        Scaleform_ArrayDataBase_ResizeNoConstruct_ASStringNode_AllocatorDH(queue, (void*)queue->unk18, queue->size + 1);
         uint64_t index = queue->size - 1;
         ASStringNode** slot = reinterpret_cast<ASStringNode**>(queue->data) + index;
         if (slot != 0)

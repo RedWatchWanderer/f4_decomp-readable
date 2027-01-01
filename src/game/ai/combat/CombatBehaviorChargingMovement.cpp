@@ -4997,7 +4997,7 @@ namespace ns_CombatPathingSearchPolicyCharge_GetNodeKey {
 struct Flags
 {
     uint8_t unknown000[0x48];
-    uint32_t iKey;
+    uint32_t unknown048;
 };
 
 struct CombatNavmeshSearch
@@ -5033,7 +5033,7 @@ uint32_t CombatPathingSearchPolicyCharge_GetNodeKey(CombatPathingSearchPolicyCha
     Flags* flagsPtr = holder->pLastSearchedNode;
     if (flagsPtr != nullptr)
     {
-        flags = flagsPtr->iKey & 0xf;
+        flags = flagsPtr->unknown048 & 0xf;
     }
     else
     {

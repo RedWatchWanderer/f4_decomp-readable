@@ -1671,11 +1671,11 @@ struct StrokerAA
     int unk64;
     int unk68;
     int unk6c;
-    int Vertices_Size;
+    int unk70;
 };
 int Scaleform_Render_StrokerAA_GetMeshVertexCount(const StrokerAA* record)
 {
-    return record->Vertices_Size;
+    return record->unk70;
 }
 }   // namespace ns_Scaleform_Render_StrokerAA_GetMeshVertexCount
 

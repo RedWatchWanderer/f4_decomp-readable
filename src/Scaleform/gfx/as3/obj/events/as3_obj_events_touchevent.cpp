@@ -10694,7 +10694,7 @@ struct KeyboardEvent
     int EvtId_KeyCode; // +0x68
     unsigned char EvtId_AsciiCode; // +0x6c
     uint8_t pad6d[0x3];
-    int EvtId_RollOverCnt; // +0x70
+    int m70; // +0x70
     unsigned int KeyLocation; // +0x74
 };
 
@@ -10748,7 +10748,7 @@ void* Scaleform_GFx_AS3_Instances_fl_events_KeyboardEvent_ctor(KeyboardEvent* ap
     apArg1->m60 = 0;
     apArg1->EvtId_KeyCode = 0;
     (&apArg1->EvtId_AsciiCode)[0] = 0;
-    apArg1->EvtId_RollOverCnt = 0xff00;
+    apArg1->m70 = 0xff00;
     (&apArg1->KeyLocation)[0] = 0xffffffff;
     return apArg1;
 }

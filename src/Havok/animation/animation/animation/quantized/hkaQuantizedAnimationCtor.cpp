@@ -2015,7 +2015,7 @@ namespace ns_hkArray_pushBack_StaticScalar {
 struct StaticScalar
 {
     __m128 unk00;
-    __m128 m_boneElement;
+    __m128 unk10;
 };
 
 struct hkArray_hkaQuantizedAnimationBuilder_StaticScalar
@@ -2037,7 +2037,7 @@ void hkArray_pushBack_StaticScalar(hkArray_hkaQuantizedAnimationBuilder_StaticSc
     if (slot != 0)
     {
         slot->unk00 = e->unk00;
-        slot->m_boneElement = e->m_boneElement;
+        slot->unk10 = e->unk10;
     }
 
     ++array->m_size;

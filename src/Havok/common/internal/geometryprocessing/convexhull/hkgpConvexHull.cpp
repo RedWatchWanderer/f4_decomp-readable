@@ -11153,7 +11153,7 @@ namespace ns_hkArray_hkgpConvexHullImpl_Edge_hkContainerHeapAllocator_pushBack {
 struct Edge
 {
     uint64_t m_triangle;
-    uint64_t m_index;
+    uint64_t unknown008;
 };
 
 struct hkArray_hkgpConvexHullImpl_Edge
@@ -11175,7 +11175,7 @@ void hkArray_hkgpConvexHullImpl_Edge_hkContainerHeapAllocator_pushBack(hkArray_h
     if (entry != nullptr)
     {
         entry->m_triangle = e->m_triangle;
-        entry->m_index = e->m_index;
+        entry->unknown008 = e->unknown008;
     }
     array->m_size++;
 }

@@ -137,7 +137,7 @@ struct Object3
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    int iSize; // +0x10
+    int m10; // +0x10
 };
 
 
@@ -206,9 +206,9 @@ MovementControllerNPC::~MovementControllerNPC()
     if (sub->m0 != 0)
     {
         void* value18 = sub->m0;
-        if (sub->iSize != 0)
+        if (sub->m10 != 0)
         {
-            int value13 = sub->iSize;
+            int value13 = sub->m10;
             void* value14 = sub->m0;
             void* cur = value14;
             unsigned __int64 cur2 = (unsigned int)value13;
@@ -221,10 +221,10 @@ MovementControllerNPC::~MovementControllerNPC()
             value18 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->iSize = 0;
+        sub->m10 = 0;
         value20 = value18;
     }
-    BSTArrayBase_dtor(&sub->iSize);
+    BSTArrayBase_dtor(&sub->m10);
     BSTArrayHeapAllocator_dtor(sub);
     BSTArray_dtor_BSTSmartPointer_MovementMessage(&this->m158);
     IMovementQueryAnimDeltas_dtor(&this->m148);

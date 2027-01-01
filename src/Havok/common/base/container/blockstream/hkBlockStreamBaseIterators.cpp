@@ -444,7 +444,7 @@ struct Consumer
 
 struct Block
 {
-    unsigned short m_numElementsAndBytesUsed; // +0x0
+    unsigned short m0; // +0x0
     uint8_t pad2[0x2];
     int m_blockIndexInStream; // +0x4
 };
@@ -459,13 +459,13 @@ void* Consumer::freeAndAdvanceToNewBlock()
     int value2 = m_numElementsToFreeInThisBlock;
     void* result = hkBlockStreamBase_Reader_advanceToNewBlock(this);
     m_numElementsToFreeInThisBlock = m_numElementsToReadInThisBlock;
-    if (value->m_numElementsAndBytesUsed == value2)
+    if (value->m0 == value2)
     {
         hkBlockStreamBase_Stream_freeBlockWithIndex(m_blockStream, m_allocator, value, value->m_blockIndexInStream);
     }
     else
     {
-        _InterlockedExchangeAdd((long*)&(*(int*)&value->m_numElementsAndBytesUsed), -value2);
+        _InterlockedExchangeAdd((long*)&(*(int*)&value->m0), -value2);
     }
     return result;
 }

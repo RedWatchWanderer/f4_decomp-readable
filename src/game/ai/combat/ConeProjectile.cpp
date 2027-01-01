@@ -273,7 +273,7 @@ struct Object2
 {
     void* pBuffer;
     uint8_t pad8[0x8];
-    int iSize;
+    int m10;
 };
 
 extern unsigned char ConeProjectile_vftable_TESForm[];
@@ -324,14 +324,14 @@ void ConeProjectile_dtor(ConeProjectile* apArg1)
     if (sub->pBuffer != 0)
     {
         BSTArrayHeapAllocator_Deallocate(sub);
-        (&sub->iSize)[0] = 0;
+        (&sub->m10)[0] = 0;
         if (sub->pBuffer != 0)
         {
             BSTArrayHeapAllocator_Deallocate(sub);
-            (&sub->iSize)[0] = 0;
+            (&sub->m10)[0] = 0;
         }
     }
-    BSTArrayBase_dtor(&sub->iSize);
+    BSTArrayBase_dtor(&sub->m10);
     BSTArrayHeapAllocator_dtor(sub);
     if (apArg1->spCollisionShape != 0)
     {

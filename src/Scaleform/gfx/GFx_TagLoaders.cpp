@@ -5917,14 +5917,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    void* x2; // +0x8
+    void* m8; // +0x8
 };
 
 
 Object* Scaleform_GFx_ShapeDataBase_GetBoundsLocal(void* apArg1, Object* apArg2)
 {
     apArg2->m0 = 0;
-    apArg2->x2 = 0;
+    apArg2->m8 = 0;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_ShapeDataBase_GetBoundsLocal
@@ -6253,14 +6253,14 @@ struct Object;
 struct Object
 {
     void* m0; // +0x0
-    void* x2; // +0x8
+    void* m8; // +0x8
 };
 
 
 Object* Scaleform_GFx_ShapeDataBase_GetRectBoundsLocal(void* apArg1, Object* apArg2)
 {
     apArg2->m0 = 0;
-    apArg2->x2 = 0;
+    apArg2->m8 = 0;
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_ShapeDataBase_GetRectBoundsLocal

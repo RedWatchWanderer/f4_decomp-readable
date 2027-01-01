@@ -137,7 +137,7 @@ extern "C" {
 struct SimpleValue {
     uint16_t flags;
     uint8_t unk02[6];
-    void* volatile data;
+    void* volatile unk08;
     void FromObjectHandle(void* arg_rdx);
 };
 
@@ -148,7 +148,7 @@ void SimpleValue::FromObjectHandle(void* ahHandle) {
     BSScript_BoundScript_SimpleValue_DestructValue(rbx, rdi);
 
     rbx->flags = 1;
-    rbx->data = rdi;
+    rbx->unk08 = rdi;
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_FromObjectHandle
 

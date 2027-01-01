@@ -7718,7 +7718,7 @@ struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    int iSize; // +0x10
+    int m10; // +0x10
 };
 
 struct Object3
@@ -7743,10 +7743,10 @@ void BGSDecalManager::RemoveAllPermanentDecals()
     if (sub->m0 != 0)
     {
         Object3* value8 = (Object3*)sub->m0;
-        if (sub->iSize != 0)
+        if (sub->m10 != 0)
         {
             void* value2 = sub->m0;
-            int value3 = sub->iSize;
+            int value3 = sub->m10;
             Object3* cur = (Object3*)value2;
             unsigned __int64 cur2 = (unsigned int)value3;
             do
@@ -7766,7 +7766,7 @@ void BGSDecalManager::RemoveAllPermanentDecals()
             value8 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->iSize = 0;
+        sub->m10 = 0;
         value10 = value8;
     }
 }

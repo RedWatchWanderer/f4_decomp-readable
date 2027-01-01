@@ -6731,8 +6731,8 @@ void hkArray<NodeContextT, hkContainerHeapAllocator>::pushBack(const NodeContext
 namespace ns_hkArray_pushBack_SubTree {
 struct Object {
     uint64_t m_node;
-    uint64_t m_layer;
-    uint64_t m_numVertices;
+    uint64_t unk08;
+    uint64_t unk10;
 };
 
 struct hkArray {
@@ -6754,8 +6754,8 @@ void hkArray_pushBack_SubTree(hkArray* array, const Object* e)
     if (slot != 0)
     {
         slot->m_node = e->m_node;
-        slot->m_layer = e->m_layer;
-        slot->m_numVertices = e->m_numVertices;
+        slot->unk08 = e->unk08;
+        slot->unk10 = e->unk10;
     }
     ++array->m_size;
 }

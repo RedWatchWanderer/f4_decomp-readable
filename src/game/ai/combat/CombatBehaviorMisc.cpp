@@ -8104,7 +8104,7 @@ struct CombatPath
     uint8_t m_auGapED[3];     // +0x0ed
     void* SearchData_pSearch;          // +0x0f0
     void* SearchData_pRequest;          // +0x0f8
-    void* SearchData_bBackwardSearch;         // +0x100
+    void* m_field100;         // +0x100
 };
 
 extern "C" void CombatSharedPathT_CombatCoveredPath_ctor_Actor(CombatPath* self, void* a2, void* a5, void* a4);
@@ -8126,7 +8126,7 @@ CombatPath* CombatPath_Copy(CombatPath* self, void* apActor, CombatPathRequestGe
     self->GoalData_ucTraversalFlags = arRequest->GoalData_ucTraversalFlags;
     self->SearchData_pSearch = arRequest->SearchData_pSearch;
     self->SearchData_pRequest = arRequest->SearchData_pRequest;
-    self->SearchData_bBackwardSearch = arRequest->m_field30;
+    self->m_field100 = arRequest->m_field30;
     self->m_pVtable = CombatPathT_vftable_35;
     return self;
 }

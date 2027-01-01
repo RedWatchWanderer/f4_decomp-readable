@@ -22728,7 +22728,7 @@ struct MovieClip
     void* pContextMenu; // +0x70
     void* pGraphics; // +0x78
     void* mFrameScript_pData; // +0x80
-    int mFrameScript_DescrCnt; // +0x88
+    int m88; // +0x88
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_display_MovieClip_vftable[];
@@ -22741,7 +22741,7 @@ void* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_ctor(MovieClip* apArg1)
     apArg1->pGraphics = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_display_MovieClip_vftable;
     (&apArg1->mFrameScript_pData)[0] = 0;
-    (&apArg1->mFrameScript_DescrCnt)[0] = 0;
+    (&apArg1->m88)[0] = 0;
     return apArg1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_ctor
