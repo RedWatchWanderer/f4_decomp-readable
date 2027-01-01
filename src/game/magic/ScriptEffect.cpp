@@ -345,9 +345,9 @@ struct ScriptEffect {
 extern "C" void ScriptEffect_LoadGame(ScriptEffect* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ActiveEffect_LoadGame(self);
-    uint8_t bhasLocals = 0;
+    bool bhasLocals = false;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocals, 1, 1);
-    if (bhasLocals != 0) {
+    if (bhasLocals) {
         if (self->pEffectLocals == nullptr) {
             self->pEffectLocals = Script_CloneLocals(self->pScript);
         }

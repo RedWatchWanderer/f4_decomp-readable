@@ -5938,7 +5938,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
 {
     unsigned char flag2;
     __int64 value;
-    unsigned char isExternallyControlled;
+    bool isExternallyControlled;
     __int64 value2;
     unsigned char flag4;
     __int64 value3;
@@ -5956,17 +5956,17 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
         if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, PowerArmor_GetFurnitureKeyword(), 0) == 0) {
             if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) == 0) {
                 if (TESForm_IsCreated(obj) == 0) {
-                    isExternallyControlled = 0;
+                    isExternallyControlled = false;
                     goto done;
                 }
             }
         }
     }
-    isExternallyControlled = 1;
+    isExternallyControlled = true;
     done:
     value2 = (__int64)((TESObjectREFR *)obj)->Get3D();
     if (value2 != 0) {
-        if (isExternallyControlled != 0) {
+        if (isExternallyControlled) {
             if (HasNavmmeshObstacleCollider_Recursive_NiAVObject(value2) == 0) {
                 flag4 = 1;
                 goto done2;
@@ -6036,7 +6036,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
 {
     unsigned char flag2;
     __int64 value;
-    unsigned char isExternallyControlled;
+    bool isExternallyControlled;
     __int64 value2;
     unsigned char flag4;
     __int64 value3;
@@ -6054,17 +6054,17 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
         if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, PowerArmor_GetFurnitureKeyword(), 0) == 0) {
             if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) == 0) {
                 if (TESForm_IsCreated(obj) == 0) {
-                    isExternallyControlled = 0;
+                    isExternallyControlled = false;
                     goto done;
                 }
             }
         }
     }
-    isExternallyControlled = 1;
+    isExternallyControlled = true;
     done:
     value2 = (__int64)((TESObjectREFR *)obj)->Get3D();
     if (value2 != 0) {
-        if (isExternallyControlled != 0) {
+        if (isExternallyControlled) {
             if (HasNavmmeshObstacleCollider_Recursive_NiAVObject(value2) == 0) {
                 flag4 = 1;
                 goto done2;
@@ -11692,13 +11692,13 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
 
 extern "C" int hkSignal2_MemberSlot_matchMethod_hknpEventHandlerInput_NavMeshObstacleManager(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t sizeMatch = (methodLength == 0x10);
+    bool sizeMatch = (methodLength == 0x10);
     uint64_t value = methodData->unk00;
-    uint8_t addrMatch;
+    bool addrMatch;
     if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
-        addrMatch = 1;
+        addrMatch = true;
     } else {
-        addrMatch = 0;
+        addrMatch = false;
     }
     if (sizeMatch && addrMatch) {
         return 1;
@@ -11725,13 +11725,13 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
 
 extern "C" int hkSignal2_MemberSlot_matchMethod_hknpBodyId_NavMeshObstacleManager(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t sizeMatch = (methodLength == 0x10);
+    bool sizeMatch = (methodLength == 0x10);
     uint64_t value = methodData->unk00;
-    uint8_t addrMatch;
+    bool addrMatch;
     if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
-        addrMatch = 1;
+        addrMatch = true;
     } else {
-        addrMatch = 0;
+        addrMatch = false;
     }
     if (sizeMatch && addrMatch) {
         return 1;

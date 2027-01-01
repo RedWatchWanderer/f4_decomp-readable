@@ -4380,7 +4380,7 @@ extern "C" void hkbClipGenerator_computeBeginAndEndLocalTime(void*, float, void*
 
 void hkbClipGenerator::resetInternalStateAfterLoad()
 {
-    uint8_t btemp;
+    bool btemp;
     int32_t iloops;
     float ftemp;
     if (0 != m_animationControl)
@@ -4390,7 +4390,7 @@ void hkbClipGenerator::resetInternalStateAfterLoad()
         m_ignoreStartTime = 1;
         ftemp = 0.0f;
         iloops = 0;
-        btemp = 0;
+        btemp = false;
         hkbClipGenerator_computeBeginAndEndLocalTime(this, 0.0f, &ftemp, &ftemp, &ftemp, &iloops, &btemp);
         m_atEnd = btemp;
     }

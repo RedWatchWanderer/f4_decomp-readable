@@ -1350,7 +1350,7 @@ public:
 // src: CommonLibF4 NiStream slot 0x0D and BSStreamHeader fields, Gamebryo header string.
 void NiStream::SaveHeader()
 {
-    uint8_t m_bSaveLittleEndian = 1;
+    bool m_bSaveLittleEndian = true;
     NiBinaryStream_PutS(m_pkOstr, "Gamebryo File Format, Version 20.2.0.7\n");
     m_pkOstr->Write(NiStream_ms_uiNifMaxVersion);
     m_pkOstr->Write(m_bSaveLittleEndian);

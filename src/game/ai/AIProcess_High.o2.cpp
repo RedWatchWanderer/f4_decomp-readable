@@ -2211,19 +2211,19 @@ void SetHeadTrackTargetActorsOnly(void* arData, void* arMHData, void* apForActor
     StackObj58 tmp;
     void* result;
     void* result2;
-    unsigned char bisactor;
+    bool bisactor;
     if (apRef != 0)
     {
         if (apRef->IsActor() == 0)
         {
             goto L_38;
         }
-        bisactor = 1;
+        bisactor = true;
     }
     else
     {
         L_38: ;
-        bisactor = 0;
+        bisactor = false;
     }
     ((unsigned char*)arData)[(__int64)apArg4 + 588] = bisactor;
     int value3;
@@ -2237,7 +2237,7 @@ void SetHeadTrackTargetActorsOnly(void* arData, void* arMHData, void* apForActor
         value3 = tmp.m0;
     }
     ((int*)arData)[(__int64)apArg4 + 141] = value3;
-    if (bisactor != 0)
+    if (bisactor)
     {
         result2 = OnNewHeadTrackTarget(arData, arMHData, apForActor, apFaceAnimData);
     }
@@ -4819,7 +4819,7 @@ bool CheckShouldWarnToLeave(Actor* apOwner, Object2* apTarget)
     if (apOwner->IsInCombat() == 0 && cell == 0)
     {
         cell = apOwner->pParentCell;
-        unsigned char binterior = (cell != 0) ? (unsigned char)(((uint8_t)cell->m40) & 1) : 0;
+        bool binterior = (cell != 0) ? (unsigned char)(((uint8_t)cell->m40) & 1) : false;
         if ((binterior) != 0) {
                 uint16_t flags16 = *(uint16_t*)&cell->m40;
                 if (((uint8_t)(flags16 >> 9) & 1) != 0)

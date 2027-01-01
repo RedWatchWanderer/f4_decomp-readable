@@ -3627,7 +3627,7 @@ extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 
 extern "C" void TES_ToggleCollision()
 {
-    uint8_t bcol = (TES_bCollisionDisable == 0) ? 1 : 0;
+    bool bcol = (TES_bCollisionDisable == 0) ? true : false;
     TES_bCollisionDisable = bcol;
     void* rax = tes;
     void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0x58);
@@ -3638,7 +3638,7 @@ extern "C" void TES_ToggleCollision()
         rcx = *reinterpret_cast<void**>(p);
     }
     if (rcx != nullptr) {
-        uint8_t al = (bcol == 0) ? 1 : 0;
+        uint8_t al = (!bcol) ? 1 : 0;
         *(reinterpret_cast<uint8_t*>(rcx) + 0x172) = al;
     }
 }

@@ -2820,9 +2820,9 @@ uint32_t TrySyncPlayback(char* arNewRcvr)
         void* f8;
     };
     Local20 out1;
-    uint8_t bsynced;
+    bool bsynced;
     out1.f0 = arNewRcvr;
-    bsynced = 0x0;
+    bsynced = false;
     out1.f8 = &bsynced;
     BSTScatterTableBase_ForEachImpl_lambda_8f3db67f(TransmitterMap_at_8, &out1);
     uint8_t value2 = bsynced;

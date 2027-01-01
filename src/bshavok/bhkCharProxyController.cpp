@@ -1773,12 +1773,12 @@ unsigned char bhkCharProxyController_SetShapeImpl(bhkCharProxyController* apThis
 	Type1_470* pcp = apThis->p470;
 	if (pcp)
 	{
-	unsigned char bshapeChange = apShape != pcp->u20;
+	bool bshapeChange = apShape != pcp->u20;
 	if ((bshapeChange))
 	{
 	hknpCharacterProxy_setShape(pcp);
 	}
-	return (unsigned char)bshapeChange;
+	return bshapeChange;
 	}
 	return 0;
 }

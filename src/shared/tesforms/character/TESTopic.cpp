@@ -1118,8 +1118,8 @@ uint64_t TESTopic_GetMatchingInfo_TESTopicInfo(uint64_t, uint64_t, uint64_t, uin
 
 uint64_t TESTopic_GetMatchingInfo(uint64_t self, uint64_t apSpeaker, uint64_t apTarget)
 {
-    uint8_t bInfoRefusal;
-    bInfoRefusal = 0;
+    bool bInfoRefusal;
+    bInfoRefusal = false;
     const uint64_t info = TESTopic_GetMatchingInfo_TESTopicInfo(self, reinterpret_cast<uintptr_t>(&bInfoRefusal), apSpeaker, apTarget, static_cast<uint8_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0));
     const uint8_t value3 = bInfoRefusal;
     return (value3 != static_cast<uint8_t>(0)) ? static_cast<uint64_t>(0) : info;

@@ -6717,12 +6717,12 @@ extern void* NoLiveDismemberKeyword_pForm;
 void* ExtraDataList_GetInstanceData(void* p);
 
 uint8_t Outer::Actor_Combat_lambda_41f4d82f_operator_call() {
-    uint8_t bres = 1;
+    bool bres = true;
     void* pnoLiveDismemberKW = NoLiveDismemberKeyword_pForm;
     if (pnoLiveDismemberKW) {
         void* f = __this->spExtraList;
         void* r = ExtraDataList_GetInstanceData(f);
-        if (__this->iface.GetFormComponentType(pnoLiveDismemberKW, r)) bres = 0;
+        if (__this->iface.GetFormComponentType(pnoLiveDismemberKW, r)) bres = false;
     }
     return bres;
 }

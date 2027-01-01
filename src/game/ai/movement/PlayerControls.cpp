@@ -1174,7 +1174,7 @@ uint64_t PlayerControls_SetupHeldStatesForForceRelease(uint64_t);
 
 uint64_t PlayerControls_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
-    uint8_t bflag;
+    bool bflag;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x1f0);
     const uint8_t value3 = bflag;

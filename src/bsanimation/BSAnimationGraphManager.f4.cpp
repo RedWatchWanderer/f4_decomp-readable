@@ -609,7 +609,7 @@ extern "C" uint64_t __fastcall BSFixedString_QString(void* p);
 extern "C" uint8_t __fastcall BShkbAnimationGraph_SaveImpl(void* item, IAnimationStreamWrite* s, uint8_t flag);
 
 uint8_t __fastcall LocalTarget(BSAnimationGraphManager* self, IAnimationStreamWrite* s, uint8_t abSaveClipInfo) {
-    uint8_t breturnVal = 1;
+    bool breturnVal = true;
     LockGuard guard(&self->slUpdateLock);
     uint32_t sz = self->spGraphA_iSize;
     s->v60(&sz);
@@ -617,9 +617,9 @@ uint8_t __fastcall LocalTarget(BSAnimationGraphManager* self, IAnimationStreamWr
         uint64_t val = BSFixedString_QString(BShkbAnimationGraph_GetGraphTypeImpl(self->at(uigraph)));
         s->v70(&val);
         if (BShkbAnimationGraph_SaveImpl(self->at(uigraph), s, abSaveClipInfo) && breturnVal) {
-            breturnVal = 1;
+            breturnVal = true;
         } else {
-            breturnVal = 0;
+            breturnVal = false;
         }
     }
     return breturnVal;

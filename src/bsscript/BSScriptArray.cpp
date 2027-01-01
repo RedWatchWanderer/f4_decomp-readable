@@ -197,23 +197,23 @@ int BSScript_Array_SaveArray(Array* obj, __int64 arStorage, __int64 aSaveLoadInt
         __int64 eighth;
     } uicurElement;
     unsigned int value3;
-    unsigned char bretVal;
+    bool bretVal;
     __int64 value4;
     __int64 third2;
     __int64 sixth2;
     __int64 fifth2;
     value3 = 0;
-    bretVal = 1;
+    bretVal = true;
     uicurElement.first = value3;
     again:
     if (value3 < (unsigned int)obj->ElementsA.iSize) {
-        if (bretVal != 0 &&
+        if (bretVal &&
                 BSScript_Variable_WriteVariable(((__int64)value3 << 4) + reinterpret_cast<__int64>(obj->ElementsA.pBuffer), arStorage, aSaveLoadInterface) != 0) {
-            bretVal = 1;
+            bretVal = true;
         } else {
             value4 = (__int64)&uicurElement;
             third2 = (__int64)&uicurElement.third;
-            bretVal = 0;
+            bretVal = false;
             uicurElement.sixth = aSaveLoadInterface;
             uicurElement.seventh = reinterpret_cast<__int64>(obj);
             uicurElement.eighth = value4;
@@ -229,7 +229,7 @@ int BSScript_Array_SaveArray(Array* obj, __int64 arStorage, __int64 aSaveLoadInt
         }
         value3 = (unsigned int)uicurElement.first + 1;
         uicurElement.first = value3;
-        if (bretVal != 0) goto again;
+        if (bretVal) goto again;
     }
     return (unsigned int)bretVal;
 }

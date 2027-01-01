@@ -219,10 +219,10 @@ struct TESAmbushPackageData
 // src: reasoned name — creates the element when the source byte is set.
 void TESAmbushPackageData_LoadGame(TESAmbushPackageData* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    uint8_t bhasLocation = 0;
+    bool bhasLocation = false;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLocation, 1, 1);
 
-    if (bhasLocation == 0)
+    if (!bhasLocation)
         return;
 
     if (MemoryManager_Instance_uiinitFence != 2)

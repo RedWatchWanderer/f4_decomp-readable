@@ -1272,7 +1272,7 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
     unsigned int v1033;
 
     unsigned int v1039;
-    unsigned char bretVal;
+    bool bretVal;
 
     __int64 rmap;
     unsigned int v1063;
@@ -1304,11 +1304,11 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
         v1039 = (int)((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1031) + 32)))((__int64)(aInput), (int)((int)(v1033)), (__int64)(v1032));
         if (v1039 == (unsigned int)0) {
             uistructTypeCount = (unsigned int)(v_lh1);
-            bretVal = (unsigned char)((unsigned char)1);
+            bretVal = ((unsigned char)1);
             goto LocalL;
         }
     }
-    bretVal = (unsigned char)((unsigned char)0);
+    bretVal = ((unsigned char)0);
     LocalL:;
 
     rmap = (__int64)BSScript_Internal_ReadableTypeTable_GetSaveTypeInfo((__int64)(self));

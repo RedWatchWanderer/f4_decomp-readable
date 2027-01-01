@@ -735,7 +735,7 @@ void AnimationObjects::Load(BGSLoadGameBuffer* buffer)
     uint32_t icount;
     BGSLoadGameBuffer_LoadDataEndian(buffer, &icount, 4, 4);
     for (uint32_t i = 0; i < icount; ++i) {
-        uint8_t bvisible = 0;
+        bool bvisible = false;
         Handle_BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle formID(0);
         BGSLoadGameBuffer_LoadFormID(buffer, &formID);
         TESObjectREFR* ref = dynamic_cast<TESObjectREFR*>(TESForm_GetFormByNumericID(formID.id));

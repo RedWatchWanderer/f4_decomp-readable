@@ -3145,9 +3145,9 @@ unsigned char bhkWorld::SaveSnapshot(unsigned __int64 apFileName)
 	{
 	hknpWorldSnapshot_ctor_hknpWorld(&snapShot, u602);
 	hkResult* r1 = hknpWorldSnapshot_save_char(&snapShot, &kLocal8, apFileName);
-	unsigned char bret = !r1->m_enum;
+	bool bret = !r1->m_enum;
 	hknpWorldSnapshot_dtor(&snapShot);
-	return (unsigned char)bret;
+	return bret;
 	}
 	return 0;
 }

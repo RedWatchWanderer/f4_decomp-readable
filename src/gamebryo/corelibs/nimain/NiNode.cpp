@@ -1689,7 +1689,7 @@ void NiBound_Merge(NiBound* self, const NiBound* other);
 
 void NiNode::UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlags)
 {
-    char boldUpdateValue = (char)(arData.Flags & 1);
+    bool boldUpdateValue = (arData.Flags & 1);
     if ((unsigned char)(m_uFlags.Flags >> 3) & 1)
         arData.Flags |= 1;
     else
@@ -1701,7 +1701,7 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData& arData, unsigned int uFlag
             controller->Update(&arData);
     }
 
-    if (boldUpdateValue != 0)
+    if (boldUpdateValue)
         arData.Flags |= 1;
     else
         arData.Flags &= ~1;

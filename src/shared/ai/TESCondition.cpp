@@ -402,17 +402,17 @@ extern "C" void ConditionCheckParams_AddExtraForm(ConditionCheckParams_AddExtraF
     if (count >= 5) {
         return;
     }
-    uint8_t bfound = 0;
+    bool bfound = false;
     uint32_t i = 0;
     if (count != 0) {
         do {
-            if (bfound != 0) {
+            if (bfound) {
                 return;
             }
-            bfound = (self->pExtraForms[i] == value) ? 1 : 0;
+            bfound = (self->pExtraForms[i] == value) ? true : false;
             ++i;
         } while (i < count);
-        if (bfound != 0) {
+        if (bfound) {
             return;
         }
     }

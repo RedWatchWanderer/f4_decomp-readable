@@ -704,7 +704,7 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
     const TESBoundObject* v1006;
     __int64 v1007;
     unsigned int v1008;
-    unsigned char isStimpak;
+    bool isStimpak;
     __int64 v1010;
     unsigned char v1011;
     unsigned int v1012;
@@ -731,13 +731,13 @@ int PipboyStatsData_ProcessEvent_ActorItemEquipped(__int64 self, Event* arEvent,
             if (v1007 != (__int64)0) {
                 v1008 = (unsigned int)(*(int*)((char*)(v1007) + 20));
                 if ((int)v1006->iFormID == (int)(v1008)) {
-                    isStimpak = (unsigned char)((unsigned char)1);
+                    isStimpak = ((unsigned char)1);
                     v1010 = (unsigned int)((unsigned int)0);
                     goto LocalL;
                 }
             }
             v1010 = (__int64)((__int64)(*(__int64*)RadAwayObject_pForm));
-            isStimpak = (unsigned char)((unsigned char)0);
+            isStimpak = ((unsigned char)0);
             LocalL:;
             std::atomic_signal_fence(std::memory_order_seq_cst); if (v1010 != (__int64)0) {
                 v1010 = (unsigned int)(*(int*)((char*)(v1010) + 20));

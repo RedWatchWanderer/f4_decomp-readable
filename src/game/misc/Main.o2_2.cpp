@@ -1363,12 +1363,12 @@ struct TargetObject {
 };
 
 extern "C" uint8_t Main_CheckForExit() {
-    uint8_t bexit = 0;
+    bool bexit = false;
     void* rax = BSSystemUtility_QInstance();
     TargetObject* self = reinterpret_cast<TargetObject*>(rax);
 
     if (self->flag != 0) {
-        bexit = 1;
+        bexit = true;
     }
 
     return bexit;

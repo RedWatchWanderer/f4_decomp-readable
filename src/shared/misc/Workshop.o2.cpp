@@ -6879,7 +6879,7 @@ void Workshop_FindWorkshopEditItem_operator_call(void* apThis, BSPointerHandle_T
 {
     int tmp;
     void* spref;
-    unsigned char hasLinks;
+    bool hasLinks;
     int linkType;
     PickRefUpdateEvent tmp5;
     tmp = ahRef->iBits;
@@ -6887,7 +6887,7 @@ void Workshop_FindWorkshopEditItem_operator_call(void* apThis, BSPointerHandle_T
     spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, &spref);
     linkType = 0;
-    hasLinks = 0;
+    hasLinks = false;
     Object2* value3 = (Object2*)spref;
     unsigned char result3 = SplineUtils_GetClosestConnectionType(spref, arContactPoint, 0, &linkType, &hasLinks);
     if (result3 != 0)

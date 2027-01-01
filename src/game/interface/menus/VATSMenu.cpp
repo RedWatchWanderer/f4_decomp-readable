@@ -639,13 +639,13 @@ void* UIMessageQueue_AddMessage(void*, void*, int);
 
 void* VATSMenuPrivate_StaticUpdate()
 {
-    unsigned char bvalidTargetFound;
+    bool bvalidTargetFound;
     void* tmp2;
     void* value;
     void* result;
     unsigned char result2;
     void* value14;
-    unsigned char bcanShowMenu;
+    bool bcanShowMenu;
     unsigned char result4;
     void* result5;
     void* value7;
@@ -663,7 +663,7 @@ void* VATSMenuPrivate_StaticUpdate()
         {
             bcanShowMenu = VATSMenuPrivate_CanShowMenu();
             void* value13;
-            if (bcanShowMenu != 0)
+            if (bcanShowMenu)
             {
                 result4 = VATSMenuPrivate_ProcessPotentialTargets();
                 if (result4 != 0)
@@ -673,7 +673,7 @@ void* VATSMenuPrivate_StaticUpdate()
                 bvalidTargetFound = result4;
                 tmp2 = &bvalidTargetFound;
                 result5 = BSTArray_ForEach_lambda_518534b9(VATSMenuPrivate_PotentialTargets, &tmp2);
-                if (bvalidTargetFound == 0)
+                if (!bvalidTargetFound)
                 {
                     goto L_8c;
                 }

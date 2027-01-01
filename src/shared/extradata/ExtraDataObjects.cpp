@@ -14252,7 +14252,7 @@ void ExtraPowerArmor::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &cState, 1, 1);
     if (apLoadGameBuffer->GetVersion() >= 0x10 && apLoadGameBuffer->GetVersion() < 0x3d)
     {
-        uint8_t bignore;
+        bool bignore;
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bignore, 1, 1);
     }
     bAllowExit = true;

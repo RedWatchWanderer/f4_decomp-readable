@@ -11896,7 +11896,7 @@ void AIProcess::LoadGame(Actor& arActor, BGSLoadFormBuffer* apLoadGameBuffer)
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->pHigh->hiding, 1, 1);
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->pHigh->isDoingSayTo, 1, 1);
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &process->pHigh->clearTalkToListTimer, 4, 4);
-        uint8_t blipQueuedAway;
+        bool blipQueuedAway;
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &blipQueuedAway, 1, 1);
         bool bhasLipSyncAnim = false;
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bhasLipSyncAnim, 1, 1);

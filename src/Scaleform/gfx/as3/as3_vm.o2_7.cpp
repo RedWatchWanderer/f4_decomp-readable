@@ -15563,7 +15563,7 @@ void VM::exec_equals()
     };
 
     Stack stack;
-    uint8_t result;
+    bool result;
     uint8_t dummy;
 
     Object* value = OpStack_pCurrent;
@@ -18138,7 +18138,7 @@ void Scaleform_GFx_AS3_Value_ReleaseInternal(Scaleform_GFx_AS3_Value*);
 unsigned int VM::exec_ifeq(long v)
 {
     int tmp2;
-    unsigned char result;
+    bool result;
     int value2;
     value2 = 0;
     if (((Scaleform_GFx_AS3_CheckResult*)(Scaleform_GFx_AS3_AbstractEqual(&tmp2, &result, (int8_t*)OpStack_pCurrent - 0x20, (OpStack_pCurrent))))->Result)

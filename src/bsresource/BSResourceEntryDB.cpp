@@ -2129,7 +2129,7 @@ struct EntryQueue {
 __int64 __fastcall BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_PopAll(EntryQueue* queue, PostFlushNotify** arpHead, PostFlushNotify*** arppTail)
 {
     unsigned int spin = 0;
-    unsigned char bresult = 0;
+    bool bresult = false;
 
     while (_InterlockedCompareExchange(&queue->Lock, 1L, 0L) != 0L)
     {
@@ -2150,7 +2150,7 @@ __int64 __fastcall BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Pop
     if (head != nullptr)
     {
         *arpHead = head;
-        bresult = 1;
+        bresult = true;
         *arppTail = queue->ppTail;
         *headSlot = nullptr;
         queue->ppTail = headSlot;

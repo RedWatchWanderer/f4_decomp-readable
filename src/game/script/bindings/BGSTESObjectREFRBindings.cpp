@@ -3928,7 +3928,7 @@ unsigned char GameScript_SaveObjectReferenceHandle(unsigned __int64, void*);
 
 unsigned char ResetFunctor::SaveImpl(unsigned __int64 arStorage)
 {
-	unsigned char retVal = GameScript_SaveObjectReferenceHandle(arStorage, &hkObjectToReset);
+	bool retVal = GameScript_SaveObjectReferenceHandle(arStorage, &hkObjectToReset);
 	if ((unsigned char)retVal)
 	{
 	unsigned char k142 = GameScript_SaveObjectReferenceHandle(arStorage, &hkTargetObject);
@@ -8119,9 +8119,9 @@ uint64_t GameScript_ReadExtraData_lambda_ea0ff11a(uint64_t, uint64_t);
 uint32_t GameScript_mem_ObjectReference_HasActorRefOwner(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf)
 {
     uint64_t outputValue1;
-    uint8_t bretVal;
+    bool bretVal;
     outputValue1 = reinterpret_cast<uintptr_t>(&bretVal);
-    bretVal = 0;
+    bretVal = false;
     GameScript_ReadExtraData_lambda_ea0ff11a(apSelf, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint8_t value4 = bretVal;
     return static_cast<uint32_t>(value4);
@@ -11199,17 +11199,17 @@ extern "C" void GameScript_mem_ObjectReference_SetLockLevel(void* apVM, void* au
 {
     void* rbx = apSelf;
     uint8_t sil = static_cast<uint8_t>(arg1);
-    uint8_t bnewLock = 0;
+    bool bnewLock = false;
     REFR_LOCK* plock = TESObjectREFR_GetLock(rbx);
     if (plock == nullptr) {
-        bnewLock = 1;
+        bnewLock = true;
         plock = TESObjectREFR_AddLock(rbx);
         if (plock == nullptr) {
             return;
         }
     }
     plock->cBaseLevel = sil;
-    if (bnewLock != 0) {
+    if (bnewLock) {
         REFR_LOCK_SetLocked(plock, 0);
     }
     TESObjectREFR_AddLockChange(rbx);

@@ -13617,11 +13617,11 @@ struct Actor {
 extern "C" bool Actor_IsGraphSetGraphDriven(Actor* self)
 {
     bool bhasGraphManager = IAnimationGraphManagerHolder_HasAnimationGraphManager(&self->unk48);
-    uint8_t bgraphDriven;
+    bool bgraphDriven;
     if (!bhasGraphManager && self->eModelState == MODEL_STATE_LOADED) {
-        bgraphDriven = 0;
+        bgraphDriven = false;
     } else {
-        bgraphDriven = 1;
+        bgraphDriven = true;
     }
     BGSSaveLoadGame* g = pSaveLoadGame;
     if (g != nullptr) {
@@ -13630,17 +13630,17 @@ extern "C" bool Actor_IsGraphSetGraphDriven(Actor* self)
         if (bit != 0) {
             void* p = self->pCurrentProcess;
             if (p != nullptr) {
-                uint8_t bunused = 0;
+                bool bunused = false;
                 AIProcess_GetLastGraphMotionVariables(p, &bunused, &bgraphDriven);
             }
         }
     }
-    uint8_t bwantAnimationSynced = 0;
+    bool bwantAnimationSynced = false;
     if (bhasGraphManager) {
         reinterpret_cast<IAnimationGraphManagerHolder*>(self->unk48)->GetGraphVariableImpl(5, *reinterpret_cast<bool*>(&bgraphDriven));
         reinterpret_cast<IAnimationGraphManagerHolder*>(self->unk48)->GetGraphVariableImpl(7, *reinterpret_cast<bool*>(&bwantAnimationSynced));
     }
-    if (bgraphDriven != 0 || bwantAnimationSynced != 0) {
+    if (bgraphDriven || bwantAnimationSynced) {
         return true;
     }
     return false;
@@ -20554,7 +20554,7 @@ static inline bool IsRagdollState(unsigned int state)
 
 unsigned char Actor_ShouldBeRagdolled(__int64 actor)
 {
-    unsigned char bgraphWantsRagdoll = 0;
+    bool bgraphWantsRagdoll = false;
     unsigned int actorFlags = ((fields::Actor *)actor)->m_uFlags_Flags;
     __int64 self = actor;
     unsigned int lethalValue = actorFlags >> 0x1f;
@@ -20575,7 +20575,7 @@ unsigned char Actor_ShouldBeRagdolled(__int64 actor)
         __int64 outParam = (__int64)&bgraphWantsRagdoll;
         unsigned int request = 10;
         unsigned char graphResult = ((IAnimationGraphManagerHolder *)graphThis)->GetGraphVariableImpl((int)request, *(bool *)outParam);
-        if (graphResult != 0 && bgraphWantsRagdoll != 0) return 1;
+        if (graphResult != 0 && bgraphWantsRagdoll) return 1;
         return 0;
     }
     return 1;

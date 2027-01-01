@@ -821,7 +821,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 pExecState->phase = 0;
                 goto done_early;
             }
-            uint8_t bholdFire = (BGSProcedureBase_ParameterArray_GetParam_2(settings, 3, ppackData)->flags >> 1) & 1;
+            bool bholdFire = (BGSProcedureBase_ParameterArray_GetParam_2(settings, 3, ppackData)->flags >> 1) & 1;
             if (pExecState->sight && !pExecState->sight->CanSee(spTargetRef))
                 pExecState->state = 1;
             if (sptarget && sptarget != ractor) {

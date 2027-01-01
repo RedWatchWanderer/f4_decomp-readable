@@ -3750,7 +3750,7 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
     __int64 ps;
     __int64 v1006;
     __int64 pd;
-    unsigned char bcontinue;
+    bool bcontinue;
 
 
     unsigned char v1015;
@@ -3761,7 +3761,7 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
     ps = (__int64)((__int64)(apSource));
     pd = (__int64)((__int64)(apDest));
 
-    bcontinue = (unsigned char)((unsigned char)1);
+    bcontinue = ((unsigned char)1);
     unsigned int c;
     do {
         {
@@ -3784,7 +3784,7 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
             *(unsigned char*)((char*)(pd)) = (unsigned char)(pathSeparator);
             goto LCopy;
         }
-        bcontinue = (unsigned char)((unsigned char)0);
+        bcontinue = ((unsigned char)0);
         LocalL:Help_1(pd, c);
         LCopy:;
         pd = (__int64)(pd + (__int64)1);

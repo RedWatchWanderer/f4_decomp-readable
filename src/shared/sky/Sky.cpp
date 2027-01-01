@@ -1886,7 +1886,7 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
     __int64 v1014;
     unsigned int v1015;
     unsigned int uisoundFormID;
-    unsigned char baddSound; __int64 v1004s;
+    bool baddSound; __int64 v1004s;
     __int64 v1017;
     __int64 v1018;
     __int64 v1019;
@@ -1933,11 +1933,11 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                     uisoundFormID = (unsigned int)(*(int*)((char*)(v1014) + 20));
                     if (v1015 == (unsigned int)1) {
                         if ((unsigned char)(*(unsigned char*)bPrecipitation_uValue_str) == (unsigned char)(v1012)) {
-                            std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = (unsigned char)((unsigned char)0);
+                            std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = ((unsigned char)0);
                             goto LCopy;
                         }
                     }
-                    baddSound = (unsigned char)((unsigned char)1);
+                    baddSound = ((unsigned char)1);
                     LCopy:;
                     if ((__int64)(baddSound) & 1) { v1017 = (__int64)(*(__int64*)((char*)(v1011) + 880)); } else { v1017 = (__int64)(*(__int64*)((char*)(v1011) + 880)); }
                     if ((unsigned char)(baddSound) != (unsigned char)0) {
@@ -1954,12 +1954,12 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
                                 if (v1020 == uisoundFormID) {
                                     if ((__int64)*(__int64*)((char*)(v1018) + 8) == v1010) {
                                         if ((int)*(int*)((char*)(v1018) + 24) == (int)(v1015)) {
-                                            std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = (unsigned char)((unsigned char)0);
+                                            std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = ((unsigned char)0);
                                             goto L1406548bb;
                                         }
                                     }
                                 }
-                                baddSound = (unsigned char)((unsigned char)1);
+                                baddSound = ((unsigned char)1);
                                 L1406548bb:;
                                 v1017 = (__int64)(*(__int64*)((char*)(v1017) + 8));
                                 if ((unsigned char)(baddSound) != (unsigned char)0) goto LType;

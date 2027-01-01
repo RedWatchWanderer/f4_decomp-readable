@@ -774,9 +774,9 @@ uint8_t ExtraDataList_IsCopyableExtra(int64_t apExtra)
 
 {
 
-  uint8_t bretval;
+  bool bretval;
 
-  bretval = 1;
+  bretval = true;
 
   if (apExtra != 0) {
 
@@ -840,7 +840,7 @@ uint8_t ExtraDataList_IsCopyableExtra(int64_t apExtra)
 
     case 0xd4:
 
-      bretval = 0;
+      bretval = false;
 
     }
 

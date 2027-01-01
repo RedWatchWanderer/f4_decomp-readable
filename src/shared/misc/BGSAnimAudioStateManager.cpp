@@ -269,8 +269,8 @@ extern "C" uint64_t ReleaseTagC;
 extern "C" uint8_t BGSAnimSoundStateManager_IsAnimSoundTag(uint64_t* arTag, uint32_t aPayloadLen)
 {
     uint64_t value = *arTag;
-    uint8_t isSoundTag = (value == ReleaseAllTagC);
-    if (isSoundTag != 0 || aPayloadLen == 0) {
+    bool isSoundTag = (value == ReleaseAllTagC);
+    if (isSoundTag || aPayloadLen == 0) {
         return isSoundTag;
     }
     if (value == PlayTagC || value == PlayAtTagC || value == StopTagC || value == ReleaseTagC) {

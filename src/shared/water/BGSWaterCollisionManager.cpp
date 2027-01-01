@@ -3511,13 +3511,13 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
 
 extern "C" int hkSignal2_MemberSlot_matchMethod_AutoWater(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t sizeMatch = (methodLength == 0x10);
+    bool sizeMatch = (methodLength == 0x10);
     uint64_t value = methodData->unk00;
-    uint8_t addrMatch;
+    bool addrMatch;
     if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
-        addrMatch = 1;
+        addrMatch = true;
     } else {
-        addrMatch = 0;
+        addrMatch = false;
     }
     if (sizeMatch && addrMatch) {
         return 1;
@@ -3544,13 +3544,13 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
 
 extern "C" int hkSignal2_MemberSlot_matchMethod_bhkPlaceableWater(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t sizeMatch = (methodLength == 0x10);
+    bool sizeMatch = (methodLength == 0x10);
     uint64_t value = methodData->unk00;
-    uint8_t addrMatch;
+    bool addrMatch;
     if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
-        addrMatch = 1;
+        addrMatch = true;
     } else {
-        addrMatch = 0;
+        addrMatch = false;
     }
     if (sizeMatch && addrMatch) {
         return 1;
@@ -3577,13 +3577,13 @@ struct hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self {
 
 extern "C" int hkSignal2_MemberSlot_matchMethod_bhkWaterfall(hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Self* self, hkSignal2_MemberSlot_matchMethod_FOCollisionListener_Arg2* methodData, uint32_t methodLength)
 {
-    uint8_t sizeMatch = (methodLength == 0x10);
+    bool sizeMatch = (methodLength == 0x10);
     uint64_t value = methodData->unk00;
-    uint8_t addrMatch;
+    bool addrMatch;
     if (value == self->unk18 && (value == 0 || methodData->unk08 == self->unk20)) {
-        addrMatch = 1;
+        addrMatch = true;
     } else {
-        addrMatch = 0;
+        addrMatch = false;
     }
     if (sizeMatch && addrMatch) {
         return 1;

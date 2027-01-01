@@ -2213,7 +2213,7 @@ unsigned char IOManager_GetPaused(void* self, void* a2)
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 uint32_t MenuCursor_GetShouldForceOSCursor(MenuCursor* self)
 {
-    uint8_t breturn = self->bForceOSCursorPos;
+    bool breturn = self->bForceOSCursorPos;
     self->bForceOSCursorPos = false;
     return breturn;
 }
