@@ -1447,9 +1447,7 @@ void BSTScatterTableBase_KillTable_BGSGrassManager_2(BSTScatterTableBase* a_map,
 {
     BSTScatterTableEntry_NiObject_ptr_bool* pentry = a_map->pTable;
     if (pentry) {
-        unsigned int uisize = a_map->uiSize;
-        while (uisize) {
-            --uisize;
+        for (unsigned int uisize = a_map->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->key);
                 pentry->pNext = 0;
@@ -2312,8 +2310,7 @@ void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(Collecti
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_NiObject_BSTScatterTableHeapAllocator_256(entry, &entry->owner);
                 entry->data = 0;
@@ -2365,8 +2362,7 @@ void BSTScatterTableBase_dtor_NiObject_bool_256(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_NiObject_bool_256(entry, &entry->owner);
                 entry->data = 0;
@@ -2418,8 +2414,7 @@ void BSTScatterTableBase_dtor_GrassType(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_GrassType(entry, &entry->owner);
                 entry->data = 0;

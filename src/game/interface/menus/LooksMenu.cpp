@@ -1904,9 +1904,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_HeadPartType(void (*aFun
     BSTScatterTableEntry_BGSHeadPart_HeadPartType_unsigned_int *pentry = this->pTable;
 
     if (pentry != 0) {
-        unsigned int uisize = this->uiSize;
-        while (uisize != 0) {
-            --uisize;
+        for (unsigned int uisize = this->uiSize; uisize-- != 0;) {
             if (pentry->pNext != 0) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -2313,10 +2311,8 @@ void StringTable::BSTScatterTableBase_dtor_HeadPartType()
     StringEntry* entry = entries;
     if (entry)
     {
-        uint32_t remaining = capacity;
-        while (remaining)
+        for (uint32_t remaining = capacity; remaining-- != 0;)
         {
-            --remaining;
             if (entry->text)
             {
                 BSTScatterTableKernel_NoOpFunctor_HeadPartType(entry, &entry->handle);

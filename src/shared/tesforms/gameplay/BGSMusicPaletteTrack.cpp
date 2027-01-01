@@ -951,16 +951,12 @@ extern void BSTScatterTableKernel_NoOpFunctor_BSIMusicTrack(Record* record, uint
 void BSTScatterTableBase_dtor_BSIMusicTrack(BSTScatterTableBase* owner) {
     Record* records = owner->pTable;
     if (records != 0) {
-        uint32_t remaining = owner->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (records->field_10 != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_BSIMusicTrack(records, &records->field_08);
-                    records->field_10 = 0;
-                }
-                ++records;
-            } while (remaining != 0);
+        for (uint32_t remaining = owner->uiSize; remaining-- != 0;) {
+            if (records->field_10 != 0) {
+                BSTScatterTableKernel_NoOpFunctor_BSIMusicTrack(records, &records->field_08);
+                records->field_10 = 0;
+            }
+            ++records;
         }
         owner->uiSize = 0;
         owner->uiFree = 0;

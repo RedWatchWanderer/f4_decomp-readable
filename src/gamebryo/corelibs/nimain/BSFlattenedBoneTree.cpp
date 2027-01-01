@@ -1551,10 +1551,8 @@ struct ScatterTable
         Entry* pEntry = pEntries;
         if (pEntry)
         {
-            unsigned int uiCount = uiCapacity;
-            while (uiCount)
+            for (unsigned int uiCount = uiCapacity; uiCount-- != 0;)
             {
-                --uiCount;
                 if (pEntry->pNext)
                 {
                     BSTScatterTableKernel_NoOpFunctor_BSFixedString_int(pEntry->key, pEntry->value);

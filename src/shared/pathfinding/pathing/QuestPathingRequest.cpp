@@ -395,9 +395,7 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase_KillTable_BSPathingRequest_64(BSTScatterTableBase* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        while (uisize != 0) {
-            --uisize;
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
             if (pentry->pNext != nullptr) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = nullptr;
@@ -801,10 +799,8 @@ void BSTScatterTableBase_dtor_BSPathingRequest_64(layout::BSTScatterTableBase_un
     char* entry = reinterpret_cast<char*>(map->pTable);
     if (entry)
     {
-        unsigned int count = map->uiSize;
-        while (count)
+        for (unsigned int count = map->uiSize; count-- != 0;)
         {
-            --count;
             if (*(void**)(entry + 0x10))
             {
                 BSTScatterTableKernel_NoOpFunctor_BSPathingRequest_64(entry, (void**)(entry + 8));
@@ -836,10 +832,8 @@ void BSTScatterTableBase_dtor_IPathBuilderFactoryBase(layout::BSTScatterTableBas
     char* entry = reinterpret_cast<char*>(map->pTable);
     if (entry)
     {
-        unsigned int count = map->uiSize;
-        while (count)
+        for (unsigned int count = map->uiSize; count-- != 0;)
         {
-            --count;
             if (*(void**)(entry + 0x10))
             {
                 BSTScatterTableKernel_NoOpFunctor_IPathBuilderFactoryBase(entry, (void**)(entry + 8));

@@ -1394,8 +1394,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_IPackageData(EntryCallba
     if (pTable)
     {
         Entry* pentry = pTable;
-        uint32_t uisize = uiSize;
-        while (uisize--)
+        for (uint32_t uisize = uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {
@@ -1605,9 +1604,7 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_dtor_IPackageData() {
     NamedEntry* entry = pTable;
     if (entry) {
-        uint32_t remaining = uiSize;
-        while (remaining) {
-            --remaining;
+        for (uint32_t remaining = uiSize; remaining-- != 0;) {
             if (entry->next) {
                 BSTScatterTableKernel_NoOpFunctor_IPackageData(entry, &entry->value);
                 entry->next = 0;

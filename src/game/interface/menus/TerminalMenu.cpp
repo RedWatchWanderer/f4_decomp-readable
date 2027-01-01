@@ -4704,9 +4704,7 @@ void BSTScatterTableBase_KillTable_TerminalMenu(PoolOwner* owner, void (*aFuncto
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -5358,8 +5356,7 @@ void BSTScatterTableBase_dtor_TerminalMenu(Collection* object)
 {
     BSTScatterTableEntry_void_ptr_unsigned_int* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->pNext) {
                 BSTScatterTableKernel_NoOpFunctor_TerminalMenu(entry, &entry->owner);
                 entry->pNext = 0;

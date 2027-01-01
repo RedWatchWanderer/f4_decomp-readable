@@ -235,20 +235,15 @@ __int64 BSReadWriteLock_UnlockRead(__int64);
 
 __int64 RadioManager_EnumeratePlayerDiscoveredStations(__int64 arStationsA)
 {
-    unsigned int count;
     __int64 value;
     __int64 cursor = *(__int64*)(arStationsA + 0x28);
     if (cursor != 0) {
-        count = *(int*)(arStationsA + 0xc);
-        if (count != 0) {
-            do {
-                --count;
-                if (*(__int64*)(cursor + 8) != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy(cursor, cursor);
-                    *(__int64*)(cursor + 8) = 0;
-                }
-                cursor += 16;
-            } while (count != 0);
+        for (unsigned int count = *(int*)(arStationsA + 0xc); count-- != 0;) {
+            if (*(__int64*)(cursor + 8) != 0) {
+                BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy(cursor, cursor);
+                *(__int64*)(cursor + 8) = 0;
+            }
+            cursor += 16;
         }
         value = *(__int64*)(arStationsA + 0x28);
         if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
@@ -5277,9 +5272,7 @@ void BSTSetBase_CopyTo_float(BSTSetBase* holder, BSTSetBase* other)
 
     Entry* entry = other->pTable;
     if (entry != 0) {
-        uint32_t remaining = other->uiSize;
-        while (remaining != 0) {
-            --remaining;
+        for (uint32_t remaining = other->uiSize; remaining-- != 0;) {
             if (entry->second != 0) {
                 BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy(entry, entry);
                 entry->second = 0;
@@ -7700,9 +7693,7 @@ void BSTScatterTableBase_KillTable_uint_SceneChannel(PoolOwner* owner, void (*aF
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -7759,9 +7750,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_float_int(void (*aFuncto
     BSTScatterTableEntry_float_int *pentry = this->pTable;
 
     if (pentry != 0) {
-        unsigned int uisize = this->uiSize;
-        while (uisize != 0) {
-            --uisize;
+        for (unsigned int uisize = this->uiSize; uisize-- != 0;) {
             if (pentry->pNext != 0) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -7816,17 +7805,13 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_RangeInfo(Table* table, void 
 {
     Entry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             Entry* storage = table->pTable;
@@ -7873,17 +7858,13 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_ReceiverData(Table* table, vo
 {
     Entry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             Entry* storage = table->pTable;
@@ -7930,17 +7911,13 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_RepeaterData(Table* table, vo
 {
     Entry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             Entry* storage = table->pTable;
@@ -7987,17 +7964,13 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_TransmitterData(Table* table,
 {
     Entry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             Entry* storage = table->pTable;
@@ -8049,9 +8022,7 @@ void BSTScatterTableBase_KillTable_SceneChannel_Handles(HashTable* table, Releas
 {
 	HashEntry* entry = table->buckets;
 	if (entry != 0) {
-		uint32_t uisize = table->count;
-		while (uisize != 0) {
-			--uisize;
+		for (uint32_t uisize = table->count; uisize-- != 0;) {
 			if (entry->pNext != 0) {
 				uint32_t key = entry->Key;
 				aFunctor(&key, entry->value);
@@ -10641,8 +10612,7 @@ void BSTScatterTableBase_dtor_uint_SceneChannel(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_SceneChannel(entry, &entry->owner);
                 entry->data = 0;
@@ -10696,9 +10666,7 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_dtor_float_int(BSTScatterTableBase* self) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = self->uiSize;
-        while (i != 0) {
-            --i;
+        for (uint32_t i = self->uiSize; i-- != 0;) {
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
                 BSTScatterTableKernel_NoOpFunctor_float_int(table, table + 4);
                 *reinterpret_cast<void**>(table + 8) = nullptr;
@@ -10747,9 +10715,7 @@ void BSTScatterTableBase_dtor_RangeInfo(EntryTable* table)
 {
     Entry* entries = table->pTable;
     if (entries) {
-        uint32_t remaining = table->uiSize;
-        while (remaining != 0) {
-            --remaining;
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
             if (entries->pNext) {
                 uint32_t key = entries->Key;
                 BSTScatterTableKernel_NoOpFunctor_RangeInfo(&key, &entries->Value);
@@ -10802,9 +10768,7 @@ void BSTScatterTableBase_dtor_ReceiverData(EntryTable* table)
 {
     Entry* entries = table->pTable;
     if (entries) {
-        uint32_t remaining = table->uiSize;
-        while (remaining != 0) {
-            --remaining;
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
             if (entries->pNext) {
                 uint32_t key = entries->Key;
                 BSTScatterTableKernel_NoOpFunctor_ReceiverData(&key, &entries->Value);
@@ -10857,9 +10821,7 @@ void BSTScatterTableBase_dtor_RepeaterData(EntryTable* table)
 {
     Entry* entries = table->pTable;
     if (entries) {
-        uint32_t remaining = table->uiSize;
-        while (remaining != 0) {
-            --remaining;
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
             if (entries->pNext) {
                 uint32_t key = entries->Key;
                 BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_RepeaterData(&key, &entries->Value);
@@ -10986,9 +10948,7 @@ void BSTScatterTableBase_dtor_Handles(HashTable* table)
 {
 	HashEntry* entry = table->buckets;
 	if (entry != 0) {
-		uint32_t remaining = table->count;
-		while (remaining != 0) {
-			--remaining;
+		for (uint32_t remaining = table->count; remaining-- != 0;) {
 			if (entry->pNext != 0) {
 				uint32_t key = entry->Key;
 				BSTScatterTableKernel_NoOpFunctor_Handles(&key, entry->value);
@@ -15732,9 +15692,7 @@ void ScatterTable::BSTScatterTableBase_Rehash_uint_SceneChannel()
 
     if (poldTable) {
         ScatterEntry* entry = poldTable;
-        uint32_t uioldsize = oldCapacity;
-        while (uioldsize) {
-            --uioldsize;
+        for (uint32_t uioldsize = oldCapacity; uioldsize-- != 0;) {
             if (entry->next) {
                 uint32_t hash;
                 BSCRC32_GenerateCRC_2(hash, entry->key, 0);

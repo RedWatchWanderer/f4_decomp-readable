@@ -5241,16 +5241,12 @@ void BSTScatterTableBase_KillTable_BGSLocation_BSTSetKeyValuePolicy(EntryTable* 
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -5318,10 +5314,7 @@ void BSTScatterTableBase_KillTable_BSFixedString_BSTScatterTableHeapAllocator(BS
     BSTScatterTableEntry_BSFixedString_BSFixedString* pentry = table->pTable;
 
     if (pentry != 0) {
-        uint32_t uisize = table->uiSize;
-        while (uisize != 0) {
-            --uisize;
-
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
             if (pentry->pNext != 0) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -6703,16 +6696,12 @@ void BSTScatterTableBase_dtor_BGSLocation_BSTSetKeyValuePolicy(BSTScatterTableBa
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSLocation_BSTSetKeyValuePolicy(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_BGSLocation_BSTSetKeyValuePolicy(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)

@@ -5086,9 +5086,7 @@ void BSTScatterTableBase_KillTable_PathingCellInfo(BSTScatterTableBase* table, H
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        while (uisize) {
-            --uisize;
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 RefCountedObject* object = pentry->Value.pPtr;

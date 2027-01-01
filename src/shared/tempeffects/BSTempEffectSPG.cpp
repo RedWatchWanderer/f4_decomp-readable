@@ -1145,10 +1145,8 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_BGSShaderParticleGeometr
     BSTScatterTableEntry* pentry = pTable;
     if (pentry)
     {
-        uint32_t uisize = uiSize;
-        while (uisize)
+        for (uint32_t uisize = uiSize; uisize-- != 0;)
         {
-            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(&pentry->key, &pentry->Value);
@@ -1343,8 +1341,7 @@ void BSTScatterTableBase_dtor_BGSShaderParticleGeometryData(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSShaderParticleGeometryData(entry, &entry->owner);
                 entry->data = 0;

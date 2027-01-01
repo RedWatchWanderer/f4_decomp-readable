@@ -9100,10 +9100,8 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_BSPointerHandle_char(voi
     BSTScatterTableEntry* pentry = pTable;
     if (pentry)
     {
-        uint32_t remaining = uiSize;
-        while (remaining)
+        for (uint32_t remaining = uiSize; remaining-- != 0;)
         {
-            --remaining;
             if (pentry->pNext)
             {
                 uint32_t key = pentry->Key;
@@ -11530,9 +11528,7 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_dtor_uint_bool(BSTScatterTableBase* self) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = self->uiSize;
-        while (i != 0) {
-            --i;
+        for (uint32_t i = self->uiSize; i-- != 0;) {
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
                 BSTScatterTableKernel_NoOpFunctor_uint_bool(table, table + 4);
                 *reinterpret_cast<void**>(table + 8) = nullptr;
@@ -11581,17 +11577,13 @@ void BSTScatterTableBase_dtor_BSPointerHandle_char(BSTScatterTableBase* map)
 {
     BSTScatterTableEntry* entry = map->pTable;
     if (entry != 0) {
-        uint32_t remaining = map->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->pNext != 0) {
-                    uint32_t key = entry->Key;
-                    BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_char(&key, &entry->Value);
-                    entry->pNext = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = map->uiSize; remaining-- != 0;) {
+            if (entry->pNext != 0) {
+                uint32_t key = entry->Key;
+                BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_char(&key, &entry->Value);
+                entry->pNext = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(map->pThreadScrapHeap, map->pTable);
         map->uiSize = 0;

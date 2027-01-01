@@ -3469,9 +3469,7 @@ public:
   __forceinline void Clear() {
     if (entries) {
       Entry *e = entries;
-      unsigned n = capacity;
-      while (n) {
-        --n;
+      for (unsigned n = capacity; n-- != 0;) {
         if (e->next) {
           Handle k = e->key;
           BSTScatterTableKernel_NoOpFunctor_QueuedReference(k, e->value);

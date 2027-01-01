@@ -7780,28 +7780,23 @@ void BSTScatterTableBase_dtor_NiNodeSetHashPolicy(Object* apArg1)
     void* zero = nullptr;
     if (pTable != nullptr)
     {
-        uint32_t count = (uint32_t)apArg1->uiSize;
-        if (count != 0)
+        for (uint32_t count = (uint32_t)apArg1->uiSize; count-- != 0;)
         {
-            do
+            if (pTable->m8 != zero)
             {
-                --count;
-                if (pTable->m8 != zero)
+                BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy(pTable, pTable);
+                NiRefObject* value = pTable->m0;
+                pTable->m8 = zero;
+                if (value != nullptr)
                 {
-                    BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy(pTable, pTable);
-                    NiRefObject* value = pTable->m0;
-                    pTable->m8 = zero;
-                    if (value != nullptr)
+                    long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
+                    if (refCount == 0)
                     {
-                        long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
-                        if (refCount == 0)
-                        {
-                            value->DeleteThis();
-                        }
+                        value->DeleteThis();
                     }
                 }
-                pTable = (Object2*)((uint8_t*)pTable + 0x10);
-            } while (count != 0);
+            }
+            pTable = (Object2*)((uint8_t*)pTable + 0x10);
         }
         Object2* block = (Object2*)apArg1->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)

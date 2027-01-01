@@ -6394,16 +6394,12 @@ void BSTScatterTableBase_KillTable_uint_BSTSetKeyValuePolicy(EntryTable* table, 
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -6448,16 +6444,12 @@ void BSTScatterTableBase_KillTable_TESObjectREFR_BSTSetKeyValuePolicy(EntryTable
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -6504,17 +6496,13 @@ void BSTScatterTableBase_KillTable_BSCurrent(BSTScatterTableBase* table, void (*
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;
@@ -6575,8 +6563,7 @@ int BSTScatterTableBase_KillTable_ExtraAnimSounds(BSTScatterTableBase* self, voi
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
     {
-        uint32_t uisize = self->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext != 0)
             {
@@ -6663,10 +6650,8 @@ void BSTScatterTableBase_KillTable_BSFixedString_NiPoint3(HashTable* table, Clea
     BSTScatterTableEntry_BSFixedString_NiPoint3* pentry = table->slots;
     if (pentry)
     {
-        uint32_t uisize = table->capacity;
-        while (uisize != 0)
+        for (uint32_t uisize = table->capacity; uisize-- != 0;)
         {
-            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(&pentry->key, pentry->value);
@@ -9546,16 +9531,12 @@ void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(BSTScatterTableBase* con
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_uint_BSTSetKeyValuePolicy(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_uint_BSTSetKeyValuePolicy(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -9600,16 +9581,12 @@ void BSTScatterTableBase_dtor_TESObjectREFR_BSTSetKeyValuePolicy(BSTScatterTable
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_BSTSetKeyValuePolicy(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_BSTSetKeyValuePolicy(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -9656,9 +9633,7 @@ void BSTScatterTableBase_dtor_BSCurrent(BSTScatterTableBase* table)
 {
     BSTScatterTableEntry* entries = table->pTable;
     if (entries) {
-        uint32_t remaining = table->uiSize;
-        while (remaining != 0) {
-            --remaining;
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
             if (entries->pNext) {
                 uint32_t key = entries->Key;
                 BSTScatterTableKernel_NoOpFunctor_BSCurrent(&key, &entries->Value);
@@ -9724,17 +9699,13 @@ void BSTScatterTableBase_dtor_BSFixedString_NiPoint3(HashMap* map)
 {
     BSTScatterTableEntry_BSFixedString_NiPoint3* entry = map->buckets;
     if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->pNext != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPoint3(entry, &entry->value);
-                    entry->pNext = 0;
-                    entry->Key.~BSFixedString();
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = map->count; remaining-- != 0;) {
+            if (entry->pNext != 0) {
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiPoint3(entry, &entry->value);
+                entry->pNext = 0;
+                entry->Key.~BSFixedString();
+            }
+            ++entry;
         }
         entry = map->buckets;
         if (MemoryManager_Instance_uiinitFence != 2)

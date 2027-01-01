@@ -408,9 +408,7 @@ void BarterMenu::ClearTradingData()
 
     Slot* slot = self->BarteredItems_pTable;
     if (slot) {
-        unsigned int n = self->BarteredItems_uiSize;
-        while (n != 0) {
-            --n;
+        for (unsigned int n = self->BarteredItems_uiSize; n-- != 0;) {
             if (slot->used) {
                 ItemBarterData* item = slot->item;
                 if (item) {
@@ -5860,9 +5858,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_uint_int(void (*aFunctor
     BSTScatterTableEntry_unsigned_int_int *pentry = this->pTable;
 
     if (pentry != 0) {
-        unsigned int uisize = this->uiSize;
-        while (uisize != 0) {
-            --uisize;
+        for (unsigned int uisize = this->uiSize; uisize-- != 0;) {
             if (pentry->pNext != 0) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -5917,17 +5913,13 @@ void BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Hand
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    InventoryInterface_Handle_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                InventoryInterface_Handle_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -5984,8 +5976,7 @@ int BSTScatterTableBase_KillTable_BSTScatterTableTraits_InventoryInterface_Handl
     SlotEntry* pentry = self->pTable;
     if (pentry != nullptr)
     {
-        uint32_t uisize = self->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->unk10 != 0)
             {
@@ -6587,8 +6578,7 @@ void BSTScatterTableBase_dtor_InventoryInterface(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -6645,9 +6635,7 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_dtor_uint_int(BSTScatterTableBase* self) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = self->uiSize;
-        while (i != 0) {
-            --i;
+        for (uint32_t i = self->uiSize; i-- != 0;) {
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
                 BSTScatterTableKernel_NoOpFunctor_uint_int(table, table + 4);
                 *reinterpret_cast<void**>(table + 8) = nullptr;

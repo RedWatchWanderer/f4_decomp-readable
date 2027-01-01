@@ -1527,10 +1527,8 @@ void BSTScatterTableBase_KillTable_uint64_BSTSetKeyValuePolicy(HashTable* table,
     BSTScatterTableEntry* pentry = table->slots;
     if (pentry)
     {
-        uint32_t uisize = table->capacity;
-        while (uisize != 0)
+        for (uint32_t uisize = table->capacity; uisize-- != 0;)
         {
-            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(pentry, pentry);
@@ -1740,8 +1738,7 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy()
     if (pTable)
     {
         Entry* entry = pTable;
-        uint32_t count = uiSize;
-        while (count--)
+        for (uint32_t count = uiSize; count-- != 0;)
         {
             if (entry->pNext)
             {

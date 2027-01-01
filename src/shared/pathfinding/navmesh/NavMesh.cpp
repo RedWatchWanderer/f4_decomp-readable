@@ -1794,9 +1794,7 @@ void NavMesh::ClearCoverData(bool abGeneratedOnly)
         CoverArray.Clear();
         E1DC0Slot* slot = CoverMap_pTable;
         if (slot) {
-            uint32_t remaining = CoverMap_uiSize;
-            while (remaining) {
-                --remaining;
+            for (uint32_t remaining = CoverMap_uiSize; remaining-- != 0;) {
                 if (slot->held) {
                     BSTScatterTableKernel_NoOpFunctor_ushort_BSTScatterTableHeapAllocator(slot, reinterpret_cast<char*>(slot) + 2);
                     slot->held = NULL;
@@ -2552,9 +2550,7 @@ void BSTSetBase_CopyTo_uint(BSTSetBase* holder, BSTSetBase* other)
 
     Entry* entry = other->pTable;
     if (entry != 0) {
-        uint32_t remaining = other->uiSize;
-        while (remaining != 0) {
-            --remaining;
+        for (uint32_t remaining = other->uiSize; remaining-- != 0;) {
             if (entry->second != 0) {
                 BSTScatterTableKernel_NoOpFunctor_uint_BSTSetKeyValuePolicy(entry, entry);
                 entry->second = 0;
@@ -4051,9 +4047,7 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_KillTable_NavMesh(layout::BSTScatterTableBase_unsigned_short_unsigned_short* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t uisize = self->uiSize;
-        while (uisize != 0) {
-            --uisize;
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
                 aFunctor(table, table + 2);
                 *reinterpret_cast<void**>(table + 8) = nullptr;

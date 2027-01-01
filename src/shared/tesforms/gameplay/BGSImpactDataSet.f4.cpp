@@ -237,10 +237,8 @@ void BGSImpactDataSet::ClearData()
     ImpactDataEntry* entry = impactData.pTable;
     if (entry)
     {
-        uint32_t remaining = impactData.uiSize;
-        while (remaining != 0)
+        for (uint32_t remaining = impactData.uiSize; remaining-- != 0;)
         {
-            --remaining;
             if (entry->pNext)
             {
                 ImpactDataKernel::NoOpFunctor(entry->key, entry->Value);

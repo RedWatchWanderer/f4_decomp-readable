@@ -4037,9 +4037,7 @@ void TESNPC::ResetFacialBoneValues()
     if (table) {
         Entry* entry = table->pTable;
         if (entry) {
-            uint32_t count = table->uiSize;
-            while (count) {
-                --count;
+            for (uint32_t count = table->uiSize; count-- != 0;) {
                 if (entry->object) {
                     BSTScatterTableKernel_NoOpFunctor_Transform(entry, &entry->key);
                     entry->object = 0;
@@ -17491,9 +17489,7 @@ void BSTScatterTableBase::ClearEntries(void (*aFunctor)(BSTScatterTableEntry_uns
     BSTScatterTableEntry_unsigned_int_float *pentry = this->pTable;
 
     if (pentry != 0) {
-        unsigned int uisize = this->uiSize;
-        while (uisize != 0) {
-            --uisize;
+        for (unsigned int uisize = this->uiSize; uisize-- != 0;) {
             if (pentry->pNext != 0) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -17538,9 +17534,7 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_KillTable_Transform(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (table != nullptr) {
-        uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4);
-        while (uisize != 0) {
-            --uisize;
+        for (uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4); uisize-- != 0;) {
             if (*reinterpret_cast<void* const*>(table + 0x28) != nullptr) {
                 aFunctor(table, table + 4);
                 *reinterpret_cast<void**>(table + 0x28) = nullptr;
@@ -17575,9 +17569,7 @@ void BSTScatterTableBase_KillTable_TESNPC_float(PoolOwner* owner, void (*aFuncto
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -17632,8 +17624,7 @@ void BSTScatterTableBase_KillTable_TESNPC_BGSHeadPart(BSTScatterTableBase* self,
 {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry) {
-        uint32_t uisize = self->uiSize;
-        while (uisize--) {
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = nullptr;
@@ -17670,9 +17661,7 @@ void BSTScatterTableBase_KillTable_TESNPC_Actor(PoolOwner* owner, void (*aFuncto
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -17725,17 +17714,13 @@ void BSTScatterTableBase_KillTable_BODY_MORPH_REGION(BSTScatterTableBase* contai
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -19568,9 +19553,7 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_dtor_uint_float(BSTScatterTableBase* self) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = self->uiSize;
-        while (i != 0) {
-            --i;
+        for (uint32_t i = self->uiSize; i-- != 0;) {
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
                 BSTScatterTableKernel_NoOpFunctor_uint_float(table, table + 4);
                 *reinterpret_cast<void**>(table + 8) = nullptr;
@@ -19615,9 +19598,7 @@ void BSTScatterTableBase_dtor_Transform(BSTScatterTableBase* self)
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = self->uiSize;
-        while (count) {
-            --count;
+        for (uint32_t count = self->uiSize; count-- != 0;) {
             if (*reinterpret_cast<void**>(entries + 40)) {
                 BSTScatterTableKernel_NoOpFunctor_Transform(entries, entries + 4);
                 *reinterpret_cast<void**>(entries + 40) = nullptr;
@@ -19669,10 +19650,8 @@ void EntryTable::BSTScatterTableBase_dtor_TESNPC_float()
     TableEntry* entry = entries;
     if (entry)
     {
-        uint32_t remaining = capacity;
-        while (remaining)
+        for (uint32_t remaining = capacity; remaining-- != 0;)
         {
-            --remaining;
             if (entry->next)
             {
                 BSTScatterTableKernel_NoOpFunctor_TESNPC_float(&entry->key, &entry->value);
@@ -19727,8 +19706,7 @@ void BSTScatterTableBase_dtor_TESNPC_BGSHeadPart(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESNPC_BGSHeadPart(entry, &entry->owner);
                 entry->data = 0;
@@ -19858,8 +19836,7 @@ void BSTScatterTableBase_dtor_BODY_MORPH_REGION(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {

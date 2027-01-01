@@ -1302,10 +1302,8 @@ void BSTScatterTableBase_KillTable_CombatMathUtilities(HashTable* table, Release
     BSTScatterTableEntry* pentry = table->buckets;
     if (pentry != 0)
     {
-        uint32_t uisize = table->count;
-        while (uisize != 0)
+        for (uint32_t uisize = table->count; uisize-- != 0;)
         {
-            --uisize;
             if (pentry->pNext != 0)
             {
                 uint32_t key = pentry->Key;
@@ -1410,9 +1408,7 @@ void BSTScatterTableBase_dtor_BGSObjectVisibilityManager(BSTScatterTableBase* se
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = self->uiSize;
-        while (count) {
-            --count;
+        for (uint32_t count = self->uiSize; count-- != 0;) {
             if (*reinterpret_cast<void**>(entries + 32)) {
                 BSTScatterTableKernel_NoOpFunctor_BGSObjectVisibilityManager(entries, entries + 4);
                 *reinterpret_cast<void**>(entries + 32) = nullptr;
@@ -1464,18 +1460,14 @@ extern "C" void BSTScatterTableBase_dtor_CombatMathUtilities(BSTScatterTableBase
 {
     BSTScatterTableEntry* elem = self->pTable;
     if (elem != nullptr) {
-        uint32_t count = self->uiSize;
-        if (count != 0) {
-            do {
-                --count;
-                if (elem->pNext != nullptr) {
-                    uint32_t v = elem->Key;
-                    uint32_t tmp = v;
-                    BSTScatterTableKernel_NoOpFunctor_CombatMathUtilities(&tmp, elem->unk10);
-                    elem->pNext = nullptr;
-                }
-                elem = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<uint8_t*>(elem) + 0x90);
-            } while (count != 0);
+        for (uint32_t count = self->uiSize; count-- != 0;) {
+            if (elem->pNext != nullptr) {
+                uint32_t v = elem->Key;
+                uint32_t tmp = v;
+                BSTScatterTableKernel_NoOpFunctor_CombatMathUtilities(&tmp, elem->unk10);
+                elem->pNext = nullptr;
+            }
+            elem = reinterpret_cast<BSTScatterTableEntry*>(reinterpret_cast<uint8_t*>(elem) + 0x90);
         }
         BSTScatterTableEntry* block = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2) {

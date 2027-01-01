@@ -1561,16 +1561,12 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_BGSFormChanges_BSTScatterTable
     BSTScatterTableEntry_unsigned_int_BGSFormChanges* pentry = static_cast<BSTScatterTableEntry_unsigned_int_BGSFormChanges*>(self->pTable);
     uint32_t result = 0;
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != nullptr) {
-                    aFunctor(pentry, &pentry->unk08);
-                    pentry->pNext = nullptr;
-                }
-                pentry = reinterpret_cast<BSTScatterTableEntry_unsigned_int_BGSFormChanges*>(reinterpret_cast<uint8_t*>(pentry) + 0x20);
-            } while (uisize != 0);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != nullptr) {
+                aFunctor(pentry, &pentry->unk08);
+                pentry->pNext = nullptr;
+            }
+            pentry = reinterpret_cast<BSTScatterTableEntry_unsigned_int_BGSFormChanges*>(reinterpret_cast<uint8_t*>(pentry) + 0x20);
         }
         if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);
@@ -1606,9 +1602,7 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_KillTable_BGSSaveLoadBaseObjectStats(uint8_t* self, void (*aFunctor)(void*, void*), bool abFreeMemory) {
     uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
     if (table != nullptr) {
-        uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4);
-        while (uisize != 0) {
-            --uisize;
+        for (uint32_t uisize = *reinterpret_cast<const uint32_t*>(self + 4); uisize-- != 0;) {
             if (*reinterpret_cast<void* const*>(table + 32) != nullptr) {
                 aFunctor(table, table + 8);
                 *reinterpret_cast<void**>(table + 32) = nullptr;
@@ -2322,16 +2316,12 @@ void BSTScatterTableBase_dtor_BGSFormChanges_BSTScatterTableScrapAllocator(BSTSc
 {
     Object* entry = owner->pTable;
     if (entry != 0) {
-        uint32_t remaining = owner->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->next != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_BGSFormChanges_BSTScatterTableScrapAllocator(entry, &entry->value);
-                    entry->next = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = owner->uiSize; remaining-- != 0;) {
+            if (entry->next != 0) {
+                BSTScatterTableKernel_NoOpFunctor_BGSFormChanges_BSTScatterTableScrapAllocator(entry, &entry->value);
+                entry->next = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(owner->pThreadScrapHeap, owner->pTable);
         owner->uiSize = 0;
@@ -2371,9 +2361,7 @@ void BSTScatterTableBase_dtor_BGSSaveLoadBaseObjectStats(BSTScatterTableBase* se
 {
     uint8_t* entries = reinterpret_cast<uint8_t*>(self->pTable);
     if (entries) {
-        uint32_t count = self->uiSize;
-        while (count) {
-            --count;
+        for (uint32_t count = self->uiSize; count-- != 0;) {
             if (*reinterpret_cast<void**>(entries + 32)) {
                 BSTScatterTableKernel_NoOpFunctor_BGSSaveLoadBaseObjectStats(entries, entries + 8);
                 *reinterpret_cast<void**>(entries + 32) = nullptr;

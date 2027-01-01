@@ -3375,9 +3375,7 @@ void BSTScatterTableBase_KillTable_TESResponse_uint(PoolOwner* owner, void (*aFu
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -3415,9 +3413,7 @@ void BSTScatterTableBase_KillTable_BGSCameraPath(PoolOwner* owner, void (*aFunct
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -3455,9 +3451,7 @@ void BSTScatterTableBase_KillTable_TESResponse_BGSSoundDescriptorForm(PoolOwner*
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -3559,9 +3553,7 @@ void BSTScatterTableBase_KillTable_TESResponse_BSTScatterTableHeapAllocator(Pool
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -4139,8 +4131,7 @@ void BSTScatterTableBase_dtor_TESResponse_uint(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESResponse_uint(entry, &entry->owner);
                 entry->data = 0;
@@ -4204,19 +4195,14 @@ void BSTScatterTableBase_dtor_BGSCameraPath(PointerRegistry* table)
     BSTScatterTableEntry_TESResponse_ptr_BGSCameraPath_ptr* entry = table->entries;
     if (entry)
     {
-        uint32_t remaining = table->capacity;
-        if (remaining)
+        for (uint32_t remaining = table->capacity; remaining-- != 0;)
         {
-            do
+            if (entry->pNext)
             {
-                --remaining;
-                if (entry->pNext)
-                {
-                    BSTScatterTableKernel_NoOpFunctor_BGSCameraPath(&entry->key, &entry->Value);
-                    entry->pNext = 0;
-                }
-                ++entry;
-            } while (remaining);
+                BSTScatterTableKernel_NoOpFunctor_BGSCameraPath(&entry->key, &entry->Value);
+                entry->pNext = 0;
+            }
+            ++entry;
         }
         FreeSlots(table->entries);
         table->capacity = 0;
@@ -4262,8 +4248,7 @@ void BSTScatterTableBase_dtor_TESResponse_BGSSoundDescriptorForm(Collection* obj
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESResponse_BGSSoundDescriptorForm(entry, &entry->owner);
                 entry->data = 0;
@@ -4315,8 +4300,7 @@ void BSTScatterTableBase_dtor_TESIdleForm(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESIdleForm(entry, &entry->owner);
                 entry->data = 0;
@@ -4374,9 +4358,7 @@ void BSTScatterTableBase_dtor_TESResponse_bool(BSTScatterTableBase* a_map)
 {
     MapEntry* entry = a_map->pTable;
     if (entry) {
-        unsigned int remaining = a_map->uiSize;
-        while (remaining) {
-            --remaining;
+        for (unsigned int remaining = a_map->uiSize; remaining-- != 0;) {
             if (entry->next) {
                 BSTScatterTableKernel_NoOpFunctor_TESResponse_bool(entry, &entry->value);
                 entry->next = 0;

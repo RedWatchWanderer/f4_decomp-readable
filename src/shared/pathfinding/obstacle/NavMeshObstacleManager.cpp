@@ -417,8 +417,7 @@ public:
   __forceinline void Clear(F &visitor, bool freeMemory = true) throw() {
     Entry *entry = entries;
     if (entry) {
-      unsigned left = capacity;
-      while (left--) {
+      for (unsigned left = capacity; left-- != 0;) {
         if (entry->next) {
           visitor(entry->key, entry->value);
           ClearSlot(entry->value, *entry);
@@ -6492,9 +6491,7 @@ void BSTScatterTableBase_KillTable_ObstacleTaskData(PoolOwner* owner, void (*aFu
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -6628,16 +6625,12 @@ void BSTScatterTableBase_KillTable_bhkNPCollisionObject_BSTSetKeyValuePolicy(Ent
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -8023,9 +8016,7 @@ void BSTScatterTableBase_dtor_ObstacleTaskData(BSTScatterTableBase* table)
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t count = table->uiSize;
-        while (count) {
-            --count;
+        for (uint32_t count = table->uiSize; count-- != 0;) {
             if (entry->next) {
                 BSTScatterTableKernel_NoOpFunctor_ObstacleTaskData(entry, entry->value);
                 entry->next = nullptr;
@@ -8242,22 +8233,17 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_bhkNPCollisionObject_BSNavmes
 	Entry* entry = pTable;
 	if (entry)
 	{
-		uint32_t n = uiSize;
-		if (n)
+		for (uint32_t n = uiSize; n-- != 0;)
 		{
-			do
+			if (entry->next)
 			{
-				--n;
-				if (entry->next)
-				{
-					BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSNavmeshObstacleData(entry, &entry->value);
-					NiRefObject* v = entry->value;
-					entry->next = 0;
-					if (v && AtomicDecrement(&v->refCount) == 0)
-						v->Destroy();
-				}
-				++entry;
-			} while (n);
+				BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_BSNavmeshObstacleData(entry, &entry->value);
+				NiRefObject* v = entry->value;
+				entry->next = 0;
+				if (v && AtomicDecrement(&v->refCount) == 0)
+					v->Destroy();
+			}
+			++entry;
 		}
 		Entry* storage = pTable;
 		if (MemoryManager_Instance_uiinitFence != 2)

@@ -555,19 +555,15 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode
 {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        uint32_t uisize = uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    NiRefObject* s = pentry->Value;
-                    pentry->pNext = 0;
-                    if (s && AtomicDecrement(&s->m_uiRefCount) == 0)
-                        s->DeleteThis();
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                NiRefObject* s = pentry->Value;
+                pentry->pNext = 0;
+                if (s && AtomicDecrement(&s->m_uiRefCount) == 0)
+                    s->DeleteThis();
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* block = pTable;

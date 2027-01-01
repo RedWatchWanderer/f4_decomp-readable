@@ -375,10 +375,8 @@ void NiDefaultAVObjectPalette_ResetAndFillFromScenegraph(NiDefaultAVObjectPalett
         Entry* entry = table->m_kHash_pTable;
         if (entry)
         {
-            uint32_t remaining = table->m_kHash_uiSize;
-            while (remaining)
+            for (uint32_t remaining = table->m_kHash_uiSize; remaining-- != 0;)
             {
-                --remaining;
                 if (entry->next)
                 {
                     BSTScatterTableKernel_NoOpFunctor_BSFixedString_NiAVObject(entry, &entry->value);
@@ -564,20 +562,15 @@ void BSTScatterTableBase_KillTable_BSFixedString_NiAVObject(ScatterTable* table,
     BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pentry = table->entries;
     if (pentry)
     {
-        uint32_t uisize = table->capacity;
-        if (uisize)
+        for (uint32_t uisize = table->capacity; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext)
             {
-                --uisize;
-                if (pentry->pNext)
-                {
-                    aFunctor(&pentry->key, &pentry->Value);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize);
+                aFunctor(&pentry->key, &pentry->Value);
+                pentry->pNext = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -625,17 +618,13 @@ void BSTScatterTableBase_KillTable_BSFixedString_char(BSTScatterTableBase* conta
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -1131,8 +1120,7 @@ void BSTScatterTableBase_dtor_BSFixedString_NiAVObject(BSTScatterTableBase* tabl
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {
@@ -1200,8 +1188,7 @@ void BSTScatterTableBase_dtor_BSFixedString_char(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {

@@ -3867,9 +3867,7 @@ void BSTScatterTableBase_KillTable_uint_SyncData(PoolOwner* owner, void (*aFunct
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -3907,9 +3905,7 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_SyncData(PoolOwner* owner,
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -3968,10 +3964,8 @@ void BSTScatterTableBase_KillTable_BGSSynchronizedAnimationManager(HashTable* ta
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry)
     {
-        uint32_t uisize = table->capacity;
-        while (uisize != 0)
+        for (uint32_t uisize = table->capacity; uisize-- != 0;)
         {
-            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(pentry->Key, pentry->Value);
@@ -5358,8 +5352,7 @@ void BSTScatterTableBase_dtor_uint_SyncData(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_SyncData(entry, &entry->owner);
                 entry->data = 0;
@@ -5411,8 +5404,7 @@ void BSTScatterTableBase_dtor_SubgraphIdentifier_SyncData(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_SyncData(entry, &entry->owner);
                 entry->data = 0;
@@ -5471,10 +5463,8 @@ void BSTScatterTableBase_dtor_BGSSynchronizedAnimationManager(HashTable* table)
     BSTScatterTableEntry* entry = table->buckets;
     if (entry != 0)
     {
-        uint32_t remaining = table->count;
-        while (remaining != 0)
+        for (uint32_t remaining = table->count; remaining-- != 0;)
         {
-            --remaining;
             if (entry->pNext != 0)
             {
                 BSTScatterTableKernel_NoOpFunctor_BGSSynchronizedAnimationManager(entry, entry->Value);

@@ -2410,9 +2410,7 @@ public:
   __forceinline void Clear() {
     if (entries) {
       BSTScatterTableEntry_unsigned_int_ObstacleTaskData_ptr *entry = entries;
-      uint32_t remaining = capacity;
-      while (remaining) {
-        --remaining;
+      for (uint32_t remaining = capacity; remaining-- != 0;) {
         if (entry->pNext) {
           BSTScatterTableKernel_NoOpFunctor_ObstacleTaskData(entry->Key, entry->Value);
           entry->pNext = 0;

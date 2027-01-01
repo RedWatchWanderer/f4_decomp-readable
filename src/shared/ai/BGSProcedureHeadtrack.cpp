@@ -710,8 +710,7 @@ void BSTScatterTableBase_KillTable_IProcedure(BSTScatterTableBase* self, void (*
 {
     BSTScatterTableEntry_BSFixedString_IBSTCreator_IProcedure__ptr* pentry = self->pTable;
     if (pentry) {
-        int uisize = self->uiSize;
-        while (uisize--) {
+        for (int uisize = self->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -1339,8 +1338,7 @@ inline void ScatterTable::Clear(EntryCallback callback, bool release)
     if (entries)
     {
         Entry* entry = entries;
-        uint32_t count = capacity;
-        while (count--)
+        for (uint32_t count = capacity; count-- != 0;)
         {
             if (entry->next)
             {

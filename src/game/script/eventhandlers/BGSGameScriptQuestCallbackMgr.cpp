@@ -2103,27 +2103,23 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_WaitingOnProcessEventScripts(B
     uint32_t r14 = 0;
     uint8_t r12 = abFreeMemory;
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                Entry* entry = reinterpret_cast<Entry*>(pentry);
-                if (entry->unk10 != nullptr) {
-                    aFunctor(entry, &entry->unk08);
-                    void* rbx = entry->unk08;
-                    entry->unk10 = nullptr;
-                    if (rbx != nullptr) {
-                        if (_InterlockedDecrement(&reinterpret_cast<Ref*>(rbx)->refCount) == 0) {
-                            BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(rbx) + 8);
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            }
-                            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            Entry* entry = reinterpret_cast<Entry*>(pentry);
+            if (entry->unk10 != nullptr) {
+                aFunctor(entry, &entry->unk08);
+                void* rbx = entry->unk08;
+                entry->unk10 = nullptr;
+                if (rbx != nullptr) {
+                    if (_InterlockedDecrement(&reinterpret_cast<Ref*>(rbx)->refCount) == 0) {
+                        BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(rbx) + 8);
+                        if (MemoryManager_Instance_uiinitFence != 2) {
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
                     }
                 }
-                pentry = reinterpret_cast<uint8_t*>(pentry) + 0x18;
-            } while (uisize != 0);
+            }
+            pentry = reinterpret_cast<uint8_t*>(pentry) + 0x18;
         }
         if (r12 != 0) {
             void* rbx = self->pTable;
@@ -2188,23 +2184,19 @@ static inline void HeapFree(void* memory) {
 void BSTScatterTableBase_KillTable_WaitingOnQuestStageScripts(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    GameScript_QuestMgrInternal_WaitingOnQuestStageScripts* shared = pentry->Value;
-                    pentry->pNext = 0;
-                    if (shared) {
-                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
-                            BSTScatterTableBase_KillTable_WaitingOnQuestStageItemScripts(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageItemScripts, true);
-                            HeapFree(shared);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                GameScript_QuestMgrInternal_WaitingOnQuestStageScripts* shared = pentry->Value;
+                pentry->pNext = 0;
+                if (shared) {
+                    if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
+                        BSTScatterTableBase_KillTable_WaitingOnQuestStageItemScripts(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageItemScripts, true);
+                        HeapFree(shared);
                     }
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -2252,27 +2244,23 @@ extern "C" uint32_t BSTScatterTableBase_KillTable_WaitingOnQuestStartScripts(BST
     uint32_t r14 = 0;
     uint8_t r12 = abFreeMemory;
     if (pentry != nullptr) {
-        uint32_t uisize = self->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                Entry* entry = reinterpret_cast<Entry*>(pentry);
-                if (entry->unk10 != nullptr) {
-                    aFunctor(entry, &entry->unk08);
-                    void* rbx = entry->unk08;
-                    entry->unk10 = nullptr;
-                    if (rbx != nullptr) {
-                        if (_InterlockedDecrement(&reinterpret_cast<Ref*>(rbx)->refCount) == 0) {
-                            BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(rbx) + 8);
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                            }
-                            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            Entry* entry = reinterpret_cast<Entry*>(pentry);
+            if (entry->unk10 != nullptr) {
+                aFunctor(entry, &entry->unk08);
+                void* rbx = entry->unk08;
+                entry->unk10 = nullptr;
+                if (rbx != nullptr) {
+                    if (_InterlockedDecrement(&reinterpret_cast<Ref*>(rbx)->refCount) == 0) {
+                        BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(reinterpret_cast<uint8_t*>(rbx) + 8);
+                        if (MemoryManager_Instance_uiinitFence != 2) {
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                         }
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
                     }
                 }
-                pentry = reinterpret_cast<uint8_t*>(pentry) + 0x18;
-            } while (uisize != 0);
+            }
+            pentry = reinterpret_cast<uint8_t*>(pentry) + 0x18;
         }
         if (r12 != 0) {
             void* rbx = self->pTable;

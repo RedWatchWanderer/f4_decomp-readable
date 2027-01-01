@@ -2465,8 +2465,7 @@ public:
         Entry* pentry = m_pTable;
         if (pentry)
         {
-            unsigned int uisize = m_uiCapacity;
-            while (uisize-- != 0)
+            for (unsigned int uisize = m_uiCapacity; uisize-- != 0;)
             {
                 if (pentry->next)
                 {
@@ -3474,9 +3473,7 @@ public:
 BSTScatterTableBase::~BSTScatterTableBase() {
     if (pTable) {
         BSTScatterTableEntry* pEntry = pTable;
-        uint32_t uiRemaining = uiSize;
-        while (uiRemaining) {
-            --uiRemaining;
+        for (uint32_t uiRemaining = uiSize; uiRemaining-- != 0;) {
             if (pEntry->pNext) {
                 CellSetKernel::BSTScatterTableKernel_NoOpFunctor_TESObjectCELL_BSTSetKeyValuePolicy(pEntry->Item, pEntry->Item);
                 pEntry->pNext = 0;

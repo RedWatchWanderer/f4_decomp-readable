@@ -282,17 +282,13 @@ void BSTScatterTableBase_KillTable_BShkNonTransformController(NameTable* table, 
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->capacity;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry->Key, pentry->Value);
-                    pentry->pNext = 0;
-                    BSFixedString_dtor(&pentry->Key);
-                }
-                ++pentry;
-            } while (uisize);
+        for (uint32_t uisize = table->capacity; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry->Key, pentry->Value);
+                pentry->pNext = 0;
+                BSFixedString_dtor(&pentry->Key);
+            }
+            ++pentry;
         }
 
         if (abFreeMemory) {
@@ -573,9 +569,7 @@ void BSTScatterTableBase_dtor_BShkNonTransformController(BSTScatterTableBase* se
 {
     Entry* e = self->pTable;
     if (e) {
-        uint32_t n = self->uiSize;
-        while (n != 0) {
-            --n;
+        for (uint32_t n = self->uiSize; n-- != 0;) {
             if (e->unk10 != 0) {
                 BSTScatterTableKernel_NoOpFunctor_BShkNonTransformController(e, &e->unk08);
                 e->unk10 = 0;

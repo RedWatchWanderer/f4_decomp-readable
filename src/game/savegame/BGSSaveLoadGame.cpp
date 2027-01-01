@@ -3621,9 +3621,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_BSPointerHandle_Actor(vo
     BSTScatterTableEntry *pentry = this->pTable;
 
     if (pentry != 0) {
-        unsigned int uisize = this->uiSize;
-        while (uisize != 0) {
-            --uisize;
+        for (unsigned int uisize = this->uiSize; uisize-- != 0;) {
             if (pentry->pNext != 0) {
                 aFunctor(pentry, &pentry->field4);
                 pentry->pNext = 0;
@@ -3688,20 +3686,15 @@ void BSTScatterTableBase_KillTable_BGSSaveLoadGameUtil(Table* self, void* aFunct
     Table* s = self;
     if (pentry)
     {
-        unsigned int uisize = s->count;
-        if (uisize)
+        for (unsigned int uisize = s->count; uisize-- != 0;)
         {
-            do
+            if (pentry->next != (void*)z)
             {
-                --uisize;
-                if (pentry->next != (void*)z)
-                {
-                    unsigned int h = pentry->value;
-                    BGSSaveLoadGameUtil_InitPackageLocationsFunctor_operator_call(f, pentry->key, &h);
-                    pentry->next = (void*)z;
-                }
-                ++pentry;
-            } while (uisize);
+                unsigned int h = pentry->value;
+                BGSSaveLoadGameUtil_InitPackageLocationsFunctor_operator_call(f, pentry->key, &h);
+                pentry->next = (void*)z;
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -4466,9 +4459,7 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_Actor(BSTScatterTableBase* self) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = self->uiSize;
-        while (i != 0) {
-            --i;
+        for (uint32_t i = self->uiSize; i-- != 0;) {
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
                 BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_uint_BSPointerHandle_Actor(table, table + 4);
                 *reinterpret_cast<void**>(table + 8) = nullptr;

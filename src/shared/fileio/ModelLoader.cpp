@@ -4207,23 +4207,19 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_QueuedReference(Visit_BS
 {
 	BSTScatterTableEntry* pentry = pTable;
 	if (pentry) {
-		uint32_t uisize = uiSize;
-		if (uisize) {
-			do {
-				--uisize;
-				if (pentry->pNext) {
-					Key_BSTScatterTableBase_KillTable_QueuedReference key;
-					key.key = pentry->Key;
-					aFunctor(&key, &pentry->Value);
-					pentry->pNext = 0;
-					QueuedReference* value = pentry->Value;
-					if (value) {
-						if (_InterlockedDecrement(&value->iRefCount) == 0)
-							value->Destroy(1);
-					}
+		for (uint32_t uisize = uiSize; uisize-- != 0;) {
+			if (pentry->pNext) {
+				Key_BSTScatterTableBase_KillTable_QueuedReference key;
+				key.key = pentry->Key;
+				aFunctor(&key, &pentry->Value);
+				pentry->pNext = 0;
+				QueuedReference* value = pentry->Value;
+				if (value) {
+					if (_InterlockedDecrement(&value->iRefCount) == 0)
+						value->Destroy(1);
 				}
-				++pentry;
-			} while (uisize);
+			}
+			++pentry;
 		}
 		if (abFreeMemory) {
 			BSTScatterTableEntry* memory = pTable;
@@ -6908,20 +6904,16 @@ void BSTScatterTableBase_dtor_QueuedReference(HashMap* map)
 {
     BSTScatterTableEntry* entry = map->buckets;
     if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->pNext != 0) {
-                    uint32_t key = entry->Key;
-                    BSTScatterTableKernel_NoOpFunctor_QueuedReference(&key, &entry->Value);
-                    QueuedReference* value = entry->Value;
-                    entry->pNext = 0;
-                    if (value != 0 && _InterlockedDecrement(&value->iRefCount) == 0)
-                        value->unk00(1);
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = map->count; remaining-- != 0;) {
+            if (entry->pNext != 0) {
+                uint32_t key = entry->Key;
+                BSTScatterTableKernel_NoOpFunctor_QueuedReference(&key, &entry->Value);
+                QueuedReference* value = entry->Value;
+                entry->pNext = 0;
+                if (value != 0 && _InterlockedDecrement(&value->iRefCount) == 0)
+                    value->unk00(1);
+            }
+            ++entry;
         }
         entry = map->buckets;
         if (MemoryManager_Instance_uiinitFence != 2)

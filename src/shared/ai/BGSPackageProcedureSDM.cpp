@@ -1392,8 +1392,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_IProcedureTreeItem(Entry
     if (pTable)
     {
         Entry* pentry = pTable;
-        uint32_t uisize = uiSize;
-        while (uisize--)
+        for (uint32_t uisize = uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {
@@ -4714,17 +4713,13 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_dtor_IProcedureTreeExecState() {
     Entry* cur = pTable;
     if (cur != nullptr) {
-        uint32_t n = uiSize;
-        if (n != 0) {
-            do {
-                --n;
-                if (cur->ptr10 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_IProcedureTreeExecState(cur, &cur->unk08);
-                    cur->ptr10 = nullptr;
-                    cur->key.~BSFixedString();
-                }
-                ++cur;
-            } while (n != 0);
+        for (uint32_t n = uiSize; n-- != 0;) {
+            if (cur->ptr10 != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_IProcedureTreeExecState(cur, &cur->unk08);
+                cur->ptr10 = nullptr;
+                cur->key.~BSFixedString();
+            }
+            ++cur;
         }
         uiSize = 0;
         uiFree = 0;
@@ -4767,9 +4762,7 @@ void BSTScatterTableBase_dtor_IProcedureTreeItem(BSTScatterTableBase* table)
 {
     NamedScatterEntry* entry = table->pTable;
     if (entry) {
-        uint32_t count = table->uiSize;
-        while (count) {
-            --count;
+        for (uint32_t count = table->uiSize; count-- != 0;) {
             if (entry->next) {
                 BSTScatterTableKernel_NoOpFunctor_IProcedureTreeItem(entry, &entry->value);
                 entry->next = 0;

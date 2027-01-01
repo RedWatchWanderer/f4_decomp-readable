@@ -5801,8 +5801,7 @@ void BSTScatterTableBase_dtor_uint_TESFile(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_TESFile(entry, &entry->owner);
                 entry->data = 0;
@@ -5845,9 +5844,7 @@ static inline void HeapFree(void* ptr) {
 void BSTScatterTableBase_dtor_uint_ENUM_FORM_ID(layout::BSTScatterTableBase_unsigned_int_ENUM_FORM_ID* self) {
     uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
     if (table != nullptr) {
-        uint32_t i = self->uiSize;
-        while (i != 0) {
-            --i;
+        for (uint32_t i = self->uiSize; i-- != 0;) {
             if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
                 BSTScatterTableKernel_NoOpFunctor_uint_ENUM_FORM_ID(table, table + 4);
                 *reinterpret_cast<void**>(table + 8) = nullptr;

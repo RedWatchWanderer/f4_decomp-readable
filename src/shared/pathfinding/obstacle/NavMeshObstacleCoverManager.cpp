@@ -329,10 +329,8 @@ void NamedValueTable::BSTScatterTableBase_KillTable_BSNavmeshObstacleCoverDataAr
     BSTScatterTableEntry* pentry = entries;
     if (pentry)
     {
-        uint32_t uisize = capacity;
-        while (uisize)
+        for (uint32_t uisize = capacity; uisize-- != 0;)
         {
-            --uisize;
             if (pentry->pNext)
             {
                 aFunctor(&pentry->key, &pentry->Value);

@@ -2026,8 +2026,7 @@ void ScatterTable::BSTScatterTableBase_KillTable_BSFixedString_BehaviorGraphSpec
     if (pTable)
     {
         Entry* pentry = pTable;
-        uint32_t uisize = uiSize;
-        while (uisize--)
+        for (uint32_t uisize = uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {
@@ -2088,17 +2087,13 @@ void BSTScatterTableBase_KillTable_BehaviorGraphSpecificData_BSContainer(Self* s
 {
     Elem* pentry = self->pTable;
     if (pentry) {
-        uint32_t uisize = self->uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->cb) {
-                    BSContainer_HashMapDeleter_operator_call_BehaviorGraphSpecificData(aFunctor, pentry, pentry->ptr);
-                    pentry->cb = nullptr;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize);
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
+            if (pentry->cb) {
+                BSContainer_HashMapDeleter_operator_call_BehaviorGraphSpecificData(aFunctor, pentry, pentry->ptr);
+                pentry->cb = nullptr;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             log_release(self->pTable);
@@ -2840,8 +2835,7 @@ void BSTScatterTableBase_dtor_BehaviorGraphSpecificData(EntryTable* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {

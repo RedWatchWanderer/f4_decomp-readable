@@ -568,13 +568,9 @@ void BSTScatterTableBase_KillTable_MovementAgent(BSTScatterTableBase* self, void
     BSTScatterTableBase* s = self;
     BSTScatterTableEntry* pentry = s->pTable;
     if (pentry) {
-        uint32_t uisize = s->uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext) { aFunctor(pentry->Key, pentry->Value); pentry->pNext = nullptr; pentry->Key.~BSFixedString(); }
-                pentry = (BSTScatterTableEntry*)((uint8_t*)pentry + 0x18);
-            } while (uisize);
+        for (uint32_t uisize = s->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) { aFunctor(pentry->Key, pentry->Value); pentry->pNext = nullptr; pentry->Key.~BSFixedString(); }
+            pentry = (BSTScatterTableEntry*)((uint8_t*)pentry + 0x18);
         }
         if (abFreeMemory) { s->uiSize = 0; s->pTable = nullptr; }
     } else { s->uiSize = 0; }
@@ -1133,9 +1129,7 @@ struct BSTScatterTableBase {
 void BSTScatterTableBase::BSTScatterTableBase_dtor_MovementAgent() {
     ScatterEntry* cur = pTable;
     if (cur != nullptr) {
-        uint32_t n = uiSize;
-        while (n != 0) {
-            --n;
+        for (uint32_t n = uiSize; n-- != 0;) {
             if (cur->next != nullptr) {
                 BSTScatterTableKernel_NoOpFunctor_MovementAgent(cur, &cur->val);
                 cur->next = nullptr;

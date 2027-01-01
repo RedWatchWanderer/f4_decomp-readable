@@ -4119,24 +4119,20 @@ void BSTScatterTableBase_KillTable_EventRegistrationObjectList(EntryTable* table
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    EventRegistrationObjectList* value = pentry->Value;
-                    pentry->pNext = 0;
-                    if (value) {
-                        if (_InterlockedDecrement(reinterpret_cast<long*>(&value->uiRefCount)) == 0) {
-                            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&value->field_10, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
-                            ReleaseStorage(value);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                EventRegistrationObjectList* value = pentry->Value;
+                pentry->pNext = 0;
+                if (value) {
+                    if (_InterlockedDecrement(reinterpret_cast<long*>(&value->uiRefCount)) == 0) {
+                        BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&value->field_10, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
+                        ReleaseStorage(value);
                     }
-                    pentry->Key.~BSFixedString();
                 }
-                ++pentry;
-            } while (uisize != 0);
+                pentry->Key.~BSFixedString();
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             ReleaseStorage(table->entries);

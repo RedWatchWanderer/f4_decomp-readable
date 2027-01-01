@@ -2228,9 +2228,7 @@ typedef void (*DestroyFn)(void*, void*);
 void BSTScatterTableBase_KillTable_TESGlobal_BSTScatterTableScrapAllocator(BSTScatterTableBase* m, DestroyFn aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry_TESGlobal_ptr_bool* pentry = m->pTable;
     if (pentry) {
-        uint32_t uisize = m->uiSize;
-        while (uisize) {
-            --uisize;
+        for (uint32_t uisize = m->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(&pentry->key, &pentry->val);
                 pentry->pNext = 0;
@@ -2534,16 +2532,12 @@ void BSTScatterTableBase_dtor_TESGlobal_bool(BSTScatterTableBase* table)
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_TESGlobal_bool(entry, &entry->field_08);
+                entry->field_10 = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
         table->uiSize = 0;

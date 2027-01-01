@@ -7959,17 +7959,13 @@ void BSTScatterTableBase_KillTable_BSPointerHandle_FinalizeDismembermentData(BST
 {
     BSTScatterTableEntry* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    uint32_t key = pentry->Key;
-                    aFunctor(&key, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
+            if (pentry->pNext) {
+                uint32_t key = pentry->Key;
+                aFunctor(&key, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;
@@ -8022,8 +8018,7 @@ int BSTScatterTableBase_KillTable_lambda_2c9595df(BSTScatterTableBase* self, voi
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
     {
-        uint32_t uisize = self->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext != 0)
             {
@@ -10591,10 +10586,8 @@ void ScatterTable::BSTScatterTableBase_dtor_FinalizeDismembermentData()
     BSTScatterTableEntry* entry = entries;
     if (entry)
     {
-        uint32_t remaining = capacity;
-        while (remaining)
+        for (uint32_t remaining = capacity; remaining-- != 0;)
         {
-            --remaining;
             if (entry->pNext)
             {
                 uint32_t key = entry->Key;

@@ -224,9 +224,7 @@ void BSTScatterTableBase_KillTable_ushort_char(PoolOwner* owner, void (*aFunctor
 {
     PoolEntry* pentry = owner->entries;
     if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
+        for (uint32_t uisize = owner->count; uisize-- != 0;) {
             if (pentry->handle != 0) {
                 aFunctor(pentry, pentry->payload);
                 pentry->handle = 0;
@@ -402,10 +400,8 @@ void BSTScatterTableBase_dtor_ushort_char(BSTScatterTableBase* self)
     BSTScatterTableEntry_unsigned_short_char_ptr* pTable = self->pTable;
     if (pTable != nullptr)
     {
-        unsigned int i = self->uiSize;
-        while (i != 0)
+        for (unsigned int i = self->uiSize; i-- != 0;)
         {
-            --i;
             if (pTable->pNext != nullptr)
             {
                 BSTScatterTableKernel_NoOpFunctor_ushort_char(&pTable->Key, &pTable->Value);
