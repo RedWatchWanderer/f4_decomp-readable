@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatPath in the original source (src: PDB 1.10.155).
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -88,6 +89,7 @@
 #include "layout/CombatPathRequestFlyingAttack.h"
 #include "layout/NiPointer_CombatPathController.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1411d8d40  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -8222,25 +8224,7 @@ bool CombatAnimatedPath_BuildPath(const CombatAnimatedPath*)
 }   // namespace ns_CombatAnimatedPath_BuildPath
 
 // @f4 0x1411e1750  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_Clear {
-struct BSTTupleBGSWorldLocationFloat;  // BSTTuple<BGSWorldLocation,float>
-
-// BSTArray<BSTTuple<BGSWorldLocation,float>, BSTArrayHeapAllocator>
-struct BSTTupleBGSWorldLocationFloatArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleBGSWorldLocationFloatArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTTuple<BGSWorldLocation,float>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1411e1780  game/ai/combat/CombatPath.h:737
 namespace ns_CombatAnimatedPath_CloneRequest {
@@ -8526,9 +8510,7 @@ void BSTScatterTableKernel_DestructEntry_CombatPath(BSTScatterTableEntry* apEntr
 
 // @f4 0x1411e1980  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSTTuple_BGSWorldLocation()
-{
-}
+template void BSTArray<BSTTuple<BGSWorldLocation,float>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1411e1990  game/ai/combat/CombatPath.h:318
 void* CombatPathRequestAdapter_PathingRequestFly_GetAdaptedRequest(char** apThis)
@@ -9598,25 +9580,8 @@ uint64_t* BSTArray_float_BSScrapArrayAllocator_begin(BSTArray_float_BSScrapArray
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_begin
 
 // @f4 0x1411e27b0  bscore/BSTArray.inl:276
-namespace ns_BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTTuple_BGSWorldLocation_float {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_begin(BSTArray_BSTTuple_BGSWorldLocation_float* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_begin
+template BSTArrayConstIterator<BSTTuple<BGSWorldLocation,float>> BSTArray<BSTTuple<BGSWorldLocation,float>, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x1411e27d0  bscore/BSTArray.inl:276
 namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_begin {
@@ -9667,17 +9632,7 @@ uint32_t** BSTArray_float_BSScrapArrayAllocator::BSTArray_float_BSScrapArrayAllo
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_end
 
 // @f4 0x1411e2820  bscore/BSTArray.inl:297
-uint64_t BSTArray_BSTTuple_BGSWorldLocation_float_BSTArrayHeapAllocator_end(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
-    if (!(value1 != 0)) {
-        *reinterpret_cast<uint64_t*>(arg2) = 0;
-        return arg2;
-    }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-    *reinterpret_cast<uint64_t*>(arg2) = ((static_cast<uint64_t>(value1) << 5) + value2);
-    return arg2;
-}
+template BSTArrayConstIterator<BSTTuple<BGSWorldLocation,float>> BSTArray<BSTTuple<BGSWorldLocation,float>, BSTArrayHeapAllocator>::end() const;
 
 // @f4 0x1411e2840  bscore/BSTArray.inl:297
 namespace ns_BSTArray_BSPathingGoal_BSScrapArrayAllocator_end {

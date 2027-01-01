@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/gameplay/BGSFootstepSet in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
@@ -94,6 +97,9 @@ BGSFootstep* BGSFootstepSet::BGSFootstepSet_FindFootstep(uint32_t auiMode, const
 
 // @f4 0x1404aa7a0  shared/tesforms/gameplay/BGSFootstepSet.cpp:31
 namespace ns_BGSFootstepSet_InitializeData {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; void Deallocate(); };
 struct LocalObject2;
 
 extern const void* const BGSFootstepSet_vftable[];
@@ -379,42 +385,10 @@ bool TESForm_InitItemTT_BGSFootstep_TESForm_DefaultFormIDResolver_BGSFootstep(Fo
 #pragma pop_macro("F4_FORM_REFERENCE_BGSFootstep_DEFINED")
 
 // @f4 0x1404ab120  bscore/BSTArray.inl:56
-namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_uint {
-// BSTArray<PointerEntry, BSTArrayHeapAllocator>
-struct PointerEntryArray : BSTArrayHeapAllocator
-{
-    BSTArrayBase count;
-};
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* count);
-bool BSTArrayBase_InitialReserve(BSTArrayBase* count, BSTArrayBase::IAllocatorFunctor* reserve,
-                   uint32_t capacity, uint32_t elementSize);
-
-// Builds an empty array of pointers with room for capacity elements.
-PointerEntryArray* BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_uint(PointerEntryArray* array, uint32_t aiReserveSize)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor(&array->count);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> reserve(array);
-    BSTArrayBase_InitialReserve(&array->count, &reserve, aiReserveSize, sizeof(PointerEntry));
-    return array;
-}
-}   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_uint
+template BSTArray<BGSFootstep*, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x1404ab180  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_BGSFootstepSet {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_BGSFootstepSet(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_ctor_BGSFootstepSet
+template BSTArray<BGSFootstep*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1404ab1c0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSFootstepSet_115_ctor {
@@ -442,29 +416,7 @@ ConcreteFormFactory<BGSFootstepSet, 115>::ConcreteFormFactory(const char* name)
 }   // namespace ns_ConcreteFormFactory_BGSFootstepSet_115_ctor
 
 // @f4 0x1404ab230  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_dtor {
-struct BGSFootstep;  // BGSFootstep
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSFootstep*, BSTArrayHeapAllocator>
-struct BGSFootstepPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSFootstep_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSFootstepPtrArray::BSTArray_BGSFootstep_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSFootstep_BSTArrayHeapAllocator_dtor
+template BSTArray<BGSFootstep*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1404ab290  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSFootstepSet_115_dtor {

@@ -73,6 +73,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/NiPointer_BSLight.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BSDeferredDecal { class BSDFDecal; }
@@ -3674,64 +3675,12 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingListT_0(BSFadeNode* apFadeNode, L
 }   // namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingListT_0
 
 // @f4 0x142816830  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BSMultiBoundRoom_ctor {
 // Two pointers and a count, then a member at +0x18.  src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-struct BSScrapArray_BSMultiBoundRoom_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    Member member;
-
-    BSScrapArray_BSMultiBoundRoom_ptr* BSScrapArray_BSMultiBoundRoom_ctor();
-};
-
-void BSTArrayBase_ctor(Member* member);
-
-// Starts empty and constructs the member.
-BSScrapArray_BSMultiBoundRoom_ptr* BSScrapArray_BSMultiBoundRoom_ptr::BSScrapArray_BSMultiBoundRoom_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&member);
-    return this;
-}
-}   // namespace ns_BSScrapArray_BSMultiBoundRoom_ctor
+template BSScrapArray<BSMultiBoundRoom*>::BSScrapArray();
 
 // @f4 0x142816860  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BSPortal_ctor {
 // Two pointers and a count, then a member at +0x18.  src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-struct BSScrapArray_BSPortal_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    Member member;
-
-    BSScrapArray_BSPortal_ptr* BSScrapArray_BSPortal_ctor();
-};
-
-void BSTArrayBase_ctor(Member* member);
-
-// Starts empty and constructs the member.
-BSScrapArray_BSPortal_ptr* BSScrapArray_BSPortal_ptr::BSScrapArray_BSPortal_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&member);
-    return this;
-}
-}   // namespace ns_BSScrapArray_BSPortal_ctor
+template BSScrapArray<BSPortal*>::BSScrapArray();
 
 // @f4 0x142816890  bscore/BSTArray.inl:43
 // Two pointers and a count, then a member at +0x18.  src: reasoned name
@@ -3765,56 +3714,10 @@ template BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::BSTArray(unsigned 
 template BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x142816a30
-namespace ns_BSScrapArray_BSMultiBoundRoom_dtor {
-struct BSScrapArray_BSMultiBoundRoom_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BSMultiBoundRoom_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSMultiBoundRoom_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BSMultiBoundRoom_ptr::BSScrapArray_BSMultiBoundRoom_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BSMultiBoundRoom_dtor
+template BSScrapArray<BSMultiBoundRoom*>::~BSScrapArray();
 
 // @f4 0x142816a60
-namespace ns_BSScrapArray_BSPortal_dtor {
-struct BSScrapArray_BSPortal_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BSPortal_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSPortal_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BSPortal_ptr::BSScrapArray_BSPortal_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BSPortal_dtor
+template BSScrapArray<BSPortal*>::~BSScrapArray();
 
 // @f4 0x142816a90  bscore/BSTArray.inl:155
 template BSTArray<BSMultiBoundRoom*, BSScrapArrayAllocator>::~BSTArray();

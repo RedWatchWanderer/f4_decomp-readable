@@ -43,6 +43,7 @@
 #include "types/BSPathingDoor.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x140513be0  shared/tesforms/world/TESObjectREFR.h:1015
 namespace ns_TESScriptFunctions_lambda_79ff84d7_operator_call {
@@ -1415,56 +1416,11 @@ void BSAnimationGraphManager::BSAnimationGraphManager_VisitActiveGraph_RequestId
 }   // namespace ns_BSAnimationGraphManager_VisitActiveGraph_RequestIdleFunctor
 
 // @f4 0x140515270  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BGSHeadPart_ctor_TESScriptFunctions {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_BGSHeadPart_ptr {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_BGSHeadPart_ptr* BSScrapArray_BGSHeadPart_ctor_TESScriptFunctions();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_BGSHeadPart_ptr* BSScrapArray_BGSHeadPart_ptr::BSScrapArray_BGSHeadPart_ctor_TESScriptFunctions()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_BGSHeadPart_ctor_TESScriptFunctions
+class BGSHeadPart;
+template BSScrapArray<BGSHeadPart*>::BSScrapArray();
 
 // @f4 0x1405152a0  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_TESNPC_ctor {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_TESNPC_ptr {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_TESNPC_ptr* BSScrapArray_TESNPC_ctor();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_TESNPC_ptr* BSScrapArray_TESNPC_ptr::BSScrapArray_TESNPC_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_TESNPC_ctor
+template BSScrapArray<TESNPC*>::BSScrapArray();
 
 // @f4 0x1405152d0  bscore/BSTArray.inl:43
 class BGSHeadPart;
@@ -1580,52 +1536,11 @@ extern "C" void BSNavmeshInfoPathBase_BSScrapArrayAllocator_dtor(BSNavmeshInfoPa
 }   // namespace ns_BSNavmeshInfoPathBase_BSScrapArrayAllocator_dtor
 
 // @f4 0x1405156a0
-namespace ns_BSScrapArray_BGSHeadPart_dtor {
-struct BGSHeadPart;  // BGSHeadPart
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BGSHeadPart*, BSScrapArrayAllocator>
-struct BGSHeadPartPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BGSHeadPart_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BGSHeadPartPtrArrayScrap::BSScrapArray_BGSHeadPart_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BGSHeadPart_dtor
+class BGSHeadPart;
+template BSScrapArray<BGSHeadPart*>::~BSScrapArray();
 
 // @f4 0x1405156d0
-namespace ns_BSScrapArray_TESNPC_dtor {
-struct TESNPC;  // TESNPC
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<TESNPC*, BSScrapArrayAllocator>
-struct TESNPCPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_TESNPC_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void TESNPCPtrArrayScrap::BSScrapArray_TESNPC_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_TESNPC_dtor
+template BSScrapArray<TESNPC*>::~BSScrapArray();
 
 // @f4 0x140515700  bscore/BSTArray.inl:155
 class BGSHeadPart;

@@ -1,4 +1,8 @@
 // Functions of shared/pathfinding/navmeshinfo/PrecomputedNavmeshInfoPath in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -25,6 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class BSNavmeshInfo;
@@ -927,64 +932,10 @@ BSContainer::ForEachResult TES_ForEachReference_FindRoadMarkersFunctor(void* sel
 }   // namespace ns_TES_ForEachReference_FindRoadMarkersFunctor
 
 // @f4 0x140755d60  bscore/BSScrapArray.inl:35
-namespace ns_BSScrapArray_BSNavmeshInfo_ctor_PrecomputedNavmeshInfoPath {
-class BSNavmeshInfo;
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSScrapArray<BSNavmeshInfo*>: a BSTArray<BSNavmeshInfo*, BSScrapArrayAllocator>.
-class BSNavmeshInfoPtrScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSScrapArray::BSScrapArray(uint)  // src: modding community (Buffout 4 PDB)
-    BSNavmeshInfoPtrScrapArray* BSScrapArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-BSNavmeshInfoPtrScrapArray* BSNavmeshInfoPtrScrapArray::BSScrapArray(uint32_t auiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, sizeof(BSNavmeshInfo*));
-    return this;
-}
-}   // namespace ns_BSScrapArray_BSNavmeshInfo_ctor_PrecomputedNavmeshInfoPath
+template BSScrapArray<BSNavmeshInfo const*>::BSScrapArray(unsigned int);
 
 // @f4 0x140755dd0  bscore/BSTArray.inl:56
-namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_PrecomputedNavmeshInfoPath {
-class BSNavmeshInfo;
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<BSNavmeshInfo*, BSScrapArrayAllocator>
-class BSNavmeshInfoPtrScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    BSNavmeshInfoPtrScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-BSNavmeshInfoPtrScrapBSTArray* BSNavmeshInfoPtrScrapBSTArray::BSTArray(uint32_t aiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, sizeof(BSNavmeshInfo*));
-    return this;
-}
-}   // namespace ns_BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_PrecomputedNavmeshInfoPath
+template BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140755e40  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_ctor_PrecomputedNavmeshInfoPath {
@@ -1042,28 +993,7 @@ extern "C" Cls* FindRoadMarkersFunctor_ctor(Cls* self, void* arg)
 }
 
 // @f4 0x140755f50
-namespace ns_BSScrapArray_BSNavmeshInfo_dtor_PrecomputedNavmeshInfoPath {
-struct BSNavmeshInfo;  // BSNavmeshInfo
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BSNavmeshInfo*, BSScrapArrayAllocator>
-struct BSNavmeshInfoPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BSNavmeshInfo_dtor_PrecomputedNavmeshInfoPath();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BSNavmeshInfoPtrArrayScrap::BSScrapArray_BSNavmeshInfo_dtor_PrecomputedNavmeshInfoPath()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BSNavmeshInfo_dtor_PrecomputedNavmeshInfoPath
+template BSScrapArray<BSNavmeshInfo const*>::~BSScrapArray();
 
 // @f4 0x140755f80  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_dtor_PrecomputedNavmeshInfoPath {

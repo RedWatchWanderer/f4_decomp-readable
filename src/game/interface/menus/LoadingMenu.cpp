@@ -53,6 +53,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1780,18 +1781,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_b09249c7(NiAVObject* apAVObject,
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_b09249c7
 
 // @f4 0x14129b5e0  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_TESLoadScreen_ctor {
-void BSTArrayBase_ctor(void* child);
-
-InitializedOwner* BSScrapArray_TESLoadScreen_ctor(InitializedOwner* self)
-{
-    self->first = nullptr;
-    self->second = nullptr;
-    self->count = 0;
-    BSTArrayBase_ctor(&self->childStorage);
-    return self;
-}
-}   // namespace ns_BSScrapArray_TESLoadScreen_ctor
+template BSScrapArray<TESLoadScreen*>::BSScrapArray();
 
 // @f4 0x14129b610  bscore/BSTArray.inl:43
 template BSTArray<TESLoadScreen*, BSScrapArrayAllocator>::BSTArray();
@@ -1824,30 +1814,7 @@ Registration* TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_ctor(Registration* re
 }   // namespace ns_TMenuFactory_LoadingMenu_g_pLoadingMenuNameA_ctor
 
 // @f4 0x14129b6e0
-namespace ns_BSScrapArray_TESLoadScreen_dtor {
-struct BSScrapArray_TESLoadScreen_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_TESLoadScreen_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_TESLoadScreen_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_TESLoadScreen_ptr::BSScrapArray_TESLoadScreen_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_TESLoadScreen_dtor
+template BSScrapArray<TESLoadScreen*>::~BSScrapArray();
 
 // @f4 0x14129b710  bscore/BSTArray.inl:155
 template BSTArray<TESLoadScreen*, BSScrapArrayAllocator>::~BSTArray();

@@ -130,6 +130,7 @@
 #include "layout/NiPointer_CombatPath.h"
 #include "layout/NiPointer_CombatSuppressiveFireBehavior.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1408ab200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoveredPath_lambda_3917b636_operator_call {
@@ -9810,20 +9811,7 @@ void EntryProcessor::CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyS
 }   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard
 
 // @f4 0x1408b6a10  bscore/BSTArray.inl:731
-namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_AddUninitialized {
-// A BSTArray of 0x10-byte items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapArray10 : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSScrapArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x10-byte item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_AddUninitialized(ScrapArray10* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x10);
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_AddUninitialized
+template unsigned int BSTArray<BSTTuple<NiPoint3,float>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1408b6a50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_AddUninitialized {
@@ -10002,51 +9990,10 @@ template void BSTArray<BSTTuple<unsigned int, NiPointer<CombatCoverSearchDebugDa
 }   // namespace ns_BSTArray_Clear_CombatCoverSearchDebugData
 
 // @f4 0x1408b6e80  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_float_CombatController_BSTArrayHeapAllocator_Clear {
-struct BSTTupleFloatCombatController;  // BSTTuple<float,CombatController*>
-
-// BSTArray<BSTTuple<float,CombatController*>, BSTArrayHeapAllocator>
-struct BSTTupleFloatCombatControllerArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleFloatCombatControllerArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_float_CombatController_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTTuple<float,CombatController*>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1408b6eb0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTTuple<NiPoint3,float>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1408b6ee0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatCoverEdge_BSTArrayHeapAllocator_Clear {
@@ -12361,25 +12308,7 @@ void* CombatNavmeshSearchT_GetSearchPolicy_CombatPathingGoalPolicyStandard(uint8
 }
 
 // @f4 0x1408bc120  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_InitialReserve {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_InitialReserve(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPoint3_float_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<BSTTuple<NiPoint3,float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1408bc160  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_CombatNavmeshSearchNode_BSScrapArrayAllocator_InitialReserve {

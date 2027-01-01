@@ -31,6 +31,7 @@
 #include "NiRefObject.h"
 #include "BSScrapArray.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x141ce1f20  bsmain/BSGeometryConstructor.cpp:23
 uint64_t BSNiTriShapeConstructor_ctor();
@@ -913,18 +914,7 @@ void BSGeometryConstructor_FillColorArray(uint64_t self,int64_t arColorArray,uin
 }
 
 // @f4 0x141ce45e0  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_NiColorA_ctor {
-void BSTArrayBase_ctor(void* child);
-
-InitializedOwner* BSScrapArray_NiColorA_ctor(InitializedOwner* self)
-{
-    self->first = nullptr;
-    self->second = nullptr;
-    self->count = 0;
-    BSTArrayBase_ctor(&self->childStorage);
-    return self;
-}
-}   // namespace ns_BSScrapArray_NiColorA_ctor
+template BSScrapArray<NiColorA>::BSScrapArray();
 
 // @f4 0x141ce4630  bscore/BSTArray.inl:43
 // Zeroes the three plain fields and constructs the embedded array.
@@ -932,30 +922,7 @@ InitializedOwner* BSScrapArray_NiColorA_ctor(InitializedOwner* self)
 template BSTArray<NiColorA, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x141ce4850
-namespace ns_BSScrapArray_NiColorA_dtor {
-struct BSScrapArray_NiColorA {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_NiColorA_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_NiColorA* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_NiColorA::BSScrapArray_NiColorA_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_NiColorA_dtor
+template BSScrapArray<NiColorA>::~BSScrapArray();
 
 // @f4 0x141ce4890  bscore/BSTArray.inl:155
 template BSTArray<NiColorA, BSScrapArrayAllocator>::~BSTArray();

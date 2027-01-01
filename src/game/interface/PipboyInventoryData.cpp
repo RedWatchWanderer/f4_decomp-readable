@@ -85,6 +85,7 @@
 #include "layout/PipboyPrimitiveValue_unsigned_int.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSScrapArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace FavoriteMgr_Events { struct ComponentFavoriteEvent; }
@@ -8876,27 +8877,8 @@ int32_t SortedInsert_PipboyObject_ItemEntrySorter_BSTArrayHeapAllocator(SortedAr
 }   // namespace ns_SortedInsert_PipboyObject_ItemEntrySorter_BSTArrayHeapAllocator
 
 // @f4 0x140c18050  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_PipboyInventoryData_StackEntry_ctor {
-extern void BSTArrayBase_ctor(void*);
-
-// Record whose tail storage is handed to the allocator.
-struct BSScrapArray_PipboyInventoryData_StackEntry_ptr {
-    void* pScrapHeap;        // +0x00
-    void* pBuffer;        // +0x08
-    uint32_t uiAllocSize;     // +0x10
-    uint32_t unk14;     // +0x14
-    char slot18[1];     // +0x18, storage handed to the allocator
-};
-
-BSScrapArray_PipboyInventoryData_StackEntry_ptr* BSScrapArray_PipboyInventoryData_StackEntry_ctor(BSScrapArray_PipboyInventoryData_StackEntry_ptr* rec)
-{
-    rec->pScrapHeap = 0;
-    rec->pBuffer = 0;
-    rec->uiAllocSize = 0;
-    BSTArrayBase_ctor(rec->slot18);
-    return rec;
-}
-}   // namespace ns_BSScrapArray_PipboyInventoryData_StackEntry_ctor
+namespace ns_BSScrapArray_PipboyInventoryData_StackEntry_ctor { struct StackEntry; }   // PipboyInventoryData::StackEntry
+template BSScrapArray<ns_BSScrapArray_PipboyInventoryData_StackEntry_ctor::StackEntry*>::BSScrapArray();
 
 // @f4 0x140c18080  bscore/BSTArray.inl:43
 namespace ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_ctor { struct StackEntry; }   // PipboyInventoryData::StackEntry
@@ -9040,28 +9022,8 @@ char* PipboyInventoryData_StackEntry_ctor(char* self, char* ahItemOwner)
 }
 
 // @f4 0x140c187b0
-namespace ns_BSScrapArray_PipboyInventoryData_StackEntry_dtor {
-struct PipboyInventoryData_StackEntry;  // PipboyInventoryData::StackEntry
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<PipboyInventoryData::StackEntry*, BSScrapArrayAllocator>
-struct PipboyInventoryData_StackEntryPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_PipboyInventoryData_StackEntry_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void PipboyInventoryData_StackEntryPtrArrayScrap::BSScrapArray_PipboyInventoryData_StackEntry_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_PipboyInventoryData_StackEntry_dtor
+namespace ns_BSScrapArray_PipboyInventoryData_StackEntry_dtor { struct StackEntry; }   // PipboyInventoryData::StackEntry
+template BSScrapArray<ns_BSScrapArray_PipboyInventoryData_StackEntry_dtor::StackEntry*>::~BSScrapArray();
 
 // @f4 0x140c187e0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_dtor { struct StackEntry; }   // PipboyInventoryData::StackEntry
@@ -11975,91 +11937,8 @@ int ItemEntrySorter::StackCountSorter(BGSInventoryItem const* apItem1, unsigned 
 }   // namespace ns_ItemEntrySorter_StackCountSorter
 
 // @f4 0x140c1cd80  bscore/bstevent.h:166
-namespace ns_BSTEventSource_ActorValueEvents_ActorValueChangedEvent_UnregisterSink {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct BSTEventSource_ActorValueEvents_ActorValueChangedEvent {
-    BSSpinLock mLock;
-    ListedObjectArray pSinksA;
-    ListedObjectArray pPendingRegistersA;
-    ListedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_ActorValueEvents(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_ActorValueEvents_ActorValueChangedEvent_UnregisterSink(BSTEventSource_ActorValueEvents_ActorValueChangedEvent* lists, ListedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->mLock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->cNotifying > 0) {
-        ListedObjectArray& deferred = lists->pPendingUnregistersA;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->pSinksA;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_ActorValueEvents(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pPendingRegistersA;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_ActorValueEvents_ActorValueChangedEvent_UnregisterSink
+namespace ActorValueEvents { struct ActorValueChangedEvent; }
+template void BSTEventSource<ActorValueEvents::ActorValueChangedEvent>::UnregisterSink(BSTEventSink<ActorValueEvents::ActorValueChangedEvent>*);
 
 // @f4 0x140c1cf20  bscore/bstevent.h:166
 namespace FavoriteMgr_Events { struct ComponentFavoriteEvent; }
@@ -12070,91 +11949,8 @@ namespace ActorEquipManagerEvent { struct Event; }
 template void BSTEventSource<ActorEquipManagerEvent::Event>::UnregisterSink(BSTEventSink<ActorEquipManagerEvent::Event>*);
 
 // @f4 0x140c1d260  bscore/bstevent.h:166
-namespace ns_BSTEventSource_InventoryInterface_FavoriteChangedEvent_UnregisterSink {
-struct ListedObject;
-
-// A BSTArray<ListedObject*> laid out as the engine's arrays are.
-struct ListedObjectArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// A lock-guarded set of object lists.
-struct BSTEventSource_InventoryInterface_FavoriteChangedEvent {
-    BSSpinLock mLock;
-    ListedObjectArray pSinksA;
-    ListedObjectArray pPendingRegistersA;
-    ListedObjectArray pPendingUnregistersA;
-    uint8_t cNotifying;
-};
-
-void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
-void BSTArray_RemoveFast_FavoriteChangedEvent(ListedObjectArray* array, uint32_t index, uint32_t count);
-
-void BSTEventSource_InventoryInterface_FavoriteChangedEvent_UnregisterSink(BSTEventSource_InventoryInterface_FavoriteChangedEvent* lists, ListedObject* pSink)
-{
-    if (!pSink) {
-        return;
-    }
-    BSSpinLock_Lock(&lists->mLock, NULL);
-
-    uint32_t index = 0xFFFFFFFF;
-    if (lists->cNotifying > 0) {
-        ListedObjectArray& deferred = lists->pPendingUnregistersA;
-        for (uint32_t i = 0; i < deferred.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(deferred.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index == 0xFFFFFFFF) {
-            BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&deferred.allocator);
-            uint32_t slot = deferred.base.AddUninitialized(functor, deferred.allocator.capacity, sizeof(ListedObject*));
-            if (slot != 0xFFFFFFFF) {
-                ListedObject** entry = &static_cast<ListedObject**>(deferred.allocator.data)[slot];
-                if (entry) {
-                    *entry = pSink;
-                }
-            }
-        }
-    } else {
-        ListedObjectArray& active = lists->pSinksA;
-        for (uint32_t i = 0; i < active.base.size && index == 0xFFFFFFFF; ++i) {
-            if (static_cast<ListedObject**>(active.allocator.data)[i] == pSink) {
-                index = i;
-            }
-        }
-        if (index != 0xFFFFFFFF) {
-            BSTArray_RemoveFast_FavoriteChangedEvent(&active, index, 1);
-        }
-    }
-
-    ListedObjectArray& pending = lists->pPendingRegistersA;
-    uint32_t pendingIndex = 0xFFFFFFFF;
-    for (int j = 0; static_cast<uint32_t>(j) < pending.base.size && pendingIndex == 0xFFFFFFFF; ++j) {
-        if (static_cast<ListedObject**>(pending.allocator.data)[j] == pSink) {
-            pendingIndex = j;
-        }
-    }
-    if (pendingIndex != 0xFFFFFFFF) {
-        uint32_t count = 1;
-        uint32_t tail = pending.base.size - pendingIndex - 1;
-        if (tail < count) {
-            count = tail;
-        }
-        pending.base.MoveItems(pending.allocator.data, pendingIndex, pending.base.size - count, count, sizeof(ListedObject*));
-        --pending.base.size;
-    }
-
-    uint32_t lockCount = lists->mLock.lockCount;
-    if (lockCount - 1 == 0) {
-        lists->mLock.owningThread = 0;
-        _mm_mfence();
-        _InterlockedCompareExchange((long*)&lists->mLock.lockCount, 0, lockCount);
-    } else {
-        _InterlockedDecrement((long*)&lists->mLock.lockCount);
-    }
-}
-}   // namespace ns_BSTEventSource_InventoryInterface_FavoriteChangedEvent_UnregisterSink
+namespace InventoryInterface { struct FavoriteChangedEvent; }
+template void BSTEventSource<InventoryInterface::FavoriteChangedEvent>::UnregisterSink(BSTEventSink<InventoryInterface::FavoriteChangedEvent>*);
 
 // @f4 0x140c1d400  bscore/bstevent.h:166
 namespace PerkValueEvents { struct PerkEntryUpdatedEvent; }

@@ -100,6 +100,7 @@
 #include "layout/OBJ_REFR.h"
 #include "layout/TESObjectREFR.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1410cc4e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatBehaviorAcquire_lambda_3917b636_operator_call {
@@ -6893,23 +6894,7 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>* n
 template unsigned int BSTArray<float, BSScrapArrayAllocator>::Add(const float&);
 
 // @f4 0x1410d7200  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator {
-struct BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215Float;  // BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSScrapArrayAllocator>
-struct BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215FloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleBSPointerHandleTESObjectREFRBSUntypedPointerHandle215FloatArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator
+template unsigned int BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1410d7240  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CombatBehaviorFindObject {
@@ -6920,30 +6905,7 @@ struct ObjectData {
 template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CombatBehaviorFindObject::ObjectData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1410d7290  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_BSTTuple_BSPointerHandle_TESObjectREFR(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_BSTTuple_BSPointerHandle_TESObjectREFR(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator
+template void BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1410d72c0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_CombatAcquireSearchDebugData {
@@ -7104,9 +7066,7 @@ void BSTDerivedCreator_CombatAcquireSearchDebugData_CombatObjectBase_Destroy(voi
 
 // @f4 0x1410d77c0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator()
-{
-}
+template void BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1410d77d0  bscore/BSTArray.inl:1452
 class Object_1410d77d0
@@ -8452,25 +8412,7 @@ unsigned int CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression
 }   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorContextAcquireObject
 
 // @f4 0x1410d87e0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_InitialReserve_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_InitialReserve_BSTTuple_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_float_BSScrapArrayAllocator
+template bool BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1410d8820  game/ai/combat/CombatBehaviorAcquire.h:79
 namespace ns_CombatBehaviorContextAcquireObject_IsFurniture {

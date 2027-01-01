@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatUtilities in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
@@ -108,6 +109,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_TBO_InstanceData.h"
 #include "layout/EquippedItem.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x1410ae0e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatUtilities_lambda_3917b636_operator_call {
@@ -9500,23 +9503,7 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUt
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_CombatUtilities
 
 // @f4 0x1410be990  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSFastNavmeshEdgeHandle_float {
-struct BSTTupleBSFastNavmeshEdgeHandleFloat;  // BSTTuple<BSFastNavmeshEdgeHandle,float>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<BSFastNavmeshEdgeHandle,float>, BSScrapArrayAllocator>
-struct BSTTupleBSFastNavmeshEdgeHandleFloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleBSFastNavmeshEdgeHandleFloatArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BSTTuple<BSFastNavmeshEdgeHandle,float>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSFastNavmeshEdgeHandle_float
+template unsigned int BSTArray<BSTTuple<BSFastNavmeshEdgeHandle,float>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1410be9d0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_LineSegment {
@@ -9538,30 +9525,7 @@ uint32_t BSTTupleCombatMathUtilities_LineSegmentFloatArrayScrap::AddUninitialize
 }   // namespace ns_BSTArray_AddUninitialized_LineSegment
 
 // @f4 0x1410bea10  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSFastNavmeshEdgeHandle_float {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_BSFastNavmeshEdgeHandle_float(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_BSFastNavmeshEdgeHandle_float(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSFastNavmeshEdgeHandle_float
+template void BSTArray<BSTTuple<BSFastNavmeshEdgeHandle,float>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1410bea40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_LineSegment {
@@ -9607,25 +9571,7 @@ extern "C" void* TESShout_GetHighestVariationSpell(TESShout_GetHighestVariationS
 }
 
 // @f4 0x1410beb00  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BSFastNavmeshEdgeHandle_float {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_BSFastNavmeshEdgeHandle_float(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BSFastNavmeshEdgeHandle_float(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 32);
-}
-}   // namespace ns_BSTArray_InitialReserve_BSFastNavmeshEdgeHandle_float
+template bool BSTArray<BSTTuple<BSFastNavmeshEdgeHandle,float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1410beb40  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_CombatMathUtilities {

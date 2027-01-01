@@ -1,4 +1,7 @@
 // Functions of shared/speedtree/BSTreeManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -38,6 +41,9 @@
 
 // @f4 0x140694e90  shared/speedtree/BSTreeManager.cpp:98
 namespace ns_BSTreeManager_ctor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 // addr: 0x140694e90
 // src: reasoned; PC_PDB_2019 0x140694e90 (BSTreeManager constructor)
 
@@ -781,97 +787,24 @@ void QuickSort_NiAVObject_int(CountedList* arArray, void* arFunctor) {
 }   // namespace ns_QuickSort_NiAVObject_int
 
 // @f4 0x140697b20  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTreeNode_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_ctor
+template BSTArray<BSTreeNode*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140697b40  bscore/BSTArray.inl:72
 namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_ctor {
-struct BSTArray_BoneData;
-
-struct BSTArray_BoneData
-{
-    uint8_t pad0[0x10];
-    int iSize; // +0x10
+struct BoneData {
+    uint64_t f[8];   // size 0x40
 };
-
-struct StackObj20
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-void BSTArrayBase_ctor(void*);
-unsigned char BSTArrayBase_InitialReserve(void*, void*, int, int);
-void BSTArrayHeapAllocator_ctor(void*, int, int);
-
-void* BSTArray_BoneData_BSTArrayHeapAllocator_ctor(BSTArray_BoneData* apArg1, int aiReserveSize, int aiInitialSize)
-{
-    StackObj20 tmp;
-    BSTArrayHeapAllocator_ctor(apArg1, aiReserveSize, aiInitialSize);
-    BSTArrayBase_ctor(&apArg1->iSize);
-    tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    apArg1->iSize = 0;
-    tmp.m8 = apArg1;
-    if ((BSTArrayBase_InitialReserve(&apArg1->iSize, &tmp, ((unsigned int)aiReserveSize > (unsigned int)aiInitialSize ? aiReserveSize : aiInitialSize), 0x40)) != 0 && aiInitialSize != 0)
-    {
-        apArg1->iSize = aiInitialSize;
-    }
-    return apArg1;
-}
 }   // namespace ns_BSTArray_BoneData_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_BoneData_BSTArrayHeapAllocator_ctor::BoneData, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x140697bd0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_ctor
+template BSTArray<NiPointer<BSLeafAnimNode>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140697bf0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAllocator_ctor
+template BSTArray<NiPointer<BSTreeNode>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140697c10  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_NiMatrix3_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_NiMatrix3_BSTArrayHeapAllocator_ctor
+template BSTArray<NiMatrix3, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140697c80  bsshader/BSFadeNodeCuller.h:47
 namespace ns_BSFadeNodeCuller_ctor {
@@ -890,6 +823,9 @@ VtableObject* BSFadeNodeCuller_ctor(VtableObject* object)
 
 // @f4 0x140697cb0  shared/tesforms/objects/tesobjecttree_defs.h:95
 namespace ns_BaseTreeData_ctor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -931,29 +867,7 @@ BaseTreeData::BaseTreeData(uint32_t auiBranches) : uiRefCount(0), kBranchBoneDat
 }   // namespace ns_BaseTreeData_ctor
 
 // @f4 0x140697d60  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_dtor {
-struct BSTreeNode;  // BSTreeNode
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTreeNode*, BSTArrayHeapAllocator>
-struct BSTreeNodePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTreeNode_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTreeNodePtrArray::BSTArray_BSTreeNode_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTreeNode_BSTArrayHeapAllocator_dtor
+template BSTArray<BSTreeNode*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140697da0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_BSLeafAnimNode_BSTArrayHeapAllocator_dtor {

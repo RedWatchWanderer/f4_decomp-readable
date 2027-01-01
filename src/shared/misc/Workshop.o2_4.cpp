@@ -101,6 +101,7 @@
 #include "layout/Workshop_WorkshopMenuNode.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1401ee010  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Workshop_lambda_3917b636_operator_call {
@@ -16110,23 +16111,7 @@ template bool BSTArray<TESObjectREFR*, BSTArrayHeapAllocator>::SetAllocSize(unsi
 template bool BSTArray<bhkNPCollisionObject*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14024c1c0  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_BSTTuple_TESBoundObject {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_BSTTuple_TESBoundObject(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BSTTuple_TESBoundObject(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
-}   // namespace ns_BSTArray_SetAllocSize_BSTTuple_TESBoundObject
+template bool BSTArray<BSTTuple<TESBoundObject*,unsigned int>, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14024d690  bscore/bstevent.h:166
 namespace Workshop { struct BuildableAreaEvent; }

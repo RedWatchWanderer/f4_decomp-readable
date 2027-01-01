@@ -1,4 +1,8 @@
 // Functions of game/savegame/BGSSaveLoadStructs in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
@@ -54,6 +58,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x140cff3f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadStructs_lambda_3917b636_operator_call {
@@ -1798,80 +1803,13 @@ void BSTScatterTableBase_SetAtImpl_TESForm_BGSSaveLoadBaseObjectStats_BSTScatter
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BGSSaveLoadBaseObjectStats_BSTScatterTableKernel
 
 // @f4 0x140d032f0  bscore/BSScrapArray.inl:35
-namespace ns_BSScrapArray_BGSSaveLoadBaseObjectStats_ctor {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSScrapArray<BGSSaveLoadBaseObjectStats>: a BSTArray<BGSSaveLoadBaseObjectStats, BSScrapArrayAllocator>.
-class BGSSaveLoadBaseObjectStatsScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSScrapArray::BSScrapArray(uint)  // src: modding community (Buffout 4 PDB)
-    BGSSaveLoadBaseObjectStatsScrapArray* BSScrapArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-BGSSaveLoadBaseObjectStatsScrapArray* BGSSaveLoadBaseObjectStatsScrapArray::BSScrapArray(uint32_t auiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, 24  /* sizeof(BGSSaveLoadBaseObjectStats) */);
-    return this;
-}
-}   // namespace ns_BSScrapArray_BGSSaveLoadBaseObjectStats_ctor
+template BSScrapArray<BGSSaveLoadBaseObjectStats>::BSScrapArray(unsigned int);
 
 // @f4 0x140d033c0  bscore/BSTArray.inl:56
-namespace ns_BSTArray_BGSChangeFlagStats_BSTArrayHeapAllocator_ctor {
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
-
-// src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayForCByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
-    BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
-    BSTArrayHeapAllocator_ctor(heap);
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    BSTArrayBase_ctor(entries);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, aiReserveSize, 0xc);
-    return fields;
-}
-}   // namespace ns_BSTArray_BGSChangeFlagStats_BSTArrayHeapAllocator_ctor
+template BSTArray<BGSChangeFlagStats, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140d03420  bscore/BSTArray.inl:56
-namespace ns_BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator_ctor {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<BGSSaveLoadBaseObjectStats, BSScrapArrayAllocator>
-class BGSSaveLoadBaseObjectStatsScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    BGSSaveLoadBaseObjectStatsScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-BGSSaveLoadBaseObjectStatsScrapBSTArray* BGSSaveLoadBaseObjectStatsScrapBSTArray::BSTArray(uint32_t aiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 24  /* sizeof(BGSSaveLoadBaseObjectStats) */);
-    return this;
-}
-}   // namespace ns_BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator_ctor
+template BSTArray<BGSSaveLoadBaseObjectStats, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140d034b0  bscore/bstscraphashmap.h:61
 namespace ns_BSTDefaultScrapScatterTable_unsigned_int_BGSFormChanges_ctor {
@@ -2194,30 +2132,7 @@ extern "C" ZLibInflateAllocator* BGSSaveLoadUtilities_ZLibInflateAllocator_ctor(
 }   // namespace ns_BGSSaveLoadUtilities_ZLibInflateAllocator_ctor
 
 // @f4 0x140d03ad0
-namespace ns_BSScrapArray_BGSSaveLoadBaseObjectStats_dtor {
-struct BSScrapArray_BGSSaveLoadBaseObjectStats {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BGSSaveLoadBaseObjectStats_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BGSSaveLoadBaseObjectStats* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BGSSaveLoadBaseObjectStats::BSScrapArray_BGSSaveLoadBaseObjectStats_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BGSSaveLoadBaseObjectStats_dtor
+template BSScrapArray<BGSSaveLoadBaseObjectStats>::~BSScrapArray();
 
 // @f4 0x140d03b00  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_MiscSaveStat_dtor {
@@ -2246,55 +2161,10 @@ void BSSimpleList_MiscSaveStat_dtor(ListNode* list)
 }   // namespace ns_BSSimpleList_MiscSaveStat_dtor
 
 // @f4 0x140d03ba0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSChangeFlagStats_BSTArrayHeapAllocator_dtor {
-struct BGSChangeFlagStats;  // BGSChangeFlagStats
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSChangeFlagStats, BSTArrayHeapAllocator>
-struct BGSChangeFlagStatsArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSChangeFlagStats_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSChangeFlagStatsArray::BSTArray_BGSChangeFlagStats_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSChangeFlagStats_BSTArrayHeapAllocator_dtor
+template BSTArray<BGSChangeFlagStats, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140d03be0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator_dtor {
-struct BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator::BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BGSSaveLoadBaseObjectStats_BSScrapArrayAllocator_dtor
+template BSTArray<BGSSaveLoadBaseObjectStats, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140d03c70  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSFormChanges_BSTScatterTableScrapAllocator {

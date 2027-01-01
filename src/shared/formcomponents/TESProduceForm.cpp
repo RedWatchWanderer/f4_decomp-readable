@@ -1,4 +1,5 @@
 // Functions of shared/formcomponents/TESProduceForm in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
@@ -622,6 +623,8 @@ bool TESProduceForm::SetHarvested(TESObjectREFR* ref, bool flag) {
 // @f4 0x140162970  shared/formcomponents/TESProduceForm.cpp:45
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_TESHarvestEvent_QEventSource {
+// plain data here: this function runs the constructors or destructors itself
+struct BSSpinLock { uint32_t owningThread; volatile uint32_t lockCount; };
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
 
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -1507,124 +1510,12 @@ struct PickRefStateChangedEvent;
 template BSTArray<BSTEventSink<PickRefStateChangedEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140163540  bscore/bstevent.h:126
-#pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
-namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_ctor {
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-
-#ifndef F4_EVENT_SOURCE_STATE_DECLARED
-#define F4_EVENT_SOURCE_STATE_DECLARED
-struct EventSinkList {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase array;
-
-    void Initialize()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&array);
-    }
-};
-
-union EventLockState {
-    volatile BSSpinLock words;
-    volatile uint64_t state;
-
-    // Reset both words and read back the complete lock state.
-    uint64_t Reset()
-    {
-        words.owningThread = 0;
-        words.lockCount = 0;
-        return state;
-    }
-};
-
-struct BSTEventSource_TESHarvestEvent_ItemHarvested {
-    EventLockState mLock;
-    EventSinkList pSinksA;
-    EventSinkList pPendingRegistersA;
-    EventSinkList pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void Initialize()
-    {
-        mLock.Reset();
-        pSinksA.Initialize();
-        pPendingRegistersA.Initialize();
-        pPendingUnregistersA.Initialize();
-        cNotifying = 0;
-    }
-};
-#endif
-
-// Initialize the event lock, its three sink lists and the notification state.
-BSTEventSource_TESHarvestEvent_ItemHarvested* BSTEventSource_TESHarvestEvent_ItemHarvested_ctor(BSTEventSource_TESHarvestEvent_ItemHarvested* source)
-{
-    source->Initialize();
-    return source;
-}
-}   // namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_ctor
-#pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
+namespace TESHarvestEvent { struct ItemHarvested; }
+template BSTEventSource<TESHarvestEvent::ItemHarvested>::BSTEventSource();
 
 // @f4 0x1401635b0  bscore/bstevent.h:126
-#pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
-namespace ns_BSTEventSource_PickRefStateChangedEvent_ctor {
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-
-#ifndef F4_EVENT_SOURCE_STATE_DECLARED
-#define F4_EVENT_SOURCE_STATE_DECLARED
-struct EventSinkList {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase array;
-
-    void Initialize()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&array);
-    }
-};
-
-union EventLockState {
-    volatile BSSpinLock words;
-    volatile uint64_t state;
-
-    // Reset both words and read back the complete lock state.
-    uint64_t Reset()
-    {
-        words.owningThread = 0;
-        words.lockCount = 0;
-        return state;
-    }
-};
-
-struct BSTEventSource_PickRefStateChangedEvent {
-    EventLockState mLock;
-    EventSinkList pSinksA;
-    EventSinkList pPendingRegistersA;
-    EventSinkList pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void Initialize()
-    {
-        mLock.Reset();
-        pSinksA.Initialize();
-        pPendingRegistersA.Initialize();
-        pPendingUnregistersA.Initialize();
-        cNotifying = 0;
-    }
-};
-#endif
-
-// Initialize the event lock, its three sink lists and the notification state.
-BSTEventSource_PickRefStateChangedEvent* BSTEventSource_PickRefStateChangedEvent_ctor(BSTEventSource_PickRefStateChangedEvent* source)
-{
-    source->Initialize();
-    return source;
-}
-}   // namespace ns_BSTEventSource_PickRefStateChangedEvent_ctor
-#pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
+struct PickRefStateChangedEvent;
+template BSTEventSource<PickRefStateChangedEvent>::BSTEventSource();
 
 // @f4 0x1401637d0  bscore/BSTArray.inl:155
 namespace TESHarvestEvent { struct ItemHarvested; }
@@ -1635,114 +1526,12 @@ struct PickRefStateChangedEvent;
 template BSTArray<BSTEventSink<PickRefStateChangedEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140163890
-namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_dtor {
-struct TESHarvestEvent_ItemHarvestedSink;  // BSTEventSink<TESHarvestEvent::ItemHarvested>
-
-// BSTArrayHeapAllocator: the heap block of a BSTArray.
-struct BSTArrayHeapAllocator {
-    void* data;
-    uint32_t capacity;
-
-    void Deallocate();  // BSTArrayHeapAllocator::Deallocate  // src: modding community (Buffout 4 PDB)
-    void BSTArrayHeapAllocator_dtor();  // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArrayBase: the element count of a BSTArray.
-struct BSTArrayBase {
-    uint32_t size;
-
-    void BSTArrayBase_dtor();  // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested>*, BSTArrayHeapAllocator>
-struct TESHarvestEvent_ItemHarvestedSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    // ~BSTArray: frees the block, then runs the base destructors.
-    void Destroy()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor();
-        BSTArrayHeapAllocator_dtor();
-    }
-};
-
-
-// BSTEventSource<TESHarvestEvent::ItemHarvested>
-struct BSTEventSource_TESHarvestEvent_ItemHarvested {
-    BSSpinLock mLock;
-    TESHarvestEvent_ItemHarvestedSinkPtrArray pSinksA;
-    TESHarvestEvent_ItemHarvestedSinkPtrArray pPendingRegistersA;
-    TESHarvestEvent_ItemHarvestedSinkPtrArray pPendingUnregistersA;
-    bool cNotifying;
-
-    void BSTEventSource_TESHarvestEvent_ItemHarvested_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the three sink lists in reverse order of declaration.
-void BSTEventSource_TESHarvestEvent_ItemHarvested::BSTEventSource_TESHarvestEvent_ItemHarvested_dtor()
-{
-    pPendingUnregistersA.Destroy();
-    pPendingRegistersA.Destroy();
-    pSinksA.Destroy();
-}
-}   // namespace ns_BSTEventSource_TESHarvestEvent_ItemHarvested_dtor
+namespace TESHarvestEvent { struct ItemHarvested; }
+template BSTEventSource<TESHarvestEvent::ItemHarvested>::~BSTEventSource();
 
 // @f4 0x140163930
-namespace ns_BSTEventSource_PickRefStateChangedEvent_dtor {
-struct PickRefStateChangedEventSink;  // BSTEventSink<PickRefStateChangedEvent>
-
-// BSTArrayHeapAllocator: the heap block of a BSTArray.
-struct BSTArrayHeapAllocator {
-    void* data;
-    uint32_t capacity;
-
-    void Deallocate();  // BSTArrayHeapAllocator::Deallocate  // src: modding community (Buffout 4 PDB)
-    void BSTArrayHeapAllocator_dtor();  // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArrayBase: the element count of a BSTArray.
-struct BSTArrayBase {
-    uint32_t size;
-
-    void BSTArrayBase_dtor();  // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArray<BSTEventSink<PickRefStateChangedEvent>*, BSTArrayHeapAllocator>
-struct PickRefStateChangedEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    // ~BSTArray: frees the block, then runs the base destructors.
-    void Destroy()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor();
-        BSTArrayHeapAllocator_dtor();
-    }
-};
-
-
-// BSTEventSource<PickRefStateChangedEvent>
-struct BSTEventSource_PickRefStateChangedEvent {
-    BSSpinLock mLock;
-    PickRefStateChangedEventSinkPtrArray pSinksA;
-    PickRefStateChangedEventSinkPtrArray pPendingRegistersA;
-    PickRefStateChangedEventSinkPtrArray pPendingUnregistersA;
-    bool cNotifying;
-
-    void BSTEventSource_PickRefStateChangedEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the three sink lists in reverse order of declaration.
-void BSTEventSource_PickRefStateChangedEvent::BSTEventSource_PickRefStateChangedEvent_dtor()
-{
-    pPendingUnregistersA.Destroy();
-    pPendingRegistersA.Destroy();
-    pSinksA.Destroy();
-}
-}   // namespace ns_BSTEventSource_PickRefStateChangedEvent_dtor
+struct PickRefStateChangedEvent;
+template BSTEventSource<PickRefStateChangedEvent>::~BSTEventSource();
 
 // @f4 0x140163a20
 namespace ns_BSTGlobalEvent_EventSource_PickRefStateChangedEvent_dtor {

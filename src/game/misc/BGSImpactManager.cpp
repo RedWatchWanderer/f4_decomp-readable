@@ -41,6 +41,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTList_CollisionSoundHistoryItem.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class BGSFootstepSet;
@@ -1450,27 +1451,7 @@ template void TESDataHandler::ForEachFormOfType<FindImpactEffectFunctor>(ENUM_FO
 }   // namespace ns_TESDataHandler_ForEachFormOfType_FindImpactEffectFunctor
 
 // @f4 0x140d1c570  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BGSFootstepSet_ctor {
-// Stand-in for the object initialised here (its fields are anonymous in the
-// game's type information).
-struct BSScrapArray_BGSFootstepSet_ptr {
-    void* pScrapHeap;      // +0x00
-    void* pBuffer;      // +0x08
-    uint32_t uiAllocSize;   // +0x10
-    void* unk18;      // +0x18
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_BGSFootstepSet_ptr* BSScrapArray_BGSFootstepSet_ctor(BSScrapArray_BGSFootstepSet_ptr* obj)
-{
-    obj->pScrapHeap = 0;
-    obj->pBuffer = 0;
-    obj->uiAllocSize = 0;
-    BSTArrayBase_ctor(&obj->unk18);
-    return obj;
-}
-}   // namespace ns_BSScrapArray_BGSFootstepSet_ctor
+template BSScrapArray<BGSFootstepSet*>::BSScrapArray();
 
 // @f4 0x140d1c5a0  bscore/BSTArray.inl:43
 // Object whose fields are anonymous in the game's type information.
@@ -1497,30 +1478,7 @@ void* FindImpactEffectFunctor_ctor(void* apArg1)
 }   // namespace ns_FindImpactEffectFunctor_ctor
 
 // @f4 0x140d1c720
-namespace ns_BSScrapArray_BGSFootstepSet_dtor {
-struct BSScrapArray_BGSFootstepSet_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BGSFootstepSet_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BGSFootstepSet_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BGSFootstepSet_ptr::BSScrapArray_BGSFootstepSet_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BGSFootstepSet_dtor
+template BSScrapArray<BGSFootstepSet*>::~BSScrapArray();
 
 // @f4 0x140d1c750  bscore/BSTArray.inl:155
 template BSTArray<BGSFootstepSet*, BSScrapArrayAllocator>::~BSTArray();

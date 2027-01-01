@@ -42,6 +42,7 @@
 #include "types/UnloadedRefData.h"
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x140176400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSConstructFormsInAllFilesMap_lambda_3917b636_operator_call {
@@ -4069,28 +4070,7 @@ uint64_t BGSOffsetDataArray_ctor(uint64_t self)
 }   // namespace ns_BGSOffsetDataArray_ctor
 
 // @f4 0x14017c610
-namespace ns_BSScrapArray_OffsetData_dtor {
-struct OffsetData;  // OffsetData
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<OffsetData, BSScrapArrayAllocator>
-struct OffsetDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_OffsetData_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void OffsetDataArrayScrap::BSScrapArray_OffsetData_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_OffsetData_dtor
+template BSScrapArray<OffsetData>::~BSScrapArray();
 
 // @f4 0x14017c640  bscore/BSTArray.inl:155
 template BSTArray<ConstructFormData, BSTArrayHeapAllocator>::~BSTArray();

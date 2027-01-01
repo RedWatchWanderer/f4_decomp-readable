@@ -56,6 +56,7 @@
 #include "types/hclInstantiationUtil.h"
 #include "enums/BSVisit.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x141daae30  bshavok/BSClothUtils.cpp:2445
 namespace ns_BSClothUtils_CreateClothFor3d {
@@ -3123,30 +3124,7 @@ namespace hkAlgorithm
 }   // namespace ns_hkAlgorithm_quickSortRecursive_ushort_less
 
 // @f4 0x141db1380  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BSDynamicTriShape_ctor {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_BSDynamicTriShape_ptr {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_BSDynamicTriShape_ptr* BSScrapArray_BSDynamicTriShape_ctor();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_BSDynamicTriShape_ptr* BSScrapArray_BSDynamicTriShape_ptr::BSScrapArray_BSDynamicTriShape_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_BSDynamicTriShape_ctor
+template BSScrapArray<BSDynamicTriShape*>::BSScrapArray();
 
 // @f4 0x141db13b0  bscore/BSTArray.inl:43
 template BSTArray<BSDynamicTriShape*, BSScrapArrayAllocator>::BSTArray();

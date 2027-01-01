@@ -24,6 +24,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "shared/BSTTuple.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct HUDModeEvent;
@@ -2016,36 +2017,8 @@ template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitI
 template unsigned int BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<DirectionalHitIndicatorResultEvent>* const&);
 
 // @f4 0x140a29ce0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_uint64_BSPointerHandle {
 // BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
-struct BSTTuple {
-    BSTTuple(const BSTTuple& other)
-    {
-        First = other.First;
-        Second = other.Second;
-    }
-
-    uint64_t First;
-    uint32_t Second;
-};
-
-// BSTArray<BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>
-struct BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTuple& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array::Add(const BSTTuple& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTuple*>(data)[iindex]) BSTTuple(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_uint64_BSPointerHandle
+template unsigned int BSTArray<BSTTuple<unsigned __int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>::Add(const BSTTuple<unsigned __int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>&);
 
 // @f4 0x140a29d40  bscore/BSTArray.inl:584
 namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_Add {
@@ -2095,20 +2068,7 @@ template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitI
 template unsigned int BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a29e90  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_uint64_Actor {
-// A BSTArray of 0x10-byte items on the engine heap (allocator at +0, count at +0x10).
-struct HeapArray10 : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x10-byte item through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_uint64(HeapArray10* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x10);
-}
-}   // namespace ns_BSTArray_AddUninitialized_uint64_Actor
+template unsigned int BSTArray<BSTTuple<unsigned __int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140a29ed0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_HUDDirectionalHitIndicatorData {
@@ -2222,25 +2182,7 @@ template void BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicator
 template void BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a2a100  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_uint64_Actor {
-struct BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215;  // BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
-
-// BSTArray<BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>
-struct BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleUInt64BSPointerHandleActorBSUntypedPointerHandle215Array::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_uint64_Actor
+template void BSTArray<BSTTuple<unsigned __int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140a2a130  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_HUDDirectionalHitIndicatorData_BSTArrayHeapAllocator_Clear {

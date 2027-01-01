@@ -69,6 +69,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1411ed3e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatPathingRequest_lambda_3917b636_operator_call {
@@ -6066,46 +6067,10 @@ namespace ns_BSTArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator_Clea
 template void BSTArray<ns_BSTArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator_Clear::PathData*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1411f45b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSNavmeshTriLocation_uchar {
-struct BSTTupleBSTTupleBSNavmeshTriLocationBSNavmeshTriLocationBSTTupleUcharUchar;  // BSTTuple<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>,BSTTuple<uchar,uchar>>
-
-// BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>,BSTTuple<uchar,uchar>>, BSTArrayHeapAllocator>
-struct BSTTupleBSTTupleBSNavmeshTriLocationBSNavmeshTriLocationBSTTupleUcharUcharArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleBSTTupleBSNavmeshTriLocationBSNavmeshTriLocationBSTTupleUcharUcharArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSNavmeshTriLocation_uchar
+template void BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>,BSTTuple<unsigned char,unsigned char>>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1411f45e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTTuple_BSNavmeshTriLocation {
-struct BSTTupleBSNavmeshTriLocationBSNavmeshTriLocation;  // BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>
-
-// BSTArray<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>, BSTArrayHeapAllocator>
-struct BSTTupleBSNavmeshTriLocationBSNavmeshTriLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleBSNavmeshTriLocationBSNavmeshTriLocationArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTTuple_BSNavmeshTriLocation
+template void BSTArray<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1411f4610  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BSNavmeshEdgeHandle_BSTArrayHeapAllocator_Clear {
@@ -6562,15 +6527,11 @@ void BSTArray_DestructItems_CombatPathingDebugData()
 
 // @f4 0x1411f5440  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSNavmeshTriLocation_uchar()
-{
-}
+template void BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>,BSTTuple<unsigned char,unsigned char>>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1411f5450  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSTTuple_BSNavmeshTriLocation()
-{
-}
+template void BSTArray<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1411f5460  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -7571,86 +7532,10 @@ namespace ns_BSTArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator_SetS
 template bool BSTArray<ns_BSTArray_CombatPathingDebugData_PathData_BSTArrayHeapAllocator_SetSize::PathData*, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1411f70f0  bscore/BSTArray.inl:380
-namespace ns_BSTArray_SetSize_BSNavmeshTriLocation_uchar {
-struct Array
-{
-    void* entries;
-    uint32_t capacity;
-    uint32_t growth;
-    uint32_t size;
-};
-
-bool BSTArrayHeapAllocator_Allocate(Array* array, uint32_t capacity, uint32_t entrySize);
-bool BSTArrayHeapAllocator_Reallocate(Array* array, uint32_t capacity, uint32_t size,
-                  uint32_t start, uint32_t offset, uint32_t entrySize);
-
-bool BSTArray_SetSize_BSNavmeshTriLocation(Array* array, uint32_t aiNewSize)
-{
-    const uint32_t entrySize = 0x48;
-    bool bres = true;
-    if (!aiNewSize)
-    {
-        if (array->entries)
-            array->size = aiNewSize;
-    }
-    else
-    {
-        const uint32_t size = array->size;
-        if (aiNewSize == size)
-        {
-            bres = aiNewSize == size;
-        }
-        else if (aiNewSize > array->capacity)
-        {
-            if (!array->capacity)
-                bres = BSTArrayHeapAllocator_Allocate(array, aiNewSize, entrySize);
-            else
-                bres = BSTArrayHeapAllocator_Reallocate(array, aiNewSize, size, 0, 0, entrySize);
-        }
-    }
-    if (bres)
-        array->size = aiNewSize;
-    return bres;
-}
-}   // namespace ns_BSTArray_SetSize_BSNavmeshTriLocation_uchar
+template bool BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>,BSTTuple<unsigned char,unsigned char>>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1411f7180  bscore/BSTArray.inl:380
-namespace ns_BSTArray_SetSize_BSTTuple_BSNavmeshTriLocation {
-struct BSTTupleBSNavmeshTriLocationBSNavmeshTriLocation;  // BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>
-// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>, BSTArrayHeapAllocator>
-struct BSTTupleBSNavmeshTriLocationBSNavmeshTriLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSTTupleBSNavmeshTriLocationBSNavmeshTriLocationArray::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 64  /* sizeof(BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>) */);
-        } else {
-            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 64  /* sizeof(BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_SetSize_BSTTuple_BSNavmeshTriLocation
+template bool BSTArray<BSTTuple<BSNavmeshTriLocation,BSNavmeshTriLocation>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1411f7210  bscore/BSTArray.inl:380
 namespace ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_SetSize {

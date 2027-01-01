@@ -38,6 +38,7 @@
 #include "layout/BSGraphics_Texture.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x141ce5bd0  bsmain/BSTextureArray.cpp:1186
 namespace ns_BSTextureArray_Texture_dtor {
@@ -1824,30 +1825,8 @@ void* BSTextureArray_PagerType_ctor(void* apArg1)
 }
 
 // @f4 0x141ce8440
-namespace ns_BSScrapArray_BSTextureArray_MasterTexture_dtor {
-struct BSScrapArray_BSTextureArray_MasterTexture_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BSTextureArray_MasterTexture_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSTextureArray_MasterTexture_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BSTextureArray_MasterTexture_ptr::BSScrapArray_BSTextureArray_MasterTexture_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BSTextureArray_MasterTexture_dtor
+namespace BSTextureArray { class MasterTexture; }
+template BSScrapArray<BSTextureArray::MasterTexture*>::~BSScrapArray();
 
 // @f4 0x141ce8470  bscore/BSTArray.inl:155
 namespace BSTextureArray { class MasterTexture; }

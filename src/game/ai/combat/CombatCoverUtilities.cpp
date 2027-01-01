@@ -117,6 +117,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/CombatCoverSearch.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x141007f70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatCoverUtilities_lambda_3917b636_operator_call {
@@ -17467,22 +17468,7 @@ uint32_t BSTTupleUcharFloatArraySmall512::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_uchar_512
 
 // @f4 0x14101c370  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_bhkCollisionQueryResultHandle {
-struct BSTTupleBhkCollisionQueryResultHandleFloat;  // BSTTuple<bhkCollisionQueryResultHandle,float>
-
-// BSTArray<BSTTuple<bhkCollisionQueryResultHandle,float>, BSTArrayHeapAllocator>
-struct BSTTupleBhkCollisionQueryResultHandleFloatArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleBhkCollisionQueryResultHandleFloatArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<bhkCollisionQueryResultHandle,float>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_bhkCollisionQueryResultHandle
+template unsigned int BSTArray<BSTTuple<bhkCollisionQueryResultHandle,float>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14101c3b0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_CombatConnectedCoverLocation {
@@ -17869,25 +17855,7 @@ void BSTArray::BSTArray_Clear_uchar_512(bool abFreeMemory)
 }   // namespace ns_BSTArray_Clear_uchar_512
 
 // @f4 0x14101c9f0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_bhkCollisionQueryResultHandle {
-struct BSTTupleBhkCollisionQueryResultHandleFloat;  // BSTTuple<bhkCollisionQueryResultHandle,float>
-
-// BSTArray<BSTTuple<bhkCollisionQueryResultHandle,float>, BSTArrayHeapAllocator>
-struct BSTTupleBhkCollisionQueryResultHandleFloatArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleBhkCollisionQueryResultHandleFloatArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_bhkCollisionQueryResultHandle
+template void BSTArray<BSTTuple<bhkCollisionQueryResultHandle,float>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14101ca20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatCoverSearchDebugData_EdgeData_BSTArrayHeapAllocator_Clear {
@@ -19353,9 +19321,7 @@ void BSTArray_DestructItems_uchar_512()
 
 // @f4 0x14101dde0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_bhkCollisionQueryResultHandle()
-{
-}
+template void BSTArray<BSTTuple<bhkCollisionQueryResultHandle,float>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14101ddf0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_EdgeData {

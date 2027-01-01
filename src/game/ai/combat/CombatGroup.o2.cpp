@@ -23,6 +23,7 @@
 #include "Actor.h"
 #include "layout/BSTScatterTableKernel_BSPointerHandle_Actor_BSPointerHandle_Actor.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x14103b530  game/ai/combat/CombatBlackboard.h:59
 void BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_Actor(void* object);
@@ -348,82 +349,10 @@ struct CombatStrengthActorData {
 template bool BSTArray<ns_BSTArray_CombatStrengthActorData_BSScrapArrayAllocator_InitialReserve::CombatStrengthActorData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14103bb60  bscore/BSTArray.inl:745
-namespace ns_BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_Insert {
-// BSTArray<BSTTuple<Actor *,float>,BSScrapArrayAllocator>::Insert  // src: PDB 1.10.155
-
-class Actor;
-
-// BSTTuple<Actor *,float>  // src: PDB 1.10.155
-struct BSTTuple_Actor_ptr_float
-{
-    Actor* First;
-    float Second;
-};
-
-struct ScrapHeap;
-
-extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vftable  // src: PDB 1.10.155
-
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct ScrapAllocatorFunctor
-{
-    const unsigned char* vftable;
-    BSScrapArrayAllocator* pAllocator;
-
-    ScrapAllocatorFunctor(BSScrapArrayAllocator* allocator) : pAllocator(allocator), vftable(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable) {}
-};
-
-// BSTArray<BSTTuple<Actor *,float>,BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct BSTTupleActorFloatArray : BSScrapArrayAllocator, BSTArrayBase
-{
-    bool BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_Insert(unsigned int aiIndex, const BSTTuple_Actor_ptr_float& aValue);
-};
-
-extern "C" bool BSTArrayBase_InsertUninitialized(BSTArrayBase* apBase, BSTArrayBase::IAllocatorFunctor& arFunctor,
-                              void* pBuffer, unsigned int uiAllocSize, unsigned int aiIndex,
-                              unsigned int uiElementSize);
-
-bool BSTTupleActorFloatArray::BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_Insert(unsigned int aiIndex, const BSTTuple_Actor_ptr_float& aValue)
-{
-    unsigned int uiAllocSize = this->capacity;
-    void* pBuffer = this->data;
-    ScrapAllocatorFunctor arFunctor(this);
-    bool bres = BSTArrayBase_InsertUninitialized(this, *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&arFunctor),
-                                pBuffer, uiAllocSize, aiIndex, 0x10u);
-    if (bres)
-    {
-        BSTTuple_Actor_ptr_float* slot = (BSTTuple_Actor_ptr_float*)this->data + aiIndex;
-        if (slot != nullptr)
-        {
-            slot->First = aValue.First;
-            slot->Second = aValue.Second;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_Insert
+template bool BSTArray<BSTTuple<Actor*,float>, BSScrapArrayAllocator>::Insert(unsigned int, const BSTTuple<Actor*,float>&);
 
 // @f4 0x14103bbe0  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_InsertUninitialized {
-uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_t, uint32_t);
-extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_InsertUninitialized(char* self, uint32_t aiIndex)
-{
-    struct Local30 {
-        char* f0;
-        char* f8;
-    };
-    Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
-    char* value2 = *reinterpret_cast<char**>((self + 0x8));
-    out1.f8 = self;
-    out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x10);
-    return result3;
-}
-}   // namespace ns_BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_InsertUninitialized
+template bool BSTArray<BSTTuple<Actor*,float>, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x14103bc20  game/ai/combat/CombatBlackboard.inl:488
 void CombatBlackboardUtilities_LoadObject_Actor(void *first, void *second);

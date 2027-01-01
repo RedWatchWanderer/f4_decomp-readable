@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/objects/TESObjectDOOR in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
@@ -2050,6 +2051,8 @@ void* GetComponentsDOOR(Object* apForm, int auiType)
 // @f4 0x14033f7e0  shared/tesforms/objects/TESObjectDOOR.cpp:153
 #pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 namespace ns_DoorLockpick_QEventSource {
+// plain data here: this function runs the constructors or destructors itself
+struct BSSpinLock { uint32_t owningThread; volatile uint32_t lockCount; };
 extern void BSTArrayBase_ctor(BSTArrayBase* array);
 
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
@@ -4140,184 +4143,15 @@ namespace DoorLockpick { struct Event; }
 template BSTArray<BSTEventSink<DoorLockpick::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140341950  bscore/bstevent.h:126
-#pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
-namespace ns_BSTEventSource_AutoLoadDoorRolloverEvent_ctor {
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-
-#ifndef F4_EVENT_SOURCE_STATE_DECLARED
-#define F4_EVENT_SOURCE_STATE_DECLARED
-struct EventSinkList {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase array;
-
-    void Initialize()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&array);
-    }
-};
-
-union EventLockState {
-    volatile BSSpinLock words;
-    volatile uint64_t state;
-
-    // Reset both words and read back the complete lock state.
-    uint64_t Reset()
-    {
-        words.owningThread = 0;
-        words.lockCount = 0;
-        return state;
-    }
-};
-
-struct BSTEventSource_AutoLoadDoorRolloverEvent {
-    EventLockState mLock;
-    EventSinkList pSinksA;
-    EventSinkList pPendingRegistersA;
-    EventSinkList pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void Initialize()
-    {
-        mLock.Reset();
-        pSinksA.Initialize();
-        pPendingRegistersA.Initialize();
-        pPendingUnregistersA.Initialize();
-        cNotifying = 0;
-    }
-};
-#endif
-
-// Initialize the event lock, its three sink lists and the notification state.
-BSTEventSource_AutoLoadDoorRolloverEvent* BSTEventSource_AutoLoadDoorRolloverEvent_ctor(BSTEventSource_AutoLoadDoorRolloverEvent* source)
-{
-    source->Initialize();
-    return source;
-}
-}   // namespace ns_BSTEventSource_AutoLoadDoorRolloverEvent_ctor
-#pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
+template BSTEventSource<AutoLoadDoorRolloverEvent>::BSTEventSource();
 
 // @f4 0x1403419c0  bscore/bstevent.h:126
-#pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
-namespace ns_BSTEventSource_ClearQuickContainerEvent_ctor {
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-
-#ifndef F4_EVENT_SOURCE_STATE_DECLARED
-#define F4_EVENT_SOURCE_STATE_DECLARED
-struct EventSinkList {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase array;
-
-    void Initialize()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&array);
-    }
-};
-
-union EventLockState {
-    volatile BSSpinLock words;
-    volatile uint64_t state;
-
-    // Reset both words and read back the complete lock state.
-    uint64_t Reset()
-    {
-        words.owningThread = 0;
-        words.lockCount = 0;
-        return state;
-    }
-};
-
-struct BSTEventSource_ClearQuickContainerEvent {
-    EventLockState mLock;
-    EventSinkList pSinksA;
-    EventSinkList pPendingRegistersA;
-    EventSinkList pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void Initialize()
-    {
-        mLock.Reset();
-        pSinksA.Initialize();
-        pPendingRegistersA.Initialize();
-        pPendingUnregistersA.Initialize();
-        cNotifying = 0;
-    }
-};
-#endif
-
-// Initialize the event lock, its three sink lists and the notification state.
-BSTEventSource_ClearQuickContainerEvent* BSTEventSource_ClearQuickContainerEvent_ctor(BSTEventSource_ClearQuickContainerEvent* source)
-{
-    source->Initialize();
-    return source;
-}
-}   // namespace ns_BSTEventSource_ClearQuickContainerEvent_ctor
-#pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
+struct ClearQuickContainerEvent;
+template BSTEventSource<ClearQuickContainerEvent>::BSTEventSource();
 
 // @f4 0x140341a30  bscore/bstevent.h:126
-#pragma push_macro("F4_EVENT_SOURCE_STATE_DECLARED")
-namespace ns_BSTEventSource_DoorLockpick_Event_ctor {
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-
-#ifndef F4_EVENT_SOURCE_STATE_DECLARED
-#define F4_EVENT_SOURCE_STATE_DECLARED
-struct EventSinkList {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase array;
-
-    void Initialize()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&array);
-    }
-};
-
-union EventLockState {
-    volatile BSSpinLock words;
-    volatile uint64_t state;
-
-    // Reset both words and read back the complete lock state.
-    uint64_t Reset()
-    {
-        words.owningThread = 0;
-        words.lockCount = 0;
-        return state;
-    }
-};
-
-struct BSTEventSource_DoorLockpick_Event {
-    EventLockState mLock;
-    EventSinkList pSinksA;
-    EventSinkList pPendingRegistersA;
-    EventSinkList pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void Initialize()
-    {
-        mLock.Reset();
-        pSinksA.Initialize();
-        pPendingRegistersA.Initialize();
-        pPendingUnregistersA.Initialize();
-        cNotifying = 0;
-    }
-};
-#endif
-
-// Initialize the event lock, its three sink lists and the notification state.
-BSTEventSource_DoorLockpick_Event* BSTEventSource_DoorLockpick_Event_ctor(BSTEventSource_DoorLockpick_Event* source)
-{
-    source->Initialize();
-    return source;
-}
-}   // namespace ns_BSTEventSource_DoorLockpick_Event_ctor
-#pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
+namespace DoorLockpick { struct Event; }
+template BSTEventSource<DoorLockpick::Event>::BSTEventSource();
 
 // @f4 0x140341aa0  bscore/BSTOptional.h:155
 namespace ns_BSTOptional_AutoLoadDoorRolloverData_ctor_TESObjectDOOR {
@@ -4483,169 +4317,15 @@ namespace DoorLockpick { struct Event; }
 template BSTArray<BSTEventSink<DoorLockpick::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1403420b0
-namespace ns_BSTEventSource_AutoLoadDoorRolloverEvent_dtor {
-struct AutoLoadDoorRolloverEventSink;  // BSTEventSink<AutoLoadDoorRolloverEvent>
-
-// BSTArrayHeapAllocator: the heap block of a BSTArray.
-struct BSTArrayHeapAllocator {
-    void* data;
-    uint32_t capacity;
-
-    void Deallocate();  // BSTArrayHeapAllocator::Deallocate  // src: modding community (Buffout 4 PDB)
-    void BSTArrayHeapAllocator_dtor();  // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArrayBase: the element count of a BSTArray.
-struct BSTArrayBase {
-    uint32_t size;
-
-    void BSTArrayBase_dtor();  // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArray<BSTEventSink<AutoLoadDoorRolloverEvent>*, BSTArrayHeapAllocator>
-struct AutoLoadDoorRolloverEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    // ~BSTArray: frees the block, then runs the base destructors.
-    void Destroy()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor();
-        BSTArrayHeapAllocator_dtor();
-    }
-};
-
-
-// BSTEventSource<AutoLoadDoorRolloverEvent>
-struct BSTEventSource_AutoLoadDoorRolloverEvent {
-    BSSpinLock mLock;
-    AutoLoadDoorRolloverEventSinkPtrArray pSinksA;
-    AutoLoadDoorRolloverEventSinkPtrArray pPendingRegistersA;
-    AutoLoadDoorRolloverEventSinkPtrArray pPendingUnregistersA;
-    bool cNotifying;
-
-    void BSTEventSource_AutoLoadDoorRolloverEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the three sink lists in reverse order of declaration.
-void BSTEventSource_AutoLoadDoorRolloverEvent::BSTEventSource_AutoLoadDoorRolloverEvent_dtor()
-{
-    pPendingUnregistersA.Destroy();
-    pPendingRegistersA.Destroy();
-    pSinksA.Destroy();
-}
-}   // namespace ns_BSTEventSource_AutoLoadDoorRolloverEvent_dtor
+template BSTEventSource<AutoLoadDoorRolloverEvent>::~BSTEventSource();
 
 // @f4 0x140342150
-namespace ns_BSTEventSource_ClearQuickContainerEvent_dtor {
-struct ClearQuickContainerEventSink;  // BSTEventSink<ClearQuickContainerEvent>
-
-// BSTArrayHeapAllocator: the heap block of a BSTArray.
-struct BSTArrayHeapAllocator {
-    void* data;
-    uint32_t capacity;
-
-    void Deallocate();  // BSTArrayHeapAllocator::Deallocate  // src: modding community (Buffout 4 PDB)
-    void BSTArrayHeapAllocator_dtor();  // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArrayBase: the element count of a BSTArray.
-struct BSTArrayBase {
-    uint32_t size;
-
-    void BSTArrayBase_dtor();  // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArray<BSTEventSink<ClearQuickContainerEvent>*, BSTArrayHeapAllocator>
-struct ClearQuickContainerEventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    // ~BSTArray: frees the block, then runs the base destructors.
-    void Destroy()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor();
-        BSTArrayHeapAllocator_dtor();
-    }
-};
-
-
-// BSTEventSource<ClearQuickContainerEvent>
-struct BSTEventSource_ClearQuickContainerEvent {
-    BSSpinLock mLock;
-    ClearQuickContainerEventSinkPtrArray pSinksA;
-    ClearQuickContainerEventSinkPtrArray pPendingRegistersA;
-    ClearQuickContainerEventSinkPtrArray pPendingUnregistersA;
-    bool cNotifying;
-
-    void BSTEventSource_ClearQuickContainerEvent_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the three sink lists in reverse order of declaration.
-void BSTEventSource_ClearQuickContainerEvent::BSTEventSource_ClearQuickContainerEvent_dtor()
-{
-    pPendingUnregistersA.Destroy();
-    pPendingRegistersA.Destroy();
-    pSinksA.Destroy();
-}
-}   // namespace ns_BSTEventSource_ClearQuickContainerEvent_dtor
+struct ClearQuickContainerEvent;
+template BSTEventSource<ClearQuickContainerEvent>::~BSTEventSource();
 
 // @f4 0x1403421f0
-namespace ns_BSTEventSource_DoorLockpick_Event_dtor {
-struct DoorLockpick_EventSink;  // BSTEventSink<DoorLockpick::Event>
-
-// BSTArrayHeapAllocator: the heap block of a BSTArray.
-struct BSTArrayHeapAllocator {
-    void* data;
-    uint32_t capacity;
-
-    void Deallocate();  // BSTArrayHeapAllocator::Deallocate  // src: modding community (Buffout 4 PDB)
-    void BSTArrayHeapAllocator_dtor();  // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArrayBase: the element count of a BSTArray.
-struct BSTArrayBase {
-    uint32_t size;
-
-    void BSTArrayBase_dtor();  // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-};
-
-// BSTArray<BSTEventSink<DoorLockpick::Event>*, BSTArrayHeapAllocator>
-struct DoorLockpick_EventSinkPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    // ~BSTArray: frees the block, then runs the base destructors.
-    void Destroy()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor();
-        BSTArrayHeapAllocator_dtor();
-    }
-};
-
-
-// BSTEventSource<DoorLockpick::Event>
-struct BSTEventSource_DoorLockpick_Event {
-    BSSpinLock mLock;
-    DoorLockpick_EventSinkPtrArray pSinksA;
-    DoorLockpick_EventSinkPtrArray pPendingRegistersA;
-    DoorLockpick_EventSinkPtrArray pPendingUnregistersA;
-    bool cNotifying;
-
-    void BSTEventSource_DoorLockpick_Event_dtor();  // ~BSTEventSource  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the three sink lists in reverse order of declaration.
-void BSTEventSource_DoorLockpick_Event::BSTEventSource_DoorLockpick_Event_dtor()
-{
-    pPendingUnregistersA.Destroy();
-    pPendingRegistersA.Destroy();
-    pSinksA.Destroy();
-}
-}   // namespace ns_BSTEventSource_DoorLockpick_Event_dtor
+namespace DoorLockpick { struct Event; }
+template BSTEventSource<DoorLockpick::Event>::~BSTEventSource();
 
 // @f4 0x140342290  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_AutoLoadDoorRolloverData_dtor {

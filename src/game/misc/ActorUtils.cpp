@@ -5421,24 +5421,7 @@ bool ArmorRatingVisitorBase::ShouldProcess() const
 template BSTArrayIterator<BGSKeyword*> BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140caab20  bscore/BSTArray.inl:286
-
-extern "C" uint64_t* BSTArray_EquippedItem_BSScrapArrayAllocator_begin(SourceStruct* self, uint64_t* dest)
-{
-    SourceStruct* pSelf = self;
-    uint32_t* pUnk18 = (uint32_t*)((uint8_t*)pSelf + 0x18);
-
-    if (*pUnk18 == 0)
-    {
-        *dest = 0;
-    }
-    else
-    {
-        uint64_t* pUnk08 = (uint64_t*)((uint8_t*)pSelf + 0x8);
-        uint64_t val = *pUnk08;
-        *dest = val;
-    }
-    return dest;
-}
+template BSTArrayIterator<EquippedItem> BSTArray<EquippedItem, BSScrapArrayAllocator>::begin();
 
 // @f4 0x140caab40  bscore/BSTArray.inl:308
 template BSTArrayIterator<BGSKeyword*> BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::end();

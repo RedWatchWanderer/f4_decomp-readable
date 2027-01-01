@@ -60,6 +60,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSStaticArray_unsigned_int.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x14281a880  bsshader/BSShaderUtil.cpp:114
 namespace ns_BSShaderUtil_SetMaterialAlpha {
@@ -4637,15 +4638,8 @@ int BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor(NiAVObject* a
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_RetrieveShadowFlagFunctor
 
 // @f4 0x142823e60  bscore/BSScrapArray.inl:48
-namespace ns_BSScrapArray_BSGraphics_TriShape_ctor {
-void BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_ctor(void* apThis);
-
-void* BSScrapArray_BSGraphics_TriShape_ctor(void* apThis)
-{
-	BSTArray_BSGraphics_TriShape_BSScrapArrayAllocator_ctor(apThis);
-	return apThis;
-}
-}   // namespace ns_BSScrapArray_BSGraphics_TriShape_ctor
+namespace BSGraphics { class TriShape; }
+template BSScrapArray<BSGraphics::TriShape*>::BSScrapArray(unsigned int, unsigned int);
 
 // @f4 0x142823e90  bscore/BSTArray.inl:72
 namespace BSGraphics { class TriShape; }
@@ -4683,28 +4677,8 @@ void* BSTObjectArena_ctor_BSShaderUtil(void* apArg1)
 }   // namespace ns_BSTObjectArena_ctor_BSShaderUtil
 
 // @f4 0x142824090
-namespace ns_BSScrapArray_BSGraphics_TriShape_dtor {
-struct BSGraphics_TriShape;  // BSGraphics::TriShape
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BSGraphics::TriShape*, BSScrapArrayAllocator>
-struct BSGraphics_TriShapePtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BSGraphics_TriShape_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BSGraphics_TriShapePtrArrayScrap::BSScrapArray_BSGraphics_TriShape_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BSGraphics_TriShape_dtor
+namespace BSGraphics { class TriShape; }
+template BSScrapArray<BSGraphics::TriShape*>::~BSScrapArray();
 
 // @f4 0x1428240c0  bscore/bsstaticarray.h:136
 namespace ns_BSStaticArray_unsigned_int_dtor {

@@ -31,6 +31,7 @@
 #include "enums/BSStorageDefs.h"
 #include "layout/BSTScatterTableKernel_unsigned_int_unsigned_int.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x14278aa00  bsscript/BSScriptUnlinkedTypes.cpp:459
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_ctor_uint {
@@ -4519,80 +4520,16 @@ BSScript_UnlinkedTypes_UnpackInstructionsFunctor_ctor(uint64_t *self,uint64_t ar
 }
 
 // @f4 0x142791860
-namespace ns_BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_dtor {
-struct BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_ptr::BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BSScript_UnlinkedTypes_FunctionDebugInfo_dtor
+namespace BSScript { namespace UnlinkedTypes { struct FunctionDebugInfo; } }
+template BSScrapArray<BSScript::UnlinkedTypes::FunctionDebugInfo*>::~BSScrapArray();
 
 // @f4 0x142791890
-namespace ns_BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor {
-struct BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_ptr::BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BSScript_UnlinkedTypes_PropertyGroupInfo_dtor
+namespace BSScript { namespace UnlinkedTypes { struct PropertyGroupInfo; } }
+template BSScrapArray<BSScript::UnlinkedTypes::PropertyGroupInfo*>::~BSScrapArray();
 
 // @f4 0x1427918c0
-namespace ns_BSScrapArray_BSScript_UnlinkedTypes_StructOrderInfo_dtor {
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* allocator);
-void BSTArrayBase_dtor(BSTArrayBase* base);
-
-// BSScrapArray of any element type.
-struct ScrapArray : BSScrapArrayAllocator, BSTArrayBase
-{
-    void BSScrapArray_BSScript_UnlinkedTypes_StructOrderInfo_dtor();
-};
-
-// Destroys the array: frees the block, empties the count, then destroys the base.
-void ScrapArray::BSScrapArray_BSScript_UnlinkedTypes_StructOrderInfo_dtor()
-{
-    if (data)
-    {
-        BSScrapArrayAllocator_Deallocate(this);
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BSScript_UnlinkedTypes_StructOrderInfo_dtor
+namespace BSScript { namespace UnlinkedTypes { struct StructOrderInfo; } }
+template BSScrapArray<BSScript::UnlinkedTypes::StructOrderInfo*>::~BSScrapArray();
 
 // @f4 0x1427918f0  bscore/BSTArray.inl:155
 namespace BSScript { namespace UnlinkedTypes { struct FunctionDebugInfo; } }

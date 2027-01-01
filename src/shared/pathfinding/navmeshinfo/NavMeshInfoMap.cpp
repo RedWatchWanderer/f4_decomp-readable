@@ -44,6 +44,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTSmartPointer_BSPathingCell.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1688,70 +1689,19 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTable
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableKernel
 
 // @f4 0x140752160  bscore/BSScrapArray.inl:48
-void BSTArray_ctor_BSNavmeshInfo_uint(void*);
-
-void* BSScrapArray_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_ctor(void* apArg1)
-{
-    BSTArray_ctor_BSNavmeshInfo_uint(apArg1);
-    return apArg1;
-}
+template BSScrapArray<BSTArray<BSNavmeshInfo*,BSTArrayHeapAllocator>*>::BSScrapArray(unsigned int, unsigned int);
 
 // @f4 0x140752180  bscore/BSScrapArray.inl:48
-namespace ns_BSScrapArray_BSNavmeshInfo_ctor_NavMeshInfoMap {
-void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_uint(void* apThis);
-
-void* BSScrapArray_BSNavmeshInfo_ctor_uint(void* apThis)
-{
-	BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_uint(apThis);
-	return apThis;
-}
-}   // namespace ns_BSScrapArray_BSNavmeshInfo_ctor_NavMeshInfoMap
+template BSScrapArray<BSNavmeshInfo*>::BSScrapArray(unsigned int, unsigned int);
 
 // @f4 0x1407521a0  bscore/BSScrapArray.inl:48
-void BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_uint(void* apThis);
-
-void* BSScrapArray_NavMeshInfo_ctor_uint(void* apThis)
-{
-	BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_uint(apThis);
-	return apThis;
-}
+template BSScrapArray<NavMeshInfo*>::BSScrapArray(unsigned int, unsigned int);
 
 // @f4 0x1407521c0  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_NavMeshInfo_ctor_NavMeshInfoMap {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_NavMeshInfo_ptr {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_NavMeshInfo_ptr* BSScrapArray_NavMeshInfo_ctor_NavMeshInfoMap();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_NavMeshInfo_ptr* BSScrapArray_NavMeshInfo_ptr::BSScrapArray_NavMeshInfo_ctor_NavMeshInfoMap()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_NavMeshInfo_ctor_NavMeshInfoMap
+template BSScrapArray<NavMeshInfo*>::BSScrapArray();
 
 // @f4 0x1407521f0  bscore/BSScrapArray.inl:48
-namespace ns_BSScrapArray_unsigned_int64_ctor {
-void BSTArray_unsigned_int64_BSScrapArrayAllocator_ctor(void* apThis);
-
-void* BSScrapArray_unsigned_int64_ctor(void* apThis)
-{
-	BSTArray_unsigned_int64_BSScrapArrayAllocator_ctor(apThis);
-	return apThis;
-}
-}   // namespace ns_BSScrapArray_unsigned_int64_ctor
+template BSScrapArray<unsigned __int64>::BSScrapArray(unsigned int, unsigned int);
 
 // @f4 0x140752210  bscore/BSTArray.inl:72
 template BSTArray<BSTArray<BSNavmeshInfo*,BSTArrayHeapAllocator>*, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
@@ -1769,100 +1719,16 @@ template BSTArray<NavMeshInfo*, BSScrapArrayAllocator>::BSTArray();
 template BSTArray<unsigned __int64, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x140752750
-namespace ns_BSScrapArray_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_dtor {
-struct BSTArrayBSNavmeshInfoBSTArrayHeapAllocator;  // BSTArray<BSNavmeshInfo*,BSTArrayHeapAllocator>*
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BSTArray<BSNavmeshInfo*,BSTArrayHeapAllocator>*, BSScrapArrayAllocator>
-struct BSTArrayBSNavmeshInfoBSTArrayHeapAllocatorArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BSTArrayBSNavmeshInfoBSTArrayHeapAllocatorArrayScrap::BSScrapArray_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_dtor
+template BSScrapArray<BSTArray<BSNavmeshInfo*,BSTArrayHeapAllocator>*>::~BSScrapArray();
 
 // @f4 0x140752780
-namespace ns_BSScrapArray_BSNavmeshInfo_dtor_NavMeshInfoMap {
-struct BSNavmeshInfo;  // BSNavmeshInfo
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BSNavmeshInfo*, BSScrapArrayAllocator>
-struct BSNavmeshInfoPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BSNavmeshInfo_dtor_NavMeshInfoMap();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BSNavmeshInfoPtrArrayScrap::BSScrapArray_BSNavmeshInfo_dtor_NavMeshInfoMap()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BSNavmeshInfo_dtor_NavMeshInfoMap
+template BSScrapArray<BSNavmeshInfo*>::~BSScrapArray();
 
 // @f4 0x1407527b0
-namespace ns_BSScrapArray_NavMeshInfo_dtor {
-struct NavMeshInfo;  // NavMeshInfo
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<NavMeshInfo*, BSScrapArrayAllocator>
-struct NavMeshInfoPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_NavMeshInfo_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void NavMeshInfoPtrArrayScrap::BSScrapArray_NavMeshInfo_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_NavMeshInfo_dtor
+template BSScrapArray<NavMeshInfo*>::~BSScrapArray();
 
 // @f4 0x1407527e0
-namespace ns_BSScrapArray_unsigned_int64_dtor {
-struct UInt64;  // unsigned___int64
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<unsigned___int64, BSScrapArrayAllocator>
-struct UInt64ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_unsigned_int64_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void UInt64ArrayScrap::BSScrapArray_unsigned_int64_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_unsigned_int64_dtor
+template BSScrapArray<unsigned __int64>::~BSScrapArray();
 
 // @f4 0x140752810  bscore/BSTArray.inl:155
 template BSTArray<BSTArray<BSNavmeshInfo*,BSTArrayHeapAllocator>*, BSScrapArrayAllocator>::~BSTArray();

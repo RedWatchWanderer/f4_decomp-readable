@@ -46,6 +46,7 @@
 #include "layout/BSTScatterTableBase_BSTTuple_TESQuest_BSTArray_BGSInstancedQuestObjective.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "BSScrapArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0, class T1> struct BSTTuple;
@@ -1769,27 +1770,7 @@ void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BS
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTTuple_TESQuest_PipboyQuestData
 
 // @f4 0x140c39490  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BSTTuple_TESQuest_unsigned_int_ctor {
-extern void BSTArrayBase_ctor(void*);
-
-// Record whose tail storage is handed to the allocator.
-struct BSScrapArray_BSTTuple_TESQuest_unsigned_int {
-    void* pScrapHeap;        // +0x00
-    void* pBuffer;        // +0x08
-    uint32_t uiAllocSize;     // +0x10
-    uint32_t unk14;     // +0x14
-    char slot18[1];     // +0x18, storage handed to the allocator
-};
-
-BSScrapArray_BSTTuple_TESQuest_unsigned_int* BSScrapArray_BSTTuple_TESQuest_unsigned_int_ctor(BSScrapArray_BSTTuple_TESQuest_unsigned_int* rec)
-{
-    rec->pScrapHeap = 0;
-    rec->pBuffer = 0;
-    rec->uiAllocSize = 0;
-    BSTArrayBase_ctor(rec->slot18);
-    return rec;
-}
-}   // namespace ns_BSScrapArray_BSTTuple_TESQuest_unsigned_int_ctor
+template BSScrapArray<BSTTuple<TESQuest*,unsigned int> >::BSScrapArray();
 
 // @f4 0x140c394c0  bscore/BSTArray.inl:43
 template BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAllocator>::BSTArray();
@@ -1847,30 +1828,7 @@ char* PipboyPrimitiveValue_BSFixedString_ctor(char* self, void* aValue, void* ap
 }   // namespace ns_PipboyPrimitiveValue_BSFixedString_ctor
 
 // @f4 0x140c397b0
-namespace ns_BSScrapArray_BSTTuple_TESQuest_unsigned_int_dtor {
-struct BSScrapArray_BSTTuple_TESQuest_unsigned_int {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BSTTuple_TESQuest_unsigned_int_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSTTuple_TESQuest_unsigned_int* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BSTTuple_TESQuest_unsigned_int::BSScrapArray_BSTTuple_TESQuest_unsigned_int_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BSTTuple_TESQuest_unsigned_int_dtor
+template BSScrapArray<BSTTuple<TESQuest*,unsigned int> >::~BSScrapArray();
 
 // @f4 0x140c397e0  bscore/BSTArray.inl:155
 template BSTArray<BSTTuple<TESQuest*,unsigned int>, BSScrapArrayAllocator>::~BSTArray();

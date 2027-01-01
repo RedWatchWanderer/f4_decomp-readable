@@ -1,4 +1,8 @@
 // Functions of shared/pathfinding/navmesh/NavMesh_LoadSave in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -31,6 +35,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTArray_unsigned_short.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -363,6 +368,9 @@ extern "C" int NavMesh_LoadSave_lambda_fef6a1d2_operator_call(Alloc* self, void*
 
 // @f4 0x14074a830  shared/pathfinding/navmesh/NavMesh_LoadSave.cpp:276
 namespace ns_NavMesh_LoadSave_lambda_fef6a1d2_helper_func_cdecl {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; void Deallocate(); };
 // NavMesh_LoadSave_lambda_fef6a1d2_helper_func_cdecl: deletes a heap array (its block goes back to its allocator, then the array to the heap) and returns
 // 1. The first argument is not used. The array uses include/ BSTArray.h; its base destructors (0x141b10fc0,
 // 0x141b11250 in BSTArray.h's list) are called as placeholders; MemoryManager::Deallocate is bound by name.
@@ -867,147 +875,32 @@ void BSTArray_unsigned_short_BSScrapArrayAllocator::QuickSort_unsigned_short_BSS
 }   // namespace ns_QuickSort_unsigned_short_BSScrapArrayAllocator
 
 // @f4 0x14074b0d0  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_unsigned_short_ctor_NavMesh_LoadSave {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_unsigned_short {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_unsigned_short* BSScrapArray_unsigned_short_ctor();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_unsigned_short* BSScrapArray_unsigned_short::BSScrapArray_unsigned_short_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_unsigned_short_ctor_NavMesh_LoadSave
+template BSScrapArray<unsigned short>::BSScrapArray();
 
 // @f4 0x14074b100  bscore/BSTArray.inl:43
-namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_ctor_NavMesh_LoadSave {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTArray_unsigned_short_BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSTArray_unsigned_short_BSScrapArrayAllocator* BSTArray_unsigned_short_BSScrapArrayAllocator_ctor();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSTArray_unsigned_short_BSScrapArrayAllocator* BSTArray_unsigned_short_BSScrapArrayAllocator::BSTArray_unsigned_short_BSScrapArrayAllocator_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_ctor_NavMesh_LoadSave
+template BSTArray<unsigned short, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x14074b130  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
+struct NavMeshWarningData {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_ctor::NavMeshWarningData, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14074b150
-namespace ns_BSScrapArray_unsigned_short_dtor {
-struct BSScrapArray_unsigned_short {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_unsigned_short_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_unsigned_short* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_unsigned_short::BSScrapArray_unsigned_short_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_unsigned_short_dtor
+template BSScrapArray<unsigned short>::~BSScrapArray();
 
 // @f4 0x14074b180  bscore/BSTArray.inl:155
-namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_dtor {
-struct BSTArray_unsigned_short_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_unsigned_short_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_unsigned_short_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_unsigned_short_BSScrapArrayAllocator::BSTArray_unsigned_short_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_dtor
+template BSTArray<unsigned short, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x14074b1b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_dtor {
-struct NavMeshWarningData;  // NavMeshWarningData
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<NavMeshWarningData, BSTArrayHeapAllocator>
-struct NavMeshWarningDataArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct NavMeshWarningData {
+    uint64_t f[2];   // size 0x10
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void NavMeshWarningDataArray::BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_dtor
+template BSTArray<ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_dtor::NavMeshWarningData, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x14074b250
 namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_scalar_deleting_dtor {

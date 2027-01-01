@@ -643,12 +643,12 @@
 },
 {
 "address":"0x14142b5f0",
-"symbol":"?BSScrapArray_BGSLocationRefType_dtor@BSScrapArray_BGSLocationRefType_ptr@ns_BSScrapArray_BGSLocationRefType_dtor@@QEAAXXZ",
+"symbol":"??1?$BSScrapArray@PEAVBGSLocationRefType@@@@QEAA@XZ",
 "size":42
 },
 {
 "address":"0x14142b620",
-"symbol":"?BSScrapArray_BGSComponent_dtor@BSScrapArray_BGSComponent_ptr@ns_BSScrapArray_BGSComponent_dtor@@QEAAXXZ",
+"symbol":"??1?$BSScrapArray@PEBVBGSComponent@@@@QEAA@XZ",
 "size":42
 },
 {
@@ -2185,8 +2185,6 @@
 "?BSFixedString_dtor@ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_7e875a23@@YAXPEAPEAX@Z":"0x141b41e60",
 "?BSFixedString_dtor@ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_9b68ddba@@YAXPEAPEAX@Z":"0x141b41e60",
 "?BSFixedString_dtor@ns_std_Func_impl_dtor_ExtraDataList@@YAXPEAX@Z":"0x141b41e60",
-"?BSScrapArrayAllocator_Deallocate@ns_BSScrapArray_BGSComponent_dtor@@YAXPEAUBSScrapArray_BGSComponent_ptr@1@@Z":"0x141b114b0",
-"?BSScrapArrayAllocator_Deallocate@ns_BSScrapArray_BGSLocationRefType_dtor@@YAXPEAUBSScrapArray_BGSLocationRefType_ptr@1@@Z":"0x141b114b0",
 "?BSScript_ArrayWrapper_BGSLocationRefType_QTypeInfo@ns_BSScript_NativeFunction0_ctor_BGSLocationRefType@@YAXPEAPEAPEAXPEAX@Z":"0x141443f70",
 "?BSScript_ICachedErrorMessage_ctor@ns_BSScript_Internal_CachedErrorMessageImpl_lambda_7e875a23_ctor@@YAXPEAX@Z":"0x14270a120",
 "?BSScript_ICachedErrorMessage_ctor@ns_BSScript_Internal_CachedErrorMessageImpl_lambda_9b68ddba_ctor@@YAXPEAX@Z":"0x14270a120",
@@ -2541,8 +2539,6 @@
 "?BSTArrayBase_InitialReserve@ns_BSScrapArray_BGSLocationRefType_ctor@@YAXPEAUBSTArrayBase@@AEAUIAllocatorFunctor@2@II@Z":"0x141b10d50",
 "?BSTArrayBase_ctor@ns_BSScrapArray_BGSComponent_ctor@@YAXPEAX@Z":"0x141b10d00",
 "?BSTArrayBase_ctor@ns_BSScrapArray_BGSLocationRefType_ctor@@YAXPEAUBSTArrayBase@@@Z":"0x141b10d00",
-"?BSTArrayBase_dtor@ns_BSScrapArray_BGSComponent_dtor@@YAXPEAUArrayCount@@@Z":"0x141b10fc0",
-"?BSTArrayBase_dtor@ns_BSScrapArray_BGSLocationRefType_dtor@@YAXPEAUArrayCount@@@Z":"0x141b10fc0",
 "?BSTArrayBase_dtor@ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_dtor@@YAXPEAUBSTArrayBase@@@Z":"0x141b10fc0",
 "?BSTArrayHeapAllocator_dtor@ns_BSTArray_GameScript_FadeStatus_BSTArrayHeapAllocator_dtor@@YAXPEAVBSTArrayHeapAllocator@@@Z":"0x141b11250",
 "?CallNativeFunction@ns_BSScript_NativeFunction5_StubHandler_CallStub_BSFixedString_float@@YA_NPEAXP6AX0I000MMM@Z00MMM0IPEAUPapyrusVariable@1@@Z":"0x141436ef0",

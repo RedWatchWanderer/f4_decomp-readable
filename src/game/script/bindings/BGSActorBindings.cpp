@@ -106,6 +106,7 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/NiTFlags_unsigned_int.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x141386200  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSActorBindings_lambda_3917b636_operator_call {
@@ -10146,35 +10147,7 @@ void* BSScript_ArrayWrapper_Actor_ctor_BGSActorBindings(void* apArg1)
 }   // namespace ns_BSScript_ArrayWrapper_Actor_ctor_BGSActorBindings
 
 // @f4 0x141395170  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BGSEquipSlot_ctor {
-struct ScriptEntry;
-struct ScriptStorage;
-
-uint32_t* BSTArrayBase_ctor(uint32_t* count);
-
-struct BSScrapArray_BGSEquipSlot_ptr
-{
-    struct Storage
-    {
-        ScriptStorage* pScrapHeap;
-        ScriptEntry* pBuffer;
-        uint32_t uiAllocSize;
-    } storage;
-
-    uint32_t count;
-
-    BSScrapArray_BGSEquipSlot_ptr* BSScrapArray_BGSEquipSlot_ctor();
-};
-
-BSScrapArray_BGSEquipSlot_ptr* BSScrapArray_BGSEquipSlot_ptr::BSScrapArray_BGSEquipSlot_ctor()
-{
-    storage.pScrapHeap = 0;
-    storage.pBuffer = 0;
-    storage.uiAllocSize = 0;
-    BSTArrayBase_ctor(&count);
-    return this;
-}
-}   // namespace ns_BSScrapArray_BGSEquipSlot_ctor
+template BSScrapArray<BGSEquipSlot const*>::BSScrapArray();
 
 // @f4 0x1413951a0  bscore/BSTArray.inl:43
 template BSTArray<BGSEquipSlot const*, BSScrapArrayAllocator>::BSTArray();
@@ -11280,28 +11253,7 @@ uint64_t GameScript_A0x930aebc0_SetSubGraphFloatVariableFunctor_ctor(uint64_t se
 }   // namespace ns_GameScript_A0x930aebc0_SetSubGraphFloatVariableFunctor_ctor
 
 // @f4 0x141399330
-namespace ns_BSScrapArray_BGSEquipSlot_dtor {
-struct BGSEquipSlot;  // BGSEquipSlot
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BGSEquipSlot*, BSScrapArrayAllocator>
-struct BGSEquipSlotPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BGSEquipSlot_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BGSEquipSlotPtrArrayScrap::BSScrapArray_BGSEquipSlot_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BGSEquipSlot_dtor
+template BSScrapArray<BGSEquipSlot const*>::~BSScrapArray();
 
 // @f4 0x141399360  bscore/BSTArray.inl:155
 template BSTArray<BGSEquipSlot const*, BSScrapArrayAllocator>::~BSTArray();

@@ -65,6 +65,7 @@
 #include "layout/BSTArray_unsigned_int.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1405edcf0  bscore/bstscrapset.h:48
 namespace ns_BSTScrapSet_TESQuest_ctor {
@@ -3698,22 +3699,7 @@ template unsigned int BSTArray<TESTopic*, BSTArrayHeapAllocator>::AddUninitializ
 template unsigned int BSTArray<TESCondition const*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1405f2030  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_TESFile_uint {
-struct BSTTupleTESFileUint;  // BSTTuple<TESFile*,uint>
-
-// BSTArray<BSTTuple<TESFile*,uint>, BSTArrayHeapAllocator>
-struct BSTTupleTESFileUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleTESFileUintArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<TESFile*,uint>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_TESFile_uint
+template unsigned int BSTArray<BSTTuple<TESFile*,unsigned int>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1405f2070  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BGSLocationReferenceIDArray {
@@ -4415,25 +4401,7 @@ template void BSTArray<TESTopic*, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<TESCondition const*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1405f2b20  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_TESFile_unsigned_int_BSTArrayHeapAllocator_Clear {
-struct BSTTupleTESFileUint;  // BSTTuple<TESFile*,uint>
-
-// BSTArray<BSTTuple<TESFile*,uint>, BSTArrayHeapAllocator>
-struct BSTTupleTESFileUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleTESFileUintArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_TESFile_unsigned_int_BSTArrayHeapAllocator_Clear
+template void BSTArray<BSTTuple<TESFile*,unsigned int>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1405f2b50  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_Clear {
@@ -5386,12 +5354,8 @@ template void BSTArray<TESTopic*, BSTArrayHeapAllocator>::DestructItems(unsigned
 template void BSTArray<TESCondition const*, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1405f3720  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_TESFile {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_TESFile()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_TESFile
+template void BSTArray<BSTTuple<TESFile*,unsigned int>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1405f3730  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BGSLocationReferenceIDArray_BSTArrayHeapAllocator_DestructItems {

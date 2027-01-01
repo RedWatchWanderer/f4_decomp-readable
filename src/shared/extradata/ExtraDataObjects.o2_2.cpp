@@ -99,6 +99,7 @@
 #include "layout/BSTSmartPointer_BSInputEnableLayer.h"
 #include "layout/BSTSmartPointer_SoundData.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1400b9d40  shared/extradata/ExtraDataObjects.cpp:2042
 namespace ns_ExtraLocationRefType_ctor {
@@ -14094,36 +14095,8 @@ template unsigned int BSTArray<bhkNPCollisionObject*, BSScrapArrayAllocator>::Ad
 template unsigned int BSTArray<IKeywordFormBase const*, BSScrapArrayAllocator>::Add(const IKeywordFormBase*&&);
 
 // @f4 0x1400d7ed0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_Add {
 // BSTTuple<BGSKeyword*,bool>
-struct BSTTuple_BGSKeyword_ptr_bool {
-    BSTTuple_BGSKeyword_ptr_bool(const BSTTuple_BGSKeyword_ptr_bool& other)
-    {
-        First = other.First;
-        Second = other.Second;
-    }
-
-    uint64_t First;
-    uint8_t Second;
-};
-
-// BSTArray<BSTTuple<BGSKeyword*,bool>, BSTArrayHeapAllocator>
-struct BSTTupleBGSKeywordBoolArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTuple_BGSKeyword_ptr_bool& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleBGSKeywordBoolArray::Add(const BSTTuple_BGSKeyword_ptr_bool& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_BGSKeyword_ptr_bool));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTuple_BGSKeyword_ptr_bool*>(data)[iindex]) BSTTuple_BGSKeyword_ptr_bool(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTTuple_BGSKeyword_bool_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTTuple<BGSKeyword const*,bool>, BSTArrayHeapAllocator>::Add(const BSTTuple<BGSKeyword const*,bool>&);
 
 // @f4 0x1400d7fe0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_BreakableFXManager_ActiveFX_BSTArrayHeapAllocator_Add {

@@ -32,6 +32,7 @@
 #include "types/ScrapHeap.h"
 #include "enums/OBJECT_TYPE.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x1402d62f0  shared/tesforms/gameplay/BGSMaterialSwap.cpp:25
 namespace ns_BGSMaterialSwap_ctor {
@@ -1424,30 +1425,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatte
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMaterialSwap_Entry_BSTScatterTableKernel
 
 // @f4 0x1402d7b60  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_char_ctor_BGSMaterialSwap {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_char_ptr {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_char_ptr* BSScrapArray_char_ctor_BGSMaterialSwap();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_char_ptr* BSScrapArray_char_ptr::BSScrapArray_char_ctor_BGSMaterialSwap()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_char_ctor_BGSMaterialSwap
+template BSScrapArray<char const*>::BSScrapArray();
 
 // @f4 0x1402d7b90  bscore/BSTArray.inl:43
 template BSTArray<char const*, BSScrapArrayAllocator>::BSTArray();
@@ -1541,27 +1519,7 @@ Entry* BGSMaterialSwap_Entry_ctor_2(Entry* apThis)
 }   // namespace ns_BGSMaterialSwap_Entry_ctor_2
 
 // @f4 0x1402d7e20
-namespace ns_BSScrapArray_char_dtor_BGSMaterialSwap {
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<char*, BSScrapArrayAllocator>
-struct CharPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_char_dtor_BGSMaterialSwap();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void CharPtrArrayScrap::BSScrapArray_char_dtor_BGSMaterialSwap()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_char_dtor_BGSMaterialSwap
+template BSScrapArray<char const*>::~BSScrapArray();
 
 // @f4 0x1402d7e50  bscore/BSTArray.inl:155
 template BSTArray<char const*, BSScrapArrayAllocator>::~BSTArray();

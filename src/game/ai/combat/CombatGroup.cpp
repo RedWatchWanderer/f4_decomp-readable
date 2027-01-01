@@ -94,6 +94,7 @@
 #include "layout/CombatTarget.h"
 #include "layout/NiPointer_CombatCluster.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x141023eb0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatGroup_lambda_3917b636_operator_call {
@@ -15418,26 +15419,7 @@ bool BSTObjectArena_Iterator::BSTObjectArena_Iterator_operator_ne_BSTTuple(const
 }   // namespace ns_BSTObjectArena_Iterator_operator_ne_BSTTuple
 
 // @f4 0x141039a40  bscore/BSTArray.inl:462
-namespace ns_BSTArray_operator_index_BGSWorldLocation {
-struct Item
-{
-    uint8_t unk00[0x20];
-};
-
-struct BSTArray_BSTTuple_float_BGSWorldLocation_BSScrapArrayAllocator
-{
-    Item* BSTArray_operator_index_BGSWorldLocation(uint32_t index) const;
-
-    uint8_t unk00[0x8];
-    Item* pBuffer; // 0x08
-};
-
-// The address of the item at the index.
-Item* BSTArray_BSTTuple_float_BGSWorldLocation_BSScrapArrayAllocator::BSTArray_operator_index_BGSWorldLocation(uint32_t aiIndex) const
-{
-    return &pBuffer[aiIndex];
-}
-}   // namespace ns_BSTArray_operator_index_BGSWorldLocation
+template BSTTuple<float,BGSWorldLocation>& BSTArray<BSTTuple<float,BGSWorldLocation>, BSScrapArrayAllocator>::operator[](unsigned int);
 
 // @f4 0x141039a50  bscore/BSTArray.inl:471
 namespace ns_BSTArray_BSTTuple_Actor_float_BSScrapArrayAllocator_operator_index {
@@ -16761,23 +16743,7 @@ uint32_t BSTArray_float_BSScrapArrayAllocator_AddN(ValueArray* self, const uint3
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_AddN
 
 // @f4 0x14103a7d0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_float_BGSWorldLocation {
-struct BSTTupleFloatBGSWorldLocation;  // BSTTuple<float,BGSWorldLocation>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<float,BGSWorldLocation>, BSScrapArrayAllocator>
-struct BSTTupleFloatBGSWorldLocationArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleFloatBGSWorldLocationArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(BSTTuple<float,BGSWorldLocation>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_float_BGSWorldLocation
+template unsigned int BSTArray<BSTTuple<float,BGSWorldLocation>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14103a810  bscore/BSTArray.inl:731
 namespace ns_BSTArray_ClusterMember_BSScrapArrayAllocator_AddUninitialized {
@@ -16939,30 +16905,7 @@ CursorPair CursorRange::BSTObjectArena_Begin_Actor() {
 }
 
 // @f4 0x14103ab40  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_float_BGSWorldLocation_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTTuple_float_BGSWorldLocation_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTTuple_float_BGSWorldLocation_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_float_BGSWorldLocation_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTTuple<float,BGSWorldLocation>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14103ab70  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ClusterMember_BSScrapArrayAllocator_Clear {

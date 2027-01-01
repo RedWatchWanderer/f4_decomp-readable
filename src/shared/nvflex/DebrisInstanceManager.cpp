@@ -39,6 +39,7 @@
 #include "NiObject.h"
 #include "enums/BSVisit.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x140263af0  shared/nvflex/DebrisInstanceManager.cpp:35
 namespace ns_NVFlex_DebrisInstanceManager_ctor {
@@ -1049,30 +1050,7 @@ uint32_t BSVisit_TraverseScenegraphNodes_lambda_1ae946bb(NiAVObject* ap3D, Visit
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_1ae946bb
 
 // @f4 0x1402649a0  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_NiPointer_BSGeometry_ctor {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_NiPointer_BSGeometry {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_NiPointer_BSGeometry* BSScrapArray_NiPointer_BSGeometry_ctor();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_NiPointer_BSGeometry* BSScrapArray_NiPointer_BSGeometry::BSScrapArray_NiPointer_BSGeometry_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_NiPointer_BSGeometry_ctor
+template BSScrapArray<NiPointer<BSGeometry> >::BSScrapArray();
 
 // @f4 0x1402649d0  bscore/BSTArray.inl:43
 template BSTArray<NiPointer<BSGeometry>, BSScrapArrayAllocator>::BSTArray();

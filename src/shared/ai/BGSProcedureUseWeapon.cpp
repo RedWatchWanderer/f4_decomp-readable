@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSProcedureUseWeapon in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSTArray.h"
@@ -75,6 +76,8 @@
 #include "layout/EquippedWeapon.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_EquippedItemData.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x14070ecc0  bsmain/BSModelDB.h:365
 uint64_t *BGSProcedureUseWeapon_lambda_3763db3e_ctor(uint64_t *destination, uint64_t first,
@@ -3306,23 +3309,7 @@ void* BGSProcedureUseWeaponExecState_scalar_deleting_dtor(BGSProcedureUseWeaponE
 }   // namespace ns_BGSProcedureUseWeaponExecState_scalar_deleting_dtor
 
 // @f4 0x140713a20  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSAttackData {
-struct BSTTupleNiPointerBGSAttackDataFloat;  // BSTTuple<NiPointer<BGSAttackData>,float>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>
-struct BSTTupleNiPointerBGSAttackDataFloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleNiPointerBGSAttackDataFloatArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<NiPointer<BGSAttackData>,float>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSAttackData
+template unsigned int BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140713a60  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BGSAttackData {
@@ -3382,31 +3369,7 @@ void BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_Destroy(void*, IProcedur
 #pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
 
 // @f4 0x140713ba0  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_BGSAttackData {
-extern "C" long _InterlockedDecrement(long volatile* value);
-
-
-
-template <class First, class Second> struct BSTTuple {
-    First first;
-    Second second;
-};
-
-template <class T, class Allocator> class BSTArray;
-template <> class BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>
-    : public BSScrapArrayAllocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
-
-// src: PC_PDB_2019 0x140713ba0
-void BSTArray<BSTTuple<NiPointer<BGSAttackData>, float>, BSScrapArrayAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
-{
-    typedef BSTTuple<NiPointer<BGSAttackData>, float> Item;
-    Item* item = static_cast<Item*>(data) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i)
-        item[i].~Item();
-}
-}   // namespace ns_BSTArray_DestructItems_BGSAttackData
+template void BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140713bf0  game/ai/AIProcess.h:1386
 namespace ns_AIProcess_GetEquippedWeapon {
@@ -3564,41 +3527,10 @@ unsigned char BGSProcedureTyped_GetParamRequired_kProcedureUseWeaponParamTypes(v
 }
 
 // @f4 0x140713d00  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BGSAttackData {
-// BSTArray_InitialReserve_BGSAttackData: passes a count to the BSTArrayBase operation BSTArrayBase_InitialReserve for an array of 16-byte items, with a functor
-// that lets it grow or free the array's BSScrapArrayAllocator block.
-// src: reasoned (the shape of a BSTArray member; BSTArrayBase and BSTArrayAllocatorFunctor from the shared header)
-
-uint32_t BSTArrayBase_InitialReserve(BSTArrayBase* a_base, BSTArrayBase::IAllocatorFunctor& a_allocator, uint32_t a_count, uint32_t a_itemSize);
-
-struct Array {
-    void BSTArray_InitialReserve_BGSAttackData(uint32_t a_count);
-
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;  // 18
-};
-
-void Array::BSTArray_InitialReserve_BGSAttackData(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
-}   // namespace ns_BSTArray_InitialReserve_BGSAttackData
+template bool BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140713d40  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_BGSAttackData {
-struct Array
-{
-	BSTArrayHeapAllocator kAlloc;
-	BSTArrayBase kBase;
-};
-
-void BSTArray_MoveItems_NiPointer(char* apThis, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-	Array* pArray = reinterpret_cast<Array*>(apThis + 8);
-	pArray->kBase.MoveItems(pArray->kAlloc.data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
-}
-}   // namespace ns_BSTArray_MoveItems_BGSAttackData
+template void BSTArray<BSTTuple<NiPointer<BGSAttackData>,float>, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140713d70  shared/ai/BGSProcedure.h:342
 namespace ns_BGSProcedureTyped_QExpectedParamName_kProcedureUseWeaponParamTypes {

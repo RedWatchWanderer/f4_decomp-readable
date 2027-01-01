@@ -1,4 +1,7 @@
 // Functions of bsshader/BSMTAManager in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -861,70 +864,41 @@ uint32_t Find_BSMTAManager_CalculateBoneMatricesTask_BSTArray(BSTArray_BSMTAMana
 
 // @f4 0x142861500  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_CalculateBoneMatricesTask {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor_CalculateBoneMatricesTask: construct the array allocator and base, then return it.
-void* BSTArray_ctor_CalculateBoneMatricesTask(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+struct CalculateBoneMatricesTask {
+    uint64_t f[1];   // size 0x8
+};
 }   // namespace ns_BSTArray_ctor_CalculateBoneMatricesTask
+template BSTArray<ns_BSTArray_ctor_CalculateBoneMatricesTask::CalculateBoneMatricesTask, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x142861520  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_RegisterBatchRendererPassTask {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor_RegisterBatchRendererPassTask: construct the array allocator and base, then return it.
-void* BSTArray_ctor_RegisterBatchRendererPassTask(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+struct RegisterBatchRendererPassTask {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_BSTArray_ctor_RegisterBatchRendererPassTask
+template BSTArray<ns_BSTArray_ctor_RegisterBatchRendererPassTask::RegisterBatchRendererPassTask, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x142861540  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_RegisterGeometryGroupPassTask {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_ctor_RegisterGeometryGroupPassTask: construct the array allocator and base, then return it.
-void* BSTArray_ctor_RegisterGeometryGroupPassTask(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+struct RegisterGeometryGroupPassTask {
+    uint64_t f[4];   // size 0x20
+};
 }   // namespace ns_BSTArray_ctor_RegisterGeometryGroupPassTask
+template BSTArray<ns_BSTArray_ctor_RegisterGeometryGroupPassTask::RegisterGeometryGroupPassTask, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x142861560  bscore/BSTArray.inl:43
 namespace ns_BSTArray_BSMTAManager_RegisterObjectTask_BSTArrayHeapAllocator_ctor {
-extern "C" {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-}
-
-// BSTArray_BSMTAManager_RegisterObjectTask_BSTArrayHeapAllocator_ctor: construct the array allocator and base, then return it.
-void* BSTArray_BSMTAManager_RegisterObjectTask_BSTArrayHeapAllocator_ctor(void* array)
-{
-    BSTArrayHeapAllocator_ctor(array);
-    BSTArrayBase_ctor((char*)array + 0x10);
-    return array;
-}
+struct RegisterObjectTask {
+    uint64_t f[7];   // size 0x38
+};
 }   // namespace ns_BSTArray_BSMTAManager_RegisterObjectTask_BSTArrayHeapAllocator_ctor
+template BSTArray<ns_BSTArray_BSMTAManager_RegisterObjectTask_BSTArrayHeapAllocator_ctor::RegisterObjectTask, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x142861590  bsshader/BSMTAManager.cpp:242
 namespace ns_BSMTAManager_JobData_ctor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -960,103 +934,35 @@ JobData::JobData() : FinishedEvent(CreateEventA(0, 0, 0, 0))
 
 // @f4 0x142861640  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_CalculateBoneMatricesTask {
-struct BSMTAManager_CalculateBoneMatricesTask;  // BSMTAManager::CalculateBoneMatricesTask
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSMTAManager::CalculateBoneMatricesTask, BSTArrayHeapAllocator>
-struct BSMTAManager_CalculateBoneMatricesTaskArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_CalculateBoneMatricesTask();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct CalculateBoneMatricesTask {
+    uint64_t f[1];   // size 0x8
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSMTAManager_CalculateBoneMatricesTaskArray::BSTArray_dtor_CalculateBoneMatricesTask()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_dtor_CalculateBoneMatricesTask
+template BSTArray<ns_BSTArray_dtor_CalculateBoneMatricesTask::CalculateBoneMatricesTask, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x142861680  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_RegisterBatchRendererPassTask {
-struct BSMTAManager_RegisterBatchRendererPassTask;  // BSMTAManager::RegisterBatchRendererPassTask
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSMTAManager::RegisterBatchRendererPassTask, BSTArrayHeapAllocator>
-struct BSMTAManager_RegisterBatchRendererPassTaskArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_RegisterBatchRendererPassTask();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct RegisterBatchRendererPassTask {
+    uint64_t f[2];   // size 0x10
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSMTAManager_RegisterBatchRendererPassTaskArray::BSTArray_dtor_RegisterBatchRendererPassTask()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_dtor_RegisterBatchRendererPassTask
+template BSTArray<ns_BSTArray_dtor_RegisterBatchRendererPassTask::RegisterBatchRendererPassTask, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1428616c0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_RegisterGeometryGroupPassTask {
-struct BSMTAManager_RegisterGeometryGroupPassTask;  // BSMTAManager::RegisterGeometryGroupPassTask
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSMTAManager::RegisterGeometryGroupPassTask, BSTArrayHeapAllocator>
-struct BSMTAManager_RegisterGeometryGroupPassTaskArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_RegisterGeometryGroupPassTask();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct RegisterGeometryGroupPassTask {
+    uint64_t f[4];   // size 0x20
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSMTAManager_RegisterGeometryGroupPassTaskArray::BSTArray_dtor_RegisterGeometryGroupPassTask()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_dtor_RegisterGeometryGroupPassTask
+template BSTArray<ns_BSTArray_dtor_RegisterGeometryGroupPassTask::RegisterGeometryGroupPassTask, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x142861700  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSMTAManager_RegisterObjectTask_BSTArrayHeapAllocator_dtor {
-struct BSMTAManager_RegisterObjectTask;  // BSMTAManager::RegisterObjectTask
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSMTAManager::RegisterObjectTask, BSTArrayHeapAllocator>
-struct BSMTAManager_RegisterObjectTaskArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSMTAManager_RegisterObjectTask_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct RegisterObjectTask {
+    uint64_t f[7];   // size 0x38
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSMTAManager_RegisterObjectTaskArray::BSTArray_BSMTAManager_RegisterObjectTask_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_BSMTAManager_RegisterObjectTask_BSTArrayHeapAllocator_dtor
+template BSTArray<ns_BSTArray_BSMTAManager_RegisterObjectTask_BSTArrayHeapAllocator_dtor::RegisterObjectTask, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x142861740
 namespace ns_BSMTAManager_JobData_dtor {

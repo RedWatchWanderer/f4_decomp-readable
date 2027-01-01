@@ -66,6 +66,7 @@
 #include "layout/Template_Item.h"
 #include "layout/WorkbenchMenuBase_ModChoiceData.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -4725,30 +4726,8 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_uint_Pow
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESBoundObject_uint_PowerArmorModMenu
 
 // @f4 0x140ba77e0  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BGSMod_Attachment_Mod_ctor_PowerArmorModMenu {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_BGSMod_Attachment_Mod_ptr {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_BGSMod_Attachment_Mod_ptr* BSScrapArray_BGSMod_Attachment_Mod_ctor_PowerArmorModMenu();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_BGSMod_Attachment_Mod_ptr* BSScrapArray_BGSMod_Attachment_Mod_ptr::BSScrapArray_BGSMod_Attachment_Mod_ctor_PowerArmorModMenu()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_BGSMod_Attachment_Mod_ctor_PowerArmorModMenu
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BSScrapArray<BGSMod::Attachment::Mod*>::BSScrapArray();
 
 // @f4 0x140ba7810  bscore/BSTArray.inl:43
 namespace BGSMod { namespace Attachment { class Mod; } }
@@ -4916,28 +4895,8 @@ Registration* TMenuFactory_PowerArmorModMenu_g_pPowerArmorModMenuNameA_ctor(Regi
 }
 
 // @f4 0x140ba7b00
-namespace ns_BSScrapArray_BGSMod_Attachment_Mod_dtor_PowerArmorModMenu {
-struct BGSMod_Attachment_Mod;  // BGSMod::Attachment::Mod
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BGSMod::Attachment::Mod*, BSScrapArrayAllocator>
-struct BGSMod_Attachment_ModPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BGSMod_Attachment_Mod_dtor_PowerArmorModMenu();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BGSMod_Attachment_ModPtrArrayScrap::BSScrapArray_BGSMod_Attachment_Mod_dtor_PowerArmorModMenu()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BGSMod_Attachment_Mod_dtor_PowerArmorModMenu
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BSScrapArray<BGSMod::Attachment::Mod*>::~BSScrapArray();
 
 // @f4 0x140ba7b30  bscore/BSTArray.inl:155
 namespace BGSMod { namespace Attachment { class Mod; } }

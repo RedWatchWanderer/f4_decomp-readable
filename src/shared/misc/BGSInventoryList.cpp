@@ -58,6 +58,7 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "BSTEventSource.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x1401aafd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -4461,30 +4462,8 @@ bool IsInArray_BSTEventSink_BGSInventoryListEvent_Event(BSTEventSinkBGSInventory
 }   // namespace ns_IsInArray_BSTEventSink_BGSInventoryListEvent_Event
 
 // @f4 0x1401b0080  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_BGSInventoryItem_Stack_ctor {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_BGSInventoryItem_Stack_ptr {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_BGSInventoryItem_Stack_ptr* BSScrapArray_BGSInventoryItem_Stack_ctor();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_BGSInventoryItem_Stack_ptr* BSScrapArray_BGSInventoryItem_Stack_ptr::BSScrapArray_BGSInventoryItem_Stack_ctor()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_BGSInventoryItem_Stack_ctor
+namespace ns_BSScrapArray_BGSInventoryItem_Stack_ctor { class Stack; }   // BGSInventoryItem::Stack
+template BSScrapArray<ns_BSScrapArray_BGSInventoryItem_Stack_ctor::Stack*>::BSScrapArray();
 
 // @f4 0x1401b00b0  bscore/BSTArray.inl:43
 namespace BGSInventoryListEvent { struct Event; }
@@ -4558,28 +4537,8 @@ BSTEventSource_BGSInventoryListEvent_Event* BSTEventSource_BGSInventoryListEvent
 #pragma pop_macro("F4_EVENT_SOURCE_STATE_DECLARED")
 
 // @f4 0x1401b0320
-namespace ns_BSScrapArray_BGSInventoryItem_Stack_dtor {
-struct BGSInventoryItem_Stack;  // BGSInventoryItem::Stack
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BGSInventoryItem::Stack*, BSScrapArrayAllocator>
-struct BGSInventoryItem_StackPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BGSInventoryItem_Stack_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BGSInventoryItem_StackPtrArrayScrap::BSScrapArray_BGSInventoryItem_Stack_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BGSInventoryItem_Stack_dtor
+namespace ns_BSScrapArray_BGSInventoryItem_Stack_dtor { class Stack; }   // BGSInventoryItem::Stack
+template BSScrapArray<ns_BSScrapArray_BGSInventoryItem_Stack_dtor::Stack*>::~BSScrapArray();
 
 // @f4 0x1401b0350  bscore/BSTArray.inl:155
 namespace BGSInventoryListEvent { struct Event; }

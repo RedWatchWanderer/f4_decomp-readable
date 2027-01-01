@@ -33,6 +33,7 @@
 #include "TESForm.h"
 #include "layout/BSTSmartPointer_IVirtualMachine.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -5306,56 +5307,10 @@ WaitForResourceRecalcFunctor::WaitForResourceRecalcFunctor(void* arRef, BSScript
 }   // namespace ns_GameScript_WaitForResourceRecalcFunctor_ctor
 
 // @f4 0x14142b5f0
-namespace ns_BSScrapArray_BGSLocationRefType_dtor {
-struct BSScrapArray_BGSLocationRefType_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BGSLocationRefType_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BGSLocationRefType_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BGSLocationRefType_ptr::BSScrapArray_BGSLocationRefType_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BGSLocationRefType_dtor
+template BSScrapArray<BGSLocationRefType*>::~BSScrapArray();
 
 // @f4 0x14142b620
-namespace ns_BSScrapArray_BGSComponent_dtor {
-struct BSScrapArray_BGSComponent_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BGSComponent_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BGSComponent_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BGSComponent_ptr::BSScrapArray_BGSComponent_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BGSComponent_dtor
+template BSScrapArray<BGSComponent const*>::~BSScrapArray();
 
 // @f4 0x14142b650  bscore/BSTArray.inl:155
 template BSTArray<BGSLocationRefType*, BSScrapArrayAllocator>::~BSTArray();

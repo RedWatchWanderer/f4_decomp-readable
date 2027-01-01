@@ -98,6 +98,7 @@
 #include "layout/hknpBSWorld.h"
 #include "layout/hknpBodyManager.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -10308,37 +10309,8 @@ uint32_t SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_64_Add(const uint
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_64_Add
 
 // @f4 0x140be5840  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator_Add {
 // BSTTuple<TESObjectREFR*,BGSBodyPart*>
-struct BSTTupleTESObjectREFRBGSBodyPart {
-    BSTTupleTESObjectREFRBGSBodyPart(const BSTTupleTESObjectREFRBGSBodyPart& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-    }
-
-    uint64_t value0;
-    uint64_t value1;
-};
-class ScrapHeap;
-
-// BSTArray<BSTTuple<TESObjectREFR*,BGSBodyPart*>, BSScrapArrayAllocator>
-struct BSTTupleTESObjectREFRBGSBodyPartArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTupleTESObjectREFRBGSBodyPart& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleTESObjectREFRBGSBodyPartArrayScrap::Add(const BSTTupleTESObjectREFRBGSBodyPart& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleTESObjectREFRBGSBodyPart));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTupleTESObjectREFRBGSBodyPart*>(data)[iindex]) BSTTupleTESObjectREFRBGSBodyPart(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator_Add
+template unsigned int BSTArray<BSTTuple<TESObjectREFR*,BGSBodyPart const*>, BSScrapArrayAllocator>::Add(const BSTTuple<TESObjectREFR*,BGSBodyPart const*>&);
 
 // @f4 0x140be58b0  bscore/BSTArray.inl:602
 namespace ns_BSTArray_VATSMenuPrivate_ActionInfo_BSTSmallArrayHeapAllocator_168_Add {
@@ -10561,23 +10533,7 @@ uint32_t SmallUIntArray::BSTArray_float_BSTSmallArrayHeapAllocator_64_AddUniniti
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_64_AddUninitialized
 
 // @f4 0x140be5b20  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BGSBodyPart {
-struct BSTTupleTESObjectREFRBGSBodyPart;  // BSTTuple<TESObjectREFR*,BGSBodyPart*>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<TESObjectREFR*,BGSBodyPart*>, BSScrapArrayAllocator>
-struct BSTTupleTESObjectREFRBGSBodyPartArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleTESObjectREFRBGSBodyPartArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<TESObjectREFR*,BGSBodyPart*>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BGSBodyPart
+template unsigned int BSTArray<BSTTuple<TESObjectREFR*,BGSBodyPart const*>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140be5b60  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_ActionInfo_168 {
@@ -10939,56 +10895,10 @@ void BSTArray_float_BSTSmallArrayHeapAllocator_64::BSTArray_float_BSTSmallArrayH
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_64_Clear
 
 // @f4 0x140be5ec0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTTuple<float,bool>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140be5ef0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_TESObjectREFR_BGSBodyPart_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTTuple<TESObjectREFR*,BGSBodyPart const*>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140be5fe0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_VATSMenuPrivate_PotentialVATSTarget_BSTArrayHeapAllocator_Clear {
@@ -11434,18 +11344,12 @@ void BSTArray_float_BSTSmallArrayHeapAllocator_64_DestructItems()
 }
 
 // @f4 0x140be6440  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_DestructItems {
 // Does nothing (an empty override or callback).
-void BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_DestructItems()
-{
-}
-}   // namespace ns_BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_DestructItems
+template void BSTArray<BSTTuple<float,bool>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140be6450  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BGSBodyPart()
-{
-}
+template void BSTArray<BSTTuple<TESObjectREFR*,BGSBodyPart const*>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140be6460  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_ActionInfo_168 {
@@ -11677,46 +11581,10 @@ void BSTArray<VATSMenuPrivate::PartInfo, BSTSmallArrayHeapAllocator<896>>::Destr
 }   // namespace ns_BSTArray_DestructItems_PartInfo
 
 // @f4 0x140be6890  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_InitialReserve {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_InitialReserve(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_InitialReserve(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_InitialReserve
+template bool BSTArray<BSTTuple<float,bool>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140be68d0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BGSBodyPart {
-class ScrapArray : public BSScrapArrayAllocator
-{
-public:
-    void BSTArray_InitialReserve_BGSBodyPart(uint32_t count);
-
-    BSTArrayBase base;      // 0x18
-};
-
-// BSTArrayBase member (not declared in BSTArray.h yet): sizes the block for count items.
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// Reserves room for count 16-byte items.
-void ScrapArray::BSTArray_InitialReserve_BGSBodyPart(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 0x10);
-}
-}   // namespace ns_BSTArray_InitialReserve_BGSBodyPart
+template bool BSTArray<BSTTuple<TESObjectREFR*,BGSBodyPart const*>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140be6910  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_ActionInfo_168 {
@@ -11834,34 +11702,7 @@ void BSTSmallByteArray_Reserve(BSTSmallByteArray* array, uint32_t aiReserveSize)
 }   // namespace ns_BSTArray_bool_BSTSmallArrayHeapAllocator_26_InitialReserve
 
 // @f4 0x140be6a50  bscore/BSTArray.inl:1495
-namespace ns_BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_InitialSetup {
-struct BSTArray { char pad00[0x18]; unsigned int iSize; };   // the members used here
-
-uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
-
-extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-void BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_InitialSetup(BSTArray* self, uint32_t aiReserveSize, uint32_t aiInitialSize)
-{
-    struct LocalHelperState1 {
-        uint64_t value1;
-        uint64_t value2;
-    };
-    LocalHelperState1 localState1;
-    localState1.value2 = reinterpret_cast<uint64_t>(self);
-    self->iSize = 0;
-    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InitialReserve(reinterpret_cast<uint64_t>(self) + 0x18, reinterpret_cast<uintptr_t>(&localState1), (aiReserveSize > aiInitialSize) ? aiReserveSize : aiInitialSize, 8);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        if (!(aiInitialSize == 0)) {
-            self->iSize = aiInitialSize;
-            return;
-        }
-        return;
-    }
-    return;
-}
-}   // namespace ns_BSTArray_BSTTuple_float_bool_BSScrapArrayAllocator_InitialSetup
+template bool BSTArray<BSTTuple<float,bool>, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 
 // @f4 0x140be6ab0  game/interface/menus/VATSMenu.cpp:748
 namespace ns_VATSMenuPrivate_PartInfo_IssueOcclusionQueries {

@@ -103,6 +103,7 @@
 #include "layout/BuildABot_ModTreeNode.h"
 #include "layout/EquippedItem.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 namespace BSConnectPoint { class ChildOrigin; }
 
@@ -11296,101 +11297,17 @@ template unsigned int BSTArray<BuildABot::ModTreeNode*, BSTArrayHeapAllocator>::
 template unsigned int BSTArray<TESBoundObject*, BSScrapArrayAllocator>::Add(TESBoundObject* const&);
 
 // @f4 0x1409f3b50  bscore/BSTArray.inl:602
-namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSTArrayHeapAllocator_Add_BuildABot {
-// The same machine code as BSTArray<BSTTuple<hknpBodyId,hknpBodyId>,BSTArrayHeapAllocator>::Add(BSTTuple<hknpBodyId,hknpBodyId>&&) (0x14063a330); the declarations below are named after that copy's types.
-
-// BSTTuple<hknpBodyId,hknpBodyId>
-struct BSTTupleHknpBodyIdHknpBodyId {
-    BSTTupleHknpBodyIdHknpBodyId(const BSTTupleHknpBodyIdHknpBodyId& other)
-    {
-        value0 = other.value0;
-        value1 = other.value1;
-    }
-
-    uint32_t value0;
-    uint32_t value1;
-};
-
-// BSTArray<BSTTuple<hknpBodyId,hknpBodyId>, BSTArrayHeapAllocator>
-struct BSTTupleHknpBodyIdHknpBodyIdArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t BSTArray_BSTTuple_unsigned_int_unsigned_int_BSTArrayHeapAllocator_Add(BSTTupleHknpBodyIdHknpBodyId&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves item to the end of the array (growing the block when needed); returns its index.
-uint32_t BSTTupleHknpBodyIdHknpBodyIdArray::BSTArray_BSTTuple_unsigned_int_unsigned_int_BSTArrayHeapAllocator_Add(BSTTupleHknpBodyIdHknpBodyId&& amValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTupleHknpBodyIdHknpBodyId));
-    new (&static_cast<BSTTupleHknpBodyIdHknpBodyId*>(data)[iindex]) BSTTupleHknpBodyIdHknpBodyId(amValue);
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTTuple_unsigned_int_unsigned_int_BSTArrayHeapAllocator_Add_BuildABot
+template unsigned int BSTArray<BSTTuple<unsigned int,unsigned int>, BSTArrayHeapAllocator>::Add(BSTTuple<unsigned int,unsigned int>&&);
 
 // @f4 0x1409f3bb0  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BSTTuple_BGSMod_Attachment_Mod_uchar_BSScrapArrayAllocator {
 // BSTTuple<BGSMod::Attachment::Mod*,uchar>
-struct BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char {
-    BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char(const BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char& other)
-    {
-        First = other.First;
-        Second = other.Second;
-    }
-
-    uint64_t First;
-    uint8_t Second;
-};
-class ScrapHeap;
-
-// BSTArray<BSTTuple<BGSMod::Attachment::Mod*,uchar>, BSScrapArrayAllocator>
-struct BSTTupleBGSMod_Attachment_ModUcharArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleBGSMod_Attachment_ModUcharArrayScrap::Add(const BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char*>(data)[iindex]) BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BSTTuple_BGSMod_Attachment_Mod_uchar_BSScrapArrayAllocator
+namespace BGSMod { namespace Attachment { class Mod; } }
+template unsigned int BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSScrapArrayAllocator>::Add(const BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>&);
 
 // @f4 0x1409f3c20  bscore/BSTArray.inl:584
-namespace ns_BSTArray_Add_BuildABot {
 // BSTTuple<BGSMod::Attachment::Mod*,uchar>
-struct BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char {
-    BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char(const BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char& other)
-    {
-        First = other.First;
-        Second = other.Second;
-    }
-
-    uint64_t First;
-    uint8_t Second;
-};
-
-// BSTArray<BSTTuple<BGSMod::Attachment::Mod*,uchar>, BSTArrayHeapAllocator>
-struct BSTTupleBGSMod_Attachment_ModUcharArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleBGSMod_Attachment_ModUcharArray::Add(const BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char*>(data)[iindex]) BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_Add_BuildABot
+namespace BGSMod { namespace Attachment { class Mod; } }
+template unsigned int BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSTArrayHeapAllocator>::Add(const BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>&);
 
 // @f4 0x1409f3c90  bscore/BSTObjectArena.h:176
 namespace ns_BSTObjectArena_Add_BSConnectPoint {
@@ -11447,36 +11364,12 @@ namespace BGSMod { namespace Attachment { class Mod; } }
 template unsigned int BSTArray<BGSMod::Attachment::Mod const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1409f3df0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTTuple_BGSMod_Attachment_Mod_uchar_BSScrapArrayAllocator {
-// A BSTArray of 0x10-byte items on a scrap heap (allocator at +0, count at +0x18).
-struct ScrapArray10 : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSScrapArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x10-byte item through the scrap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BSTTuple_BGSMod_Attachment_Mod_uchar_BSScrapArrayAllocator(ScrapArray10* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x10);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTTuple_BGSMod_Attachment_Mod_uchar_BSScrapArrayAllocator
+namespace BGSMod { namespace Attachment { class Mod; } }
+template unsigned int BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x1409f3e30  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BuildABot {
-// A BSTArray of 0x10-byte items on the engine heap (allocator at +0, count at +0x10).
-struct HeapArray10 : public BSTArrayHeapAllocator, public BSTArrayBase {
-};
-
-// src: reasoned name (BSTArray<T>::AddUninitialized, one instance of the template). Makes room for one more
-// 0x10-byte item through the heap allocator's functor and returns its index, or -1.
-uint32_t BSTArray_AddUninitialized_BuildABot(HeapArray10* array)
-{
-    uint32_t capacity = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
-    return array->AddUninitialized(functor, capacity, 0x10);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BuildABot
+namespace BGSMod { namespace Attachment { class Mod; } }
+template unsigned int BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1409f3e70  bscore/BSTScatterTable.h:1665
 class MemoryManager;
@@ -11793,51 +11686,12 @@ namespace BGSMod { namespace Attachment { class Mod; } }
 template void BSTArray<BGSMod::Attachment::Mod const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1409f4290  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTTuple_BGSMod_Attachment_Mod_uchar_BSScrapArrayAllocator {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_BGSMod(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_BGSMod(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTTuple_BGSMod_Attachment_Mod_uchar_BSScrapArrayAllocator
+namespace BGSMod { namespace Attachment { class Mod; } }
+template void BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1409f42c0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BuildABot {
-struct BSTTupleBGSMod_Attachment_ModUchar;  // BSTTuple<BGSMod::Attachment::Mod*,uchar>
-
-// BSTArray<BSTTuple<BGSMod::Attachment::Mod*,uchar>, BSTArrayHeapAllocator>
-struct BSTTupleBGSMod_Attachment_ModUcharArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleBGSMod_Attachment_ModUcharArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BuildABot
+namespace BGSMod { namespace Attachment { class Mod; } }
+template void BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1409f42f0  bscore/BSTObjectArena.h:367
 namespace ns_BSTObjectArena_Clear_BSConnectPoint {
@@ -12452,9 +12306,8 @@ void BSTScatterTableHeapAllocator_Deallocate_NiPointer_BSGeometry(void*, void* a
 
 // @f4 0x1409f4ca0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BGSMod()
-{
-}
+namespace BGSMod { namespace Attachment { class Mod; } }
+template void BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1409f4cb0  bscore/BSTObjectArena.h:535
 namespace ns_BSTObjectArena_End_BSConnectPoint {
@@ -13211,164 +13064,34 @@ uint32_t BSTScatterTableDefaultHashPolicy_NiPointer_BSGeometry_Hash(Context* con
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_NiPointer_BSGeometry_Hash
 
 // @f4 0x1409f54c0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BSTTuple_BGSMod_Attachment_Mod_uchar_BSScrapArrayAllocator {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_BSTTuple_BGSMod_Attachment_Mod_uchar_BSScrapArrayAllocator(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_BSTTuple_BGSMod_Attachment_Mod_uchar_BSScrapArrayAllocator(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
-}   // namespace ns_BSTArray_InitialReserve_BSTTuple_BGSMod_Attachment_Mod_uchar_BSScrapArrayAllocator
+namespace BGSMod { namespace Attachment { class Mod; } }
+template bool BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1409f5500  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BuildABot {
-// A BSTArray on the engine heap, seen as its allocator and base parts.
-struct HeapArrayParts {
-    BSTArrayHeapAllocator allocator;  // 00
-    BSTArrayBase base;                // 10
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
-                   uint32_t itemSize);  // reserves room for count items
-
-// src: reasoned name (BSTArray<T>::reserve, one instance of the template). Makes room for count items of 0x10 bytes
-// through a temporary heap-allocator functor.
-void BSTArray_InitialReserve_BuildABot(HeapArrayParts* array, uint32_t aiReserveSize)
-{
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&array->allocator), aiReserveSize, 0x10);
-}
-}   // namespace ns_BSTArray_InitialReserve_BuildABot
+namespace BGSMod { namespace Attachment { class Mod; } }
+template bool BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1409f55c0  bscore/BSTArray.inl:745
 template bool BSTArray<TESBoundObject*, BSScrapArrayAllocator>::Insert(unsigned int, TESBoundObject* const&);
 
 // @f4 0x1409f56a0  bscore/BSTArray.inl:745
-namespace ns_BSTArray_Insert_BSTTuple_BGSMod_Attachment_Mod_uchar_BSScrapArrayAllocator_uint {
-namespace BGSMod
-{
-namespace Attachment
-{
-struct Mod; // src: PDB 1.10.155
-}
-}
-
-class ScrapHeap; // src: PDB 1.10.155
-
-// BSTTuple<BGSMod::Attachment::Mod const *,unsigned char>  // src: PDB 1.10.155
-struct BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char
-{
-    const BGSMod::Attachment::Mod* First;
-    unsigned char Second;
-};
-
-// BSTArray<BSTTuple<BGSMod::Attachment::Mod const *,unsigned char>,BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct ModAttachmentTupleArray
-{
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct ScrapArrayAllocatorFunctor
-{
-    const void* __vftable;
-    BSScrapArrayAllocator* pAllocator;
-};
-
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::`vftable`  // src: PDB 1.10.155
-extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-// BSTArrayBase::InsertUninitialized  // src: PDB 1.10.155
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* pBase, ScrapArrayAllocatorFunctor* pFunctor, void* pBuffer, uint32_t uiAllocSize, uint32_t uiIndex, uint32_t uiItemSize);
-
-// BSTArray<BSTTuple<BGSMod::Attachment::Mod const *,unsigned char>,BSScrapArrayAllocator>::Insert  // src: PDB 1.10.155
-bool BSTArray_Insert_BGSMod(ModAttachmentTupleArray* pArray, uint32_t aiIndex, const BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char* aValue)
-{
-    uint32_t uiAllocSize = pArray->allocator.capacity;
-    void* pBuffer = pArray->allocator.data;
-    ScrapArrayAllocatorFunctor functor;
-    functor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    functor.pAllocator = &pArray->allocator;
-    bool bres = BSTArrayBase_InsertUninitialized(&pArray->base, &functor, pBuffer, uiAllocSize, aiIndex, 0x10u);
-    if (bres)
-    {
-        BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char* pDest = &((BSTTuple_BGSMod_Attachment_Mod_ptr_unsigned_char*)pArray->allocator.data)[aiIndex];
-        if (pDest != nullptr)
-        {
-            pDest->First = aValue->First;
-            pDest->Second = aValue->Second;
-        }
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_Insert_BSTTuple_BGSMod_Attachment_Mod_uchar_BSScrapArrayAllocator_uint
+namespace BGSMod { namespace Attachment { class Mod; } }
+template bool BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSScrapArrayAllocator>::Insert(unsigned int, const BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>&);
 
 // @f4 0x1409f5720  bscore/BSTArray.inl:1024
 template bool BSTArray<TESBoundObject*, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1409f5760  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_InsertUninitialized_BGSMod {
-// A BSTArray on the scrap heap (allocator first, then the count).
-struct ScrapArrayForResize : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, void* data,
-                   uint32_t capacity, uint32_t count, uint32_t itemSize);  // sets the item count, growing the block
-
-// src: reasoned name (BSScrapArray<T>::resize, one instance of the template). Sets the count to the given number of
-// 0x10-byte items, passing the current block and capacity with a scrap-allocator functor.
-void BSTArray_InsertUninitialized_BGSMod(ScrapArrayForResize* array, uint32_t aiIndex)
-{
-    uint32_t capacity = array->capacity;
-    void* data = array->data;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InsertUninitialized(&(*array), allocator, data, capacity, aiIndex, 0x10);
-}
-}   // namespace ns_BSTArray_InsertUninitialized_BGSMod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template bool BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1409f57a0  bscore/BSTArray.inl:1478
 namespace BGSMod { namespace Attachment { class Mod; } }
 template void BSTArray<BGSMod::Attachment::Mod const*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1409f57d0  bscore/BSTArray.inl:1478
-struct ScratchHeap;
-struct RecordBuffer;
-
-struct ArrayState
-{
-    uint32_t iSize;
-};
-
-struct ScratchArrayStorage
-{
-    ScratchHeap* heap;
-    RecordBuffer* buffer;
-    uint32_t capacity;
-};
-
-struct RecordArray : ScratchArrayStorage
-{
-    ArrayState state;
-};
-
-int BSTArrayBase_MoveItems(ArrayState* state, RecordBuffer* buffer, uint32_t destinationIndex,
-                    uint32_t sourceIndex, uint32_t count, uint32_t elementSize);
-
-int BSTArray_MoveItems_BGSMod(RecordArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    return BSTArrayBase_MoveItems(&array->state, array->buffer, aiDestIndex, aiSrcIndex, aiCount, 16);
-}
+namespace BGSMod { namespace Attachment { class Mod; } }
+template void BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1409f5800  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_uchar {
@@ -14098,19 +13821,8 @@ namespace BGSMod { namespace Attachment { class Mod; } }
 template void BSTArray<BGSMod::Attachment::Mod const*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1409f64a0  bscore/BSTArray.inl:1040
-void BSTArray_Remove_BGSMod(void* self, uint32_t index, uint32_t count)
-{
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
-    if (count == base->size) {
-        if (*reinterpret_cast<void**>(raw + 0x8) != nullptr) {
-            base->size = 0;
-        }
-    } else {
-        base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, index + count, base->size - index - count, 0x10);
-        base->size -= count;
-    }
-}
+namespace BGSMod { namespace Attachment { class Mod; } }
+template void BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x1409f6510  bscore/BSTObjectArena.h:105
 namespace ns_BSTObjectArena_RemoveHeadPage_BSConnectPoint {
@@ -14489,24 +14201,8 @@ void* BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_Reserve(BS
 }   // namespace ns_BSTObjectArena_NiPointer_BSGeometry_BSTObjectArenaScrapAlloc_32_Reserve
 
 // @f4 0x1409f6970  bscore/BSTArray.inl:451
-namespace ns_BSTArray_SetAllocSize_BGSMod {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    void BSTArray_SetAllocSize_BGSMod(uint32_t count);
-};
-
-void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Resizes to the count, growing through the allocator.
-void Array::BSTArray_SetAllocSize_BGSMod(uint32_t aiAllocSize)
-{
-    uint32_t oldCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, aiAllocSize, 16);
-}
-}   // namespace ns_BSTArray_SetAllocSize_BGSMod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template bool BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1409f69c0  bscore/BSTScatterTable.h:370
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
@@ -14843,44 +14539,8 @@ void BSTScatterTableBase_SetAtImpl_NiPointer_BSGeometry_BSTSetKeyValuePolicy_BST
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_NiPointer_BSGeometry_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
 
 // @f4 0x1409f7280  bscore/BSTArray.inl:380
-namespace ns_BSTArray_SetSize_BGSMod {
-struct BSTTupleBGSMod_Attachment_ModUchar;  // BSTTuple<BGSMod::Attachment::Mod*,uchar>
-class ScrapHeap;
-
-// BSScrapArrayAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* allocator, uint32_t count, uint32_t itemSize);
-// BSScrapArrayAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
-bool BSScrapArrayAllocator_Reallocate(BSScrapArrayAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-// BSTArray<BSTTuple<BGSMod::Attachment::Mod*,uchar>, BSScrapArrayAllocator>
-struct BSTTupleBGSMod_Attachment_ModUcharArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
-};
-
-// Sets the item count, growing the block when needed (the items need no constructor or destructor); false when
-// the block could not grow.
-bool BSTTupleBGSMod_Attachment_ModUcharArrayScrap::SetSize(uint32_t aiNewSize)
-{
-    bool bres = true;
-    if (aiNewSize == 0) {
-        if (data) {
-            size = 0;
-        }
-    } else if (aiNewSize == size) {
-        bres = true;
-    } else if (aiNewSize > capacity) {
-        if (capacity == 0) {
-            bres = BSScrapArrayAllocator_Allocate(this, aiNewSize, 16  /* sizeof(BSTTuple<BGSMod::Attachment::Mod*,uchar>) */);
-        } else {
-            bres = BSScrapArrayAllocator_Reallocate(this, aiNewSize, size, 0, 0, 16  /* sizeof(BSTTuple<BGSMod::Attachment::Mod*,uchar>) */);
-        }
-    }
-    if (bres) {
-        size = aiNewSize;
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_SetSize_BGSMod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template bool BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x1409f7460  bscore/BSTObjectArena.h:555
 namespace ns_BSTObjectArena_begin_BSConnectPoint {

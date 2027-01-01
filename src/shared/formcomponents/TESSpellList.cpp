@@ -1,4 +1,8 @@
 // Functions of shared/formcomponents/TESSpellList in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -20,6 +24,7 @@
 #include "types/ScrapHeap.h"
 #include "types/TESSpellList.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x140166730  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESSpellList_lambda_3917b636_operator_call {
@@ -717,388 +722,40 @@ int8_t __fastcall BGSLoadGameBuffer_LoadFormID_TESShout(void *thisPtr, TESShout 
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESShout
 
 // @f4 0x140168740  bscore/BSScrapArray.inl:35
-#pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSScrapArray_SpellItem_ctor {
-#ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-#define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-class ScrapHeap;
-
-#endif
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                          uint32_t count, uint32_t elementSize);
-
-#ifndef F4_ARRAY_STORAGE_DECLARED
-#define F4_ARRAY_STORAGE_DECLARED
-template <class Allocator>
-struct ArrayStorage {
-    Allocator allocator;
-    BSTArrayBase array;
-};
-#endif
-
-// Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_SpellItem_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t auiReserveSize)
-{
-    storage->allocator.heap = 0;
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
-    BSTArrayBase_ctor(&storage->array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, auiReserveSize, 8);
-    return storage;
-}
-}   // namespace ns_BSScrapArray_SpellItem_ctor
-#pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
+template BSScrapArray<SpellItem*>::BSScrapArray(unsigned int);
 
 // @f4 0x1401687b0  bscore/BSScrapArray.inl:35
-#pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSScrapArray_TESLevSpell_ctor {
-#ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-#define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-class ScrapHeap;
-
-#endif
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                          uint32_t count, uint32_t elementSize);
-
-#ifndef F4_ARRAY_STORAGE_DECLARED
-#define F4_ARRAY_STORAGE_DECLARED
-template <class Allocator>
-struct ArrayStorage {
-    Allocator allocator;
-    BSTArrayBase array;
-};
-#endif
-
-// Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_TESLevSpell_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t auiReserveSize)
-{
-    storage->allocator.heap = 0;
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
-    BSTArrayBase_ctor(&storage->array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, auiReserveSize, 8);
-    return storage;
-}
-}   // namespace ns_BSScrapArray_TESLevSpell_ctor
-#pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
+template BSScrapArray<TESLevSpell*>::BSScrapArray(unsigned int);
 
 // @f4 0x140168820  bscore/BSScrapArray.inl:35
-#pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSScrapArray_TESShout_ctor {
-#ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-#define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-class ScrapHeap;
-
-#endif
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                          uint32_t count, uint32_t elementSize);
-
-#ifndef F4_ARRAY_STORAGE_DECLARED
-#define F4_ARRAY_STORAGE_DECLARED
-template <class Allocator>
-struct ArrayStorage {
-    Allocator allocator;
-    BSTArrayBase array;
-};
-#endif
-
-// Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSScrapArray_TESShout_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t auiReserveSize)
-{
-    storage->allocator.heap = 0;
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
-    BSTArrayBase_ctor(&storage->array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, auiReserveSize, 8);
-    return storage;
-}
-}   // namespace ns_BSScrapArray_TESShout_ctor
-#pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
+template BSScrapArray<TESShout*>::BSScrapArray(unsigned int);
 
 // @f4 0x140168890  bscore/BSTArray.inl:56
-#pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_ctor {
-#ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-#define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-class ScrapHeap;
-
-#endif
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                          uint32_t count, uint32_t elementSize);
-
-#ifndef F4_ARRAY_STORAGE_DECLARED
-#define F4_ARRAY_STORAGE_DECLARED
-template <class Allocator>
-struct ArrayStorage {
-    Allocator allocator;
-    BSTArrayBase array;
-};
-#endif
-
-// Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSTArray_SpellItem_BSScrapArrayAllocator_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t aiReserveSize)
-{
-    storage->allocator.heap = 0;
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
-    BSTArrayBase_ctor(&storage->array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 8);
-    return storage;
-}
-}   // namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_ctor
-#pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
+template BSTArray<SpellItem*, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140168900  bscore/BSTArray.inl:56
-#pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_ctor {
-#ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-#define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-class ScrapHeap;
-
-#endif
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                          uint32_t count, uint32_t elementSize);
-
-#ifndef F4_ARRAY_STORAGE_DECLARED
-#define F4_ARRAY_STORAGE_DECLARED
-template <class Allocator>
-struct ArrayStorage {
-    Allocator allocator;
-    BSTArrayBase array;
-};
-#endif
-
-// Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSTArray_TESLevSpell_BSScrapArrayAllocator_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t aiReserveSize)
-{
-    storage->allocator.heap = 0;
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
-    BSTArrayBase_ctor(&storage->array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 8);
-    return storage;
-}
-}   // namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_ctor
-#pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
+template BSTArray<TESLevSpell*, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140168970  bscore/BSTArray.inl:56
-#pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma push_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
-namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_ctor {
-#ifndef F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-#define F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED
-class ScrapHeap;
-
-#endif
-
-extern void BSTArrayBase_ctor(BSTArrayBase* array);
-
-extern void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator,
-                          uint32_t count, uint32_t elementSize);
-
-#ifndef F4_ARRAY_STORAGE_DECLARED
-#define F4_ARRAY_STORAGE_DECLARED
-template <class Allocator>
-struct ArrayStorage {
-    Allocator allocator;
-    BSTArrayBase array;
-};
-#endif
-
-// Initialize empty backing storage, then allocate space for the requested element count.
-ArrayStorage<BSScrapArrayAllocator>* BSTArray_TESShout_BSScrapArrayAllocator_ctor(ArrayStorage<BSScrapArrayAllocator>* storage, uint32_t aiReserveSize)
-{
-    storage->allocator.heap = 0;
-    storage->allocator.data = 0;
-    storage->allocator.capacity = 0;
-    BSTArrayBase_ctor(&storage->array);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocate(&storage->allocator);
-    BSTArrayBase_InitialReserve(&storage->array, allocate, aiReserveSize, 8);
-    return storage;
-}
-}   // namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_ctor
-#pragma pop_macro("F4_ARRAY_STORAGE_DECLARED")
-#pragma pop_macro("F4_BS_SCRAP_ARRAY_ALLOCATOR_DECLARED")
+template BSTArray<TESShout*, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140168a00
-namespace ns_BSScrapArray_SpellItem_dtor {
-struct SpellItem;  // SpellItem
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<SpellItem*, BSScrapArrayAllocator>
-struct SpellItemPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_SpellItem_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void SpellItemPtrArrayScrap::BSScrapArray_SpellItem_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_SpellItem_dtor
+template BSScrapArray<SpellItem*>::~BSScrapArray();
 
 // @f4 0x140168a30
-namespace ns_BSScrapArray_TESLevSpell_dtor {
-struct TESLevSpell;  // TESLevSpell
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<TESLevSpell*, BSScrapArrayAllocator>
-struct TESLevSpellPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_TESLevSpell_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void TESLevSpellPtrArrayScrap::BSScrapArray_TESLevSpell_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_TESLevSpell_dtor
+template BSScrapArray<TESLevSpell*>::~BSScrapArray();
 
 // @f4 0x140168a60
-namespace ns_BSScrapArray_TESShout_dtor {
-struct TESShout;  // TESShout
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<TESShout*, BSScrapArrayAllocator>
-struct TESShoutPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_TESShout_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void TESShoutPtrArrayScrap::BSScrapArray_TESShout_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_TESShout_dtor
+template BSScrapArray<TESShout*>::~BSScrapArray();
 
 // @f4 0x140168a90  bscore/BSTArray.inl:155
-namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_dtor {
-struct BSTArray_SpellItem_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_SpellItem_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_SpellItem_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_SpellItem_ptr_BSScrapArrayAllocator::BSTArray_SpellItem_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_SpellItem_BSScrapArrayAllocator_dtor
+template BSTArray<SpellItem*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140168ac0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_dtor {
-struct BSTArray_TESLevSpell_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_TESLevSpell_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_TESLevSpell_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_TESLevSpell_ptr_BSScrapArrayAllocator::BSTArray_TESLevSpell_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_TESLevSpell_BSScrapArrayAllocator_dtor
+template BSTArray<TESLevSpell*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140168af0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_dtor {
-struct BSTArray_TESShout_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_TESShout_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_TESShout_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_TESShout_ptr_BSScrapArrayAllocator::BSTArray_TESShout_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_TESShout_BSScrapArrayAllocator_dtor
+template BSTArray<TESShout*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140168b20  shared/formcomponents/TESSpellList.h:181
 namespace ns_TESSpellList_SpellData_dtor {

@@ -80,6 +80,7 @@
 #include "layout/TESObjectREFR.h"
 #include "layout/TESWorldSpace.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x140490160  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWorldSpace_lambda_3917b636_operator_call {
@@ -6881,30 +6882,7 @@ Cls* Cls::BSScrapArray_WorldSkyCellSaveData_ctor_TESWorldSpace()
 }   // namespace ns_BSScrapArray_WorldSkyCellSaveData_ctor_TESWorldSpace
 
 // @f4 0x14049a6f0  bscore/BSScrapArray.inl:23
-namespace ns_BSScrapArray_NiPoint3_ctor_TESWorldSpace {
-// Stand-in (Q5 flagged until include/ has the class).
-class BSScrapArray_NiPoint3 {
-public:
-    void* pScrapHeap;          // +0x00
-    void* pBuffer;          // +0x08
-    uint32_t uiAllocSize;       // +0x10
-    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
-    void* f18;          // +0x18
-
-    BSScrapArray_NiPoint3* BSScrapArray_NiPoint3_ctor_TESWorldSpace();
-};
-
-extern void BSTArrayBase_ctor(void*);
-
-BSScrapArray_NiPoint3* BSScrapArray_NiPoint3::BSScrapArray_NiPoint3_ctor_TESWorldSpace()
-{
-    pScrapHeap = 0;
-    pBuffer = 0;
-    uiAllocSize = 0;
-    BSTArrayBase_ctor(&f18);
-    return this;
-}
-}   // namespace ns_BSScrapArray_NiPoint3_ctor_TESWorldSpace
+template BSScrapArray<NiPoint3>::BSScrapArray();
 
 // @f4 0x14049a720  bscore/BSTArray.inl:72
 namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_ctor_uint {
@@ -7203,28 +7181,7 @@ void Anonymous_namespace_WorldSkyCellSaveDataArrayScrap::BSScrapArray_WorldSkyCe
 }   // namespace ns_BSScrapArray_WorldSkyCellSaveData_dtor
 
 // @f4 0x14049af40
-namespace ns_BSScrapArray_NiPoint3_dtor {
-struct NiPoint3;  // NiPoint3
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<NiPoint3, BSScrapArrayAllocator>
-struct NiPoint3ArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_NiPoint3_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void NiPoint3ArrayScrap::BSScrapArray_NiPoint3_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_NiPoint3_dtor
+template BSScrapArray<NiPoint3>::~BSScrapArray();
 
 // @f4 0x14049af70  bscore/BSTArray.inl:155
 namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_dtor {

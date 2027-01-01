@@ -1,4 +1,8 @@
 // Functions of game/magic/CloakEffect in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
@@ -25,6 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x140c57080  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CloakEffect_lambda_3917b636_operator_call {
@@ -322,62 +327,10 @@ bool CloakEffect_lambda_27489beb_helper_func_cdecl(ManagedObject* const& aHandle
 }   // namespace ns_CloakEffect_lambda_27489beb_helper_func_cdecl
 
 // @f4 0x140c579f0  bscore/BSScrapArray.inl:35
-namespace ns_BSScrapArray_NiPointer_Actor_ctor_uint {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSScrapArray<NiPointer<Actor>>: a BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>.
-class NiPointerActorScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSScrapArray::BSScrapArray(uint)  // src: modding community (Buffout 4 PDB)
-    NiPointerActorScrapArray* BSScrapArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-NiPointerActorScrapArray* NiPointerActorScrapArray::BSScrapArray(uint32_t auiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, 8  /* sizeof(NiPointer<Actor>) */);
-    return this;
-}
-}   // namespace ns_BSScrapArray_NiPointer_Actor_ctor_uint
+template BSScrapArray<NiPointer<Actor> >::BSScrapArray(unsigned int);
 
 // @f4 0x140c57a60  bscore/BSTArray.inl:56
-namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_ctor_uint {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>
-class NiPointerActorScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    NiPointerActorScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-NiPointerActorScrapBSTArray* NiPointerActorScrapBSTArray::BSTArray(uint32_t aiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, 8  /* sizeof(NiPointer<Actor>) */);
-    return this;
-}
-}   // namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_ctor_uint
+template BSTArray<NiPointer<Actor>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140c57b80  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_Actor_BSScrapArrayAllocator_dtor {

@@ -1,4 +1,5 @@
 // Functions of game/ai/AIProcess_High in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSoundHandle.h"
@@ -131,6 +132,8 @@
 #include "layout/NiTFlags_unsigned_int.h"
 #include "layout/NonMorphFaceManagement_InstanceData.h"
 #include "layout/TESRace.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x140e5ca00  game/ai/AIProcess_High.cpp:11139
 extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* arg2);
@@ -10238,31 +10241,7 @@ void BSTScatterTableHeapAllocator_Deallocate_BGSKeyword_AITimeStamp(void*, void*
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSKeyword_AITimeStamp
 
 // @f4 0x140e6c410  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_ActorKnowledge {
-extern "C" long _InterlockedDecrement(long volatile* value);
-
-
-
-template <class First, class Second> struct BSTTuple {
-    First first;
-    Second second;
-};
-
-template <class T, class Allocator> class BSTArray;
-template <> class BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge> >, BSTArrayHeapAllocator>
-    : public BSTArrayHeapAllocator, public BSTArrayBase {
-    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
-};
-
-// src: PC_PDB_2019 0x140e6c410
-void BSTArray<BSTTuple<unsigned int, NiPointer<ActorKnowledge> >, BSTArrayHeapAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
-{
-    typedef BSTTuple<unsigned int, NiPointer<ActorKnowledge> > Element;
-    Element* ploc = static_cast<Element*>(data) + aiStartIndex;
-    for (unsigned int i = 0; i < aiCount; ++i)
-        ploc[i].~Element();
-}
-}   // namespace ns_BSTArray_DestructItems_ActorKnowledge
+template void BSTArray<BSTTuple<unsigned int,NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140e6c460  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_AnimationSpeedInformationTypes {
@@ -10459,18 +10438,7 @@ bool Object_140e6c5f0::TESPackage_FlyGetUseHeightOffset() const
 }
 
 // @f4 0x140e6c600  bscore/BSTArray.inl:481
-// BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_GetAt: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
-struct Object_140e6c600 {
-    uint64_t* pBuffer;  // 00
-
-    uint64_t* BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_GetAt(uint32_t a_index);
-};
-
-uint64_t* Object_140e6c600::BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_GetAt(uint32_t a_index)
-{
-    return &pBuffer[a_index];
-}
+template QueuedDialogueType* const& BSTArray<QueuedDialogueType*, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x140e6c610  bscore/bsthashmap.h:211
 namespace ns_BSTHashMapBase_GetAt_BGSKeyword_AITimeStamp {
@@ -10767,97 +10735,20 @@ void Array::BSTArray_AttractData_BSScrapArrayAllocator_InitialReserve(uint32_t a
 
 // @f4 0x140e6cb40  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_MarkerData {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_MarkerData(uint32_t count);
+struct MarkerData {
+    uint64_t f[5];   // size 0x28
 };
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_MarkerData(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 40);
-}
 }   // namespace ns_BSTArray_InitialReserve_MarkerData
+template bool BSTArray<ns_BSTArray_InitialReserve_MarkerData::MarkerData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140e6cba0  bscore/BSTArray.inl:745
-namespace ns_BSTArray_Insert_ActorKnowledge {
 // addr: 0x140e6cba0
 // src: PC_PDB_2019 0x140e6cba0
 // src: public symbol name BSTArray<BSTTuple<unsigned int,NiPointer<ActorKnowledge> > >::Insert
-
-// BSTArrayBase::InsertUninitialized
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& allocator, void* items, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-
-struct ActorKnowledgePtr_140e6cba0
-{
-    ActorKnowledgePtr_140e6cba0(const ActorKnowledgePtr_140e6cba0& rhs)
-    {
-        ptr = rhs.ptr;
-        ActorKnowledge* p = rhs.ptr;
-        if (p)
-            _InterlockedIncrement(&p->m_uiRefCount);
-        ptr = p;
-    }
-
-    ActorKnowledge* ptr;
-};
-
-struct ActorKnowledgeTuple_140e6cba0
-{
-    uint32_t First;
-    ActorKnowledgePtr_140e6cba0 Second;
-};
-
-// inline forwarder for the uninitialized-slot insert
-inline bool InsertUninit_140e6cba0(BSTArrayBase* self, const BSTArrayBase::IAllocatorFunctor& f, void* d, uint32_t c, uint32_t i, uint32_t sz)
-{
-    return BSTArrayBase_InsertUninitialized(self, f, d, c, i, sz);
-}
-
-struct ActorKnowledgeArray_140e6cba0
-{
-    bool BSTArray_Insert_ActorKnowledge(uint32_t aiIndex, const ActorKnowledgeTuple_140e6cba0& aValue);
-
-    BSTArrayHeapAllocator alloc;
-    BSTArrayBase base;
-};
-
-bool ActorKnowledgeArray_140e6cba0::BSTArray_Insert_ActorKnowledge(uint32_t aiIndex, const ActorKnowledgeTuple_140e6cba0& aValue)
-{
-    bool bres = InsertUninit_140e6cba0(&base, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&alloc), alloc.data, alloc.capacity, aiIndex, sizeof(ActorKnowledgeTuple_140e6cba0));
-    if (bres)
-        new (&((ActorKnowledgeTuple_140e6cba0*)alloc.data)[aiIndex]) ActorKnowledgeTuple_140e6cba0(aValue);
-    return bres;
-}
-}   // namespace ns_BSTArray_Insert_ActorKnowledge
+template bool BSTArray<BSTTuple<unsigned int,NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::Insert(unsigned int, const BSTTuple<unsigned int,NiPointer<ActorKnowledge>>&);
 
 // @f4 0x140e6cc30  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_InsertUninitialized_ActorKnowledge {
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void BSTArray_InsertUninitialized_ActorKnowledge(uint32_t count);
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, void* data, uint32_t capacity, uint32_t count, uint32_t itemSize);
-
-// Changes the array to the count, growing through the allocator.
-void Array::BSTArray_InsertUninitialized_ActorKnowledge(uint32_t aiIndex)
-{
-    uint32_t oldCapacity = capacity;
-    void* oldData = data;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-    BSTArrayBase_InsertUninitialized(this, functor, oldData, oldCapacity, aiIndex, 16);
-}
-}   // namespace ns_BSTArray_InsertUninitialized_ActorKnowledge
+template bool BSTArray<BSTTuple<unsigned int,NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140e6ccb0  bspathfinding/BSPathingLocation.h:137
 namespace ns_BSPathingLocation_IsLoaded {
@@ -10892,36 +10783,10 @@ bool BSPathingLocation::BSPathingLocation_IsLoaded() const
 }   // namespace ns_BSPathingLocation_IsLoaded
 
 // @f4 0x140e6cd90  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_MoveItems {
-struct QueuedDialogueType;  // QueuedDialogueType
-
-// BSTArray<QueuedDialogueType*, BSTArrayHeapAllocator>
-struct QueuedDialogueTypePtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void QueuedDialogueTypePtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, sizeof(QueuedDialogueType*));
-}
-}   // namespace ns_BSTArray_QueuedDialogueType_BSTArrayHeapAllocator_MoveItems
+template void BSTArray<QueuedDialogueType*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140e6cdc0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_MoveItems_ActorKnowledge {
-struct BSTTupleUintNiPointerActorKnowledge;  // BSTTuple<uint,NiPointer<ActorKnowledge>>
-
-// BSTArray<BSTTuple<uint,NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>
-struct BSTTupleUintNiPointerActorKnowledgeArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
-};
-
-// Moves count items from srcIndex to destIndex inside the block.
-void BSTTupleUintNiPointerActorKnowledgeArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-    BSTArrayBase::MoveItems(data, aiDestIndex, aiSrcIndex, aiCount, 16  /* sizeof(BSTTuple<uint,NiPointer<ActorKnowledge>>) */);
-}
-}   // namespace ns_BSTArray_MoveItems_ActorKnowledge
+template void BSTArray<BSTTuple<unsigned int,NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140e6cdf0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSKeyword_AITimeStamp {

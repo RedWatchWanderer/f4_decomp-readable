@@ -83,6 +83,7 @@
 #include "layout/PowerUtils_GridConnection.h"
 #include "layout/hknpBodyId.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x140235c90  bscore/BSTScatterTable.h:851
 namespace ns_BSTScatterTableBase_ConstIterator_ctor_BSTSet {
@@ -9155,36 +9156,8 @@ template unsigned int BSTArray<Workshop::WorkshopMenuNode*, BSTArrayHeapAllocato
 template unsigned int BSTArray<bhkNPCollisionObject*, BSTArrayHeapAllocator>::Add(bhkNPCollisionObject* const&);
 
 // @f4 0x14023ed50  bscore/BSTArray.inl:584
-namespace ns_BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_Add {
 // BSTTuple<TESBoundObject*,uint>
-struct BSTTuple_TESBoundObject_ptr_unsigned_int {
-    BSTTuple_TESBoundObject_ptr_unsigned_int(const BSTTuple_TESBoundObject_ptr_unsigned_int& other)
-    {
-        First = other.First;
-        Second = other.Second;
-    }
-
-    uint64_t First;
-    uint32_t Second;
-};
-
-// BSTArray<BSTTuple<TESBoundObject*,uint>, BSTArrayHeapAllocator>
-struct BSTTupleTESBoundObjectUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t Add(const BSTTuple_TESBoundObject_ptr_unsigned_int& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
-};
-
-// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
-uint32_t BSTTupleTESBoundObjectUintArray::Add(const BSTTuple_TESBoundObject_ptr_unsigned_int& aValue)
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    uint32_t iindex = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSTTuple_TESBoundObject_ptr_unsigned_int));
-    if (iindex != (uint32_t)-1) {
-        new (&static_cast<BSTTuple_TESBoundObject_ptr_unsigned_int*>(data)[iindex]) BSTTuple_TESBoundObject_ptr_unsigned_int(aValue);
-    }
-    return iindex;
-}
-}   // namespace ns_BSTArray_BSTTuple_TESBoundObject_unsigned_int_BSTArrayHeapAllocator_Add
+template unsigned int BSTArray<BSTTuple<TESBoundObject*,unsigned int>, BSTArrayHeapAllocator>::Add(const BSTTuple<TESBoundObject*,unsigned int>&);
 
 // @f4 0x14023edb0  bscore/BSTArray.inl:584
 namespace ns_BSTArray_PowerUtils_GridConnection_BSScrapArrayAllocator_Add {
@@ -9553,60 +9526,13 @@ uint32_t BSTTuple3TESObjectREFRFloatUintArray::AddUninitialized()
 }   // namespace ns_BSTArray_AddUninitialized_BSTTuple3_TESObjectREFR
 
 // @f4 0x14023f950  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTTuple_TESBoundObject_uint_BSScrapArrayAllocator {
-struct BSTTupleTESBoundObjectUint;  // BSTTuple<TESBoundObject*,uint>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<TESBoundObject*,uint>, BSScrapArrayAllocator>
-struct BSTTupleTESBoundObjectUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleTESBoundObjectUintArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<TESBoundObject*,uint>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTTuple_TESBoundObject_uint_BSScrapArrayAllocator
+template unsigned int BSTArray<BSTTuple<TESBoundObject*,unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14023f990  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTTuple_TESBoundObject {
-struct BSTTupleTESBoundObjectUint;  // BSTTuple<TESBoundObject*,uint>
-
-// BSTArray<BSTTuple<TESBoundObject*,uint>, BSTArrayHeapAllocator>
-struct BSTTupleTESBoundObjectUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleTESBoundObjectUintArray::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<TESBoundObject*,uint>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTTuple_TESBoundObject
+template unsigned int BSTArray<BSTTuple<TESBoundObject*,unsigned int>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14023f9d0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTTuple_TESForm_uint_BSScrapArrayAllocator {
-struct BSTTupleTESFormUint;  // BSTTuple<TESForm*,uint>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<TESForm*,uint>, BSScrapArrayAllocator>
-struct BSTTupleTESFormUintArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleTESFormUintArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<TESForm*,uint>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTTuple_TESForm_uint_BSScrapArrayAllocator
+template unsigned int BSTArray<BSTTuple<TESForm*,unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14023fa10  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_PowerUtils {
@@ -10176,77 +10102,13 @@ void BSTTuple3TESObjectREFRFloatUintArray::Clear(bool abFreeMemory)
 }   // namespace ns_BSTArray_Clear_BSTTuple3_TESObjectREFR
 
 // @f4 0x140240880  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTTuple_TESBoundObject_uint_BSScrapArrayAllocator {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_Clear_TESBoundObject(bool enable);
-};
-
-void NiCamera::BSTArray_Clear_TESBoundObject(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTTuple_TESBoundObject_uint_BSScrapArrayAllocator
+template void BSTArray<BSTTuple<TESBoundObject*,unsigned int>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1402408b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTTuple_TESBoundObject {
-struct BSTTupleTESBoundObjectUint;  // BSTTuple<TESBoundObject*,uint>
-
-// BSTArray<BSTTuple<TESBoundObject*,uint>, BSTArrayHeapAllocator>
-struct BSTTupleTESBoundObjectUintArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleTESBoundObjectUintArray::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTTuple_TESBoundObject
+template void BSTArray<BSTTuple<TESBoundObject*,unsigned int>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402408e0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_TESForm_unsigned_int_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTTuple_TESForm_unsigned_int_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTTuple_TESForm_unsigned_int_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_TESForm_unsigned_int_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTTuple<TESForm*,unsigned int>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140240910  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_PowerUtils_GridConnection_BSScrapArrayAllocator_Clear {
@@ -11404,26 +11266,16 @@ void BSTArray_DestructItems_BSTTuple3_TESObjectREFR()
 }   // namespace ns_BSTArray_DestructItems_BSTTuple3_TESObjectREFR
 
 // @f4 0x140241c70  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_BSTTuple_TESBoundObject_BSScrapArrayAllocator {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSTTuple_TESBoundObject_BSScrapArrayAllocator()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_BSTTuple_TESBoundObject_BSScrapArrayAllocator
+template void BSTArray<BSTTuple<TESBoundObject*,unsigned int>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140241c80  bscore/BSTArray.inl:1452
-namespace ns_BSTArray_DestructItems_BSTTuple_TESBoundObject {
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_BSTTuple_TESBoundObject()
-{
-}
-}   // namespace ns_BSTArray_DestructItems_BSTTuple_TESBoundObject
+template void BSTArray<BSTTuple<TESBoundObject*,unsigned int>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140241c90  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_TESForm()
-{
-}
+template void BSTArray<BSTTuple<TESForm*,unsigned int>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140241ca0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -12790,28 +12642,10 @@ uint32_t BSTScatterTableDefaultHashPolicy_PowerUtils_GridConnection_Hash(Context
 template bool BSTArray<TESObjectREFR*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1402445c0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_TESBoundObject {
-extern const char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_InitialReserve_TESBoundObject(void* self, uint32_t aiReserveSize)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x10, &view, aiReserveSize, 0x10);
-}
-}   // namespace ns_BSTArray_InitialReserve_TESBoundObject
+template bool BSTArray<BSTTuple<TESBoundObject*,unsigned int>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140244600  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_BSTTuple_TESForm {
-extern const char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-void BSTArrayBase_InitialReserve(void* storage, const DispatchView* view, uint32_t index, uint32_t width);
-
-void BSTArray_InitialReserve_BSTTuple_TESForm(void* self, uint32_t aiReserveSize)
-{
-    DispatchView view = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self };
-    BSTArrayBase_InitialReserve(static_cast<unsigned char*>(self) + 0x18, &view, aiReserveSize, 0x10);
-}
-}   // namespace ns_BSTArray_InitialReserve_BSTTuple_TESForm
+template bool BSTArray<BSTTuple<TESForm*,unsigned int>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1402446e0  bscore/BSTArray.inl:745
 namespace Workshop { class WorkshopMenuNode; }

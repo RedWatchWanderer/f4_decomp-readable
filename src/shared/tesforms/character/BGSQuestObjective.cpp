@@ -1,4 +1,10 @@
 // Functions of shared/tesforms/character/BGSQuestObjective in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYITERATORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
@@ -849,6 +855,9 @@ int BGSQuestObjective_lambda_76a9ebff_helper_func_cdecl(Closable221* apAlias)
 
 // @f4 0x140577cd0  shared/tesforms/character/BGSQuestObjective.cpp:34
 namespace ns_ObjectiveState_QEventSource {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 extern "C" int atexit_atonexit(void (*function)());
@@ -1468,61 +1477,13 @@ void BGSQuestObjective::VisitTargets(Unknown_Updater& arFunc)
 }   // namespace ns_BGSQuestObjective_VisitTargets_TargetListUpdater_TESQuestTarget
 
 // @f4 0x140578670  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_ctor
+namespace ObjectiveState { struct Event; }
+template BSTArray<BSTEventSink<ObjectiveState::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1405786b0  bscore/bstevent.h:126
-namespace ns_BSTEventSource_ObjectiveState_Event_ctor {
 // The array halves' constructors.  src: BSTArray.h note
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// A heap array: the block, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-
-    Array()
-    {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
-struct Lock {
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-
-    Lock() : owningThread(0), lockCount(0) {}
-};
-
-// Three lists behind one lock.  src: reasoned name
-struct BSTEventSource_ObjectiveState_Event {
-    Lock mLock;
-    Array pSinksA;
-    Array pPendingRegistersA;
-    Array pPendingUnregistersA;
-    bool cNotifying;
-
-    BSTEventSource_ObjectiveState_Event();
-};
-
-// Starts unlocked with empty lists.
-BSTEventSource_ObjectiveState_Event::BSTEventSource_ObjectiveState_Event() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_ObjectiveState_Event_ctor
+namespace ObjectiveState { struct Event; }
+template BSTEventSource<ObjectiveState::Event>::BSTEventSource();
 
 // @f4 0x140578720  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_ctor {
@@ -1556,95 +1517,15 @@ void* BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_ctor(void* ap
 }   // namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_ctor
 
 // @f4 0x1405787e0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_dtor {
-struct BSTEventSinkObjectiveState_Event;  // BSTEventSink<ObjectiveState::Event>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<ObjectiveState::Event>*, BSTArrayHeapAllocator>
-struct BSTEventSinkObjectiveState_EventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkObjectiveState_EventPtrArray::BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSTEventSink_ObjectiveState_Event_BSTArrayHeapAllocator_dtor
+namespace ObjectiveState { struct Event; }
+template BSTArray<BSTEventSink<ObjectiveState::Event>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140578820  bscore/BSTArray.inl:155
-namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_dtor {
-struct TESQuestTarget;  // TESQuestTarget
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<TESQuestTarget*, BSTArrayHeapAllocator>
-struct TESQuestTargetPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_TESQuestTarget_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void TESQuestTargetPtrArray::BSTArray_TESQuestTarget_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_TESQuestTarget_BSTArrayHeapAllocator_dtor
+template BSTArray<TESQuestTarget*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140578880
-namespace ns_BSTEventSource_ObjectiveState_Event_dtor {
-extern "C" void BSTArrayBase_dtor(void *base);
-extern "C" void BSTArrayHeapAllocator_dtor(void *allocator);
-
-struct ArrayStub
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct BSTEventSource_ObjectiveState_Event
-{
-    void *unk00;
-    ArrayStub first;
-    ArrayStub second;
-    ArrayStub third;
-
-    // src: reasoned name - releases and reinitialises the three array members from last to first.
-    void BSTEventSource_ObjectiveState_Event_dtor();
-};
-
-static void DestroyOne(ArrayStub *array)
-{
-    if (array->allocator.data != 0) {
-        array->allocator.Deallocate();
-        array->base.size = 0;
-    }
-
-    BSTArrayBase_dtor(&array->base);
-    BSTArrayHeapAllocator_dtor(&array->allocator);
-}
-
-void BSTEventSource_ObjectiveState_Event::BSTEventSource_ObjectiveState_Event_dtor()
-{
-    DestroyOne(&this->third);
-    DestroyOne(&this->second);
-    DestroyOne(&this->first);
-}
-}   // namespace ns_BSTEventSource_ObjectiveState_Event_dtor
+namespace ObjectiveState { struct Event; }
+template BSTEventSource<ObjectiveState::Event>::~BSTEventSource();
 
 // @f4 0x140578920  bscore/BSTObjectArena.h:149
 namespace ns_BSTObjectArena_BGSQuestObjective_BSTObjectArenaScrapAlloc_32_dtor {
@@ -2099,146 +1980,8 @@ template void BSTArray<TESQuestTarget*, BSScrapArrayAllocator>::MoveItems(unsign
 template void BSTArray<TESQuestTarget*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1405793c0  bscore/bstevent.h:207
-namespace ns_BSTEventSource_ObjectiveState_Event_Notify {
-void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
-
-// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
-extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
-extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
-struct Unknown_Functor {
-    const void* const* vtable;
-    BSTArrayHeapAllocator* allocator;
-};
-
-template <class T>
-inline T Min(T a, T b) { return a < b ? a : b; }
-
-// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size) {
-            first = static_cast<T*>(data);
-        }
-        return BSTArrayIterator<T>(first);
-    }
-    BSTArrayIterator<T> end()
-    {
-        T* last;
-        if (size == 0) {
-            last = nullptr;
-        } else {
-            last = static_cast<T*>(data) + size;
-        }
-        return BSTArrayIterator<T>(last);
-    }
-
-    uint32_t GetItemIndex(const T& item) const
-    {
-        uint32_t index = (uint32_t)-1;
-        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
-            if (static_cast<T*>(data)[i] == item) {
-                index = i;
-            }
-        }
-        return index;
-    }
-
-    void Add(const T& item)
-    {
-        Unknown_Functor functor;
-        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        functor.allocator = this;
-        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
-        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
-        if (index != (uint32_t)-1) {
-            T* slot = static_cast<T*>(data) + index;
-            if (slot) {
-                *slot = item;
-            }
-        }
-    }
-
-    void Clear()
-    {
-        if (data) {
-            size = 0;
-        }
-    }
-
-    void RemoveFast(uint32_t index)
-    {
-        uint32_t moved = 1;
-        uint32_t count = size - index - 1;
-        if (count < moved) {
-            moved = count;
-        }
-        MoveItems(data, index, size - moved, moved, sizeof(T));
-        --size;
-    }
-};
-
-class UnknownEvent;
-class BSTEventSource_ObjectiveState_Event;
-
-// A receiver of events.  src: RTTI (BSTEventSink)
-class UnknownSink {
-public:
-    virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ObjectiveState_Event* source) = 0;
-};
-
-// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
-// src: RTTI (BSTEventSource)
-class BSTEventSource_ObjectiveState_Event {
-public:
-    BSSpinLock mLock;
-    BSTArray<UnknownSink*> pSinksA;
-    BSTArray<UnknownSink*> pPendingRegistersA;
-    BSTArray<UnknownSink*> pPendingUnregistersA;
-    int8_t cNotifying;
-
-    void BSTEventSource_ObjectiveState_Event_Notify(const UnknownEvent* event);
-};
-
-// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
-// unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ObjectiveState_Event::BSTEventSource_ObjectiveState_Event_Notify(const UnknownEvent* arEvent)
-{
-    BSSpinLock_Lock(&mLock, nullptr);
-    if (!cNotifying && pPendingRegistersA.size) {
-        for (auto& sink : pPendingRegistersA) {
-            if (pSinksA.GetItemIndex(sink) == (uint32_t)-1) {
-                pSinksA.Add(sink);
-            }
-        }
-        pPendingRegistersA.Clear();
-    }
-    ++cNotifying;
-    for (auto& sink : pSinksA) {
-        if (!pPendingUnregistersA.size || pPendingUnregistersA.GetItemIndex(sink) == (uint32_t)-1) {
-            if (sink->ProcessEvent(arEvent, this)) {
-                break;
-            }
-        }
-    }
-    if (!--cNotifying && pPendingUnregistersA.size) {
-        for (auto& sink : pPendingUnregistersA) {
-            uint32_t index = pSinksA.GetItemIndex(sink);
-            if (index != (uint32_t)-1) {
-                pSinksA.RemoveFast(index);
-            }
-        }
-        pPendingUnregistersA.Clear();
-    }
-    mLock.Unlock();
-}
-}   // namespace ns_BSTEventSource_ObjectiveState_Event_Notify
+namespace ObjectiveState { struct Event; }
+template void BSTEventSource<ObjectiveState::Event>::Notify(const ObjectiveState::Event&);
 
 // @f4 0x140579720  bscore/bstevent.h:131
 namespace ObjectiveState { struct Event; }

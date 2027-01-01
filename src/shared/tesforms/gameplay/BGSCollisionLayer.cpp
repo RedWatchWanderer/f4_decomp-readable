@@ -1,4 +1,8 @@
 // Functions of shared/tesforms/gameplay/BGSCollisionLayer in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
@@ -20,6 +24,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSTScatterTableKernel_unsigned_int_BGSCollisionLayer.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x1404a6c00  shared/tesforms/gameplay/BGSCollisionLayer.cpp:35
 namespace ns_BGSCollisionLayer_ctor {
@@ -72,6 +77,9 @@ BGSCollisionLayer* BGSCollisionLayer_ctor(BGSCollisionLayer* object)
 
 // @f4 0x1404a6c70  shared/tesforms/gameplay/BGSCollisionLayer.cpp:41
 namespace ns_BGSCollisionLayer_dtor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; void Deallocate(); };
 extern "C" uint8_t BGSCollisionLayer_vftable_TESForm[];  // src: RTTI - BGSCollisionLayer vtable
 extern "C" uint8_t BGSCollisionLayer_vftable_TESDescription[];  // src: RTTI - BGSCollisionLayer TESDescription vtable
 extern "C" uint8_t BaseFormComponent_vftable[];  // src: RTTI - BaseFormComponent vtable
@@ -940,34 +948,8 @@ void BSTScatterTableBase_SetAtImpl_uint_BGSCollisionLayer_BSTScatterTableKernel(
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BGSCollisionLayer_BSTScatterTableKernel
 
 // @f4 0x1404a7810  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_ctor {
-struct ConditionStorage
-{
-    void* pBuffer;
-    uint32_t iAllocSize;
-};
-
-struct ConditionCount
-{
-    uint32_t iSize;
-};
-
-struct ConditionArray
-{
-    ConditionStorage storage;
-    ConditionCount count;
-};
-
-ConditionStorage* BSTArrayHeapAllocator_ctor(ConditionStorage* storage);
-ConditionCount* BSTArrayBase_ctor(ConditionCount* count);
-
-ConditionArray* BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_ctor(ConditionArray* conditions)
-{
-    BSTArrayHeapAllocator_ctor(&conditions->storage);
-    BSTArrayBase_ctor(&conditions->count);
-    return conditions;
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_ctor
+class BGSCollisionLayer;
+template BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1404a7940  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_ctor {
@@ -995,79 +977,16 @@ ConcreteFormFactory<BGSCollisionLayer, 136>::ConcreteFormFactory(const char* nam
 }   // namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_ctor
 
 // @f4 0x1404a79b0
-namespace ns_BSScrapArray_BGSCollisionLayer_dtor {
-struct BGSCollisionLayer;  // BGSCollisionLayer
-class ScrapHeap;
-
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-
-// BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>
-struct BGSCollisionLayerPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    void BSScrapArray_BGSCollisionLayer_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
-void BGSCollisionLayerPtrArrayScrap::BSScrapArray_BGSCollisionLayer_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-}
-}   // namespace ns_BSScrapArray_BGSCollisionLayer_dtor
+class BGSCollisionLayer;
+template BSScrapArray<BGSCollisionLayer*>::~BSScrapArray();
 
 // @f4 0x1404a79e0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_dtor {
-struct BSTArray_BGSCollisionLayer_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BGSCollisionLayer_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BGSCollisionLayer_ptr_BSScrapArrayAllocator::BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_dtor
+class BGSCollisionLayer;
+template BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x1404a7a10  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_dtor {
-struct BGSCollisionLayer;  // BGSCollisionLayer
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>
-struct BGSCollisionLayerPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BGSCollisionLayerPtrArray::BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_dtor
+class BGSCollisionLayer;
+template BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1404a7aa0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSCollisionLayer {

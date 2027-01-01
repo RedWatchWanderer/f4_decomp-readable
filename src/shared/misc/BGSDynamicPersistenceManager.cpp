@@ -31,6 +31,7 @@
 #include "enums/BSContainer.h"
 #include "enums/BS_TASK_STATE.h"
 #include "BSTArray.inl"
+#include "NiPointer.h"
 
 // @f4 0x14018b5e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDynamicPersistenceManager_lambda_3917b636_operator_call {
@@ -2336,23 +2337,7 @@ uint32_t Anonymous_namespace_QueuedDemoteArray::AddUninitialized()
 template unsigned int BSTArray<UnloadedRefData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14018e8b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator {
-struct NiPointerQueuedPromoteReferencesTask;  // NiPointer<QueuedPromoteReferencesTask>
-class ScrapHeap;
-
-// BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapArrayAllocator>
-struct NiPointerQueuedPromoteReferencesTaskArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t NiPointerQueuedPromoteReferencesTaskArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<QueuedPromoteReferencesTask>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator
+template unsigned int BSTArray<NiPointer<QueuedPromoteReferencesTask>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14018e8f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NiPointer_QueuedPromoteReferencesTask {

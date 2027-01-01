@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatBehaviorRangedGun in the original source (src: PDB 1.10.155).
+#define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AITimer.h"
 #include "AITimeStamp.h"
@@ -74,6 +75,8 @@
 #include "layout/CombatBehaviorStack.h"
 #include "layout/CombatBehaviorThread.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "shared/BSTTuple.h"
+#include "BSTArray.inl"
 
 // @f4 0x14088e2e0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -8406,23 +8409,7 @@ char* CombatBehaviorContextChild_GetContext_CombatBehaviorContextGun()
 
 // @f4 0x1408980c0  bscore/BSTArray.inl:537
 // src: reasoned name. A 16-byte item.
-struct Item16 {
-    char bytes[0x10];
-};
-
-// src: reasoned name. An array of 16-byte items (block at +0, count at +0x10).
-struct Item16Array {
-    Item16* pBuffer;       // 00
-    uint32_t iAllocSize;  // 08
-    uint32_t pad0C;     // 0C
-    uint32_t iSize;      // 10
-};
-
-// src: reasoned name (BSTArray<T>::back, one instance of the template). Returns the last item.
-Item16* BSTArray_GetLast_uint(Item16Array* array)
-{
-    return &array->pBuffer[array->iSize - 1];
-}
+template const BSTTuple<unsigned int,CombatBehaviorThread*>& BSTArray<BSTTuple<unsigned int,CombatBehaviorThread*>, BSTArrayHeapAllocator>::GetLast() const;
 
 // @f4 0x1408980d0  game/ai/combat/CombatState.h:126
 namespace ns_CombatState_GetLastAttackTimeStamp {

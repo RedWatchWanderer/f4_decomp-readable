@@ -68,6 +68,7 @@
 #include "layout/CombatBehaviorThread.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x1411646d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -4642,23 +4643,7 @@ class CombatStaticBlackboardMemberBase;
 template unsigned int BSTArray<CombatStaticBlackboardMemberBase const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14116b7b0  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_CombatAttackData {
-struct BSTTupleCombatAttackDataFloat;  // BSTTuple<CombatAttackData*,float>
-class ScrapHeap;
-
-// BSTArray<BSTTuple<CombatAttackData*,float>, BSScrapArrayAllocator>
-struct BSTTupleCombatAttackDataFloatArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleCombatAttackDataFloatArrayScrap::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<CombatAttackData*,float>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_CombatAttackData
+template unsigned int BSTArray<BSTTuple<CombatAttackData*,float>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x14116b7f0  bscore/BSTArray.inl:731
 namespace ns_BSTArray_CombatAttackData_BSTArrayHeapAllocator_AddUninitialized {
@@ -4669,30 +4654,7 @@ struct CombatAttackData {
 template unsigned int BSTArray<ns_BSTArray_CombatAttackData_BSTArrayHeapAllocator_AddUninitialized::CombatAttackData, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14116b880  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_CombatAttackData_float_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTTuple_CombatAttackData_float_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTTuple_CombatAttackData_float_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_CombatAttackData_float_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTTuple<CombatAttackData*,float>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14116b8b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatMeleeDebugData_AttackData_BSTArrayHeapAllocator_Clear {
@@ -4828,9 +4790,7 @@ void CombatBlackboardMember_DestroyObject_CombatStaticBlackboardMemberBase()
 
 // @f4 0x14116bac0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_CombatAttackData()
-{
-}
+template void BSTArray<BSTTuple<CombatAttackData*,float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14116bad0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_CombatMeleeDebugData {
@@ -5547,25 +5507,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpecialAttack_GetType()
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpecialAttack_GetType
 
 // @f4 0x14116c430  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_CombatAttackData {
-
-// An array: the allocator, then the count.  src: modding community (BSTArray layout)
-struct Array {
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    void BSTArray_InitialReserve_CombatAttackData(uint32_t count);
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
-
-// Reserves room for the count, growing through the allocator.
-void Array::BSTArray_InitialReserve_CombatAttackData(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, 16);
-}
-}   // namespace ns_BSTArray_InitialReserve_CombatAttackData
+template bool BSTArray<BSTTuple<CombatAttackData*,float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x14116c540  game/ai/combat/CombatBehaviorTreeNode.inl:70
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttack_LoadGame {
@@ -5744,30 +5686,10 @@ void CombatBlackboardMember_MergeObjects_CombatStaticBlackboardMemberBase(void* 
 }   // namespace ns_CombatBlackboardMember_MergeObjects_CombatStaticBlackboardMemberBase
 
 // @f4 0x14116c7c0  bscore/BSTArray.inl:1478
-namespace ns_BSTArray_BSTTuple_CombatAttackData_float_BSScrapArrayAllocator_MoveItems {
-struct Array
-{
-	BSTArrayHeapAllocator kAlloc;
-	BSTArrayBase kBase;
-};
-
-void BSTArray_BSTTuple_CombatAttackData_float_BSScrapArrayAllocator_MoveItems(char* apThis, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
-{
-	Array* pArray = reinterpret_cast<Array*>(apThis + 8);
-	pArray->kBase.MoveItems(pArray->kAlloc.data, aiDestIndex, aiSrcIndex, aiCount, 0x10);
-}
-}   // namespace ns_BSTArray_BSTTuple_CombatAttackData_float_BSScrapArrayAllocator_MoveItems
+template void BSTArray<BSTTuple<CombatAttackData*,float>, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x14116c8d0  bscore/BSTArray.inl:1146
-void BSTArray_RemoveFast_CombatAttackData(void* self, uint32_t index, uint32_t count)
-{
-    uint8_t* raw = static_cast<uint8_t*>(self);
-    BSTArrayBase* base = reinterpret_cast<BSTArrayBase*>(raw + 0x18);
-    uint32_t tail = base->size - index - count;
-    uint32_t moveCount = (tail < count) ? tail : count;
-    base->MoveItems(*reinterpret_cast<void**>(raw + 0x8), index, base->size - moveCount, moveCount, 0x10);
-    base->size -= count;
-}
+template void BSTArray<BSTTuple<CombatAttackData*,float>, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x14116c940  game/ai/combat/CombatBehaviorTreeNode.inl:357
 namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextMelee_SaveGame {

@@ -91,6 +91,7 @@
 #include "layout/CombatFlagsT_int.h"
 #include "layout/CombatNavmeshSearch.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x14086ead0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_Destroy_CombatPathingRequestGeneric_CombatPathingGoalPolicyCharge {
@@ -166,15 +167,11 @@ template void BSTArray<CombatStaticBlackboardMemberBase const*, BSTArrayHeapAllo
 
 // @f4 0x14086eb90  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_float_bool()
-{
-}
+template void BSTArray<BSTTuple<float,BSTTuple<unsigned int,bool>>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14086eba0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_DestructItems_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle()
-{
-}
+template void BSTArray<BSTTuple<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14086ebb0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -7266,97 +7263,13 @@ void CombatBehaviorTreeValueNodeT_GetValue_float_CombatBehaviorFunc1(DeferredCal
 }
 
 // @f4 0x1408767a0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_bool {
-// A BSTArray on a scrap heap, seen as its allocator and base parts.
-struct ScrapArrayParts {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
-                   uint32_t itemSize);  // reserves room for count items
-
-// src: reasoned name (BSScrapArray<T>::reserve, one instance of the template). Makes room for count items of
-// 0xc bytes through a temporary scrap-allocator functor.
-void BSTArray_InitialReserve_bool(ScrapArrayParts* array, uint32_t aiReserveSize)
-{
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&array->allocator), aiReserveSize, 0xc);
-}
-}   // namespace ns_BSTArray_InitialReserve_bool
+template bool BSTArray<BSTTuple<float,BSTTuple<unsigned int,bool>>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1408767e0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_CombatNavmeshSearchNode {
-// A BSTArray on a scrap heap, seen as its allocator and base parts.
-struct ScrapArrayParts {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-};
-
-void BSTArrayBase_InitialReserve(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count,
-                   uint32_t itemSize);  // reserves room for count items
-
-// src: reasoned name (BSScrapArray<T>::reserve, one instance of the template). Makes room for count items of
-// 0x40 bytes through a temporary scrap-allocator functor.
-void BSTArray_InitialReserve_CombatNavmeshSearchNode(ScrapArrayParts* array, uint32_t aiReserveSize)
-{
-    BSTArrayBase_InitialReserve(&array->base, BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&array->allocator), aiReserveSize, 0x40);
-}
-}   // namespace ns_BSTArray_InitialReserve_CombatNavmeshSearchNode
+template bool BSTArray<BSTTuple<CombatNavmeshSearchNode,BSFastNavmeshEdgeHandle>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140876880  bscore/BSTArray.inl:745
-namespace ns_BSTArray_Insert_bool {
-// addr: 0x140876880
-// src: PC_PDB_2019 0x140876880
-// src: reasoned layouts from the disassembly
-// BSTArray<BSTTuple<float,BSTTuple<unsigned int,bool> >,BSScrapArrayAllocator>::Insert
-
-extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-struct AllocatorFunctor {
-    void* vtbl;
-    void* allocator;
-};
-
-bool BSTArrayBase_InsertUninitialized(void* base, AllocatorFunctor& allocator, void* items,
-                   uint32_t capacity, uint32_t position, uint32_t itemSize);
-
-struct BSTTuple_unsigned_int_bool {
-    BSTTuple_unsigned_int_bool(const BSTTuple_unsigned_int_bool& rhs) : First(rhs.First), Second(rhs.Second)  // memberwise
-    {
-    }
-    uint32_t First;
-    bool Second;
-};
-
-struct BSTTuple_float_BSTTuple_unsigned_int_bool {
-    BSTTuple_float_BSTTuple_unsigned_int_bool(const BSTTuple_float_BSTTuple_unsigned_int_bool& rhs) : First(rhs.First), Second(rhs.Second)  // memberwise
-    {
-    }
-    float First;
-    BSTTuple_unsigned_int_bool Second;
-};
-
-struct BSTArray {
-    void* pScrapHeap;
-    BSTTuple_float_BSTTuple_unsigned_int_bool* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t pad;
-    uint32_t size;
-};
-
-bool BSTArray_Insert_bool(BSTArray* self, uint32_t aiIndex, const BSTTuple_float_BSTTuple_unsigned_int_bool& aValue) {
-    AllocatorFunctor functor;
-    functor.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    functor.allocator = self;
-    BSTTuple_float_BSTTuple_unsigned_int_bool* p = self->pBuffer;
-    bool bres = BSTArrayBase_InsertUninitialized(&self->size, functor, p, self->uiAllocSize, aiIndex, sizeof(BSTTuple_float_BSTTuple_unsigned_int_bool));
-    if (bres) {
-        p = &self->pBuffer[aiIndex];
-        new (p) BSTTuple_float_BSTTuple_unsigned_int_bool(aValue);
-    }
-    return bres;
-}
-}   // namespace ns_BSTArray_Insert_bool
+template bool BSTArray<BSTTuple<float,BSTTuple<unsigned int,bool>>, BSScrapArrayAllocator>::Insert(unsigned int, const BSTTuple<float,BSTTuple<unsigned int,bool>>&);
 
 // @f4 0x140876910  bscore/BSTArray.inl:763
 namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Insert {
@@ -7477,24 +7390,7 @@ int BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Insert(BSTArray_Comba
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_Insert
 
 // @f4 0x140876a60  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_InsertUninitialized_float_bool {
-// A BSTArray on the scrap heap (allocator first, then the count).
-struct ScrapArrayForResize : public BSScrapArrayAllocator, public BSTArrayBase {
-};
-
-void BSTArrayBase_InsertUninitialized(BSTArrayBase* base, const BSTArrayBase::IAllocatorFunctor& allocator, void* data,
-                   uint32_t capacity, uint32_t count, uint32_t itemSize);  // sets the item count, growing the block
-
-// src: reasoned name (BSScrapArray<T>::resize, one instance of the template). Sets the count to the given number of
-// 0xc-byte items, passing the current block and capacity with a scrap-allocator functor.
-void BSTArray_InsertUninitialized_float_bool(ScrapArrayForResize* array, uint32_t aiIndex)
-{
-    uint32_t capacity = array->capacity;
-    void* data = array->data;
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(array);
-    BSTArrayBase_InsertUninitialized(&(*array), allocator, data, capacity, aiIndex, 0xc);
-}
-}   // namespace ns_BSTArray_InsertUninitialized_float_bool
+template bool BSTArray<BSTTuple<float,BSTTuple<unsigned int,bool>>, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x140876aa0  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_InsertUninitialized_BSFastNavmeshEdgeHandle {

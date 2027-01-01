@@ -1,4 +1,7 @@
 // Functions of bsmain/BSMultiStreamInstanceTriShape in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
@@ -41,6 +44,9 @@ extern "C" void BSMultiStreamInstanceTriShape_CopyMembers(BSMultiStreamInstanceT
 
 // @f4 0x141cc2fd0  bsmain/BSMultiStreamInstanceTriShape.cpp:147
 namespace ns_BSMultiStreamInstanceTriShape_ctor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern "C" void BSTArrayBase_ctor(BSTArrayBase*);
 
@@ -691,44 +697,16 @@ uint32_t Find(BSMultiStreamInstanceTriShape_InstanceGroupPtrArray& arArray, BSMu
 }   // namespace ns_Find_BSMultiStreamInstanceTriShape_InstanceGroup_BSTArray
 
 // @f4 0x141cc5020  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_InstanceGroup {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor_BSMultiStreamInstanceTriShape(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_InstanceGroup
+namespace ns_BSTArray_ctor_InstanceGroup { struct InstanceGroup; }   // BSMultiStreamInstanceTriShape::InstanceGroup
+template BSTArray<ns_BSTArray_ctor_InstanceGroup::InstanceGroup*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141cc5040  bscore/BSTArray.inl:56
 namespace ns_BSTArray_ctor_GroupAttachTask {
-extern void BSTArrayBase_ctor(BSTArrayBase*);
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, BSTArrayBase::IAllocatorFunctor*, uint32_t, uint32_t);
-
-// src: REASONED initializes the array and reserves storage with the allocator identified by RTTI.
-uint8_t* InitializeHeapArrayFor18ByteEntries(uint8_t* fields, uint32_t aiReserveSize) {
-    BSTArrayHeapAllocator* heap = reinterpret_cast<BSTArrayHeapAllocator*>(fields);
-    BSTArrayHeapAllocator_ctor(heap);
-    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
-    BSTArrayBase_ctor(entries);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> callback(heap);
-    BSTArrayBase_InitialReserve(entries, &callback, aiReserveSize, 0x18);
-    return fields;
-}
+struct GroupAttachTask {
+    uint64_t f[3];   // size 0x18
+};
 }   // namespace ns_BSTArray_ctor_GroupAttachTask
+template BSTArray<ns_BSTArray_ctor_GroupAttachTask::GroupAttachTask, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x141cc50a0  bsmain/BSInstanceTriShape.h:41
 namespace ns_BSInstanceTriShape_ctor_uint64 {
@@ -862,54 +840,16 @@ BSMultiStreamInstanceTriShape::InstanceGroup::InstanceGroup(const NiPoint3& arCe
 }   // namespace ns_BSMultiStreamInstanceTriShape_InstanceGroup_ctor_ushort
 
 // @f4 0x141cc53d0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_InstanceGroup {
-struct BSMultiStreamInstanceTriShape_InstanceGroup;  // BSMultiStreamInstanceTriShape::InstanceGroup
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSMultiStreamInstanceTriShape::InstanceGroup*, BSTArrayHeapAllocator>
-struct BSMultiStreamInstanceTriShape_InstanceGroupPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_InstanceGroup();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSMultiStreamInstanceTriShape_InstanceGroupPtrArray::BSTArray_dtor_InstanceGroup()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_InstanceGroup
+namespace ns_BSTArray_dtor_InstanceGroup { struct InstanceGroup; }   // BSMultiStreamInstanceTriShape::InstanceGroup
+template BSTArray<ns_BSTArray_dtor_InstanceGroup::InstanceGroup*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141cc5410  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_GroupAttachTask {
-struct BSMultiStreamInstanceTriShape_GroupAttachTask;  // BSMultiStreamInstanceTriShape::GroupAttachTask
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSMultiStreamInstanceTriShape::GroupAttachTask, BSTArrayHeapAllocator>
-struct BSMultiStreamInstanceTriShape_GroupAttachTaskArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_GroupAttachTask();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct GroupAttachTask {
+    uint64_t f[3];   // size 0x18
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSMultiStreamInstanceTriShape_GroupAttachTaskArray::BSTArray_dtor_GroupAttachTask()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_dtor_GroupAttachTask
+template BSTArray<ns_BSTArray_dtor_GroupAttachTask::GroupAttachTask, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141cc5460  bsmain/BSMultiStreamInstanceTriShape.cpp:78
 namespace ns_BSMultiStreamInstanceTriShape_InstanceGroup_dtor {

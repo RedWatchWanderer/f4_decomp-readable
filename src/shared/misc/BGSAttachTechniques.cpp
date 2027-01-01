@@ -1,4 +1,7 @@
 // Functions of shared/misc/BGSAttachTechniques in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -1554,32 +1557,10 @@ int BSVisit_TraverseScenegraphAVObjects_EmitterVisitor(TraversalNode* node, Trav
 }
 
 // @f4 0x140173470  bscore/BSTArray.inl:43
-namespace ns_BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_ctor {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_ctor(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_ctor
+template BSTArray<BSPSysArrayEmitter*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140173490  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_BGSAttachTechniques {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_BGSAttachTechniques(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_BGSAttachTechniques
+template BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140173760  shared/misc/BGSAttachTechniques.cpp:110
 void BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(void* apThis);
@@ -1592,6 +1573,9 @@ void* BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_ctor(void* apThis)
 
 // @f4 0x140173810
 namespace ns_BGSParticleArrayAttach_CollectEmitterPolicy_ctor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
@@ -1623,29 +1607,7 @@ CollectEmitterPolicy::CollectEmitterPolicy()
 }   // namespace ns_BGSParticleArrayAttach_CollectEmitterPolicy_ctor
 
 // @f4 0x1401738c0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_dtor {
-struct BSPSysArrayEmitter;  // BSPSysArrayEmitter
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSPSysArrayEmitter*, BSTArrayHeapAllocator>
-struct BSPSysArrayEmitterPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSPSysArrayEmitterPtrArray::BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_dtor
+template BSTArray<BSPSysArrayEmitter*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140173900  bscore/BSTArray.inl:155
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor {

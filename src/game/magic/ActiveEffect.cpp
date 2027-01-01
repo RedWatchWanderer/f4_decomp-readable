@@ -1,4 +1,8 @@
 // Functions of game/magic/ActiveEffect in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
@@ -59,6 +63,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSStringT_char_DynamicMemoryManagementPol.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x140c4e190  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActiveEffect_lambda_3917b636_operator_call {
@@ -2705,62 +2710,10 @@ void ReplaceTagsWithText<ActiveEffectReplaceTagsFunc>(BSString& aInOutText, Acti
 }   // namespace ns_ReplaceTagsWithText_ActiveEffectReplaceTagsFunc
 
 // @f4 0x140c51790  bscore/BSScrapArray.inl:35
-namespace ns_BSScrapArray_unsigned_short_ctor_uint {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSScrapArray<ushort>: a BSTArray<ushort, BSScrapArrayAllocator>.
-class UshortScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSScrapArray::BSScrapArray(uint)  // src: modding community (Buffout 4 PDB)
-    UshortScrapArray* BSScrapArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-UshortScrapArray* UshortScrapArray::BSScrapArray(uint32_t auiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, sizeof(uint16_t));
-    return this;
-}
-}   // namespace ns_BSScrapArray_unsigned_short_ctor_uint
+template BSScrapArray<unsigned short>::BSScrapArray(unsigned int);
 
 // @f4 0x140c51820  bscore/BSTArray.inl:56
-namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_ctor_uint {
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<ushort, BSScrapArrayAllocator>
-class UshortScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    UshortScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-UshortScrapBSTArray* UshortScrapBSTArray::BSTArray(uint32_t aiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, sizeof(uint16_t));
-    return this;
-}
-}   // namespace ns_BSTArray_unsigned_short_BSScrapArrayAllocator_ctor_uint
+template BSTArray<unsigned short, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140c518f0  game/magic/ActiveEffect.cpp:62
 namespace ns_CollectUsedUniqueIDsFunctor_ctor {

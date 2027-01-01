@@ -111,6 +111,7 @@
 #include "layout/CombatTargetLocationSearch.h"
 #include "layout/NiPointer_CombatTargetLocationSearch.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x141091de0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatTargetMap_lambda_3917b636_operator_call {
@@ -9687,30 +9688,7 @@ bool CombatTargetLocationAngle::CheckAngle(float afAngle, float afAngleMult)
 }   // namespace ns_CombatTargetLocationAngle_CheckAngle_float_CombatTargetMap
 
 // @f4 0x14109d380  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Clear {
-class NiAVObject {
-public:
-    uint8_t pad0[0x8];
-    void* unk08;
-};
-
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
-
-class NiCamera : public NiAVObject {
-public:
-    void BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Clear(bool enable);
-};
-
-void NiCamera::BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Clear(bool abFreeMemory)
-{
-    if (unk08) {
-        if (abFreeMemory) {
-            BSScrapArrayAllocator_Deallocate(this);
-        }
-        *((uint32_t*)this + 6) = 0;
-    }
-}
-}   // namespace ns_BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Clear
+template void BSTArray<BSTTuple<float,unsigned int>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x14109d3b0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatTargetLocationData_BSTArrayHeapAllocator_Clear {
@@ -10619,9 +10597,7 @@ void BSTScatterTableKernel_DestructEntry_CombatTargetReservation(BSTScatterTable
 
 // @f4 0x14109e490  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
-void BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_DestructItems()
-{
-}
+template void BSTArray<BSTTuple<float,unsigned int>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14109e4a0  bscore/BSTArray.inl:1452
 // Does nothing (an empty override or callback).
@@ -11800,25 +11776,7 @@ unsigned int BSTScatterTableKernel_HashToIndex_CombatTargetReservation(layout::B
 }
 
 // @f4 0x14109ffd0  bscore/BSTArray.inl:1486
-namespace ns_BSTArray_InitialReserve_CombatTargetMap {
-// Reserve the first block through the allocator functor.
-bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
-
-// A BSScrapArray of pointers: the allocator, then the element count.
-struct ScrapPointerArray {
-    BSScrapArrayAllocator allocator;  // 00
-    BSTArrayBase base;                // 18
-
-    bool BSTArray_InitialReserve_CombatTargetMap(uint32_t capacity);
-};
-
-// Reserve room for `capacity` pointers.
-bool ScrapPointerArray::BSTArray_InitialReserve_CombatTargetMap(uint32_t aiReserveSize)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
-    return BSTArrayBase_InitialReserve(&base, functor, aiReserveSize, sizeof(void*));
-}
-}   // namespace ns_BSTArray_InitialReserve_CombatTargetMap
+template bool BSTArray<BSTTuple<float,unsigned int>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x1410a0030  bscore/BSTArray.inl:745
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_Insert {
@@ -11848,43 +11806,7 @@ bool BSTArray_unsigned_int_BSTArrayHeapAllocator_Insert(BSTArrayInt* array, uint
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_Insert
 
 // @f4 0x1410a00a0  bscore/BSTArray.inl:745
-namespace ns_BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Insert {
-struct BSTTuple_float_unsigned_int
-{
-    BSTTuple_float_unsigned_int(const BSTTuple_float_unsigned_int& other) : First(other.First), Second(other.Second) {}
-
-    float First;     // 0x00
-    uint32_t Second;     // 0x04
-};
-
-class ScrapHeap;
-class BSScrapArrayAllocator
-{
-public:
-    ScrapHeap* heap;                 // 0x00
-    BSTTuple_float_unsigned_int* data;    // 0x08
-    uint32_t capacity;          // 0x10
-};
-
-class ScrapArray : public BSScrapArrayAllocator
-{
-public:
-    BSTArrayBase base;          // 0x18
-};
-
-bool BSTArrayBase_InsertUninitialized(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& allocator, void* data, uint32_t capacity, uint32_t index, uint32_t itemSize);
-
-bool BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Insert(ScrapArray* array, uint32_t aiIndex, const BSTTuple_float_unsigned_int* aValue)
-{
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-    uint32_t capacity = array->capacity;
-    BSTTuple_float_unsigned_int* data = array->data;
-    bool bres = BSTArrayBase_InsertUninitialized(&array->base, functor, data, capacity, aiIndex, sizeof(BSTTuple_float_unsigned_int));
-    if (bres)
-        new (array->data + aiIndex) BSTTuple_float_unsigned_int(*aValue);
-    return bres;
-}
-}   // namespace ns_BSTArray_BSTTuple_float_unsigned_int_BSScrapArrayAllocator_Insert
+template bool BSTArray<BSTTuple<float,unsigned int>, BSScrapArrayAllocator>::Insert(unsigned int, const BSTTuple<float,unsigned int>&);
 
 // @f4 0x1410a0120  bscore/BSTArray.inl:763
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Insert {
@@ -11916,26 +11838,7 @@ void Array::BSTArray_unsigned_int_BSTArrayHeapAllocator_InsertUninitialized(uint
 }   // namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_InsertUninitialized
 
 // @f4 0x1410a01f0  bscore/BSTArray.inl:1024
-namespace ns_BSTArray_InsertUninitialized_CombatTargetMap {
-uint32_t BSTArrayBase_InsertUninitialized(char*, void*, char*, uint32_t, uint32_t, uint32_t);
-extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t BSTArray_InsertUninitialized_CombatTargetMap(char* self, uint32_t aiIndex)
-{
-    struct Local30 {
-        char* f0;
-        char* f8;
-    };
-    Local30 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x10));
-    char* value2 = *reinterpret_cast<char**>((self + 0x8));
-    out1.f8 = self;
-    out1.f0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    uint32_t result3 = BSTArrayBase_InsertUninitialized((self + 0x18), &out1, value2, value1, aiIndex, 0x8);
-    return result3;
-}
-}   // namespace ns_BSTArray_InsertUninitialized_CombatTargetMap
+template bool BSTArray<BSTTuple<float,unsigned int>, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x1410a0230  bscore/BSTArray.inl:1024
 namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_InsertUninitialized {

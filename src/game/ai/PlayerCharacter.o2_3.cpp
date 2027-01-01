@@ -33,6 +33,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x140eee710  bscore/bstevent.h:131
 namespace DaysJailed { struct Event; }
@@ -976,25 +977,7 @@ void BSTArray_MagicItem_ptr_BSTSmallArrayHeapAllocator_32::BSTArray_MagicItem_BS
 }   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Remove
 
 // @f4 0x140ef2860  bscore/BSTArray.inl:1040
-namespace ns_BSTArray_Remove_float {
-void BSTArray_Remove_float(void* storage, uint32_t aiIndex, uint32_t aiHowMany)
-{
-    struct ArrayStorage {
-        BSTArrayHeapAllocator allocator;
-        BSTArrayBase elements;
-    };
-    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
-
-    if (aiHowMany == array->elements.size) {
-        if (array->allocator.data)
-            array->elements.size = 0;
-    } else {
-        array->elements.MoveItems(array->allocator.data, aiIndex, aiIndex + aiHowMany,
-                                  array->elements.size - aiIndex - aiHowMany, 8);
-        array->elements.size -= aiHowMany;
-    }
-}
-}   // namespace ns_BSTArray_Remove_float
+template void BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140ef28c0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Remove {
@@ -4370,46 +4353,12 @@ uint64_t* BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_begin(TaggedPointer* 
 }
 
 // @f4 0x140efa580  bscore/BSTArray.inl:286
-namespace ns_BSTArray_begin_TESObjectREFR {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_begin_TESObjectREFR(BSTArray* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_begin_TESObjectREFR
+template BSTArrayIterator<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>> BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa5a0  bscore/BSTArray.inl:286
-namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_begin {
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
-
-struct BSTArray_BSTTuple_NiPointer_NiLight_bool {
-    void* pBuffer;
-    int unused08;
-    int unused0c;
-    int iSize;
-};
-
-void* BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_begin(BSTArray_BSTTuple_NiPointer_NiLight_bool* self, void* out)
-{
-    if (self->iSize == 0)
-        *(void**)out = 0;
-    else
-        *(void**)out = self->pBuffer;
-    return out;
-}
-}   // namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_begin
+template BSTArrayIterator<BSTTuple<NiPointer<NiLight>,bool>> BSTArray<BSTTuple<NiPointer<NiLight>,bool>, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa5c0  bscore/BSTArray.inl:276
 // Copies a value or zero into the output slot depending on a flag. // src: reasoned name
@@ -4664,35 +4613,10 @@ void** BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_end(SmallBufferArray* a1
 }
 
 // @f4 0x140efaf30  bscore/BSTArray.inl:308
-namespace ns_BSTArray_end_BSPointerHandle {
-extern "C" uint64_t* BSTArray_end_BSPointerHandle(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t vtable_ptr = *reinterpret_cast<uint64_t*>(self);
-        uint64_t offset = static_cast<uint64_t>(count) * 8;
-        *dest = vtable_ptr + offset;
-    }
-
-    return dest;
-}
-}   // namespace ns_BSTArray_end_BSPointerHandle
+template BSTArrayIterator<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>> BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efaf60  bscore/BSTArray.inl:308
-extern "C" uint64_t* BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_end(SourceStruct* self, uint64_t* dest) {
-    uint32_t count = self->unk_0x10;
-
-    if (count == 0) {
-        *dest = 0;
-    } else {
-        uint64_t offset = static_cast<uint64_t>(count) << 4;
-        *dest = self->unk_0x00 + offset;
-    }
-
-    return dest;
-}
+template BSTArrayIterator<BSTTuple<NiPointer<NiLight>,bool>> BSTArray<BSTTuple<NiPointer<NiLight>,bool>, BSTArrayHeapAllocator>::end();
 
 // @f4 0x140efaf80  bscore/BSTArray.inl:297
 template BSTArrayConstIterator<BGSInstancedQuestObjective> BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::end() const;

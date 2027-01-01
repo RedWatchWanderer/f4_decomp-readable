@@ -64,28 +64,14 @@
 #include "layout/BSTList_CollisionSoundHistoryItem.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "shared/BSTTuple.h"
 
 // @f4 0x140d4aed0  bscore/BSTArray.inl:731
 namespace MainStatus { struct StageEvent; }
 template unsigned int BSTArray<BSTEventSink<MainStatus::StageEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140d4af10  bscore/BSTArray.inl:731
-namespace ns_BSTArray_AddUninitialized_BSTTuple_float_BSPointerHandle_Actor {
-struct BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215;  // BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
-
-// BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>
-struct BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
-};
-
-// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
-uint32_t BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array::AddUninitialized()
-{
-    uint32_t currentCapacity = capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
-    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>) */);
-}
-}   // namespace ns_BSTArray_AddUninitialized_BSTTuple_float_BSPointerHandle_Actor
+template unsigned int BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140d4af50  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSTPoint2 {
@@ -350,25 +336,7 @@ class UserEventEnabledEvent;
 template void BSTArray<BSTEventSink<UserEventEnabledEvent>*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d4b3b0  bscore/BSTArray.inl:1188
-namespace ns_BSTArray_Clear_BSTTuple_float_BSPointerHandle_Actor {
-struct BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215;  // BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
-
-// BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>
-struct BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
-    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
-};
-
-// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
-void BSTTupleFloatBSPointerHandleActorBSUntypedPointerHandle215Array::Clear(bool abFreeMemory)
-{
-    if (data) {
-        if (abFreeMemory) {
-            Deallocate();
-        }
-        size = 0;
-    }
-}
-}   // namespace ns_BSTArray_Clear_BSTTuple_float_BSPointerHandle_Actor
+template void BSTArray<BSTTuple<float,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140d4b3e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_MovementControllerActiveSetDescription_Description {

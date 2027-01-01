@@ -1,4 +1,8 @@
 // Functions of bsshader/DrawWorld in the original source (src: PDB 1.10.155).
+#define BSSCRAPARRAY_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -67,6 +71,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
+#include "BSScrapArray.inl"
 
 // @f4 0x14284d120  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -4574,86 +4579,15 @@ template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<Lambda>(N
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_f68f0bc2
 
 // @f4 0x142858720  bscore/BSScrapArray.inl:35
-namespace ns_BSScrapArray_BSDeferredDecal_BSDFDecal_ctor {
-class BSDeferredDecal_BSDFDecal;  // BSDeferredDecal::BSDFDecal
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSScrapArray<BSDeferredDecal::BSDFDecal*>: a BSTArray<BSDeferredDecal::BSDFDecal*, BSScrapArrayAllocator>.
-class BSDeferredDecal_BSDFDecalPtrScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSScrapArray::BSScrapArray(uint)  // src: modding community (Buffout 4 PDB)
-    BSDeferredDecal_BSDFDecalPtrScrapArray* BSScrapArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-BSDeferredDecal_BSDFDecalPtrScrapArray* BSDeferredDecal_BSDFDecalPtrScrapArray::BSScrapArray(uint32_t auiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, auiReserveSize, sizeof(BSDeferredDecal_BSDFDecal*));
-    return this;
-}
-}   // namespace ns_BSScrapArray_BSDeferredDecal_BSDFDecal_ctor
+namespace BSDeferredDecal { class BSDFDecal; }
+template BSScrapArray<BSDeferredDecal::BSDFDecal*>::BSScrapArray(unsigned int);
 
 // @f4 0x142858790  bscore/BSTArray.inl:56
-namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_ctor {
-class BSDeferredDecal_BSDFDecal;  // BSDeferredDecal::BSDFDecal
-class ScrapHeap;
-
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(BSTArrayBase* array);
-// BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t count, uint32_t itemSize);
-
-// BSTArray<BSDeferredDecal::BSDFDecal*, BSScrapArrayAllocator>
-class BSDeferredDecal_BSDFDecalPtrScrapBSTArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    // BSTArray::BSTArray(uint)  // src: modding community (Buffout 4 PDB)
-    BSDeferredDecal_BSDFDecalPtrScrapBSTArray* BSTArray(uint32_t count);
-};
-
-// Constructs an empty array and reserves room for count items.
-BSDeferredDecal_BSDFDecalPtrScrapBSTArray* BSDeferredDecal_BSDFDecalPtrScrapBSTArray::BSTArray(uint32_t aiReserveSize)
-{
-    heap = nullptr;
-    data = nullptr;
-    capacity = 0;
-    BSTArrayBase_ctor(this);
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    BSTArrayBase_InitialReserve(this, functor, aiReserveSize, sizeof(BSDeferredDecal_BSDFDecal*));
-    return this;
-}
-}   // namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_ctor
+namespace BSDeferredDecal { class BSDFDecal; }
+template BSTArray<BSDeferredDecal::BSDFDecal*, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x142858800  bscore/BSTArray.inl:43
-namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_ctor {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
-};
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_NiBound_BSTArrayHeapAllocator_ctor(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
-}   // namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_ctor
+template BSTArray<NiBound const*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x142858820  bscore/BSTArray.inl:43
 extern "C" {
@@ -4671,6 +4605,9 @@ void* BSTArray_BSCullingGroup_BSTAlignedHeapArrayAllocator_16_Allocator_ctor(voi
 
 // @f4 0x142858870  bsmain/BSGeometryListCullingProcess.h:55
 namespace ns_BSGeometryListCullingProcess_ctor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 // src: PC_PDB_2019 0x142858870 (BSShader/DrawWorld.cpp)
 // BSGeometryListCullingProcess::BSGeometryListCullingProcess: culling process that collects the visible geometry into
 // a flat list with alpha groups.
@@ -4735,80 +4672,16 @@ BSGeometryListCullingProcess::BSGeometryListCullingProcess(NiVisibleArray* apVis
 }   // namespace ns_BSGeometryListCullingProcess_ctor
 
 // @f4 0x142858bc0
-namespace ns_BSScrapArray_BSDeferredDecal_BSDFDecal_dtor {
-struct BSScrapArray_BSDeferredDecal_BSDFDecal_ptr {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_BSDeferredDecal_BSDFDecal_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSScrapArray_BSDeferredDecal_BSDFDecal_ptr* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSScrapArray_BSDeferredDecal_BSDFDecal_ptr::BSScrapArray_BSDeferredDecal_BSDFDecal_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSScrapArray_BSDeferredDecal_BSDFDecal_dtor
+namespace BSDeferredDecal { class BSDFDecal; }
+template BSScrapArray<BSDeferredDecal::BSDFDecal*>::~BSScrapArray();
 
 // @f4 0x142858bf0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_dtor {
-struct BSTArray_BSDeferredDecal_BSDFDecal_ptr_BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(BSTArray_BSDeferredDecal_BSDFDecal_ptr_BSScrapArrayAllocator* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void BSTArray_BSDeferredDecal_BSDFDecal_ptr_BSScrapArrayAllocator::BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_dtor()
-{
-    if (pBuffer) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace ns_BSTArray_BSDeferredDecal_BSDFDecal_BSScrapArrayAllocator_dtor
+namespace BSDeferredDecal { class BSDFDecal; }
+template BSTArray<BSDeferredDecal::BSDFDecal*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x142858c20  bscore/BSTArray.inl:155
-namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_dtor {
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<NiBound*, BSTArrayHeapAllocator>
-struct NiBoundPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_NiBound_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void NiBoundPtrArray::BSTArray_NiBound_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_NiBound_BSTArrayHeapAllocator_dtor
+template BSTArray<NiBound const*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x142858c60  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSCullingGroup_BSTAlignedHeapArrayAllocator_16_Allocator_dtor {

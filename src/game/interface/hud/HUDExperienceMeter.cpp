@@ -1,4 +1,9 @@
 // Functions of game/interface/hud/HUDExperienceMeter in the original source (src: PDB 1.10.155).
+#define BSSPINLOCK_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
+#define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -512,35 +517,17 @@ void* BSTGlobalEvent_Notify_BSTValueRequestEvent_ExperienceMeterDisplayEvent(voi
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
 // @f4 0x140a2efa0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_BSTValueRequestEvent_ExperienceMeterDisplayEvent(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_BSTValueRequestEvent_ExperienceMeterDisplayEvent
+template<class T0> class BSTValueRequestEvent;
+template BSTArray<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140a2efc0  bscore/BSTArray.inl:43
-namespace ns_BSTArray_ctor_BSTEventSink_ExperienceMeterDisplayEvent {
-void BSTArrayHeapAllocator_ctor(void* alloc);
-void BSTArrayBase_ctor(void* base);
-struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
-// Constructs the array's allocator and base.
-Obj* BSTArray_ctor_BSTEventSink_ExperienceMeterDisplayEvent(Obj* self)
-{
-    BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->base);
-    return self;
-}
-}   // namespace ns_BSTArray_ctor_BSTEventSink_ExperienceMeterDisplayEvent
+template BSTArray<BSTEventSink<ExperienceMeterDisplayEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140a2f010  bscore/bstevent.h:126
 namespace ns_BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ctor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -569,33 +556,7 @@ BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent::BSTEventSource_
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_ctor
 
 // @f4 0x140a2f080  bscore/bstevent.h:126
-namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_ctor {
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-extern void BSTArrayBase_ctor(BSTArrayBase* base);
-
-// BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
-struct EventSinkArray {
-    EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_ExperienceMeterDisplayEvent {
-public:
-    BSTEventSource_ExperienceMeterDisplayEvent();
-    EventSourceSpinLock mLock;
-    EventSinkArray pSinksA;
-    EventSinkArray pPendingRegistersA;
-    EventSinkArray pPendingUnregistersA;
-    bool cNotifying;
-};
-
-// src: modding community (BSTEventSource<Event> default constructor; the event type is not recoverable here)
-BSTEventSource_ExperienceMeterDisplayEvent::BSTEventSource_ExperienceMeterDisplayEvent() : cNotifying(false)
-{
-}
-}   // namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_ctor
+template BSTEventSource<ExperienceMeterDisplayEvent>::BSTEventSource();
 
 // @f4 0x140a2f210  bscore/BSTValueEvent.h:192
 namespace ns_BSTValueEventSink_ExperienceMeterDisplayEvent_ctor {
@@ -654,54 +615,11 @@ BSTValueEventSink_ExperienceMeterDisplayEvent::BSTValueEventSink_ExperienceMeter
 }   // namespace ns_BSTValueEventSink_ExperienceMeterDisplayEvent_ctor
 
 // @f4 0x140a2f490  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
-struct BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEvent;  // BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>*, BSTArrayHeapAllocator>
-struct BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BSTValueRequestEvent_ExperienceMeterDisplayEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkBSTValueRequestEventExperienceMeterDisplayEventPtrArray::BSTArray_dtor_BSTValueRequestEvent_ExperienceMeterDisplayEvent()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_BSTValueRequestEvent_ExperienceMeterDisplayEvent
+template<class T0> class BSTValueRequestEvent;
+template BSTArray<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140a2f4d0  bscore/BSTArray.inl:155
-namespace ns_BSTArray_dtor_BSTEventSink_ExperienceMeterDisplayEvent {
-struct BSTEventSinkExperienceMeterDisplayEvent;  // BSTEventSink<ExperienceMeterDisplayEvent>
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSTEventSink<ExperienceMeterDisplayEvent>*, BSTArrayHeapAllocator>
-struct BSTEventSinkExperienceMeterDisplayEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BSTEventSink_ExperienceMeterDisplayEvent();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
-};
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSTEventSinkExperienceMeterDisplayEventPtrArray::BSTArray_dtor_BSTEventSink_ExperienceMeterDisplayEvent()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
-}   // namespace ns_BSTArray_dtor_BSTEventSink_ExperienceMeterDisplayEvent
+template BSTArray<BSTEventSink<ExperienceMeterDisplayEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140a2f540
 namespace ns_BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_dtor {
@@ -745,40 +663,7 @@ void BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent::BSTEventSo
 }   // namespace ns_BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_dtor
 
 // @f4 0x140a2f5e0
-namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_dtor {
-extern void BSTArrayBase_dtor(BSTArrayBase* base) throw();
-extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator) throw();
-
-struct HeapArray {
-    ~HeapArray()
-    {
-        if (allocator.data) {
-            allocator.Deallocate();
-            base.size = 0;
-        }
-        BSTArrayBase_dtor(&base);
-        BSTArrayHeapAllocator_dtor(&allocator);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-class ArrayOwner {
-public:
-    ~ArrayOwner() throw();
-
-    void* unk00;
-    HeapArray first;
-    HeapArray second;
-    HeapArray third;
-};
-
-// src: reasoned name (destroys the three member arrays)
-ArrayOwner::~ArrayOwner() throw()
-{
-}
-}   // namespace ns_BSTEventSource_ExperienceMeterDisplayEvent_dtor
+template BSTEventSource<ExperienceMeterDisplayEvent>::~BSTEventSource();
 
 // @f4 0x140a2f6f0  bscore/BSTValueEvent.h:201
 namespace ns_BSTValueEventSink_ExperienceMeterDisplayEvent_dtor {

@@ -1,4 +1,7 @@
 // Functions of bsshader/BSBatchRenderer in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
+#define BSTARRAYNOTHROW_SPECIAL_MEMBERS
+#define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
@@ -25,6 +28,9 @@
 
 // @f4 0x14287daf0  bsshader/BSBatchRenderer.cpp:115
 namespace ns_BSBatchRenderer_ctor {
+// plain data here: this function runs the constructors or destructors itself
+struct BSTArrayBase { uint32_t size; };
+class BSTArrayHeapAllocator { public: void* data; uint32_t capacity; };
 struct HeapManager;
 extern HeapManager MemoryManager_Instance_cbuffer;
 extern unsigned MemoryManager_Instance_uiinitFence;
@@ -3294,25 +3300,11 @@ bool BSBatchRenderer_lambda_c45c5823_helper_func_cdecl(void* aHandle)
 
 // @f4 0x142882390  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_BSBatchRenderer {
-// The allocator and the count are built by their own constructors, which the
-// shared headers do not declare yet: they are called by placeholder.
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-void BSTArrayBase_ctor(BSTArrayBase* self);
-
-// A record's dynamic array: the heap allocator first, its count at 0x10.
-struct RecordArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase count;
+struct CommandBufferPassesDataEntry {
+    uint64_t f[2];   // size 0x10
 };
-
-// Builds the allocator and the count of the array inside a record.
-RecordArray* BSTArray_ctor_BSBatchRenderer(RecordArray* self)
-{
-    BSTArrayHeapAllocator_ctor(&self->allocator);
-    BSTArrayBase_ctor(&self->count);
-    return self;
-}
 }   // namespace ns_BSTArray_ctor_BSBatchRenderer
+template BSTArray<ns_BSTArray_ctor_BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1428823b0  bscore/BSTArray.inl:43
 extern "C" {
@@ -3330,53 +3322,19 @@ void* BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_ctor(void* array)
 
 // @f4 0x142882540  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_BSBatchRenderer {
-struct BSBatchRenderer_CommandBufferPassesDataEntry;  // BSBatchRenderer::CommandBufferPassesDataEntry
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>
-struct BSBatchRenderer_CommandBufferPassesDataEntryArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_dtor_BSBatchRenderer();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct CommandBufferPassesDataEntry {
+    uint64_t f[2];   // size 0x10
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSBatchRenderer_CommandBufferPassesDataEntryArray::BSTArray_dtor_BSBatchRenderer()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_dtor_BSBatchRenderer
+template BSTArray<ns_BSTArray_dtor_BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x142882580  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_dtor {
-struct BSBatchRenderer_PassGroup;  // BSBatchRenderer::PassGroup
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_dtor(BSTArrayBase* array);
-// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>
-struct BSBatchRenderer_PassGroupArray : BSTArrayHeapAllocator, BSTArrayBase {
-    void BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+struct PassGroup {
+    uint64_t f[2];   // size 0x10
 };
-
-// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
-void BSBatchRenderer_PassGroupArray::BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_dtor()
-{
-    if (data) {
-        Deallocate();
-        size = 0;
-    }
-    BSTArrayBase_dtor(this);
-    BSTArrayHeapAllocator_dtor(this);
-}
 }   // namespace ns_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_dtor
+template BSTArray<ns_BSTArray_BSBatchRenderer_PassGroup_BSTArrayHeapAllocator_dtor::PassGroup, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x142882770
 namespace ns_BSBatchRenderer_GeometryGroup_vector_deleting_dtor {
