@@ -2827,7 +2827,7 @@ extern "C" bool BSDismember_FindRootFunctor_DoFind(void* a, void* b);
 
 struct Vtbl {
     uint8_t unk00[0x20];
-    void* (__fastcall* fn20)(void* self);
+    void* (__fastcall* IsNode)(void* self);
 };
 
 struct Obj {
@@ -2841,7 +2841,7 @@ struct Holder {
 
 extern "C" int BSDismember_lambda_ba8e1b11_operator_call(Holder* self, Obj* apChild)
 {
-    void* pn = apChild->vtable->fn20(apChild);
+    void* pn = apChild->vtable->IsNode(apChild);
     if (pn != nullptr) {
         if (BSDismember_FindRootFunctor_DoFind(self->__this, pn)) {
             ++*self->count;

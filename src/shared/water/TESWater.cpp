@@ -683,7 +683,7 @@ struct TESWaterDisplacement {
 
 struct Vtbl {
     uint8_t unk00[0x40];
-    void* (__fastcall* fn40)(void*);
+    void* (__fastcall* IsGeometry)(void*);
 };
 
 struct Obj {
@@ -702,7 +702,7 @@ extern "C" int TESWaterDisplacement_SetStencilBit(TESWaterDisplacement* self)
             void* p = self->spDisplacementGeometry;
             if (p != nullptr) {
                 Vtbl* vtbl = *reinterpret_cast<Vtbl**>(p);
-                void* pdispgeom = vtbl->fn40(p);
+                void* pdispgeom = vtbl->IsGeometry(p);
                 if (pdispgeom != nullptr) {
                     uint32_t ecx = self->uiStencilBit;
                     Obj* o = *reinterpret_cast<Obj**>(static_cast<uint8_t*>(pdispgeom) + 0x138);

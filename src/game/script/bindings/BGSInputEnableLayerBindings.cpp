@@ -71,7 +71,7 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x198];
-    void* (__fastcall* get198)(Cls* self);
+    void* (__fastcall* GetObjectHandlePolicy)(Cls* self);
 };
 
 struct Obj {
@@ -80,15 +80,15 @@ struct Obj {
 
 struct Vtbl2 {
     uint8_t unk00[0x38];
-    void* (__fastcall* call38)(Obj* self, uint32_t a2, void* a3);
+    void* (__fastcall* GetHandleForObject)(Obj* self, uint32_t a2, void* a3);
 };
 
 extern "C" void GameScript_mem_InputEnableLayer_Delete(Cls* apVM, uint32_t auiStackID, void* apSelf)
 {
-    void* r = reinterpret_cast<Vtbl*>(apVM->vtbl)->get198(apVM);
+    void* r = reinterpret_cast<Vtbl*>(apVM->vtbl)->GetObjectHandlePolicy(apVM);
     void* g = BSTSingletonSDMBase_pinstanceS_GameVM;
     Obj* obj = static_cast<Obj*>(r);
-    void* out = reinterpret_cast<Vtbl2*>(obj->vtbl)->call38(obj, 0xa4, apSelf);
+    void* out = reinterpret_cast<Vtbl2*>(obj->vtbl)->GetHandleForObject(obj, 0xa4, apSelf);
     GameVM_ForceReleaseObject(g, out);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_Delete

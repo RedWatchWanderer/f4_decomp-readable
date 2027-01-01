@@ -5591,7 +5591,7 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x2b8];
-    void* (__fastcall* fn2b8)(void*);
+    void* (__fastcall* GetBaseInstanceData)(void*);
 };
 
 struct Obj {
@@ -5608,7 +5608,7 @@ extern "C" void WeaponProperties_GetOriginalRangedData(Cls* arData, Obj* apObj)
     if (apObj == nullptr) {
         return;
     }
-    Res* res = static_cast<Res*>(apObj->vtable->fn2b8(apObj));
+    Res* res = static_cast<Res*>(apObj->vtable->GetBaseInstanceData(apObj));
     Cls* porigranged = res->ptr98;
     if (porigranged != nullptr) {
         arData->unk00 = porigranged->unk00;
@@ -7500,7 +7500,7 @@ struct WeaponProperties_ModfDamageToWeaponMult_Sub {
 
 struct WeaponProperties_ModfDamageToWeaponMult_Vtbl {
     uint8_t unk00[0x2b8];
-    WeaponProperties_ModfDamageToWeaponMult_Sub* (__fastcall* func2b8)(void*);
+    WeaponProperties_ModfDamageToWeaponMult_Sub* (__fastcall* GetBaseInstanceData)(void*);
 };
 
 struct TESBoundObject {
@@ -7511,9 +7511,9 @@ extern "C" void WeaponProperties_ModfDamageToWeaponMult(InstanceData* arData, vo
 {
     float xmm2;
     if (apObj != nullptr) {
-        WeaponProperties_ModfDamageToWeaponMult_Sub* result = apObj->vtable->func2b8(apObj);
+        WeaponProperties_ModfDamageToWeaponMult_Sub* result = apObj->vtable->GetBaseInstanceData(apObj);
         if (result != nullptr) {
-            WeaponProperties_ModfDamageToWeaponMult_Sub* result2 = apObj->vtable->func2b8(apObj);
+            WeaponProperties_ModfDamageToWeaponMult_Sub* result2 = apObj->vtable->GetBaseInstanceData(apObj);
             xmm2 = result2->unkdc;
         } else {
             xmm2 = 0.0f;

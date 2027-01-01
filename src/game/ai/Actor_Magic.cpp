@@ -6766,9 +6766,9 @@ extern "C" void MagicItem_Preload(void* self);
 
 struct VTable {
     uint64_t unk_field_1[105];
-    uint32_t (__fastcall* func348)(void* self);
+    uint32_t (__fastcall* GetCastingType)(void* self);
     uint64_t unk_field_2;
-    uint32_t (__fastcall* func358)(void* self);
+    uint32_t (__fastcall* GetDelivery)(void* self);
 };
 
 struct Object {
@@ -6778,8 +6778,8 @@ struct Object {
 extern "C" int32_t Actor_Magic_lambda_656e4340_operator_call(void* unused, Object* apEnch)
 {
     if (apEnch != nullptr) {
-        if (apEnch->vtable->func348(apEnch) == 0) {
-            if (apEnch->vtable->func358(apEnch) == 0) {
+        if (apEnch->vtable->GetCastingType(apEnch) == 0) {
+            if (apEnch->vtable->GetDelivery(apEnch) == 0) {
                 MagicItem_Preload(apEnch);
             }
         }
@@ -6820,9 +6820,9 @@ extern "C" void MagicItem_Unload(void* self, uint8_t flag);
 
 struct VTable {
     uint64_t unk_field_1[105];
-    int32_t (__fastcall* func348)(void* self);
+    int32_t (__fastcall* GetCastingType)(void* self);
     uint64_t unk_field_2;
-    int32_t (__fastcall* func358)(void* self);
+    int32_t (__fastcall* GetDelivery)(void* self);
 };
 
 struct Object {
@@ -6832,8 +6832,8 @@ struct Object {
 extern "C" int32_t Actor_Magic_lambda_d7f70a92_operator_call(void* self, Object* apEnch)
 {
     if (apEnch != nullptr) {
-        if (apEnch->vtable->func348(apEnch) == 0) {
-            if (apEnch->vtable->func358(apEnch) == 0) {
+        if (apEnch->vtable->GetCastingType(apEnch) == 0) {
+            if (apEnch->vtable->GetDelivery(apEnch) == 0) {
                 MagicItem_Unload(apEnch, 1);
             }
         }

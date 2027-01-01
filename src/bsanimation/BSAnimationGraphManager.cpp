@@ -1633,7 +1633,7 @@ struct BSScriptVariable {
 // used here is at +0x70.  src: reasoned name (call site)
 struct BSScriptReporterVtbl {
     uint8_t pad00[0x70];                                          // 0x00
-    void (__fastcall* reportValue)(void* self, void** value);      // 0x70
+    void (__fastcall* WriteImpl)(void* self, void** value);      // 0x70
 };
 
 // The object that receives the reported value; only its vtable pointer is used.
@@ -1649,7 +1649,7 @@ extern "C" void* BSFixedString_QString(BSScriptVariable* variable);
 void BSScript_ReportVariableValue(BSScriptReporter* self, BSScriptVariable* arWriteMe)
 {
     void* value = BSFixedString_QString(arWriteMe);
-    self->vtbl->reportValue(self, &value);
+    self->vtbl->WriteImpl(self, &value);
 }
 
 // @f4 0x14160bbf0  bscore/BSScrapArray.inl:35

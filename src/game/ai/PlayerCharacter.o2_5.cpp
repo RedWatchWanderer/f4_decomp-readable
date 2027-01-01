@@ -2091,7 +2091,7 @@ struct PlayerCharacter {
 
 struct Vtbl {
     void* unk00[0x8e];
-    bool (__fastcall* fn470)(void* self);
+    bool (__fastcall* Is3rdPersonVisible)(void* self);
 };
 
 extern "C" bool PlayerCharacter_ForceWalkBeforeRun(PlayerCharacter* self)
@@ -2099,7 +2099,7 @@ extern "C" bool PlayerCharacter_ForceWalkBeforeRun(PlayerCharacter* self)
     PlayerCharacter* obj = reinterpret_cast<PlayerCharacter*>(reinterpret_cast<uint8_t*>(self) - 0x4c0);
     if (Actor_UseScreenSpaceMovement(obj)) {
         Vtbl* vt = *reinterpret_cast<Vtbl**>(obj);
-        if (vt->fn470(obj)) {
+        if (vt->Is3rdPersonVisible(obj)) {
             return true;
         }
     }

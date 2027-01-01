@@ -2700,7 +2700,7 @@ struct SitStateVtable {
     void* slot108;
     void* slot110;
     void* slot118;
-    unsigned int(__fastcall* GetSitState)(void*);
+    unsigned int(__fastcall* DoGetSitSleepState)(void*);
 };
 
 struct ActorStateView {
@@ -2710,7 +2710,7 @@ struct ActorStateView {
 unsigned int mem_Actor_GetSitState(BSScript::IVirtualMachine*, unsigned int, Actor* apSelf) // src: PC_PDB_2019 0x141389840
 {
     ActorStateView* stateView = reinterpret_cast<ActorStateView*>(reinterpret_cast<char*>(apSelf) + 0x128);
-    int sitState = static_cast<int>(stateView->vtable->GetSitState(stateView));
+    int sitState = static_cast<int>(stateView->vtable->DoGetSitSleepState(stateView));
 
     unsigned int result = 0;
     switch (sitState) {

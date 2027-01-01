@@ -5988,7 +5988,7 @@ struct Dispatcher;
 struct VTable {
     uint64_t (__fastcall* unk00)(Dispatcher*, Holder*, uint32_t);
     uint64_t (__fastcall* unk08)(Dispatcher*, Holder*, uint32_t);
-    uint64_t (__fastcall* unk10)(Dispatcher*, Holder*, uint32_t);
+    uint64_t (__fastcall* blockFree)(Dispatcher*, Holder*, uint32_t);
 };
 
 struct Dispatcher {
@@ -6015,7 +6015,7 @@ uint64_t hknpConvexPolytopeShape_operator_delete(Holder* p, uint64_t nbytes)
     uint32_t arg = p->index == 0xffff ? (uint32_t)nbytes : p->index;
     TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Dispatcher* dispatcher = tls->dispatcher;
-    return dispatcher->vtable->unk10(dispatcher, p, arg);
+    return dispatcher->vtable->blockFree(dispatcher, p, arg);
 }
 }   // namespace ns_hknpConvexPolytopeShape_operator_delete
 

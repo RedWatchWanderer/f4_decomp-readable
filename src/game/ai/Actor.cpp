@@ -30639,7 +30639,7 @@ struct NiNode {
 
 struct VTable {
     char pad0[0x508];
-    BSTSmartPointer_BipedAnim* (__fastcall* getBipedWithFlag)(void* self, bool flag);
+    BSTSmartPointer_BipedAnim* (__fastcall* GetBiped)(void* self, bool flag);
     BSTSmartPointer_BipedAnim* (__fastcall* getBiped)(void* self);
 };
 
@@ -30698,7 +30698,7 @@ void Actor::CreateBloodOnWeapon(float afDamage, const HitData& arHitData, Actor*
     if (this == TESObjectREFR_pPlayerRefr) {
         void* playerObject = pPlayer;
         VTable* vt = *(VTable**)playerObject;
-        bipedResult = vt->getBipedWithFlag(playerObject, false);
+        bipedResult = vt->GetBiped(playerObject, false);
     } else {
         VTable* vt = *(VTable**)this;
         bipedResult = vt->getBiped(this);
@@ -30731,7 +30731,7 @@ void Actor::CreateBloodOnWeapon(float afDamage, const HitData& arHitData, Actor*
         if (this == TESObjectREFR_pPlayerRefr) {
             void* playerObject = pPlayer;
             VTable* vt = *(VTable**)playerObject;
-            BSTSmartPointer_BipedAnim* playerBiped = vt->getBipedWithFlag(playerObject, true);
+            BSTSmartPointer_BipedAnim* playerBiped = vt->GetBiped(playerObject, true);
             BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(&spbiped, playerBiped);
             NiNode* playerBone = (NiNode*)AIProcess_GetWeaponBone(pprocess, this, &spbiped, equipIndex.uiIndex);
             if (playerBone != nullptr && playerBone->m_usSize != 0) {

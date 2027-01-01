@@ -1734,7 +1734,7 @@ extern "C" void ScaleBeamUtil_UpdateBound(void* self, float value);
 
 struct Vtbl {
     uint8_t unk00[0x88];
-    void* (__fastcall* fn88)(void* self);
+    void* (__fastcall* IsParticlesGeom)(void* self);
 };
 
 struct Obj {
@@ -1743,7 +1743,7 @@ struct Obj {
 
 extern "C" uint32_t ScaleBeamUtil_UpdateGeometryBoundFunc_operator_call(UpdateGeometryBoundFunc* self, Obj* apGeometry)
 {
-    void* result = apGeometry->vtable->fn88(apGeometry);
+    void* result = apGeometry->vtable->IsParticlesGeom(apGeometry);
     if (result == nullptr) {
         ScaleBeamUtil_UpdateBound(apGeometry, self->fScale);
     }

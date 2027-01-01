@@ -450,7 +450,7 @@ struct WriterVtbl {
     void (__fastcall* setFloat)(Writer*, float);              // 0x08
     void* slot10;                                             // 0x10
     void* slot18;                                             // 0x18
-    void (__fastcall* setUInt)(Writer*, uint32_t);            // 0x20
+    void (__fastcall* DoWrite)(Writer*, uint32_t);            // 0x20
     void* slot28;                                             // 0x28
     void* slot30;                                             // 0x30
     void* slot38;                                             // 0x38
@@ -468,7 +468,7 @@ struct SubVtbl {
     void* slot00;                                             // 0x00
     uint32_t (__fastcall* getId)(SubObject*);                 // 0x08
     void* slot10;                                             // 0x10
-    void (__fastcall* writeFirst)(SubObject*, Writer*);       // 0x18
+    void (__fastcall* Write)(SubObject*, Writer*);       // 0x18
     void* slot20;                                             // 0x20
     void (__fastcall* writeSecond)(SubObject*, Writer*);      // 0x28
 };
@@ -495,25 +495,25 @@ extern "C" void MovementAvoidBoxQuery_Write(void* body, Writer* writer);
 // Dumps the object through the writer interface.  src: reasoned name
 void MovementPathManagerAgentAvoidBox_SaveGame(Payload* self, Writer* writer)
 {
-    writer->vtbl->setUInt(writer, self->eState);
+    writer->vtbl->DoWrite(writer, self->eState);
     writer->vtbl->setFloat(writer, self->fNormalizedDeceleration);
     MovementAvoidBoxQuery_Write(self->body, writer);
     writer->vtbl->setByte(writer, self->bCanOpenDoors);
 
     if (self->spLastDoor != NULL) {
         uint32_t id = self->spLastDoor->vtbl->getId(self->spLastDoor);
-        writer->vtbl->setUInt(writer, id);
-        self->spLastDoor->vtbl->writeFirst(self->spLastDoor, writer);
+        writer->vtbl->DoWrite(writer, id);
+        self->spLastDoor->vtbl->Write(self->spLastDoor, writer);
     } else {
-        writer->vtbl->setUInt(writer, 0);
+        writer->vtbl->DoWrite(writer, 0);
     }
 
     if (self->spLockData != NULL) {
         uint32_t id = self->spLockData->vtbl->getId(self->spLockData);
-        writer->vtbl->setUInt(writer, id);
+        writer->vtbl->DoWrite(writer, id);
         self->spLockData->vtbl->writeSecond(self->spLockData, writer);
     } else {
-        writer->vtbl->setUInt(writer, 0);
+        writer->vtbl->DoWrite(writer, 0);
     }
 }
 

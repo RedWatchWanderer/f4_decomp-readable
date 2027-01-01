@@ -4920,7 +4920,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 struct Vtbl {
     uint8_t unk00[0x168];
-    void* (__fastcall* fn168)(void* self, uint8_t flag);
+    void* (__fastcall* SetAppCulled)(void* self, uint8_t flag);
 };
 
 struct NiAVObject {
@@ -4933,7 +4933,7 @@ extern "C" void PlayerCharacter_Setup3rdPerson3D(PlayerCharacter* a, NiAVObject*
         return;
     }
     if (abCull3rdPerson3D) {
-        ap3rdPerson3D->vtable->fn168(ap3rdPerson3D, 1);
+        ap3rdPerson3D->vtable->SetAppCulled(ap3rdPerson3D, 1);
     }
     PlayerCamera_Init3rdPersonCamera3D(BSTSingletonSDMBase_pinstanceS_PlayerCamera, ap3rdPerson3D);
 }
@@ -7291,7 +7291,7 @@ namespace ns_PlayerCharacter_GetLevelProgressPct {
 // second entry.  src: reasoned name
 struct ProviderVtbl {
     char pad00[0x08];
-    float (__fastcall* get)(void* self, void* argument);  // +0x08
+    float (__fastcall* GetActorValue)(void* self, void* argument);  // +0x08
 };
 
 struct Provider {
@@ -7327,7 +7327,7 @@ extern "C" float PlayerCharacter_GetLevelProgressPct(PlayerCharacter* self, floa
         if (!(afProgress >= 0.0f)) {
             ActorValue* manager = BSTSingletonImplicit_ActorValue_QInstance();
             Provider* provider = &self->provider;
-            afProgress = provider->vtbl->get(provider, manager->pEXPERIENCE);
+            afProgress = provider->vtbl->GetActorValue(provider, manager->pEXPERIENCE);
 
             int current = Actor_GetLevel(self);
             afProgress = afProgress - GamePlayFormulas_GetRequiredExperiencePoints(current);

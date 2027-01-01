@@ -1253,7 +1253,7 @@ extern "C" void BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape(void* self, v
 
 struct VTable {
     uint64_t unk_field_1[10];
-    void* (__fastcall* func50)(void* self);
+    void* (__fastcall* IsTriShape)(void* self);
 };
 
 struct Obj {
@@ -1267,7 +1267,7 @@ extern "C" int BGSCombinedCellGeometryDB_LoadTask_UnpackVisit(Obj* self, void* a
     int eresult = BSVisit::Continue;
     if (self->eState != 6) {
         VTable* vtbl = *reinterpret_cast<VTable**>(apGeom);
-        void* ptri = vtbl->func50(apGeom);
+        void* ptri = vtbl->IsTriShape(apGeom);
         if (ptri != nullptr) {
             BGSCombinedCellGeometryDB_LoadTask_ProcessTriShape(self, ptri);
         }

@@ -4927,7 +4927,7 @@ extern "C" void ExtraDataList_SetDecalGroup(void* self, uint32_t value);
 
 struct Vtbl_1403f4210 {
     uint8_t unk00[0x618];
-    void* (__fastcall* fn618)(void* self);
+    void* (__fastcall* GetDecalGroup)(void* self);
 };
 
 class ExtraDataList;
@@ -4939,7 +4939,7 @@ struct TESObjectREFR {
 
 extern "C" void TESObjectREFR_RemoveDecal(TESObjectREFR* self)
 {
-    void* pdecalgroup = self->vtable->fn618(self);
+    void* pdecalgroup = self->vtable->GetDecalGroup(self);
     if (pdecalgroup != nullptr) {
         BGSDecalGroup_RemoveAllDecals(pdecalgroup);
         ExtraDataList_SetDecalGroup(self->spExtraList, 0);

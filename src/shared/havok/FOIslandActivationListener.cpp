@@ -1018,7 +1018,7 @@ struct hkSlot
 struct hkSignalAllocatorVTable
 {
     void* entry0;
-    void* (__cdecl* allocate)(void*, uint32_t);
+    void* (__cdecl* blockAlloc)(void*, uint32_t);
 };
 
 struct hkSignalAllocator
@@ -1047,7 +1047,7 @@ hkSignal2<hknpWorld*, hknpBodyId>::Slot* hkSignal2<hknpWorld*, hknpBodyId>::subs
     hkThreadAllocator* threadAllocator = (hkThreadAllocator*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkSignalAllocator* allocator = threadAllocator->allocator;
     hkSlot* slot;
-    slot = (hkSlot*)allocator->vtable->allocate(allocator, 0x20);
+    slot = (hkSlot*)allocator->vtable->blockAlloc(allocator, 0x20);
     if (0 != slot)
     {
         slot->vtable = &hkSlot_vftable;

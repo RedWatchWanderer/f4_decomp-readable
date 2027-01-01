@@ -1625,7 +1625,7 @@ extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char*
 
 struct Vtbl {
     uint8_t unk00[0x1d0];
-    const char* (__fastcall* getName)(void* self);
+    const char* (__fastcall* GetFormEditorID)(void* self);
 };
 
 struct Obj {
@@ -1634,8 +1634,8 @@ struct Obj {
 
 extern "C" int QuickSortTopicCompare(Obj* apForm1, Obj* apForm2)
 {
-    const char* a = apForm2->vtable->getName(apForm2);
-    const char* b = apForm1->vtable->getName(apForm1);
+    const char* a = apForm2->vtable->GetFormEditorID(apForm2);
+    const char* b = apForm1->vtable->GetFormEditorID(apForm1);
     return _stricmp(b, a);
 }
 }   // namespace ns_QuickSortTopicCompare

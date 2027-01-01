@@ -3841,7 +3841,7 @@ struct Cls;
 
 struct Vtbl {
     uint8_t unk00[0x240];
-    uint32_t (__fastcall* GetSomething)(Cls* self);
+    uint32_t (__fastcall* GetFilledSlotsImpl)(Cls* self);
 };
 
 struct Cls {
@@ -3854,7 +3854,7 @@ extern "C" uint32_t TESForm_GetFilledSlots(Cls* self)
     if (pform != nullptr) {
         return pform->bipedModelData.iBipedObjectSlots;
     }
-    uint32_t uiretVal = self->vtable->GetSomething(self);
+    uint32_t uiretVal = self->vtable->GetFilledSlotsImpl(self);
     if (uiretVal == 0xFFFFFFFFU) {
         uiretVal = 0;
     }

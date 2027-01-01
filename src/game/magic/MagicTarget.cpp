@@ -10417,7 +10417,7 @@ struct ActiveEffectList {
 // src: reasoned name (call site)
 struct ScriptQueryVtbl {
     uint8_t pad00[0x38];                                              // 0x00
-    ActiveEffectList* (__fastcall* query)(void* self, void* argument);     // 0x38
+    ActiveEffectList* (__fastcall* GetActiveEffectList)(void* self, void* argument);     // 0x38
 };
 
 struct ScriptQuery {
@@ -10431,7 +10431,7 @@ extern "C" void BSTArray_ForEach_lambda_603a3462(ActiveEffectList* target, void*
 // BSTArray_ForEach_lambda_603a3462)
 void ScriptQuery_Invoke(ScriptQuery* self, void* arFunc)
 {
-    ActiveEffectList* plist = self->vtbl->query(self, arFunc);
+    ActiveEffectList* plist = self->vtbl->GetActiveEffectList(self, arFunc);
     if (plist) {
         ++plist->ucIterating;
         BSTArray_ForEach_lambda_603a3462(plist, arFunc);

@@ -389,7 +389,7 @@ struct RefObjectVTable {
     void* unknown0;
     void* unknown8;
     void* unknown10;
-    void (__fastcall* release)(RefObject* self);
+    void (__fastcall* deleteThisReferencedObject)(RefObject* self);
 };
 
 // A word at +8 holds a 16-bit reference count and a 16-bit tag at +0xA.
@@ -554,7 +554,7 @@ int32_t ReleaseFlexTriangles(GenerationManager* manager, void* m, NVFlex_Collisi
                 } while (_InterlockedCompareExchange((long*)&ref->refs.value, (long)newValue, (long)oldValue) != (long)oldValue);
 
                 if ((uint16_t)newValue == 0)
-                    ref->vtbl->release(ref);
+                    ref->vtbl->deleteThisReferencedObject(ref);
             }
         }
 

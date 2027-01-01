@@ -4022,7 +4022,7 @@ struct CachedErrorMessageImpl {
 // +0x1e8.  src: reasoned name (BSScript error sink)
 struct BSReportTargetVtbl {
     uint8_t pad000[0x1E8];                                            // 0x000
-    void (__fastcall* report)(void* self, void* message, uint32_t code);  // 0x1E8
+    void (__fastcall* PostCachedErrorToLogger)(void* self, void* message, uint32_t code);  // 0x1E8
 };
 
 struct BSReportTarget {
@@ -4048,7 +4048,7 @@ void BSScript_ReportCachedErrorMessage(BSReportTarget* self, void* aFunctorOrStr
     message.vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_7b9ecf76_vftable;
     BSFixedString_ctor(&message.reference);
 
-    self->vtbl->report(self, &message, aSeverity);
+    self->vtbl->PostCachedErrorToLogger(self, &message, aSeverity);
 
     BSFixedString_dtor(&message.reference);
     BSScript_ICachedErrorMessage_dtor(&message);

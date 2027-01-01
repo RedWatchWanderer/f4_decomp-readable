@@ -747,12 +747,12 @@ extern "C" void* TESForm_SetFormRetainsID(void* self, uint8_t flag);
 
 struct VTable {
     uint64_t unk_field_1[12];
-    void* (__fastcall* func60)(void* self, uint32_t size, void* arg);
+    void* (__fastcall* GetObjectForHandle)(void* self, uint32_t size, void* arg);
 };
 
 struct VTable2 {
     uint64_t unk_field_2[51];
-    void* (__fastcall* func198)(void* self);
+    void* (__fastcall* GetObjectHandlePolicy)(void* self);
 };
 
 struct ObjectBindPolicy {
@@ -764,9 +764,9 @@ extern "C" void* GameScript_ObjectBindPolicy_PostBindObject(ObjectBindPolicy* se
 {
     void* inner = self->pVM;
     VTable2* vt2 = *reinterpret_cast<VTable2**>(inner);
-    void* robjHandlePolicy = vt2->func198(inner);
+    void* robjHandlePolicy = vt2->GetObjectHandlePolicy(inner);
     VTable* vt = *reinterpret_cast<VTable**>(robjHandlePolicy);
-    void* prefr = vt->func60(robjHandlePolicy, 0x40, aCObjHandle);
+    void* prefr = vt->GetObjectForHandle(robjHandlePolicy, 0x40, aCObjHandle);
     if (prefr != nullptr) {
         return TESForm_SetFormRetainsID(prefr, 1);
     }

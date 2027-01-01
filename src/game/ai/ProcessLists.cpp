@@ -12366,7 +12366,7 @@ extern "C" TaskQueueInterface* TaskQueueInterface_pInstance;
 
 struct Vtbl {
     uint8_t unk00[0x150];
-    void* (__fastcall* fn150)(void* self);
+    void* (__fastcall* Detach)(void* self);
 };
 
 struct Obj {
@@ -12377,7 +12377,7 @@ extern "C" int DetachTempEffectFunctor_operator_call(DetachTempEffectFunctor* se
 {
     if (apEffect != nullptr) {
         if (self->bImmediate != 0) {
-            apEffect->vtable->fn150(apEffect);
+            apEffect->vtable->Detach(apEffect);
             return BSContainer::Continue;
         }
         TaskQueueInterface_QueueDetachTempEffect(TaskQueueInterface_pInstance);

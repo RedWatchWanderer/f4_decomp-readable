@@ -2872,7 +2872,7 @@ unsigned int BipedAnim_lambda_61e0ec46_operator_call(Object* apThis, unsigned __
 namespace ns_BipedAnim_lambda_bf3ef7aa_operator_call {
 struct Vtbl {
     uint64_t unk_field_1[8];
-    void* (__fastcall* func40)(void*);
+    void* (__fastcall* IsGeometry)(void*);
 };
 
 struct Obj {
@@ -2886,7 +2886,7 @@ struct Result {
 
 extern "C" bool BipedAnim_lambda_bf3ef7aa_operator_call(uint8_t** out, Obj* apObject)
 {
-    Result* pgeom = static_cast<Result*>(apObject->vtable->func40(apObject));
+    Result* pgeom = static_cast<Result*>(apObject->vtable->IsGeometry(apObject));
     if (pgeom != nullptr) {
         uint8_t* p = *out;
         *p = (pgeom->unk140 != 0) ? 1 : 0;
