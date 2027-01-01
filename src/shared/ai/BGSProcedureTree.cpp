@@ -1603,7 +1603,7 @@ public:
     virtual void VirtualSlot02();
     virtual void VirtualSlot03();
     virtual void VirtualSlot04();
-    virtual const ProcedureTreeTypeKey& GetType() const;
+    virtual const ProcedureTreeTypeKey& QType() const;
     virtual void VirtualSlot06();
     virtual void VirtualSlot07();
     virtual void VirtualSlot08();
@@ -1653,7 +1653,7 @@ public:
 };
 
 bool BGSProcedureTreeBranch::BGSProcedureTreeBranch_ValidateExecState(const IProcedureTreeExecState& arState) const {
-    bool bresult = GetExecStateType() == arState.GetType();
+    bool bresult = GetExecStateType() == arState.QType();
     if (bresult) {
         const BGSProcedureTreeOneChildExecState& rState = static_cast<const BGSProcedureTreeOneChildExecState&>(arState);
         IProcedureTreeExecState* pChildState = rState.pChildState;

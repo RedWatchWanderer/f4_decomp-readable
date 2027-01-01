@@ -8815,14 +8815,14 @@ struct Font {
     virtual void a14();
     virtual void a15();
     virtual void a16();
-    virtual void target();
+    virtual void GetCharValue();
 };
 struct FontDataBound {
     char m_pad[0x38];
     Font* pFont;
 };
 
-void Scaleform_GFx_FontDataBound_GetCharValue(FontDataBound* self) { self->pFont->target(); }
+void Scaleform_GFx_FontDataBound_GetCharValue(FontDataBound* self) { self->pFont->GetCharValue(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetCharValue
 
 // @f4 0x14230a840  Scaleform/gfx/GFx_FontResource.cpp:1500
@@ -9697,14 +9697,14 @@ struct Font {
     virtual void a13();
     virtual void a14();
     virtual void a15();
-    virtual void target();
+    virtual void GetGlyphRaster();
 };
 struct FontDataBound {
     char m_pad[0x38];
     Font* pFont;
 };
 
-void Scaleform_GFx_FontDataBound_GetGlyphRaster(FontDataBound* self) { self->pFont->target(); }
+void Scaleform_GFx_FontDataBound_GetGlyphRaster(FontDataBound* self) { self->pFont->GetGlyphRaster(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetGlyphRaster
 
 // @f4 0x14230b3f0  Scaleform/render/Render_Font.h:283

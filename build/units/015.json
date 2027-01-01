@@ -2009,7 +2009,7 @@
 },
 {
 "address":"0x1421ae900",
-"symbol":"?POSITIVE_INFINITY@NumberUtil@GFx@Scaleform@ns_Scaleform_GFx_NumberUtil_NaN@@YANXZ",
+"symbol":"?NaN@NumberUtil@GFx@Scaleform@ns_Scaleform_GFx_NumberUtil_NaN@@YANXZ",
 "size":19
 },
 {
@@ -30617,7 +30617,7 @@
 },
 {
 "address":"0x1421094a0",
-"symbol":"?SetViewport@MovieImpl@Scaleform@ns_Scaleform_GFx_MovieImpl_SetIMECandidateListStyle@@QEAAXAEBUViewport@23@@Z",
+"symbol":"?SetIMECandidateListStyle@MovieImpl@Scaleform@ns_Scaleform_GFx_MovieImpl_SetIMECandidateListStyle@@QEAAXAEBUViewport@23@@Z",
 "size":230
 },
 {
@@ -37418,7 +37418,7 @@
 },
 {
 "address":"0x1422fa320",
-"symbol":"?IsVerboseParseShape@Stream@GFx@Scaleform@ns_Scaleform_GFx_Stream_IsVerboseParseMorphShape@@QEBA_NXZ",
+"symbol":"?IsVerboseParseMorphShape@Stream@GFx@Scaleform@ns_Scaleform_GFx_Stream_IsVerboseParseMorphShape@@QEBA_NXZ",
 "size":10
 },
 {
@@ -40513,7 +40513,7 @@
 },
 {
 "address":"0x1422956b0",
-"symbol":"?IsHandCursor@TextField@GFx@Scaleform@ns_Scaleform_GFx_TextField_IsForceAdvance@@QEBA_NXZ",
+"symbol":"?IsForceAdvance@TextField@GFx@Scaleform@ns_Scaleform_GFx_TextField_IsForceAdvance@@QEBA_NXZ",
 "size":13
 },
 {
@@ -49917,7 +49917,7 @@
 },
 {
 "address":"0x1422ef400",
-"symbol":"?GetUsedSpace@SysAllocMapper@Scaleform@ns_Scaleform_SysAllocMapper_GetFootprint@@UEBA_KXZ",
+"symbol":"?GetFootprint@SysAllocMapper@Scaleform@ns_Scaleform_SysAllocMapper_GetFootprint@@UEBA_KXZ",
 "size":5
 },
 {
@@ -91103,7 +91103,7 @@
 },
 {
 "address":"0x1422d9d60",
-"symbol":"?GetMipmapCount@DrawableImage@Render@Scaleform@ns_Scaleform_Render_DrawableImage_GetImageType@@UEBAIXZ",
+"symbol":"?GetImageType@DrawableImage@Render@Scaleform@ns_Scaleform_Render_DrawableImage_GetImageType@@UEBAIXZ",
 "size":6
 },
 {
@@ -102722,7 +102722,7 @@
 },
 {
 "address":"0x142139f80",
-"symbol":"?Exchange_NoSync@AtomicOpsRaw_8ByteImpl@Scaleform@ns_Scaleform_AtomicOps_Scaleform_Render_Texture_Exchange_NoSync@@SA_JPEC_J_J@Z",
+"symbol":"?Exchange_NoSync@AtomicOps@Scaleform@ns_Scaleform_AtomicOps_Scaleform_Render_Texture_Exchange_NoSync@@SA_JPEC_J_J@Z",
 "size":7
 },
 {
@@ -103377,7 +103377,7 @@
 },
 {
 "address":"0x14213d6b0",
-"symbol":"?WriteUInt32@File@Scaleform@ns_Scaleform_File_WriteSInt32@@QEAAXI@Z",
+"symbol":"?WriteSInt32@File@Scaleform@ns_Scaleform_File_WriteSInt32@@QEAAXI@Z",
 "size":30
 },
 {
@@ -111589,7 +111589,7 @@
 },
 {
 "address":"0x14242f5f0",
-"symbol":"?Scaleform_Render_ResizeImageBox@ns_Scaleform_Render_ResizeImageBilinear@@YAXPEAEHHHPEBEHHHH@Z",
+"symbol":"?Scaleform_Render_ResizeImageBilinear@ns_Scaleform_Render_ResizeImageBilinear@@YAXPEAEHHHPEBEHHHH@Z",
 "size":357
 },
 {
@@ -180346,8 +180346,8 @@
 "?SendEscortWaitStop@TESObjectREFR_Events@@YAXAEBV?$NiPointer@VTESObjectREFR@@@@@Z":"0x140435bf0",
 "?SetActorsAnimation@AIProcess@@QEAAXPEAVActor@@H_N@Z":"0x140e3bc40",
 "?SetCurrentActionComplete@AIProcess@@QEAAX_N@Z":"0x140e2a1f0",
+"?SetEscortingPlayer@AIProcess@@QEAAX_N@Z":"0x140e2a300",
 "?SetNodeFailed@BGSProcessContext@@QEAAXXZ":"0x140717100",
-"?SetUpdateEditorDeadActorModel@AIProcess@@QEAAX_N@Z":"0x140e2a300",
 "?ShouldWaitForEscortTarget@BGSProcedureEscort@@IEBA_NAEAVBGSProcessContext@@PEAVActor@@1AEAVBSPathingLocation@@MMPEA_N3PEAM4@Z":"0x1406cf600",
 "?StopCurrentIdle@AIProcess@@QEAA_NAEAVActor@@_N1@Z":"0x140e358c0",
 "?StopMoving@Actor@@QEAAXM@Z":"0x140daeda0",
@@ -186355,7 +186355,7 @@
 },
 {
 "address":"0x1406daf80",
-"symbol":"?BGSProcedureFollowTo_GetFollowTarget@BGSProcedureFollow@ns_BGSProcedureFollowTo_GetFollowTarget@@QEAA?AUBSPointerHandle_TESObjectREFR@2@AEAUBGSProcessContext@2@@Z",
+"symbol":"?BGSProcedureFollowTo_GetFollowTarget@BGSProcedureFollowTo@ns_BGSProcedureFollowTo_GetFollowTarget@@QEAA?AUBSPointerHandle_TESObjectREFR@2@AEAUBGSProcessContext@2@@Z",
 "size":118
 },
 {

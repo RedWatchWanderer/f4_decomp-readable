@@ -2007,7 +2007,7 @@ struct hknpCollisionCache;
 class hknpModifier
 {
 public:
-    virtual void cacheReactivatedCallback(hknpSimulationThreadContext const& tl,
+    virtual void cacheDeactivatedCallback(hknpSimulationThreadContext const& tl,
                                           hknpModifierSharedData const& sharedData,
                                           hknpCdBodyBase const& cdBodyA,
                                           hknpCdBodyBase const& cdBodyB,
@@ -2015,7 +2015,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140635490
-void hknpModifier::cacheReactivatedCallback(hknpSimulationThreadContext const& tl,
+void hknpModifier::cacheDeactivatedCallback(hknpSimulationThreadContext const& tl,
                                             hknpModifierSharedData const& sharedData,
                                             hknpCdBodyBase const& cdBodyA,
                                             hknpCdBodyBase const& cdBodyB,
@@ -2583,7 +2583,7 @@ struct hknpStreamContactJacobian;
 class hknpModifier
 {
 public:
-    virtual void postContactJacobianReused(hknpSimulationThreadContext const& tl,
+    virtual void postConstraintExport(hknpSimulationThreadContext const& tl,
                                            hknpSolverInfo const& solverInfo,
                                            hknpCdBodyBase const& cdBodyA,
                                            hknpCdBodyBase const& cdBodyB,
@@ -2592,7 +2592,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x140635b10
-void hknpModifier::postContactJacobianReused(hknpSimulationThreadContext const& tl,
+void hknpModifier::postConstraintExport(hknpSimulationThreadContext const& tl,
                                              hknpSolverInfo const& input,
                                              hknpCdBodyBase const& solverResults,
                                              hknpCdBodyBase const& cdBodyB,
@@ -2631,14 +2631,14 @@ class hknpModifier
 {
 public:
     struct ContactSolverCallbackInput;
-    virtual void postContactSolve(hknpSimulationThreadContext const& tl,
+    virtual void postContactJacobianReused(hknpSimulationThreadContext const& tl,
                                   ContactSolverCallbackInput const& input,
                                   hkVector4f const& contactImpulses,
                                   float frictionFactor);
 };
 
 // src: PC_PDB_2019 0x140635b30
-void hknpModifier::postContactSolve(hknpSimulationThreadContext const& tl,
+void hknpModifier::postContactJacobianReused(hknpSimulationThreadContext const& tl,
                                     ContactSolverCallbackInput const& solverInfo,
                                     hkVector4f const& cdBodyA,
                                     float cdBodyB)
@@ -2786,12 +2786,12 @@ namespace ns_hkError_sectionBegin {
 // src: PC_PDB_2019 (hkError), 16 bytes
 class hkError {
 public:
-    virtual void sectionEnd();
+    virtual void sectionBegin();
 };
 
 // Nothing to close.
 // src: PC_PDB_2019 0x140635d20
-void hkError::sectionEnd()
+void hkError::sectionBegin()
 {
 }
 }   // namespace ns_hkError_sectionBegin

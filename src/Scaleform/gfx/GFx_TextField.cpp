@@ -8094,7 +8094,7 @@ bool Scaleform_GFx_TextField_IsFocusRectEnabled()
 // @f4 0x1422956b0  Scaleform/gfx/GFx_TextField.h:260
 namespace ns_Scaleform_GFx_TextField_IsForceAdvance {
 // src: PC_PDB_2019 0x1422956b0
-// Scaleform::GFx::TextField::IsHandCursor
+// Scaleform::GFx::TextField::IsForceAdvance
 
 namespace Scaleform
 {
@@ -8111,7 +8111,7 @@ public:
 class TextField : public InteractiveObject
 {
 public:
-	bool IsHandCursor() const;
+	bool IsForceAdvance() const;
 
 	void* pDef;                         // 0xd8
 	void* pDocument;                    // 0xe0
@@ -8121,7 +8121,7 @@ public:
 	unsigned long Flags;                // 0xfc
 };
 
-bool TextField::IsHandCursor() const
+bool TextField::IsForceAdvance() const
 {
 	return (Flags >> 15) & 1;
 }

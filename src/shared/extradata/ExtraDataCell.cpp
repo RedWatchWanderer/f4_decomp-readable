@@ -181,19 +181,19 @@ ExtraCellMusicType* ExtraCellMusicType_ctor(ExtraCellMusicType* self, BGSMusicTy
 // @f4 0x14007f290  shared/extradata/ExtraDataCell.cpp:128
 namespace ns_ExtraCellMusicType_CompareImpl {
 
-class BGSGodRays;
+class BGSMusicType;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraCellMusicType : public BSExtraData
 {
 public:
     bool ExtraCellMusicType_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    BGSMusicType* pType;
 };
 
-bool ExtraCellGodRays::ExtraCellMusicType_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraCellMusicType::ExtraCellMusicType_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraCellMusicType&>(arCompare).pType != pType;
 }
 }   // namespace ns_ExtraCellMusicType_CompareImpl
 
@@ -225,19 +225,19 @@ ExtraCellAcousticSpace* ExtraCellAcousticSpace_ctor(ExtraCellAcousticSpace* self
 // @f4 0x14007f2e0  shared/extradata/ExtraDataCell.cpp:141
 namespace ns_ExtraCellAcousticSpace_CompareImpl {
 
-class BGSGodRays;
+class BGSAcousticSpace;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraCellAcousticSpace : public BSExtraData
 {
 public:
     bool ExtraCellAcousticSpace_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    BGSAcousticSpace* pSpace;
 };
 
-bool ExtraCellGodRays::ExtraCellAcousticSpace_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraCellAcousticSpace::ExtraCellAcousticSpace_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraCellAcousticSpace&>(arCompare).pSpace != pSpace;
 }
 }   // namespace ns_ExtraCellAcousticSpace_CompareImpl
 
@@ -269,19 +269,19 @@ ExtraCellSkyRegion* ExtraCellSkyRegion_ctor(ExtraCellSkyRegion* self, TESRegion*
 // @f4 0x14007f330  shared/extradata/ExtraDataCell.cpp:157
 namespace ns_ExtraCellSkyRegion_CompareImpl {
 
-class BGSGodRays;
+class TESRegion;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraCellSkyRegion : public BSExtraData
 {
 public:
     bool ExtraCellSkyRegion_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    TESRegion* pSkyRegion;
 };
 
-bool ExtraCellGodRays::ExtraCellSkyRegion_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraCellSkyRegion::ExtraCellSkyRegion_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraCellSkyRegion&>(arCompare).pSkyRegion != pSkyRegion;
 }
 }   // namespace ns_ExtraCellSkyRegion_CompareImpl
 
@@ -313,19 +313,19 @@ ExtraCellImageSpace* ExtraCellImageSpace_ctor(ExtraCellImageSpace* self, TESImag
 // @f4 0x14007f380  shared/extradata/ExtraDataCell.cpp:172
 namespace ns_ExtraCellImageSpace_CompareImpl {
 
-class BGSGodRays;
+class TESImageSpace;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraCellImageSpace : public BSExtraData
 {
 public:
     bool ExtraCellImageSpace_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    TESImageSpace* pImageSpace;
 };
 
-bool ExtraCellGodRays::ExtraCellImageSpace_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraCellImageSpace::ExtraCellImageSpace_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraCellImageSpace&>(arCompare).pImageSpace != pImageSpace;
 }
 }   // namespace ns_ExtraCellImageSpace_CompareImpl
 
@@ -353,19 +353,19 @@ ExtraCellWaterType* ExtraCellWaterType_ctor(ExtraCellWaterType* self) {
 // @f4 0x14007f3d0  shared/extradata/ExtraDataCell.cpp:187
 namespace ns_ExtraCellWaterType_CompareImpl {
 
-class BGSGodRays;
+class TESWaterForm;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraCellWaterType : public BSExtraData
 {
 public:
     bool ExtraCellWaterType_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    TESWaterForm* pWater;
 };
 
-bool ExtraCellGodRays::ExtraCellWaterType_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraCellWaterType::ExtraCellWaterType_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraCellWaterType&>(arCompare).pWater != pWater;
 }
 }   // namespace ns_ExtraCellWaterType_CompareImpl
 

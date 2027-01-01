@@ -653,7 +653,7 @@ protected:
 class Stream : public LogBase<Stream>
 {
 public:
-    bool IsVerboseParseShape() const;
+    bool IsVerboseParseMorphShape() const;
 
     Scaleform::Log* pLog;          // 0x08
     ParseControl* pParseControl;   // 0x10
@@ -663,7 +663,7 @@ public:
 }
 
 // src: PC_PDB_2019 0x1422fa320
-bool Scaleform::GFx::Stream::IsVerboseParseShape() const
+bool Scaleform::GFx::Stream::IsVerboseParseMorphShape() const
 {
     return (ParseFlags >> 5) & 1;
 }

@@ -3832,7 +3832,7 @@ private:
 
 extern void ExtraDataList_SetHealthPerc(ExtraDataList* extra, float timeLeft);
 
-class SetTimeLeftFunctor : public StackDataWriteFunctor
+class SetHealthFunctor : public StackDataWriteFunctor
 {
 public:
     void BGSInventoryItem_SetHealthFunctor_WriteDataImpl(TESBoundObject&, BGSInventoryItem_Stack& stack);
@@ -3840,7 +3840,7 @@ private:
     float fHealth;
 };
 
-void SetTimeLeftFunctor::BGSInventoryItem_SetHealthFunctor_WriteDataImpl(TESBoundObject&, BGSInventoryItem_Stack& arStack)
+void SetHealthFunctor::BGSInventoryItem_SetHealthFunctor_WriteDataImpl(TESBoundObject&, BGSInventoryItem_Stack& arStack)
 {
     ExtraDataList_SetHealthPerc(arStack.spExtra, fHealth);
 }

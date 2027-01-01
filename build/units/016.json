@@ -21745,7 +21745,7 @@
 },
 {
 "address":"0x14071aed0",
-"symbol":"?GetLocationCell@TESPackage@ns_TESPackage_GetSecondLocationCell@@QEAAPEAVTESObjectCELL@2@PEAVActor@2@@Z",
+"symbol":"?GetSecondLocationCell@TESPackage@ns_TESPackage_GetSecondLocationCell@@QEAAPEAVTESObjectCELL@2@PEAVActor@2@@Z",
 "size":516
 },
 {
@@ -37307,8 +37307,8 @@
 "?PowerArmorHelmetEffect@ns_atexit_PowerArmorHelmetEffect@@3DA":"0x145a58d20",
 "?PowerArmorHelmetEffectFP@ns_atexit_PowerArmorHelmetEffectFP@@3DA":"0x145a58d58",
 "?QHKTExtension@BShkbHkxDBUtils@ns_AnimationSystemUtils_IsFileInHkxDB@@YAAEBVBSFixedString@@XZ":"0x1414a5c50",
+"?QHKXExtension@BShkbHkxDBUtils@ns_AnimationSystemUtils_IsFileInHkxDB@@YAAEBVBSFixedString@@XZ":"0x1414a5c40",
 "?QString@BSFixedString@@QEBAPEBDXZ":"0x141b41fe0",
-"?QTXTExtension@BShkbHkxDBUtils@ns_AnimationSystemUtils_IsFileInHkxDB@@YAAEBVBSFixedString@@XZ":"0x1414a5c40",
 "?QuestArrayLock_uiLockCount@ns_init_QuestArrayLock@@3IA":"0x145a57ff4",
 "?QueueMe@QueuedFile@ns_AnimationSystemUtils_PreloadAnimationData@@QEAAXXZ":"0x141ca7d50",
 "?QueuedTextDataCallback@ns_AnimationSystemUtils_PreloadAnimationData@@YAXPEAX@Z":"0x140804170",
@@ -56539,7 +56539,7 @@
 },
 {
 "address":"0x14082e030",
-"symbol":"?GetCameraShakeCurrentTime@ns_GetCameraShakeMult@@YAMXZ",
+"symbol":"?GetCameraShakeMult@ns_GetCameraShakeMult@@YAMXZ",
 "size":9
 },
 {
@@ -68085,7 +68085,7 @@
 },
 {
 "address":"0x1407cfb50",
-"symbol":"?BSResource_RHandleType_Release_BGSTerrainVisibilityData@ns_BSResource_RHandleType_Release_BGSTerrainVisibilityData@@YAXPEAVTESForm@1@@Z",
+"symbol":"?BSResource_RHandleType_Release_BGSTerrainVisibilityData@ns_BSResource_RHandleType_Release_BGSTerrainVisibilityData@@YAXPEAVEntry@1@@Z",
 "size":81
 },
 {
@@ -68265,7 +68265,7 @@
 "?BSResource_EntryDBBaseUtil_DemandEntryAction@ns_BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB@@YAHPEAXPEBDPEAUContext@1@PEAPEAURefCountedObject@1@PEAHE@Z":"0x141b6da10",
 "?BSResource_EntryDBBaseUtil_DemandEntryAction@ns_BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB@@YAHPEAXPEBDPEAUContext@1@PEAPEAUStream@1@PEAHE@Z":"0x141b6da10",
 "?BSResource_EntryDBBaseUtil_PostDemandEntryAction@ns_BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB@@YAXPEAUContext@1@@Z":"0x141b6dca0",
-"?BSResource_EntryDBBaseUtil_ReleaseEntryAction@ns_BSResource_RHandleType_Release_BGSTerrainVisibilityData@@YA_NPEAVTESForm@1@@Z":"0x141b6e100",
+"?BSResource_EntryDBBaseUtil_ReleaseEntryAction@ns_BSResource_RHandleType_Release_BGSTerrainVisibilityData@@YA_NPEAVEntry@1@@Z":"0x141b6e100",
 "?BSResource_EntryDBBaseUtil_RequestEntryAction@ns_BSResource_EntryDBBase_RequestEntry_BGSTerrainVisibilityDataDB@@YAHPEAX_KPEAHH@Z":"0x141b6d750",
 "?BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB@ns_BGSTerrainVisibilityDataDB_Demand@@YA_J_J0000E@Z":"0x1407ce8a0",
 "?BSResource_EntryDBBase_DemandEntry_BGSTerrainVisibilityDataDB@ns_BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData@@YAHPEAUBSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_ID_BGSTerrainVisibilityData_Owner@1@PEAX1PEAPEAX1_N@Z":"0x1407ce8a0",
@@ -68291,7 +68291,7 @@
 "?BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force@ns_BGSTerrainUtils_lambda_69bb7b41_operator_call@@YAXPEAXPEAPEAX@Z":"0x140004050",
 "?BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force@ns_BGSTerrainVisibilityData_lambda_a57482d8_helper_func_cdecl@@YAXPEAXAEBQEAX@Z":"0x140004050",
 "?BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force@ns_BGSTerrainVisibilityData_lambda_a57482d8_operator_call@@YAXPEAXPEAPEAX@Z":"0x140004050",
-"?BSResource_EntryQueue_Push_BGSTerrainVisibilityData@HistoryEntry@ns_BSResource_RHandleType_Release_BGSTerrainVisibilityData@@QEAAXPEAVTESForm@2@@Z":"0x1400051e0",
+"?BSResource_EntryQueue_Push_BGSTerrainVisibilityData@HistoryEntry@ns_BSResource_RHandleType_Release_BGSTerrainVisibilityData@@QEAAXPEAVEntry@2@@Z":"0x1400051e0",
 "?BSResource_ID_ctor_char_BSResourceID@ns_BGSTerrainVisibilityDataDB_Demand@@YA_J_J0@Z":"0x141b6f0e0",
 "?BSResource_ID_ctor_char_BSResourceID@ns_BSResource_EntryDBBase_Demand_BGSTerrainVisibilityDataDB_char_BGSTerrainVisibilityData@@YAPEAXPEAUTempBuffer@1@@Z":"0x141b6f0e0",
 "?BSResource_ID_ctor_char_BSResourceID@ns_BSResource_EntryDBBase_Request_BGSTerrainVisibilityDataDB_char_BGSTerrainVisibilityData@@YAPEAULocal@1@PEAU21@@Z":"0x141b6f0e0",
@@ -77532,7 +77532,7 @@
 },
 {
 "address":"0x14007f290",
-"symbol":"?ExtraCellMusicType_CompareImpl@ExtraCellGodRays@ns_ExtraCellMusicType_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
+"symbol":"?ExtraCellMusicType_CompareImpl@ExtraCellMusicType@ns_ExtraCellMusicType_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
 "size":12
 },
 {
@@ -77542,7 +77542,7 @@
 },
 {
 "address":"0x14007f2e0",
-"symbol":"?ExtraCellAcousticSpace_CompareImpl@ExtraCellGodRays@ns_ExtraCellAcousticSpace_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
+"symbol":"?ExtraCellAcousticSpace_CompareImpl@ExtraCellAcousticSpace@ns_ExtraCellAcousticSpace_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
 "size":12
 },
 {
@@ -77552,7 +77552,7 @@
 },
 {
 "address":"0x14007f330",
-"symbol":"?ExtraCellSkyRegion_CompareImpl@ExtraCellGodRays@ns_ExtraCellSkyRegion_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
+"symbol":"?ExtraCellSkyRegion_CompareImpl@ExtraCellSkyRegion@ns_ExtraCellSkyRegion_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
 "size":12
 },
 {
@@ -77562,7 +77562,7 @@
 },
 {
 "address":"0x14007f380",
-"symbol":"?ExtraCellImageSpace_CompareImpl@ExtraCellGodRays@ns_ExtraCellImageSpace_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
+"symbol":"?ExtraCellImageSpace_CompareImpl@ExtraCellImageSpace@ns_ExtraCellImageSpace_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
 "size":12
 },
 {
@@ -77572,7 +77572,7 @@
 },
 {
 "address":"0x14007f3d0",
-"symbol":"?ExtraCellWaterType_CompareImpl@ExtraCellGodRays@ns_ExtraCellWaterType_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
+"symbol":"?ExtraCellWaterType_CompareImpl@ExtraCellWaterType@ns_ExtraCellWaterType_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
 "size":12
 },
 {
@@ -78064,7 +78064,7 @@
 },
 {
 "address":"0x14007ff40",
-"symbol":"?BaseExtraList_SetLastExtra@ns_BaseExtraList_SetLastExtra@@YAXPEAUExtraDataList@1@PEAUBSExtraData@1@@Z",
+"symbol":"?BaseExtraList_SetLastExtra@ns_BaseExtraList_SetLastExtra@@YAXPEAUBaseExtraList@1@PEAUBSExtraData@1@@Z",
 "size":144
 },
 {
@@ -93033,7 +93033,7 @@
 },
 {
 "address":"0x1400b8220",
-"symbol":"?ExtraTeleportName_CompareImpl@ExtraCellGodRays@ns_ExtraTeleportName_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
+"symbol":"?ExtraTeleportName_CompareImpl@ExtraTeleportName@ns_ExtraTeleportName_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
 "size":12
 },
 {
@@ -93113,7 +93113,7 @@
 },
 {
 "address":"0x1400b8600",
-"symbol":"?ExtraLockList_CompareImpl@ExtraCellGodRays@ns_ExtraLockList_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
+"symbol":"?ExtraLockList_CompareImpl@ExtraLockList@ns_ExtraLockList_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
 "size":12
 },
 {
@@ -93123,7 +93123,7 @@
 },
 {
 "address":"0x1400b8650",
-"symbol":"?ExtraGlobal_CompareImpl@ExtraCellGodRays@ns_ExtraGlobal_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
+"symbol":"?ExtraGlobal_CompareImpl@ExtraGlobal@ns_ExtraGlobal_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
 "size":12
 },
 {
@@ -93328,7 +93328,7 @@
 },
 {
 "address":"0x1400b9070",
-"symbol":"?ExtraEncounterZone_CompareImpl@ExtraCellGodRays@ns_ExtraEncounterZone_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
+"symbol":"?ExtraEncounterZone_CompareImpl@ExtraEncounterZone@ns_ExtraEncounterZone_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
 "size":12
 },
 {
@@ -93418,7 +93418,7 @@
 },
 {
 "address":"0x1400b9cf0",
-"symbol":"?ExtraRandomTeleportMarker_CompareImpl@ExtraCellGodRays@ns_ExtraRandomTeleportMarker_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
+"symbol":"?ExtraRandomTeleportMarker_CompareImpl@ExtraRandomTeleportMarker@ns_ExtraRandomTeleportMarker_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
 "size":12
 },
 {
@@ -93438,7 +93438,7 @@
 },
 {
 "address":"0x1400b9e70",
-"symbol":"?ExtraLeveledItemBase_CompareImpl@ExtraCellGodRays@ns_ExtraLeveledItemBase_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
+"symbol":"?ExtraLeveledItemBase_CompareImpl@ExtraLeveledItemBase@ns_ExtraLeveledItemBase_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
 "size":12
 },
 {
@@ -93733,7 +93733,7 @@
 },
 {
 "address":"0x1400bc720",
-"symbol":"?ExtraEmittanceSource_CompareImpl@ExtraCellGodRays@ns_ExtraEmittanceSource_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
+"symbol":"?ExtraEmittanceSource_CompareImpl@ExtraEmittanceSource@ns_ExtraEmittanceSource_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
 "size":12
 },
 {
@@ -93758,7 +93758,7 @@
 },
 {
 "address":"0x1400bc830",
-"symbol":"?ExtraMultiBoundRef_CompareImpl@ExtraCellGodRays@ns_ExtraMultiBoundRef_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
+"symbol":"?ExtraMultiBoundRef_CompareImpl@ExtraMultiBoundRef@ns_ExtraMultiBoundRef_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
 "size":12
 },
 {
@@ -93973,7 +93973,7 @@
 },
 {
 "address":"0x1400bda80",
-"symbol":"?ExtraCombatStyle_CompareImpl@ExtraCellGodRays@ns_ExtraCombatStyle_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
+"symbol":"?ExtraCombatStyle_CompareImpl@ExtraCombatStyle@ns_ExtraCombatStyle_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
 "size":12
 },
 {
@@ -93988,7 +93988,7 @@
 },
 {
 "address":"0x1400bdc60",
-"symbol":"?ExtraPrimitive_CompareImpl@ExtraCellGodRays@ns_ExtraPrimitive_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
+"symbol":"?ExtraPrimitive_CompareImpl@ExtraPrimitive@ns_ExtraPrimitive_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
 "size":12
 },
 {
@@ -94233,7 +94233,7 @@
 },
 {
 "address":"0x1400c08b0",
-"symbol":"?ExtraSceneData_CompareImpl@ExtraCellGodRays@ns_ExtraSceneData_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
+"symbol":"?ExtraSceneData_CompareImpl@ExtraSceneData@ns_ExtraSceneData_CompareImpl@@QEBA_NAEBVBSExtraData@@@Z",
 "size":12
 },
 {
@@ -94613,7 +94613,7 @@
 },
 {
 "address":"0x1400c5cb0",
-"symbol":"?ExtraMaterialSwap_CompareImpl@ExtraCellGodRays@ns_ExtraMaterialSwap_CompareImpl@@QEBA_NAEBVBSExtraData@2@@Z",
+"symbol":"?ExtraMaterialSwap_CompareImpl@ExtraMaterialSwap@ns_ExtraMaterialSwap_CompareImpl@@QEBA_NAEBVBSExtraData@2@@Z",
 "size":12
 },
 {
@@ -95849,7 +95849,7 @@
 },
 {
 "address":"0x1400bd3b0",
-"symbol":"?ExtraRadius_CompareImpl@@YA_NPEAUExtraTimeLeft@@0@Z",
+"symbol":"?ExtraRadius_CompareImpl@@YA_NPEAUExtraRadius@@0@Z",
 "size":17
 },
 {
@@ -103803,7 +103803,7 @@
 },
 {
 "address":"0x140046010",
-"symbol":"?ExtraInitActions_QEmpty@NiRefObject@ns_ExtraInitActions_QEmpty@@QEAA_NXZ",
+"symbol":"?ExtraInitActions_QEmpty@ExtraInitActions@ns_ExtraInitActions_QEmpty@@QEAA_NXZ",
 "size":10
 },
 {
@@ -130805,7 +130805,7 @@
 },
 {
 "address":"0x140109b30",
-"symbol":"?FloatToIntTruncate@ns_FloatToInt@@YAHM@Z",
+"symbol":"?FloatToInt@ns_FloatToInt@@YAHM@Z",
 "size":5
 },
 {
@@ -252491,7 +252491,7 @@
 },
 {
 "address":"0x140635490",
-"symbol":"?cacheReactivatedCallback@hknpModifier@ns_hknpModifier_cacheDeactivatedCallback@@UEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUhknpCdBodyBase@2@2PEBUhknpCollisionCache@2@@Z",
+"symbol":"?cacheDeactivatedCallback@hknpModifier@ns_hknpModifier_cacheDeactivatedCallback@@UEAAXAEBVhknpSimulationThreadContext@2@AEBVhknpModifierSharedData@2@AEBUhknpCdBodyBase@2@2PEBUhknpCollisionCache@2@@Z",
 "size":3
 },
 {
@@ -252626,7 +252626,7 @@
 },
 {
 "address":"0x140635b10",
-"symbol":"?postContactJacobianReused@hknpModifier@ns_hknpModifier_postConstraintExport@@UEAAXAEBVhknpSimulationThreadContext@@AEBUhknpSolverInfo@@AEBUhknpCdBodyBase@@2PEAUhknpManifoldCollisionCache@@PEAUhknpStreamContactJacobian@2@@Z",
+"symbol":"?postContactJacobianReused@hknpModifier@ns_hknpModifier_postContactJacobianReused@@UEAAXAEBVhknpSimulationThreadContext@@AEBUContactSolverCallbackInput@12@AEBVhkVector4f@@M@Z",
 "size":3
 },
 {
@@ -252636,7 +252636,7 @@
 },
 {
 "address":"0x140635b30",
-"symbol":"?postContactSolve@hknpModifier@ns_hknpModifier_postContactJacobianReused@@UEAAXAEBVhknpSimulationThreadContext@@AEBUContactSolverCallbackInput@12@AEBVhkVector4f@@M@Z",
+"symbol":"?postConstraintExport@hknpModifier@ns_hknpModifier_postConstraintExport@@UEAAXAEBVhknpSimulationThreadContext@@AEBUhknpSolverInfo@@AEBUhknpCdBodyBase@@2PEAUhknpManifoldCollisionCache@@PEAUhknpStreamContactJacobian@2@@Z",
 "size":3
 },
 {
@@ -252681,7 +252681,7 @@
 },
 {
 "address":"0x140635d20",
-"symbol":"?sectionEnd@hkError@ns_hkError_sectionBegin@@UEAAXXZ",
+"symbol":"?sectionBegin@hkError@ns_hkError_sectionBegin@@UEAAXXZ",
 "size":3
 },
 {
@@ -283481,7 +283481,7 @@
 },
 {
 "address":"0x14018b7f0",
-"symbol":"?GenerateKey@CellLoaderTask@ns_QueuedPromoteReferencesTask_GenerateKey@@UEAAXXZ",
+"symbol":"?GenerateKey@QueuedPromoteReferencesTask@ns_QueuedPromoteReferencesTask_GenerateKey@@UEAAXXZ",
 "size":57
 },
 {
@@ -290091,7 +290091,7 @@
 },
 {
 "address":"0x1401a3a70",
-"symbol":"?SetPlayerHasTakenStack@BGSInventoryList@ns_BGSInventoryInterface_SetPlayerHasTakenStack@@QEAAXPEAVTESBoundObject@2@I@Z",
+"symbol":"?SetPlayerHasTakenStack@BGSInventoryInterface@ns_BGSInventoryInterface_SetPlayerHasTakenStack@@QEAAXPEAVTESBoundObject@2@I@Z",
 "size":101
 },
 {
@@ -290448,7 +290448,7 @@
 "?BGSDefaultObject_dtor@ns_atexit_VehicleLinkedRefKeywordDO_SC@@YAXPEAX@Z":"0x1402d1cf0",
 "?BGSInventoryInterface_IncRefCount@ns_InventoryInterface_Handle_ctor_BGSInventoryInterface@@YA_K_K0@Z":"0x1401a4170",
 "?BGSInventoryInterface_IncRefCount@ns_InventoryInterface_Handle_ctor_uint@@YAXPEAXPEAUHandle@1@@Z":"0x1401a4170",
-"?BGSInventoryInterface_RequestInventoryItem@BGSInventoryList@ns_BGSInventoryInterface_SetPlayerHasTakenStack@@QEAAPEAVBGSInventoryItem@2@PEAVTESBoundObject@2@@Z":"0x1401a3650",
+"?BGSInventoryInterface_RequestInventoryItem@BGSInventoryInterface@ns_BGSInventoryInterface_SetPlayerHasTakenStack@@QEAAPEAVBGSInventoryItem@2@PEAVTESBoundObject@2@@Z":"0x1401a3650",
 "?BGSInventoryInterface_RequestInventoryItem@ns_BGSInventoryInterface_EquipItem@@YAPEAXPEAXPEBX@Z":"0x1401a3650",
 "?BGSInventoryInterface_RequestInventoryItem@ns_BGSInventoryInterface_FindFeaturedItemStack@@YAPEAUBGSInventoryItem@1@PEAX0@Z":"0x1401a3650",
 "?BGSInventoryInterface_RequestInventoryItem@ns_BGSInventoryInterface_ForceMergeStacks@@YAPEAUBGSInventoryItem@1@PEAUBGSInventoryInterface@1@AEBUInventoryHandle@1@@Z":"0x1401a3650",
@@ -291343,7 +291343,7 @@
 },
 {
 "address":"0x1401a8160",
-"symbol":"?BGSInventoryItem_SetHealthFunctor_WriteDataImpl@SetTimeLeftFunctor@ns_BGSInventoryItem_SetHealthFunctor_WriteDataImpl@@QEAAXAEAVTESBoundObject@2@AEAUBGSInventoryItem_Stack@2@@Z",
+"symbol":"?BGSInventoryItem_SetHealthFunctor_WriteDataImpl@SetHealthFunctor@ns_BGSInventoryItem_SetHealthFunctor_WriteDataImpl@@QEAAXAEAVTESBoundObject@2@AEAUBGSInventoryItem_Stack@2@@Z",
 "size":14
 },
 {
@@ -299037,7 +299037,7 @@
 },
 {
 "address":"0x1401bc340",
-"symbol":"?BGSPrimitivePlane_SetColor@BGSPrimitiveSphere@ns_BGSPrimitivePlane_SetColor@@QEAAXAEBVNiColorA@@@Z",
+"symbol":"?BGSPrimitivePlane_SetColor@BGSPrimitivePlane@ns_BGSPrimitivePlane_SetColor@@QEAAXAEBVNiColorA@@@Z",
 "size":36
 },
 {
@@ -299047,7 +299047,7 @@
 },
 {
 "address":"0x1401bc630",
-"symbol":"?BGSPrimitiveBox_SetColor@BGSPrimitiveSphere@ns_BGSPrimitiveBox_SetColor@@QEAAXAEBVNiColorA@@@Z",
+"symbol":"?BGSPrimitiveBox_SetColor@BGSPrimitiveBox@ns_BGSPrimitiveBox_SetColor@@QEAAXAEBVNiColorA@@@Z",
 "size":36
 },
 {

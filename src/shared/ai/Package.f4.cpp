@@ -1649,7 +1649,7 @@ public:
 
 class TESPackage {
 public:
-    TESObjectCELL* GetLocationCell(Actor* actor);
+    TESObjectCELL* GetSecondLocationCell(Actor* actor);
 
     uint8_t pad00[0x24];
     uint8_t PackData_cPackType;
@@ -1671,7 +1671,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
 TESObjectCELL* TESObjectREFR_GetPackageStartLocationInteriorCell(Actor* actor);
 
 // src: reasoned name (TESPackage from RTTI; resolves PackageLocation cell for an actor)
-TESObjectCELL* TESPackage::GetLocationCell(Actor* apActor) {
+TESObjectCELL* TESPackage::GetSecondLocationCell(Actor* apActor) {
     TESObjectCELL* result = 0;
     PackageLocation* pLoc = TESPackage_GetPackageSecondLocation(this);
     if (!pLoc || PackageLocation_GetLocType(pLoc) == PLT_CURRLOC) {

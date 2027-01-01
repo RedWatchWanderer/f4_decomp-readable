@@ -350,7 +350,7 @@ void AddCellGrassTask_Finish()
 
 // @f4 0x140109b30  bsmain/BSUtilities.h:163
 namespace ns_FloatToInt {
-int FloatToIntTruncate(float afFloat)
+int FloatToInt(float afFloat)
 {
     return (int)afFloat;
 }

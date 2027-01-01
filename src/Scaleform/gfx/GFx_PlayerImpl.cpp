@@ -7493,7 +7493,7 @@ struct MemoryHeap
     virtual void v07();
     virtual void v08();
     virtual void v09();
-    virtual void* Allocate(uint64_t size, uint32_t align);
+    virtual void* Alloc(uint64_t size, uint32_t align);
 };
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
@@ -7504,7 +7504,7 @@ void* Scaleform_GFx_MovieDataDef_ctor(void* mem, void* a, int32_t b, void* c, Me
 void* Scaleform_GFx_MovieDataDef_Create(void* creationKey, int32_t mtype, void* purl, MemoryHeap* pargHeap, bool debugHeap, void* memoryArena)
 {
     MemoryHeap* use = pargHeap ? pargHeap : Scaleform_Memory_pGlobalHeap;
-    void* mem = use->Allocate(0x48, 0);
+    void* mem = use->Alloc(0x48, 0);
     if (mem)
         return Scaleform_GFx_MovieDataDef_ctor(mem, creationKey, mtype, purl, pargHeap, debugHeap, memoryArena);
     return 0;
@@ -7816,7 +7816,7 @@ struct ASMovieRootBase {
     virtual void a42();
     virtual void a43();
     virtual void a44();
-    virtual void target();
+    virtual void CreateStringW();
 };
 namespace Scaleform {
 namespace GFx {
@@ -7827,7 +7827,7 @@ struct Movie {
 }
 }
 
-void Scaleform_GFx_Movie_CreateStringW(Scaleform::GFx::Movie* self) { self->m_obj->target(); }
+void Scaleform_GFx_Movie_CreateStringW(Scaleform::GFx::Movie* self) { self->m_obj->CreateStringW(); }
 }   // namespace ns_Scaleform_GFx_Movie_CreateStringW
 
 // @f4 0x1420ff4b0  Scaleform/render/render_point3.h:81
@@ -10883,14 +10883,14 @@ struct ASMovieRootBase {
     virtual void a50();
     virtual void a51();
     virtual void a52();
-    virtual void target();
+    virtual void GetVariableArraySize();
 };
 struct Movie {
     char m_pad[0x18];
     ASMovieRootBase* m_obj;
 };
 
-void Scaleform_GFx_Movie_GetVariableArraySize(Movie* self) { self->m_obj->target(); }
+void Scaleform_GFx_Movie_GetVariableArraySize(Movie* self) { self->m_obj->GetVariableArraySize(); }
 }   // namespace ns_Scaleform_GFx_Movie_GetVariableArraySize
 
 // @f4 0x142101e20  Scaleform/gfx/GFx_PlayerImpl.h:755
@@ -12361,7 +12361,7 @@ struct ASMovieRootBase {
     virtual void a52();
     virtual void a53();
     virtual void a54();
-    virtual void target();
+    virtual void IsAvailable();
 };
 namespace Scaleform {
 namespace GFx {
@@ -12372,7 +12372,7 @@ struct Movie {
 }
 }
 
-void Scaleform_GFx_Movie_IsAvailable(Scaleform::GFx::Movie* self) { self->m_obj->target(); }
+void Scaleform_GFx_Movie_IsAvailable(Scaleform::GFx::Movie* self) { self->m_obj->IsAvailable(); }
 }   // namespace ns_Scaleform_GFx_Movie_IsAvailable
 
 // @f4 0x142103420  Scaleform/gfx/GFx_Input.h:81

@@ -1113,7 +1113,7 @@ public:
     virtual ~IPackageData();
     virtual void UnknownVirtual08();   // unused here
     virtual void Load(TESFile* apFile);
-    virtual void CopyFrom(IPackageData* apOther);
+    virtual void Copy(IPackageData* apOther);
     virtual bool Compare(const IPackageData* apOther) const;
     virtual void UnknownVirtual28();   // unused here
     virtual void UnknownVirtual30();   // unused here
@@ -1273,7 +1273,7 @@ void TESCustomPackageData::InitWarnToLeavePackageData(Actor* apActorToPursue, co
     const Creator* locCreator = Factory::QInstance().GetFactory(locationType);
     if (locCreator)
         location = locCreator->Create();
-    location->CopyFrom(const_cast<IPackageDataAIWorldLocationHandle*>(apWhileWithinLoc));
+    location->Copy(const_cast<IPackageDataAIWorldLocationHandle*>(apWhileWithinLoc));
 
     BGSPackageDataBool* exitFlag = static_cast<BGSPackageDataBool*>(Factory::QInstance().Create(kPackageDataBoolTypeName));
     exitFlag->uiFlags |= 2;

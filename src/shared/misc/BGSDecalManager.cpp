@@ -6264,8 +6264,8 @@ bool BSTempEffect::BSTempEffect_IsExactKindOf_BGSDecalManager(const TypeInfo* pk
 
 // @f4 0x140187890  shared/tempeffects/BSTempEffect.h:121
 namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager_2 {
-struct TypeInfo; struct BSTempEffect { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetType() const; };
-bool BSTempEffect_IsExactKindOf_BGSDecalManager_2(const TypeInfo* pkRTTI,const BSTempEffect* pkObject) { if(!pkObject) return false; return pkObject->GetType()==pkRTTI; }
+struct TypeInfo; struct BSTempEffect { virtual void slot0(); virtual void slot1(); virtual const TypeInfo* GetRTTI() const; };
+bool BSTempEffect_IsExactKindOf_BGSDecalManager_2(const TypeInfo* pkRTTI,const BSTempEffect* pkObject) { if(!pkObject) return false; return pkObject->GetRTTI()==pkRTTI; }
 }   // namespace ns_BSTempEffect_IsExactKindOf_BGSDecalManager_2
 
 // @f4 0x1401878c0  shared/tempeffects/BSTempEffect.h:121

@@ -2673,7 +2673,7 @@ public:
     virtual void SaveGame();
     virtual void LoadGame();
     virtual void Clear();
-    virtual const BSFixedString& GetName() const;
+    virtual const BSFixedString& QType() const;
 };
 
 struct IBSTCreator_IProcedureTreeExecState {
@@ -2727,7 +2727,7 @@ void BGSProcedureTreeSimultaneousExecState::RecycleChildren()
     for (ChildInfo& child : ChildInfoA) {
         IProcedureTreeExecState* state = child.execState;
         if (state) {
-            const BSFixedString& name = state->GetName();
+            const BSFixedString& name = state->QType();
             IBSTCreator_IProcedureTreeExecState* creator = BSTFactoryManager_GetFactory_IProcedureTreeExecState(&BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), name);
             if (creator) {
                 creator->Destroy(state);

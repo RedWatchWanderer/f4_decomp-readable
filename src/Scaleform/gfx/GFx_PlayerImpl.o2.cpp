@@ -751,10 +751,10 @@ struct MovieImpl {
     char pad48[0x2F40];
     Viewport* pIMECandidateListStyle;  // +0x2F88
 
-    void SetViewport(const Viewport& vp);
+    void SetIMECandidateListStyle(const Viewport& vp);
 };
 
-void MovieImpl::SetViewport(const Viewport& st) {
+void MovieImpl::SetIMECandidateListStyle(const Viewport& st) {
     if (!pIMECandidateListStyle) {
         pIMECandidateListStyle = new (pHeap) Viewport(st);
     } else {

@@ -2880,14 +2880,14 @@ namespace Scaleform {
 
 struct AtomicOpsRawBase {};
 
-struct AtomicOpsRaw_8ByteImpl : AtomicOpsRawBase {
+struct AtomicOps : AtomicOpsRawBase {
     static __int64 Exchange_NoSync(__int64 volatile* p, __int64 val);
 };
 
 } // namespace Scaleform
 
 // src: PC_PDB_2019 0x142139f80
-__int64 Scaleform::AtomicOpsRaw_8ByteImpl::Exchange_NoSync(__int64 volatile* p, __int64 val)
+__int64 Scaleform::AtomicOps::Exchange_NoSync(__int64 volatile* p, __int64 val)
 {
     return _InterlockedExchange64(p, val);
 }
@@ -7872,11 +7872,11 @@ public:
     // The byte sink the typed writers funnel into.
     virtual void Write(const void* pData, unsigned int size);
 
-    void WriteUInt32(unsigned int v);
+    void WriteSInt32(unsigned int v);
 };
 }
 
-void Scaleform::File::WriteUInt32(unsigned int v)
+void Scaleform::File::WriteSInt32(unsigned int v)
 {
     unsigned int value = v;
     Write(&value, sizeof(value));

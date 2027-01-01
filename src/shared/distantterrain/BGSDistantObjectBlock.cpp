@@ -4506,7 +4506,7 @@ public:
     virtual void IsSwitchNode(); virtual void IsFadeNode(); virtual void IsMultiBoundNode();
     virtual void IsGeometry(); virtual void IsTriStrips(); virtual void IsTriShape(); virtual void IsDynamicTriShape();
     virtual void IsSegmentedTriShape();
-    virtual BSSubIndexTriShape* Next();                    // 0x68
+    virtual BSSubIndexTriShape* IsSubIndexTriShape();                    // 0x68
     virtual void IsNiGeometry(); virtual void IsNiTriBasedGeom();
     virtual void IsNiTriShape(); virtual void IsParticlesGeom(); virtual void IsParticleSystem(); virtual void IsLinesGeom();
     virtual void IsLight(); virtual void IsBhkNiCollisionObject(); virtual void IsBhkBlendCollisionObject(); virtual void IsBhkRigidBody();
@@ -4519,7 +4519,7 @@ public:
     virtual void UpdateDownwardPass(); virtual void UpdateSelectedDownwardPass(); virtual void UpdateRigidDownwardPass(); virtual void UpdateWorldBound();
     virtual void UpdateWorldData(); virtual void UpdateTransformAndBounds(); virtual void UpdateTransforms(); virtual void PreAttachUpdate();
     virtual void PostAttachUpdate(); virtual void OnVisible(); virtual void UpdatePropertyControllers();
-    virtual BSSubIndexTriShape* Resolve();                 // 0x1d8
+    virtual BSSubIndexTriShape* GetSegmentData();                 // 0x1d8
 
     char pad08[0x3d - 8];
     uint8_t flag;                   // 0x3d
@@ -4542,10 +4542,10 @@ int BGSBtoDB_DisableBlockVisibilityFunctor_operator_call(void* a, void* b, Owner
     for (uint32_t i = 0; i < (*aHandle)->Data->spNode->m_kChildren_m_usESize; ++i)
     {
         BGSDistantObjectBlock* holder = (*aHandle)->Data;
-        BSSubIndexTriShape* w = i < holder->spNode->m_kChildren_m_usESize ? holder->spNode->m_kChildren_m_pBase[i]->GetNode()->m_kChildren_m_pBase[0]->Next() : 0;
-        BSSubIndexTriShape* pmesh = w->Next();
+        BSSubIndexTriShape* w = i < holder->spNode->m_kChildren_m_usESize ? holder->spNode->m_kChildren_m_pBase[i]->GetNode()->m_kChildren_m_pBase[0]->IsSubIndexTriShape() : 0;
+        BSSubIndexTriShape* pmesh = w->IsSubIndexTriShape();
         if (pmesh)
-            pmesh->Resolve()->flag = 0;
+            pmesh->GetSegmentData()->flag = 0;
     }
     return BSContainer::Continue;
 }

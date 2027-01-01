@@ -505,7 +505,7 @@ public:
     virtual void IsMagicItem();
     virtual void IsWater();
     virtual void Unk50();
-    virtual N_F920Base* GetBase();  // 51
+    virtual N_F920Base* IsReference();  // 51
 
     char unk08[0x12];        // 08
     uint8_t cFormType;        // 1A
@@ -551,7 +551,7 @@ float CombatFormulas_CalcCombatWeaponDPS(TESForm* apActorForm, TESForm* apTarget
     if (apActorForm->cFormType == NPC__ID) {
         pnpc = reinterpret_cast<TESNPC*>(apActorForm);
     } else if (apActorForm->cFormType == ACHR_ID) {
-        pnpc = apActorForm->GetBase()->weapon;
+        pnpc = apActorForm->IsReference()->weapon;
     } else {
         pnpc = NULL;
     }
@@ -2356,7 +2356,7 @@ struct Node
 struct InstanceData
 {
     virtual void v0();
-    virtual Node* Query();   // slot +0x08
+    virtual Node* GetKeywordData();   // slot +0x08
     uint8_t m_auGap08[0x136 - 8];
     uint8_t cAccuracyBonus;    // +0x136
 };
@@ -2382,7 +2382,7 @@ float CombatFormulas_GetWeaponDisplayAccuracy(BGSObjectInstanceT_TESObjectWEAP* 
 
     if (arWeapon->spInstanceData != 0)
     {
-        Node* pkeywords = arWeapon->spInstanceData->Query();
+        Node* pkeywords = arWeapon->spInstanceData->GetKeywordData();
         if (pkeywords != 0 && pkeywords->m_inner.Check(IgnoreWeapAccBonusInUI_pForm, arWeapon->spInstanceData))
         {
             uint8_t ucIndex;

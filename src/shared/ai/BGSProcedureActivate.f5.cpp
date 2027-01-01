@@ -365,7 +365,7 @@ public:
     virtual void L04();
     virtual void L05();
     virtual float GetOrientation() const;
-    virtual const NiPoint3& GetPosition() const;
+    virtual const NiPoint3& GetLocationCoord() const;
     virtual TESObjectCELL* GetParentCell() const;
     virtual TESWorldSpace* GetWorldSpace() const;
     virtual void L10();
@@ -1063,7 +1063,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
             const IAIWorldLocation* plocation = pLocation;
             TESWorldSpace* pws = plocation->GetWorldSpace();
             TESObjectCELL* pcell = plocation->GetParentCell();
-            const NiPoint3& pos = plocation->GetPosition();
+            const NiPoint3& pos = plocation->GetLocationCoord();
             Actor_BuildRequest_TESObjectCELL(pactor, spRequest, pos, pcell, pws, fAIMarkerDestinationRadius_uValue_str, 0, false);
             spRequest->goal.SetGoalType(1);
             spRequest->usFlags &= 0xfffe;
@@ -1147,7 +1147,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
               const IAIWorldLocation* plocation = pLocation;
               TESWorldSpace* pws = plocation->GetWorldSpace();
               TESObjectCELL* pcell = plocation->GetParentCell();
-              const NiPoint3& pos = plocation->GetPosition();
+              const NiPoint3& pos = plocation->GetLocationCoord();
               Actor_BuildRequest_TESObjectCELL(pactor, spRequest, pos, pcell, pws, fAIMarkerDestinationRadius_uValue_str, 0, false);
               if (pLocation->GetPathingShouldOrientAtEnd()) {
                 float fTol = DEG_TO_RAD_BGSProcedureActivate * fFurnitureMarkerAngleTolerance_uValue_str;
@@ -1317,7 +1317,7 @@ void BGSProcedureActivateExecState::ProcessHigh(BGSProcessContext& arContext)
                 float fLocRad = plocation->GetRadius();
                 TESWorldSpace* pws = plocation->GetWorldSpace();
                 TESObjectCELL* pcell = plocation->GetParentCell();
-                const NiPoint3& pos = plocation->GetPosition();
+                const NiPoint3& pos = plocation->GetLocationCoord();
                 Actor_BuildRequest_TESObjectCELL(pactor, spRequest, pos, pcell, pws, fLocRad, 0, false);
                 spRequest->goal.SetGoalType(1);
                 if (pLocation->GetPathingShouldOrientAtEnd()) {

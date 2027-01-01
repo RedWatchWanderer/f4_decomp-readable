@@ -6314,7 +6314,7 @@ public:
     virtual void ClearDataComponent();
     virtual void InitComponent();
     virtual void Unk05();
-    virtual void Unk06();    virtual void Run();
+    virtual void Unk06();    virtual void FillsBipedSlot();
 };
 
 // Reasoned: forwards to the interface member at 0x68.
@@ -6328,7 +6328,7 @@ struct TESRace
 
 void TESRace::TESRace_UseBipedObjectFor1stPerson()
 {
-    part.Run();
+    part.FillsBipedSlot();
 }
 }   // namespace ns_TESRace_UseBipedObjectFor1stPerson
 

@@ -11784,11 +11784,11 @@ namespace Render {
 class DrawableImage
 {
 public:
-    virtual unsigned int GetMipmapCount() const;
+    virtual unsigned int GetImageType() const;
 };
 
 // src: PC_PDB_2019 0x1422d9d60
-unsigned int DrawableImage::GetMipmapCount() const
+unsigned int DrawableImage::GetImageType() const
 {
     return ::Scaleform::Render::ImageBase::Type_DrawableImage;
 }

@@ -2356,7 +2356,7 @@ public:
     virtual void VirtualSlot03();
     virtual void VirtualSlot04();
     virtual void VirtualSlot05();
-    virtual void Print(uint32_t auiColumn, uint32_t auiLines, const char* apFormat, ...) throw();
+    virtual void PrintLine(uint32_t auiColumn, uint32_t auiLines, const char* apFormat, ...) throw();
 };
 
 // src: PC_PDB_2019 (ExtraAliasInstanceArray; only the parts used here)
@@ -2380,14 +2380,14 @@ void ExtraAliasInstanceArray::PrinttoDebugtxtPackageList(IDebugText* apDebugText
     for (BGSRefAliasInstanceData* pData = pAliasArrayA.begin(), *pEnd = pAliasArrayA.end(); pData != pEnd; ++pData)
     {
         const char* pAliasName = pData->pAlias->AliasName.QString();
-        apDebugText->Print(0, 1, "Quest: %s(Alias: %s) Package List ", pData->pQuest->GetFormEditorID(), pAliasName);
+        apDebugText->PrintLine(0, 1, "Quest: %s(Alias: %s) Package List ", pData->pQuest->GetFormEditorID(), pAliasName);
         if (pData->pInstancedPackagesA)
         {
             for (uint32_t i = 0; i < pData->pInstancedPackagesA->size; ++i)
             {
                 TESPackage* pcompare = (*pData->pInstancedPackagesA)[i];
                 if (pcompare)
-                    apDebugText->Print(0, 1, "Pack %s", pcompare->GetFormEditorID());
+                    apDebugText->PrintLine(0, 1, "Pack %s", pcompare->GetFormEditorID());
             }
         }
     }

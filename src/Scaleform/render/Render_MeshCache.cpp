@@ -2300,7 +2300,7 @@ struct Processor {
     virtual void v5();
     virtual void v6();
     virtual void v7();
-    virtual void Process(ListNode* node, void* arg, int flags);
+    virtual void Evict(ListNode* node, void* arg, int flags);
 };
 
 struct MeshCacheListSet {
@@ -2325,7 +2325,7 @@ bool Scaleform_Render_MeshCacheListSet_EvictPendingFree(MeshCacheListSet* self, 
             if (node->fence->valid && node->fence->impl)
                 node->fence->impl->WaitFence(Fence_Vertex);
         }
-        self->pCache->Process(node, a, 0);
+        self->pCache->Evict(node, a, 0);
         node = next;
     }
     return false;

@@ -973,7 +973,7 @@ public:
     virtual void unknown000();
     virtual void GetFormComponentType();
     virtual void InitializeDataComponent();
-    virtual float ClearDataComponent(uint64_t value);
+    virtual float GetBaseActorValue(uint64_t value);
 };
 
 struct TESObjectREFR
@@ -1000,7 +1000,7 @@ int64_t BGSDestructibleObjectForm_GetMaxHealth(BGSDestructibleObjectForm* contex
         if (selected != NULL)
         {
             Manager* manager = BSTSingletonImplicit_ActorValue_QInstance();
-            return (int64_t)selected->unknown058.ClearDataComponent(manager->unknown0d8);
+            return (int64_t)selected->unknown058.GetBaseActorValue(manager->unknown0d8);
         }
     }
     return *context->pData;

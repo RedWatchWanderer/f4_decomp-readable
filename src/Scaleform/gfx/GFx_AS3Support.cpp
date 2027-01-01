@@ -201,7 +201,7 @@ struct MemoryHeap
     virtual void GetMemoryStats() = 0;
     virtual void ContainsBlockImpl() = 0;
     virtual void AllocateAlignImpl() = 0;
-    virtual void DeallocateAlignImpl(int arg) = 0;
+    virtual void SetLimitHandler(int arg) = 0;
 };
 
 struct MemoryContextImpl
@@ -218,7 +218,7 @@ struct MemoryContextImpl
 void Scaleform_GFx_AS3_MemoryContextImpl_dtor(MemoryContextImpl* state)
 {
     state->unk00 = &Scaleform_GFx_AS3_MemoryContextImpl_vftable;
-    state->Heap->DeallocateAlignImpl(0);
+    state->Heap->SetLimitHandler(0);
 
     void** slot = &state->unk30;
     *slot = &Scaleform_MemoryHeap_LimitHandler_vftable;

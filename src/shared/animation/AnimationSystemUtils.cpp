@@ -1965,7 +1965,7 @@ namespace BSResource
 
 namespace BShkbHkxDBUtils
 {
-    const BSFixedString& QTXTExtension();
+    const BSFixedString& QHKXExtension();
     const BSFixedString& QHKTExtension();
 }
 
@@ -1996,7 +1996,7 @@ namespace AnimationSystemUtils
         {
         BSStaticStringT<260> hkxFile;
         hkxFile.Set(file.c_str());
-        hkxFile += BShkbHkxDBUtils::QTXTExtension().QString();
+        hkxFile += BShkbHkxDBUtils::QHKXExtension().QString();
         BSResource::ID hkxID(hkxFile.c_str());
         BShkbHkxDB::NameContext hkxName(hkxFile.c_str());
         BSResource::ID hkxContextID(hkxName.pName);

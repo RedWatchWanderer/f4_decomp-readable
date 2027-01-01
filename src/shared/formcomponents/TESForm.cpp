@@ -3109,7 +3109,7 @@ public:
     virtual void Unk50();
     virtual void Unk58();
     virtual void Unk60();
-    virtual void Refresh(int32_t mode);
+    virtual void AddChange(int32_t mode);
 
     uint32_t unk08;
     uint32_t unk0C;
@@ -3128,7 +3128,7 @@ void TESForm_SetVATSTargetOverride(FlagOwner* owner, bool abVal)
             owner->unkBit26 = 1;
         else
             owner->unkBit26 = 0;
-        owner->Refresh(1);
+        owner->AddChange(1);
     }
 }
 

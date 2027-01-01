@@ -3630,14 +3630,14 @@ void EntryDBBase::Release(Entry *apEntry)
 
 // @f4 0x1407cfb50  bsresource/BSResourceEntryDB.h:315
 namespace ns_BSResource_RHandleType_Release_BGSTerrainVisibilityData {
-class TESForm;
+class Entry;
 
 struct HistoryEntry {
     void* unk00;
     void* unk08;
     void* unk10;
 
-    void BSResource_EntryQueue_Push_BGSTerrainVisibilityData(TESForm* form);
+    void BSResource_EntryQueue_Push_BGSTerrainVisibilityData(Entry* apEntry);
 };
 
 // 128-entry ring of history entries followed by the current frame index.
@@ -3652,10 +3652,10 @@ struct HistoryManager {
 };
 
 extern HistoryManager* BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
-bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(TESForm* form);
+bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(Entry* apEntry);
 
 // Records the form in the previous frame's history entry when it qualifies.
-void BSResource_RHandleType_Release_BGSTerrainVisibilityData(TESForm* apEntry)
+void BSResource_RHandleType_Release_BGSTerrainVisibilityData(Entry* apEntry)
 {
     if (apEntry) {
         HistoryManager* manager = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;

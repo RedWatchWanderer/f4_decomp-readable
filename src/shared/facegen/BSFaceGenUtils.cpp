@@ -8382,9 +8382,9 @@ bool BSFaceGenMorphData::BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils(const T
 // @f4 0x140694070  shared/facegen/BSFaceGenMorphData.h:59
 namespace ns_BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils_2 {
 struct TypeInfo;
-struct BSFaceGenMorphData { virtual void slot0(); virtual void DeleteThis(); virtual const TypeInfo* getType() const; };
+struct BSFaceGenMorphData { virtual void slot0(); virtual void DeleteThis(); virtual const TypeInfo* GetRTTI() const; };
 // Compares the exact runtime type, rejecting null objects.
-bool BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils_2(const TypeInfo* pkRTTI,const BSFaceGenMorphData* pkObject) { if(!pkObject) return false; return pkObject->getType()==pkRTTI; }
+bool BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils_2(const TypeInfo* pkRTTI,const BSFaceGenMorphData* pkObject) { if(!pkObject) return false; return pkObject->GetRTTI()==pkRTTI; }
 }   // namespace ns_BSFaceGenMorphData_IsExactKindOf_BSFaceGenUtils_2
 
 // @f4 0x1406940a0  shared/tesforms/character/TESNPC.h:525

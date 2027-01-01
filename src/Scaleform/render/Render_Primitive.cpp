@@ -4785,7 +4785,7 @@ public:
     virtual void Unk045();
     virtual void Unk046();
     virtual void Unk047();    virtual void PushUserData(void* value); // 0x240
-    virtual void Detach(void* value); // 0x248
+    virtual void PopUserData(void* value); // 0x248
 };
 
 // Reasoned: attaches the value (0x08) to the target, or detaches when there is none.
@@ -4802,7 +4802,7 @@ void Scaleform_Render_UserDataPrimitive_EmitToHAL_Owner::Scaleform_Render_UserDa
     if (value)
         (*target)->PushUserData(value);
     else
-        (*target)->Detach(value);
+        (*target)->PopUserData(value);
 }
 
 // @f4 0x14232ced0  Scaleform/render/Render_Primitive.cpp:1084

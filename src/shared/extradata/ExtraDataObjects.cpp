@@ -1351,19 +1351,19 @@ bool ExtraMapMarker::ExtraTeleport_CompareImpl(const BSExtraData& arCompare) con
 // @f4 0x1400b8220  shared/extradata/ExtraDataObjects.cpp:888
 namespace ns_ExtraTeleportName_CompareImpl {
 
-class BGSGodRays;
+class BGSMessage;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraTeleportName : public BSExtraData
 {
 public:
     bool ExtraTeleportName_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    BGSMessage* pMessage;
 };
 
-bool ExtraCellGodRays::ExtraTeleportName_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraTeleportName::ExtraTeleportName_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraTeleportName&>(arCompare).pMessage != pMessage;
 }
 }   // namespace ns_ExtraTeleportName_CompareImpl
 
@@ -1757,19 +1757,19 @@ ExtraLockList* ExtraLockList_ctor(ExtraLockList* self, uint64_t apList)
 // @f4 0x1400b8600  shared/extradata/ExtraDataObjects.cpp:1059
 namespace ns_ExtraLockList_CompareImpl {
 
-class BGSGodRays;
+class TESForm;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraLockList : public BSExtraData
 {
 public:
     bool ExtraLockList_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    TESForm* pList;
 };
 
-bool ExtraCellGodRays::ExtraLockList_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraLockList::ExtraLockList_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraLockList&>(arCompare).pList != pList;
 }
 }   // namespace ns_ExtraLockList_CompareImpl
 
@@ -1801,19 +1801,19 @@ ExtraGlobal* ExtraGlobal_ctor(ExtraGlobal* self, uint64_t apGlobal)
 // @f4 0x1400b8650  shared/extradata/ExtraDataObjects.cpp:1076
 namespace ns_ExtraGlobal_CompareImpl {
 
-class BGSGodRays;
+class TESGlobal;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraGlobal : public BSExtraData
 {
 public:
     bool ExtraGlobal_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    TESGlobal* pGlobal;
 };
 
-bool ExtraCellGodRays::ExtraGlobal_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraGlobal::ExtraGlobal_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraGlobal&>(arCompare).pGlobal != pGlobal;
 }
 }   // namespace ns_ExtraGlobal_CompareImpl
 
@@ -2832,19 +2832,19 @@ ExtraEncounterZone::ExtraEncounterZone() : BSExtraData(0x70), pZone(0)
 // @f4 0x1400b9070  shared/extradata/ExtraDataObjects.cpp:1445
 namespace ns_ExtraEncounterZone_CompareImpl {
 
-class BGSGodRays;
+class BGSEncounterZone;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraEncounterZone : public BSExtraData
 {
 public:
     bool ExtraEncounterZone_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    BGSEncounterZone* pZone;
 };
 
-bool ExtraCellGodRays::ExtraEncounterZone_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraEncounterZone::ExtraEncounterZone_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraEncounterZone&>(arCompare).pZone != pZone;
 }
 }   // namespace ns_ExtraEncounterZone_CompareImpl
 
@@ -3528,19 +3528,19 @@ ExtraRandomTeleportMarker* ExtraRandomTeleportMarker_ctor(ExtraRandomTeleportMar
 // @f4 0x1400b9cf0  shared/extradata/ExtraDataObjects.cpp:1747
 namespace ns_ExtraRandomTeleportMarker_CompareImpl {
 
-class BGSGodRays;
+class TESObjectREFR;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraRandomTeleportMarker : public BSExtraData
 {
 public:
     bool ExtraRandomTeleportMarker_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    TESObjectREFR* pMarker;
 };
 
-bool ExtraCellGodRays::ExtraRandomTeleportMarker_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraRandomTeleportMarker::ExtraRandomTeleportMarker_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraRandomTeleportMarker&>(arCompare).pMarker != pMarker;
 }
 }   // namespace ns_ExtraRandomTeleportMarker_CompareImpl
 
@@ -3620,19 +3620,19 @@ ExtraLeveledItemBase* ExtraLeveledItemBase_ctor(ExtraLeveledItemBase* self) {
 // @f4 0x1400b9e70  shared/extradata/ExtraDataObjects.cpp:2062
 namespace ns_ExtraLeveledItemBase_CompareImpl {
 
-class BGSGodRays;
+class TESLevItem;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraLeveledItemBase : public BSExtraData
 {
 public:
     bool ExtraLeveledItemBase_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    TESLevItem* pLevItem;
 };
 
-bool ExtraCellGodRays::ExtraLeveledItemBase_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraLeveledItemBase::ExtraLeveledItemBase_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraLeveledItemBase&>(arCompare).pLevItem != pLevItem;
 }
 }   // namespace ns_ExtraLeveledItemBase_CompareImpl
 
@@ -5900,19 +5900,19 @@ void ConstructBSExtraData(BSExtraData* object)
 // @f4 0x1400bc720  shared/extradata/ExtraDataObjects.cpp:2821
 namespace ns_ExtraEmittanceSource_CompareImpl {
 
-class BGSGodRays;
+class TESForm;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraEmittanceSource : public BSExtraData
 {
 public:
     bool ExtraEmittanceSource_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    TESForm* pSource;
 };
 
-bool ExtraCellGodRays::ExtraEmittanceSource_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraEmittanceSource::ExtraEmittanceSource_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraEmittanceSource&>(arCompare).pSource != pSource;
 }
 }   // namespace ns_ExtraEmittanceSource_CompareImpl
 
@@ -6029,19 +6029,19 @@ ExtraMultiBoundRef* ExtraMultiBoundRef_ctor(ExtraMultiBoundRef* self) {
 // @f4 0x1400bc830  shared/extradata/ExtraDataObjects.cpp:2836
 namespace ns_ExtraMultiBoundRef_CompareImpl {
 
-class BGSGodRays;
+class TESObjectREFR;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraMultiBoundRef : public BSExtraData
 {
 public:
     bool ExtraMultiBoundRef_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    TESObjectREFR* pBoundRef;
 };
 
-bool ExtraCellGodRays::ExtraMultiBoundRef_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraMultiBoundRef::ExtraMultiBoundRef_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraMultiBoundRef&>(arCompare).pBoundRef != pBoundRef;
 }
 }   // namespace ns_ExtraMultiBoundRef_CompareImpl
 
@@ -7313,19 +7313,19 @@ bool ExtraRadioData_CompareImpl(A* a, A* arCompare)
 // @f4 0x1400bda80  shared/extradata/ExtraDataObjects.cpp:3274
 namespace ns_ExtraCombatStyle_CompareImpl {
 
-class BGSGodRays;
+class TESCombatStyle;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraCombatStyle : public BSExtraData
 {
 public:
     bool ExtraCombatStyle_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    TESCombatStyle* pCombatStyle;
 };
 
-bool ExtraCellGodRays::ExtraCombatStyle_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraCombatStyle::ExtraCombatStyle_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraCombatStyle&>(arCompare).pCombatStyle != pCombatStyle;
 }
 }   // namespace ns_ExtraCombatStyle_CompareImpl
 
@@ -7471,19 +7471,19 @@ void ExtraPrimitive_LoadGame(ExtraPrimitive* holder, Reader* apLoadGameBuffer)
 // @f4 0x1400bdc60  shared/extradata/ExtraDataObjects.cpp:3319
 namespace ns_ExtraPrimitive_CompareImpl {
 
-class BGSGodRays;
+class BGSPrimitive;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraPrimitive : public BSExtraData
 {
 public:
     bool ExtraPrimitive_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    BGSPrimitive* pPrimitive;
 };
 
-bool ExtraCellGodRays::ExtraPrimitive_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraPrimitive::ExtraPrimitive_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraPrimitive&>(arCompare).pPrimitive != pPrimitive;
 }
 }   // namespace ns_ExtraPrimitive_CompareImpl
 
@@ -9961,19 +9961,19 @@ bool ExtraLightData_CompareImpl(S_0880* a, S_0880* arCompare)
 // @f4 0x1400c08b0  shared/extradata/ExtraDataObjects.cpp:4045
 namespace ns_ExtraSceneData_CompareImpl {
 
-class BGSGodRays;
+class BGSScene;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraSceneData : public BSExtraData
 {
 public:
     bool ExtraSceneData_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    BGSScene* pScene;
 };
 
-bool ExtraCellGodRays::ExtraSceneData_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraSceneData::ExtraSceneData_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraSceneData&>(arCompare).pScene != pScene;
 }
 }   // namespace ns_ExtraSceneData_CompareImpl
 
@@ -9996,7 +9996,7 @@ struct TESFullName {
     virtual void step5();
     virtual void step6();
     virtual void step7();
-    virtual const char* GetText();
+    virtual const char* GetFullName();
 };
 
 class TESFileArray;
@@ -10024,7 +10024,7 @@ extern int MemoryManager_Instance_cbuffer;
 
 void ExtraTextDisplayData_ParseDisplayName(void* arOutString, BGSMessage* arDisplayName, const char* apBaseObject, void* apOwnerQuest, unsigned int auiOwnerInstance)
 {
-    const char* text = arDisplayName->functor.GetText();
+    const char* text = arDisplayName->functor.GetFullName();
     BSStringT_char_1_DynamicMemoryManagementPol_Set(arOutString, text, 0);
 
     if (apBaseObject) {
@@ -14051,19 +14051,19 @@ private:
     uint8_t cEtype;
 };
 
-class BGSGodRays;
+class BGSMaterialSwap;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraMaterialSwap : public BSExtraData
 {
 public:
     bool ExtraMaterialSwap_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    BGSMaterialSwap* pSwap;
 };
 
-bool ExtraCellGodRays::ExtraMaterialSwap_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraMaterialSwap::ExtraMaterialSwap_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraMaterialSwap&>(arCompare).pSwap != pSwap;
 }
 }   // namespace ns_ExtraMaterialSwap_CompareImpl
 

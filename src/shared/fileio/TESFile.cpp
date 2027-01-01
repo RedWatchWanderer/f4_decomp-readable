@@ -2598,7 +2598,7 @@ public:
     virtual void VirtualFunction04();
     virtual uint64_t DoRead(void* buffer, uint64_t size);
     virtual void VirtualFunction06();
-    virtual void DoSeek(uint32_t offset, uint32_t whence);
+    virtual void Seek(uint32_t offset, uint32_t whence);
 
     uint64_t Read(void* buffer, uint64_t size)
     {
@@ -2653,7 +2653,7 @@ bool TESFile::GetChunkData(void* apData, uint32_t auiMaxSize)
 
     if (m_chunkoffset > 0) {
         if (!bcomp) {
-            m_pFile->DoSeek(m_formoffset + 0x1E + m_fileoffset, NiFile_ms_iSeekSet);
+            m_pFile->Seek(m_formoffset + 0x1E + m_fileoffset, NiFile_ms_iSeekSet);
         }
         m_chunkoffset = 0;
     }

@@ -797,7 +797,7 @@ struct BGSProcessContext {
     BGSProcedureFollowExecState* rExecState;
 };
 
-class BGSProcedureFollow {
+class BGSProcedureFollowTo {
 public:
     virtual void V0();
     virtual void Copy();
@@ -812,7 +812,7 @@ public:
     BSPointerHandle_TESObjectREFR BGSProcedureFollowTo_GetFollowTarget(BGSProcessContext& arContext);
 };
 
-BSPointerHandle_TESObjectREFR BGSProcedureFollow::BGSProcedureFollowTo_GetFollowTarget(BGSProcessContext& arContext) {
+BSPointerHandle_TESObjectREFR BGSProcedureFollowTo::BGSProcedureFollowTo_GetFollowTarget(BGSProcessContext& arContext) {
     BGSProcedureFollowExecState* rfollowExecState = arContext.rExecState;
     if (!rfollowExecState->hTarget.IsValid()) {
         UpdateTarget(arContext);

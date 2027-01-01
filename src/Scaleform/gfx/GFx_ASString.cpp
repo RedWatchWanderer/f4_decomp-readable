@@ -1295,7 +1295,7 @@ struct MemoryHeap
     virtual void vf7();
     virtual void vf8();
     virtual void vf9();
-    virtual void* DestroyArena(unsigned __int64, int);
+    virtual void* Alloc(unsigned __int64, int);
 };
 
 void Scaleform_GFx_ASStringManager_AllocateTextBuffers(ASStringManager*, unsigned __int64);
@@ -1319,7 +1319,7 @@ void* ASStringManager::AllocTextBuffer(unsigned __int64 length)
     }
     else
     {
-        return pHeap->DestroyArena(length + 1, 0);
+        return pHeap->Alloc(length + 1, 0);
     }
 }
 }   // namespace ns_Scaleform_GFx_ASStringManager_AllocTextBuffer

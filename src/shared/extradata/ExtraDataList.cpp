@@ -322,7 +322,7 @@ BSExtraData* BaseExtraList::GetLastExtra(const BaseExtraList* apList, EXTRA_DATA
 
 // @f4 0x14007ff40  shared/extradata/ExtraDataList.cpp:396
 namespace ns_BaseExtraList_SetLastExtra {
-struct ExtraDataList;
+struct BaseExtraList;
 
 struct BSExtraData
 {
@@ -333,10 +333,10 @@ struct BSExtraData
 };
 
 const size_t extraTypeCount = 214;
-extern __declspec(thread) ExtraDataList* BaseExtraList_pLastExtraList;
+extern __declspec(thread) BaseExtraList* BaseExtraList_pLastExtraList;
 extern __declspec(thread) BSExtraData* BaseExtraList_ppLastExtraData[extraTypeCount];
 
-void BaseExtraList_SetLastExtra(ExtraDataList* apList, BSExtraData* apExtra)
+void BaseExtraList_SetLastExtra(BaseExtraList* apList, BSExtraData* apExtra)
 {
     if (!apList)
         return;

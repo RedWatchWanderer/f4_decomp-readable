@@ -196,7 +196,7 @@ public:
     virtual void vf18();
     virtual void vf20();
     virtual void IsSwitchNode();
-    virtual NiNode* IsNode();
+    virtual NiNode* IsFadeNode();
 
     uint64_t unk008, m_kName, m_spControllers, pExtra;
     uint64_t m_pkParent, unk030, unk038, unk040;
@@ -300,7 +300,7 @@ void BGSModelMaterialSwap::SwapMaterials(
     if (!pbaseswap && apBaseSwap)
         pbaseswap = apBaseSwap->pSwapForm;
 
-    if (!pbaseswap && !ap3D->GetAppCulledOrFlag() && ap3D->IsNode() && !apRequestOnlyTask)
+    if (!pbaseswap && !ap3D->GetAppCulledOrFlag() && ap3D->IsFadeNode() && !apRequestOnlyTask)
         IRendererResourceManager_pInstance->ApplyMaterials(ap3D);
 
     BGSModelMaterialSwap::Apply(ap3D, pbaseswap, fbaseColorRemappingIndex, fcolorRemappingIndexOverride, apRequestOnlyTask);
@@ -997,14 +997,14 @@ class Iface {
 public:
     virtual void a() {}
     virtual void b() {}
-    virtual Node* getParent() { return 0; }
+    virtual Node* GetRTTI() { return 0; }
 };
 
 bool NiObject_IsKindOf_BGSModelMaterialSwap_2(Iface* pkRTTI, Iface* pkObject)
 {
     if (!pkObject)
         return false;
-    Node* p = pkObject->getParent();
+    Node* p = pkObject->GetRTTI();
     while (p) {
         if ((Iface*)p == pkRTTI)
             return true;
