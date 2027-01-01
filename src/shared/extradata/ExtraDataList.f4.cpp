@@ -2575,23 +2575,13 @@ void ExtraDataList::SetCount(short aiCount)
 // @f4 0x140087090  shared/extradata/ExtraDataList.cpp:6826
 namespace ns_ExtraDataList_SetTimeLeft {
 class ExtraDataList;
-class MemoryManager;
 class ExtraDataList {
 public:
     BSExtraData * AddExtra(BSExtraData *);
     BSExtraData * GetExtraData(unsigned char) const;
     void SetTimeLeft(float afTimeLeft);
 };
-class MemoryManager {
-    friend class ExtraDataList;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t ExtraTimeLeft_ctor(uint8_t *, float);
@@ -2615,10 +2605,7 @@ void ExtraDataList::SetTimeLeft(float afTimeLeft)
         *(float *)(v3 + 0x18) = afTimeLeft;
     }
     else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
+        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x20, 0, false)));
         v3 = (uint8_t *)0x0;
         ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != (uint8_t *)0x0 ? (uint8_t *)ExtraTimeLeft_ctor(this_00,afTimeLeft) : v3)));
     }
@@ -2629,7 +2616,6 @@ void ExtraDataList::SetTimeLeft(float afTimeLeft)
 // @f4 0x140087230  shared/extradata/ExtraDataList.cpp:6851
 namespace ns_ExtraDataList_SetSoul {
 class ExtraDataList;
-class MemoryManager;
 enum SOUL_LEVEL {};
 class ExtraDataList {
 public:
@@ -2637,16 +2623,7 @@ public:
     BSExtraData * GetExtraData(unsigned char) const;
     void SetSoul(SOUL_LEVEL aeVal);
 };
-class MemoryManager {
-    friend class ExtraDataList;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t ExtraSoul_ctor(uint8_t *, uint32_t);
@@ -2671,10 +2648,7 @@ void ExtraDataList::SetSoul(SOUL_LEVEL aeVal)
         v2[0x18] = ((uint8_t)(a1));
     }
     else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
+        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x20, 0, false)));
         v2 = (uint8_t *)0x0;
         ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != (uint8_t *)0x0 ? (uint8_t *)ExtraSoul_ctor(this_00,a1) : v2)));
     }
@@ -7726,23 +7700,13 @@ namespace ns_ExtraDataList_SetAddGrassTask {
 typedef uint64_t vfunc_t(...);
 
 class ExtraDataList;
-class MemoryManager;
 void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *a1);
 class ExtraDataList {
 public:
     BSExtraData * AddExtra(BSExtraData *);
     BSExtraData * GetExtraData(unsigned char) const;
 };
-class MemoryManager {
-    friend void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *a1);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t ExtraCellGrassData_ctor(uint8_t *);
@@ -7772,10 +7736,7 @@ void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *apTask)
     MemoryContextScope ctx0(0x20);
     v4 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_CELL_GRASS_DATA)));
     if (v4 == (uint8_t *)0x0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x38, 0, false)));
+        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x38, 0, false)));
         if (this_00 != (uint8_t *)0x0) {
             v4 = (uint8_t *)ExtraCellGrassData_ctor(this_00);
         }

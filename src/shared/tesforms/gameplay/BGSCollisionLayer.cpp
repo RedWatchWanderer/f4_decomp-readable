@@ -336,23 +336,6 @@ public:
     void Deallocate(void* memory);                             // Deallocate
 };
 
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-};
-
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: RTTI (TESDescription)
 class TESDescription
 {
@@ -438,12 +421,12 @@ bool BGSCollisionLayer::Load(TESFile* apFile)
             break;
         case CHUNK_CNAM:
             if (uicollideASize) {
-                uint32_t* formIDs = (uint32_t*)GetMemoryManager().GetThreadScrapHeap()->Allocate(uicollideASize * sizeof(uint32_t), 8);
+                uint32_t* formIDs = (uint32_t*)MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uicollideASize * sizeof(uint32_t), 8);
                 apFile->GetChunkData(formIDs, uicollideASize * 4);
                 CollidesWithA.BSTArray_BGSCollisionLayer_BSTArrayHeapAllocator_SetSize(uicollideASize);
                 for (uint32_t ui = 0; ui < uicollideASize; ++ui)
                     CollidesWithA.data_()[ui] = (BGSCollisionLayer*)(uintptr_t)formIDs[ui];
-                GetMemoryManager().GetThreadScrapHeap()->Deallocate(formIDs);
+                MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(formIDs);
             }
             break;
         case CHUNK_OBTE:
@@ -642,7 +625,6 @@ namespace ns_BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor {
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
-class ScrapHeap;
 class BGSCollisionLayer;
 
 // The scrap-heap block of a BSScrapArray.  src: PC_PDB_2019 (layout)
@@ -1263,12 +1245,6 @@ BGSCollisionLayer* ConcreteFormFactory<BGSCollisionLayer, static_cast<ENUM_FORM_
 }   // namespace ns_ConcreteFormFactory_BGSCollisionLayer_136_Create
 
 // @f4 0x1404a8070  bscore/BSTScatterTable.h:1666
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 
 void BSTScatterTableHeapAllocator_Deallocate_BGSCollisionLayer(void*, void* apBlock)
 {

@@ -467,7 +467,7 @@ virtual void IncRefLines();
 virtual void DecRefLines();
 virtual void IncRefDynamicLines();
 virtual void DecRefDynamicLines(void*);};extern IRendererResourceManager* IRendererResourceManager_pInstance;extern void NiFree(void*);
-struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char BSDynamicLines_vftable[];
+extern const unsigned char BSDynamicLines_vftable[];
 // src: RTTI BSDynamicLines. Explicit ABI storage view; component headers remain unknown.
 class NiTimeController;
 class NiExtraDataContainer;
@@ -522,7 +522,7 @@ void* field168;
 void* field170;
 void* field178;
 void* pDynamicData;void BSGeometry_SetRendererData(void*);void BSLines_dtor();BSDynamicLines* BSDynamicLines_scalar_deleting_dtor(unsigned);};
-BSDynamicLines* BSDynamicLines::BSDynamicLines_scalar_deleting_dtor(unsigned flags){vtable=BSDynamicLines_vftable;if(pDynamicData)NiFree(pDynamicData);if(pRendererData){IRendererResourceManager_pInstance->DecRefDynamicLines(pRendererData);BSGeometry_SetRendererData(0);}BSLines_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,true);}return this;}
+BSDynamicLines* BSDynamicLines::BSDynamicLines_scalar_deleting_dtor(unsigned flags){vtable=BSDynamicLines_vftable;if(pDynamicData)NiFree(pDynamicData);if(pRendererData){IRendererResourceManager_pInstance->DecRefDynamicLines(pRendererData);BSGeometry_SetRendererData(0);}BSLines_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,true);}return this;}
 }   // namespace ns_BSDynamicLines_scalar_deleting_dtor
 
 // @f4 0x142977140  gamebryo/corelibs/nimain/BSDynamicLines.h:30

@@ -5505,14 +5505,9 @@ struct HeapPool
 	void MemoryManager_Deallocate(void* a_memory, int32_t a_flags);
 };
 
-extern HeapPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 static inline void PoolFree(void* a_memory)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-	MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(a_memory, 0);
+	MemoryManager::Instance().Deallocate(a_memory, false);
 }
 
 struct BSSimpleList_ULARGE_INTEGER_ptr

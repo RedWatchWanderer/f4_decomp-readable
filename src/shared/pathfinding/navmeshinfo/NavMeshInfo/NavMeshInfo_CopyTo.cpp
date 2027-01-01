@@ -2,25 +2,13 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
+#include "MemoryManager.h"
 
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-  void Deallocate(void *, bool);
-  void UpdateInitState(unsigned *);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-inline MemoryManager &GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Instance_cbuffer;
-}
 inline void *operator new[](size_t size) {
-  return GetMemoryManager().Allocate(size, 0, false);
+  return MemoryManager::Instance().Allocate(size, 0, false);
 }
 inline void operator delete[](void *p) {
-  GetMemoryManager().Deallocate(p, false);
+  MemoryManager::Instance().Deallocate(p, false);
 }
 
 struct BSIntrusiveRefCounted {
@@ -66,10 +54,10 @@ public:
   void CopyTo(BSCompressedNavmeshBounds *) const;
   ~BSCompressedNavmeshBounds() { BSCompressedNavmeshBounds_dtor(); }
   static void *operator new(size_t n) {
-    return GetMemoryManager().Allocate(n, 0, false);
+    return MemoryManager::Instance().Allocate(n, 0, false);
   }
   static void operator delete(void *p) {
-    GetMemoryManager().Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 class BSNavmesh;
