@@ -2670,7 +2670,6 @@ uint8_t LoadBipedObjectsFunctor_operator_call(LoadBipedObjectsFunctor* arg1, uin
     WeaponAnimationGraphManagerHolder* objectGraphManager = arObjectToLoad->spObjectGraphManager.pPtr;
     uint64_t outputValue1 = 0;
     if (objectGraphManager != 0) {
-        const uint64_t value271 = *reinterpret_cast<const uint64_t*>(objectGraphManager);
         reinterpret_cast<IAnimationGraphManagerHolder*>(objectGraphManager)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&outputValue1));
     }
     AnimationStreamLoadGame* loadGameStream = arg1->rLoadGameStream;
@@ -2679,7 +2678,6 @@ uint8_t LoadBipedObjectsFunctor_operator_call(LoadBipedObjectsFunctor* arg1, uin
     if (value511 != 0) {
         const uint32_t atomicValue641 = reinterpret_cast<std::atomic<uint32_t>*>(value511 + 0x8)->fetch_add((static_cast<uint32_t>(callResult461) | 0xffffffffu));
         if ((atomicValue641 - 1) == 0) {
-            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value511);
             delete reinterpret_cast<BSAnimationGraphManager*>(value511);
         }
     }
@@ -2711,7 +2709,6 @@ uint8_t SaveBipedObjectsFunctor_operator_call(SaveBipedObjectsFunctor* arg1, uin
     WeaponAnimationGraphManagerHolder* objectGraphManager = arObjectToSave->spObjectGraphManager.pPtr;
     uint64_t outputValue1 = 0;
     if (objectGraphManager != 0) {
-        const uint64_t value271 = *reinterpret_cast<const uint64_t*>(objectGraphManager);
         reinterpret_cast<IAnimationGraphManagerHolder*>(objectGraphManager)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&outputValue1));
     }
     AnimationStreamSaveGame* saveGameStream = arg1->rSaveGameStream;
@@ -2720,7 +2717,6 @@ uint8_t SaveBipedObjectsFunctor_operator_call(SaveBipedObjectsFunctor* arg1, uin
     if (value541 != 0) {
         const uint32_t atomicValue671 = reinterpret_cast<std::atomic<uint32_t>*>(value541 + 0x8)->fetch_add((static_cast<uint32_t>(callResult491) | 0xffffffffu));
         if ((atomicValue671 - 1) == 0) {
-            const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value541);
             delete reinterpret_cast<BSAnimationGraphManager*>(value541);
         }
     }

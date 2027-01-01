@@ -1014,13 +1014,11 @@ uint64_t NiAVObject_Update(uint64_t, NiUpdateData*);
 
 uint32_t TESObjectREFR_lambda_175eca6d_operator_call(lambda_175eca6d* self, uint64_t apRefr)
 {
-    TESObjectREFR* value91 = self->__this;
-    if (apRefr != reinterpret_cast<uint64_t>(value91)) {
+    if (apRefr != reinterpret_cast<uint64_t>(self->__this)) {
         const uint64_t pchild3d = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(apRefr)->Get3D());
         if (pchild3d != 0) {
             bhkNPCollisionObject_ResetSim(pchild3d, 1);
-            NiUpdateData* value491 = self->childUpdateData;
-            NiAVObject_Update(pchild3d, value491);
+            NiAVObject_Update(pchild3d, self->childUpdateData);
         }
     }
     return BSVisit::Continue;
@@ -2151,19 +2149,15 @@ uint32_t TESObjectREFR_lambda_a0a352cc_operator_call(uint64_t self, uint64_t apC
 {
     const uint64_t callResult1 = reinterpret_cast<NiObject*>(apChild)->IsNode();
     if (callResult1 != 0) {
-        const uint64_t value3 = FixedStrings_strLimbNodeName;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(apChild + 0x10);
-        if (value4 == value3) {
-            const uint64_t value5 = TaskQueueInterface_pInstance;
-            TaskQueueInterface_QueueNodeDetach(value5, apChild);
-            const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self);
-            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value7);
+        if (value4 == FixedStrings_strLimbNodeName) {
+            TaskQueueInterface_QueueNodeDetach(TaskQueueInterface_pInstance, apChild);
+            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
             if (value8 != 0) {
                 const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value8 + 0x300);
                 if (value9 != 0) {
                     const uint64_t callResult3 = Actor_GetBodyPartData(value8);
-                    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-                    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value11);
+                    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
                     AIProcess_StoreNodes(value9, value12, callResult3);
                     return BSContainer::Stop;
                 }
@@ -6281,11 +6275,10 @@ unsigned int TESObjectREFR_lambda_3b7d2ebb_operator_call(Object* apThis, Contain
 	BGSInventoryItem* v0 = apThis->ritem;
 	unsigned int v1 = apContObj->i_count;
 	apThis->ritem->pObject = apContObj->pObj;
-	BGSInventoryItem_Stack* v2 = v0->spStackData;
 	unsigned int v3 = v1;
-	if (v2)
+	if (v0->spStackData)
 	{
-	v2->uiCount = v1 < 1 ? 1 : v1;
+	v0->spStackData->uiCount = v1 < 1 ? 1 : v1;
 	v3 = v1 < 1 ? 1 : v1;
 	}
 	BGSInventoryItem_ForEachExtraList_CollectUsedUniqueIDsVisitor(apThis->ritem, apThis->arFunctor, v0, v3);
@@ -6670,11 +6663,10 @@ unsigned int TESObjectREFR_lambda_674b5da7_operator_call(Object* apThis, Contain
 	BGSInventoryItem* v0 = apThis->ritem;
 	unsigned int v1 = apContObj->i_count;
 	apThis->ritem->pObject = apContObj->pObj;
-	BGSInventoryItem_Stack* v2 = v0->spStackData;
 	unsigned int v3 = v1;
-	if (v2)
+	if (v0->spStackData)
 	{
-	v2->uiCount = v1 < 1 ? 1 : v1;
+	v0->spStackData->uiCount = v1 < 1 ? 1 : v1;
 	v3 = v1 < 1 ? 1 : v1;
 	}
 	HasAliasedObjectFunctor* v4 = apThis->arFunctor;
@@ -15384,8 +15376,7 @@ uint64_t ExtraDataList_HasQuestObjectAlias(ExtraDataList*);
 
 uint32_t BGSInventoryItem_ForEachExtraList_HasQuestObjectFunctor(layout::BGSInventoryItem* self, HasQuestObjectFunctor* arFunctor)
 {
-    layout::BGSInventoryItem_Stack* value151 = self->spStackData.pPtr;
-    layout::BGSInventoryItem_Stack* loopValue9_1 = value151;
+    layout::BGSInventoryItem_Stack* loopValue9_1 = self->spStackData.pPtr;
     uint32_t loopValue9_2 = 1;
     while (loopValue9_1 != 0) {
         ExtraDataList* extra = loopValue9_1->spExtra.pPtr;
@@ -19756,32 +19747,24 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64, __int64);
 int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64 apAVObject, __int64 visitor)
 {
     uint32_t i;
-    __int64 v1006;
     int econtrol;
     __int64 collisionObject;
     __int64 v1009;
-    __int64 v1010;
 
-    __int64 v1024;
 
     __int64 uibodyCount;
     __int64 world;
     __int64 v1028;
     __int64 v1029;
-    __int64 v1030;
     __int64 v1044;
-    __int64 v1045;
     __int64 v1050;
     __int64 v_lh2;
     unsigned int icount;
     int v_lh0;
-    __int64 v1060;
     __int64 v1061;
     __int64 v1062;
-    __int64 v1063;
     __int64 v1064;
     i = (unsigned int)0;
-    v1006 = apAVObject;
     econtrol = (int)(i);
     __int64 v1015;
     if (apAVObject != (__int64)0) {
@@ -19789,39 +19772,33 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64 apAVObject, __
         collisionObject = *(__int64*)((char*)(apAVObject) + 256);
         if (collisionObject != (__int64)0) {
             v1009 = *(__int64*)((char*)(collisionObject));
-            v1010 = collisionObject;
-            v1015 = ((__int64 (*)(__int64))(*(__int64*)((char*)(v1009) + 200)))(v1010);
+            v1015 = ((__int64 (*)(__int64))(*(__int64*)((char*)(v1009) + 200)))(collisionObject);
             if (v1015 != (__int64)0) {
-                v1024 = visitor;
-                prootColObj = *(__int64*)((char*)(v1024));
+                prootColObj = *(__int64*)((char*)(visitor));
                 if (*(__int64*)((char*)(prootColObj)) == (__int64)(econtrol)) {
                     *(__int64*)((char*)(prootColObj)) = collisionObject;
                 }
-                uibodyCount = *(__int64*)((char*)(v1024) + 8);
+                uibodyCount = *(__int64*)((char*)(visitor) + 8);
                 *(int*)((char*)(uibodyCount)) += 1;
-                world = *(__int64*)((char*)(v1024) + 16);
+                world = *(__int64*)((char*)(visitor) + 16);
                 v1028 = *(__int64*)((char*)(collisionObject));
                 v1029 = *(__int64*)((char*)(world));
-                v1030 = collisionObject;
-                ((void (*)(__int64, __int64))(*(__int64*)((char*)(v1028) + 360)))(v1030, v1029);
+                ((void (*)(__int64, __int64))(*(__int64*)((char*)(v1028) + 360)))(collisionObject, v1029);
             }
         }
-        v1044 = *(__int64*)((char*)(v1006));
-        v1045 = v1006;
-        v1050 = ((__int64 (*)(__int64))(*(__int64*)((char*)(v1044) + 32)))(v1045);
+        v1044 = *(__int64*)((char*)(apAVObject));
+        v1050 = ((__int64 (*)(__int64))(*(__int64*)((char*)(v1044) + 32)))(apAVObject);
         v_lh2 = v1050;
         if (v1050 != (__int64)0) {
             icount = (unsigned int)(*(unsigned short*)((char*)(v1050) + 306));
             v_lh0 = (int)(icount);
             if (icount != (unsigned int)0) {
-                v1060 = visitor;
                 v1061 = (__int64)(i);
                 LocalL:;
                 if (econtrol != 1) {
                     v1062 = *(__int64*)((char*)(v1050) + 296);
-                    v1063 = v1060;
                     v1064 = *(__int64*)((char*)(v1061) + v1062);
-                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(v1064, v1063);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(v1064, visitor);
                     i = i + (uint32_t)1;
                     v1061 = v1061 + (__int64)8;
                     v1050 = v_lh2;

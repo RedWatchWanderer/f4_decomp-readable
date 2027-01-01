@@ -1053,11 +1053,6 @@ void TESObjectCELL_KillRefVelocities(TESObjectCELL* apThis, TESObjectREFR& arRef
     StackObj30 tmp2;
     bhkWorld* result;
     bhkWorld* result2;
-    void* result3;
-    void* result4;
-    void* result5;
-    void* result6;
-    void* result7;
     void* value10 = apThis;
     if (arRef.pLoadedData != 0)
     {
@@ -1078,7 +1073,7 @@ void TESObjectCELL_KillRefVelocities(TESObjectCELL* apThis, TESObjectREFR& arRef
         {
             if (pphysicsWorld != 0)
             {
-                result3 = hknpBSWorld_markForWrite(pphysicsWorld);
+                hknpBSWorld_markForWrite(pphysicsWorld);
             }
         }
         else
@@ -1088,16 +1083,15 @@ void TESObjectCELL_KillRefVelocities(TESObjectCELL* apThis, TESObjectREFR& arRef
         }
         tmp2.pphysicsWorld = pphysicsWorld;
         tmp2.writeMark = &writeMark;
-        result4 = arRef.Get3D();
-        result5 = BSVisit_TraverseScenegraphNPCollision_lambda_35d78784(result4, &tmp2);
+        BSVisit_TraverseScenegraphNPCollision_lambda_35d78784(arRef.Get3D(), &tmp2);
         if (writeMark.pWorld != 0)
         {
             if (writeMark.eMark == 0)
             {
-                result6 = hknpBSWorld_unmarkForRead(writeMark.pWorld);
+                hknpBSWorld_unmarkForRead(writeMark.pWorld);
                 return;
             }
-            result7 = hknpBSWorld_unmarkForWrite(writeMark.pWorld);
+            hknpBSWorld_unmarkForWrite(writeMark.pWorld);
         }
         value10 = pphysicsWorld;
     }
@@ -3479,10 +3473,8 @@ uint64_t TESObjectCELL_Reference_lambda_929c5b2e_helper_func_cdecl(BSTTuple* aRe
         uint32_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = aRefData->First.iBits;
-    localState1.value1 = value1;
-    const uint32_t value3 = aRefData->Second;
-    localState1.value2 = value3;
+    localState1.value1 = aRefData->First.iBits;
+    localState1.value2 = aRefData->Second;
     const uint64_t callResult1 = TESObjectCELL_Reference_lambda_929c5b2e_operator_call(0, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(aOpFlags));
     return callResult1;
 }
@@ -3646,8 +3638,7 @@ unsigned char IsValidAnimRef(unsigned __int64 apData, TESObjectREFR* apRef)
 	if (apRef)
 	{
 	unsigned __int64 r0 = apRef->Get3D();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
 	return 1;
 	}
@@ -6283,9 +6274,8 @@ void BSTArray_Clear_QueuedNodeAttaches(Object* apArg1, unsigned char abFreeMemor
         if (apArg1->iSize != 0)
         {
             void* value = apArg1->pBuffer;
-            int value2 = apArg1->iSize;
             Object2* cur = (Object2*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             void* value11;
             do
             {

@@ -661,8 +661,7 @@ uint64_t BGSExplosion_GetDecalTextureSet(uint64_t self, unsigned int aehkMatType
     if (impactDataSet != 0) {
         const uint64_t callResult1 = BGSImpactDataSet_GetImpactData_uint(impactDataSet, aehkMatType);
         if (callResult1 != 0) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x68);
-            return value3;
+            return *reinterpret_cast<const uint64_t*>(callResult1 + 0x68);
         }
         return static_cast<uint64_t>(0);
     }

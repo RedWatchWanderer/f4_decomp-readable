@@ -1268,11 +1268,8 @@ uint64_t TESForm_GetFormByNumericID(uint32_t);
 
 uint32_t QuestInstanceTextFindFunc_operator_call(QuestInstanceTextFindFunc* arg1, StringData* arData)
 {
-    const uint32_t value1 = arg1->uiAliasID;
-    const uint32_t value2 = arData->uiAliasID;
-    if (value2 == value1) {
-        const uint32_t value3 = arData->uiFullNameFormID;
-        const uint64_t callResult1 = TESForm_GetFormByNumericID(value3);
+    if (arData->uiAliasID == arg1->uiAliasID) {
+        const uint64_t callResult1 = TESForm_GetFormByNumericID(arData->uiFullNameFormID);
         arg1->pForm = reinterpret_cast<TESForm*>(callResult1);
         return BSContainer::Stop;
     }

@@ -41,26 +41,17 @@ extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, unsigned __int
 void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
 {
     struct { __int64 q[2]; } lframe;
-    float v1004;
     unsigned int v1005;
-    __int64 v1006;
-    unsigned int v1022;
     __int64 v1023;
-    unsigned int v1024;
     unsigned int v1025;
     __int64 v1030;
     __int64 v1039;
     __int64 v1040;
-    __int64 v1041;
-    __int64 v1042;
-    unsigned int v1043;
-    unsigned int v1044;
     __int64 v1045;
     unsigned int v1059;
     __int64 v1060;
     __int64 v1061;
     __int64 v1062;
-    unsigned int v1063;
     __int64 v1064;
     __int64 v1065;
     unsigned char noOpPreviousValueFunctor;
@@ -92,19 +83,15 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
     __int64 v_lh3;
     if ((unsigned int)(auiSliderID) < (unsigned int)(-1)) {
         afValue = afValue;
-        v1004 = (float)0;
         v1005 = ((unsigned int)(auiSliderID));
-        v1006 = self;
-        if (afValue != v1004) {
+        if (afValue != (float)0) {
             if (*(__int64*)((char*)(self) + 760) == (__int64)0) {
                 if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
                 }
-                v1022 = (unsigned int)0;
                 v1023 = (__int64)MemoryManager_Instance_cbuffer;
-                v1024 = (unsigned int)0;
-                v1025 = v1022 + (unsigned int)48;
-                v1030 = (__int64)MemoryManager_Allocate((void *)(v1023), (int)(v1025), (int)(v1024), (int)(v1022));
+                v1025 = (unsigned int)0 + (unsigned int)48;
+                v1030 = (__int64)MemoryManager_Allocate((void *)(v1023), (int)(v1025), (int)(0), (int)(0));
                 v1039 = (unsigned int)0;
                 if (v1030 != (__int64)0) {
                     v1040 = (__int64)BSTScatterTableKernel_deadbeef_uint_float;
@@ -115,22 +102,17 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
                 } else {
                     v1030 = v1039;
                 }
-                *(__int64*)((char*)(v1006) + 760) = v1030;
+                *(__int64*)((char*)(self) + 760) = v1030;
             }
-            v1041 = *(__int64*)((char*)(v1006) + 760);
-            v1042 = (__int64)&lframe;
-            v1043 = (unsigned int)0;
-            v1044 = v1005;
-            v1045 = v1041 + (__int64)8;
-            BSCRC32_GenerateCRC_2((void *)(v1042), (int)(v1044), (int)(v1043));
+            v1045 = *(__int64*)((char*)(self) + 760) + (__int64)8;
+            BSCRC32_GenerateCRC_2((void *)(&lframe), (int)(v1005), (int)(0));
             v1059 = (unsigned int)(*(int*)((char*)((__int64)&lframe)));
             v1060 = *(__int64*)((char*)(v1045) + 32);
             v1061 = (__int64)&v_lh3;
             v1062 = (__int64)&auiSliderID;
-            v1063 = v1059;
             v1064 = (__int64)&afValue;
             v1065 = v1045;
-            noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1065, v1060, (int)(v1063), v1062, v1064, v1061);
+            noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1065, v1060, (int)(v1059), v1062, v1064, v1061);
             while (!noOpPreviousValueFunctor) {
                 v1079 = v1045;
                 BSTScatterTableBase_Rehash_uint_float(v1079);

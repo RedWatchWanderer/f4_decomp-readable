@@ -552,8 +552,7 @@ bool BGSCameraShot_IsInitialized(layout::BGSCameraShot* self)
         if (static_cast<uint32_t>(callResult211) == 0) {
             result = static_cast<bool>(1);
         } else {
-            const uint64_t value371 = BGSCameraShot_rContext;
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value371 + 0xf8);
+            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(BGSCameraShot_rContext + 0xf8);
             result = value441 != 0;
         }
     }
@@ -1867,12 +1866,10 @@ uint64_t NiTransformInterpolator_GetRotData(uint64_t self, uint64_t uiNumKeys, u
     if (value1 != 0) {
         const uint16_t numRotKeys = *reinterpret_cast<const uint16_t*>(value1 + 0x10);
         *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(numRotKeys);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x18);
-        *reinterpret_cast<uint32_t*>(eType) = value4;
+        *reinterpret_cast<uint32_t*>(eType) = *reinterpret_cast<const uint32_t*>(value1 + 0x18);
         const uint8_t rotSize = *reinterpret_cast<const uint8_t*>(value1 + 0x24);
         *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(rotSize));
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value1 + 0x28);
-        return value8;
+        return *reinterpret_cast<const uint64_t*>(value1 + 0x28);
     }
     *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value1);
     *reinterpret_cast<uint32_t*>(eType) = static_cast<uint32_t>(value1);

@@ -1574,7 +1574,6 @@ void BSPathingRequest::SetDestination()
 {
 	unsigned char u832 = Goal_Location_uiClientData;
 	unsigned __int64 k582 = BSPathingLocation_operator_assign(&Goal_Location);
-	unsigned __int64 v1 = k582;
 	Goal_Location_uiClientData = u832;
 }
 
@@ -1601,7 +1600,6 @@ void BSPathingGoal::SetLocation()
 {
 	unsigned char byte = Location_uiClientData;
 	unsigned __int64 k102 = BSPathingLocation_operator_assign(&Location);
-	unsigned __int64 v1 = k102;
 	Location_uiClientData = byte;
 }
 }   // namespace ns_BSPathingGoal_SetLocation

@@ -3007,12 +3007,9 @@ static __forceinline bool Cond_2(unsigned int v1007)
 
 unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
 {
-    unsigned int v1003;
     __int64 complexTypeInfo;
     __int64 pcomplexType;
-    __int64 v1006;
     int v1008;
-    __int64 v1009;
     unsigned int v1007;
     unsigned int v1014;
     unsigned char v1023;
@@ -3020,13 +3017,11 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
     int v1025;
     unsigned int v1028;
     unsigned char t6;
-    unsigned int v1029;
     unsigned int v1002 = *(int*)((char*)(self));
     unsigned char t3;
     if (v1002 >= (unsigned int)18) {
         unsigned int v1027;
-        v1003 = v1002 + -11;
-        if (Cond_1(v1003)) {
+        if (Cond_1(v1002 + -11)) {
             complexTypeInfo = *(__int64*)((char*)(self));
             t3 = (unsigned char)((unsigned char)(complexTypeInfo) & (unsigned char)1);
             if (t3 == (unsigned char)0) {
@@ -3035,8 +3030,7 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
             }
         }
         complexTypeInfo = (*(__int64*)((char*)(self)));
-        v1006 = complexTypeInfo;
-        pcomplexType = v1006 & (__int64)(-2);
+        pcomplexType = complexTypeInfo & (__int64)(-2);
         LocalL:;
         v1007 = (unsigned int)(*(int*)((char*)(self)) + -11);
         if (Cond_2(v1007)) {
@@ -3048,7 +3042,6 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
         }
         v1008 = (unsigned int)(1);
         LCopy:;
-        v1009 = *(__int64*)((char*)(pcomplexType));
         v1014 = ((IComplexType*)(pcomplexType))->s1(complexTypeInfo, (int)(v1002));
         {
             unsigned char& v1023_in1 = v1023;
@@ -3061,8 +3054,7 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
         }
         return ((int)(v1028));
     } else {
-        v1029 = v1002;
-        return (int)(v1029);
+        return (int)(v1002);
     }
 }
 }   // namespace ns_BSScript_TypeInfo_GetRawType

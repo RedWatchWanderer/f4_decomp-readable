@@ -1440,8 +1440,7 @@ uint32_t TESQuest_ForEachTopicFunctor_operator_call_ContainsDialogueOfSubtypeFun
     if (apArray == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    BSTArray_ForEach_ContainsDialogueOfSubtypeFunctor(apArray, value1);
+    BSTArray_ForEach_ContainsDialogueOfSubtypeFunctor(apArray, *reinterpret_cast<const uint64_t*>(self));
     return BSContainer::Continue;
 }
 
@@ -2041,13 +2040,11 @@ bool FindForceIntoFunc_operator_call(FindForceIntoFunc* arg1, uint64_t arg2)
 {
     if (arg2 != 0) {
         const uint64_t callResult171 = BGSBaseAlias_QForceToAlias(arg2);
-        const uint32_t value221 = arg1->uiSearchID;
-        if (static_cast<uint32_t>(callResult171) == value221) {
+        if (static_cast<uint32_t>(callResult171) == arg1->uiSearchID) {
             arg1->bFound = true;
         }
     }
-    const uint8_t value321 = arg1->bFound;
-    return value321 == static_cast<uint8_t>(0);
+    return arg1->bFound == static_cast<uint8_t>(0);
 }
 }   // namespace ns_FindForceIntoFunc_operator_call
 
@@ -2071,8 +2068,7 @@ uint32_t FindUnloadedSpecialRefsForRefTypeVisitor_operator_call(uint64_t arg1, u
     if (static_cast<uint8_t>(callResult1) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(arg1);
-    BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(value8, aData);
+    BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(*reinterpret_cast<const uint64_t*>(arg1), aData);
     return BSContainer::Continue;
 }
 }   // namespace ns_FindUnloadedSpecialRefsForRefTypeVisitor_operator_call
@@ -4444,9 +4440,7 @@ void FindRefConditionalStateData::Clear()
 	u90 = 0;
 	ConditionChecker_pTimeOutRef = 0;
 	ConditionChecker_bContinued = 0;
-	unsigned __int64 v0 = r0;
 	unsigned __int64 reset = FindRefConditionalStateData_Reset(this);
-	unsigned __int64 v1 = reset;
 	pTimeOutLoc = 0;
 }
 }   // namespace ns_FindRefConditionalStateData_Clear

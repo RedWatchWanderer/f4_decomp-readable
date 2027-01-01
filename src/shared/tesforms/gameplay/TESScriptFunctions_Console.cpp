@@ -589,8 +589,7 @@ uint8_t Script_ToggleMenusFunction(const SCRIPT_PARAMETER* apParameters, const c
     const uint64_t value271 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     const uint8_t value341 = *reinterpret_cast<const uint8_t*>(value271 + 0x248);
     Interface3D_Renderer_DisableAll(value341 == 0);
-    const uint8_t value731 = Script_m_bSystemOutput;
-    if (value731 != 0) {
+    if (Script_m_bSystemOutput != 0) {
         const uint64_t value791 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         const uint8_t value1001 = *reinterpret_cast<const uint8_t*>(value791 + 0x248);
         const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -741,10 +740,8 @@ uint8_t Script_ToggleCollisionFunction(uint64_t apParameters, uint64_t apCompile
         const uint64_t callResult171 = TESObjectREFR_GetNoCollision(apRefObject);
         TESObjectREFR_SetNoCollision(apRefObject, static_cast<uint8_t>(callResult171) == 0);
     } else {
-        const uint64_t value431 = tes;
-        TES_ToggleCollision(value431);
-        const uint8_t value791 = Script_m_bSystemOutput;
-        if (value791 != 0) {
+        TES_ToggleCollision(tes);
+        if (Script_m_bSystemOutput != 0) {
             const uint8_t collisionDisable = TES_bCollisionDisable;
             const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
             ConsoleLog_PrintLine(consoleLog, reinterpret_cast<uintptr_t>("Collision -> %s"), (collisionDisable != 0) ? reinterpret_cast<uintptr_t>("Off") : reinterpret_cast<uintptr_t>("On"));
@@ -4476,12 +4473,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 uint8_t Script_ToggleAnimations(const SCRIPT_PARAMETER* apParameters, const char* apCompiledParams, TESObjectREFR* apRefObject,
     TESObjectREFR* apContainer, Script* apScript, ScriptLocals* apScriptLocals, float& afReturnValue, unsigned int& auiOffset)
 {
-    const uint64_t value41 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-    ProcessLists_ToggleAnimation(value41);
-    const uint8_t value401 = Script_m_bSystemOutput;
-    if (value401 != 0) {
-        const uint64_t value461 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        const uint8_t value671 = *reinterpret_cast<const uint8_t*>(value461 + 0x216);
+    ProcessLists_ToggleAnimation(BSTSingletonSDMBase_pinstanceS_ProcessLists);
+    if (Script_m_bSystemOutput != 0) {
+        const uint8_t value671 = *reinterpret_cast<const uint8_t*>(BSTSingletonSDMBase_pinstanceS_ProcessLists + 0x216);
         const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         ConsoleLog_PrintLine(consoleLog, reinterpret_cast<uintptr_t>("All Animation Processing is  %s"), (value671 != 0) ? reinterpret_cast<uintptr_t>("On") : reinterpret_cast<uintptr_t>("Off"));
     }
@@ -6056,8 +6050,7 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
 uint8_t Script_SetTargetDOF()
 {
-    const uint8_t value281 = Script_m_bSystemOutput;
-    if (value281 != 0) {
+    if (Script_m_bSystemOutput != 0) {
         const uint64_t consoleLog = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         ConsoleLog_PrintLine(consoleLog, reinterpret_cast<uintptr_t>("This function is no longer supported"));
     }
@@ -15780,9 +15773,7 @@ uint8_t Script_PlayEventCamera(uint64_t apParameters, uint64_t apCompiledParams,
         if (value4 != 0) {
             const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4 + 0x1a);
             if (value5 == 0x63) {
-                const uint64_t value6 = pref;
-                const uint64_t value7 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-                PlayerCamera_PlayDialogueCameraEventCam(value7, value4, value6, value6);
+                PlayerCamera_PlayDialogueCameraEventCam(BSTSingletonSDMBase_pinstanceS_PlayerCamera, value4, pref, pref);
                 return 1;
             }
             return 0;
