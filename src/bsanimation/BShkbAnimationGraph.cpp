@@ -11092,44 +11092,44 @@ void* BSTArray_BSFlattenedBoneRef_BSTArrayHeapAllocator_ctor(void* array)
 
 // @f4 0x14162fdf0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_short_short_ctor {
-void BSTScatterTableBase_ctor_short_BSTScatterTableScrapAllocator(void* apThis);
+void BSTScatterTableBase_ctor_short_BSTScatterTableScrapAllocator(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_short_short_ctor(void* apThis)
+void* BSTDefaultScrapScatterTable_short_short_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_short_BSTScatterTableScrapAllocator(apThis);
+	BSTScatterTableBase_ctor_short_BSTScatterTableScrapAllocator(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_short_short_ctor
 
 // @f4 0x14162fe10  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_BSFixedString_short_ctor {
-void BSTScatterTableBase_ctor_BSFixedString_short(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_short(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_BSFixedString_short_ctor(void* apThis)
+void* BSTDefaultScrapScatterTable_BSFixedString_short_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_short(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_short(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_BSFixedString_short_ctor
 
 // @f4 0x14162fe30  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_BSFixedString_float_ctor {
-void BSTScatterTableBase_ctor_BSFixedString_float(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_float(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_BSFixedString_float_ctor(void* apThis)
+void* BSTDefaultScrapScatterTable_BSFixedString_float_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_float(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_float(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_BSFixedString_float_ctor
 
 // @f4 0x14162fe50  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_ClipGeneratorSaveData {
-void BSTScatterTableBase_ctor_ClipGeneratorSaveData(void* apThis);
+void BSTScatterTableBase_ctor_ClipGeneratorSaveData(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_ClipGeneratorSaveData(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_ClipGeneratorSaveData(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_ClipGeneratorSaveData(apThis);
+	BSTScatterTableBase_ctor_ClipGeneratorSaveData(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_ClipGeneratorSaveData
@@ -11184,77 +11184,77 @@ BSTDefaultScrapScatterTable* BSTDefaultScrapScatterTable_ctor_SavedLayerGenerato
 
 // @f4 0x14162fef0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_SavedLookAtModifierData {
-void BSTScatterTableBase_ctor_SavedLookAtModifierData(void* apThis);
+void BSTScatterTableBase_ctor_SavedLookAtModifierData(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_SavedLookAtModifierData(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_SavedLookAtModifierData(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_SavedLookAtModifierData(apThis);
+	BSTScatterTableBase_ctor_SavedLookAtModifierData(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_SavedLookAtModifierData
 
 // @f4 0x14162ff10  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_SavedManualSelectorGeneratorData {
-void BSTScatterTableBase_ctor_SavedManualSelectorGeneratorData(void* apThis);
+void BSTScatterTableBase_ctor_SavedManualSelectorGeneratorData(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_SavedManualSelectorGeneratorData(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_SavedManualSelectorGeneratorData(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_SavedManualSelectorGeneratorData(apThis);
+	BSTScatterTableBase_ctor_SavedManualSelectorGeneratorData(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_SavedManualSelectorGeneratorData
 
 // @f4 0x14162ff30  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_SavedPoseMatchingGenData {
-void BSTScatterTableBase_ctor_SavedPoseMatchingGenData(void* apThis);
+void BSTScatterTableBase_ctor_SavedPoseMatchingGenData(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_SavedPoseMatchingGenData(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_SavedPoseMatchingGenData(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_SavedPoseMatchingGenData(apThis);
+	BSTScatterTableBase_ctor_SavedPoseMatchingGenData(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_SavedPoseMatchingGenData
 
 // @f4 0x14162ff50  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_SavedStateMachineData {
-void BSTScatterTableBase_ctor_SavedStateMachineData(void* apThis);
+void BSTScatterTableBase_ctor_SavedStateMachineData(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_SavedStateMachineData(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_SavedStateMachineData(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_SavedStateMachineData(apThis);
+	BSTScatterTableBase_ctor_SavedStateMachineData(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_SavedStateMachineData
 
 // @f4 0x14162ff70  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_SavedSyncClipGenData {
-void BSTScatterTableBase_ctor_SavedSyncClipGenData(void* apThis);
+void BSTScatterTableBase_ctor_SavedSyncClipGenData(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_SavedSyncClipGenData(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_SavedSyncClipGenData(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_SavedSyncClipGenData(apThis);
+	BSTScatterTableBase_ctor_SavedSyncClipGenData(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_SavedSyncClipGenData
 
 // @f4 0x14162ff90  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_SavedTweenerModifierData {
-void BSTScatterTableBase_ctor_SavedTweenerModifierData(void* apThis);
+void BSTScatterTableBase_ctor_SavedTweenerModifierData(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_SavedTweenerModifierData(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_SavedTweenerModifierData(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_SavedTweenerModifierData(apThis);
+	BSTScatterTableBase_ctor_SavedTweenerModifierData(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_SavedTweenerModifierData
 
 // @f4 0x14162ffb0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_BSFixedString_bool_ctor_uint {
-void BSTScatterTableBase_ctor_BSFixedString_bool_BSTScatterTableScrapAllocator_uint(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_bool_BSTScatterTableScrapAllocator_uint(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_BSFixedString_bool_ctor_uint(void* apThis)
+void* BSTDefaultScrapScatterTable_BSFixedString_bool_ctor_uint(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_bool_BSTScatterTableScrapAllocator_uint(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_bool_BSTScatterTableScrapAllocator_uint(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_BSFixedString_bool_ctor_uint
@@ -11535,47 +11535,47 @@ BSTEventSource_BSTransformDeltaEvent::BSTEventSource_BSTransformDeltaEvent() : c
 
 // @f4 0x141630260  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_short_BSTDefaultScrapScatterTable {
-void BSTScatterTableBase_ctor_short_BSTScatterTableScrapAllocator(void*);
+void BSTScatterTableBase_ctor_short_BSTScatterTableScrapAllocator(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_short_BSTDefaultScrapScatterTable(void* apArg1)
+void* BSTHashMapBase_ctor_short_BSTDefaultScrapScatterTable(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_short_BSTScatterTableScrapAllocator(ptr);
+    BSTScatterTableBase_ctor_short_BSTScatterTableScrapAllocator(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_short_BSTDefaultScrapScatterTable
 
 // @f4 0x141630280  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_short {
-void BSTScatterTableBase_ctor_BSFixedString_short(void*);
+void BSTScatterTableBase_ctor_BSFixedString_short(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_short(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_short(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_short(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_short(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_short
 
 // @f4 0x1416302a0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_float {
-void BSTScatterTableBase_ctor_BSFixedString_float(void*);
+void BSTScatterTableBase_ctor_BSFixedString_float(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_float(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_float(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_float(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_float(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_float
 
 // @f4 0x1416302c0  bscore/bsthashmap.h:153
-void BSTScatterTableBase_ctor_ClipGeneratorSaveData(void*);
+void BSTScatterTableBase_ctor_ClipGeneratorSaveData(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_ClipGeneratorSaveData(void* apArg1)
+void* BSTHashMapBase_ctor_ClipGeneratorSaveData(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_ClipGeneratorSaveData(ptr);
+    BSTScatterTableBase_ctor_ClipGeneratorSaveData(ptr, auiBaseSize);
     return apArg1;
 }
 
@@ -11585,20 +11585,20 @@ namespace ns_BSTHashMapBase_ctor_SavedDirectAtModifierData {
 
 struct OwnedMember
 {
-    void BSTScatterTableBase_ctor_SavedDirectAtModifierData();
+    void BSTScatterTableBase_ctor_SavedDirectAtModifierData(unsigned int);
 };
 
 struct MemberOwner
 {
-    MemberOwner* BSTHashMapBase_ctor_SavedDirectAtModifierData();
+    MemberOwner* BSTHashMapBase_ctor_SavedDirectAtModifierData(unsigned int auiBaseSize);
 
     void* unk00;
     OwnedMember member;
 };
 
-MemberOwner* MemberOwner::BSTHashMapBase_ctor_SavedDirectAtModifierData()
+MemberOwner* MemberOwner::BSTHashMapBase_ctor_SavedDirectAtModifierData(unsigned int auiBaseSize)
 {
-    member.BSTScatterTableBase_ctor_SavedDirectAtModifierData();
+    member.BSTScatterTableBase_ctor_SavedDirectAtModifierData(auiBaseSize);
     return this;
 }
 }   // namespace ns_BSTHashMapBase_ctor_SavedDirectAtModifierData
@@ -11632,84 +11632,84 @@ InitObject* BSTHashMapBase_ctor_SavedLayerGeneratorData(InitObject* self)
 
 // @f4 0x141630360  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_SavedLookAtModifierData {
-void BSTScatterTableBase_ctor_SavedLookAtModifierData(void*);
+void BSTScatterTableBase_ctor_SavedLookAtModifierData(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_SavedLookAtModifierData(void* apArg1)
+void* BSTHashMapBase_ctor_SavedLookAtModifierData(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_SavedLookAtModifierData(ptr);
+    BSTScatterTableBase_ctor_SavedLookAtModifierData(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_SavedLookAtModifierData
 
 // @f4 0x141630380  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_SavedManualSelectorGeneratorData {
-void BSTScatterTableBase_ctor_SavedManualSelectorGeneratorData(void*);
+void BSTScatterTableBase_ctor_SavedManualSelectorGeneratorData(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_SavedManualSelectorGeneratorData(void* apArg1)
+void* BSTHashMapBase_ctor_SavedManualSelectorGeneratorData(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_SavedManualSelectorGeneratorData(ptr);
+    BSTScatterTableBase_ctor_SavedManualSelectorGeneratorData(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_SavedManualSelectorGeneratorData
 
 // @f4 0x1416303a0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_SavedPoseMatchingGenData {
-void BSTScatterTableBase_ctor_SavedPoseMatchingGenData(void*);
+void BSTScatterTableBase_ctor_SavedPoseMatchingGenData(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_SavedPoseMatchingGenData(void* apArg1)
+void* BSTHashMapBase_ctor_SavedPoseMatchingGenData(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_SavedPoseMatchingGenData(ptr);
+    BSTScatterTableBase_ctor_SavedPoseMatchingGenData(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_SavedPoseMatchingGenData
 
 // @f4 0x1416303c0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_SavedStateMachineData {
-void BSTScatterTableBase_ctor_SavedStateMachineData(void*);
+void BSTScatterTableBase_ctor_SavedStateMachineData(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_SavedStateMachineData(void* apArg1)
+void* BSTHashMapBase_ctor_SavedStateMachineData(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_SavedStateMachineData(ptr);
+    BSTScatterTableBase_ctor_SavedStateMachineData(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_SavedStateMachineData
 
 // @f4 0x1416303e0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_SavedSyncClipGenData {
-void BSTScatterTableBase_ctor_SavedSyncClipGenData(void*);
+void BSTScatterTableBase_ctor_SavedSyncClipGenData(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_SavedSyncClipGenData(void* apArg1)
+void* BSTHashMapBase_ctor_SavedSyncClipGenData(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_SavedSyncClipGenData(ptr);
+    BSTScatterTableBase_ctor_SavedSyncClipGenData(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_SavedSyncClipGenData
 
 // @f4 0x141630400  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_SavedTweenerModifierData {
-void BSTScatterTableBase_ctor_SavedTweenerModifierData(void*);
+void BSTScatterTableBase_ctor_SavedTweenerModifierData(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_SavedTweenerModifierData(void* apArg1)
+void* BSTHashMapBase_ctor_SavedTweenerModifierData(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_SavedTweenerModifierData(ptr);
+    BSTScatterTableBase_ctor_SavedTweenerModifierData(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_SavedTweenerModifierData
 
 // @f4 0x141630420  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_bool_BSTDefaultScrapScatterTable_uint {
-void BSTScatterTableBase_ctor_BSFixedString_bool_BSTScatterTableScrapAllocator_uint(void*);
+void BSTScatterTableBase_ctor_BSFixedString_bool_BSTScatterTableScrapAllocator_uint(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_bool_BSTDefaultScrapScatterTable_uint(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_bool_BSTDefaultScrapScatterTable_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_bool_BSTScatterTableScrapAllocator_uint(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_bool_BSTScatterTableScrapAllocator_uint(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_bool_BSTDefaultScrapScatterTable_uint
@@ -14230,60 +14230,60 @@ void* BSTScatterTableScrapAllocator_ctor_BSFixedString_bool(BSTScatterTableScrap
 
 // @f4 0x141632550  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_short_short_ctor {
-void BSTScatterTableBase_ctor_short_BSTScatterTableScrapAllocator(void*);
+void BSTScatterTableBase_ctor_short_BSTScatterTableScrapAllocator(void*, unsigned int);
 
-void* BSTScrapHashMap_short_short_ctor(void* apArg1)
+void* BSTScrapHashMap_short_short_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_short_BSTScatterTableScrapAllocator(ptr);
+    BSTScatterTableBase_ctor_short_BSTScatterTableScrapAllocator(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_short_short_ctor
 
 // @f4 0x141632570  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_short_ctor {
-void BSTScatterTableBase_ctor_BSFixedString_short(void*);
+void BSTScatterTableBase_ctor_BSFixedString_short(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_short_ctor(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_short_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_short(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_short(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_short_ctor
 
 // @f4 0x141632590  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_float_ctor {
-void BSTScatterTableBase_ctor_BSFixedString_float(void*);
+void BSTScatterTableBase_ctor_BSFixedString_float(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_float_ctor(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_float_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_float(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_float(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_float_ctor
 
 // @f4 0x1416325b0  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_ClipGeneratorSaveData_ctor {
-void BSTScatterTableBase_ctor_ClipGeneratorSaveData(void*);
+void BSTScatterTableBase_ctor_ClipGeneratorSaveData(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BShkbUtils_ClipGeneratorSaveData_ctor(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BShkbUtils_ClipGeneratorSaveData_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_ClipGeneratorSaveData(ptr);
+    BSTScatterTableBase_ctor_ClipGeneratorSaveData(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_ClipGeneratorSaveData_ctor
 
 // @f4 0x1416325d0  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_SavedDirectAtModifierData_ctor {
-void BSTScatterTableBase_ctor_SavedDirectAtModifierData(void*);
+void BSTScatterTableBase_ctor_SavedDirectAtModifierData(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedDirectAtModifierData_ctor(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedDirectAtModifierData_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_SavedDirectAtModifierData(ptr);
+    BSTScatterTableBase_ctor_SavedDirectAtModifierData(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_SavedDirectAtModifierData_ctor
@@ -14317,82 +14317,82 @@ InitObject* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedLayerGeneratorData_cto
 
 // @f4 0x141632650  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor {
-void BSTScatterTableBase_ctor_SavedLookAtModifierData(void*);
+void BSTScatterTableBase_ctor_SavedLookAtModifierData(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_SavedLookAtModifierData(ptr);
+    BSTScatterTableBase_ctor_SavedLookAtModifierData(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_SavedLookAtModifierData_ctor
 
 // @f4 0x141632670  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_ctor_BShkbUtils {
-void BSTScatterTableBase_ctor_SavedManualSelectorGeneratorData(void*);
+void BSTScatterTableBase_ctor_SavedManualSelectorGeneratorData(void*, unsigned int);
 
-void* BSTScrapHashMap_ctor_BShkbUtils(void* apArg1)
+void* BSTScrapHashMap_ctor_BShkbUtils(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_SavedManualSelectorGeneratorData(ptr);
+    BSTScatterTableBase_ctor_SavedManualSelectorGeneratorData(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_ctor_BShkbUtils
 
 // @f4 0x141632690  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_SavedPoseMatchingGenData_ctor {
-void BSTScatterTableBase_ctor_SavedPoseMatchingGenData(void*);
+void BSTScatterTableBase_ctor_SavedPoseMatchingGenData(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedPoseMatchingGenData_ctor(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedPoseMatchingGenData_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_SavedPoseMatchingGenData(ptr);
+    BSTScatterTableBase_ctor_SavedPoseMatchingGenData(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_SavedPoseMatchingGenData_ctor
 
 // @f4 0x1416326b0  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_SavedStateMachineData_ctor {
-void BSTScatterTableBase_ctor_SavedStateMachineData(void*);
+void BSTScatterTableBase_ctor_SavedStateMachineData(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedStateMachineData_ctor(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedStateMachineData_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_SavedStateMachineData(ptr);
+    BSTScatterTableBase_ctor_SavedStateMachineData(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_SavedStateMachineData_ctor
 
 // @f4 0x1416326d0  bscore/bstscraphashmap.h:83
-void BSTScatterTableBase_ctor_SavedSyncClipGenData(void*);
+void BSTScatterTableBase_ctor_SavedSyncClipGenData(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedSyncClipGenData_ctor(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedSyncClipGenData_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_SavedSyncClipGenData(ptr);
+    BSTScatterTableBase_ctor_SavedSyncClipGenData(ptr, auiBaseSize);
     return apArg1;
 }
 
 // @f4 0x1416326f0  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor {
-void BSTScatterTableBase_ctor_SavedTweenerModifierData(void*);
+void BSTScatterTableBase_ctor_SavedTweenerModifierData(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_SavedTweenerModifierData(ptr);
+    BSTScatterTableBase_ctor_SavedTweenerModifierData(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BShkbUtils_SavedTweenerModifierData_ctor
 
 // @f4 0x141632710  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_bool_ctor_uint {
-void BSTScatterTableBase_ctor_BSFixedString_bool_BSTScatterTableScrapAllocator_uint(void*);
+void BSTScatterTableBase_ctor_BSFixedString_bool_BSTScatterTableScrapAllocator_uint(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_bool_ctor_uint(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_bool_ctor_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_bool_BSTScatterTableScrapAllocator_uint(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_bool_BSTScatterTableScrapAllocator_uint(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_bool_ctor_uint

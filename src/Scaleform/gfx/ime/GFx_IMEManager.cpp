@@ -7,6 +7,8 @@
 #include "shared/RefCounted.h"
 #include "types/Scaleform_GFx_ASIMEManager.h"
 
+namespace Scaleform { namespace GFx { class IMECandidateListStyle; } }
+
 // @f4 0x1422e1f00  Scaleform/kernel/sf_hash.h:664
 namespace ns_Scaleform_HashSetBase_FindAlt_Movie {
 struct Scaleform_HashSetBase_Iterator;
@@ -1789,17 +1791,17 @@ struct IMEManagerBase
     uint64_t unk10;
     uint64_t unk18;
     void* unk20;
-    bool GetCandidateListStyle();
+    bool GetCandidateListStyle(Scaleform::GFx::IMECandidateListStyle* pst);
 };
 
-void Scaleform_GFx_MovieImpl_GetIMECandidateListStyle(void* object);
+void Scaleform_GFx_MovieImpl_GetIMECandidateListStyle(void* object, Scaleform::GFx::IMECandidateListStyle*);
 
-bool IMEManagerBase::GetCandidateListStyle()
+bool IMEManagerBase::GetCandidateListStyle(Scaleform::GFx::IMECandidateListStyle* pst)
 {
     void* object = unk20;
     if (object != 0)
     {
-        Scaleform_GFx_MovieImpl_GetIMECandidateListStyle(object);
+        Scaleform_GFx_MovieImpl_GetIMECandidateListStyle(object, pst);
         return true;
     }
     return false;

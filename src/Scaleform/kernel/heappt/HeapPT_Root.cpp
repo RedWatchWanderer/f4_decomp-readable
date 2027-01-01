@@ -63,9 +63,9 @@ struct SysAllocGranulator
 };
 
 extern unsigned char Scaleform_HeapPT_SysAllocGranulator_vftable[];
-void Scaleform_HeapPT_SysAllocGranulator_Init(SysAllocGranulator*);
+void Scaleform_HeapPT_SysAllocGranulator_Init(SysAllocGranulator*, Scaleform::SysAllocPaged*);
 
-void* Scaleform_HeapPT_SysAllocGranulator_ctor(SysAllocGranulator* apArg1)
+void* Scaleform_HeapPT_SysAllocGranulator_ctor(SysAllocGranulator* apArg1, Scaleform::SysAllocPaged* sysAlloc)
 {
     apArg1->m0 = Scaleform_HeapPT_SysAllocGranulator_vftable;
     apArg1->pGranulator = 0;
@@ -74,7 +74,7 @@ void* Scaleform_HeapPT_SysAllocGranulator_ctor(SysAllocGranulator* apArg1)
     apArg1->MinAlign = 0;
     apArg1->MaxAlign = 0;
     apArg1->SysDirectFootprint = 0;
-    Scaleform_HeapPT_SysAllocGranulator_Init(apArg1);
+    Scaleform_HeapPT_SysAllocGranulator_Init(apArg1, sysAlloc);
     return apArg1;
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_ctor

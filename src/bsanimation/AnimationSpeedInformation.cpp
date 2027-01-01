@@ -34,6 +34,9 @@
 #include "shared/RefCountedObject.h"
 #include "shared/NiBinaryStream.h"
 
+template <class T0, class T1> struct BSTTuple;
+namespace AnimationSpeedInformationTypes { struct RequestedSpeed; }
+
 template <unsigned N> class BSStaticStringT;
 
 // @f4 0x1416eb4d0  bsanimation/AnimationSpeedInformation.cpp:33
@@ -560,11 +563,13 @@ void SaveLoadBinaryHelpers_LoadStringA(NiBinaryStream& arStream, BSStaticStringT
 }
 
 // @f4 0x1416ec560  bscore/BSScrapArray.inl:84
-void BSTArray_ctor_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator(void* apThis);
+void BSTArray_ctor_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator(void* apThis,
+    const BSTArray<BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>,BSTArrayHeapAllocator>&);
 
-void* BSScrapArray_ctor_AnimationSpeedInformationTypes(void* apThis)
+void* BSScrapArray_ctor_AnimationSpeedInformationTypes(void* apThis,
+    const BSTArray<BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>,BSTArrayHeapAllocator>& aCopy)
 {
-	BSTArray_ctor_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator(apThis);
+	BSTArray_ctor_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator(apThis, aCopy);
 	return apThis;
 }
 

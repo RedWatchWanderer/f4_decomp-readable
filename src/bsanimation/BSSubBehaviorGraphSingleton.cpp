@@ -4304,11 +4304,11 @@ struct Object
     unsigned char m800; // +0x800
 };
 
-void BSTLocklessQueue_PtrMultiProdCons_Add_BSSubBehaviorGraphSingletonData(void*);
+void BSTLocklessQueue_PtrMultiProdCons_Add_BSSubBehaviorGraphSingletonData(void*, NiPointer<BSSubBehaviorGraphSingletonData>*);
 
-void BSTLocklessQueue_ObjQueueBase_FreeObject_NiPointer(Object* apArg1)
+void BSTLocklessQueue_ObjQueueBase_FreeObject_NiPointer(Object* apArg1, NiPointer<BSSubBehaviorGraphSingletonData>* apObj)
 {
-    BSTLocklessQueue_PtrMultiProdCons_Add_BSSubBehaviorGraphSingletonData(&apArg1->m800);
+    BSTLocklessQueue_PtrMultiProdCons_Add_BSSubBehaviorGraphSingletonData(&apArg1->m800, apObj);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_FreeObject_NiPointer
 

@@ -4668,15 +4668,15 @@ struct Font
     char pad00[0x22];
     short count;                // 0x22
 
-    int Scaleform_Render_Font_GetUpperCaseTop();
+    int Scaleform_Render_Font_GetUpperCaseTop(Scaleform::Render::GlyphCache* log);
 };
 
-void Scaleform_Render_Font_calcLowerUpperTop(Font* self);
+void Scaleform_Render_Font_calcLowerUpperTop(Font* self, Scaleform::Render::GlyphCache*);
 
-int Font::Scaleform_Render_Font_GetUpperCaseTop()
+int Font::Scaleform_Render_Font_GetUpperCaseTop(Scaleform::Render::GlyphCache* log)
 {
     if (count == 0)
-        Scaleform_Render_Font_calcLowerUpperTop(this);
+        Scaleform_Render_Font_calcLowerUpperTop(this, log);
     short value = count;
     if (value <= 0)
         return 0;
@@ -7401,11 +7401,11 @@ struct Object
     uint64_t unknown008;
 };
 
-void Scaleform_ArrayUnsafeBase_Reserve_Texture(Object* object, uint64_t value);
+void Scaleform_ArrayUnsafeBase_Reserve_Texture(Object* object, uint64_t value, unsigned __int64);
 
-void Scaleform_ArrayUnsafeBase_Resize_Texture(Object* object, uint64_t size)
+void Scaleform_ArrayUnsafeBase_Resize_Texture(Object* object, uint64_t size, unsigned __int64 extraTail)
 {
-    Scaleform_ArrayUnsafeBase_Reserve_Texture(object, size);
+    Scaleform_ArrayUnsafeBase_Reserve_Texture(object, size, extraTail);
     object->unknown008 = size;
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_Resize_Texture

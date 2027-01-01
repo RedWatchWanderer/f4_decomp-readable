@@ -33,6 +33,8 @@
 #include "types/Scaleform_MemoryHeap.h"
 #include "layout/ASString.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
 
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
@@ -7102,12 +7104,12 @@ struct Scaleform_GFx_AS3_Value
 };
 
 extern const char Scaleform_GFx_AS3_fl_text_StyleSheetTI[];
-void Scaleform_GFx_AS3_Impl_CoerceInternal(void* source, const char* name, Scaleform_GFx_AS3_Value* out) throw();
+void Scaleform_GFx_AS3_Impl_CoerceInternal(void* source, const char* name, Scaleform_GFx_AS3_Value* out, const Scaleform::GFx::AS3::Value&) throw();
 
-void* Scaleform_GFx_AS3_Impl_Coerce_ctor_StyleSheet(void* self, void* vm, unsigned __int64* to)
+void* Scaleform_GFx_AS3_Impl_Coerce_ctor_StyleSheet(void* self, void* vm, unsigned __int64* to, const Scaleform::GFx::AS3::Value& from)
 {
     Scaleform_GFx_AS3_Value r;
-    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_text_StyleSheetTI, &r);
+    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_text_StyleSheetTI, &r, from);
     *to = r.aux;
     return self;
 }
@@ -7142,12 +7144,12 @@ struct Scaleform_GFx_AS3_Value
 };
 
 extern const char Scaleform_GFx_AS3_fl_text_TextFormatTI[];
-void Scaleform_GFx_AS3_Impl_CoerceInternal(void* source, const char* name, Scaleform_GFx_AS3_Value* out) throw();
+void Scaleform_GFx_AS3_Impl_CoerceInternal(void* source, const char* name, Scaleform_GFx_AS3_Value* out, const Scaleform::GFx::AS3::Value&) throw();
 
-void* Scaleform_GFx_AS3_Impl_Coerce_ctor_TextFormat(void* self, void* vm, unsigned __int64* to)
+void* Scaleform_GFx_AS3_Impl_Coerce_ctor_TextFormat(void* self, void* vm, unsigned __int64* to, const Scaleform::GFx::AS3::Value& from)
 {
     Scaleform_GFx_AS3_Value r;
-    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_text_TextFormatTI, &r);
+    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_text_TextFormatTI, &r, from);
     *to = r.aux;
     return self;
 }
@@ -9181,13 +9183,13 @@ struct Object
 	void** pVtable58;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_text_AntiAliasType_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(Object* apThis);
+void Scaleform_GFx_AS3_Class_ctor(Object* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 extern void* str_advanced[];
 extern void* str_normal[];
 
-Object* Scaleform_GFx_AS3_Classes_fl_text_AntiAliasType_ctor(Object* apThis)
+Object* Scaleform_GFx_AS3_Classes_fl_text_AntiAliasType_ctor(Object* apThis, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_text_AntiAliasType_vftable;
 	apThis->pVtable50 = str_advanced;
 	apThis->pVtable58 = str_normal;
@@ -9293,15 +9295,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_text_Font_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_text_Font_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_text_Font_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_text_Font_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_text_Font_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_text_Font_vftable;
     return this;
 }
@@ -9426,15 +9428,15 @@ struct FontStyle
 	void** REGULAR;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_text_FontStyle_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(FontStyle* apThis);
+void Scaleform_GFx_AS3_Class_ctor(FontStyle* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 extern void* str_bold[];
 extern void* str_boldItalic[];
 extern void* str_italic[];
 extern void* str_regular[];
 
-FontStyle* Scaleform_GFx_AS3_Classes_fl_text_FontStyle_ctor(FontStyle* apThis)
+FontStyle* Scaleform_GFx_AS3_Classes_fl_text_FontStyle_ctor(FontStyle* apThis, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_text_FontStyle_vftable;
 	apThis->BOLD = str_bold;
 	apThis->BOLD_ITALIC = str_boldItalic;
@@ -9585,7 +9587,7 @@ CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_InstanceTraits_fl_te
 
 // @f4 0x1423ab690  Scaleform/gfx/as3/obj/text/as3_obj_text_statictext.cpp:42
 // The base-class constructor allocates and initialises the Scaleform ref-count object.
-extern "C" void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void* object);
+extern "C" void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void* object, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
 // The vtable installed on the fully constructed object.
 extern "C" char Scaleform_GFx_AS3_Instances_fl_text_StaticText_vftable;
@@ -9593,9 +9595,9 @@ extern "C" char Scaleform_GFx_AS3_Instances_fl_text_StaticText_vftable;
 // Construct a Scaleform ref-counted object: delegate to its base constructor,
 // then install the derived vtable and return the object pointer.
 // src: reasoned name from the base ctor's Scaleform RefCountImplCore vtable and the vtable write.
-void* ConstructScaleformRefCountObject(void* object)
+void* ConstructScaleformRefCountObject(void* object, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(object);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(object, t);
     *(char**)object = &Scaleform_GFx_AS3_Instances_fl_text_StaticText_vftable;
     return object;
 }
@@ -9730,14 +9732,14 @@ struct StyleSheet
 	Member70 k70;
 	volatile unsigned int u80;
 };
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(StyleSheet* apThis);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(StyleSheet* apThis, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 extern void* Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_vftable[];
 extern void* Scaleform_GFx_Text_StyleManager_vftable[];
 void Scaleform_StringLH_ctor_SF_String(void* apThis);
 
-StyleSheet* Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_ctor(StyleSheet* apThis)
+StyleSheet* Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_ctor(StyleSheet* apThis, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(apThis);
+	Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_vftable;
 	apThis->pVtable58 = Scaleform_GFx_Text_StyleManager_vftable;
 	apThis->u60 = 0;
@@ -9943,15 +9945,15 @@ struct TextFieldAutoSize
 	void** RIGHT;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_text_TextFieldAutoSize_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(TextFieldAutoSize* apThis);
+void Scaleform_GFx_AS3_Class_ctor(TextFieldAutoSize* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 extern void* str_center[];
 extern void* str_left[];
 extern void* str_none[];
 extern void* str_right[];
 
-TextFieldAutoSize* Scaleform_GFx_AS3_Classes_fl_text_TextFieldAutoSize_ctor(TextFieldAutoSize* apThis)
+TextFieldAutoSize* Scaleform_GFx_AS3_Classes_fl_text_TextFieldAutoSize_ctor(TextFieldAutoSize* apThis, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_text_TextFieldAutoSize_vftable;
 	apThis->CENTER = str_center;
 	apThis->LEFT = str_left;
@@ -10085,15 +10087,15 @@ struct TextFormatAlign
 	void** RIGHT;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_text_TextFormatAlign_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(TextFormatAlign* apThis);
+void Scaleform_GFx_AS3_Class_ctor(TextFormatAlign* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 extern void* str_center[];
 extern void* str_justify[];
 extern void* str_left[];
 extern void* str_right[];
 
-TextFormatAlign* Scaleform_GFx_AS3_Classes_fl_text_TextFormatAlign_ctor(TextFormatAlign* apThis)
+TextFormatAlign* Scaleform_GFx_AS3_Classes_fl_text_TextFormatAlign_ctor(TextFormatAlign* apThis, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_text_TextFormatAlign_vftable;
 	apThis->CENTER = str_center;
 	apThis->JUSTIFY = str_justify;
@@ -10207,15 +10209,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_vftable[
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_text_TextRenderer_vftable;
     return this;
 }
@@ -14917,14 +14919,14 @@ struct TextField
 	unsigned __int64 ue0;
 	char pade8[0x14];
 	unsigned int ufc;
-    void AppendText();
+    void AppendText(const char* putf8Str, unsigned __int64 utf8Len);
 };
 
-unsigned __int64 Scaleform_Render_Text_DocView_AppendText(unsigned __int64);
+unsigned __int64 Scaleform_Render_Text_DocView_AppendText(unsigned __int64, const char*, unsigned __int64);
 
-void TextField::AppendText()
+void TextField::AppendText(const char* putf8Str, unsigned __int64 utf8Len)
 {
-	unsigned __int64 ue02 = Scaleform_Render_Text_DocView_AppendText(ue0);
+	unsigned __int64 ue02 = Scaleform_Render_Text_DocView_AppendText(ue0, putf8Str, utf8Len);
 	unsigned __int64 v0 = ue02;
 	ufc = ufc | 0x10000;
 }

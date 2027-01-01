@@ -572,11 +572,11 @@ void BSTScatterTableBase_SetAtImpl_short_BSTScatterTableKernel(BSTScatterTableBa
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_short_BSTScatterTableKernel
 
 // @f4 0x141735400  bscore/BSTScatterTable.h:1679
-void BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* BSTDefaultScatterTable_short_short_ctor(void* apArg1)
+void* BSTDefaultScatterTable_short_short_ctor(void* apArg1, unsigned int auiSize)
 {
-    BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(apArg1);
+    BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(apArg1, auiSize);
     return apArg1;
 }
 
@@ -590,11 +590,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* BSTHashMap_short_short_BSTDefaultScatterTable_ctor(Object* apArg1)
+void* BSTHashMap_short_short_BSTDefaultScatterTable_ctor(Object* apArg1, unsigned int auiBaseSize)
 {
-    BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(&apArg1->m8);
+    BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(&apArg1->m8, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMap_short_short_BSTDefaultScatterTable_ctor
@@ -609,22 +609,22 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_short_BSTDefaultScatterTable(Object* apArg1)
+void* BSTHashMapBase_ctor_short_BSTDefaultScatterTable(Object* apArg1, unsigned int auiBaseSize)
 {
-    BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(&apArg1->m8);
+    BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(&apArg1->m8, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_short_BSTDefaultScatterTable
 
 // @f4 0x141735460  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_short {
-void BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* BSTScatterTable_ctor_short(void* apArg1)
+void* BSTScatterTable_ctor_short(void* apArg1, unsigned int auiSize)
 {
-    BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(apArg1);
+    BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(apArg1, auiSize);
     return apArg1;
 }
 }   // namespace ns_BSTScatterTable_ctor_short

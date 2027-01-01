@@ -217,21 +217,21 @@ void Scaleform_Render_StateData_Interface_Value_AddRef()
 
 // @f4 0x1423264d0  Scaleform/render/Render_States.cpp:123
 class PinnedArrayAllocator;
-void Scaleform_Render_FilterSet_GetFilter(PinnedArrayAllocator* allocator);
+void Scaleform_Render_FilterSet_GetFilter(PinnedArrayAllocator* allocator, unsigned __int64);
 
 class PinnedArrayAllocatorFunctor
 {
 public:
-    void Scaleform_Render_FilterState_GetFilter();
+    void Scaleform_Render_FilterState_GetFilter(unsigned __int64 index);
 
 private:
     const void* vtable;
     PinnedArrayAllocator* allocator;
 };
 
-void PinnedArrayAllocatorFunctor::Scaleform_Render_FilterState_GetFilter()
+void PinnedArrayAllocatorFunctor::Scaleform_Render_FilterState_GetFilter(unsigned __int64 index)
 {
-    Scaleform_Render_FilterSet_GetFilter(allocator);
+    Scaleform_Render_FilterSet_GetFilter(allocator, index);
 }
 
 // @f4 0x1423264e0  Scaleform/render/Render_States.cpp:118

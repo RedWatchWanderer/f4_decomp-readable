@@ -698,11 +698,11 @@ struct Style
 	unsigned __int64 u68;
 	unsigned int u70;
 };
-void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Style* apThis);
+void Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(Style* apThis, Scaleform::MemoryHeap*);
 
-Style* Scaleform_Render_Text_Style_ctor(Style* apThis)
+Style* Scaleform_Render_Text_Style_ctor(Style* apThis, Scaleform::MemoryHeap* pheap)
 {
-	Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(apThis);
+	Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(apThis, pheap);
 	apThis->mParagraphFormat_pAllocator = 0;
 	apThis->mParagraphFormat_pTabStops = 0;
 	apThis->u68 = 0;

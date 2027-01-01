@@ -762,7 +762,7 @@ namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_4 {
 struct AllocEngine {
     uint64_t pHeap;  // 00
 
-    void Scaleform_HeapPT_AllocEngine_Alloc_2();
+    void Scaleform_HeapPT_AllocEngine_Alloc_2(unsigned __int64);
 };
 
 struct MemoryHeapPT {
@@ -793,12 +793,12 @@ struct MemoryHeapPT {
     uint64_t unkC0;  // C0
     AllocEngine* inner;  // C8
 
-    void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_4();
+    void Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_4(unsigned __int64 size, const Scaleform::AllocInfo* info);
 };
 
-void MemoryHeapPT::Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_4()
+void MemoryHeapPT::Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_4(unsigned __int64 size, const Scaleform::AllocInfo* info)
 {
-    inner->Scaleform_HeapPT_AllocEngine_Alloc_2();
+    inner->Scaleform_HeapPT_AllocEngine_Alloc_2(size);
 }
 }   // namespace ns_Scaleform_MemoryHeapPT_allocMem_HeapPT_MemoryHeap_4
 

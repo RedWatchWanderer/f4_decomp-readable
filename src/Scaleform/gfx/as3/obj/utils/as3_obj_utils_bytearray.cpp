@@ -25,6 +25,9 @@
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 #include "enums/Scaleform_GFx_AS3_Value_KindType.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x14229bb50  Scaleform/gfx/as3/as3_marshalling.h:2636
@@ -4491,11 +4494,11 @@ struct ByteArray
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_ctor(ByteArray* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_ctor(ByteArray* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_utils_ByteArray_vftable;
     apArg1->m50 = 3;
     return apArg1;
@@ -4889,11 +4892,11 @@ struct Timer
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_utils_Timer_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(void*);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(void*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Instances_fl_utils_Timer_ctor(Timer* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_utils_Timer_ctor(Timer* apArg1, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(apArg1);
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_utils_Timer_vftable;
     apArg1->m58 = 0;
     apArg1->m60 = 0;

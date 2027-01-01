@@ -16,6 +16,8 @@
 #include "layout/AS3_SPtr_Array.h"
 #include "layout/Ptr_DisplayObject.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 namespace Scaleform { namespace GFx { class ASString; } }
 
 // @f4 0x1423b3bb0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:492
@@ -582,13 +584,13 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineLength(void
 // @f4 0x1423b4910  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1220
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr(Self* self, Result** out, long);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Text_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_AS3_Obj_Text_All(Self* self, Result** out, long lineIndex)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr(self, out);
+    Scaleform_GFx_AS3_Instances_fl_text_TextField_getLineMetrics_SPtr(self, out, lineIndex);
     return out;
 }
 
@@ -832,26 +834,26 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getText(TextSnapshot* cont
 // @f4 0x1423b63c0  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1226
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr(Self* self, Result** out, long, long);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Text_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_AS3_Obj_Text_All(Self* self, Result** out, long beginIndex, long endIndex)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr(self, out);
+    Scaleform_GFx_AS3_Instances_fl_text_TextField_getTextFormat_SPtr(self, out, beginIndex, endIndex);
     return out;
 }
 
 // @f4 0x1423b6570  Scaleform/gfx/as3/obj/text/as3_obj_text_textsnapshot.cpp:263
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr(Self* self, Result** out, long, long);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_AS3_Obj_Text_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_AS3_Obj_Text_All(Self* self, Result** out, long beginIndex, long endIndex)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr(self, out);
+    Scaleform_GFx_AS3_Instances_fl_text_TextSnapshot_getTextRunInfo_SPtr(self, out, beginIndex, endIndex);
     return out;
 }
 
@@ -3787,13 +3789,14 @@ void TextField::thicknessSet() const
 // @f4 0x1423b88e0  Scaleform/gfx/as3/obj/text/as3_obj_text_stylesheet.cpp:582
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr(Self* self, Result** out, const Scaleform::GFx::AS3::Value&);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_AS3_Obj_Text_All(Self* self, Result** out,
+    const Scaleform::GFx::AS3::Value& formatObject)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr(self, out);
+    Scaleform_GFx_AS3_Instances_fl_text_StyleSheet_transform_SPtr(self, out, formatObject);
     return out;
 }
 

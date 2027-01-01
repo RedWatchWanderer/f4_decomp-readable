@@ -10185,11 +10185,11 @@ Scaleform_ArrayBase* Scaleform_ArrayBase_ctor_Abc(Scaleform_ArrayBase* self, Sou
 }   // namespace ns_Scaleform_ArrayBase_ctor_Abc
 
 // @f4 0x142059290  Scaleform/kernel/sf_array.h:432
-void Scaleform_ArrayData_ctor_int(void* apThis);
+void Scaleform_ArrayData_ctor_int(void* apThis, int);
 
-void* Scaleform_ArrayBase_ctor_int(void* apThis)
+void* Scaleform_ArrayBase_ctor_int(void* apThis, int size)
 {
-	Scaleform_ArrayData_ctor_int(apThis);
+	Scaleform_ArrayData_ctor_int(apThis, size);
 	return apThis;
 }
 
