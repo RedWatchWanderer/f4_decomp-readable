@@ -368,7 +368,7 @@ NiPointer<T>& NiPointer<T>::operator=(T* p)
         {
             NiRefObject* pBase = &old->counted;
             if ((_InterlockedDecrement(&pBase->m_uiRefCount) & 0x3ff) == 0)
-                pBase->Delete();
+                pBase->DeleteThis();
         }
     }
     return *this;
