@@ -1,8 +1,12 @@
 // Functions of gamebryo/corelibs/nicollision/NiSphereBV in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include "NiTransform.h"
 #include "shared/NiBoundingVolume.h"
+#include "NiPoint3.h"
 
 // @f4 0x141bf0e20  gamebryo/corelibs/nicollision/NiSphereBV.cpp:108
 namespace ns_NiSphereBV_SphereTriTestIntersect {
@@ -11,35 +15,6 @@ namespace ns_NiSphereBV_SphereTriTestIntersect {
 class NiStream;
 
 // src: PDB 1.10.155 (members, constructors, assignment and the operators used here, with their parameters)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    bool operator==(const NiPoint3& pt) const { return x == pt.x && y == pt.y && z == pt.z; }
-    bool operator!=(const NiPoint3& pt) const { return !(*this == pt); }
-
-    NiPoint3 operator-(const NiPoint3& pt) const { return NiPoint3(x - pt.x, y - pt.y, z - pt.z); }
-
-    friend NiPoint3 operator*(float fScalar, const NiPoint3& pt)
-    {
-        return NiPoint3(fScalar * pt.x, fScalar * pt.y, fScalar * pt.z);
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // NiPoint3::ZERO (src: PDB 1.10.155), a static member the shared map does not name
 extern const NiPoint3 NiPoint3_ZERO;

@@ -1,4 +1,6 @@
 // Functions of shared/speedtree/BSTreeManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiPoint2.h"
@@ -416,14 +418,6 @@ class NiVisibleArray;
 class BSMultiBoundShape;
 
 // A point.  src: PC_PDB_2019 NiPoint3
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // A transform.  src: PC_PDB_2019 NiTransform
 struct NiTransform {

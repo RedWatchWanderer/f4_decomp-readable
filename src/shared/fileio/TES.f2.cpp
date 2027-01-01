@@ -1,4 +1,8 @@
 // Functions of shared/fileio/TES in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #define NIPOINT2_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -441,27 +445,6 @@ void TES::HandleQueuedLoadedAreaShift()
 
 // @f4 0x1400f75a0  shared/fileio/TES.cpp:1426
 namespace ns_TES_LineVsRect {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3() {}
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3 operator-(const NiPoint3 &p) const {
-    return NiPoint3(x - p.x, y - p.y, z - p.z);
-  }
-  NiPoint3 operator+(const NiPoint3 &p) const {
-    return NiPoint3(x + p.x, y + p.y, z + p.z);
-  }
-  float Length() const { return sqrtf(x * x + y * y + z * z); }
-  void Unitize();
-};
 class TES {
 public:
   static bool LineVsRect(const tagRECT &, const NiPoint3 &, const NiPoint3 &,

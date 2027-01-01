@@ -26721,29 +26721,6 @@ void TESObjectREFR::SpeakSoundHelper(const char* apSoundFile, BSSoundHandle& arS
 // @f4 0x140412510  shared/tesforms/world/TESObjectREFR.cpp:15705
 namespace ns_AnimationUtils_SetBipTransform {
 // src: PC_PDB_2019 NiPoint3 layout
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3& operator=(const NiPoint3& point)
-    {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-
-    NiPoint3& operator-=(const NiPoint3& point)
-    {
-        x -= point.x;
-        y -= point.y;
-        z -= point.z;
-        return *this;
-    }
-};
 
 // src: reasoned from the four-component rotation rows
 class NiPoint4

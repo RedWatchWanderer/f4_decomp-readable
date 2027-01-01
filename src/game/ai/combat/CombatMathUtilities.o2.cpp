@@ -157,23 +157,6 @@ Vector3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2(Vector3* re
 
 // @f4 0x14093f130  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Point_2 {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
-    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const NiPoint3& o) const {
-        float s = y * o.y;
-        s += x * o.x;
-        return s + z * o.z;
-    }
-};
 
 struct AABB {
     NiPoint3 minPt;
@@ -812,23 +795,6 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const Com
 
 // @f4 0x140940240  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Box_2 {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
-    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const NiPoint3& o) const {
-        float s = y * o.y;
-        s += x * o.x;
-        return s + z * o.z;
-    }
-};
 
 struct AABB {
     NiPoint3 minPt;
@@ -870,23 +836,6 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const Com
 
 // @f4 0x140940370  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule_2 {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
-    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const NiPoint3& o) const {
-        float s = y * o.y;
-        s += x * o.x;
-        return s + z * o.z;
-    }
-};
 
 struct AABB {
     NiPoint3 minPt;
@@ -928,23 +877,6 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const Com
 
 // @f4 0x1409404a0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone_2 {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
-    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const NiPoint3& o) const {
-        float s = y * o.y;
-        s += x * o.x;
-        return s + z * o.z;
-    }
-};
 
 struct AABB {
     NiPoint3 minPt;
@@ -986,23 +918,6 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const Com
 
 // @f4 0x1409405d0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace_2 {
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator-(const NiPoint3& o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-    NiPoint3 operator+(const NiPoint3& o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
-    NiPoint3& operator+=(const NiPoint3& o) { x += o.x; y += o.y; z += o.z; return *this; }
-    float Dot(const NiPoint3& o) const { return x * o.x + y * o.y + z * o.z; }
-    float DotYXZ(const NiPoint3& o) const {
-        float s = y * o.y;
-        s += x * o.x;
-        return s + z * o.z;
-    }
-};
 
 struct AABB {
     NiPoint3 minPt;

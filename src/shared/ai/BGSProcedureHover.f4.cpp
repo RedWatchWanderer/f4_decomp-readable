@@ -1,4 +1,6 @@
 // Functions of shared/ai/BGSProcedureHover in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <intrin.h>
@@ -9,6 +11,7 @@
 #include "shared/BGSPackageDataList.h"
 #include "types/BGSAIOperationsMeter.h"
 #include "types/CustomActorPackageData.h"
+#include "NiPoint3.h"
 
 // @f4 0x1406e5650  shared/ai/BGSProcedureHover.cpp:295
 namespace ns_BGSProcedureHover_ProcessHigh {
@@ -19,12 +22,6 @@ class Actor;
 class ActorState;
 class TESObjectREFR;
 class BGSProcedureHover;
-
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-    float x, y, z;
-};
 
 extern const __m128 DirectX_g_XMInfinity;
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;
@@ -406,15 +403,6 @@ class TESWorldSpace;
 class BSPathingAvoidNodeArray;
 class TESObjectREFR;
 class BGSProcessContext;
-
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 extern const __m128 DirectX_g_XMInfinity;
 extern const NiPoint3 NiPoint3_INFINITY_POINT3;

@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -6604,16 +6605,6 @@ void ExtraDataList::SetSavedAnimation(const BGSLoadGameSubBuffer& arBuffer)
 
 // @f4 0x1400961b0  shared/extradata/ExtraDataList.cpp:7289
 namespace ns_ExtraDataList_SetStartingLocation {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 class BGSLocation;
 class ExtraStartingPosition;
 

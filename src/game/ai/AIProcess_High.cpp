@@ -1,4 +1,7 @@
 // Functions of game/ai/AIProcess_High in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSScrapArray.h"
@@ -18610,16 +18613,6 @@ void AIProcess::SetDesiredPathingData(IdleSelectionMovementData* arIdleSelection
 
 // @f4 0x140e48a50  game/ai/AIProcess_High.cpp:10692
 namespace ns_AIProcess_SetDesiredPathingDataFromMovementController {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3& operator=(const NiPoint3& p) { x = p.x; y = p.y; z = p.z; return *this; }
-    NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
-    NiPoint3& operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 extern char IMovementQueryDesiredDeltas_TypeString;

@@ -902,13 +902,6 @@ extern const char SummonPlacementEffect_vftable_ReferenceEffect;
 extern const char SummonPlacementEffect_vftable_SimpleAnimationGraphManagerHolder;
 extern const char SummonPlacementEffect_vftable_BSTEventSink;
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
 class BGSArtObjectCloneTask;
 struct SummonPlacementEffect
 {

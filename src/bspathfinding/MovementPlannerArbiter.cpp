@@ -1,4 +1,6 @@
 // Functions of bspathfinding/MovementPlannerArbiter in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include <new>
@@ -1113,16 +1115,6 @@ void ComputeRotationSpeed(const IMovementState& arState, const IMovementParamete
 
 // @f4 0x14253d1d0  bspathfinding/MovementPlannerArbiter.cpp:835
 namespace ns_CheckVelocityAgainstObstacles {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-};
 
 struct ProbeDirection
 {

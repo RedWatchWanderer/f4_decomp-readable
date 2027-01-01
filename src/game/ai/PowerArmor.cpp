@@ -1,4 +1,6 @@
 // Functions of game/ai/PowerArmor in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "BSIntrusiveRefCounted.h"
@@ -2791,12 +2793,6 @@ void* PowerArmor::GetInventoryObjectFirstStackExtra(void* arRef, void* arObject)
 // @f4 0x1409d1aa0  game/ai/PowerArmor.cpp:690
 namespace ns_PowerArmor_RepositionFurnitureOnExit {
 // src: PC_PDB_2019 0x1409d1aa0
-
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& r) : x(r.x), y(r.y), z(r.z) {}
-};
 
 class TESWorldSpace;
 

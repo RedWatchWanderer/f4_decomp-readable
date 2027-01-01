@@ -330,12 +330,6 @@ extern float CombatUtilities_fWorldGravity;
 float CombatUtilities_FindAngleOfProjectile(float length, float height, float angle, float scale, bool flag);
 }
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
-
 void CombatUtilities_FindAngleOfProjectile_NiPoint3(NiPoint3* akToTarget, float afSpeed, float afProjectileGravity, bool abHighArc)
 {
     float y = akToTarget->y;

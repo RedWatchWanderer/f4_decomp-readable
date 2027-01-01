@@ -1,4 +1,6 @@
 // Functions of bspathfinding/BSPathingSearchRayCast in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <atomic>
@@ -175,29 +177,6 @@ extern "C" void BSPathingSearchRayCast_CleanUpRayCasts(BSPathingSearchRayCast* s
 
 // @f4 0x1425566a0  bspathfinding/BSPathingSearchRayCast.cpp:296
 namespace ns_BSPathingSearchRayCast_RayCast {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(float px, float py, float pz) : x(px), y(py), z(pz) {}
-
-    NiPoint3 operator+(const NiPoint3& rhs) const
-    {
-        return NiPoint3(x + rhs.x, y + rhs.y, z + rhs.z);
-    }
-
-    NiPoint3 operator-(const NiPoint3& rhs) const
-    {
-        return NiPoint3(x - rhs.x, y - rhs.y, z - rhs.z);
-    }
-
-    NiPoint3 operator*(float scale) const
-    {
-        return NiPoint3(x * scale, y * scale, z * scale);
-    }
-};
 
 extern const hkQuadFloat32 hkMath_hkSse_floatTwo; // Packed 2.0f for reciprocal refinement.
 extern const hkSimdFloat32 g_vectorfConstants_3_m128_f32_0; // Unit maximum fraction.

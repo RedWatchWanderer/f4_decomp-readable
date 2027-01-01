@@ -1,17 +1,14 @@
 // Functions of gamebryo/corelibs/nicollision/NiCapsuleBV in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/NiBoundingVolume.h"
 #include "types/NiSphereBV.h"
+#include "NiPoint3.h"
 
 // @f4 0x141becc40  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:45
 namespace ns_NiCapsuleBV_ctor_float {
-class NiPoint3
-{
-public:
-    NiPoint3() throw() {}
-    NiPoint3& operator=(const NiPoint3& pt) throw() { x = pt.x; y = pt.y; z = pt.z; return *this; }
-    float x, y, z;
-};
 extern NiPoint3 NiPoint3_ZERO;      // NiPoint3::ZERO
 struct NiSegment
 {
@@ -55,20 +52,6 @@ NiCapsuleBV::NiCapsuleBV(float fRadius, float fExtent, NiPoint3 kCenter, NiPoint
 
 // @f4 0x141bed5f0  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:324
 namespace ns_NiCapsuleBV_CapsuleSphereFindIntersect {
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-
-    NiPoint3& operator=(const NiPoint3& point) {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-};
 
 class NiCapsuleBV : public NiBoundingVolume {
 public:

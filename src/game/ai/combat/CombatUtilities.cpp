@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatUtilities in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
@@ -1317,13 +1318,6 @@ struct TESObjectREFR
 };
 
 struct StackObj60
-{
-    float x;
-    float y;
-    float z;
-};
-
-struct NiPoint3
 {
     float x;
     float y;
@@ -6782,41 +6776,6 @@ template unsigned int AddUnique<BSFastNavmeshEdgeHandle, Functor, BSScrapArrayAl
 // @f4 0x1410bb800  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_CheckNavmeshLineOfSightFilter {
 // A point or vector in game space.  src: modding community (Buffout 4 PDB)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {
@@ -7001,41 +6960,6 @@ template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, CombatNa
 // @f4 0x1410bbc60  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_CheckPathingLineOfSightFilter {
 // A point or vector in game space.  src: modding community (Buffout 4 PDB)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {
@@ -7220,41 +7144,6 @@ template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, CombatNa
 // @f4 0x1410bc0c0  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_CheckStraightPathLineOfSightFilter {
 // A point or vector in game space.  src: modding community (Buffout 4 PDB)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {
@@ -7478,14 +7367,6 @@ FloatResult CombatUtilities_CheckDistance_Actor_TESObjectREFR(void* const* arArg
 
 // @f4 0x1410bc660  game/ai/combat/CombatUtilities.cpp:1894
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_BSFastNavmeshEdgeLocation {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt) { x = kPt.x; y = kPt.y; z = kPt.z; return *this; }
-};
 
 struct BSNavmeshTriangle {
     uint64_t unk00, unk08;
@@ -7594,14 +7475,6 @@ namespace CombatNavmeshUtilities {
 
 // @f4 0x1410bc810  game/ai/combat/CombatUtilities.cpp:1894
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_BSFastNavmeshEdgeLocation {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt) { x = kPt.x; y = kPt.y; z = kPt.z; return *this; }
-};
 
 struct BSNavmeshTriangle {
     uint64_t unk00, unk08;
@@ -7752,14 +7625,6 @@ bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSight
 
 // @f4 0x1410bc9c0  game/ai/combat/CombatUtilities.cpp:1894
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt) { x = kPt.x; y = kPt.y; z = kPt.z; return *this; }
-};
 
 struct BSNavmeshTriangle {
     uint64_t unk00, unk08;
@@ -9511,14 +9376,6 @@ HalfSpace::HalfSpace(const NiPoint3& arPoint, float afAngle) {
 // @f4 0x1410be450  game/ai/combat/CombatMathUtilities.h:83
 namespace ns_CombatMathUtilities_Plane_ctor_float {
 // src: Gamebryo (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    float x, y, z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 

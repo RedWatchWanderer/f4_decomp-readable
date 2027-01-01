@@ -1,4 +1,7 @@
 // Functions of bsanimation/AnimationClipDataSingleton in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
@@ -1769,19 +1772,6 @@ extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" void MemoryManager_UpdateInitState(void* initState, unsigned int* fence);
 extern "C" void* MemoryManager_Allocate(void* manager, size_t size, unsigned int flags, bool clear);
 extern "C" unsigned short BSUtilities_ConvertFloatToHalf(float value);
-
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
 
 struct BSTTuple_float_NiPoint3 {
     float First;
@@ -6170,36 +6160,6 @@ Iterator* BSTScatterTableBase_ConstIterator_operator_inc_bool(Iterator* object)
 
 // @f4 0x1416172b0  bsanimation/bslinearinterpolator.h:148
 namespace ns_DefaultPlusAndMultiplyCalculationPolicy_NiPoint3_operator_call {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3& operator*=(float scale) {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-    NiPoint3& operator+=(const NiPoint3& other) {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 
 template <class T>
 class DefaultPlusAndMultiplyCalculationPolicy {

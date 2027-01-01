@@ -724,10 +724,6 @@ void CombatBehaviorCoverFlank::Enter() {
 
 // @f4 0x1411be920  game/ai/combat/CombatBehaviorUseCover.cpp:1360
 namespace ns_CombatBehaviorCoverRush_Enter {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class CombatRange {
 public:
   float fMinRange, fMaxRange;
@@ -1260,23 +1256,6 @@ private:
 };
 
 // src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
-class NiPoint3
-{
-public:
-    NiPoint3() { }
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) { }
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PC_PDB_2019 AITimer  (game/ai/aitimer.h)
 // AITimer::fTimer, the AI clock the timers are stamped from, is a static member of AITimer; its

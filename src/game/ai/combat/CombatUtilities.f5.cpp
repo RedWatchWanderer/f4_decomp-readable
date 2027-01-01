@@ -938,18 +938,6 @@ bool CombatUtilities::CalculateProjectileLOS(Actor* apActor, BGSProjectile* apPr
 namespace ns_CombatUtilities_CheckStraightPathNavmeshFast {
 extern const __m128 DirectX_g_XMInfinity;
 
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3& operator=(const NiPoint3& p) { x = p.x; y = p.y; z = p.z; return *this; }
-    NiPoint3 operator+(const NiPoint3& p) const { return NiPoint3(x + p.x, y + p.y, z + p.z); }
-    NiPoint3 operator-(const NiPoint3& p) const { return NiPoint3(x - p.x, y - p.y, z - p.z); }
-    bool operator==(const NiPoint3& p) const { return x == p.x && y == p.y && z == p.z; }
-};
-
 struct PackedFloat4 {
     __m128 value;
     PackedFloat4(__m128 v) { _mm_store_ps(value.m128_f32, v); }

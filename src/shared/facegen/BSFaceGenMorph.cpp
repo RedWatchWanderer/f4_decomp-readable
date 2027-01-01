@@ -1,4 +1,5 @@
 // Functions of shared/facegen/BSFaceGenMorph in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <DirectXMath.h>
@@ -8,6 +9,7 @@
 #include "types/FffTriMorphS.h"
 #include "types/WrinkleWeightData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "NiPoint3.h"
 
 // @f4 0x1406821f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenMorph_lambda_3917b636_operator_call {
@@ -66,40 +68,6 @@ public:
         uint64_t unk00;
         uint64_t unk08;
     };
-};
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3 operator-(const NiPoint3& rhs) const
-    {
-        NiPoint3 out;
-        out.x = x - rhs.x;
-        out.y = y - rhs.y;
-        out.z = z - rhs.z;
-        return out;
-    }
-
-    NiPoint3 operator*(float s) const
-    {
-        NiPoint3 out;
-        out.x = x * s;
-        out.y = y * s;
-        out.z = z * s;
-        return out;
-    }
-
-    NiPoint3& operator+=(const NiPoint3& rhs)
-    {
-        x += rhs.x;
-        y += rhs.y;
-        z += rhs.z;
-        return *this;
-    }
 };
 
 template <typename T>

@@ -1,35 +1,15 @@
 // Functions of gamebryo/corelibs/nicollision/NiSphereTriIntersector in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
 #include "shared/NiBoundingVolume.h"
 #include "types/NiSphereBV.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c02740  gamebryo/corelibs/nicollision/NiSphereTriIntersector.cpp:28
 namespace ns_NiSphereTriIntersector_ctor {
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& kPt) : x(kPt.x), y(kPt.y), z(kPt.z) {}
-    NiPoint3& operator=(const NiPoint3& kPt)
-    {
-        x = kPt.x;
-        y = kPt.y;
-        z = kPt.z;
-        return *this;
-    }
-    NiPoint3 operator-(const NiPoint3& kPt) const
-    {
-        NiPoint3 kResult;
-        kResult.x = x - kPt.x;
-        kResult.y = y - kPt.y;
-        kResult.z = z - kPt.z;
-        return kResult;
-    }
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -139,41 +119,6 @@ namespace ns_NiSphereTriIntersector_ComputeContactInformation {
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts)
 
 // src: PDB 1.10.155 (members, constructors, assignment and the operators used here, with their parameters)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& pt) const { return NiPoint3(x + pt.x, y + pt.y, z + pt.z); }
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-
-    NiPoint3& operator+=(const NiPoint3& pt)
-    {
-        x += pt.x;
-        y += pt.y;
-        z += pt.z;
-        return *this;
-    }
-
-    friend NiPoint3 operator*(float fScalar, const NiPoint3& pt)
-    {
-        return NiPoint3(fScalar * pt.x, fScalar * pt.y, fScalar * pt.z);
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (members, GetNormal)
 class NiTrigon

@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/character/TESNPC in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
@@ -518,22 +520,6 @@ namespace ns_TESNPC_GetWeight {
 // Private stand-ins until include/ has these types.
 
 // src: PDB 1.10.155 (members, the constructor from coordinates, operator= and their parameters)
-class NiPoint3
-{
-public:
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (members, the constructor, operator+=, operator*, Dot and their parameters)
 class NiPoint2

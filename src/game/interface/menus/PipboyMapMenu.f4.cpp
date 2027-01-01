@@ -1,4 +1,5 @@
 // Functions of game/interface/menus/PipboyMapMenu in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -17,6 +18,7 @@
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
 #include "types/MapMarker.h"
+#include "NiPoint3.h"
 
 // @f4 0x140b85d60  game/interface/menus/PipboyMapMenu.cpp:383
 namespace ns_PipboyMapMenu_SetMapPageObj {
@@ -1893,14 +1895,6 @@ void PipboyMapMenu_UpdateMarker(Value* arSfMarker, PipboyObject* arMarkerData, c
 
 // @f4 0x140b88120  game/interface/menus/PipboyMapMenu.cpp:937
 namespace ns_PipboyMapMenu_SetPlayerMarker {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-};
 
 namespace Scaleform {
 namespace GFx {

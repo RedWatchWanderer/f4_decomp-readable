@@ -1,4 +1,6 @@
 // Functions of game/interface/PipboyMapData in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -1410,23 +1412,6 @@ public:
 };
 
 // src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    // Q14: the assignment is written member by member; the implicit one copies the point through integer
-    // registers and the code is 29 bytes shorter.
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 
 // src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
@@ -4197,17 +4182,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     }
     return arspPointer.get() != 0;
 }
-
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 class TESWorldSpace;
 

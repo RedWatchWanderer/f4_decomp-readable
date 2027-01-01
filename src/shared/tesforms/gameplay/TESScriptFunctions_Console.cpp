@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions_Console in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -6047,14 +6049,6 @@ bool Script_SetTrilinearThreshold(void* apParameters, void* apCompiledParams, vo
 namespace ns_Script_SetVelFunction {
 
 // src: PC_PDB_2019 NiPoint3
-class NiPoint3 {
-public:
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PC_PDB_2019 TESObjectREFR (the virtual function this function calls)
 class TESObjectREFR {
@@ -8584,14 +8578,6 @@ extern "C" bool Script_RenderTestCellFunction()
 // @f4 0x140524850  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:9852
 namespace ns_Script_RenderTestHereFunction {
 // src: PC_PDB_2019 NiPoint3
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // One row of a rotation matrix (padded to 16 bytes).
 struct Unknown_MatrixRow {
@@ -12893,12 +12879,6 @@ bool Script_SaveHavokSnapshot()
 // @f4 0x140529090  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:15526
 namespace ns_Script_SetNPCWeight {
 class TESNPC;
-
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &a) : x(a.x), y(a.y), z(a.z) {}
-};
 
 class Actor : public TESObjectREFR {
 public:

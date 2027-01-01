@@ -1,8 +1,13 @@
 // Functions of gamebryo/corelibs/nicollision/NiOBBox in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include <float.h>
 #include "types/NiOBBRoot.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c08120  gamebryo/corelibs/nicollision/NiOBBox.cpp:46
 namespace ns_NiOBBox_TestIntersection {
@@ -1716,47 +1721,6 @@ namespace ns_NiOBBox_ComputeNormal {
 // src: PDB 1.10.155 (class, member and parameter names, layouts)
 
 // src: PDB 1.10.155 (members, constructors, assignment, the difference, the dot product, Unitize)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    NiPoint3 operator-(const NiPoint3& pt) const { return NiPoint3(x - pt.x, y - pt.y, z - pt.z); }
-    float operator*(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
-
-    // scaled to unit length, or the zero vector when too short to scale
-    void Unitize()
-    {
-        float length = sqrtf(x * x + y * y + z * z);
-        if (length > 1e-06f)
-        {
-            float inverse = 1.0f / length;
-            x *= inverse;
-            y *= inverse;
-            z *= inverse;
-        }
-        else
-        {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-        }
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (members, ComputeNormal and its parameters)
 class NiOBBox
@@ -1817,20 +1781,6 @@ inline float NiAbs(float fValue)
 }
 
 // src: PDB 1.10.155 (members, constructors, the difference, the dot product)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3 operator-(const NiPoint3& pt) const { return NiPoint3(x - pt.x, y - pt.y, z - pt.z); }
-    float operator*(const NiPoint3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (members, GetWorldCenter, GetWorldBasis, GetWorldExtent, TestIntersection and its parameters)
 class NiOBBox

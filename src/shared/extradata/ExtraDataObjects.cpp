@@ -1,4 +1,6 @@
 // Functions of shared/extradata/ExtraDataObjects in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -3336,13 +3338,6 @@ ExtraDistantData* ExtraDistantData_ctor_NiPoint3(ExtraDistantData* self, const N
 namespace ns_ExtraDistantData_UpdateFromLand {
 struct NavigationQuery;
 struct NavigationMesh;
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct ExtraData
 {
@@ -7344,14 +7339,6 @@ bool ExtraCellGodRays::ExtraCombatStyle_CompareImpl(const BSExtraData& arCompare
 // @f4 0x1400bdaa0  shared/extradata/ExtraDataObjects.cpp:3284
 namespace ns_ExtraPrimitive_SaveGame {
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
-
-    float x, y, z;
-};
-
 // src: PC_PDB_2019 (BGSSaveGameBuffer)
 class BGSSaveGameBuffer
 {
@@ -8754,13 +8741,6 @@ static __forceinline void* HeapAllocate(size_t aSize) throw()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(aSize, 0, false);
 }
-
-class NiPoint3
-{
-public:
-    float x, y, z;
-    NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
-};
 
 enum BREADCRUMB_STATE
 {
@@ -11504,19 +11484,6 @@ inline float NiAbs(float afValue)
 }
 
 // src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 // src: PC_PDB_2019 (NiPoint4)
 class __declspec(align(16)) NiPoint4

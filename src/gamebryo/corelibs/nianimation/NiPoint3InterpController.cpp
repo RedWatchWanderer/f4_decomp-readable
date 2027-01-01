@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiPoint3InterpController in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
@@ -6,6 +8,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "types/NiRTTI.h"
+#include "NiPoint3.h"
 
 // @f4 0x141c56140  gamebryo/corelibs/nianimation/NiPoint3InterpController.cpp:80
 void NiSingleInterpController_CopyMembers();
@@ -73,15 +76,6 @@ inline MemoryManager* GetMemoryManager() {
     }
     return &MemoryManager_Instance_cbuffer;
 }
-
-struct NiPoint3 {
-    __forceinline NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    __forceinline NiPoint3() {}
-
-    float x;
-    float y;
-    float z;
-};
 
 class NiInterpolator {
 public:
@@ -188,24 +182,6 @@ private:
 };
 
 // src: PDB 1.10.155 (members, constructors, assignment)
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& arOther) : x(arOther.x), y(arOther.y), z(arOther.z) {}
-
-    NiPoint3& operator=(const NiPoint3& arOther)
-    {
-        x = arOther.x;
-        y = arOther.y;
-        z = arOther.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PDB 1.10.155 (virtual slots 0 to 2, IsKindOf and DynamicCast with their parameters); an object is of a kind
 // when its class or one of its bases has that RTTI

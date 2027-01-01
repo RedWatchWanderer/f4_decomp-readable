@@ -1,4 +1,6 @@
 // Functions of shared/nvflex/utility in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define HK_DISABLE_IMPLICIT_SIMDREAL_FLOAT_CONVERSION
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #include "f4_common.h"
@@ -96,13 +98,6 @@ void NVFlex_errorCallback()
 
 // @f4 0x1402747a0  shared/nvflex/utility.cpp:176
 namespace ns_NVFlex_expandPredictedAabb {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-  NiPoint3(const NiPoint3 &r) : x(r.x), y(r.y), z(r.z) {}
-};
 
 template <class T> inline T Min(T a, T b) { return !(a >= b) ? a : b; }
 template <class T> inline T Max(T a, T b) { return a > b ? a : b; }
@@ -644,12 +639,6 @@ uint32_t BSCRC32::CRC<NiPoint3, 12>(NiPoint3& aData, uint32_t aInitialValue, BSI
 
 // @f4 0x14027d4f0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_ConstructItems_NiPoint3 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& other)
-        : x(other.x), y(other.y), z(other.z) {}
-};
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {

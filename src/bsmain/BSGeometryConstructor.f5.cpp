@@ -1,25 +1,16 @@
 // Functions of bsmain/BSGeometryConstructor in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include <math.h>
 #include "shared/NiColorA.h"
 #include "shared/BSShapeConstructor.h"
+#include "NiPoint3.h"
 
 // @f4 0x141ce21a0  bsmain/BSGeometryConstructor.cpp:100
 namespace ns_BSGeometryConstructor_AddCone {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3 operator+(const NiPoint3& arPt) const { return NiPoint3(x + arPt.x, y + arPt.y, z + arPt.z); }
-    NiPoint3 operator-(const NiPoint3& arPt) const { return NiPoint3(x - arPt.x, y - arPt.y, z - arPt.z); }
-    NiPoint3 operator*(float afScalar) const { return NiPoint3(x * afScalar, y * afScalar, z * afScalar); }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 __declspec(align(16)) class NiPoint3A : public NiPoint3 {
 public:
@@ -64,19 +55,6 @@ void BSGeometryConstructor::AddCone(float afRadius1, float afRadius2, const NiPo
 
 // @f4 0x141ce2330  bsmain/BSGeometryConstructor.cpp:115
 namespace ns_BSGeometryConstructor_AddWireCone {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3 operator+(const NiPoint3& arPt) const { return NiPoint3(x + arPt.x, y + arPt.y, z + arPt.z); }
-    NiPoint3 operator-(const NiPoint3& arPt) const { return NiPoint3(x - arPt.x, y - arPt.y, z - arPt.z); }
-    NiPoint3 operator*(float afScalar) const { return NiPoint3(x * afScalar, y * afScalar, z * afScalar); }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 __declspec(align(16)) class NiPoint3A : public NiPoint3 {
 public:
@@ -121,19 +99,6 @@ void BSGeometryConstructor::AddWireCone(float afRadius1, float afRadius2, const 
 
 // @f4 0x141ce2580  bsmain/BSGeometryConstructor.cpp:155
 namespace ns_BSGeometryConstructor_AddCapsule {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3 operator+(const NiPoint3& arPt) const { return NiPoint3(x + arPt.x, y + arPt.y, z + arPt.z); }
-    NiPoint3 operator-(const NiPoint3& arPt) const { return NiPoint3(x - arPt.x, y - arPt.y, z - arPt.z); }
-    NiPoint3 operator*(float afScalar) const { return NiPoint3(x * afScalar, y * afScalar, z * afScalar); }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 
 __declspec(align(16)) class NiPoint3A : public NiPoint3 {
 public:

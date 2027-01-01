@@ -1,4 +1,7 @@
 // Functions of shared/ai/BGSProcedureRange in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
@@ -2795,41 +2798,6 @@ int BSCRC32_CRC_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSIntToType(in
 // @f4 0x14001c290  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_NullEdgeTraversalFunctor {
 // A point or vector in game space.  src: modding community (Buffout 4 PDB)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {
@@ -8728,16 +8696,6 @@ bool BSTScatterTableBase_GetAtImpl_RangeLeaderInfo(const LookupTable* table, con
 
 // @f4 0x1400232b0  bspathfinding/BSNavmesh.inl:107
 namespace ns_BSNavmesh_GetCenter_ushort {
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 class BSNavmeshTriangle
 {

@@ -1,4 +1,5 @@
 // Functions of game/savegame/BGSSaveLoadInitialData in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "NiAVObject.h"
@@ -9,6 +10,7 @@
 #include "types/INSTANCE_FILTER.h"
 #include "enums/INITIAL_DATA_TYPE.h"
 #include "enums/QUEUED_SUB_BUFFER_TYPE.h"
+#include "NiPoint3.h"
 
 // @f4 0x140ceb4a0  game/savegame/BGSSaveLoadInitialData.cpp:504
 namespace ns_BGSSaveLoadInitialData_LoadInitialData {
@@ -25,13 +27,6 @@ class BGSChangeFlags {
 public:
   unsigned iFlags;
   bool GetFlag(unsigned bit) const { return (iFlags >> bit) & 1; }
-};
-
-class NiPoint3 {
-public:
-  float x, y, z;
-  bool IsOk() const;
-  NiPoint3 &operator=(const NiPoint3 &aPoint) { x = aPoint.x; y = aPoint.y; z = aPoint.z; return *this; }
 };
 
 struct InitialDataFormat {

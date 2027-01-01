@@ -1,4 +1,6 @@
 // Functions of bsshader/ShadowSceneNode in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
 #include "NiBound.h"
@@ -2881,12 +2883,6 @@ unsigned ShadowSceneNode::UpdateLightList(RenderItems &items, BSCullingProcess *
 
 // @f4 0x142813ce0  bsshader/ShadowSceneNode.cpp:1388
 namespace ns_ShadowSceneNode_lambda_024759aa_operator_call {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class NiColor {
 public:
   float r, g, b;

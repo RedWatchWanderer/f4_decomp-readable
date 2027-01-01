@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorSearch in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "AITimer.h"
 #include "AITimeStamp.h"
@@ -3755,11 +3757,6 @@ template CombatSearchPath::CombatPathT();
 
 // @f4 0x1411a3ca0  game/ai/combat/CombatBehaviorSearch.cpp:221
 namespace ns_CombatPathingGoalPolicySearch_ctor_BSPointerHandle {
-class NiPoint3 {
-public:
-    float x,y,z;
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 class CombatNavmeshSearch;
 class CombatPathingGoalPolicy {
 public:

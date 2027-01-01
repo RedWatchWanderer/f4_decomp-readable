@@ -3256,8 +3256,6 @@ struct Actor
     volatile long m_uiRefCount;
 };
 
-struct NiPoint3 { float x, y, z; };
-
 struct Request
 {
     uint32_t type;

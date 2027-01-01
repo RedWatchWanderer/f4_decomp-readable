@@ -1903,15 +1903,6 @@ public:
 
 class TESObjectCELL;
 
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-
-    float x, y, z;
-};
-
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };

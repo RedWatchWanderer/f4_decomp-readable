@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatTargetMap in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "NiRefObject.h"
@@ -608,11 +610,6 @@ bool CombatTargetMap::CanReserveTarget(unsigned int auiTargetID, BSPointerHandle
 
 // @f4 0x1410975d0  bscore/BSTArray.inl:1394
 namespace ns_BSTArray_ConstructItems_CombatTargetLocationData {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-};
 
 struct CombatTargetLocationAngle {
     float fAngle, fWidth, fStart, fEnd;

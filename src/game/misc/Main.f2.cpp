@@ -1,10 +1,13 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
 #include <windows.h>
 #include "BSTArray.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
+#include "NiPoint3.h"
 
 // @f4 0x140d38b40  game/misc/Main.cpp:10558
 namespace ns_Main_Run_WindowsMessageLoop {
@@ -110,10 +113,6 @@ void Main::Run_WindowsMessageLoop() {
 
 // @f4 0x140d3a0a0  game/misc/Main.cpp:5332
 namespace ns_Main_OnIdle_UpdateSky {
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 struct NiColor {
   float r, g, b;
   NiColor() : r(0), g(0), b(0) {}

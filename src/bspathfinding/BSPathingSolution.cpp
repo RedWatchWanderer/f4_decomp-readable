@@ -1,4 +1,5 @@
 // Functions of bspathfinding/BSPathingSolution in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -580,14 +581,6 @@ float BSPathingSolution::BSPathingSolution_ComputeDistanceBetweenParameters(floa
 
 // @f4 0x14249dbf0  bspathfinding/BSPathingSolution.cpp:619
 namespace ns_BSPathingSolution_ComputeDistanceToParameter {
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 extern const NiPoint3 NiPoint3_ZERO; // Zero vector.
 

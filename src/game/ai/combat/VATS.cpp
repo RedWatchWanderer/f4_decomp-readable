@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/VATS in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
@@ -1989,14 +1991,6 @@ void VATS::SetLastProjectile(Projectile* const* aspProjectile)
 
 // @f4 0x140fe3940  game/ai/combat/VATS.cpp:2557
 namespace ns_VATS_UpdateFollowCameraLocation {
-class NiPoint3 {
-public:
-    NiPoint3(const NiPoint3& aPoint) : x(aPoint.x), y(aPoint.y), z(aPoint.z) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 
 class TESFileArray;

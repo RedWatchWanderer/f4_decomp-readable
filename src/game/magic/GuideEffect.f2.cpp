@@ -1,4 +1,7 @@
 // Functions of game/magic/GuideEffect in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -11,6 +14,7 @@
 #include "types/TESConditionItem.h"
 #include "types/ActorCause.h"
 #include "enums/BSContainer.h"
+#include "NiPoint3.h"
 
 // @f4 0x140c5da70  game/magic/GuideEffect.cpp:88
 namespace ns_GuideEffect_lambda_536608b6_operator_call {
@@ -232,20 +236,6 @@ inline MemoryManager *GetMemoryManager() {
         MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     return &MemoryManager_Instance_cbuffer;
 }
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-    NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3 &operator=(const NiPoint3 &p) {
-        x = p.x;
-        y = p.y;
-        z = p.z;
-        return *this;
-    }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {
   public:
     NiPoint3A() {}

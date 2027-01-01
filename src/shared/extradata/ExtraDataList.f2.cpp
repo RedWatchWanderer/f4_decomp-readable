@@ -1,4 +1,5 @@
 // Functions of shared/extradata/ExtraDataList in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
@@ -838,15 +839,6 @@ namespace ns_ExtraDataList_SetWaterCurrentLinearVelocity {
 // action array, creating the array only for a non-zero velocity, and adding a new action if there is none yet.
 
 // src: PC_PDB_2019 (NiPoint3)
-class NiPoint3
-{
-public:
-    bool operator==(const NiPoint3& arPt) const { return x == arPt.x && y == arPt.y && z == arPt.z; }
-
-    float x;    // 00
-    float y;    // 04
-    float z;    // 08
-};
 
 // NiPoint3::ZERO (not in the shared symbol map yet)
 extern const NiPoint3 NiPoint3_ZERO;

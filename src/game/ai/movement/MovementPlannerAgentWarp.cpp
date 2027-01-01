@@ -1,4 +1,6 @@
 // Functions of game/ai/movement/MovementPlannerAgentWarp in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
@@ -960,12 +962,6 @@ unsigned int BSTArray_Add_AVOID_NODE_TYPE(Object* apThis, NiPoint3* aP0, float a
 
 // @f4 0x140f3e750  bscore/BSTArray.inl:1394
 namespace ns_BSTArray_ConstructItems_AVOID_NODE_TYPE {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 
 class BSPathingAvoidNode {
 public:

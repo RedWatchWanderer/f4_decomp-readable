@@ -1175,17 +1175,9 @@ void nsPipboy_LocalMap_GetLoadedAreaExtents_PipboyMapMenu(void* arMinExtent, voi
 
 // @f4 0x140b88c00  game/interface/menus/PipboyMapMenu.cpp:224
 namespace ns_nsPipboy_LocalMap_InitRenderer {
-struct NiPoint3;
 struct Object3;
 struct Object4;
 
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 struct Object3
 {

@@ -1,4 +1,7 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -716,23 +719,6 @@ bool Actor::IsEscortingPlayer()
 namespace ns_Actor_GetVATSAreaFree {
 #define g_vectorfConstants g_vectorfConstants_2
 #define hkSse_floatTwo hkMath_hkSse_floatTwo
-
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(float X, float Y, float Z) : x(X), y(Y), z(Z) {}
-  NiPoint3 operator+(const NiPoint3 &other) const {
-    return NiPoint3(x + other.x, y + other.y, z + other.z);
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 
 struct __declspec(align(16)) NiPoint3A : NiPoint3 {
   NiPoint3A() {}

@@ -1,4 +1,7 @@
 // Functions of shared/tesforms/world/TESObjectCELL in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
@@ -6180,29 +6183,6 @@ recordsDone:
 
 // @f4 0x1403bea10  shared/tesforms/world/TESObjectCELL.cpp:12806
 namespace ns_TESObjectCELL_RenderTestCell {
-class NiPoint3 {
-public:
-    float x, y, z;
-
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-};
 
 class NiPoint4 {
 public:
@@ -8773,13 +8753,6 @@ public:
 };
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 
-struct NiPoint3 {
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &o) : x(o.x), y(o.y), z(o.z) {}
-  NiPoint3 &operator=(const NiPoint3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
-
 class NiAVObject {
 public:
   char pad0[0x28];
@@ -9257,11 +9230,6 @@ struct MemoryContext {
   ~MemoryContext() { etMemContextS = previous; }
 };
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(float a, float b, float c) : x(a), y(b), z(c) {}
-};
 struct __declspec(align(16)) hknpWorldCinfo {
   char bodySettings[0x72];
   unsigned char m_leavingBroadPhaseBehavior;

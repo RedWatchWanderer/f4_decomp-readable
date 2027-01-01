@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/world/BGSLoadedReferenceCollection in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "MemoryManager.h"
@@ -216,12 +218,6 @@ extern "C" FindObjectIterator* FindObjectIterator_ctor_ENUM_FORM_ID(FindObjectIt
 
 // @f4 0x140379cd0  shared/tesforms/world/BGSLoadedReferenceCollection.cpp:256
 namespace ns_FindObjectIterator_ctor_TESBoundObject {
-struct NiPoint3 {
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    float x;
-    float y;
-    float z;
-};
 
 class TESForm {
 public:

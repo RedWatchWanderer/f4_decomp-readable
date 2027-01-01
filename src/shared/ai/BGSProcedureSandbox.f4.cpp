@@ -1,4 +1,6 @@
 // Functions of shared/ai/BGSProcedureSandbox in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include "MagicTarget.h"
@@ -3108,12 +3110,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
     RefManager;
 
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3() {}
-  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-};
 class TESForm {
 public:
   virtual ~TESForm();

@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/world/TESObjectCELL in the original source (src: PDB 1.10.155).
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -573,15 +574,6 @@ bool TESObjectCELL::EnumReferencesCloseToPointFromInterior(
 namespace ns_TESObjectCELL_lambda_0bbbdb01_operator_call {
 class BaseExtraList;
 class TESObjectREFR;
-
-struct NiPoint3 {
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3 operator+(const NiPoint3 &o) const { return NiPoint3(x + o.x, y + o.y, z + o.z); }
-    NiPoint3 operator-(const NiPoint3 &o) const { return NiPoint3(x - o.x, y - o.y, z - o.z); }
-    NiPoint3 operator*(float f) const { return NiPoint3(x * f, y * f, z * f); }
-    float x, y, z;
-};
 
 class TESObjectCELL;
 extern void BSReadWriteLock_LockForRead(BSReadWriteLock *self);

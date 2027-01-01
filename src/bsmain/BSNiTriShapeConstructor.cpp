@@ -1,4 +1,5 @@
 // Functions of bsmain/BSNiTriShapeConstructor in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <new>
@@ -162,11 +163,6 @@ void BSNiTriShapeConstructor::AddTriangles(uint32_t auiVertexCount, uint32_t aui
 // @f4 0x141d03200  bsmain/BSNiTriShapeConstructor.cpp:97
 namespace ns_BSNiTriShapeConstructor_AddTriangles_BSScrapArray {
 // src: PC_PDB_2019 0x141d03200
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3& operator=(NiPoint3 const& o) { x=o.x; y=o.y; z=o.z; return *this; }
-};
 
 template <class T>
 class BSScrapArray {

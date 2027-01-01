@@ -1,4 +1,5 @@
 // Functions of shared/water/TESWater in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -1046,16 +1047,6 @@ struct NiPoint2
 
     float x;
     float y;
-};
-
-struct NiPoint3
-{
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    float x;
-    float y;
-    float z;
 };
 
 struct WaterCamera

@@ -1728,11 +1728,6 @@ private:
 };
 
 // src: reasoned name for the vector populated by the movement query.
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 class ActorState {
 public:

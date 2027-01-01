@@ -1,4 +1,7 @@
 // Functions of shared/distantterrain/BGSTerrainManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <intrin.h>
@@ -1065,20 +1068,6 @@ void* ResolveEffectiveObjectReference(layout::TESObjectCELL* apCurrentCell)
 
 // @f4 0x1407c2e90  shared/distantterrain/BGSTerrainManager.cpp:1065
 namespace ns_BGSTerrainManager_SetClipVolume {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    NiPoint3(const NiPoint3 &o) : x(o.x), y(o.y), z(o.z) {}
-    NiPoint3 &operator=(const NiPoint3 &o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-};
 class NiPoint4 {
 public:
     struct NiPoint4Struct {

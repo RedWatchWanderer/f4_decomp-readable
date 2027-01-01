@@ -1,4 +1,8 @@
 // Functions of bspathfinding/BSPathBuilder in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
+#define NIPOINT3MATH_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <math.h>
@@ -7,38 +11,10 @@
 #include "shared/BSPathingActorAttributes.h"
 #include "BSScrapArray.h"
 #include "types/BSPathingRequest.h"
+#include "NiPoint3.h"
 
 // @f4 0x142525910  bspathfinding/BSPathBuilder.cpp:2495
 namespace ns_BSPathBuilder_FindEntryPoint {
-class NiPoint3 {
-  public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
-    NiPoint3 &operator+=(const NiPoint3 &p) {
-        x += p.x;
-        y += p.y;
-        z += p.z;
-        return *this;
-    }
-    NiPoint3 &operator*=(float k) {
-        x *= k;
-        y *= k;
-        z *= k;
-        return *this;
-    }
-    NiPoint3 operator+(const NiPoint3 &p) const {
-        return NiPoint3(x + p.x, y + p.y, z + p.z);
-    }
-    NiPoint3 operator-(const NiPoint3 &p) const {
-        return NiPoint3(x - p.x, y - p.y, z - p.z);
-    }
-    NiPoint3 operator*(float scale) const {
-        return NiPoint3(x * scale, y * scale, z * scale);
-    }
-    float Length() const { return sqrtf(x * x + y * y + z * z); }
-};
 class BSNavmeshInfo {
   public:
     unsigned NavMeshID;
@@ -214,35 +190,6 @@ bool BSPathBuilder::FindEntryPoint(BSVirtualPathingNode *apPrevNode,
 
 // @f4 0x142526b10  bspathfinding/BSPathBuilder.cpp:2435
 namespace ns_BSPathBuilder_FindClosestOpenEdge_BSVirtualPathingNode {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3 &operator+=(const NiPoint3 &k) {
-    x += k.x;
-    y += k.y;
-    z += k.z;
-    return *this;
-  }
-  NiPoint3 &operator-=(const NiPoint3 &k) {
-    x -= k.x;
-    y -= k.y;
-    z -= k.z;
-    return *this;
-  }
-  NiPoint3 &operator*=(float k) {
-    x *= k;
-    y *= k;
-    z *= k;
-    return *this;
-  }
-  NiPoint3 &operator=(const NiPoint3 &p) {
-    x = p.x;
-    y = p.y;
-    z = p.z;
-    return *this;
-  }
-  NiPoint3(const NiPoint3 &rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-};
 extern const NiPoint3 NiPoint3_ZERO, NiPoint3_INFINITY_POINT3;
 class BSNavmesh;
 class BSNavmeshInfo {

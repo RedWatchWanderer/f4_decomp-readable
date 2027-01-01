@@ -1,4 +1,5 @@
 // Functions of game/ai/AIProcess in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "TESForm.h"
 #include "BSTArray.h"
@@ -762,15 +763,6 @@ TESObjectREFR* AIProcess::SetLocationForPackage(Actor* apActor, bool abSecondLoc
 
 // @f4 0x140e296f0  game/ai/AIProcess.cpp:924
 namespace ns_AIProcess_GetCurrentDestinationCoordinate {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-};
 
 
 template <class T>
@@ -1521,14 +1513,6 @@ namespace ns_AIProcess_GetBoneScaleMap {
 // src: PC_PDB_2019 0x140e2a390
 
 struct BSTDefaultScatterTable;
-
-class NiPoint3 {
-public:
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-    float x;
-    float y;
-    float z;
-};
 
 extern NiPoint3 NiPoint3_ZERO;
 

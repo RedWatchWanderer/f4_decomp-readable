@@ -51,18 +51,6 @@ public:
 
 class TESObjectCELL;
 
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    NiPoint3 operator-(const NiPoint3& arPoint) const { return NiPoint3(x - arPoint.x, y - arPoint.y, z - arPoint.z); }
-    NiPoint3& operator=(const NiPoint3& arPoint) { x = arPoint.x; y = arPoint.y; z = arPoint.z; return *this; }
-    float GetUnclampedZAngleFromVector() const;
-
-    float x, y, z;
-};
-
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };

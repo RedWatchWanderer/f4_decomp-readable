@@ -1,4 +1,7 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSExtraData.h"
@@ -1397,38 +1400,6 @@ void Actor::UpdateMotionDrivenState()
 
 // @f4 0x140d7ceb0  game/ai/Actor.cpp:6165
 namespace ns_Actor_UpdateMovement_Primary {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-
-    bool IsOk() const;
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO.
 

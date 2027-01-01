@@ -1,4 +1,5 @@
 // Functions of game/savegame/BGSSaveLoadGame in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -170,16 +171,6 @@ void BGSSaveLoadGame::ClearForm(TESForm* apForm) {
 namespace ns_BGSSaveLoadGame_CheckInitialData {
 enum ENUM_FORM_ID { FORM_ID_WRLD = 0x4a };
 enum INITIAL_DATA_TYPE { INITIAL_DATA_CREATED = 5, INITIAL_DATA_MOVED = 6 };
-
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 extern "C" float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
 

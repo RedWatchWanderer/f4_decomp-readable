@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSAIWorldLocationPrimitive in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "TESForm.h"
@@ -1009,15 +1010,6 @@ NiPoint3 NiMatrix3::operator*(const NiPoint3& v) const
 
 // @f4 0x14000a540  gamebryo/corelibs/nimain/NiTransform.h:193
 namespace ns_NiTransform_operator_mul_NiPoint3 {
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 // A point padded and aligned for packed arithmetic.
 class __declspec(align(16)) NiPoint3A : public NiPoint3 {

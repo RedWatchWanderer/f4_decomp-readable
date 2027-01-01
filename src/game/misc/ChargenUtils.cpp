@@ -6533,12 +6533,6 @@ struct Transform {
     float values[9];
 };
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct BSTDefaultScatterTable_unsigned_int_float {
     uint32_t field_00;
     uint32_t uiSize;

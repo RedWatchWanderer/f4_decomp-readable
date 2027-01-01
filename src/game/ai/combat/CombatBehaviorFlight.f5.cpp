@@ -28,6 +28,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/CombatPath.h"
+#include "NiPoint3.h"
 
 // @f4 0x14114f0c0  game/ai/combat/CombatBehaviorFlight.cpp:251
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -85,33 +86,6 @@ private:
 };
 
 // src: PC_PDB_2019 NiPoint3  (gamebryo/corelibs/nimain/nipoint3.h)
-class NiPoint3
-{
-public:
-    NiPoint3() { }
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) { }
-    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) { }
-
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    NiPoint3 operator-(const NiPoint3& arPoint) const
-    {
-        return NiPoint3(x - arPoint.x, y - arPoint.y, z - arPoint.z);
-    }
-
-    // src: PC_PDB_2019 0x141b8f7d0
-    float GetUnclampedZAngleFromVector() const;
-
-    float x;
-    float y;
-    float z;
-};
 
 // src: PC_PDB_2019 NiPoint3A  (gamebryo/corelibs/nimain/nipoint3.h)
 // The sixteen byte aligned point.

@@ -1,4 +1,7 @@
 // Functions of game/ai/combat/CombatCoveredPath in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
@@ -3312,14 +3315,6 @@ uint32_t Unknown_Array::BSTArray_Add_Cone(CombatMathUtilities::Cone aP0)
 
 // @f4 0x1408afce0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSTTuple_NiPoint3 {
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(const NiPoint3& rhs) : x(rhs.x), y(rhs.y), z(rhs.z) {}
-};
 
 template <class T1, class T2>
 struct BSTTuple {
@@ -3637,41 +3632,6 @@ template bool BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::AppendTo
 // @f4 0x1408b0210  bspathfinding/BSNavmeshRaycast.h:78
 namespace ns_BSNavmeshRaycast_Cast_FindMatchingEdgeFunctorUseHandles_lambda_154e0a9a {
 // A point or vector in game space.  src: modding community (Buffout 4 PDB)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-    NiPoint3& operator=(const NiPoint3& other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& other) const { return NiPoint3(x + other.x, y + other.y, z + other.z); }
-    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y, z - other.z); }
-    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
-    NiPoint3& operator+=(const NiPoint3& other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    NiPoint3& operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 // One navmesh triangle: its three vertex indices and the triangles across its three edges.
 struct BSNavmeshTriangle {
@@ -4269,14 +4229,6 @@ void ShapeArray::ConstructItems<CombatMathUtilities::Cone>(unsigned aiStartIndex
 // @f4 0x1408b0e20  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_CombatCoveredPath {
 // A 3D point.  src: PC_PDB_2019 0x1408b0e20; copy form: Library L0320 / L0369
-class NiPoint3 {
-public:
-	NiPoint3(const NiPoint3& aSrc) : x(aSrc.x), y(aSrc.y), z(aSrc.z) {}
-
-	float x;
-	float y;
-	float z;
-};
 
 // Two values kept together.  src: PC_PDB_2019 0x1408b0e20
 template <class T1, class T2>

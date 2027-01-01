@@ -1,4 +1,6 @@
 // Functions of shared/tesforms/character/TESNPC in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -598,21 +600,6 @@ void TESNPC::InitializeData()
 
 // @f4 0x1405b2250  shared/tesforms/character/TESNPC.cpp:6453
 namespace ns_TESNPC_ScaleSkinBones_BSPointerHandle_TESObjectREFR {
-
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
 
 extern const NiPoint3 NiPoint3_ZERO;
 extern const uint32_t BSTScatterTableKernel_deadbeef_BSFixedString_NiPoint3;

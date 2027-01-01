@@ -36,6 +36,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "NiPoint3.h"
 
 // @f4 0x1406d8760  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -417,14 +418,6 @@ struct NiRefObject
     virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
-
-struct NiPoint3
-{
-    float x; // +0x0
-    float y; // +0x4
-    float z; // +0x8
-};
-
 
 extern void* TaskQueueInterface_pInstance;
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void*, void*);

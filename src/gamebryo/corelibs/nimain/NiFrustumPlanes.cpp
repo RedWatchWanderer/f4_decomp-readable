@@ -1,45 +1,13 @@
 // Functions of gamebryo/corelibs/nimain/NiFrustumPlanes in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <math.h>
 #include <cmath>
+#include "NiPoint3.h"
 
 // @f4 0x141bab570  gamebryo/corelibs/nimain/NiFrustumPlanes.cpp:25
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
-    NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
-
-    NiPoint3() {}
-
-    NiPoint3& operator=(const NiPoint3& point)
-    {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
-    NiPoint3 operator*(float scale) const
-    {
-        NiPoint3 product;
-        product.x = scale * x;
-        product.y = scale * y;
-        product.z = scale * z;
-        return product;
-    }
-    NiPoint3 operator+(const NiPoint3& other) const
-    {
-        NiPoint3 sum;
-        sum.y = y + other.y;
-        sum.z = z + other.z;
-        sum.x = x + other.x;
-        return sum;
-    }
-};
 
 inline void SetPointOnAxis(NiPoint3& point, const NiPoint3& axis, float distance, const NiPoint3& origin)
 {

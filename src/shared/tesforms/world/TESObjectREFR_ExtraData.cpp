@@ -3708,11 +3708,6 @@ extern "C" bool TESObjectREFR_QBoundInsideMultibound(TESObjectREFR* self, BSMult
 // @f4 0x140480620  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:2191
 namespace ns_TESObjectREFR_QCenterInsideMultibound {
 class BSMultiBound;
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 extern "C" void BSMultiBound_GetPointWithin(void* self, NiPoint3* vec);
 

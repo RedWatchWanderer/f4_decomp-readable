@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/ChainExplosion in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -856,17 +858,6 @@ bool ChainExplosion::FindNextTarget()
 
 // @f4 0x140d20ef0  game/ai/combat/ChainExplosion.cpp:219
 namespace ns_ChainExplosion_LaunchProjectile {
-class NiPoint3 {
-public:
-  float x, y, z;
-  NiPoint3(const NiPoint3 &r) : x(r.x), y(r.y), z(r.z) {}
-  NiPoint3 &operator=(const NiPoint3 &r) {
-    x = r.x;
-    y = r.y;
-    z = r.z;
-    return *this;
-  }
-};
 class Projectile;
 struct FormOps {
   void *members[201];

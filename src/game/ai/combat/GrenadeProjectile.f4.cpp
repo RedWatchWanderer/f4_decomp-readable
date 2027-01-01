@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/GrenadeProjectile in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -454,19 +455,6 @@ public:
     }
     T* operator->() const { return m_pObject; }
     operator T*() const { return m_pObject; }
-};
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-
-
 };
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3

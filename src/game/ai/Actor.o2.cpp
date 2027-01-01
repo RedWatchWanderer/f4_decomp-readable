@@ -1,4 +1,5 @@
 // Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -3196,12 +3197,6 @@ bool Actor::CalculateLOS(TESObjectREFR* apTarget, const NiPoint3& arLOSLocation,
 
 // @f4 0x140dab110  game/ai/Actor.cpp:29448
 namespace ns_Actor_CalculateLOS_NiPoint3 {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 
 
 class Actor
@@ -6854,12 +6849,6 @@ float Actor::CalculateCachedRadius() const {
 namespace ns_Actor_CalculateCachedWidth {
 template<class T> inline T f4b_ld(const void* p, __int64 off) { return *(const T*)((const char*)p + off); }
 
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
-
 struct Actor {
     void** vtable;
     float CalculateCachedWidth();
@@ -6949,12 +6938,6 @@ float Actor::Actor_CalculateCachedLength()
 
 // @f4 0x140db0d00  game/ai/Actor.cpp:5206
 namespace ns_Actor_CalculateCachedForwardLength {
-
-struct NiPoint3 {
-    float x;
-    float y;
-    float z;
-};
 
 // src: RTTI
 class TESObjectREFR;
@@ -14719,21 +14702,6 @@ const void* BGSProcedureRangeExecState::Actor_GetResponseString() const
 
 // @f4 0x140dbcb30  game/ai/Actor.cpp:6397
 namespace ns_Actor_ApplyMovementDelta {
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    NiPoint3() {}
-    NiPoint3(float pointX, float pointY, float pointZ) : x(pointX), y(pointY), z(pointZ) {}
-    NiPoint3(const __m128& value)
-        : x(_mm_cvtss_f32(value)),
-          y(_mm_cvtss_f32(_mm_shuffle_ps(value, value, _MM_SHUFFLE(1, 1, 1, 1)))),
-          z(_mm_cvtss_f32(_mm_shuffle_ps(value, value, _MM_SHUFFLE(2, 2, 2, 2))))
-    {
-    }
-};
 
 __declspec(align(16)) struct Point3A
 {

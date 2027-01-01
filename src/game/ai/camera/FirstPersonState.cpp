@@ -1,4 +1,6 @@
 // Functions of game/ai/camera/FirstPersonState in the original source (src: PDB 1.10.155).
+#define NIPOINT3COPY_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include <intrin.h>
@@ -277,19 +279,6 @@ namespace ns_FirstPersonState_GetTranslation {
 // FirstPersonState's vtable)
 
 // A point or direction in world space.  src: modding community
-struct NiPoint3 {
-    NiPoint3& operator-=(const NiPoint3& a_other)
-    {
-        x -= a_other.x;
-        y -= a_other.y;
-        z -= a_other.z;
-        return *this;
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
@@ -778,17 +767,6 @@ void FirstPersonState::Revert(BGSLoadFormBuffer* a_buffer)
 
 // @f4 0x141244460  game/ai/camera/FirstPersonState.cpp:389
 namespace ns_FirstPersonState_GetGeometryOffset {
-class NiPoint3 {
-public:
-    NiPoint3& operator=(const NiPoint3& point) {
-        x = point.x;
-        y = point.y;
-        z = point.z;
-        return *this;
-    }
-
-    float x, y, z;
-};
 
 class __declspec(align(16)) NiPoint3A {
 public:

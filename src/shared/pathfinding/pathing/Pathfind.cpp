@@ -1,4 +1,6 @@
 // Functions of shared/pathfinding/pathing/Pathfind in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -3464,12 +3466,6 @@ template void BSTArray<TeleportLink, BSTArrayHeapAllocator>::
 
 // @f4 0x14076dda0  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_Pathfind {
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& p) : x(p.x), y(p.y), z(p.z) {}
-};
 
 class BSPathingAvoidNode {
     enum AVOID_NODE_TYPE { kPoint };
@@ -4517,14 +4513,6 @@ bool ForEachConnectedNavmeshWithinRadius_BSTObjectArena(BSPathingLocation* aLoca
 
 // @f4 0x140770630  shared/pathfinding/pathing/Pathfind.cpp:1096
 namespace ns_ForEachConnectedNavmeshWithinRadius_BSScrapArrayAllocator {
-class NiPoint3 {
-public:
-    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 
 
@@ -4581,13 +4569,6 @@ struct BSPathingLocation
     float Location_y; // +0x4
     uint8_t pad8[0x8];
     void* pNavMesh; // +0x10
-};
-
-struct NiPoint3
-{
-    float x; // +0x0
-    float y; // +0x4
-    float z; // +0x8
 };
 
 struct StackObj30

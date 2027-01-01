@@ -1,4 +1,5 @@
 // Functions of game/interface/hud/HUDTargetHealthModel in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <xmmintrin.h>
@@ -8,15 +9,6 @@
 
 // @f4 0x140ada560  game/interface/hud/HUDTargetHealthModel.cpp:67
 namespace ns_HUDTargetHealthModel_GetAngleDeltaToPlayer {
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-    float GetUnclampedZAngleFromVector() const;
-
-    float x, y, z;
-};
 
 class NiPoint3A
 {

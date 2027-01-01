@@ -3587,13 +3587,6 @@ Entry* TES::Pick(Arg* arResult)
 namespace ns_TES_GetMapNameForLocation {
 struct TESWorldSpace;
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
-
 extern uint32_t BGSLocalizedString_QEmptyString_local_static_guard;
 extern uint8_t BGSLocalizedString_QEmptyString_empty[];
 extern uintptr_t atexit_BGSLocalizedString_QEmptyString_empty;

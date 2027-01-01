@@ -1,4 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -460,41 +462,6 @@ struct Entry;
 
 // src: PC_PDB_2019 NiObject
 // src: PC_PDB_2019 NiPoint3
-class NiPoint3
-{
-  public:
-    NiPoint3()
-    {
-    }
-    NiPoint3(float a, float b, float c) : x(a), y(b), z(c)
-    {
-    }
-    NiPoint3(const NiPoint3 &other) : x(other.x), y(other.y), z(other.z)
-    {
-    }
-    NiPoint3 &operator=(const NiPoint3 &other)
-    {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-    NiPoint3 &operator+=(const NiPoint3 &other)
-    {
-        x += other.x;
-        y += other.y;
-        z += other.z;
-        return *this;
-    }
-    NiPoint3 &operator*=(float scale)
-    {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        return *this;
-    }
-    float x, y, z;
-};
 extern const NiPoint3 NiPoint3_ZERO;
 // src: PC_PDB_2019 NiBound
 // Alignment inferred from bound placement in containing objects.

@@ -1,4 +1,5 @@
 // Functions of shared/pathfinding/obstacle/NavMeshObstacleManager in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
 #include "NiMatrix3.h"
@@ -3614,15 +3615,6 @@ struct Unknown_Functor {
 };
 
 // src: PC_PDB_2019 (class NiPoint3)
-class NiPoint3 {
-public:
-    NiPoint3() {}
-    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
-
-    float x;
-    float y;
-    float z;
-};
 
 class TESWorldSpace;
 

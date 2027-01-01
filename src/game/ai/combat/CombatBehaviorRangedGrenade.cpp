@@ -1,4 +1,6 @@
 // Functions of game/ai/combat/CombatBehaviorRangedGrenade in the original source (src: PDB 1.10.155).
+#define NIPOINT3_SPECIAL_MEMBERS
+#define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSReadWriteLock.h"
@@ -1645,16 +1647,6 @@ unsigned int BSTArray_Add_CombatController(Object* apThis, float aP0, unsigned _
 // @f4 0x140889560  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_NiPointer_NiPoint3 {
 
-class NiPoint3 {
-public:
-    float x;
-    float y;
-    float z;
-
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
-};
-
-
 template <class A, class B>
 struct BSTTuple {
 public:
@@ -1999,12 +1991,6 @@ public:
                 handle->DeleteThis();
         }
     }
-};
-
-class NiPoint3 {
-public:
-    float x, y, z;
-    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
 };
 
 template<class T, class U>
