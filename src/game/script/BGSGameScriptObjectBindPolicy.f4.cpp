@@ -2866,15 +2866,15 @@ namespace
                 {
                     BSFixedString sobjAttachedToString;
                     mpVM->GetObjectHandlePolicy()->ConvertHandleToString(mHandle, sobjAttachedToString);
-                    char buf[0x200];
+                    char smsg[0x200];
                     const char* pObjStr = sobjAttachedToString.QString();
                     const char* pTypeName = mpTypeInfo->name.QString();
                     const char* pPropName = asPropName.QString();
-                    FormatTextBuffer(buf, 0x200, "Property %s on script %s attached to %s cannot be initialized because the script no longer contains that property", pPropName, pTypeName, pObjStr);
+                    FormatTextBuffer(smsg, 0x200, "Property %s on script %s attached to %s cannot be initialized because the script no longer contains that property", pPropName, pTypeName, pObjStr);
                     {
                         BSScript::IVirtualMachine* pVM = mpVM;
-                        BSScript::Internal::CachedErrorMessageImpl<char*> smsg(buf);
-                        pVM->PostError(&smsg, 1);
+                        BSScript::Internal::CachedErrorMessageImpl<char*> message(smsg);
+                        pVM->PostError(&message, 1);
                     }
                     ++mCount;
                 }

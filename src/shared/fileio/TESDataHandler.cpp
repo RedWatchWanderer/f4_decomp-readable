@@ -8153,9 +8153,8 @@ template<> ForEachResult TES::ForEachLoadedCell(const LoadedRefFunc& arFunc, TES
     if (TESObjectCELL* interior = tes->pInteriorCell) {
         result = VisitCell(interior);
     } else {
-        ForEachResult r = pGridCellA->ForEachAttachedCell(arFunc);
-        result = r;
-        if (r == BSContainer::Continue) {
+        result = pGridCellA->ForEachAttachedCell(arFunc);
+        if (result == BSContainer::Continue) {
             TESObjectCELL* pskyCell = GetSkyCell();
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED) {
                 result = arFunc.TESDataHandler_lambda_48af346b_operator_call(pskyCell);

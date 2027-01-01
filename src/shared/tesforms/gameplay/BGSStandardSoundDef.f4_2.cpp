@@ -122,11 +122,11 @@ void BGSStandardSoundDef::Load(TESFile* apFile)
 
         case 0x4D414E41: // ANAM
         {
-            char cFileName[260];
-            if (apFile->GetChunkData(cFileName, sizeof(cFileName)))
+            char pmessage[260];
+            if (apFile->GetChunkData(pmessage, sizeof(pmessage)))
             {
-                BSResource::PreparedName pmessage(cFileName, "sound\\");
-                FileA.Add(BSResource::ID(pmessage));
+                BSResource::PreparedName preparedName(pmessage, "sound\\");
+                FileA.Add(BSResource::ID(preparedName));
             }
             break;
         }

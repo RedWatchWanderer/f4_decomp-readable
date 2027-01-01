@@ -3694,23 +3694,23 @@ void PowerArmorHUDUtils::UpdateModStatusIndicator()
         bool bValid = flimbHealthValue >= 0.0f && !(flimbHealthValue > 100.0f);
 
         float flamp = 0.0f;
-        float fcolor = 0.0f;
         float flampOld = 0.0f;
+        float fcolor = 0.0f;
         float fcolorOld = 0.0f;
 
         if (bValid) {
             if (flimbHealthValue > 0.0f) {
                 flamp = 1.0f;
                 if (!(flimbHealthValue >= fPowerArmorCriticalDamagePercent_uValue_str))
-                    flampOld = 1.0f;
+                    fcolor = 1.0f;
             }
         }
 
-        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->GetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameNew, fcolor);
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->GetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameNew, flampOld);
         BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->GetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameOld, fcolorOld);
 
         BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameNew, flamp);
-        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameOld, flampOld);
+        BSTSingletonSDMBase_pinstanceS_PowerArmorGeometry->SetGraphVariable(*PowerArmorHUDUtils_powerArmorHUDStatusA_0_pActorValue[i].pNameOld, fcolor);
     }
 }
 }   // namespace ns_PowerArmorHUDUtils_UpdateModStatusIndicator

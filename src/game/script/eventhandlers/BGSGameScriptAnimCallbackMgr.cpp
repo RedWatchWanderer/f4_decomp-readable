@@ -936,15 +936,15 @@ struct AnimEventRegistrationPrinter
 // src: PC_PDB_2019 0x1412cc220
 void AnimEventRegistrationPrinter::operator()(BSFixedString& arMessage) const
 {
-    char buffer[1024];
-    __this->pTargetObj->CastToString(buffer, 1024, false);
+    char pobjName[1024];
+    __this->pTargetObj->CastToString(pobjName, 1024, false);
     TESForm* psource = TESForm::GetFormByNumericID(__this->uiSenderFormID);
-    BSStringT<char, 1024, FixedLengthMemoryManagementPol> message;
-    const char* pobjName = psource ? psource->GetFormEditorID() : "<null form>";
+    BSStringT<char, 1024, FixedLengthMemoryManagementPol> buffer;
+    const char* psourceName = psource ? psource->GetFormEditorID() : "<null form>";
     const char* pEventName = __this->sEventName.QString();
-    message.SPrintF("%s%s is registered for animation event %s coming from %s (%08X)", apLinePrefix, buffer, pEventName,
-                    pobjName, __this->uiSenderFormID);
-    arMessage = message.c_str();
+    buffer.SPrintF("%s%s is registered for animation event %s coming from %s (%08X)", apLinePrefix, pobjName, pEventName,
+                    psourceName, __this->uiSenderFormID);
+    arMessage = buffer.c_str();
 }
 }   // namespace ns_BGSGameScriptAnimCallbackMgr_lambda_3dbd811f_operator_call
 

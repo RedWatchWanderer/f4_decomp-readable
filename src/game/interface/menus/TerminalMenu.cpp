@@ -976,18 +976,18 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* apObjectInterface, 
 
 void TerminalMenu::SetResponseText(const char* apText, uint32_t auiHowLongMS)
 {
-    const char* text = (apText != 0) ? apText : "";
+    const char* responseText = (apText != 0) ? apText : "";
 
-    Value value;
-    value.pObjectInterface = 0;
-    value.Type = 0;
-    UIUtils_CreateManagedString(pUIMovie, &value, text);
+    Value text;
+    text.pObjectInterface = 0;
+    text.Type = 0;
+    UIUtils_CreateManagedString(pUIMovie, &text, responseText);
 
-    Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj.pObjectInterface, MenuObj.mValue, "responseText", &value, (MenuObj.Type & 0x8F) == 0xA);
-    if ((uint8_t)(value.Type >> 6) & 1)
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, value.mValue);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj.pObjectInterface, MenuObj.mValue, "responseText", &text, (MenuObj.Type & 0x8F) == 0xA);
+    if ((uint8_t)(text.Type >> 6) & 1)
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(text.pObjectInterface, &text, text.mValue);
 
-    if (*text != 0)
+    if (*responseText != 0)
         uiResponseTextTimeout = auiHowLongMS + appTimer_uiLastTime;
     else
         uiResponseTextTimeout = 0;

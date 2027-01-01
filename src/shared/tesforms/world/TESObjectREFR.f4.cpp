@@ -2391,16 +2391,16 @@ ObjectRefHandle TESObjectREFR::DropItemIntoWorld(TESBoundObject* apObject, int a
     else {
         point = data.location;
         if (this != TESObjectREFR_pPlayerRefr || !PlayerCharacter_GetDropPoint(pPlayer, apObject, point, true, true)) {
-            NiMatrix3 rotation;
-            NiMatrix3_FromEulerAnglesXYZ(&rotation, data.angle.x, data.angle.y, data.angle.z);
-            point += rotation * NiPoint3(0.0f, 50.0f, 30.0f);
+            NiMatrix3 rot;
+            NiMatrix3_FromEulerAnglesXYZ(&rot, data.angle.x, data.angle.y, data.angle.z);
+            point += rot * NiPoint3(0.0f, 50.0f, 30.0f);
         }
     }
-    NiPoint3 rot = apRotate ? *apRotate : data.angle;
+    NiPoint3 angle = apRotate ? *apRotate : data.angle;
     TESWorldSpace* world = GetWorldSpace();
     NEW_REFR_DATA refData;
     refData.kLocation = point;
-    refData.kDirection = rot;
+    refData.kDirection = angle;
     refData.pObject = apObject;
     refData.pInterior = pParentCell;
     refData.pWorld = world;

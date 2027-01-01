@@ -4421,9 +4421,8 @@ int BSTArray_ForEach_lambda_859ff83c(const RecordCollection* collection, RecordW
     int result = 1;
     for (; begin != end; ++begin)
     {
-        const int status = BGSCharacterTint_lambda_859ff83c_operator_call(functor, *begin);
-        result = status;
-        if (status != 1)
+        result = BGSCharacterTint_lambda_859ff83c_operator_call(functor, *begin);
+        if (result != 1)
             break;
     }
     return result;

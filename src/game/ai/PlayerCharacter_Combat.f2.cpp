@@ -657,8 +657,8 @@ bool PlayerCharacter::CanEnterIronSights() {
                     CoverData.ePeekState = 1;
             }
             unsigned uicount = CoverData.ePeekState == 1 ? iPlayerCoverPeekOverIntervalCount.uValue.u : iPlayerCoverPeekIntervalCount.uValue.u;
-            NiPoint3A offset(0.0f, 0.0f, fPlayerCoverMoveHeightCheck.uValue.f);
-            __m128 sum = _mm_add_ps(this->data_Location.Load(), offset.Load());
+            NiPoint3A heightOffset(0.0f, 0.0f, fPlayerCoverMoveHeightCheck.uValue.f);
+            __m128 sum = _mm_add_ps(this->data_Location.Load(), heightOffset.Load());
             NiPoint3 checkMovementLocation(sum.m128_f32[0], sum.m128_f32[1], sum.m128_f32[2]);
             float buffer = fPlayerCoverPeekBufferDistance.uValue.f;
             float fdistance = (float)uicount * fPlayerCoverPeekIntervalDistance.uValue.f + buffer;
@@ -670,12 +670,12 @@ bool PlayerCharacter::CanEnterIronSights() {
                 if (CoverData.ePeekState > 1)
                     break;
                 float dist = (float)i * fPlayerCoverPeekIntervalDistance.uValue.f;
-                NiPoint3 step = sideways * dist;
+                NiPoint3 offset = sideways * dist;
                 fireOffset = sideways * (fPlayerCoverPeekBufferDistance.uValue.f + dist);
-                if (!(dist > fmaxDistanceRight) && CalculatePickHitFraction(location + step, vector, true) >= 1.0f &&
+                if (!(dist > fmaxDistanceRight) && CalculatePickHitFraction(location + offset, vector, true) >= 1.0f &&
                     CalculatePickHitFraction(location + fireOffset, vector, true) >= 1.0f) {
                     CoverData.ePeekState = 3;
-                } else if (!(dist > fmaxDistanceLeft) && CalculatePickHitFraction(location - step, vector, true) >= 1.0f &&
+                } else if (!(dist > fmaxDistanceLeft) && CalculatePickHitFraction(location - offset, vector, true) >= 1.0f &&
                            CalculatePickHitFraction(location - fireOffset, vector, true) >= 1.0f) {
                     CoverData.ePeekState = 2;
                 }

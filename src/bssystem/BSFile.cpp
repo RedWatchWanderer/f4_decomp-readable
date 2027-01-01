@@ -1408,7 +1408,7 @@ unsigned __int64 BSFile::ReadUsingExtraFeatures(void* pBuffer, unsigned __int64 
     {
         DiskReadClosure fnDiskRead = { this };
 
-        unsigned __int64 uiCopied = 0;
+        unsigned __int64 uiRead = 0;
         unsigned __int64 uiAvailBufferBytes = uiAuxWritePos - uiAuxReadPos;
         if (uiBytes > uiAvailBufferBytes)
         {
@@ -1417,23 +1417,23 @@ unsigned __int64 BSFile::ReadUsingExtraFeatures(void* pBuffer, unsigned __int64 
                 memcpy_s(pBuffer, uiAvailBufferBytes, m_pAuxBuffer + uiAuxReadPos, uiAvailBufferBytes);
                 pBuffer = (char*)pBuffer + uiAvailBufferBytes;
                 uiBytes -= uiAvailBufferBytes;
-                uiCopied = uiAvailBufferBytes;
+                uiRead = uiAvailBufferBytes;
             }
             Flush();
             if (uiBytes > uiIOSize)
             {
-                unsigned __int64 result = uiCopied + BSFile_lambda_3c105f59_operator_call(&fnDiskRead, pBuffer, uiBytes);
+                unsigned __int64 result = uiRead + BSFile_lambda_3c105f59_operator_call(&fnDiskRead, pBuffer, uiBytes);
                 Prefetch(uiTrueFilePos, uiIOSize, uiStreamerPriority + 1);
                 return result;
             }
-            unsigned __int64 uiRead = BSFile_lambda_3c105f59_operator_call(&fnDiskRead, m_pAuxBuffer, uiIOSize);
-            uiBytes = uiRead < uiBytes ? uiRead : uiBytes;
-            uiAuxWritePos = uiRead;
+            unsigned __int64 uiAuxBytes = BSFile_lambda_3c105f59_operator_call(&fnDiskRead, m_pAuxBuffer, uiIOSize);
+            uiBytes = uiAuxBytes < uiBytes ? uiAuxBytes : uiBytes;
+            uiAuxWritePos = uiAuxBytes;
             Prefetch(uiTrueFilePos, uiIOSize, uiStreamerPriority + 1);
         }
         memcpy_s(pBuffer, uiBytes, m_pAuxBuffer + uiAuxReadPos, uiBytes);
         uiAuxReadPos += uiBytes;
-        return uiCopied + uiBytes;
+        return uiRead + uiBytes;
     }
     return 0;
 }

@@ -894,49 +894,49 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
     *reinterpret_cast<unsigned short*>(countDestination) = parameterCount;
     line->uiOutputSize += 2;
 
-    for (short index = 0; index < parameterCount; ++index)
+    for (short sCurrentParam = 0; sCurrentParam < parameterCount; ++sCurrentParam)
     {
-        bool bLookForVariable = scriptParameterDefs[apParameters[index].eParamType].lookForVariable;
+        bool bLookForVariable = scriptParameterDefs[apParameters[sCurrentParam].eParamType].lookForVariable;
         SCRIPT_WORD currentWord;
         int size = ScriptCompiler_GetNextWord(apCompileData, &currentWord, line->pLine, &line->uiOffset, bLookForVariable, false);
         if (!size)
         {
-            if (!apParameters[index].bOptional)
+            if (!apParameters[sCurrentParam].bOptional)
             {
-                ScriptCompiler_ScriptError(apCompileData, "Missing parameter %s.\r\nCompiled script not saved!", apParameters[index].pParamName);
+                ScriptCompiler_ScriptError(apCompileData, "Missing parameter %s.\r\nCompiled script not saved!", apParameters[sCurrentParam].pParamName);
                 return false;
             }
-            *reinterpret_cast<unsigned short*>(countDestination) = index;
+            *reinterpret_cast<unsigned short*>(countDestination) = sCurrentParam;
             return true;
         }
 
         if (!bLookForVariable && (currentWord.uiRefObjectIndex || currentWord.cVariableType))
         {
             ScriptCompiler_ScriptError(apCompileData, "Parameter %s may not be a variable.\r\nCompiled script not saved!",
-                          apParameters[index].pParamName);
+                          apParameters[sCurrentParam].pParamName);
             return false;
         }
 
         bool isNullReference = false;
-        if (scriptParameterDefs[apParameters[index].eParamType].isReference &&
+        if (scriptParameterDefs[apParameters[sCurrentParam].eParamType].isReference &&
             (!ScriptCompileData_GetReferencedObject_SCRIPT_WORD(apCompileData, &currentWord, false, false) || !currentWord.uiRefObjectIndex))
         {
-            if (!apParameters[index].bOptional || (_stricmp(currentWord.pText, "0") && _stricmp(currentWord.pText, "nullptr")))
+            if (!apParameters[sCurrentParam].bOptional || (_stricmp(currentWord.pText, "0") && _stricmp(currentWord.pText, "nullptr")))
             {
                 char cleanedLine[0x200];
                 CopySafeText(cleanedLine, currentWord.pText);
                 ScriptCompiler_ScriptError(apCompileData, "Item '%s' not found for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                              apParameters[index].pParamName);
+                              apParameters[sCurrentParam].pParamName);
                 return false;
             }
             isNullReference = true;
         }
 
-        if (scriptParameterDefs[apParameters[index].eParamType].isReference)
+        if (scriptParameterDefs[apParameters[sCurrentParam].eParamType].isReference)
         {
             if (!isNullReference)
             {
-                switch (apParameters[index].eParamType)
+                switch (apParameters[sCurrentParam].eParamType)
                 {
                 case 3:
                     if (!currentWord.uiVariableID && (!currentWord.pForm || !TESContainer_ContainerCanHoldType(currentWord.pForm->GetFormType())))
@@ -945,7 +945,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid inventory object '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -958,7 +958,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid inventory object '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -969,7 +969,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData, "Invalid object '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -987,11 +987,11 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                             CopySafeText(cleanedLine, currentWord.pText);
                             ScriptCompiler_ScriptError(apCompileData,
                                           "Invalid object reference '%s' for parameter %s.\r\nCompiled script not saved!",
-                                          cleanedLine, apParameters[index].pParamName);
+                                          cleanedLine, apParameters[sCurrentParam].pParamName);
                             return false;
                         }
 
-                        switch (apParameters[index].eParamType)
+                        switch (apParameters[sCurrentParam].eParamType)
                         {
                         case 26:
                             if (!TESObjectREFR_HasContainer(pRef))
@@ -1001,7 +1001,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                                 ScriptCompiler_ScriptError(
                                     apCompileData,
                                     "Invalid container reference '%s' for parameter %s.\r\nCompiled script not saved!",
-                                    cleanedLine, apParameters[index].pParamName);
+                                    cleanedLine, apParameters[sCurrentParam].pParamName);
                                 return false;
                             }
                             break;
@@ -1013,7 +1013,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                                 CopySafeText(cleanedLine, currentWord.pText);
                                 ScriptCompiler_ScriptError(apCompileData,
                                               "Invalid map marker '%s' for parameter %s.\r\nCompiled script not saved!",
-                                              cleanedLine, apParameters[index].pParamName);
+                                              cleanedLine, apParameters[sCurrentParam].pParamName);
                                 return false;
                             }
                             break;
@@ -1025,7 +1025,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                                 CopySafeText(cleanedLine, currentWord.pText);
                                 ScriptCompiler_ScriptError(apCompileData,
                                               "Invalid actor '%s' for parameter %s.\r\nCompiled script not saved!",
-                                              cleanedLine, apParameters[index].pParamName);
+                                              cleanedLine, apParameters[sCurrentParam].pParamName);
                                 return false;
                             }
                             break;
@@ -1041,7 +1041,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid spell item '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                      apParameters[index].pParamName);
+                                      apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1054,7 +1054,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid interior cell '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                 }
@@ -1068,7 +1068,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid encounter zone '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                 }
@@ -1081,7 +1081,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData, "Invalid keyword '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                 }
@@ -1095,7 +1095,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid location ref type '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                 }
@@ -1109,7 +1109,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid Idle form'%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                      apParameters[index].pParamName);
+                                      apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                 }
@@ -1123,7 +1123,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid form list '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                      apParameters[index].pParamName);
+                                      apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                 }
@@ -1137,7 +1137,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid menu icon '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                      apParameters[index].pParamName);
+                                      apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                 }
@@ -1150,7 +1150,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData, "Invalid perk '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                 }
@@ -1163,7 +1163,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData, "Invalid note '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                 }
@@ -1177,7 +1177,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid worldspace or formlist '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1189,7 +1189,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid magic item '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                      apParameters[index].pParamName);
+                                      apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1201,7 +1201,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid effect setting '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1212,7 +1212,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData, "Invalid sound '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1224,7 +1224,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid music type '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                      apParameters[index].pParamName);
+                                      apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1235,7 +1235,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     if (!currentWord.uiVariableID && (!currentWord.pForm || currentWord.pForm->GetFormType() != DIAL_ID))
                     {
                         ScriptCompiler_ScriptError(apCompileData, "Invalid topic '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                 }
@@ -1247,7 +1247,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     if (!currentWord.uiVariableID && (!currentWord.pForm || currentWord.pForm->GetFormType() != QUST_ID))
                     {
                         ScriptCompiler_ScriptError(apCompileData, "Invalid info '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                 }
@@ -1259,7 +1259,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     if (!currentWord.uiVariableID && (!currentWord.pForm || currentWord.pForm->GetFormType() != RACE_ID))
                     {
                         ScriptCompiler_ScriptError(apCompileData, "Invalid race '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                 }
@@ -1271,7 +1271,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     if (!currentWord.uiVariableID && (!currentWord.pForm || currentWord.pForm->GetFormType() != CLAS_ID))
                     {
                         ScriptCompiler_ScriptError(apCompileData, "Invalid class '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                 }
@@ -1283,7 +1283,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData, "Invalid faction '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1294,7 +1294,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData, "Invalid global '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1308,7 +1308,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid furniture object/list '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1319,7 +1319,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData, "Invalid object '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1331,7 +1331,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid actor base '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                      apParameters[index].pParamName);
+                                      apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1342,7 +1342,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData, "Invalid package '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1354,7 +1354,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid combat style '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                      apParameters[index].pParamName);
+                                      apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1365,7 +1365,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData, "Invalid weather '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1377,7 +1377,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid Imagespace Modifier '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1389,7 +1389,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid Imagespace '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                      apParameters[index].pParamName);
+                                      apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1400,7 +1400,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData, "Invalid NPC '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1412,7 +1412,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData, "Invalid owner '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1424,7 +1424,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid Effect Shader '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1435,7 +1435,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData, "Invalid message '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1447,7 +1447,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid location '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                      apParameters[index].pParamName);
+                                      apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1461,7 +1461,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                             char cleanedLine[0x200];
                             CopySafeText(cleanedLine, currentWord.pText);
                             ScriptCompiler_ScriptError(apCompileData, "Invalid form '%s' for parameter %s.\r\nCompiled script not saved!",
-                                          cleanedLine, apParameters[index].pParamName);
+                                          cleanedLine, apParameters[sCurrentParam].pParamName);
                             return false;
                         }
                         if (currentWord.pForm->IsReference())
@@ -1471,7 +1471,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                             ScriptCompiler_ScriptError(
                                 apCompileData,
                                 "Form '%s' for parameter %s is a reference, which is not allowed\r\nCompiled script not saved!",
-                                cleanedLine, apParameters[index].pParamName);
+                                cleanedLine, apParameters[sCurrentParam].pParamName);
                             return false;
                         }
                     }
@@ -1483,7 +1483,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         char cleanedLine[0x200];
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData, "Invalid Region '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1495,7 +1495,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid Damage Type '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                      apParameters[index].pParamName);
+                                      apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1507,7 +1507,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid EquipSlot '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                      apParameters[index].pParamName);
+                                      apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1519,7 +1519,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid BGSScene '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                      apParameters[index].pParamName);
+                                      apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1531,7 +1531,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid BGSAssociationType '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1544,7 +1544,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid VoiceType/FormList '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1556,7 +1556,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid BGSReferenceEffect '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1568,7 +1568,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid sound category type '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1580,7 +1580,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid BGSAction '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                      apParameters[index].pParamName);
+                                      apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1592,7 +1592,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid ActorValue '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                      apParameters[index].pParamName);
+                                      apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1605,7 +1605,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                         CopySafeText(cleanedLine, currentWord.pText);
                         ScriptCompiler_ScriptError(apCompileData,
                                       "Invalid Keyword/FormList '%s' for parameter %s.\r\nCompiled script not saved!",
-                                      cleanedLine, apParameters[index].pParamName);
+                                      cleanedLine, apParameters[sCurrentParam].pParamName);
                         return false;
                     }
                     break;
@@ -1613,7 +1613,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 default:
                     ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,
                                   "Param type '%d' (referenced object) unimplemented in ScriptCompiler::StandardCompile.",
-                                  apParameters[index].eParamType);
+                                  apParameters[sCurrentParam].eParamType);
                     return false;
                 }
             }
@@ -1626,7 +1626,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
         }
         else
         {
-            switch (apParameters[index].eParamType)
+            switch (apParameters[sCurrentParam].eParamType)
             {
             case 0:
                 *reinterpret_cast<unsigned short*>(&line->pOutput[line->uiOutputSize]) = static_cast<unsigned short>(size);
@@ -1667,7 +1667,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                             static_cast<unsigned short>(currentWord.uiVariableID);
                         line->uiOutputSize += 2;
                     }
-                    else if (apParameters[index].eParamType == 1 || apParameters[index].eParamType == 23 || apParameters[index].eParamType == 85)
+                    else if (apParameters[sCurrentParam].eParamType == 1 || apParameters[sCurrentParam].eParamType == 23 || apParameters[sCurrentParam].eParamType == 85)
                     {
                         if (!TESScript_IsAnInteger(currentWord.pText))
                         {
@@ -1675,7 +1675,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                             CopySafeText(cleanedLine, currentWord.pText);
                             ScriptCompiler_ScriptError(apCompileData,
                                           "Unknown variable '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                          apParameters[index].pParamName);
+                                          apParameters[sCurrentParam].pParamName);
                             return false;
                         }
                         output[line->uiOutputSize] = 'n';
@@ -1691,7 +1691,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                             CopySafeText(cleanedLine, currentWord.pText);
                             ScriptCompiler_ScriptError(apCompileData,
                                           "Unknown variable '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                          apParameters[index].pParamName);
+                                          apParameters[sCurrentParam].pParamName);
                             return false;
                         }
                         output[line->uiOutputSize] = 'z';
@@ -1715,7 +1715,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     char cleanedLine[0x200];
                     CopySafeText(cleanedLine, currentWord.pText);
                     ScriptCompiler_ScriptError(apCompileData, "Invalid alignment '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  cleanedLine, apParameters[index].pParamName);
+                                  cleanedLine, apParameters[sCurrentParam].pParamName);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->pOutput[line->uiOutputSize]) = alignment;
@@ -1736,7 +1736,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     CopySafeText(cleanedLine, currentWord.pText);
                     ScriptCompiler_ScriptError(apCompileData,
                                   "Invalid CriticalStage '%s' for parameter %s.\r\nCompiled script not saved!", cleanedLine,
-                                  apParameters[index].pParamName);
+                                  apParameters[sCurrentParam].pParamName);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->pOutput[line->uiOutputSize]) = stage;
@@ -1757,7 +1757,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     CopySafeText(cleanedLine, currentWord.pText);
                     ScriptCompiler_ScriptError(apCompileData,
                                   "Invalid Casting Source '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  cleanedLine, apParameters[index].pParamName);
+                                  cleanedLine, apParameters[sCurrentParam].pParamName);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->pOutput[line->uiOutputSize]) = static_cast<unsigned short>(source);
@@ -1777,7 +1777,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     char cleanedLine[0x200];
                     CopySafeText(cleanedLine, currentWord.pText);
                     ScriptCompiler_ScriptError(apCompileData, "Invalid Ward State '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  cleanedLine, apParameters[index].pParamName);
+                                  cleanedLine, apParameters[sCurrentParam].pParamName);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->pOutput[line->uiOutputSize]) = static_cast<unsigned short>(state);
@@ -1793,7 +1793,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 {
                     ScriptCompiler_ScriptError(apCompileData,
                                   "Invalid Furniture Entry Type '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  currentWord.pText, apParameters[index].pParamName);
+                                  currentWord.pText, apParameters[sCurrentParam].pParamName);
                     BSFixedString_dtor(&propname);
                     return false;
                 }
@@ -1817,7 +1817,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     CopySafeText(cleanedLine, currentWord.pText);
                     ScriptCompiler_ScriptError(apCompileData,
                                   "Invalid Relationship Rank '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  cleanedLine, apParameters[index].pParamName);
+                                  cleanedLine, apParameters[sCurrentParam].pParamName);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->pOutput[line->uiOutputSize]) = rank;
@@ -1830,7 +1830,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 if (!pquest)
                 {
                     ScriptCompiler_ScriptError(apCompileData, "No owner quest on script for parameter %s.\r\nCompiled script not saved!",
-                                  apParameters[index].pParamName);
+                                  apParameters[sCurrentParam].pParamName);
                     return false;
                 }
                 BSFixedString aliasName;
@@ -1842,7 +1842,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     CopySafeText(cleanedLine, currentWord.pText);
                     ScriptCompiler_ScriptError(apCompileData,
                                   "Invalid Alias '%s' for parameter %s in owner quest '%s'.\r\nCompiled script not saved!",
-                                  cleanedLine, apParameters[index].pParamName, pquest->GetFormEditorID());
+                                  cleanedLine, apParameters[sCurrentParam].pParamName, pquest->GetFormEditorID());
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->pOutput[line->uiOutputSize]) =
@@ -1860,7 +1860,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     char cleanedLine[0x200];
                     CopySafeText(cleanedLine, currentWord.pText);
                     ScriptCompiler_ScriptError(apCompileData, "Invalid misc stat '%s' for parameter %s.\r\nCompiled script not saved!",
-                                  cleanedLine, apParameters[index].pParamName);
+                                  cleanedLine, apParameters[sCurrentParam].pParamName);
                     BSFixedString_dtor(&currFixedString);
                     return false;
                 }
@@ -1880,22 +1880,22 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     ScriptCompiler_ScriptError(apCompileData,
                                   "Invalid crime type '%s' for parameter %s.  Crime type must be a numeric value from "
                                   "0-%d.\r\nCompiled script not saved!",
-                                  cleanedLine, apParameters[index].pParamName, 6);
+                                  cleanedLine, apParameters[sCurrentParam].pParamName, 6);
                     return false;
                 }
-                int crimeType = atol(currentWord.pText);
-                if (crimeType < 0 || crimeType > 6)
+                int index = atol(currentWord.pText);
+                if (index < 0 || index > 6)
                 {
                     char cleanedLine[0x200];
                     CopySafeText(cleanedLine, currentWord.pText);
                     ScriptCompiler_ScriptError(apCompileData,
                                   "Invalid crime type '%s' for parameter %s.  Crime type must be a numeric value from "
                                   "0-%d.\r\nCompiled script not saved!",
-                                  cleanedLine, apParameters[index].pParamName, 6);
+                                  cleanedLine, apParameters[sCurrentParam].pParamName, 6);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->pOutput[line->uiOutputSize]) =
-                    static_cast<unsigned short>(crimeType);
+                    static_cast<unsigned short>(index);
                 line->uiOutputSize += 2;
             }
             break;
@@ -1905,7 +1905,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 if (axis != 'X' && axis != 'Y' && axis != 'Z')
                 {
                     ScriptCompiler_ScriptError(apCompileData, "Axis (X,Y,Z) required for parameter %s.\r\nCompiled script not saved!",
-                                  apParameters[index].pParamName);
+                                  apParameters[sCurrentParam].pParamName);
                     return false;
                 }
                 line->pOutput[line->uiOutputSize] = axis;
@@ -1923,7 +1923,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                 {
                     ScriptCompiler_ScriptError(apCompileData,
                                   "Sex (Male, Female) required for parameter %s.\r\nCompiled script not saved!",
-                                  apParameters[index].pParamName);
+                                  apParameters[sCurrentParam].pParamName);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->pOutput[line->uiOutputSize]) = static_cast<unsigned short>(sex);
@@ -1947,7 +1947,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     CopySafeText(cleanedLine, currentWord.pText);
                     ScriptCompiler_ScriptError(apCompileData,
                                   "Animation group \"%s\" not found for parameter %s.\r\nCompiled script not saved!",
-                                  cleanedLine, apParameters[index].pParamName);
+                                  cleanedLine, apParameters[sCurrentParam].pParamName);
                     return false;
                 }
                 *reinterpret_cast<unsigned short*>(&line->pOutput[line->uiOutputSize]) = static_cast<unsigned short>(group);
@@ -1966,7 +1966,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     char cleanedLine[0x200];
                     CopySafeText(cleanedLine, currentWord.pText);
                     ScriptCompiler_ScriptError(apCompileData, "Form Type \"%s\" not found for parameter %s.\r\nCompiled script not saved!",
-                                  cleanedLine, apParameters[index].pParamName);
+                                  cleanedLine, apParameters[sCurrentParam].pParamName);
                     IFormFactory_IFactoryVisitor_dtor(&helper);
                     return false;
                 }
@@ -1988,7 +1988,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     ScriptCompiler_ScriptError(
                         apCompileData,
                         "Movement Select Idle From State \"%s\" not found for parameter %s.\r\nCompiled script not saved!",
-                        cleanedLine, apParameters[index].pParamName);
+                        cleanedLine, apParameters[sCurrentParam].pParamName);
                     MovementLargeDelta_IEnumVisitor_dtor(&helper);
                     return false;
                 }
@@ -2009,7 +2009,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
                     ScriptCompiler_ScriptError(
                         apCompileData,
                         "Movement Select Idle To State \"%s\" not found for parameter %s.\r\nCompiled script not saved!",
-                        cleanedLine, apParameters[index].pParamName);
+                        cleanedLine, apParameters[sCurrentParam].pParamName);
                     MovementLargeDelta_IEnumVisitor_dtor(&helper);
                     return false;
                 }
@@ -2021,7 +2021,7 @@ bool ScriptCompilerStandardCompile(unsigned short parameterCount, const SCRIPT_P
 
             default:
                 ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog, "Param type '%d' unimplemented in ScriptCompiler::StandardCompile.",
-                              apParameters[index].eParamType);
+                              apParameters[sCurrentParam].eParamType);
                 return false;
             }
         }

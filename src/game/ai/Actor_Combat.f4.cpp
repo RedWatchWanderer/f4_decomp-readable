@@ -2327,12 +2327,12 @@ void Actor::WeaponSwingCallBack(BGSEquipIndex aEquipIndex)
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(BSPointerHandle<Actor>(hCurrentCombatTarget), sptarget);
     if (sptarget)
     {
-        BGSObjectInstanceT<TESObjectWEAP> instance = GetCurrentItem<TESObjectWEAP, 43>(aEquipIndex);
+        BGSObjectInstanceT<TESObjectWEAP> weapon = GetCurrentItem<TESObjectWEAP, 43>(aEquipIndex);
         SpellItem* pspell = 0;
-        BGSObjectInstance attacker(this, 0);
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kApplyWeaponSwingSpell, sptarget, &attacker, &instance, &pspell);
+        BGSObjectInstance instance(this, 0);
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kApplyWeaponSwingSpell, sptarget, &instance, &weapon, &pspell);
         if (pspell)
-            sptarget->ApplySpell(pspell, this, static_cast<TESBoundObject*>(instance.pObject));
+            sptarget->ApplySpell(pspell, this, static_cast<TESBoundObject*>(weapon.pObject));
     }
 }
 }   // namespace ns_Actor_WeaponSwingCallBack

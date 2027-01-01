@@ -2018,10 +2018,10 @@ struct hknpBSMaterialBody
 // src: PC_PDB_2019 0x141d98e10
 void bhkCharacterController::SetCollisionGroup(unsigned int aiGroup)
 {
-    CFilter info = GetCollisionFilterInfo();
-    const hkUint32 ifilter = aiGroup << 16;
-    info.m_data = (info.m_data & 0xffff) | ifilter;
-    SetCollisionFilterInfo(info);
+    CFilter ifilter = GetCollisionFilterInfo();
+    const hkUint32 groupBits = aiGroup << 16;
+    ifilter.m_data = (ifilter.m_data & 0xffff) | groupBits;
+    SetCollisionFilterInfo(ifilter);
 
     hknpShape* phknpShape = GetShape();
     hknpBSMaterialProperties* pmatProp = phknpShape && phknpShape->m_properties ?
@@ -2035,7 +2035,7 @@ void bhkCharacterController::SetCollisionGroup(unsigned int aiGroup)
             // 8 bytes behind it), which keeps the data pointer as the base and the byte offset as the index of the store.
             hknpBSMaterialBody& body = *reinterpret_cast<hknpBSMaterialBody*>(
                 &reinterpret_cast<hkUint64*>(pmatProp->m_materials.begin())[i * 3 + 1]);
-            body.uiFilterInfo = (body.uiFilterInfo & 0xffff) | ifilter;
+            body.uiFilterInfo = (body.uiFilterInfo & 0xffff) | groupBits;
         }
     }
 }

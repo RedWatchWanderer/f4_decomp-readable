@@ -2317,13 +2317,13 @@ bool BGSAnimationSystemUtils::InitializeActorInstant(Actor& arActor, bool abUpda
             bretVal = actionData.DoIt();
         }
 
-        BSAnimationUpdateData updateData(0.0001f);
-        arActor.UpdateAnimationGraphManager(updateData);
+        BSAnimationUpdateData animationUpdateData(0.0001f);
+        arActor.UpdateAnimationGraphManager(animationUpdateData);
 
         NiAVObject* p3d = arActor.Get3D();
         if (abUpdate3d && bretVal && p3d && (!p3d->IsCulled() || arActor.IsForceUpdate())) {
-            NiUpdateData niUpdateData(0x303);
-            p3d->UpdateSelected(niUpdateData);
+            NiUpdateData updateData(0x303);
+            p3d->UpdateSelected(updateData);
         }
 
         IAnimationGraphManagerHolder_SetGraphVariable_int(&arActor, FixedStrings_strWeaponDrawnSyncState, 0);
@@ -2901,12 +2901,12 @@ bool GetDynamicIdleFullFilePath(const BSFixedString &arsDirectory, Actor &arActo
     bool found = false;
     if (arsDirectory.QLength()) {
         const char *pcur = arsDirectory.QString();
-        const char *endDir = pcur + arsDirectory.QLength();
+        const char *pend = pcur + arsDirectory.QLength();
         const char *symbol = strchr(pcur, QReplaceSymbol());
         Path sparseDirectory;
         bool usedArchetype = false;
         bool morePaths = false;
-        while (symbol && pcur < endDir) {
+        while (symbol && pcur < pend) {
             char pbuffer[260] = {0};
             strncpy_s(pbuffer, symbol - pcur + 1, pcur, symbol - pcur);
             Path preString(pbuffer);
@@ -2961,10 +2961,10 @@ bool GetDynamicIdleFullFilePath(const BSFixedString &arsDirectory, Actor &arActo
             pcur = symbol + skip;
             symbol = strchr(pcur, QReplaceSymbol());
         }
-        if (pcur < endDir) {
-            Path tail;
-            tail.Set(pcur, endDir - pcur);
-            sparseDirectory += tail.c_str();
+        if (pcur < pend) {
+            Path endDir;
+            endDir.Set(pcur, pend - pcur);
+            sparseDirectory += endDir.c_str();
         }
         Path normalizedPath;
         FilePathUtilities::NormPath(sparseDirectory.c_str(), normalizedPath, true);

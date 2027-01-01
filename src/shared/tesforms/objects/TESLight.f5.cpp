@@ -458,10 +458,10 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* apRequester, NiAVObject* apMod
     if (pAttachNode) {
         pLight = static_cast<NiPointLight*>(FindLight(pAttachNode));
         if (!pLight) {
-            char name[260];
-            FormatTextBuffer(name, sizeof(name), "%s PtLight", GetFormEditorID());
+            char temp[260];
+            FormatTextBuffer(temp, sizeof(temp), "%s PtLight", GetFormEditorID());
             pLight = new NiPointLight;
-            NiObjectNET_SetName_2(pLight, BSFixedString(name));
+            NiObjectNET_SetName_2(pLight, BSFixedString(temp));
             NiAVObject* pRoot = pAttachNode;
             while (pRoot->m_pkParent) {
                 if (pRoot->GetFlag(14) && pRoot->IsMultiBoundNode())
@@ -481,8 +481,8 @@ NiLight* TESObjectLIGH::GenDynamic(TESObjectREFR* apRequester, NiAVObject* apMod
             radius = apRequester->GetRadius();
         if (radius <= 0.0f)
             radius = 0.1f;
-        NiColor temp = { radius, radius, radius };
-        pLight->m_kSpec = temp;
+        NiColor specularColor = { radius, radius, radius };
+        pLight->m_kSpec = specularColor;
         pLight->m_kDiff = tint;
 
         for (NiTimeController* pkCtrl = apModel->m_spControllers; pkCtrl; pkCtrl = pkCtrl->m_spNext) {
