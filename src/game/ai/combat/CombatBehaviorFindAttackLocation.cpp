@@ -1412,7 +1412,7 @@ int DistanceCheck::CombatBehaviorFindAttackLocation_lambda_dabc7b9d_operator_cal
 
 // @f4 0x14110a480  game/ai/combat/CombatBehaviorMisc.h:134
 namespace ns_CombatBehaviorSetBlackboardData_ctor {
-struct ValueTable
+struct CombatBlackboard
 {
     void CombatBlackboard_Set_AITimeStamp(const uint32_t& key, const float& value);
 };
@@ -1420,26 +1420,26 @@ struct ValueTable
 struct CombatController
 {
     uint8_t unk00[0x58];
-    ValueTable* LowActorHandleArray_pBuffer;
+    CombatBlackboard* pCombatBlackboard;
 };
 
-struct ProcessManager
+struct CombatBehaviorController
 {
     uint8_t unk00[0x68];
-    CombatController* unk68;
+    CombatController* pCombatController;
 };
 
-struct ThreadData
+struct CombatBehaviorThread
 {
     uint8_t unk000[0x158];
-    ProcessManager* unk158;
+    CombatBehaviorController* pController;
 };
 
-extern __declspec(thread) ThreadData* CombatBehaviorController_pCurrentThread;
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 struct CombatBehaviorAccessors
 {
-    static CombatController* GetCombatController() { return CombatBehaviorController_pCurrentThread->unk158->unk68; }
-    static ThreadData* GetThread() { return CombatBehaviorController_pCurrentThread; }
+    static CombatController* GetCombatController() { return CombatBehaviorController_pCurrentThread->pController->pCombatController; }
+    static CombatBehaviorThread* GetThread() { return CombatBehaviorController_pCurrentThread; }
 };
 
 class CallResult
@@ -1452,8 +1452,8 @@ typedef float (*ValueGetter)();
 
 CallResult CombatBehaviorSetBlackboardData_ctor(const uint32_t& apKey, const ValueGetter& arData)
 {
-    ValueTable* table = CombatBehaviorAccessors::GetCombatController()->LowActorHandleArray_pBuffer;
-    table->CombatBlackboard_Set_AITimeStamp(apKey, arData());
+    CombatBlackboard* pblackboard = CombatBehaviorAccessors::GetCombatController()->pCombatBlackboard;
+    pblackboard->CombatBlackboard_Set_AITimeStamp(apKey, arData());
     return CallResult();
 }
 }   // namespace ns_CombatBehaviorSetBlackboardData_ctor

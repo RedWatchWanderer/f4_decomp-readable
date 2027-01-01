@@ -37,27 +37,27 @@
 
 // @f4 0x1410f7a60  game/ai/combat/CombatBehaviorCloseMovement.cpp:187
 namespace ns_CombatBehaviorContextCloseMovement_CheckShouldFallbackToRanged {
-struct Object;
-struct Object2;
+struct CombatBehaviorThread;
+struct CombatBehaviorController;
 struct CombatController;
 struct CombatInventory;
 
-struct Object
+struct CombatBehaviorThread
 {
     uint8_t pad0[0x158];
-    Object2* m158; // +0x158
+    CombatBehaviorController* pController; // +0x158
 };
 
-struct Object2
+struct CombatBehaviorController
 {
     uint8_t pad0[0x68];
-    CombatController* m68; // +0x68
+    CombatController* pCombatController; // +0x68
 };
 
 struct CombatController
 {
     uint8_t pad0[0x50];
-    CombatInventory* m50; // +0x50
+    CombatInventory* pCombatInventory; // +0x50
 };
 
 struct CombatInventory
@@ -66,10 +66,10 @@ struct CombatInventory
     float fOptimalMaxRange; // +0x1b8
 };
 
-extern "C" __declspec(thread) Object* CombatBehaviorController_pCurrentThread;
+extern "C" __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 struct CombatBehaviorAccessors
 {
-    static CombatController* GetCombatController() { return CombatBehaviorController_pCurrentThread->m158->m68; }
+    static CombatController* GetCombatController() { return CombatBehaviorController_pCurrentThread->pController->pCombatController; }
 };
 extern float fCombatRangedDistance_uValue_str;
 unsigned char CombatInventory_CanChangeEquipment(void*);
@@ -77,7 +77,7 @@ unsigned char CombatInventory_CanChangeEquipment(void*);
 int CombatBehaviorContextCloseMovement_CheckShouldFallbackToRanged()
 {
     unsigned char bresult = 0;
-    CombatInventory* pinventory = CombatBehaviorAccessors::GetCombatController()->m50;
+    CombatInventory* pinventory = CombatBehaviorAccessors::GetCombatController()->pCombatInventory;
     if (fCombatRangedDistance_uValue_str < pinventory->fOptimalMaxRange)
     {
         if (CombatInventory_CanChangeEquipment(pinventory) != 0)

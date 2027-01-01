@@ -230,24 +230,24 @@ public:
 
 struct CombatController {
     char pad000[0x50];
-    CombatInventory* inventory;     // 0x50
+    CombatInventory* pCombatInventory;     // 0x50
 };
 
-struct CombatObj68 {
+struct CombatBehaviorController {
     char pad000[0x68];
-    CombatController* controller; // 0x68
+    CombatController* pCombatController; // 0x68
 };
 
-struct CombatActor {
+struct CombatBehaviorThread {
     char pad000[0x158];
-    CombatObj68* obj;     // 0x158
+    CombatBehaviorController* pController;     // 0x158
 };
 
 
-extern __declspec(thread) CombatActor* CombatBehaviorController_pCurrentThread;
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 struct CombatBehaviorAccessors
 {
-    static CombatController* GetCombatController() { return CombatBehaviorController_pCurrentThread->obj->controller; }
+    static CombatController* GetCombatController() { return CombatBehaviorController_pCurrentThread->pController->pCombatController; }
 };
 
 class CombatBehaviorEquipContext {
@@ -262,7 +262,7 @@ public:
 // src: PC_PDB_2019 0x141105ff0
 bool CombatBehaviorEquipContext::CheckEquipmentChanged()
 {
-    CombatInventory* pcombatInventory = CombatBehaviorAccessors::GetCombatController()->inventory;
+    CombatInventory* pcombatInventory = CombatBehaviorAccessors::GetCombatController()->pCombatInventory;
     CombatInventoryItem* pnewItem = pcombatInventory->equipment.GetItem((uint16_t)(1 << uiSlot));
     if (pnewItem == spItem.m_pObject || !pcombatInventory->CanEquip(uiSlot, pnewItem)) {
         if (!bEquipped || !spItem.m_pObject || pcombatInventory->IsItemEquipped(spItem.m_pObject))
