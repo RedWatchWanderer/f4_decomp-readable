@@ -213,47 +213,19 @@ template void hkArrayBase<ns_hkArrayBase_hclVolumeConstraint_FrameData_clearAndD
 
 // @f4 0x141e04f30  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ApplyData {
-struct hkArray_hclVolumeConstraint_ApplyData {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct ApplyData {
+    uint64_t f[4];   // size 0x20
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_ApplyData(hkArray_hclVolumeConstraint_ApplyData* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 32);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_ApplyData
+template void hkArray<ns_hkArray_clearAndDeallocate_ApplyData::ApplyData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141e04f90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_FrameData {
-struct hkArray_hclVolumeConstraint_FrameData {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct FrameData {
+    uint64_t f[4];   // size 0x20
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_FrameData(hkArray_hclVolumeConstraint_FrameData* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 32);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_FrameData
+template void hkArray<ns_hkArray_clearAndDeallocate_FrameData::FrameData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0feb0  Havok/cloth/cloth/classes/reflections/hclVolumeConstraintReflection.cpp:107
 extern unsigned char hclVolumeConstraint_ApplyDataClass_Members[];

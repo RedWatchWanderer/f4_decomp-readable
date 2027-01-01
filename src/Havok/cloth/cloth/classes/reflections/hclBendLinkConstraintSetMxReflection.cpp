@@ -251,52 +251,19 @@ template void hkArrayBase<ns_hkArrayBase_hclBendLinkConstraintSetMx_Single_clear
 
 // @f4 0x141df4c00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Batch {
-extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hclBendLinkConstraintSetMx_Batch {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    // Resets element count to zero and deallocates owned array storage.
-    // src: reasoned name
-    void ClearAndDeallocate();
+struct Batch {
+    uint64_t f[56];   // size 0x1c0
 };
-
-void hkArray_hclBendLinkConstraintSetMx_Batch::ClearAndDeallocate() {
-    int32_t cap = m_capacityAndFlags;
-    m_size = 0;
-    if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x1c0);
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    } else {
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    }
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Batch
+template void hkArray<ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Batch::Batch, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141df4c70  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Single {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hclBendLinkConstraintSetMx_Single {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Single {
+    uint32_t f[7];   // size 0x1c
 };
-
-void hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx(hkArray_hclBendLinkConstraintSetMx_Single* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 28);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Single
+template void hkArray<ns_hkArray_clearAndDeallocate_hclBendLinkConstraintSetMx_Single::Single, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0ad20  Havok/cloth/cloth/classes/reflections/hclBendLinkConstraintSetMxReflection.cpp:65
 extern unsigned char hclBendLinkConstraintSetMx_BatchClass_Members[];

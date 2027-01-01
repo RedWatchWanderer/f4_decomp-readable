@@ -4092,21 +4092,11 @@ hkResult hkArrayBase_hkaSkeleton_Partition::reserve(hkMemoryAllocator& alloc, in
 
 // @f4 0x141648340  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkStringPtr_reserve {
-struct hkArrayBase_hkStringPtr { char pad00[0xc]; int m_capacityAndFlags; };   // the members used here
-
-uint64_t hkArrayUtil_reserve(uint64_t, uint64_t, void*, uint32_t, uint32_t);
-
-uint64_t hkArrayBase_hkStringPtr_reserve(hkArrayBase_hkStringPtr* arg1, uint64_t arg2, uint64_t alloc, uint64_t n)
-{
-    const uint32_t value1 = arg1->m_capacityAndFlags;
-    if (!(static_cast<int32_t>((value1 & 0x3fffffff)) >= static_cast<int32_t>(static_cast<uint32_t>(n)))) {
-        hkArrayUtil_reserve(arg2, alloc, arg1, (static_cast<int32_t>(static_cast<uint32_t>(n)) < static_cast<int32_t>(((value1 & 0x3fffffff) + (value1 & 0x3fffffff)))) ? ((value1 & 0x3fffffff) + (value1 & 0x3fffffff)) : static_cast<uint32_t>(n), 8);
-        return arg2;
-    }
-    *reinterpret_cast<uint32_t*>(arg2) = 0;
-    return arg2;
-}
+struct hkStringPtr {
+    uint64_t f[1];   // size 0x8
+};
 }   // namespace ns_hkArrayBase_hkStringPtr_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkStringPtr_reserve::hkStringPtr>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141648390  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkaBone_reserve {

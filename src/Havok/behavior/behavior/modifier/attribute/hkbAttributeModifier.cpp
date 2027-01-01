@@ -327,40 +327,12 @@ HashSlot* hkArrayBase_hkbAttributeModifier_Assignment_reserve(HashTable* table, 
 
 // @f4 0x141ecc360  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbAttributeModifier {
-// The heap every array's block comes from: an object with a virtual free entry.
-class hkMemoryAllocator {
-public:
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* block, uint32_t bytes);
+struct Assignment {
+    uint64_t f[1];   // size 0x8
 };
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-// An array of pointers: its block, the number in use, and the capacity with its flag bits.
-struct hkArray_hkbAttributeModifier_Assignment {
-    void** m_data;
-    uint32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-// Empties the array, frees its block when the array owns it, and marks it as owning nothing.
-void hkArray_clearAndDeallocate_hkbAttributeModifier(hkArray_hkbAttributeModifier_Assignment* array)
-{
-    int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0)
-    {
-        uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
-        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(array->m_data, bytes);
-    }
-    array->m_data = 0;
-    array->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hkbAttributeModifier
+// The heap every array's block comes from: an object with a virtual free entry.
+template void hkArray<ns_hkArray_clearAndDeallocate_hkbAttributeModifier::Assignment, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ecc3f0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkbAttributeModifier_Assignment_copyFromArray {

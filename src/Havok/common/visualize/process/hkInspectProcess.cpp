@@ -764,28 +764,13 @@ template void hkArrayBase<ns_hkArrayBase_hkInspectProcess_ObjectPair_clearAndDea
 
 // @f4 0x141a8ead0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_expandOne {
+struct ObjectPair {
+    uint64_t f[2];   // size 0x10
+};
+}   // namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_expandOne
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
-
-
-// Grows the array storage when it is full.
-void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-
-
-struct hkArrayBase {
-    hkVector4f* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-hkVector4f& hkArrayBase_hkInspectProcess_ObjectPair_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
-    }
-    return array->m_data[array->m_size++];
-}
-}   // namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_expandOne
+template ns_hkArrayBase_hkInspectProcess_ObjectPair_expandOne::ObjectPair& hkArrayBase<ns_hkArrayBase_hkInspectProcess_ObjectPair_expandOne::ObjectPair>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141a8eb50  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkInspectProcess {

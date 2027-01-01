@@ -1280,77 +1280,19 @@ template void hkArrayBase<ns_hkArrayBase_hkbHandIkModifier_Hand_clearAndDealloca
 
 // @f4 0x141ee4d00  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbHandIkModifier_Hand_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct Hand {
+    uint64_t f[12];   // size 0x60
 };
-
-struct hkArrayBase_hkbHandIkModifier_Hand
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
-
-hkResult* hkArrayBase_hkbHandIkModifier_Hand_reserve(hkArrayBase_hkbHandIkModifier_Hand* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<HashSlot*>(slot), alloc, reinterpret_cast<HashTable*>(table), n, 0x60);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkbHandIkModifier_Hand_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbHandIkModifier_Hand_reserve::Hand>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141ee4d50  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbHandIkModifier_InternalHandData_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct InternalHandData {
+    uint64_t f[16];   // size 0x80
 };
-
-struct hkArrayBase_hkbHandIkModifier_InternalHandData
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkbHandIkModifier_InternalHandData_reserve(hkArrayBase_hkbHandIkModifier_InternalHandData* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x80);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkbHandIkModifier_InternalHandData_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbHandIkModifier_InternalHandData_reserve::InternalHandData>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141ee4ef0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbHandIkModifier_Hand_clear {

@@ -460,40 +460,11 @@ Entry* hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_expandOne(EntryArray* array
 
 // @f4 0x141abc380  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct ClassAlloc {
+    uint64_t f[4];   // size 0x20
 };
-
-struct hkArrayBase_hkDefaultMemoryTracker_ClassAlloc
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_reserve(hkArrayBase_hkDefaultMemoryTracker_ClassAlloc* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x20);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_reserve::ClassAlloc>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141abc3e0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_setSize {

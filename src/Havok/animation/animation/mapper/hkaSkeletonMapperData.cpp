@@ -227,41 +227,13 @@ template void hkArrayBase<ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_cle
 
 // @f4 0x141988ef0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ChainMapping {
+struct ChainMapping {
+    uint64_t f[14];   // size 0x70
+};
+}   // namespace ns_hkArray_clearAndDeallocate_ChainMapping
 // addr: 0x1400603a0
 // src: reasoned name
-
-class hkMemoryAllocator {
-public:
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* block, uint32_t bytes);
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkArray_hkaSkeletonMapperData_ChainMapping {
-    void* m_data;
-    uint32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-
-void hkArray_clearAndDeallocate_hkaSkeletonMapperData(hkArray_hkaSkeletonMapperData_ChainMapping* buffer)
-{
-    int32_t count = buffer->m_capacityAndFlags;
-    buffer->m_size = 0;
-    if (count >= 0)
-    {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x70;
-        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->m_data, bytes);
-    }
-    buffer->m_data = 0;
-    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
-}
-}   // namespace ns_hkArray_clearAndDeallocate_ChainMapping
+template void hkArray<ns_hkArray_clearAndDeallocate_ChainMapping::ChainMapping, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141988f50  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_PartitionMappingRange {

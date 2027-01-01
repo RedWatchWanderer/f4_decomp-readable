@@ -1399,77 +1399,19 @@ template void hkArrayBase<ns_hkArrayBase_hkbFootIkModifier_Leg_clearAndDeallocat
 
 // @f4 0x141edd270  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbFootIkModifier_InternalLegData_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct InternalLegData {
+    uint64_t f[4];   // size 0x20
 };
-
-struct hkArrayBase_hkbFootIkModifier_InternalLegData
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkbFootIkModifier_InternalLegData_reserve(hkArrayBase_hkbFootIkModifier_InternalLegData* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x20);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkbFootIkModifier_InternalLegData_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbFootIkModifier_InternalLegData_reserve::InternalLegData>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141edd2c0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbFootIkModifier_Leg_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct Leg {
+    uint64_t f[18];   // size 0x90
 };
-
-struct hkArrayBase_hkbFootIkModifier_Leg
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
-
-hkResult* hkArrayBase_hkbFootIkModifier_Leg_reserve(hkArrayBase_hkbFootIkModifier_Leg* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<HashSlot*>(slot), alloc, reinterpret_cast<HashTable*>(table), n, 0x90);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkbFootIkModifier_Leg_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbFootIkModifier_Leg_reserve::Leg>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141edd310  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbFootIkModifier_InternalLegData_setSize {

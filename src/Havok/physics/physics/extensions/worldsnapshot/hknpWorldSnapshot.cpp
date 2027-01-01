@@ -1182,20 +1182,11 @@ void hkArray<hknpBody, hkContainerHeapAllocator>::pushBack(const hknpBody& e)
 
 // @f4 0x141dd9420  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_reserve {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray_hknpConstraintCinfo { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_reserve(hkArray_hknpConstraintCinfo* self, int32_t* res, int size) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 0x18);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
+struct hknpConstraintCinfo {
+    uint64_t f[3];   // size 0x18
+};
 }   // namespace ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_reserve
+template hkResult hkArray<ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_reserve::hknpConstraintCinfo, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x141dd9480  Havok/common/base/container/array/hkarray.h:348
 template void hkArray<hknpMotionId, hkContainerHeapAllocator>::setSize(int);

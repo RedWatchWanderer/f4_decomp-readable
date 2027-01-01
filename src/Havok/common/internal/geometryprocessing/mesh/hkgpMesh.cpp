@@ -11386,29 +11386,11 @@ void hkArrayBase::hkArrayBase_clearAndDeallocate_hkgpTriangulatorBase(hkMemoryAl
 
 // @f4 0x1419642d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkgpMeshInternals_Ring_Segment_clearAndDeallocate {
-struct Segment { __m128 normal, m_tranformed; float friction, upFriction, downFriction, dynamic; int m_projection_m_x; };
-struct hkMemoryAllocator {
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
+struct Segment {
+    uint64_t f[8];   // size 0x40
 };
-struct hkArrayBase_hkgpMeshInternals_Ring_Segment {
-    Segment* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hkgpMeshInternals_Ring_Segment_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void hkArrayBase_hkgpMeshInternals_Ring_Segment::hkArrayBase_hkgpMeshInternals_Ring_Segment_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Segment));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hkgpMeshInternals_Ring_Segment_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkgpMeshInternals_Ring_Segment_clearAndDeallocate::Segment>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141964330  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkgpMeshInternals_Segment_clearAndDeallocate {
@@ -11829,48 +11811,11 @@ Segment& Array::hkArrayBase_hkgpMeshInternals_Ring_Segment_expandOne(Allocator& 
 
 // @f4 0x141964990  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkgpMeshInternals_Segment_expandOne {
-// Stand-in for the 144-byte element type stored in the array; only its stride
-// matters to this routine.  Fields are named at their byte offsets.
 struct Segment {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
+    uint64_t f[18];   // size 0x90
 };
-
-// A growable array: element pointer, current count and a capacity word whose
-// upper bits are flags.
-struct hkArrayBase_hkgpMeshInternals_Segment {
-    Segment* m_data;   // +0x00
-    int32_t m_size;        // +0x08
-    uint32_t m_capacityAndFlags;   // +0x0C
-};
-
-// Grows the backing block of the array.  src: callee 0x1414d7200
-void hkArrayUtil_reserveMore(void* allocator, hkArrayBase_hkgpMeshInternals_Segment* array, uint32_t itemSize);
-
-// Reserves the next element slot, growing the array when it is full.
-void* hkArrayBase_hkgpMeshInternals_Segment_expandOne(hkArrayBase_hkgpMeshInternals_Segment* self, void* alloc) {
-    if (self->m_size == (int32_t)(self->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(alloc, self, 0x90);
-    }
-    return &self->m_data[self->m_size++];
-}
 }   // namespace ns_hkArrayBase_hkgpMeshInternals_Segment_expandOne
+template ns_hkArrayBase_hkgpMeshInternals_Segment_expandOne::Segment& hkArrayBase<ns_hkArrayBase_hkgpMeshInternals_Segment_expandOne::Segment>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1419649e0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkgpMesh_SingleEdge_expandOne {
@@ -12064,31 +12009,11 @@ extern "C" void hkArrayBase_pushBack_hkgpTriangulatorType(hkArrayBase* self, voi
 
 // @f4 0x141964ce0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkgpMeshBase_Edge_pushBack {
-extern "C" void hkArrayUtil_reserveMore(void* self, void* param_rdx, uint32_t param_r8);
-
-struct hkArrayBase_hkgpMeshBase_Edge
-{
-    uint64_t* m_data;
-    uint32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Edge {
+    uint64_t f[2];   // size 0x10
 };
-
-extern "C" void hkArrayBase_hkgpMeshBase_Edge_pushBack(hkArrayBase_hkgpMeshBase_Edge* self, void* alloc, uint64_t* t)
-{
-    uint32_t capacity = self->m_capacityAndFlags & 0x3FFFFFFF;
-    if (self->m_size == capacity) {
-        hkArrayUtil_reserveMore(alloc, self, 0x10);
-    }
-    int64_t index = static_cast<int64_t>(static_cast<int32_t>(self->m_size));
-    uint64_t* slot = reinterpret_cast<uint64_t*>(
-        reinterpret_cast<uint8_t*>(self->m_data) + index * 16);
-    if (slot != nullptr) {
-        slot[0] = t[0];
-        slot[1] = t[1];
-    }
-    ++self->m_size;
-}
 }   // namespace ns_hkArrayBase_hkgpMeshBase_Edge_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkgpMeshBase_Edge_pushBack::Edge>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkgpMeshBase_Edge_pushBack::Edge&);
 
 // @f4 0x141964d40  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkgpMeshInternals_Segment_pushBack {
@@ -12295,25 +12220,11 @@ hkResult hkArrayBase::hkArrayBase_reserve_hkgpTriangulatorType(hkMemoryAllocator
 
 // @f4 0x141964fc0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkgpMeshBase_Edge_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hkgpMeshBase_Edge {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Edge {
+    uint64_t f[2];   // size 0x10
 };
-
-int32_t* hkArrayBase_hkgpMeshBase_Edge_reserve(hkArrayBase_hkgpMeshBase_Edge* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x10);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
 }   // namespace ns_hkArrayBase_hkgpMeshBase_Edge_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkgpMeshBase_Edge_reserve::Edge>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141965010  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkArray_hkgpMeshBase_Edge_hkContainerHeapAllocator_reserve_2 {
@@ -15320,25 +15231,11 @@ void hkArray::hkArray_clearAndDeallocate_hkgpTriangulatorType()
 
 // @f4 0x1419675d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkgpMeshBase_Edge_hkContainerHeapAllocator_clearAndDeallocate {
-struct hkArray_hkgpMeshBase_Edge {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Edge {
+    uint64_t f[2];   // size 0x10
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hkgpMeshBase_Edge_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hkgpMeshBase_Edge* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_hkgpMeshBase_Edge_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<ns_hkArray_hkgpMeshBase_Edge_hkContainerHeapAllocator_clearAndDeallocate::Edge, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141967630  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkgpMesh {
@@ -15375,75 +15272,27 @@ void hkArray::hkArray_clearAndDeallocate_hkgpMesh()
 
 // @f4 0x141967690  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_Ring {
-struct hkArray_hkgpMeshInternals_Ring_Segment {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Segment {
+    uint64_t f[8];   // size 0x40
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_Ring(hkArray_hkgpMeshInternals_Ring_Segment* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 64);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_Ring
+template void hkArray<ns_hkArray_clearAndDeallocate_Ring::Segment, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419676f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkgpMeshInternals_Segment {
-
-extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hkgpMeshInternals_Segment {
-    void* m_data;
-    uint32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    // src: reasoned name
-    void Clear();
+struct Segment {
+    uint64_t f[18];   // size 0x90
 };
-
-void hkArray_hkgpMeshInternals_Segment::Clear() {
-    int32_t cap = m_capacityAndFlags;
-    m_size = 0;
-    if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (uint32_t)(cap & 0x3fffffff) * 0x90);
-    }
-    m_data = 0;
-    m_capacityAndFlags = (int32_t)0x80000000u;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hkgpMeshInternals_Segment
+template void hkArray<ns_hkArray_clearAndDeallocate_hkgpMeshInternals_Segment::Segment, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141967750  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkgpMesh_SingleEdge_hkContainerHeapAllocator_clearAndDeallocate {
-
-extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hkgpMesh_SingleEdge {
-    void* m_data;
-    uint32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    // src: reasoned name
-    void Clear();
+struct SingleEdge {
+    uint64_t f[5];   // size 0x28
 };
-
-void hkArray_hkgpMesh_SingleEdge::Clear() {
-    int32_t cap = m_capacityAndFlags;
-    m_size = 0;
-    if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (uint32_t)(cap & 0x3fffffff) * 0x28);
-    }
-    m_data = 0;
-    m_capacityAndFlags = (int32_t)0x80000000u;
-}
 }   // namespace ns_hkArray_hkgpMesh_SingleEdge_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<ns_hkArray_hkgpMesh_SingleEdge_hkContainerHeapAllocator_clearAndDeallocate::SingleEdge, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419677b0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_TrianglePair {
@@ -15456,25 +15305,11 @@ template void hkArray<ns_hkArray_clearAndDeallocate_TrianglePair::TrianglePair, 
 
 // @f4 0x141967810  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkgpMesh_2 {
-struct hkArray_hkgpMeshInternals_VertexPointer {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct VertexPointer {
+    uint64_t f[2];   // size 0x10
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hkgpMesh_2(hkArray_hkgpMeshInternals_VertexPointer* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hkgpMesh_2
+template void hkArray<ns_hkArray_clearAndDeallocate_hkgpMesh_2::VertexPointer, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141967870  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkgpMeshBase_Edge_hkContainerHeapAllocator_hkgpMesh_2 {

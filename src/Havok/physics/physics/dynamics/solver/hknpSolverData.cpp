@@ -1885,45 +1885,11 @@ template void hkArrayBase<ns_hkArrayBase_hknpSolverData_ThreadData_clearAndDeall
 
 // @f4 0x1418f6210  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpCsAtomJacRange_clearAndDeallocate {
-class hknpCsAtomJacRange;
-
-class hkMemoryAllocator
-{
-public:
-    virtual void Slot0() = 0;
-    virtual void blockAlloc() = 0;
-    virtual void Slot2() = 0;
-    virtual void bufAlloc() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
+struct hknpCsAtomJacRange {
+    uint64_t f[8];   // size 0x40
 };
-
-template <typename T>
-class hkArrayBase;
-
-template <>
-class hkArrayBase<hknpCsAtomJacRange>
-{
-public:
-    hknpCsAtomJacRange* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x1418f6210
-void hkArrayBase<hknpCsAtomJacRange>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    int capacityAndFlags = m_capacityAndFlags;
-    m_size = 0;
-    if (capacityAndFlags >= 0)
-    {
-        alloc.bufFree(m_data, (capacityAndFlags & 0x3fffffff) * 64);
-    }
-    m_data = nullptr;
-    m_capacityAndFlags = static_cast<int>(0x80000000u);
-}
 }   // namespace ns_hkArrayBase_hknpCsAtomJacRange_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hknpCsAtomJacRange_clearAndDeallocate::hknpCsAtomJacRange>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418f6270  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpCsContactJacRange_clearAndDeallocate_hknpSolverData {
@@ -2001,67 +1967,19 @@ void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData(hkSignal2_hknpWorld_
 
 // @f4 0x1418f6390  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpSolverData_ThreadData_reserve {
-struct hkArrayBase_hknpSolverData_ThreadData
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct ThreadData {
+    uint64_t f[160];   // size 0x500
 };
-
-void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hknpSolverData_ThreadData* table, int capacity, int mode);
-
-HashSlot* hkArrayBase_hknpSolverData_ThreadData_reserve(hkArrayBase_hknpSolverData_ThreadData* table, HashSlot* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(slot, alloc, table, n, 0x500);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hknpSolverData_ThreadData_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpSolverData_ThreadData_reserve::ThreadData>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418f63e0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpCsAtomJacRange_reserve {
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
+struct hknpCsAtomJacRange {
+    uint64_t f[8];   // size 0x40
 };
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
-    uint8_t unk00[64];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkResult _reserve(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x1418f63e0
-template <>
-hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArrayBase_hknpCsAtomJacRange_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpCsAtomJacRange_reserve::hknpCsAtomJacRange>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418f6430  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpCsContactJacRange_reserve {

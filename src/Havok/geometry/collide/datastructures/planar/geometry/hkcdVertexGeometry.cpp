@@ -1746,30 +1746,11 @@ template ns_hkArrayBase_hkcdVertexGeometry_Vertex_expandBy::Vertex* hkArrayBase<
 
 // @f4 0x141fe7750  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_expandBy {
-struct hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair {
-    uint64_t* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct VertexLinePair {
+    uint64_t f[1];   // size 0x8
 };
-
-extern "C" void hkArrayUtil_reserve(uint32_t* amount, void* source, hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair* buffer, int32_t requiredCapacity, int32_t elementSize);
-
-uint64_t* hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_expandBy(hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair* object, void* alloc, uint32_t count)
-{
-    int64_t index = object->m_size;
-    int32_t capacity = object->m_capacityAndFlags & 0x3fffffff;
-    int32_t required = (int32_t)(index + count);
-    if (capacity < required) {
-        capacity += capacity;
-        if (required < capacity) required = capacity;
-        uint32_t newCount;
-        hkArrayUtil_reserve(&newCount, alloc, object, required, 8);
-    }
-    uint64_t* data = object->m_data;
-    object->m_size += (int32_t)count;
-    return data + index;
-}
 }   // namespace ns_hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_expandBy
+template ns_hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_expandBy::VertexLinePair* hkArrayBase<ns_hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_expandBy::VertexLinePair>::_expandBy(hkMemoryAllocator&, int);
 
 // @f4 0x141fe77c0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_pushBack_VPolygonCollectionBase {
@@ -1978,77 +1959,19 @@ template hkResult hkArrayBase<ns_hkArrayBase_hkcdVertexGeometry_Line_reserve::Li
 
 // @f4 0x141fe7a70  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdVertexGeometry_Vertex_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct Vertex {
+    uint64_t f[4];   // size 0x20
 };
-
-struct hkArrayBase_hkcdVertexGeometry_Vertex
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkcdVertexGeometry_Vertex_reserve(hkArrayBase_hkcdVertexGeometry_Vertex* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x20);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkcdVertexGeometry_Vertex_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkcdVertexGeometry_Vertex_reserve::Vertex>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141fe7ac0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct VertexLinePair {
+    uint64_t f[1];   // size 0x8
 };
-
-struct hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_reserve(hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkcdVertexGeometryImpl_VertexLinePair_reserve::VertexLinePair>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141fe7b10  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_EdgeIdDiscriminant {

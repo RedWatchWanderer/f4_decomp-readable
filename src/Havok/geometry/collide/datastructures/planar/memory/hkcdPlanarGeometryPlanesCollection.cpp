@@ -1161,41 +1161,11 @@ template ns_hkArray_expandBy_Plane::hkcdPlanarGeometryPrimitives::Plane* hkArray
 
 // @f4 0x141f291a0  Havok/common/base/container/array/hkarray.h:344
 namespace ns_hkArray_optimizeCapacity_hkcdPlanarGeometryPrimitives {
-extern void* hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reduce(void* lock, void* owner, uint32_t itemSize, uint32_t unused, uint32_t newCapacity);
-
-struct hkArray_hkcdPlanarGeometryPrimitives_Plane
-{
-    void* m_data;
-    uint32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Plane {
+    uint64_t f[8];   // size 0x40
 };
-
-void hkArray_optimizeCapacity_hkcdPlanarGeometryPrimitives(hkArray_hkcdPlanarGeometryPrimitives_Plane* table, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
-{
-    uint32_t newCapacity;
-    if (shrinkExact != 0)
-    {
-        newCapacity = numFreeElemsLeft + table->m_size;
-    }
-    else
-    {
-        uint32_t v = numFreeElemsLeft - 1 + table->m_size;
-        v |= v >> 16;
-        v |= v >> 8;
-        v |= v >> 4;
-        v |= v >> 2;
-        v |= v >> 1;
-        newCapacity = v + 1;
-    }
-
-    if ((int32_t)newCapacity < (int32_t)(table->m_capacityAndFlags & 0x3fffffff))
-    {
-        hkArrayUtil_reduce(&hkContainerHeapAllocator_s_alloc, table, 0x40, 0, newCapacity);
-    }
-}
 }   // namespace ns_hkArray_optimizeCapacity_hkcdPlanarGeometryPrimitives
+template void hkArray<ns_hkArray_optimizeCapacity_hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
 
 // @f4 0x141f29210  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_Plane {

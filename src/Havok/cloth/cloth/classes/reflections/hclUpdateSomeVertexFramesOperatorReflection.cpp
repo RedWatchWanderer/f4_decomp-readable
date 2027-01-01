@@ -139,24 +139,11 @@ template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hclUpdateSomeVertexF
 
 // @f4 0x141e04a40  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperator {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hclUpdateSomeVertexFramesOperator_Triangle {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Triangle {
+    uint16_t f[3];   // size 0x6
 };
-
-void hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperator(hkArray_hclUpdateSomeVertexFramesOperator_Triangle* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 6);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperator
+template void hkArray<ns_hkArray_clearAndDeallocate_hclUpdateSomeVertexFramesOperator::Triangle, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0fd80  Havok/cloth/cloth/classes/reflections/hclUpdateSomeVertexFramesOperatorReflection.cpp:118
 extern unsigned char hclUpdateSomeVertexFramesOperatorClass_Members[];

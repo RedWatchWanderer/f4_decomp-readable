@@ -597,77 +597,19 @@ hkResult* hkArrayBase_reserve_ushort(hkArrayBase* table, hkResult* slot, void* a
 
 // @f4 0x1418e6d40  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkTaskScheduler_TaskDepth_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct TaskDepth {
+    uint64_t f[1];   // size 0x8
 };
-
-struct hkArrayBase_hkTaskScheduler_TaskDepth
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkTaskScheduler_TaskDepth_reserve(hkArrayBase_hkTaskScheduler_TaskDepth* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkTaskScheduler_TaskDepth_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkTaskScheduler_TaskDepth_reserve::TaskDepth>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418e6d90  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkTaskScheduler_TaskInfo_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct TaskInfo {
+    uint64_t f[3];   // size 0x18
 };
-
-struct hkArrayBase_hkTaskScheduler_TaskInfo
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
-
-hkResult* hkArrayBase_hkTaskScheduler_TaskInfo_reserve(hkArrayBase_hkTaskScheduler_TaskInfo* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<HashSlot*>(slot), alloc, reinterpret_cast<HashTable*>(table), n, 0x18);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkTaskScheduler_TaskInfo_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkTaskScheduler_TaskInfo_reserve::TaskInfo>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418e6df0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_hkTaskScheduler {

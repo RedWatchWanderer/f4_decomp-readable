@@ -3438,56 +3438,12 @@ void hkArrayBase<hknpMinMaxQuadTree::MinMaxLevel>::_clearAndDeallocate(hkMemoryA
 
 // @f4 0x14005f8e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpMotionCinfo_clearAndDeallocate {
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-class hkMemoryAllocator
-{
-public:
-    virtual void unknown000();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* buffer, int32_t numBytes);
+struct hknpMotionCinfo {
+    uint64_t f[14];   // size 0x70
 };
-
-struct hknpMotionCinfo
-{
-    uint8_t unknown000[0x70];
-};
-
-class hkArrayBase
-{
-public:
-    enum
-    {
-        kCapacityMask = 0x3FFFFFFF,
-        kDontDeallocate = (int32_t)0x80000000
-    };
-
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    hknpMotionCinfo* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    int32_t capacity = m_capacityAndFlags;
-    m_size = 0;
-    if (capacity >= 0)
-    {
-        alloc.bufFree(m_data, (capacity & kCapacityMask) * sizeof(hknpMotionCinfo));
-        m_data = 0;
-        m_capacityAndFlags = kDontDeallocate;
-    }
-    else
-    {
-        m_data = 0;
-        m_capacityAndFlags = kDontDeallocate;
-    }
-}
 }   // namespace ns_hkArrayBase_hknpMotionCinfo_clearAndDeallocate
+// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
+template void hkArrayBase<ns_hkArrayBase_hknpMotionCinfo_clearAndDeallocate::hknpMotionCinfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14005f940  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_clearAndDeallocate_CellHfCollision {

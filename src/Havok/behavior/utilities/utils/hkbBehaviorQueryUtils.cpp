@@ -753,28 +753,13 @@ void hkPointerMap_hkbNode_bool_hkContainerHeapAllocator_dtor(void* apArg1)
 
 // @f4 0x141a81600  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkbUtils_NodeBehaviorPair_expandOne {
+struct NodeBehaviorPair {
+    uint64_t f[2];   // size 0x10
+};
+}   // namespace ns_hkArrayBase_hkbUtils_NodeBehaviorPair_expandOne
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
-
-
-// Grows the array storage when it is full.
-void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-
-
-struct hkArrayBase {
-    hkVector4f* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-hkVector4f& hkArrayBase_hkbUtils_NodeBehaviorPair_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
-    }
-    return array->m_data[array->m_size++];
-}
-}   // namespace ns_hkArrayBase_hkbUtils_NodeBehaviorPair_expandOne
+template ns_hkArrayBase_hkbUtils_NodeBehaviorPair_expandOne::NodeBehaviorPair& hkArrayBase<ns_hkArrayBase_hkbUtils_NodeBehaviorPair_expandOne::NodeBehaviorPair>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141a816d0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkbFootIkTransforms_expandOne {
@@ -820,33 +805,11 @@ template void hkArrayBase<hkbAssetBundle const*>::_pushBack(hkMemoryAllocator&, 
 
 // @f4 0x141a81810  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbAssetBundleStringData_reserve {
-struct hkArrayBase_hkbAssetBundleStringData
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct hkbAssetBundleStringData {
+    uint64_t f[3];   // size 0x18
 };
-
-void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hkbAssetBundleStringData* table, int capacity, int mode);
-
-HashSlot* hkArrayBase_hkbAssetBundleStringData_reserve(hkArrayBase_hkbAssetBundleStringData* table, HashSlot* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(slot, alloc, table, n, 0x18);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkbAssetBundleStringData_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbAssetBundleStringData_reserve::hkbAssetBundleStringData>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a81860  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbFootIkTransforms_reserve {
@@ -858,40 +821,11 @@ template hkResult hkArrayBase<ns_hkArrayBase_hkbFootIkTransforms_reserve::hkbFoo
 
 // @f4 0x141a818b0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbHandIkTransforms_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct hkbHandIkTransforms {
+    uint64_t f[30];   // size 0xf0
 };
-
-struct hkArrayBase_hkbHandIkTransforms
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkbHandIkTransforms_reserve(hkArrayBase_hkbHandIkTransforms* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0xF0);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkbHandIkTransforms_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbHandIkTransforms_reserve::hkbHandIkTransforms>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a81900  Havok/common/base/container/array/hkarray.inl:65
 template hkResult hkArrayBase<hkbAnimationBindingWithTriggers const*>::_reserveExactly(hkMemoryAllocator&, int);
@@ -918,56 +852,12 @@ template ns_hkArray_hkbUtils_NodeBehaviorPair_hkContainerHeapAllocator_expandOne
 
 // @f4 0x141a81c10  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkbFootIkTransforms_hkContainerHeapAllocator_expandOne {
-// Havok container internals; the shared headers do not carry them yet.
-class hkMemoryAllocator
-{
-public:
-    virtual void* alloc(int size);
+struct hkbFootIkTransforms {
+    uint64_t f[18];   // size 0x90
 };
-
-// Grows a container's storage.
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int itemSize);
-};
-
-// One foot IK transform set.
-struct hkbFootIkTransforms
-{
-    uint8_t m_data[0x90];   // 0x00
-};
-
-// The heap allocator an array starts with: the block it holds.
-class hkContainerHeapAllocator
-{
-public:
-    void* m_data;   // 0x00
-};
-
-class hkbFootIkTransformArray : public hkContainerHeapAllocator
-{
-public:
-    hkbFootIkTransforms& expandOne();
-
-    int32_t m_size;                // 0x08
-    uint32_t m_capacityAndFlags;   // 0x0c
-};
-
-// The global allocator the container growth path uses.
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-// src: PC_PDB_2019 0x141a81c10
-hkbFootIkTransforms& hkbFootIkTransformArray::expandOne()
-{
-    if (m_size == static_cast<int32_t>(m_capacityAndFlags & 0x3FFFFFFF))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkbFootIkTransforms));
-
-    hkbFootIkTransforms* const p = reinterpret_cast<hkbFootIkTransforms*>(m_data) + m_size;
-    ++m_size;
-    return *p;
-}
 }   // namespace ns_hkArray_hkbFootIkTransforms_hkContainerHeapAllocator_expandOne
+// Havok container internals; the shared headers do not carry them yet.
+template ns_hkArray_hkbFootIkTransforms_hkContainerHeapAllocator_expandOne::hkbFootIkTransforms& hkArray<ns_hkArray_hkbFootIkTransforms_hkContainerHeapAllocator_expandOne::hkbFootIkTransforms, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141a81c60  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkbHandIkTransforms_hkContainerHeapAllocator_expandOne {

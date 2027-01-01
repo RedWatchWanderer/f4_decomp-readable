@@ -1259,28 +1259,13 @@ char** hkMemHeapBufAlloc_unsigned_int64(int& reqInOut)
 
 // @f4 0x14193c810  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkDataObjectToNative_Alloc_expandOne {
+struct Alloc {
+    uint64_t f[2];   // size 0x10
+};
+}   // namespace ns_hkArrayBase_hkDataObjectToNative_Alloc_expandOne
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
-
-
-// Grows the array storage when it is full.
-void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-
-
-struct hkArrayBase {
-    hkVector4f* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-hkVector4f& hkArrayBase_hkDataObjectToNative_Alloc_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
-    }
-    return array->m_data[array->m_size++];
-}
-}   // namespace ns_hkArrayBase_hkDataObjectToNative_Alloc_expandOne
+template ns_hkArrayBase_hkDataObjectToNative_Alloc_expandOne::Alloc& hkArrayBase<ns_hkArrayBase_hkDataObjectToNative_Alloc_expandOne::Alloc>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x14193c860  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_expandOne {

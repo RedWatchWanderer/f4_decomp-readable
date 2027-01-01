@@ -195,33 +195,19 @@ template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hclBoneSpaceDeformer
 
 // @f4 0x141df6e60  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNTB {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hclBoneSpaceDeformer_LocalBlockPNTB {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct LocalBlockPNTB {
+    uint64_t f[80];   // size 0x280
 };
-
-void hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNTB(hkArray_hclBoneSpaceDeformer_LocalBlockPNTB* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 640);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNTB
+template void hkArray<ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockPNTB::LocalBlockPNTB, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141df6ec0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB {
-typedef void (*BufFreeFn)(void* self, void* p, int numBytes);
-struct HeapAllocator { BufFreeFn* vtable; };
-extern HeapAllocator hkContainerHeapAllocator_s_alloc;
-struct hkArray_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB { void* m_data; int m_size; int m_capacityAndFlags; void clearAndDeallocate(); };
-void hkArray_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB::clearAndDeallocate() { m_size = 0; if (m_capacityAndFlags >= 0) hkContainerHeapAllocator_s_alloc.vtable[4](&hkContainerHeapAllocator_s_alloc, m_data, (m_capacityAndFlags & 0x3fffffff) * 1024); m_data = 0; m_capacityAndFlags = 0x80000000; }
+struct LocalBlockUnpackedPNTB {
+    uint64_t f[128];   // size 0x400
+};
 }   // namespace ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB
+template void hkArray<ns_hkArray_clearAndDeallocate_hclBoneSpaceDeformer_LocalBlockUnpackedPNTB::LocalBlockUnpackedPNTB, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0b4b0  Havok/cloth/cloth/classes/reflections/hclBoneSpaceMeshMeshDeformPNTBOperatorReflection.cpp:62
 extern const char hclBoneSpaceMeshMeshDeformPNTBOperatorClass_Members[];

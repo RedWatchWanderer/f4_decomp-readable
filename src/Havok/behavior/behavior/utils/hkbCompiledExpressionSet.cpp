@@ -1582,25 +1582,11 @@ void hkArrayBase_hkbCompiledExpressionSet_Token_clearAndDeallocate(ValueBuffer* 
 
 // @f4 0x141a65db0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_pushBack {
-struct hkArrayBase_hkbCompiledExpressionSet_Token {
-    void** m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Token {
+    uint64_t f[1];   // size 0x8
 };
-
-void hkArrayUtil_reserveMore(void* lock, hkArrayBase_hkbCompiledExpressionSet_Token* array, int32_t itemSize);
-
-void hkArrayBase_hkbCompiledExpressionSet_Token_pushBack(hkArrayBase_hkbCompiledExpressionSet_Token* array, void* alloc, void** t)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, array, 8);
-
-    void** slot = &array->m_data[array->m_size];
-    if (slot != 0)
-        *slot = *t;
-    ++array->m_size;
-}
 }   // namespace ns_hkArrayBase_hkbCompiledExpressionSet_Token_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkbCompiledExpressionSet_Token_pushBack::Token>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkbCompiledExpressionSet_Token_pushBack::Token&);
 
 // @f4 0x141a65e10  Havok/common/base/container/array/hkarray.inl:274
 template void hkArrayBase<bool>::_pushBack(hkMemoryAllocator&, const bool&);
@@ -1684,30 +1670,12 @@ template struct hkArray<Elem>;
 
 // @f4 0x141a66030  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack {
-// src: RTTI
-class Allocator;
-struct PtrArray;
-
-struct hkArray_hkbCompiledExpressionSet_Token {
-    uint64_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Token {
+    uint64_t f[1];   // size 0x8
 };
-
-extern Allocator hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*,PtrArray*,int32_t);
-
-void hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack(hkArray_hkbCompiledExpressionSet_Token* array, const uint64_t* e)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (PtrArray*)array, 8);
-
-    uint64_t* slot = &array->m_data[array->m_size];
-    if (slot != 0)
-        *slot = *e;
-    ++array->m_size;
-}
 }   // namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack
+// src: RTTI
+template void hkArray<ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack::Token, hkContainerHeapAllocator>::pushBack(const ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack::Token&);
 
 // @f4 0x141a66090  Havok/common/base/container/array/hkarray.h:345
 template void hkArray<bool, hkContainerHeapAllocator>::pushBack(const bool&);

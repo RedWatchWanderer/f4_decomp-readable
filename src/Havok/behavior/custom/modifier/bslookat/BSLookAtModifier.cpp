@@ -863,28 +863,8 @@ template hkResult hkArrayBase<ns_hkArrayBase_BSLookAtModifierBoneData_reserve::B
 
 // @f4 0x141f6ee90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_BSLookAtModifierBoneData {
-extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_BSLookAtModifierBoneData {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    // Resets element count to zero and deallocates owned array storage.
-    // src: reasoned name
-    void ClearAndDeallocate();
+struct BSLookAtModifierBoneData {
+    uint64_t f[66];   // size 0x210
 };
-
-void hkArray_BSLookAtModifierBoneData::ClearAndDeallocate() {
-    int32_t cap = m_capacityAndFlags;
-    m_size = 0;
-    if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0x210);
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    } else {
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    }
-}
 }   // namespace ns_hkArray_clearAndDeallocate_BSLookAtModifierBoneData
+template void hkArray<ns_hkArray_clearAndDeallocate_BSLookAtModifierBoneData::BSLookAtModifierBoneData, hkContainerHeapAllocator>::clearAndDeallocate();

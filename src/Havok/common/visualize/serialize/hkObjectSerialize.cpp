@@ -173,70 +173,19 @@ template ns_hkArrayBase_hkObjectSerialize_GlobalFixup_expandOne::hkObjectSeriali
 
 // @f4 0x141a9cc10  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_reserve {
-struct hkArrayBase_hkObjectSerialize_GlobalFixup
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct GlobalFixup {
+    uint64_t f[3];   // size 0x18
 };
-
-void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hkObjectSerialize_GlobalFixup* table, int capacity, int mode);
-
-HashSlot* hkArrayBase_hkObjectSerialize_GlobalFixup_reserve(hkArrayBase_hkObjectSerialize_GlobalFixup* table, HashSlot* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(slot, alloc, table, n, 0x18);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkObjectSerialize_GlobalFixup_reserve::GlobalFixup>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a9cc60  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkObjectSerialize_LocalFixup_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct LocalFixup {
+    uint64_t f[1];   // size 0x8
 };
-
-struct hkArrayBase_hkObjectSerialize_LocalFixup
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkObjectSerialize_LocalFixup_reserve(hkArrayBase_hkObjectSerialize_LocalFixup* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkObjectSerialize_LocalFixup_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkObjectSerialize_LocalFixup_reserve::LocalFixup>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a9ccb0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_setSize {

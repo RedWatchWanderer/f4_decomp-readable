@@ -1017,28 +1017,13 @@ template void hkArrayBase<ns_hkArrayBase_hkRelocationInfo_clearAndDeallocate::hk
 
 // @f4 0x1417e1c20  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkRelocationInfo_Import_expandOne {
+struct Import {
+    uint64_t f[2];   // size 0x10
+};
+}   // namespace ns_hkArrayBase_hkRelocationInfo_Import_expandOne
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
-
-
-// Grows the array storage when it is full.
-void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-
-
-struct hkArrayBase {
-    hkVector4f* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-hkVector4f& hkArrayBase_hkRelocationInfo_Import_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
-    }
-    return array->m_data[array->m_size++];
-}
-}   // namespace ns_hkArrayBase_hkRelocationInfo_Import_expandOne
+template ns_hkArrayBase_hkRelocationInfo_Import_expandOne::Import& hkArrayBase<ns_hkArrayBase_hkRelocationInfo_Import_expandOne::Import>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1417e1c70  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRelocationInfo_Local_pushBack {
@@ -1135,33 +1120,11 @@ void hkArrayBase<hkRelocationInfo::Local>::_pushBack(hkMemoryAllocator& alloc, h
 
 // @f4 0x1417e1cc0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkRelocationInfo_Global_reserve {
-struct hkArrayBase_hkRelocationInfo_Global
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct Global {
+    uint64_t f[4];   // size 0x20
 };
-
-void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hkRelocationInfo_Global* table, int capacity, int mode);
-
-HashSlot* hkArrayBase_hkRelocationInfo_Global_reserve(hkArrayBase_hkRelocationInfo_Global* table, HashSlot* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(slot, alloc, table, n, 0x20);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkRelocationInfo_Global_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkRelocationInfo_Global_reserve::Global>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1417e1d10  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_WriteLocation_reserve {

@@ -3276,25 +3276,11 @@ template void hkArrayBase<ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo
 
 // @f4 0x141a74140  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hknpCharacterRigidBody_ContactPointInfo {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct ContactPointInfo {
+    uint64_t f[8];   // size 0x40
 };
-
-int32_t* hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_reserve(hkArrayBase_hknpCharacterRigidBody_ContactPointInfo* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x40);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
 }   // namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_reserve::ContactPointInfo>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a74190  Havok/common/base/types/hkSignalSlots.hxx:58
 namespace ns_hkSignal2_MemberSlot_call_hknpEventHandlerInput_hknpCharacterRigidBody {
@@ -3370,60 +3356,20 @@ void Object::hkSignal2_MemberSlot_call_hknpSolverData_hknpCharacterRigidBody()
 
 // @f4 0x141a741d0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clear {
-// hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clear: sets the 32-bit value at +0x08 to zero.
-// src: reasoned (name unknown)
-struct hkArrayBase_hknpCharacterRigidBody_ContactPointInfo {
-    uint64_t m_data;  // 00
-    uint32_t m_size;  // 08
-
-    void hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clear();
+struct ContactPointInfo {
+    uint64_t f[8];   // size 0x40
 };
-
-void hkArrayBase_hknpCharacterRigidBody_ContactPointInfo::hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clear()
-{
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clear
+template void hkArrayBase<ns_hkArrayBase_hknpCharacterRigidBody_ContactPointInfo_clear::ContactPointInfo>::clear();
 
 // @f4 0x141a741e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpCharacterRigidBody {
-// src: reasoned name unknown; kept as the placeholder.
-
-// Allocator interface whose fifth virtual releases a block of a given byte size.
-struct hkMemoryAllocator {
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* block, uint32_t bytes);
+struct ContactPointInfo {
+    uint64_t f[8];   // size 0x40
 };
-
-extern uint8_t hkContainerHeapAllocator_s_alloc[];
-
-// Array of 64-byte elements; the top bit of the capacity marks storage it does not own.
-struct hkArray_hknpCharacterRigidBody_ContactPointInfo {
-    void* m_data;
-    uint32_t m_size;
-    uint32_t m_capacityAndFlags;
-
-    void FreeBuffer() {
-        if (!(m_capacityAndFlags & 0x80000000)) {
-            reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * 64);
-        }
-        m_data = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-
-    void hkArray_clearAndDeallocate_hknpCharacterRigidBody();
-};
-
-// Empties the array and releases its buffer when it owns one.
-void hkArray_hknpCharacterRigidBody_ContactPointInfo::hkArray_clearAndDeallocate_hknpCharacterRigidBody()
-{
-    m_size = 0;
-    FreeBuffer();
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hknpCharacterRigidBody
+// src: reasoned name unknown; kept as the placeholder.
+template void hkArray<ns_hkArray_clearAndDeallocate_hknpCharacterRigidBody::ContactPointInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141a74240  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_expandOne {
@@ -3698,17 +3644,8 @@ template void hkArray<ns_hkArray_pushBack_hknpCharacterRigidBody::ContactPointIn
 
 // @f4 0x141a74560  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_hknpCharacterRigidBody {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray_hknpCharacterRigidBody_ContactPointInfo { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_reserve_hknpCharacterRigidBody(hkArray_hknpCharacterRigidBody_ContactPointInfo* self, int32_t* res, int size) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 0x40);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
+struct ContactPointInfo {
+    uint64_t f[8];   // size 0x40
+};
 }   // namespace ns_hkArray_reserve_hknpCharacterRigidBody
+template hkResult hkArray<ns_hkArray_reserve_hknpCharacterRigidBody::ContactPointInfo, hkContainerHeapAllocator>::reserve(int);

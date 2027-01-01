@@ -1040,40 +1040,12 @@ template void hkArray<ns_hkArray_clearAndDeallocate_hkgpCgoInternal_EdgeInfo_hkC
 
 // @f4 0x14197f170  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_HTriangle {
-// The heap every array's block comes from: an object with a virtual free entry.
-class hkMemoryAllocator {
-public:
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* block, uint32_t bytes);
+struct HTriangle {
+    uint64_t f[1];   // size 0x8
 };
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-// An array of pointers: its block, the number in use, and the capacity with its flag bits.
-struct hkArray_hkgpCgoInternal_HTriangle {
-    void** m_data;
-    uint32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-// Empties the array, frees its block when the array owns it, and marks it as owning nothing.
-void hkArray_clearAndDeallocate_hkgpCgoInternal(hkArray_hkgpCgoInternal_HTriangle* array)
-{
-    int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0)
-    {
-        uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
-        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(array->m_data, bytes);
-    }
-    array->m_data = 0;
-    array->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
-}
 }   // namespace ns_hkArray_clearAndDeallocate_HTriangle
+// The heap every array's block comes from: an object with a virtual free entry.
+template void hkArray<ns_hkArray_clearAndDeallocate_HTriangle::HTriangle, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14197f1d0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkSortedTree_16 {
@@ -1125,40 +1097,12 @@ template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 
 // @f4 0x14197f230  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkgpCgoInternal_Set_hkContainerHeapAllocator_clearAndDeallocate {
-// The heap every array's block comes from: an object with a virtual free entry.
-class hkMemoryAllocator {
-public:
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* block, uint32_t bytes);
+struct Set {
+    uint64_t f[1];   // size 0x8
 };
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-// An array of pointers: its block, the number in use, and the capacity with its flag bits.
-struct hkArray_hkgpCgoInternal_Set {
-    void** m_data;
-    uint32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-// Empties the array, frees its block when the array owns it, and marks it as owning nothing.
-void hkArray_hkgpCgoInternal_Set_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hkgpCgoInternal_Set* array)
-{
-    int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0)
-    {
-        uint32_t bytes = static_cast<uint32_t>(capacityAndFlags & 0x3fffffff) * sizeof(void*);
-        hkMemoryAllocator* allocator = reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc);
-        allocator->bufFree(array->m_data, bytes);
-    }
-    array->m_data = 0;
-    array->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
-}
 }   // namespace ns_hkArray_hkgpCgoInternal_Set_hkContainerHeapAllocator_clearAndDeallocate
+// The heap every array's block comes from: an object with a virtual free entry.
+template void hkArray<ns_hkArray_hkgpCgoInternal_Set_hkContainerHeapAllocator_clearAndDeallocate::Set, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14197f290  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_TriangleInfo {

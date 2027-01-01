@@ -3141,47 +3141,19 @@ template void hkArrayBase<ns_hkArrayBase_hknpCharacterProxy_TriggerShape_pushBac
 
 // @f4 0x141a70690  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpCharacterProxy_ObjectInteraction_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hknpCharacterProxy_ObjectInteraction {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct ObjectInteraction {
+    uint64_t f[6];   // size 0x30
 };
-
-int32_t* hkArrayBase_hknpCharacterProxy_ObjectInteraction_reserve(hkArrayBase_hknpCharacterProxy_ObjectInteraction* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x30);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
 }   // namespace ns_hkArrayBase_hknpCharacterProxy_ObjectInteraction_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpCharacterProxy_ObjectInteraction_reserve::ObjectInteraction>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a706e0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkSurfaceConstraintInfo_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hkSurfaceConstraintInfo {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hkSurfaceConstraintInfo {
+    uint64_t f[8];   // size 0x40
 };
-
-int32_t* hkArrayBase_hkSurfaceConstraintInfo_reserve(hkArrayBase_hkSurfaceConstraintInfo* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x40);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
 }   // namespace ns_hkArrayBase_hkSurfaceConstraintInfo_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkSurfaceConstraintInfo_reserve::hkSurfaceConstraintInfo>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a70730  Havok/common/base/container/array/hkarray.inl:76
 template hkResult hkArrayBase<hkSurfaceConstraintInteraction>::_reserve(hkMemoryAllocator&, int);
@@ -3255,71 +3227,35 @@ template void hkArrayBase<hknpCharacterProxyListener*>::clear();
 
 // @f4 0x141a70880  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpCharacterProxy_Contact_clear {
-// hkArrayBase_hknpCharacterProxy_Contact_clear: sets the 32-bit value at +0x08 to zero.
-// src: reasoned (name unknown)
-struct hkArrayBase_hknpCharacterProxy_Contact {
-    uint64_t m_data;  // 00
-    uint32_t m_size;  // 08
-
-    void hkArrayBase_hknpCharacterProxy_Contact_clear();
+struct Contact {
+    uint64_t f[8];   // size 0x40
 };
-
-void hkArrayBase_hknpCharacterProxy_Contact::hkArrayBase_hknpCharacterProxy_Contact_clear()
-{
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_hknpCharacterProxy_Contact_clear
+template void hkArrayBase<ns_hkArrayBase_hknpCharacterProxy_Contact_clear::Contact>::clear();
 
 // @f4 0x141a70890  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpCharacterProxyInternals_TriggerHit_clear {
-// hkArrayBase_hknpCharacterProxyInternals_TriggerHit_clear: sets the 32-bit value at +0x08 to zero.
-// src: reasoned (name unknown)
-struct hkArrayBase_hknpCharacterProxyInternals_TriggerHit {
-    uint64_t m_data;  // 00
-    uint32_t m_size;  // 08
-
-    void hkArrayBase_hknpCharacterProxyInternals_TriggerHit_clear();
+struct TriggerHit {
+    uint64_t f[2];   // size 0x10
 };
-
-void hkArrayBase_hknpCharacterProxyInternals_TriggerHit::hkArrayBase_hknpCharacterProxyInternals_TriggerHit_clear()
-{
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_hknpCharacterProxyInternals_TriggerHit_clear
+template void hkArrayBase<ns_hkArrayBase_hknpCharacterProxyInternals_TriggerHit_clear::TriggerHit>::clear();
 
 // @f4 0x141a708a0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hknpCharacterProxy_TriggerShape_clear {
-// hkArrayBase_hknpCharacterProxy_TriggerShape_clear: sets the 32-bit value at +0x08 to zero.
-// src: reasoned (name unknown)
-struct hkArrayBase_hknpCharacterProxy_TriggerShape {
-    uint64_t m_data;  // 00
-    uint32_t m_size;  // 08
-
-    void hkArrayBase_hknpCharacterProxy_TriggerShape_clear();
+struct TriggerShape {
+    uint32_t f[3];   // size 0xc
 };
-
-void hkArrayBase_hknpCharacterProxy_TriggerShape::hkArrayBase_hknpCharacterProxy_TriggerShape_clear()
-{
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_hknpCharacterProxy_TriggerShape_clear
+template void hkArrayBase<ns_hkArrayBase_hknpCharacterProxy_TriggerShape_clear::TriggerShape>::clear();
 
 // @f4 0x141a708b0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkSurfaceConstraintInfo_clear {
-// hkArrayBase_hkSurfaceConstraintInfo_clear: sets the 32-bit value at +0x08 to zero.
-// src: reasoned (name unknown)
-struct hkArrayBase_hkSurfaceConstraintInfo {
-    uint64_t m_data;  // 00
-    uint32_t m_size;  // 08
-
-    void hkArrayBase_hkSurfaceConstraintInfo_clear();
+struct hkSurfaceConstraintInfo {
+    uint64_t f[8];   // size 0x40
 };
-
-void hkArrayBase_hkSurfaceConstraintInfo::hkArrayBase_hkSurfaceConstraintInfo_clear()
-{
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_hkSurfaceConstraintInfo_clear
+template void hkArrayBase<ns_hkArrayBase_hkSurfaceConstraintInfo_clear::hkSurfaceConstraintInfo>::clear();
 
 // @f4 0x141a708c0  Havok/common/base/container/array/hkarray.inl:90
 template void hkArrayBase<hkSurfaceConstraintInteraction>::clear();
@@ -3330,25 +3266,11 @@ template void hkArray<hknpCharacterProxyListener*, hkContainerHeapAllocator>::cl
 
 // @f4 0x141a70930  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_Contact {
-struct hkArray_hknpCharacterProxy_Contact {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Contact {
+    uint64_t f[8];   // size 0x40
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_Contact(hkArray_hknpCharacterProxy_Contact* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 64);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_Contact
+template void hkArray<ns_hkArray_clearAndDeallocate_Contact::Contact, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141a70990  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpCharacterProxyInternals {
@@ -3361,46 +3283,19 @@ template void hkArray<ns_hkArray_clearAndDeallocate_hknpCharacterProxyInternals:
 
 // @f4 0x141a709f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_TriggerShape {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hknpCharacterProxy_TriggerShape {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct TriggerShape {
+    uint32_t f[3];   // size 0xc
 };
-
-void hkArray_clearAndDeallocate_TriggerShape(hkArray_hknpCharacterProxy_TriggerShape* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 12);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_TriggerShape
+template void hkArray<ns_hkArray_clearAndDeallocate_TriggerShape::TriggerShape, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141a70a50  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkSurfaceConstraintInfo {
-struct hkArray_hkSurfaceConstraintInfo {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hkSurfaceConstraintInfo {
+    uint64_t f[8];   // size 0x40
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hkSurfaceConstraintInfo(hkArray_hkSurfaceConstraintInfo* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 64);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hkSurfaceConstraintInfo
+template void hkArray<ns_hkArray_clearAndDeallocate_hkSurfaceConstraintInfo::hkSurfaceConstraintInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141a70ab0  Havok/common/base/container/array/hkarray.h:343
 template void hkArray<hkSurfaceConstraintInteraction, hkContainerHeapAllocator>::clearAndDeallocate();
@@ -3462,20 +3357,11 @@ template void hkArray<ns_hkArray_pushBack_hknpCharacterProxy::TriggerShape, hkCo
 
 // @f4 0x141a70e40  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_hknpCharacterProxy {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray_hknpCharacterProxy_ObjectInteraction { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_reserve_hknpCharacterProxy(hkArray_hknpCharacterProxy_ObjectInteraction* self, int32_t* res, int size) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 0x30);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
+struct ObjectInteraction {
+    uint64_t f[6];   // size 0x30
+};
 }   // namespace ns_hkArray_reserve_hknpCharacterProxy
+template hkResult hkArray<ns_hkArray_reserve_hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x141a70f10  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_setSize {

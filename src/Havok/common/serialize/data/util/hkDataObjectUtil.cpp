@@ -1072,33 +1072,11 @@ template void hkArrayBase<hkDataObject_Handle>::_pushBack(hkMemoryAllocator&, co
 
 // @f4 0x1417dd000  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_reserve {
-struct hkArrayBase_hkDataObjectToNative_PointerInfo
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct PointerInfo {
+    uint64_t f[4];   // size 0x20
 };
-
-void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hkDataObjectToNative_PointerInfo* table, int capacity, int mode);
-
-HashSlot* hkArrayBase_hkDataObjectToNative_PointerInfo_reserve(hkArrayBase_hkDataObjectToNative_PointerInfo* table, HashSlot* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(slot, alloc, table, n, 0x20);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkDataObjectToNative_PointerInfo_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkDataObjectToNative_PointerInfo_reserve::PointerInfo>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1417dd050  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:329
 namespace ns_Copier_abortDeepCopy {

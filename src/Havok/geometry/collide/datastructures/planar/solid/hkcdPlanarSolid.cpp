@@ -1769,31 +1769,12 @@ template struct hkArrayBase<Elem>;
 
 // @f4 0x141f32a80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdBspImpl_Job_clearAndDeallocate {
-// src: PC_PDB_2019 0x141f32a80
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* p, int32_t numBytes);
+struct Job {
+    uint32_t f[5];   // size 0x14
 };
-
-struct hkArrayBase {
-    void* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 20u));
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
 }   // namespace ns_hkArrayBase_hkcdBspImpl_Job_clearAndDeallocate
+// src: PC_PDB_2019 0x141f32a80
+template void hkArrayBase<ns_hkArrayBase_hkcdBspImpl_Job_clearAndDeallocate::Job>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f32ad0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkcdBspImpl_MatPoly_clearAndDeallocate {
@@ -2039,61 +2020,11 @@ template void hkArrayBase<hkHandle<unsigned int,268435455,ns_hkArrayBase_pushBac
 
 // @f4 0x141f32e40  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkcdPlanarSolid_Node_pushBack {
-struct hkArrayBase_hkcdPlanarSolid_Node;
-struct Node;
-struct Object3;
-
-struct hkArrayBase_hkcdPlanarSolid_Node
-{
-    void* m_data; // +0x0
-    int m_size; // +0x8
-    int m_capacityAndFlags; // +0xc
+struct Node {
+    uint32_t f[7];   // size 0x1c
 };
-
-struct Node
-{
-    int m_parent; // +0x0
-    int m_left; // +0x4
-    int m_right; // +0x8
-    int m_nextFreeNodeId; // +0xc
-    int m_planeId; // +0x10
-    int m_data; // +0x14
-    int m_typeAndFlags; // +0x18
-};
-
-struct Object3
-{
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
-    int m10; // +0x10
-    int m14; // +0x14
-    int m18; // +0x18
-};
-
-void hkArrayUtil_reserveMore(void*, hkArrayBase_hkcdPlanarSolid_Node*, int);
-
-void hkArrayBase_hkcdPlanarSolid_Node_pushBack(hkArrayBase_hkcdPlanarSolid_Node* apArg1, void* alloc, Node* t)
-{
-    if (apArg1->m_size == (apArg1->m_capacityAndFlags & 0x3fffffff))
-    {
-        hkArrayUtil_reserveMore(alloc, apArg1, 0x1c);
-    }
-    if (((uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 0x1c)) != 0)
-    {
-        Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 0x1c));
-        sub->m0 = t->m_parent;
-        sub->m4 = t->m_left;
-        sub->m8 = t->m_right;
-        sub->mc = t->m_nextFreeNodeId;
-        sub->m10 = t->m_planeId;
-        sub->m14 = t->m_data;
-        sub->m18 = t->m_typeAndFlags;
-    }
-    ++apArg1->m_size;
-}
 }   // namespace ns_hkArrayBase_hkcdPlanarSolid_Node_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkcdPlanarSolid_Node_pushBack::Node>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkcdPlanarSolid_Node_pushBack::Node&);
 
 // @f4 0x141f32ec0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_pushBack_hkArray {
@@ -2180,114 +2111,27 @@ HashSlot* hkArrayBase_reserve_hkcdPlanarSolid(hkArrayBase* table, HashSlot* slot
 
 // @f4 0x141f32ff0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdBspImpl_Job_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct Job {
+    uint32_t f[5];   // size 0x14
 };
-
-struct hkArrayBase_hkcdBspImpl_Job
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
-
-hkResult* hkArrayBase_hkcdBspImpl_Job_reserve(hkArrayBase_hkcdBspImpl_Job* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(reinterpret_cast<HashSlot*>(slot), alloc, reinterpret_cast<HashTable*>(table), n, 0x14);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkcdBspImpl_Job_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkcdBspImpl_Job_reserve::Job>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141f33040  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdBspImpl_MatPoly_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct MatPoly {
+    uint64_t f[1];   // size 0x8
 };
-
-struct hkArrayBase_hkcdBspImpl_MatPoly
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkcdBspImpl_MatPoly_reserve(hkArrayBase_hkcdBspImpl_MatPoly* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkcdBspImpl_MatPoly_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkcdBspImpl_MatPoly_reserve::MatPoly>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141f33090  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdPlanarSolid_Node_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct Node {
+    uint32_t f[7];   // size 0x1c
 };
-
-struct hkArrayBase_hkcdPlanarSolid_Node
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkcdPlanarSolid_Node_reserve(hkArrayBase_hkcdPlanarSolid_Node* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x1C);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkcdPlanarSolid_Node_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkcdPlanarSolid_Node_reserve::Node>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141f330e0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_reserveExactly {
@@ -3312,41 +3156,11 @@ int hkcdBspImpl_MatPoly_less(const unsigned* left, const unsigned* right)
 
 // @f4 0x141f33ea0  Havok/common/base/container/array/hkarray.h:344
 namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_optimizeCapacity {
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reduce(void* lock, void* array, uint32_t itemSize, uint32_t frontCount, uint32_t minCount);
-
-struct hkArray_hkcdPlanarSolid_Node
-{
-    void* m_data;
-    uint32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Node {
+    uint32_t f[7];   // size 0x1c
 };
-
-void hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_optimizeCapacity(hkArray_hkcdPlanarSolid_Node* array, uint32_t numFreeElemsLeft, uint32_t shrinkExact)
-{
-    uint32_t required;
-    if (shrinkExact != 0)
-    {
-        required = numFreeElemsLeft + array->m_size;
-    }
-    else
-    {
-        uint32_t value = numFreeElemsLeft - 1 + array->m_size;
-        value |= value >> 16;
-        value |= value >> 8;
-        value |= value >> 4;
-        value |= value >> 2;
-        value |= value >> 1;
-        required = value + 1;
-    }
-
-    if ((int32_t)required < (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-    {
-        hkArrayUtil_reduce(&hkContainerHeapAllocator_s_alloc, array, 0x1c, 0, required);
-    }
-}
 }   // namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_optimizeCapacity
+template void hkArray<ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_optimizeCapacity::Node, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
 
 // @f4 0x141f33f20  Havok/geometry/collide/datastructures/planar/solid/hkcdPlanarSolid.cpp:314
 struct Out {

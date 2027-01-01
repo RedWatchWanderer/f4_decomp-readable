@@ -210,36 +210,11 @@ template void hkArray<char, hkContainerHeapAllocator>::pushBack(const char&);
 
 // @f4 0x1417f3350  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkDataClass_hkContainerHeapAllocator_pushBack {
-struct hkDataClass { hkDataClassImpl* m_impl; };   // the members used here
-
-// addr: 0x1417f3350
-// src: reasoned from the exported symbol name and instruction flow
-
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkArrayUtilBase {};
-struct hkArrayUtil : hkArrayUtilBase {
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elemSize);
+struct hkDataClass {
+    uint64_t f[1];   // size 0x8
 };
-
-struct hkArray_hkDataClass {
-    uint64_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArray_hkDataClass_hkContainerHeapAllocator_pushBack(hkArray_hkDataClass* array, const hkDataClass* e)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, array, 8);
-
-    uint64_t* slot = &array->m_data[array->m_size];
-    if (slot != 0)
-        *slot = reinterpret_cast<uint64_t>(e->m_impl);
-    ++array->m_size;
-}
 }   // namespace ns_hkArray_hkDataClass_hkContainerHeapAllocator_pushBack
+template void hkArray<ns_hkArray_hkDataClass_hkContainerHeapAllocator_pushBack::hkDataClass, hkContainerHeapAllocator>::pushBack(const ns_hkArray_hkDataClass_hkContainerHeapAllocator_pushBack::hkDataClass&);
 
 // @f4 0x1417f33b0  Havok/common/base/container/pointermap/hkMap.cxx:304
 namespace ns_hkMapBase_hkDataObject_Handle_int_HandleOps_remove_hkXmlTagfileWriter {

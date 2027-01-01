@@ -4029,62 +4029,27 @@ template void hkArrayBase<ns_hkArrayBase_hkbClipTrigger_pushBack::hkbClipTrigger
 
 // @f4 0x1418b01f0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbClipGenerator_Echo_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hkbClipGenerator_Echo {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Echo {
+    uint64_t f[2];   // size 0x10
 };
-
-int32_t* hkArrayBase_hkbClipGenerator_Echo_reserve(hkArrayBase_hkbClipGenerator_Echo* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x10);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
 }   // namespace ns_hkArrayBase_hkbClipGenerator_Echo_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbClipGenerator_Echo_reserve::Echo>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418b0240  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbClipTrigger_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hkbClipTrigger {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hkbClipTrigger {
+    uint64_t f[4];   // size 0x20
 };
-
-int32_t* hkArrayBase_hkbClipTrigger_reserve(hkArrayBase_hkbClipTrigger* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x20);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
 }   // namespace ns_hkArrayBase_hkbClipTrigger_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbClipTrigger_reserve::hkbClipTrigger>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418b0290  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbClipGenerator_Echo_setSize {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-struct hkArrayBase_hkbClipGenerator_Echo { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArrayBase_hkbClipGenerator_Echo_setSize(hkArrayBase_hkbClipGenerator_Echo* self, void* alloc, int numElem) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
-        int32_t res;
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, alloc, self, (numElem < cap2) ? cap2 : numElem, 0x10);
-    }
-    self->m_size = numElem;
-}
+struct Echo {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_hkArrayBase_hkbClipGenerator_Echo_setSize
+template void hkArrayBase<ns_hkArrayBase_hkbClipGenerator_Echo_setSize::Echo>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1418b0440  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkbClipTrigger_clear {
@@ -4134,53 +4099,19 @@ template void hkArrayBase<ns_hkArrayBase_hkbClipTrigger_clear::hkbClipTrigger>::
 
 // @f4 0x1418b04f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkaAnimationSampleOnlyJob {
-extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hkaAnimationSampleOnlyJob_AnimationData {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    // Resets element count to zero and deallocates owned array storage.
-    // src: reasoned name
-    void ClearAndDeallocate();
+struct AnimationData {
+    uint64_t f[30];   // size 0xf0
 };
-
-void hkArray_hkaAnimationSampleOnlyJob_AnimationData::ClearAndDeallocate() {
-    int32_t cap = m_capacityAndFlags;
-    m_size = 0;
-    if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (cap & 0x3fffffff) * 0xf0);
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    } else {
-        m_data = 0;
-        m_capacityAndFlags = (int32_t)0x80000000u;
-    }
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hkaAnimationSampleOnlyJob
+template void hkArray<ns_hkArray_clearAndDeallocate_hkaAnimationSampleOnlyJob::AnimationData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418b0560  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbClipGenerator {
-struct hkArray_hkbClipGenerator_Echo {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Echo {
+    uint64_t f[2];   // size 0x10
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_clearAndDeallocate_hkbClipGenerator(hkArray_hkbClipGenerator_Echo* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 16);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hkbClipGenerator
+template void hkArray<ns_hkArray_clearAndDeallocate_hkbClipGenerator::Echo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418b05c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbClipTrigger_hkContainerHeapAllocator_clearAndDeallocate {
@@ -4565,19 +4496,11 @@ void hkRefPtr_hkbClipTriggerArray_setAndDontIncrementRefCount(hkbClipTriggerArra
 
 // @f4 0x1418b0e60  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_setSize {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray_hkbClipGenerator_Echo { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_setSize(hkArray_hkbClipGenerator_Echo* self, int numElem) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
-        int32_t res;
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 0x10);
-    }
-    self->m_size = numElem;
-}
+struct Echo {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hkbClipGenerator_Echo_hkContainerHeapAllocator_setSize::Echo, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x1418b0ec0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hkbClipTrigger_hkContainerHeapAllocator_setSize {

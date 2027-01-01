@@ -1809,31 +1809,12 @@ void hkArrayBase_hkTaskQueue_PrioritizedTask_clearAndDeallocate(ValueBuffer* buf
 
 // @f4 0x141763d10  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTaskScheduler_TaskInfo_clearAndDeallocate {
-// src: PC_PDB_2019 0x141763d10
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* p, int32_t numBytes);
+struct TaskInfo {
+    uint64_t f[3];   // size 0x18
 };
-
-struct hkArrayBase {
-    void* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
 }   // namespace ns_hkArrayBase_hkTaskScheduler_TaskInfo_clearAndDeallocate
+// src: PC_PDB_2019 0x141763d10
+template void hkArrayBase<ns_hkArrayBase_hkTaskScheduler_TaskInfo_clearAndDeallocate::TaskInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141763d60  Havok/common/base/container/minheap/hkminheap.inl:39
 namespace ns_hkMinHeap_getSmallerChild {
@@ -1870,26 +1851,11 @@ bool hkFreeListArray_isAllocated(int64_t *self,uint8_t index)
 
 // @f4 0x141763db0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkTaskQueue_PrioritizedTask_pushBack {
-struct EntryArray;
-
-struct hkArrayBase_hkTaskQueue_PrioritizedTask {
-    void** m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct PrioritizedTask {
+    uint64_t f[1];   // size 0x8
 };
-void hkArrayUtil_reserveMore(void*,EntryArray*,int32_t);
-
-void hkArrayBase_hkTaskQueue_PrioritizedTask_pushBack(hkArrayBase_hkTaskQueue_PrioritizedTask* array, void* alloc, void** t)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, (EntryArray*)array, 8);
-
-    void** slot = &array->m_data[array->m_size];
-    if (slot != 0)
-        *slot = *t;
-    ++array->m_size;
-}
 }   // namespace ns_hkArrayBase_hkTaskQueue_PrioritizedTask_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkTaskQueue_PrioritizedTask_pushBack::PrioritizedTask>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkTaskQueue_PrioritizedTask_pushBack::PrioritizedTask&);
 
 // @f4 0x141763e10  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkFreeListArrayElement_hkTaskQueue_GraphInfo_reserveExactly {
@@ -2516,28 +2482,11 @@ void hkTaskQueue::EmptyTask::process()
 
 // @f4 0x141764500  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_pushBack {
-struct PtrArray;
-
-struct hkArray_hkTaskQueue_PrioritizedTask {
-    uint64_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct PrioritizedTask {
+    uint64_t f[1];   // size 0x8
 };
-
-extern uint8_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*,PtrArray*,int32_t);
-
-void hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_pushBack(hkArray_hkTaskQueue_PrioritizedTask* array, const uint64_t* e)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (PtrArray*)array, 8);
-
-    uint64_t* slot = &array->m_data[array->m_size];
-    if (slot != 0)
-        *slot = *e;
-    ++array->m_size;
-}
 }   // namespace ns_hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_pushBack
+template void hkArray<ns_hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_pushBack::PrioritizedTask, hkContainerHeapAllocator>::pushBack(const ns_hkArray_hkTaskQueue_PrioritizedTask_hkContainerHeapAllocator_pushBack::PrioritizedTask&);
 
 // @f4 0x141764560  Havok/common/base/container/freelistarray/hkfreelistarray.inl:138
 namespace ns_hkFreeListArray_release_hkTaskQueue {

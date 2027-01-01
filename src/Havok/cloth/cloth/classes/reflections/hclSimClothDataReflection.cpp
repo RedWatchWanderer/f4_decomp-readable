@@ -428,29 +428,11 @@ template void hkArrayBase<hclSimClothPose const*>::_clearAndDeallocate(hkMemoryA
 
 // @f4 0x141e007e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate {
-typedef void* Element;
-struct hkMemoryAllocator {
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void*, int);
+struct CollidablePinchingData {
+    uint64_t f[1];   // size 0x8
 };
-struct hkArrayBase_hclSimClothData_CollidablePinchingData {
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
-void hkArrayBase_hclSimClothData_CollidablePinchingData::hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclSimClothData_CollidablePinchingData_clearAndDeallocate::CollidablePinchingData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141e00840  Havok/common/base/container/array/hkarray.inl:169
 class MemoryAllocator
@@ -491,80 +473,20 @@ template void hkArray<hclSimClothPose const*, hkContainerHeapAllocator>::clearAn
 
 // @f4 0x141e009a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_CollidablePinchingData {
-// The engine's memory manager virtual table; Deallocate is its fifth slot.  src: reasoned name
-struct MemoryManagerVtbl {
-    void (*unknown00)();  // 0x00
-    void (*unknown08)();  // 0x08
-    void (*unknown10)();  // 0x10
-    void (*unknown18)();  // 0x18
-    void (*Deallocate)(void* self, void* block, uint32_t size);  // 0x20
+struct CollidablePinchingData {
+    uint64_t f[1];   // size 0x8
 };
-
-extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];  // the memory manager object (its vtable pointer comes first)
-
-// A heap block with its element count and a capacity whose top bit marks an owned block.  src: reasoned name
-struct hkArray_hclSimClothData_CollidablePinchingData {
-    void* m_data;        // 0x00
-    int32_t m_size;     // 0x08
-    int32_t m_capacityAndFlags;  // 0x0c
-};
-
-// Releases the block when the capacity says it is owned.  src: reasoned name
-void Buffer_Clear(hkArray_hclSimClothData_CollidablePinchingData* self)
-{
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        uint32_t elements = (uint32_t)self->m_capacityAndFlags & 0x3fffffff;
-        (*(MemoryManagerVtbl**)hkContainerHeapAllocator_s_alloc)->Deallocate(hkContainerHeapAllocator_s_alloc, self->m_data, elements * 8);
-        self->m_data = NULL;
-        self->m_capacityAndFlags = (int32_t)0x80000000u;
-        return;
-    }
-    self->m_data = NULL;
-    self->m_capacityAndFlags = (int32_t)0x80000000u;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_CollidablePinchingData
+// The engine's memory manager virtual table; Deallocate is its fifth slot.  src: reasoned name
+template void hkArray<ns_hkArray_clearAndDeallocate_CollidablePinchingData::CollidablePinchingData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141e00a00  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ParticleData {
-struct hkMemoryAllocator
-{
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* block, int32_t size); // slot 4
+struct ParticleData {
+    uint64_t f[2];   // size 0x10
 };
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& GetAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// An array of 16-byte items.
-struct hkArray_hclSimClothData_ParticleData
-{
-    void hkArray_clearAndDeallocate_hclSimClothData();
-
-    void*   m_data;             // 0x00
-    int32_t m_size;             // 0x08
-    int32_t m_capacityAndFlags; // 0x0C, negative when the storage is not owned
-};
-
-// Empties the array and frees its storage.
-void hkArray_hclSimClothData_ParticleData::hkArray_clearAndDeallocate_hclSimClothData()
-{
-    m_size = 0;
-    if (m_capacityAndFlags >= 0)
-    {
-        GetAllocator().bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 16);
-    }
-    m_data = NULL;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_ParticleData
+template void hkArray<ns_hkArray_clearAndDeallocate_ParticleData::ParticleData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0dd80  Havok/cloth/cloth/classes/reflections/hclSimClothDataReflection.cpp:444
 namespace ns_init_hclSimClothDataClass {

@@ -303,41 +303,13 @@ HashSlot* hkArrayBase_hkbHandIkControlsModifier_Hand_reserve(HashTable* table, H
 
 // @f4 0x141ee0ad0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbHandIkControlsModifier {
+struct Hand {
+    uint64_t f[14];   // size 0x70
+};
+}   // namespace ns_hkArray_clearAndDeallocate_hkbHandIkControlsModifier
 // addr: 0x1400603a0
 // src: reasoned name
-
-class hkMemoryAllocator {
-public:
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* block, uint32_t bytes);
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkArray_hkbHandIkControlsModifier_Hand {
-    void* m_data;
-    uint32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-
-void hkArray_clearAndDeallocate_hkbHandIkControlsModifier(hkArray_hkbHandIkControlsModifier_Hand* buffer)
-{
-    int32_t count = buffer->m_capacityAndFlags;
-    buffer->m_size = 0;
-    if (count >= 0)
-    {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 0x70;
-        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->m_data, bytes);
-    }
-    buffer->m_data = 0;
-    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
-}
-}   // namespace ns_hkArray_clearAndDeallocate_hkbHandIkControlsModifier
+template void hkArray<ns_hkArray_clearAndDeallocate_hkbHandIkControlsModifier::Hand, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ee0b30  Havok/common/base/container/array/hkarray.inl:99
 namespace ns_hkArrayBase_hkbHandIkControlsModifier_Hand_copy {

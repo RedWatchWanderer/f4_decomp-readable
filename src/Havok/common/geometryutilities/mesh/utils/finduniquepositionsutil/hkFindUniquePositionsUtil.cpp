@@ -340,27 +340,11 @@ LocalHashSlot* hkArrayBase_hkFindUniquePositionsUtil_Entry_reserve(LocalHashTabl
 
 // @f4 0x141ffcab0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkFindUniquePositionsUtil {
-struct QwordArray;
-
-struct hkArray_hkFindUniquePositionsUtil_Entry {
-    uint64_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Entry {
+    uint64_t f[1];   // size 0x8
 };
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
-
-uint64_t* hkArray_expandOne_hkFindUniquePositionsUtil(hkArray_hkFindUniquePositionsUtil_Entry* array)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 8);
-
-    uint64_t* slot = &array->m_data[array->m_size];
-    array->m_size++;
-    return slot;
-}
 }   // namespace ns_hkArray_expandOne_hkFindUniquePositionsUtil
+template ns_hkArray_expandOne_hkFindUniquePositionsUtil::Entry& hkArray<ns_hkArray_expandOne_hkFindUniquePositionsUtil::Entry, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141ffcba0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkFindUniquePositionsUtil_Entry_hkContainerHeapAllocator_reserve {

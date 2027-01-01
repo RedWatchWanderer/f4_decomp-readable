@@ -10281,38 +10281,12 @@ template void hkArrayBase<hkHandle<unsigned short,65535,hknpIslandIdDiscriminant
 
 // @f4 0x141759e30  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpDeactivatedIsland_ActivationInfo_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141759e30)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
+struct ActivationInfo {
+    uint64_t f[2];   // size 0x10
 };
-
-struct Elem {
-    uint64_t f[2];
-};
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hknpDeactivatedIsland_ActivationInfo_clearAndDeallocate
+// src: PC_PDB_2019 0x14005f6c0 (twin 0x141759e30)
+template void hkArrayBase<ns_hkArrayBase_hknpDeactivatedIsland_ActivationInfo_clearAndDeallocate::ActivationInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141759e90  Havok/common/base/container/array/hkarray.inl:169
 // src: PC_PDB_2019 0x14005f6c0 (twin 0x141759e90)
@@ -10532,45 +10506,11 @@ template void hkArray<hkHandle<unsigned short,65535,hknpIslandIdDiscriminant>, h
 
 // @f4 0x14175a320  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ActivationInfo {
-class hkContainerHeapAllocator {
-public:
-    virtual void slot0();
-    virtual void blockAlloc();
-    virtual void slot2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* ptr, int numBytes);
+struct ActivationInfo {
+    uint64_t f[2];   // size 0x10
 };
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-namespace hknpDeactivatedIsland {
-
-class ActivationInfo;
-
-}
-
-
-template <typename T, typename A>
-class hkArray : public hkArrayBase<T> {
-public:
-    void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x14175a320
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-    this->m_size = 0;
-    if (this->m_capacityAndFlags >= 0) {
-        hkContainerHeapAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(this->m_data, (this->m_capacityAndFlags & 0x3fffffff) * 16);
-    }
-    this->m_data = nullptr;
-    this->m_capacityAndFlags = static_cast<int>(0x80000000u);
-}
-
-template class hkArray<hknpDeactivatedIsland::ActivationInfo, hkContainerHeapAllocator>;
 }   // namespace ns_hkArray_clearAndDeallocate_ActivationInfo
+template void hkArray<ns_hkArray_clearAndDeallocate_ActivationInfo::ActivationInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14175a380  Havok/common/base/container/array/hkarray.h:343
 // src: PC_PDB_2019 0x140060630 (twin 0x14175a380)

@@ -1261,115 +1261,23 @@ void* hknpSpaceSplitter::hknpSpaceSplitter_scalar_deleting_dtor(uint32_t flags)
 
 // @f4 0x141778ac0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpSpaceSplitter_Link_clearAndDeallocate {
-// src: PC_PDB_2019 0x141778ac0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
+struct Link {
+    uint16_t f[1];   // size 0x2
 };
-
-struct StandIn
-{
-	unsigned short m_value;
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void _clearAndDeallocate(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x141778ac0
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-	T* pData = m_data;
-	for (int i = m_size - 1; i >= 0; --i)
-		pData[i].~T();
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template class hkArrayBase<StandIn>;
 }   // namespace ns_hkArrayBase_hknpSpaceSplitter_Link_clearAndDeallocate
+// src: PC_PDB_2019 0x141778ac0
+template void hkArrayBase<ns_hkArrayBase_hknpSpaceSplitter_Link_clearAndDeallocate::Link>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141778b20  Havok/common/base/container/array/hkarray.inl:274
 template void hkArrayBase<unsigned char>::_pushBack(hkMemoryAllocator&, const unsigned char&);
 
 // @f4 0x141778b70  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpSpaceSplitter_Link_pushBack {
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and hkArray.inl,
-// Common/Base/Container/Array/hkArrayUtil.h and hkArrayUtil.inl
-// src: PC_PDB_2019 0x1414e1240 (the real name: void hkArrayBase<struct hknpMotionPropertiesId>::_pushBack(class hkMemoryAllocator &,struct hknpMotionPropertiesId const &)); 0x1414d7200 (hkArrayUtil::_reserveMore)
-
-struct hknpMotionPropertiesId
-{
-    uint8_t unknown000[0x2];
+struct Link {
+    uint16_t f[1];   // size 0x2
 };
-
-class hkMemoryAllocator;
-
-namespace hkTrait
-{
-    struct TypeIsClass
-    {
-    };
-}
-
-struct hkArrayUtil
-{
-    static void _reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);
-
-    template <typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy, hkTrait::TypeIsClass)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T(tcopy);
-        }
-    }
-};
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = int(0x3FFFFFFF) };
-
-    int getCapacity() const { return (m_capacityAndFlags & static_cast<int>(CAPACITY_MASK)); }
-    void _pushBack(hkMemoryAllocator& alloc, const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// hkArrayBase<T>::_pushBack (src: PC_PDB_2019 0x1414e1240); f4check binds no target at this address under the map's name, so the function keeps its placeholder.
-template <typename T>
-void hkArrayBase<T>::_pushBack(hkMemoryAllocator& alloc, const T& t)
-{
-    if (m_size == getCapacity())
-    {
-        hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-    }
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t, hkTrait::TypeIsClass());
-    m_size++;
-}
-
-template void hkArrayBase<hknpMotionPropertiesId>::_pushBack(hkMemoryAllocator& alloc, const hknpMotionPropertiesId& t);
 }   // namespace ns_hkArrayBase_hknpSpaceSplitter_Link_pushBack
+template void hkArrayBase<ns_hkArrayBase_hknpSpaceSplitter_Link_pushBack::Link>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hknpSpaceSplitter_Link_pushBack::Link&);
 
 // @f4 0x141778bd0  Havok/common/base/container/array/hkarray.inl:76
 struct HashTable
@@ -1401,94 +1309,20 @@ HashSlot* hkArrayBase_hknpSpaceSplitter_Link_reserve(HashTable* table, HashSlot*
 
 // @f4 0x141778c20  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpSpaceSplitter_Link_setSize {
-struct Elem {
-    uint8_t unk00[2];
+struct Link {
+    uint16_t f[1];   // size 0x2
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141778c20
-template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
 }   // namespace ns_hkArrayBase_hknpSpaceSplitter_Link_setSize
+template void hkArrayBase<ns_hkArrayBase_hknpSpaceSplitter_Link_setSize::Link>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141778cd0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpSpaceSplitter {
-// src: PC_PDB_2019 0x141778cd0
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
+struct Link {
+    uint16_t f[1];   // size 0x2
 };
-
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-namespace hknpSpaceSplitter
-{
-	class Link;
-}
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-	void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x141778cd0
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 2);
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-// src: PC_PDB_2019 0x141778cd0
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 2);
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template void hkArray<hknpSpaceSplitter::Link, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_hknpSpaceSplitter
+// src: PC_PDB_2019 0x141778cd0
+template void hkArray<ns_hkArray_clearAndDeallocate_hknpSpaceSplitter::Link, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141778da0  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.h:180
 namespace ns_hknpSingleCellSpaceSplitter_onShiftWorld {
@@ -1593,32 +1427,8 @@ template void hkArray<hknpMotionPropertiesId, hkContainerTempAllocator>::pushBac
 
 // @f4 0x141778e60  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpSpaceSplitter_Link_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator {};
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
+struct Link {
+    uint16_t f[1];   // size 0x2
 };
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct LocalAlloc {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-struct Elem {
-    uint8_t unk00[2];
-};
-template <typename T, typename Alloc>
-class hkArray : public hkArrayBase<T> {
-public:
-    void setSize(int n);
-};
-
-// src: PC_PDB_2019 0x141778e60
-template <>
-void hkArray<Elem, LocalAlloc>::setSize(int size) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = 2 * cap;
-        int newCap = (size < cap2) ? cap2 : size;
-        hkArrayUtil::_reserve(LocalAlloc::get(), this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_hknpSpaceSplitter_Link_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hknpSpaceSplitter_Link_hkContainerHeapAllocator_setSize::Link, hkContainerHeapAllocator>::setSize(int);

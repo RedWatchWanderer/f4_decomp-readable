@@ -1953,31 +1953,12 @@ void hkArrayBase_hknpCsContactJacRange_clearAndDeallocate(ValueBuffer* buffer, h
 
 // @f4 0x14177d890  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_ConstraintGroup {
-// src: PC_PDB_2019 0x14177d890
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* p, int32_t numBytes);
+struct ConstraintGroup {
+    uint32_t f[3];   // size 0xc
 };
-
-struct hkArrayBase {
-    void* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 12u));
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
 }   // namespace ns_hkArrayBase_clearAndDeallocate_ConstraintGroup
+// src: PC_PDB_2019 0x14177d890
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_ConstraintGroup::ConstraintGroup>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14177d8e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_ConstraintState {
@@ -2043,24 +2024,11 @@ template void hkArrayBase<ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_clearA
 
 // @f4 0x14177da90  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkTaskGraph_Dependency_expandOne {
-struct LocalIntArray;
-
-struct hkArrayBase_hkTaskGraph_Dependency
-{
-    int32_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Dependency {
+    uint32_t f[1];   // size 0x4
 };
-void hkArrayUtil_reserveMore(void*,LocalIntArray*,uint32_t);
-
-int32_t* hkArrayBase_hkTaskGraph_Dependency_expandOne(hkArrayBase_hkTaskGraph_Dependency* array, void* alloc)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, (LocalIntArray*)array, 4);
-
-    return array->m_data + array->m_size++;
-}
 }   // namespace ns_hkArrayBase_hkTaskGraph_Dependency_expandOne
+template ns_hkArrayBase_hkTaskGraph_Dependency_expandOne::Dependency& hkArrayBase<ns_hkArrayBase_hkTaskGraph_Dependency_expandOne::Dependency>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x14177dae0  Havok/physics/physics/dynamics/simulation/multithreaded/hknpPrepare2ndRoundNarrowPhaseTask.h:40
 namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_addCommands {
@@ -2564,28 +2532,11 @@ template hkArrayOut<hknpNarrowPhaseTask::ThreadOutput, hkContainerHeapAllocator>
 
 // @f4 0x14177dfd0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkTaskGraph_Dependency_hkContainerHeapAllocator_expandOne {
-struct hkArray_hkTaskGraph_Dependency
-{
-    int32_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Dependency {
+    uint32_t f[1];   // size 0x4
 };
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(void* lockBase, hkArray_hkTaskGraph_Dependency* array, uint32_t allocatorTag);
-
-int32_t* hkArray_hkTaskGraph_Dependency_hkContainerHeapAllocator_expandOne(hkArray_hkTaskGraph_Dependency* array)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
-
-    int64_t index = (int64_t)(int32_t)array->m_size;
-    int32_t* slot = array->m_data + index;
-    array->m_size = (int32_t)array->m_size + 1;
-    return slot;
-}
 }   // namespace ns_hkArray_hkTaskGraph_Dependency_hkContainerHeapAllocator_expandOne
+template ns_hkArray_hkTaskGraph_Dependency_hkContainerHeapAllocator_expandOne::Dependency& hkArray<ns_hkArray_hkTaskGraph_Dependency_hkContainerHeapAllocator_expandOne::Dependency, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x14177e0d0  Havok/physics/physics/dynamics/world/hknpWorld.inl:77
 namespace ns_hknpWorld_getStepCount {

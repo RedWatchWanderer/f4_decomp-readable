@@ -1489,35 +1489,11 @@ template void hkArrayBase<ns_hkArrayBase_hknpMotion_clearAndDeallocate::hknpMoti
 
 // @f4 0x141760740  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpMotionManager_CellData_reserve {
-struct hkResult {
-    int m_enum;
+struct CellData {
+    uint64_t f[2];   // size 0x10
 };
-
-struct MotionCellData;
-
-struct hkArrayBase_hknpMotionManager_CellData {
-    MotionCellData* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-extern "C" void hkArrayUtil_reserve(hkResult* result, void* alloc, void** data, int n, int alignment);
-
-// hkArrayBase<hknpMotionManager::CellData>::_reserve  // src: PC_PDB_2019 0x141760740
-hkResult* hkArrayBase_hknpMotionManager_CellData_reserve(hkArrayBase_hknpMotionManager_CellData* array, hkResult* result, void* alloc, int n)
-{
-    int capacity = array->m_capacityAndFlags & 0x3FFFFFFF;
-    if (capacity < n) {
-        int doubled = capacity + capacity;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(result, alloc, (void**)&array->m_data, n, 16);
-    } else {
-        result->m_enum = HK_SUCCESS;
-    }
-    return result;
-}
 }   // namespace ns_hkArrayBase_hknpMotionManager_CellData_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpMotionManager_CellData_reserve::CellData>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1417607b0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpMotionManager_CellData_setSize {
@@ -1688,59 +1664,19 @@ template void hkArray<hknpMotionId, hkContainerHeapAllocator>::pushBack(const hk
 
 // @f4 0x141760c00  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_reserve {
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArray_hknpMotionId
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct hknpMotionId {
+    uint32_t f[1];   // size 0x4
 };
-extern uint8_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
-
-HashSlot* hkArray_hknpMotionId_hkContainerHeapAllocator_reserve(hkArray_hknpMotionId* table, HashSlot* slot, int size)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < size)
-    {
-        const int doubled = count * 2;
-        if (size < doubled)
-            size = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 4);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArray_hknpMotionId_hkContainerHeapAllocator_reserve
+template hkResult hkArray<ns_hkArray_hknpMotionId_hkContainerHeapAllocator_reserve::hknpMotionId, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x141760dc0  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap {
-struct CellData;
-struct hkArray_hknpMotionManager_CellData { CellData* m_data; int m_size; int m_capacityAndFlags; };   // the members used here
-
-void hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap(hkArray_hknpMotionManager_CellData* self,hkArray_hknpMotionManager_CellData* a)
-{
-  uint32_t value1;
-  CellData* value2;
-
-  value2 = self->m_data;
-  self->m_data = a->m_data;
-  a->m_data = value2;
-  value1 = self->m_size;
-  self->m_size = a->m_size;
-  a->m_size = value1;
-  value1 = self->m_capacityAndFlags;
-  self->m_capacityAndFlags = a->m_capacityAndFlags;
-  a->m_capacityAndFlags = value1;
-  return;
-}
+struct CellData {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap
+template void hkArray<ns_hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap::CellData, hkContainerHeapAllocator>::swap(hkArray<ns_hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap::CellData,hkContainerHeapAllocator>&);
 
 // @f4 0x141760df0  Havok/common/base/types/hkBaseTypes.h:868
 namespace ns_hkPadSpu_hknpMotionId_val {

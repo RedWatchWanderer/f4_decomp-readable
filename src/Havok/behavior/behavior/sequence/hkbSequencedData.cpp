@@ -465,114 +465,27 @@ hkArray<SequencedEvent, hkContainerHeapAllocator>& hkArray_operator_assign_hkbEv
 
 // @f4 0x141a79ce0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct Sample {
+    uint64_t f[1];   // size 0x8
 };
-
-struct hkArrayBase_hkbBoolVariableSequencedData_Sample
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve(hkArrayBase_hkbBoolVariableSequencedData_Sample* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbBoolVariableSequencedData_Sample_reserve::Sample>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a79d30  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbIntVariableSequencedData_Sample_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct Sample {
+    uint64_t f[1];   // size 0x8
 };
-
-struct hkArrayBase_hkbIntVariableSequencedData_Sample
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkbIntVariableSequencedData_Sample_reserve(hkArrayBase_hkbIntVariableSequencedData_Sample* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkbIntVariableSequencedData_Sample_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbIntVariableSequencedData_Sample_reserve::Sample>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a79d80  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct Sample {
+    uint64_t f[1];   // size 0x8
 };
-
-struct hkArrayBase_hkbRealVariableSequencedData_Sample
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkbRealVariableSequencedData_Sample_reserve(hkArrayBase_hkbRealVariableSequencedData_Sample* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkbRealVariableSequencedData_Sample_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbRealVariableSequencedData_Sample_reserve::Sample>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141a79dd0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_reserve {

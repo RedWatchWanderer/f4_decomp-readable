@@ -7189,33 +7189,11 @@ void hkArrayBase_hknpShapeInstance_pushBack(hkArrayBase_hknpShapeInstance* array
 
 // @f4 0x141d95570  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpBSMaterial_reserve {
-struct hkArrayBase_hknpBSMaterial
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct hknpBSMaterial {
+    uint64_t f[3];   // size 0x18
 };
-
-void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hknpBSMaterial* table, int capacity, int mode);
-
-HashSlot* hkArrayBase_hknpBSMaterial_reserve(hkArrayBase_hknpBSMaterial* table, HashSlot* slot, void* alloc, int n)
-{
-    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (capacity < n)
-    {
-        const int cap2 = capacity * 2;
-        if (n < cap2)
-            n = cap2;
-        hkArrayUtil_reserve(slot, alloc, table, n, 0x18);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hknpBSMaterial_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpBSMaterial_reserve::hknpBSMaterial>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141d955c0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpBSMaterial_setSize {

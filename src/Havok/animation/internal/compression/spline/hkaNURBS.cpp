@@ -2083,36 +2083,12 @@ void ArrayStorage::hkArrayBase_hkaNURBS_Point_clearAndDeallocate(BlockAllocator*
 
 // @f4 0x141fc8410  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkaNURBS_Point_reserve {
-
-// Havok's result code; its constructor makes functions return it through a hidden pointer.
-struct hkResult {
-    enum Value { HK_SUCCESS = 0, HK_FAILURE = 1 };
-    hkResult(Value value) : m_enum(value) {}
-    Value m_enum;
+struct Point {
+    uint64_t f[2];   // size 0x10
 };
-
-extern hkResult hkArrayUtil_reserve(hkMemoryAllocator& alloc, void* array, int capacity, int elementSize);
-
-// An hkArray of 16-byte elements.
-struct hkArrayBase_hkaNURBS_Point {
-    void* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    hkResult reserve(hkMemoryAllocator& alloc, int n);
-};
-
-// src: reasoned name (Havok hkArrayBase::reserve for a 16-byte element: grow to max(n, 2 * capacity))
-hkResult hkArrayBase_hkaNURBS_Point::reserve(hkMemoryAllocator& alloc, int n)
-{
-    int capacity = m_capacityAndFlags & 0x3fffffff;
-    if (capacity < n) {
-        int doubled = 2 * capacity;
-        return hkArrayUtil_reserve(alloc, this, n < doubled ? doubled : n, 16);
-    }
-    return hkResult::HK_SUCCESS;
-}
 }   // namespace ns_hkArrayBase_hkaNURBS_Point_reserve
+// Havok's result code; its constructor makes functions return it through a hidden pointer.
+template hkResult hkArrayBase<ns_hkArrayBase_hkaNURBS_Point_reserve::Point>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141fc8480  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkaNURBS_Point_setSize {
@@ -2183,28 +2159,8 @@ template void hkArray<float, hkContainerHeapAllocator>::swap(hkArray<float,hkCon
 
 // @f4 0x141fc8700  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_swap {
-struct hkArray_hkaNURBS_Point
-{
-    uint64_t m_data;
-    uint32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Point {
+    uint64_t f[2];   // size 0x10
 };
-
-extern "C" void hkArray_hkaNURBS_Point_hkContainerHeapAllocator_swap(hkArray_hkaNURBS_Point* dest, hkArray_hkaNURBS_Point* a)
-{
-    uint64_t src_f00 = a->m_data;
-    uint64_t dest_f00 = dest->m_data;
-    dest->m_data = src_f00;
-    a->m_data = dest_f00;
-
-    uint32_t src_f08 = a->m_size;
-    uint32_t dest_f08 = dest->m_size;
-    dest->m_size = src_f08;
-    a->m_size = dest_f08;
-
-    uint32_t src_f0c = a->m_capacityAndFlags;
-    uint32_t dest_f0c = dest->m_capacityAndFlags;
-    dest->m_capacityAndFlags = src_f0c;
-    a->m_capacityAndFlags = dest_f0c;
-}
 }   // namespace ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_swap
+template void hkArray<ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_swap::Point, hkContainerHeapAllocator>::swap(hkArray<ns_hkArray_hkaNURBS_Point_hkContainerHeapAllocator_swap::Point,hkContainerHeapAllocator>&);

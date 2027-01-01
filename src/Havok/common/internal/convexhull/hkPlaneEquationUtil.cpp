@@ -531,25 +531,11 @@ template void hkArrayBase<ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBac
 
 // @f4 0x1418935d0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack {
-struct hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair {
-    void** m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct hkpPlaneEqnIndexPair {
+    uint64_t f[1];   // size 0x8
 };
-
-void hkArrayUtil_reserveMore(void* lock, hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair* array, int32_t itemSize);
-
-void hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack(hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair* array, void* alloc, void** t)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, array, 8);
-
-    void** slot = &array->m_data[array->m_size];
-    if (slot != 0)
-        *slot = *t;
-    ++array->m_size;
-}
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack::hkpPlaneEqnIndexPair>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkPlaneEquationUtil_hkpPlaneEqnIndexPair_pushBack::hkpPlaneEqnIndexPair&);
 
 // @f4 0x141893650  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_IntersectionPoint {
@@ -633,26 +619,8 @@ template void hkArray<ns_hkArray_pushBack_VisitedEdge::VisitedEdge, hkContainerH
 
 // @f4 0x1418938d0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkpPlaneEqnIndexPair {
-// addr: 0x1418938d0
-// src: reasoned name (hkArray pushBack for an 8-byte element)
-
-struct hkMemoryAllocator;
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-struct hkArray_hkPlaneEquationUtil_hkpPlaneEqnIndexPair {
-    uint64_t* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hkpPlaneEqnIndexPair {
+    uint64_t f[1];   // size 0x8
 };
-
-void hkArray_pushBack_hkpPlaneEqnIndexPair(hkArray_hkPlaneEquationUtil_hkpPlaneEqnIndexPair* array, const uint64_t* e)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, 8);
-    new (array->m_data + array->m_size) uint64_t(*e);
-    array->m_size++;
-}
 }   // namespace ns_hkArray_pushBack_hkpPlaneEqnIndexPair
+template void hkArray<ns_hkArray_pushBack_hkpPlaneEqnIndexPair::hkpPlaneEqnIndexPair, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_hkpPlaneEqnIndexPair::hkpPlaneEqnIndexPair&);

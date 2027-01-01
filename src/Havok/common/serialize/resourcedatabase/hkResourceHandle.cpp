@@ -2157,18 +2157,11 @@ void hkStringMap_hkResourceHandle_hkContainerHeapAllocator_insert(void)
 
 // @f4 0x141efb0b0  Havok/common/base/container/array/hkarray.inl:266
 namespace ns_hkArrayBase_hkResourceHandle_Link_popBack {
-struct hkArrayBase_hkResourceHandle_Link
-{
-    char pad[8];
-    int m_size;
-    void hkArrayBase_hkResourceHandle_Link_popBack(int v);
+struct Link {
+    uint64_t f[4];   // size 0x20
 };
-
-void hkArrayBase_hkResourceHandle_Link::hkArrayBase_hkResourceHandle_Link_popBack(int numToRemove)
-{
-    m_size -= numToRemove;
-}
 }   // namespace ns_hkArrayBase_hkResourceHandle_Link_popBack
+template void hkArrayBase<ns_hkArrayBase_hkResourceHandle_Link_popBack::Link>::popBack(int);
 
 // @f4 0x141efb0c0  Havok/common/base/container/array/hkarray.h:345
 template void hkArray<hkResourceContainer*, hkContainerHeapAllocator>::pushBack(hkResourceContainer* const&);

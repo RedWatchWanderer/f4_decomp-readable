@@ -2316,21 +2316,11 @@ void hkMapBase_operator_delete_ushort(void* p)
 
 // @f4 0x1416e5850  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate {
-// Clears the count and returns owned storage through the allocator.
-struct hkMemoryAllocator {
- virtual void slot0(); virtual void blockAlloc(); virtual void blockFree(); virtual void bufAlloc();
- virtual void bufFree(void*, int);
+struct ScheduledBodyChange {
+    uint32_t f[3];   // size 0xc
 };
-struct hkArrayBase_hknpBodyManager_ScheduledBodyChange {
- void* m_data; int m_size; int m_capacityAndFlags;
- void hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate(hkMemoryAllocator& memory);
-};
-void hkArrayBase_hknpBodyManager_ScheduledBodyChange::hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate(hkMemoryAllocator& alloc) {
- m_size=0;
- if((m_capacityAndFlags&0x80000000)==0) alloc.bufFree(m_data,(m_capacityAndFlags&0x3fffffff)*12);
- m_data=0; m_capacityAndFlags=0x80000000;
-}
 }   // namespace ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_clearAndDeallocate::ScheduledBodyChange>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1416e58a0  Havok/common/base/container/array/hkarray.inl:169
 template void hkArrayBase<hkAabb16>::_clearAndDeallocate(hkMemoryAllocator&);
@@ -2388,43 +2378,12 @@ void hkMapBase_clear_ushort(hkMapBase* self)
 
 // @f4 0x1416e5b90  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpBodyManager {
-// src: reasoned name unknown; kept as the placeholder.
-
-// Allocator interface whose fifth virtual releases a block of a given byte size.
-struct hkMemoryAllocator {
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void bufAlloc();
-    virtual void bufFree(void* block, uint32_t bytes);
+struct ScheduledBodyChange {
+    uint32_t f[3];   // size 0xc
 };
-
-extern uint8_t hkContainerHeapAllocator_s_alloc[];
-
-// Array of 12-byte elements; the top bit of the capacity marks storage it does not own.
-struct hkArray_hknpBodyManager_ScheduledBodyChange {
-    void* m_data;
-    uint32_t m_size;
-    uint32_t m_capacityAndFlags;
-
-    void FreeBuffer() {
-        if (!(m_capacityAndFlags & 0x80000000)) {
-            reinterpret_cast<hkMemoryAllocator*>(hkContainerHeapAllocator_s_alloc)->bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * 12);
-        }
-        m_data = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-
-    void hkArray_clearAndDeallocate_hknpBodyManager();
-};
-
-// Empties the array and releases its buffer when it owns one.
-void hkArray_hknpBodyManager_ScheduledBodyChange::hkArray_clearAndDeallocate_hknpBodyManager()
-{
-    m_size = 0;
-    FreeBuffer();
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hknpBodyManager
+// src: reasoned name unknown; kept as the placeholder.
+template void hkArray<ns_hkArray_clearAndDeallocate_hknpBodyManager::ScheduledBodyChange, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1416e5bf0  Havok/common/base/container/array/hkarray.h:343
 template void hkArray<hkAabb16, hkContainerHeapAllocator>::clearAndDeallocate();

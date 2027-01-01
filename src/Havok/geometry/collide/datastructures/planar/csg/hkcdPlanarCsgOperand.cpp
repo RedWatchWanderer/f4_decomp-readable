@@ -2908,72 +2908,19 @@ HashSlot* hkArrayBase_reserve_hkcdPlanarGeometryPrimitives(hkArrayBase* table, H
 
 // @f4 0x141f02fe0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdPlanarCsgOperand_GeomSource_reserve {
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArrayBase_hkcdPlanarCsgOperand_GeomSource
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct GeomSource {
+    uint64_t f[3];   // size 0x18
 };
-void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
-
-HashSlot* hkArrayBase_hkcdPlanarCsgOperand_GeomSource_reserve(hkArrayBase_hkcdPlanarCsgOperand_GeomSource* table, HashSlot* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 0x18);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkcdPlanarCsgOperand_GeomSource_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkcdPlanarCsgOperand_GeomSource_reserve::GeomSource>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141f03030  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdOperandImpl_SrcPoly_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct SrcPoly {
+    uint64_t f[1];   // size 0x8
 };
-
-struct hkArrayBase_hkcdOperandImpl_SrcPoly
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hkcdOperandImpl_SrcPoly_reserve(hkArrayBase_hkcdOperandImpl_SrcPoly* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 8);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkcdOperandImpl_SrcPoly_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkcdOperandImpl_SrcPoly_reserve::SrcPoly>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141f03080  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_hkArray_0_hkcdPlanarGeometryPolygonCollection_PolygonIdDiscriminant {

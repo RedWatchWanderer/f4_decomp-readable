@@ -51839,57 +51839,20 @@ template hkResult hkArrayBase<hknpShapeKeyMask*>::_reserve(hkMemoryAllocator&, i
 
 // @f4 0x1415717a0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis6_reserve {
-// The table whose live-entry count sits at 0x0C.
-struct hkArrayBase_hkcdStaticTree_Codec3Axis6
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct Codec3Axis6 {
+    uint16_t f[3];   // size 0x6
 };
-
-void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hkcdStaticTree_Codec3Axis6* table, int capacity, int mode);
-
-// Looks up a proportional hash slot, inserting or clearing it as needed.
-HashSlot* hkArrayBase_hkcdStaticTree_Codec3Axis6_reserve(hkArrayBase_hkcdStaticTree_Codec3Axis6* table, HashSlot* slot, void* alloc, int n)
-{
-    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (capacity < n)
-    {
-        const int cap2 = capacity * 2;
-        if (n < cap2)
-            n = cap2;
-        hkArrayUtil_reserve(slot, alloc, table, n, 6);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis6_reserve
+// The table whose live-entry count sits at 0x0C.
+template hkResult hkArrayBase<ns_hkArrayBase_hkcdStaticTree_Codec3Axis6_reserve::Codec3Axis6>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1415717f0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdDynamicTree_CodecRawUlong_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hkcdDynamicTree_CodecRawUlong {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct CodecRawUlong {
+    uint64_t f[8];   // size 0x40
 };
-
-int32_t* hkArrayBase_hkcdDynamicTree_CodecRawUlong_reserve(hkArrayBase_hkcdDynamicTree_CodecRawUlong* self, int32_t* res, void* alloc, int n) {
-    int capacity = self->m_capacityAndFlags & 0x3fffffff;
-    if (capacity < n) {
-        int cap2 = capacity + capacity;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x40);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
 }   // namespace ns_hkArrayBase_hkcdDynamicTree_CodecRawUlong_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkcdDynamicTree_CodecRawUlong_reserve::CodecRawUlong>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141571840  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_hkcdStaticTree {
@@ -51962,18 +51925,11 @@ template hkResult hkArrayBase<unsigned __int64>::_reserve(hkMemoryAllocator&, in
 
 // @f4 0x141571980  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hkcdDynamicTree_CodecRawUlong_reserveExactly {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-struct hkArrayBase_hkcdDynamicTree_CodecRawUlong { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArrayBase_hkcdDynamicTree_CodecRawUlong_reserveExactly(hkArrayBase_hkcdDynamicTree_CodecRawUlong* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        hkArrayUtil_reserve(res, alloc, self, n, 0x40);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
+struct CodecRawUlong {
+    uint64_t f[8];   // size 0x40
+};
 }   // namespace ns_hkArrayBase_hkcdDynamicTree_CodecRawUlong_reserveExactly
+template hkResult hkArrayBase<ns_hkArrayBase_hkcdDynamicTree_CodecRawUlong_reserveExactly::CodecRawUlong>::_reserveExactly(hkMemoryAllocator&, int);
 
 // @f4 0x1415719e0  Havok/common/base/container/array/hkarray.inl:319
 namespace ns_hkArrayBase_unsigned_int_setSize_hknpStaticCompoundShape {
@@ -56098,20 +56054,11 @@ void hkcdDynamicTree_DynamicStorage::hkcdDynamicTree_DynamicStorage_releaseAll_C
 
 // @f4 0x1415777c0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_reserve {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray_hkcdDynamicTree_CodecRawUlong { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_reserve(hkArray_hkcdDynamicTree_CodecRawUlong* self, int32_t* res, int size) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, (size < cap2) ? cap2 : size, 0x40);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
+struct CodecRawUlong {
+    uint64_t f[8];   // size 0x40
+};
 }   // namespace ns_hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_reserve
+template hkResult hkArray<ns_hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_reserve::CodecRawUlong, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x141577820  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_DynamicStoragePtr {
@@ -56135,19 +56082,11 @@ template hkResult hkArray<unsigned __int64, hkContainerHeapAllocator>::reserve(i
 
 // @f4 0x1415778e0  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_reserveExactly_CodecRawUlong {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
-struct hkArray_hkcdDynamicTree_CodecRawUlong { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-int32_t* hkArray_reserveExactly_hkcdDynamicTree(hkArray_hkcdDynamicTree_CodecRawUlong* self, int32_t* res, int size) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < size) {
-        hkArrayUtil_reserve(res, hkContainerHeapAllocator_s_alloc, self, size, 0x40);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
+struct CodecRawUlong {
+    uint64_t f[8];   // size 0x40
+};
 }   // namespace ns_hkArray_reserveExactly_CodecRawUlong
+template hkResult hkArray<ns_hkArray_reserveExactly_CodecRawUlong::CodecRawUlong, hkContainerHeapAllocator>::reserveExactly(int);
 
 // @f4 0x141577930  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreestorages.h:150
 namespace ns_hkcdDynamicTree_DynamicStorage_reserveLeaves_CodecRawUlong {
@@ -56537,30 +56476,13 @@ template void hkArray<unsigned __int64, hkContainerHeapAllocator>::setSize(int, 
 
 // @f4 0x141577f50  Havok/common/base/container/array/hkarray.inl:590
 namespace ns_hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap {
+struct CodecRawUlong {
+    uint64_t f[8];   // size 0x40
+};
+}   // namespace ns_hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap
 // src: PC_PDB_2019 0x141577f50
 // Base layout of the container: data pointer, size, capacity (16 bytes).
-struct hkArray_hkcdDynamicTree_CodecRawUlong
-{
-    unsigned __int64 m_data;
-    unsigned int m_size;
-    unsigned int m_capacityAndFlags;
-};
-
-void hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap(hkArray_hkcdDynamicTree_CodecRawUlong* this_, hkArray_hkcdDynamicTree_CodecRawUlong* a)
-{
-    unsigned __int64 d = this_->m_data;
-    this_->m_data = a->m_data;
-    a->m_data = d;
-
-    unsigned int c = this_->m_size;
-    this_->m_size = a->m_size;
-    a->m_size = c;
-
-    unsigned int s = this_->m_capacityAndFlags;
-    this_->m_capacityAndFlags = a->m_capacityAndFlags;
-    a->m_capacityAndFlags = s;
-}
-}   // namespace ns_hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap
+template void hkArray<ns_hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap::CodecRawUlong, hkContainerHeapAllocator>::swap(hkArray<ns_hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap::CodecRawUlong,hkContainerHeapAllocator>&);
 
 // @f4 0x141577f80  Havok/common/base/container/array/hkarray.inl:590
 template void hkArray<unsigned __int64, hkContainerHeapAllocator>::swap(hkArray<unsigned __int64,hkContainerHeapAllocator>&);

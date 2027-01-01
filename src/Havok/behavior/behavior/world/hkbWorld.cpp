@@ -3388,28 +3388,11 @@ void hkArrayBase_hkbWorldListener_clearAndDeallocate(ValueBuffer* buffer, hkMemo
 
 // @f4 0x1418c5f90  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_clearAndDeallocate {
-
-struct hkArrayBase_hkbSharedEventQueue_QueueEntry {
-    void* m_data;
-    uint32_t m_size;
-    int32_t m_capacityAndFlags;
+struct QueueEntry {
+    uint64_t f[5];   // size 0x28
 };
-
-void hkArrayBase_hkbSharedEventQueue_QueueEntry_clearAndDeallocate(hkArrayBase_hkbSharedEventQueue_QueueEntry* buffer, hkMemoryAllocator* alloc)
-{
-    buffer->m_size = 0;
-    int32_t count = buffer->m_capacityAndFlags;
-    if (count >= 0)
-    {
-        uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 40;
-        alloc->bufFree(buffer->m_data, bytes);
-    }
-    int32_t* countSlot = &buffer->m_capacityAndFlags;
-    void** dataSlot = &buffer->m_data;
-    *countSlot = static_cast<int32_t>(0x80000000u);
-    *dataSlot = 0;
-}
 }   // namespace ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkbSharedEventQueue_QueueEntry_clearAndDeallocate::QueueEntry>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418c5fe0  Havok/common/base/container/array/hkarray.inl:169
 template void hkArrayBase<hkRefPtr<hkbSceneModifier> >::_clearAndDeallocate(hkMemoryAllocator&);

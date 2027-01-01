@@ -201,21 +201,11 @@ void* DeletehclStandardLinkConstraintSetMx(void* object, uint32_t flags) {
 
 // @f4 0x141e028d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclStandardLinkConstraintSetMx_Batch_clearAndDeallocate {
-struct hkArrayBase_hclStandardLinkConstraintSetMx_Batch {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Batch {
+    uint64_t f[32];   // size 0x100
 };
-
-void hkArrayBase_hclStandardLinkConstraintSetMx_Batch_clearAndDeallocate(hkArrayBase_hclStandardLinkConstraintSetMx_Batch* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 256);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hclStandardLinkConstraintSetMx_Batch_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hclStandardLinkConstraintSetMx_Batch_clearAndDeallocate::Batch>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141e02930  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hclStandardLinkConstraintSetMx_Single_clearAndDeallocate {
@@ -265,35 +255,11 @@ template void hkArray<ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSet
 
 // @f4 0x141e02a10  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Single {
-struct MemoryManager;
-
-struct MemoryManagerVtable {
-    void* slots[4];
-    void (*Free)(MemoryManager* manager, void* block, uint32_t size);
+struct Single {
+    uint64_t f[2];   // size 0x10
 };
-
-struct MemoryManager {
-    const MemoryManagerVtable* vtable;
-};
-
-struct hkArray_hclStandardLinkConstraintSetMx_Single {
-    void* m_data;
-    uint32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern MemoryManager hkContainerHeapAllocator_s_alloc;
-
-void hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Single(hkArray_hclStandardLinkConstraintSetMx_Single* array)
-{
-    array->m_size = 0;
-    if ((int)array->m_capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc.vtable->Free(&hkContainerHeapAllocator_s_alloc, array->m_data, (array->m_capacityAndFlags & 0x3fffffff) * 16);
-    }
-    array->m_data = 0;
-    array->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Single
+template void hkArray<ns_hkArray_clearAndDeallocate_hclStandardLinkConstraintSetMx_Single::Single, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b0eda0  Havok/cloth/cloth/classes/reflections/hclStandardLinkConstraintSetMxReflection.cpp:62
 namespace ns_init_hclStandardLinkConstraintSetMxBatchClass {

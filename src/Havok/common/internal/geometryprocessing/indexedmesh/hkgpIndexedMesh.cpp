@@ -2167,28 +2167,13 @@ template void hkArrayBase<ns_hkArrayBase_hkgpIndexedMeshDefinitions_Edge_clearAn
 
 // @f4 0x14197bd00  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkgpIndexedMesh_EdgeMatch_expandOne {
+struct EdgeMatch {
+    uint64_t f[2];   // size 0x10
+};
+}   // namespace ns_hkArrayBase_hkgpIndexedMesh_EdgeMatch_expandOne
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
-
-
-// Grows the array storage when it is full.
-void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-
-
-struct hkArrayBase {
-    hkVector4f* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-hkVector4f& hkArrayBase_hkgpIndexedMesh_EdgeMatch_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
-    }
-    return array->m_data[array->m_size++];
-}
-}   // namespace ns_hkArrayBase_hkgpIndexedMesh_EdgeMatch_expandOne
+template ns_hkArrayBase_hkgpIndexedMesh_EdgeMatch_expandOne::EdgeMatch& hkArrayBase<ns_hkArrayBase_hkgpIndexedMesh_EdgeMatch_expandOne::EdgeMatch>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x14197bd50  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkgpIndexedMesh_SetInfos_expandOne {
@@ -3097,29 +3082,11 @@ void hkArray_clearAndDeallocate_hkgpIndexedMeshDefinitions(hkArray_hkgpIndexedMe
 
 // @f4 0x14197c6f0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkgpIndexedMeshDefinitions_Edge {
-extern "C" char hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hkgpIndexedMeshDefinitions_Edge
-{
-    void* m_data;
-    int m_size;
-    int m_capacityAndFlags;
+struct Edge {
+    uint64_t f[2];   // size 0x10
 };
-
-// src: PC_PDB_2019 0x14197c6f0
-void clearAndDeallocate(hkArray_hkgpIndexedMeshDefinitions_Edge* self)
-{
-    int cap = self->m_capacityAndFlags;
-    self->m_size = 0;
-    if (cap >= 0)
-    {
-        void* p = self->m_data;
-        ((hkMemoryAllocator *)hkContainerHeapAllocator_s_alloc)->bufFree(p, (unsigned int)(cap & 0x3fffffff) * 16u);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hkgpIndexedMeshDefinitions_Edge
+template void hkArray<ns_hkArray_clearAndDeallocate_hkgpIndexedMeshDefinitions_Edge::Edge, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14197c750  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkgpIndexedMesh_EdgeMatch_hkContainerHeapAllocator_expandOne {

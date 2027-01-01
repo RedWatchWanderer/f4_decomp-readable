@@ -173,30 +173,11 @@ template ns_hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_expandOne::hknpMinMaxQuad
 
 // @f4 0x1417c37c0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_reserveExactly {
-struct hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct MinMaxLevel {
+    uint64_t f[3];   // size 0x18
 };
-
-void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel* table, int capacity, int mode);
-
-HashSlot* hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_reserveExactly(hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel* table, HashSlot* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        hkArrayUtil_reserve(slot, alloc, table, n, 0x18);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_reserveExactly
+template hkResult hkArrayBase<ns_hkArrayBase_hknpMinMaxQuadTree_MinMaxLevel_reserveExactly::MinMaxLevel>::_reserveExactly(hkMemoryAllocator&, int);
 
 // @f4 0x1417c3810  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hknpMinMaxQuadTree {
@@ -244,27 +225,8 @@ hknpMinMaxQuadTree::MinMaxLevel& hkArray<hknpMinMaxQuadTree::MinMaxLevel, hkCont
 
 // @f4 0x1417c3890  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_reserveExactly_hknpMinMaxQuadTree {
-struct HashSlot;
-struct HashTable;
-
-extern uint8_t hkContainerHeapAllocator_s_alloc;
-
-struct hkArray_hknpMinMaxQuadTree_MinMaxLevel {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t m_size;
-    int m_capacityAndFlags;
+struct MinMaxLevel {
+    uint64_t f[3];   // size 0x18
 };
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-int* hkArray_reserveExactly_hknpMinMaxQuadTree(hkArray_hknpMinMaxQuadTree_MinMaxLevel* source, int* out, int size)
-{
-    int length = source->m_capacityAndFlags & 0x3fffffff;
-    if (length < size) {
-        hkArrayUtil_reserve((HashSlot*)out, (void*)&hkContainerHeapAllocator_s_alloc, (HashTable*)source, size, 0x18);
-        return out;
-    }
-    *out = 0;
-    return out;
-}
 }   // namespace ns_hkArray_reserveExactly_hknpMinMaxQuadTree
+template hkResult hkArray<ns_hkArray_reserveExactly_hknpMinMaxQuadTree::MinMaxLevel, hkContainerHeapAllocator>::reserveExactly(int);

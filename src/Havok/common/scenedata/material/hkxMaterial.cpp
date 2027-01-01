@@ -189,60 +189,19 @@ void* hkxMaterial_TextureStage_operator_assign(Object2* apArg1, Object* apArg2)
 
 // @f4 0x141ab67c0  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hkxMaterial_Property_expandBy {
-struct hkArrayBase_hkxMaterial_Property {
-    uint64_t* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Property {
+    uint64_t f[1];   // size 0x8
 };
-
-extern "C" void hkArrayUtil_reserve(uint32_t* amount, void* source, hkArrayBase_hkxMaterial_Property* buffer, int32_t requiredCapacity, int32_t elementSize);
-
-uint64_t* hkArrayBase_hkxMaterial_Property_expandBy(hkArrayBase_hkxMaterial_Property* object, void* alloc, uint32_t count)
-{
-    int64_t index = object->m_size;
-    int32_t capacity = object->m_capacityAndFlags & 0x3fffffff;
-    int32_t required = (int32_t)(index + count);
-    if (capacity < required) {
-        capacity += capacity;
-        if (required < capacity) required = capacity;
-        uint32_t newCount;
-        hkArrayUtil_reserve(&newCount, alloc, object, required, 8);
-    }
-    uint64_t* data = object->m_data;
-    object->m_size += (int32_t)count;
-    return data + index;
-}
 }   // namespace ns_hkArrayBase_hkxMaterial_Property_expandBy
+template ns_hkArrayBase_hkxMaterial_Property_expandBy::Property* hkArrayBase<ns_hkArrayBase_hkxMaterial_Property_expandBy::Property>::_expandBy(hkMemoryAllocator&, int);
 
 // @f4 0x141ab6830  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkxMaterial_Property_reserve {
-struct hkArrayBase_hkxMaterial_Property
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct Property {
+    uint64_t f[1];   // size 0x8
 };
-
-void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hkxMaterial_Property* table, int capacity, int mode);
-
-HashSlot* hkArrayBase_hkxMaterial_Property_reserve(hkArrayBase_hkxMaterial_Property* table, HashSlot* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(slot, alloc, table, n, 8);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkxMaterial_Property_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkxMaterial_Property_reserve::Property>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141ab6890  Havok/common/base/container/array/hkarray.h:352
 namespace ns_hkArray_hkxMaterial_Property_hkContainerHeapAllocator_expandBy {

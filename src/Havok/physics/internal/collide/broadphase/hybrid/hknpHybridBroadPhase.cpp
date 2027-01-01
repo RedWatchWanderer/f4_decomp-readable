@@ -723,37 +723,11 @@ hkResult* hkArrayBase_reserve_TraverseHelper(hkArrayBase* table, hkResult* slot,
 
 // @f4 0x14179a810  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkRadixSort_SortData32_reserve {
-struct HashSlotCopy;
-struct HashTableCopy;
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArrayBase_hkRadixSort_SortData32
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct SortData32 {
+    uint64_t f[1];   // size 0x8
 };
-void hkArrayUtil_reserve(HashSlotCopy*,void*,HashTableCopy*,int,int);
-
-HashSlot* hkArrayBase_hkRadixSort_SortData32_reserve(hkArrayBase_hkRadixSort_SortData32* table, HashSlot* slot, void* alloc, int n)
-{
-    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (capacity < n)
-    {
-        const int cap2 = capacity * 2;
-        if (n < cap2)
-            n = cap2;
-        hkArrayUtil_reserve((HashSlotCopy*)(slot), alloc, (HashTableCopy*)(table), n, 8);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkRadixSort_SortData32_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkRadixSort_SortData32_reserve::SortData32>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x14179a870  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_hknpHybridBroadPhase {
@@ -1799,19 +1773,11 @@ template void hkArrayBase<BuildWorkStruct>::popBack(int);
 
 // @f4 0x14179dbd0  Havok/common/base/container/array/hkarray.inl:266
 namespace ns_hkArrayBase_OptimizeStruct_popBack {
-// src: PC_PDB_2019 0x14179dbd0  void hkArrayBase<UpdateWorkStruct>::popBack(int numToRemove)
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    void popBack(int numToRemove);
+struct OptimizeStruct {
+    uint64_t f[4];   // size 0x20
 };
-
-void hkArrayBase::popBack(int numToRemove)
-{
-    m_size -= numToRemove;
-}
 }   // namespace ns_hkArrayBase_OptimizeStruct_popBack
+template void hkArrayBase<ns_hkArrayBase_OptimizeStruct_popBack::OptimizeStruct>::popBack(int);
 
 // @f4 0x14179dbe0  Havok/common/base/container/array/hkarray.inl:266
 template void hkArrayBase<UpdateWorkStruct>::popBack(int);

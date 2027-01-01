@@ -1797,74 +1797,19 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418f8ff0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup_reserve {
-struct HashSlot;
-struct HashTable;
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct ConstraintGroup {
+    uint32_t f[3];   // size 0xc
 };
-
-struct hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup_reserve(hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup* table, hkResult* slot, void* alloc, int n)
-{
-    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (capacity < n)
-    {
-        const int cap2 = capacity * 2;
-        if (n < cap2)
-            n = cap2;
-        hkArrayUtil_reserve((HashSlot*)(slot), alloc, (HashTable*)(table), n, 0xc);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintGroup_reserve::ConstraintGroup>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418f9040  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_reserve {
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct ConstraintState {
+    uint64_t f[1];   // size 0x8
 };
-void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
-
-HashSlot* hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_reserve(hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState* table, HashSlot* slot, void* alloc, int n)
-{
-    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (capacity < n)
-    {
-        const int cap2 = capacity * 2;
-        if (n < cap2)
-            n = cap2;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 8);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_reserve::ConstraintState>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418f9090  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpConstraintAtomSolverSetup_ConstraintState_setSize {
@@ -1958,71 +1903,19 @@ template void hkArray<ns_hkArray_clearAndDeallocate_hknpConstraintAtomSolverSetu
 
 // @f4 0x1418f9380  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_ConstraintGroup {
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArray_hknpConstraintAtomSolverSetup_ConstraintGroup
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct ConstraintGroup {
+    uint32_t f[3];   // size 0xc
 };
-
-extern uint64_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
-
-HashSlot* hkArray_reserve_ConstraintGroup(hkArray_hknpConstraintAtomSolverSetup_ConstraintGroup* table, HashSlot* slot, int size)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < size)
-    {
-        const int doubled = count * 2;
-        if (size < doubled)
-            size = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, (void*)&hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 0xc);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArray_reserve_ConstraintGroup
+template hkResult hkArray<ns_hkArray_reserve_ConstraintGroup::ConstraintGroup, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x1418f93e0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_ConstraintState {
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArray
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct ConstraintState {
+    uint64_t f[1];   // size 0x8
 };
-
-extern void* hkContainerTempAllocator_s_alloc;
-void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
-
-HashSlot* hkArray_reserve_ConstraintState(hkArray* table, HashSlot* slot, int size)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < size)
-    {
-        const int doubled = count * 2;
-        if (size < doubled)
-            size = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerTempAllocator_s_alloc, (LocalHashTable*)table, size, 8);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArray_reserve_ConstraintState
+template hkResult hkArray<ns_hkArray_reserve_ConstraintState::ConstraintState, hkContainerTempAllocator>::reserve(int);
 
 // @f4 0x1418f9490  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerHeapAllocator {

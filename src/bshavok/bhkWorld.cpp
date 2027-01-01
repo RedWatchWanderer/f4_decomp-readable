@@ -14661,46 +14661,19 @@ void hkTaskGraph::clear()
 
 // @f4 0x141d7d310  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ObjectInteraction {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hknpCharacterProxy_ObjectInteraction {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct ObjectInteraction {
+    uint64_t f[6];   // size 0x30
 };
-
-void hkArray_clearAndDeallocate_ObjectInteraction(hkArray_hknpCharacterProxy_ObjectInteraction* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 48);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_ObjectInteraction
+template void hkArray<ns_hkArray_clearAndDeallocate_ObjectInteraction::ObjectInteraction, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141d7d370  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_clearAndDeallocate {
-struct hkArray_hclFullClothJob {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hclFullClothJob {
+    uint64_t f[8];   // size 0x40
 };
-typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
-extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
-
-// src: REASONED; Frees owned physics array storage and resets the header.
-void hkArray_hclFullClothJob_hkContainerHeapAllocator_clearAndDeallocate(hkArray_hclFullClothJob* array) {
-    const int32_t capacityAndFlags = array->m_capacityAndFlags;
-    array->m_size = 0;
-    if (capacityAndFlags >= 0) {
-        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->m_data, (capacityAndFlags & 0x3fffffffu) * 64);
-    }
-    array->m_data = nullptr;
-    array->m_capacityAndFlags = INT32_MIN;
-}
 }   // namespace ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_clearAndDeallocate
+template void hkArray<ns_hkArray_hclFullClothJob_hkContainerHeapAllocator_clearAndDeallocate::hclFullClothJob, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141d7d7f0  bshavok/bhkMemory.h:315
 namespace ns_bhkBlockStreamAllocator_2048_getBytesUsed {

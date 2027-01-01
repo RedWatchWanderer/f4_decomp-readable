@@ -1030,31 +1030,12 @@ template void hkArrayBase<hkVisualDebuggerClient>::_clearAndDeallocate(hkMemoryA
 
 // @f4 0x1419c74a0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkVisualDebuggerTrackedObject_clearAndDeallocate {
-// src: PC_PDB_2019 0x1419c74a0
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* p, int32_t numBytes);
+struct hkVisualDebuggerTrackedObject {
+    uint64_t f[3];   // size 0x18
 };
-
-struct hkArrayBase {
-    void* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
 }   // namespace ns_hkArrayBase_hkVisualDebuggerTrackedObject_clearAndDeallocate
+// src: PC_PDB_2019 0x1419c74a0
+template void hkArrayBase<ns_hkArrayBase_hkVisualDebuggerTrackedObject_clearAndDeallocate::hkVisualDebuggerTrackedObject>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419c74f0  Havok/common/base/container/array/hkarray.inl:351
 template hkVisualDebuggerClient* hkArrayBase<hkVisualDebuggerClient>::_expandBy(hkMemoryAllocator&, int);
@@ -1340,51 +1321,11 @@ template ns_hkArray_hkVisualDebuggerClient_hkContainerHeapAllocator_expandBy::hk
 
 // @f4 0x1419c7b00  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkVisualDebuggerTrackedObject_hkContainerHeapAllocator_expandOne {
-class hkClass;
-
-struct hkVisualDebuggerTrackedObject
-{
-    void* m_ptr;
-    const hkClass* m_class;
-    unsigned __int64 m_tag;
+struct hkVisualDebuggerTrackedObject {
+    uint64_t f[3];   // size 0x18
 };
-
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator {};
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-};
-
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    Element& expandOne();
-};
-
-// src: PC_PDB_2019 0x1419c7b00
-template <>
-hkVisualDebuggerTrackedObject& hkArray<hkVisualDebuggerTrackedObject, hkContainerHeapAllocator>::expandOne()
-{
-    if (m_size == (m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(hkVisualDebuggerTrackedObject));
-    return m_data[m_size++];
-}
 }   // namespace ns_hkArray_hkVisualDebuggerTrackedObject_hkContainerHeapAllocator_expandOne
+template ns_hkArray_hkVisualDebuggerTrackedObject_hkContainerHeapAllocator_expandOne::hkVisualDebuggerTrackedObject& hkArray<ns_hkArray_hkVisualDebuggerTrackedObject_hkContainerHeapAllocator_expandOne::hkVisualDebuggerTrackedObject, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x1419c7c00  Havok/common/base/system/stopwatch/hkStopwatch.inl:94
 extern uint64_t hkStopwatch_getTickCounter(void);
@@ -1572,68 +1513,7 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 }   // namespace ns_hkArray_pushBack_hkClass
 
 // @f4 0x1419c7ec0  Havok/common/base/container/array/hkarray.h:345
-namespace ns_hkArray_hkProcessContext_hkContainerHeapAllocator_pushBack {
-// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
-// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
-// stand-ins until include/ has them.
-
-// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
-
-inline hkMemoryAllocator& ContainerAllocator()
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
-struct hkArrayUtil
-{
-    template <class T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-            t[i] = tcopy;
-    }
-};
-
-// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
-template <class T>
-class hkArray
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void pushBack(const T& t);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
-
-template <class T>
-void hkArray<T>::pushBack(const T& e)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
-    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, e);
-    m_size++;
-}
-
-template void hkArray<uint64_t>::pushBack(const uint64_t& t);
-}   // namespace ns_hkArray_hkProcessContext_hkContainerHeapAllocator_pushBack
+template void hkArray<hkProcessContext*, hkContainerHeapAllocator>::pushBack(hkProcessContext* const&);
 
 // @f4 0x1419c8070  Havok/common/base/container/array/hkarray.inl:215
 template void hkArrayBase<hkStringPtr>::removeAtAndCopy(int);

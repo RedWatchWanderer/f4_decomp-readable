@@ -2450,31 +2450,12 @@ template void hkArrayBase<ns_hkArrayBase_hkGeometryUtils_Node_clearAndDeallocate
 
 // @f4 0x141836dd0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_clearAndDeallocate {
-// src: PC_PDB_2019 0x141836dd0
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* p, int32_t numBytes);
+struct Triangle {
+    uint64_t f[3];   // size 0x18
 };
-
-struct hkArrayBase {
-    void* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_clearAndDeallocate
+// src: PC_PDB_2019 0x141836dd0
+template void hkArrayBase<ns_hkArrayBase_hkGeometryUtils_Node_Triangle_clearAndDeallocate::Triangle>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141836e20  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_weldVerticesVirtualNs_VertexRef_clearAndDeallocate {
@@ -2656,70 +2637,19 @@ void hkArrayBase<hkGeometry::Triangle>::_pushBack(hkMemoryAllocator& alloc, cons
 
 // @f4 0x141837080  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_reserve {
-struct hkResult
-{
-    uint32_t m_enum;
+struct Edge {
+    uint64_t f[7];   // size 0x38
 };
-
-struct hkArrayBase_hkGeometryUtils_Node_Edge
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserve(hkResult* slot, void* key, hkArrayBase_hkGeometryUtils_Node_Edge* table, int capacity, int mode);
-
-hkResult* hkArrayBase_hkGeometryUtils_Node_Edge_reserve(hkArrayBase_hkGeometryUtils_Node_Edge* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(slot, alloc, table, n, 0x38);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Edge_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkGeometryUtils_Node_Edge_reserve::Edge>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418370d0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_reserve {
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArrayBase_hkGeometryUtils_Node_Triangle
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct Triangle {
+    uint64_t f[3];   // size 0x18
 };
-void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
-
-HashSlot* hkArrayBase_hkGeometryUtils_Node_Triangle_reserve(hkArrayBase_hkGeometryUtils_Node_Triangle* table, HashSlot* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 0x18);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkGeometryUtils_Node_Triangle_reserve::Triangle>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141837390  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkGeometryUtils_Node_clear {

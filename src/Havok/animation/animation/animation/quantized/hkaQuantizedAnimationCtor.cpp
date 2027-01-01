@@ -1226,31 +1226,12 @@ template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_DynamicRotation::Dyn
 
 // @f4 0x141faafe0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_DynamicScalar {
-// src: PC_PDB_2019 0x141faafe0
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* p, int32_t numBytes);
+struct DynamicScalar {
+    uint64_t f[6];   // size 0x30
 };
-
-struct hkArrayBase {
-    void* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 48u));
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
 }   // namespace ns_hkArrayBase_clearAndDeallocate_DynamicScalar
+// src: PC_PDB_2019 0x141faafe0
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_DynamicScalar::DynamicScalar>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141fab030  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_Range_clearAndDeallocate {

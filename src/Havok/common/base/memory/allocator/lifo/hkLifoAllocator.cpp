@@ -560,31 +560,12 @@ template void hkArrayBase<void*>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1415075b0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkLifoAllocator {
-// src: PC_PDB_2019 0x1415075b0
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* p, int32_t numBytes);
+struct NonLifoFree {
+    uint64_t f[3];   // size 0x18
 };
-
-struct hkArrayBase {
-    void* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkLifoAllocator
+// src: PC_PDB_2019 0x1415075b0
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hkLifoAllocator::NonLifoFree>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141507600  Havok/common/base/container/array/hkarray.inl:418
 namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_expandAt {
@@ -765,16 +746,8 @@ template void hkArrayBase<void*>::popBack(int);
 
 // @f4 0x141507870  Havok/common/base/container/array/hkarray.inl:266
 namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_popBack {
-// src: PC_PDB_2019 0x141507870  hkArrayBase<hkLifoAllocator::Implementation::NonLifoFree>::popBack
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    void popBack(int numToRemove);
+struct NonLifoFree {
+    uint64_t f[3];   // size 0x18
 };
-
-void hkArrayBase::popBack(int numToRemove)
-{
-    m_size -= numToRemove;
-}
 }   // namespace ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_popBack
+template void hkArrayBase<ns_hkArrayBase_hkLifoAllocator_Implementation_NonLifoFree_popBack::NonLifoFree>::popBack(int);

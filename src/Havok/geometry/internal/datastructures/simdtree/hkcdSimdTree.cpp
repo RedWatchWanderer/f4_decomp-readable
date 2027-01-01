@@ -5129,56 +5129,19 @@ template ns_hkArrayBase_hkcdSimdTree_Node_expandBy::hkcdSimdTree::Node* hkArrayB
 
 // @f4 0x141845470  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandOne {
-struct LocalIntArray;
-
-struct hkArrayBase_hkcdDynamicSimdTree_Location
-{
-    int32_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Location {
+    uint32_t f[1];   // size 0x4
 };
-void hkArrayUtil_reserveMore(void*,LocalIntArray*,uint32_t);
-
-int32_t* hkArrayBase_hkcdDynamicSimdTree_Location_expandOne(hkArrayBase_hkcdDynamicSimdTree_Location* array, void* alloc)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, (LocalIntArray*)array, 4);
-
-    return array->m_data + array->m_size++;
-}
 }   // namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandOne
+template ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandOne::Location& hkArrayBase<ns_hkArrayBase_hkcdDynamicSimdTree_Location_expandOne::Location>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1418454c0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_reserve {
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArrayBase_hkcdDynamicSimdTree_Location
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct Location {
+    uint32_t f[1];   // size 0x4
 };
-void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
-
-HashSlot* hkArrayBase_hkcdDynamicSimdTree_Location_reserve(hkArrayBase_hkcdDynamicSimdTree_Location* table, HashSlot* slot, void* alloc, int n)
-{
-    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (capacity < n)
-    {
-        const int cap2 = capacity * 2;
-        if (n < cap2)
-            n = cap2;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 4);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkcdDynamicSimdTree_Location_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkcdDynamicSimdTree_Location_reserve::Location>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141845510  Havok/common/base/container/array/hkarray.inl:76
 template hkResult hkArrayBase<bool>::_reserve(hkMemoryAllocator&, int);
@@ -5330,28 +5293,11 @@ template ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_expandBy::hkcdSim
 
 // @f4 0x141846f30  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne {
-struct hkArray_hkcdDynamicSimdTree_Location
-{
-    int32_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Location {
+    uint32_t f[1];   // size 0x4
 };
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(void* lockBase, hkArray_hkcdDynamicSimdTree_Location* array, uint32_t allocatorTag);
-
-int32_t* hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne(hkArray_hkcdDynamicSimdTree_Location* array)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
-
-    int64_t index = (int64_t)(int32_t)array->m_size;
-    int32_t* slot = array->m_data + index;
-    array->m_size = (int32_t)array->m_size + 1;
-    return slot;
-}
 }   // namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne
+template ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne::Location& hkArray<ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_expandOne::Location, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141846f80  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1520
 
@@ -5600,73 +5546,19 @@ void hkcdSimdTreeUtils_Build_RefitT_refitBranch_GetLeafAabbFromSpheres(hkcdSimdT
 
 // @f4 0x14184a960  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_reserve {
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArray_hkcdDynamicSimdTree_Location
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct Location {
+    uint32_t f[1];   // size 0x4
 };
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
-
-HashSlot* hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_reserve(hkArray_hkcdDynamicSimdTree_Location* table, HashSlot* slot, int size)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < size)
-    {
-        const int doubled = count * 2;
-        if (size < doubled)
-            size = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 4);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_reserve
+template hkResult hkArray<ns_hkArray_hkcdDynamicSimdTree_Location_hkContainerHeapAllocator_reserve::Location, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x14184a9c0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_reserve {
-struct hkResult
-{
-    uint32_t m_enum;
+struct Node {
+    uint64_t f[14];   // size 0x70
 };
-
-struct hkArray_hkcdSimdTree_Node
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserve(hkResult* slot, void* key, hkArray_hkcdSimdTree_Node* table, int capacity, int mode);
-
-hkResult* hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_reserve(hkArray_hkcdSimdTree_Node* table, hkResult* slot, int size)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < size)
-    {
-        const int doubled = count * 2;
-        if (size < doubled)
-            size = doubled;
-        hkArrayUtil_reserve(slot, &hkContainerHeapAllocator_s_alloc, table, size, 0x70);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_reserve
+template hkResult hkArray<ns_hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_reserve::Node, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x14184aa20  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.cpp:261
 void hkcdSimdTreeUtils_Build_EmptyRunnable_run()

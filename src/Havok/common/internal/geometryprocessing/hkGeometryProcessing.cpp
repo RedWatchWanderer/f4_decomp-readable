@@ -4119,31 +4119,12 @@ template void hkArrayBase<ns_hkArrayBase_hkgpIndexedMesh_EdgeMatch_clearAndDeall
 
 // @f4 0x14180d520  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_hkGeometryProcessingInternals {
-// src: PC_PDB_2019 0x14180d520
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* p, int32_t numBytes);
+struct HashedEdgeValue {
+    uint32_t f[3];   // size 0xc
 };
-
-struct hkArrayBase {
-    void* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 12u));
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkGeometryProcessingInternals
+// src: PC_PDB_2019 0x14180d520
+template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hkGeometryProcessingInternals::HashedEdgeValue>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14180d570  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_clearAndDeallocate_ClusterQueueNode {
@@ -4489,33 +4470,11 @@ template ClusterTreeNode& hkArrayBase<ClusterTreeNode>::_expandOne(hkMemoryAlloc
 
 // @f4 0x14180da50  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkGeometryProcessing_SurfaceSampler_Element_reserve {
-struct hkArrayBase_hkGeometryProcessing_SurfaceSampler_Element
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct Element {
+    uint64_t f[1];   // size 0x8
 };
-
-void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hkGeometryProcessing_SurfaceSampler_Element* table, int capacity, int mode);
-
-HashSlot* hkArrayBase_hkGeometryProcessing_SurfaceSampler_Element_reserve(hkArrayBase_hkGeometryProcessing_SurfaceSampler_Element* table, HashSlot* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(slot, alloc, table, n, 8);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkGeometryProcessing_SurfaceSampler_Element_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkGeometryProcessing_SurfaceSampler_Element_reserve::Element>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x14180daa0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_ClusterQueueNode {
@@ -5473,26 +5432,11 @@ template ns_hkArray_hkGeometry_Triangle_hkContainerHeapAllocator_expandBy::hkGeo
 
 // @f4 0x14180ec30  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hkGeometryProcessing {
-struct hkArray_hkGeometryProcessing_SurfaceSampler_Element {
-    uint64_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Element {
+    uint64_t f[1];   // size 0x8
 };
-
-extern uint8_t hkContainerHeapAllocator_s_alloc[];
-
-void hkArrayUtil_reserveMore(void* lockBase, hkArray_hkGeometryProcessing_SurfaceSampler_Element* array, uint32_t itemSize);
-
-uint64_t* hkArray_expandOne_hkGeometryProcessing(hkArray_hkGeometryProcessing_SurfaceSampler_Element* array)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, 8);
-
-    uint64_t* slot = &array->m_data[array->m_size];
-    array->m_size++;
-    return slot;
-}
 }   // namespace ns_hkArray_expandOne_hkGeometryProcessing
+template ns_hkArray_expandOne_hkGeometryProcessing::Element& hkArray<ns_hkArray_expandOne_hkGeometryProcessing::Element, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x14180ec80  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_HashedEdgeValue {
@@ -8127,34 +8071,11 @@ template class hkSortedTree<hkGeometryProcessingInternals::ClusterQueueNode, hkS
 
 // @f4 0x141810cf0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_hkGeometryProcessing {
-struct hkArray_hkGeometryProcessing_SurfaceSampler_Element
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct Element {
+    uint64_t f[1];   // size 0x8
 };
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArray_hkGeometryProcessing_SurfaceSampler_Element* table, int capacity, int mode);
-
-HashSlot* hkArray_reserve_hkGeometryProcessing(hkArray_hkGeometryProcessing_SurfaceSampler_Element* table, HashSlot* slot, int size)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < size)
-    {
-        const int doubled = count * 2;
-        if (size < doubled)
-            size = doubled;
-        hkArrayUtil_reserve(slot, &hkContainerHeapAllocator_s_alloc, table, size, 8);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArray_reserve_hkGeometryProcessing
+template hkResult hkArray<ns_hkArray_reserve_hkGeometryProcessing::Element, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x141810d50  Havok/common/base/container/array/hkarray.h:347
 template hkResult hkArray<hkVector4f, hkContainerHeapAllocator>::reserveExactly(int);

@@ -353,35 +353,11 @@ template hkResult hkArrayBase<unsigned short>::_reserve(hkMemoryAllocator&, int)
 
 // @f4 0x1414e33e0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpSparseCompactMapUtil_Entry_reserve {
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArrayBase_hknpSparseCompactMapUtil_Entry
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct Entry {
+    uint64_t f[1];   // size 0x8
 };
-void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
-
-HashSlot* hkArrayBase_hknpSparseCompactMapUtil_Entry_reserve(hkArrayBase_hknpSparseCompactMapUtil_Entry* table, HashSlot* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 8);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hknpSparseCompactMapUtil_Entry_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpSparseCompactMapUtil_Entry_reserve::Entry>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1414e3430  Havok/common/base/container/array/hkarray.inl:310
 template void hkArrayBase<char>::_setSize(hkMemoryAllocator&, int);
@@ -434,62 +410,22 @@ template struct hkArray<Elem>;
 
 // @f4 0x1414e37c0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_hknpSparseCompactMapUtil {
-struct hkArray_hknpSparseCompactMapUtil_Entry {
-    uint64_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct Entry {
+    uint64_t f[1];   // size 0x8
 };
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(void* lockBase, hkArray_hknpSparseCompactMapUtil_Entry* array, uint32_t itemSize);
-
-uint64_t* hkArray_expandOne_hknpSparseCompactMapUtil(hkArray_hknpSparseCompactMapUtil_Entry* array)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
-
-    uint64_t* slot = &array->m_data[array->m_size];
-    array->m_size++;
-    return slot;
-}
 }   // namespace ns_hkArray_expandOne_hknpSparseCompactMapUtil
+template ns_hkArray_expandOne_hknpSparseCompactMapUtil::Entry& hkArray<ns_hkArray_expandOne_hknpSparseCompactMapUtil::Entry, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x1414e3840  Havok/common/base/container/array/hkarray.h:346
 template hkResult hkArray<unsigned short, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x1414e38a0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_reserve {
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArray_hknpSparseCompactMapUtil_Entry
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct Entry {
+    uint64_t f[1];   // size 0x8
 };
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
-
-HashSlot* hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_reserve(hkArray_hknpSparseCompactMapUtil_Entry* table, HashSlot* slot, int size)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < size)
-    {
-        const int doubled = count * 2;
-        if (size < doubled)
-            size = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, &hkContainerHeapAllocator_s_alloc, (LocalHashTable*)table, size, 8);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_reserve
+template hkResult hkArray<ns_hkArray_hknpSparseCompactMapUtil_Entry_hkContainerHeapAllocator_reserve::Entry, hkContainerHeapAllocator>::reserve(int);
 
 // @f4 0x1414e3900  Havok/common/base/container/string/hkStringBuf.inl:10
 namespace ns_hkStringBuf_setLength {

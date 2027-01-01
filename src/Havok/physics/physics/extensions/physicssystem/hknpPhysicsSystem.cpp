@@ -3207,35 +3207,11 @@ template hkResult hkArrayBase<hknpMaterialId>::_reserve(hkMemoryAllocator&, int)
 
 // @f4 0x1414e13b0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpMotionCinfo_reserve {
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArrayBase_hknpMotionCinfo
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct hknpMotionCinfo {
+    uint64_t f[14];   // size 0x70
 };
-void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
-
-HashSlot* hkArrayBase_hknpMotionCinfo_reserve(hkArrayBase_hknpMotionCinfo* table, HashSlot* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 0x70);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hknpMotionCinfo_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpMotionCinfo_reserve::hknpMotionCinfo>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1414e1400  Havok/common/base/container/array/hkarray.inl:76
 template hkResult hkArrayBase<hknpMotionId>::_reserve(hkMemoryAllocator&, int);

@@ -1381,20 +1381,11 @@ template void hkArrayBase<hkPackfileSectionHeader*>::clear();
 
 // @f4 0x14174c0c0  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element_clear {
-struct hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element;
-
-struct hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element
-{
-    uint8_t pad0[0x8];
-    int m_size; // +0x8
+struct TrackedObjectsArray_Element {
+    uint64_t f[2];   // size 0x10
 };
-
-
-void hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element_clear(hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element* apArg1)
-{
-    apArg1->m_size = 0;
-}
 }   // namespace ns_hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element_clear
+template void hkArrayBase<ns_hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element_clear::TrackedObjectsArray_Element>::clear();
 
 // @f4 0x14174c0d0  Havok/common/base/container/array/hkarray.inl:90
 template void hkArrayBase<hkVariant>::clear();

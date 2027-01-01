@@ -9523,33 +9523,11 @@ void hkArrayBase_hknpBSMaterial_pushBack(hkArrayBase_hknpBSMaterial* table, void
 
 // @f4 0x141da5300  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpShapeInstance_reserve {
-struct hkArrayBase_hknpShapeInstance
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct hknpShapeInstance {
+    uint64_t f[16];   // size 0x80
 };
-
-void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArrayBase_hknpShapeInstance* table, int capacity, int mode);
-
-HashSlot* hkArrayBase_hknpShapeInstance_reserve(hkArrayBase_hknpShapeInstance* table, HashSlot* slot, void* alloc, int n)
-{
-    const int capacity = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (capacity < n)
-    {
-        const int cap2 = capacity * 2;
-        if (n < cap2)
-            n = cap2;
-        hkArrayUtil_reserve(slot, alloc, table, n, 0x80);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hknpShapeInstance_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpShapeInstance_reserve::hknpShapeInstance>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141da5510  Havok/physics/physics/extensions/charactercontrol/statemachine/hknpCharacterState.h:61
 // Empty stub: returns immediately without touching any state.

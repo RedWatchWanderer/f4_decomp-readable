@@ -7442,47 +7442,19 @@ extern "C" Cls* hkArrayBase_hkbStateMachine_ActiveTransitionInfo_reserve(Cls* se
 
 // @f4 0x1418a2c50  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbStateMachine_DelayedTransitionInfo_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hkbStateMachine_DelayedTransitionInfo {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct DelayedTransitionInfo {
+    uint64_t f[3];   // size 0x18
 };
-
-int32_t* hkArrayBase_hkbStateMachine_DelayedTransitionInfo_reserve(hkArrayBase_hkbStateMachine_DelayedTransitionInfo* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x18);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
 }   // namespace ns_hkArrayBase_hkbStateMachine_DelayedTransitionInfo_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbStateMachine_DelayedTransitionInfo_reserve::DelayedTransitionInfo>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418a2ca0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct ProspectiveTransitionInfo {
+    uint64_t f[2];   // size 0x10
 };
-
-int32_t* hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_reserve(hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x10);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
 }   // namespace ns_hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_reserve::ProspectiveTransitionInfo>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418a2cf0  Havok/common/base/container/array/hkarray.inl:65
 namespace ns_hkArrayBase_unsigned_char_reserveExactly {
@@ -7749,70 +7721,27 @@ void hkArray_clearAndDeallocate_ActiveTransitionInfo(hkArray_hkbStateMachine_Act
 
 // @f4 0x1418a32c0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_DelayedTransitionInfo {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hkbStateMachine_DelayedTransitionInfo {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct DelayedTransitionInfo {
+    uint64_t f[3];   // size 0x18
 };
-
-void hkArray_clearAndDeallocate_DelayedTransitionInfo(hkArray_hkbStateMachine_DelayedTransitionInfo* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 24);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_DelayedTransitionInfo
+template void hkArray<ns_hkArray_clearAndDeallocate_DelayedTransitionInfo::DelayedTransitionInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418a3320  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_TransitionInfoReference {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hkbStateMachine_TransitionInfoReference {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct TransitionInfoReference {
+    uint16_t f[3];   // size 0x6
 };
-
-void hkArray_clearAndDeallocate_TransitionInfoReference(hkArray_hkbStateMachine_TransitionInfoReference* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 6);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_TransitionInfoReference
+template void hkArray<ns_hkArray_clearAndDeallocate_TransitionInfoReference::TransitionInfoReference, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418a3380  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_TransitionInfo {
-
-extern "C" uint8_t hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hkbStateMachine_TransitionInfo {
-    void* m_data;
-    uint32_t m_size;
-    int32_t m_capacityAndFlags;
-
-    // src: reasoned name
-    void Clear();
+struct TransitionInfo {
+    uint64_t f[9];   // size 0x48
 };
-
-void hkArray_hkbStateMachine_TransitionInfo::Clear() {
-    int32_t cap = m_capacityAndFlags;
-    m_size = 0;
-    if (cap >= 0) {
-        ((Alloc*)hkContainerHeapAllocator_s_alloc)->Free(m_data, (uint32_t)(cap & 0x3fffffff) * 0x48);
-    }
-    m_data = 0;
-    m_capacityAndFlags = (int32_t)0x80000000u;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_TransitionInfo
+template void hkArray<ns_hkArray_clearAndDeallocate_TransitionInfo::TransitionInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418a33e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkbEventProperty_hkContainerHeapAllocator_clearAndDeallocate {

@@ -6094,25 +6094,11 @@ template hkResult hkArrayBase<hkDataObjectImpl*>::_reserve(hkMemoryAllocator&, i
 
 // @f4 0x1417d1330  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkDataClass_Cinfo_Member_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hkDataClass_Cinfo_Member {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Member {
+    uint64_t f[3];   // size 0x18
 };
-
-int32_t* hkArrayBase_hkDataClass_Cinfo_Member_reserve(hkArrayBase_hkDataClass_Cinfo_Member* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x18);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
 }   // namespace ns_hkArrayBase_hkDataClass_Cinfo_Member_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkDataClass_Cinfo_Member_reserve::Member>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1417d1380  Havok/common/base/container/array/hkarray.inl:76
 template hkResult hkArrayBase<__int64>::_reserve(hkMemoryAllocator&, int);
@@ -9251,88 +9237,43 @@ template void hkArrayBase<hkDataObjectImpl*>::clear();
 
 // @f4 0x1417d2e30  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkDataClassDict_Enum_Item_clear {
-// hkArrayBase_hkDataClassDict_Enum_Item_clear: sets the 32-bit value at +0x08 to zero.
-// src: reasoned (name unknown)
-struct hkArrayBase_hkDataClassDict_Enum_Item {
-    uint64_t m_data;  // 00
-    uint32_t m_size;  // 08
-
-    void hkArrayBase_hkDataClassDict_Enum_Item_clear();
+struct Item {
+    uint64_t f[2];   // size 0x10
 };
-
-void hkArrayBase_hkDataClassDict_Enum_Item::hkArrayBase_hkDataClassDict_Enum_Item_clear()
-{
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_hkDataClassDict_Enum_Item_clear
+template void hkArrayBase<ns_hkArrayBase_hkDataClassDict_Enum_Item_clear::Item>::clear();
 
 // @f4 0x1417d2e40  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkDataClass_Cinfo_Member_clear {
-struct hkArrayBase_hkDataClass_Cinfo_Member
-{
-    void hkArrayBase_hkDataClass_Cinfo_Member_clear();
-
-    uint64_t m_data;
-    uint32_t m_size; // 0x08
+struct Member {
+    uint64_t f[3];   // size 0x18
 };
-
-// Resets the count.
-void hkArrayBase_hkDataClass_Cinfo_Member::hkArrayBase_hkDataClass_Cinfo_Member_clear()
-{
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_hkDataClass_Cinfo_Member_clear
+template void hkArrayBase<ns_hkArrayBase_hkDataClass_Cinfo_Member_clear::Member>::clear();
 
 // @f4 0x1417d2e50  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_StructArrayImplementation_MemberData_clear {
-// hkArrayBase_StructArrayImplementation_MemberData_clear: sets the 32-bit value at +0x08 to zero.
-// src: reasoned (name unknown)
-struct hkArrayBase_StructArrayImplementation_MemberData {
-    uint64_t m_data;  // 00
-    uint32_t m_size;  // 08
-
-    void hkArrayBase_StructArrayImplementation_MemberData_clear();
+struct MemberData {
+    uint64_t f[2];   // size 0x10
 };
-
-void hkArrayBase_StructArrayImplementation_MemberData::hkArrayBase_StructArrayImplementation_MemberData_clear()
-{
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_StructArrayImplementation_MemberData_clear
+template void hkArrayBase<ns_hkArrayBase_StructArrayImplementation_MemberData_clear::MemberData>::clear();
 
 // @f4 0x1417d2e60  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkDataObjectDict_MemberData_clear {
-// hkArrayBase_hkDataObjectDict_MemberData_clear: sets the 32-bit value at +0x08 to zero.
-// src: reasoned (name unknown)
-struct hkArrayBase_hkDataObjectDict_MemberData {
-    uint64_t m_data;  // 00
-    uint32_t m_size;  // 08
-
-    void hkArrayBase_hkDataObjectDict_MemberData_clear();
+struct MemberData {
+    uint64_t f[2];   // size 0x10
 };
-
-void hkArrayBase_hkDataObjectDict_MemberData::hkArrayBase_hkDataObjectDict_MemberData_clear()
-{
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_hkDataObjectDict_MemberData_clear
+template void hkArrayBase<ns_hkArrayBase_hkDataObjectDict_MemberData_clear::MemberData>::clear();
 
 // @f4 0x1417d2e70  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkDataClassDict_MemberInfo_clear {
-// hkArrayBase_hkDataClassDict_MemberInfo_clear: sets the 32-bit value at +0x08 to zero.
-// src: reasoned (name unknown)
-struct hkArrayBase_hkDataClassDict_MemberInfo {
-    uint64_t m_data;  // 00
-    uint32_t m_size;  // 08
-
-    void hkArrayBase_hkDataClassDict_MemberInfo_clear();
+struct MemberInfo {
+    uint64_t f[4];   // size 0x20
 };
-
-void hkArrayBase_hkDataClassDict_MemberInfo::hkArrayBase_hkDataClassDict_MemberInfo_clear()
-{
-    m_size = 0;
-}
 }   // namespace ns_hkArrayBase_hkDataClassDict_MemberInfo_clear
+template void hkArrayBase<ns_hkArrayBase_hkDataClassDict_MemberInfo_clear::MemberInfo>::clear();
 
 // @f4 0x1417d2e80  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_clear_hkSerializeMultiMap_hkDataClassDict {
@@ -9824,24 +9765,11 @@ template void hkArray<hkDataObjectImpl*, hkContainerTempAllocator>::clearAndDeal
 
 // @f4 0x1417d3330  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkDataClass {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hkDataClass_Cinfo_Member {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct Member {
+    uint64_t f[3];   // size 0x18
 };
-
-void hkArray_clearAndDeallocate_hkDataClass(hkArray_hkDataClass_Cinfo_Member* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 24);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_clearAndDeallocate_hkDataClass
+template void hkArray<ns_hkArray_clearAndDeallocate_hkDataClass::Member, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417d3390  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkSerializeMultiMap_hkDataClassDict {

@@ -1282,52 +1282,20 @@ template void hkArrayBase<ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_clearAndDeal
 
 // @f4 0x141f591e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkSkinnedMeshShape_Part_clearAndDeallocate {
-// src: PC_PDB_2019 0x141f591e0
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* p, int32_t numBytes);
+struct Part {
+    uint64_t f[6];   // size 0x30
 };
-
-struct hkArrayBase {
-    void* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 48u));
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_Part_clearAndDeallocate
+// src: PC_PDB_2019 0x141f591e0
+template void hkArrayBase<ns_hkArrayBase_hkSkinnedMeshShape_Part_clearAndDeallocate::Part>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f59290  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_expandOne {
-struct LocalIntArray;
-
-struct hkArrayBase_hkSkinnedMeshShape_BoneSet
-{
-    int32_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct BoneSet {
+    uint32_t f[1];   // size 0x4
 };
-void hkArrayUtil_reserveMore(void*,LocalIntArray*,uint32_t);
-
-int32_t* hkArrayBase_hkSkinnedMeshShape_BoneSet_expandOne(hkArrayBase_hkSkinnedMeshShape_BoneSet* array, void* alloc)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, (LocalIntArray*)array, 4);
-
-    return array->m_data + array->m_size++;
-}
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_expandOne
+template ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_expandOne::BoneSet& hkArrayBase<ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_expandOne::BoneSet>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141f59350  Havok/common/base/container/array/hkarray.inl:76
 struct HashSlot;
@@ -1387,17 +1355,11 @@ void hkSkinnedMeshShape_addPart() {
 
 // @f4 0x141f59430  Havok/common/base/container/array/hkarray.inl:468
 namespace ns_hkArrayBase_hkSkinnedMeshShape_Part_begin {
-struct hkArrayBase_hkSkinnedMeshShape_Part
-{
-    void* m_data;
-    void* hkArrayBase_hkSkinnedMeshShape_Part_begin();
+struct Part {
+    uint64_t f[6];   // size 0x30
 };
-
-void* hkArrayBase_hkSkinnedMeshShape_Part::hkArrayBase_hkSkinnedMeshShape_Part_begin()
-{
-    return m_data;
-}
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_Part_begin
+template ns_hkArrayBase_hkSkinnedMeshShape_Part_begin::Part* hkArrayBase<ns_hkArrayBase_hkSkinnedMeshShape_Part_begin::Part>::begin();
 
 // @f4 0x141f59440  Havok/common/base/container/array/hkarray.inl:90
 template void hkArrayBase<hkMeshShape const*>::clear();
@@ -1481,28 +1443,11 @@ template void hkArray<ns_hkArray_clearAndDeallocate_Part::Part, hkContainerHeapA
 
 // @f4 0x141f59770  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_expandOne {
-struct hkArray_hkSkinnedMeshShape_BoneSet
-{
-    int32_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct BoneSet {
+    uint32_t f[1];   // size 0x4
 };
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(void* lockBase, hkArray_hkSkinnedMeshShape_BoneSet* array, uint32_t allocatorTag);
-
-int32_t* hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_expandOne(hkArray_hkSkinnedMeshShape_BoneSet* array)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
-
-    int64_t index = (int64_t)(int32_t)array->m_size;
-    int32_t* slot = array->m_data + index;
-    array->m_size = (int32_t)array->m_size + 1;
-    return slot;
-}
 }   // namespace ns_hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_expandOne
+template ns_hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_expandOne::BoneSet& hkArray<ns_hkArray_hkSkinnedMeshShape_BoneSet_hkContainerHeapAllocator_expandOne::BoneSet, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141f59800  Havok/common/geometryutilities/mesh/skin/hkSkinnedMeshShape.h:121
 // BGSActionData virtual slot 2: returns zero.

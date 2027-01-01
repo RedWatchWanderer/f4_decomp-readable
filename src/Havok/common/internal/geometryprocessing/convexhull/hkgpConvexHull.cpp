@@ -7788,38 +7788,12 @@ void hkArrayBase_hkgpConvexHullImpl_Vertex_clearAndDeallocate(ValueBuffer* buffe
 
 // @f4 0x141825810  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkgpConvexHullImpl_Edge_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141825810)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
+struct Edge {
+    uint64_t f[2];   // size 0x10
 };
-
-struct Elem {
-    uint64_t f[2];
-};
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkgpConvexHullImpl_Edge_clearAndDeallocate
+// src: PC_PDB_2019 0x14005f6c0 (twin 0x141825810)
+template void hkArrayBase<ns_hkArrayBase_hkgpConvexHullImpl_Edge_clearAndDeallocate::Edge>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141825870  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_EdgeCollapseData_clearAndDeallocate {
@@ -7869,78 +7843,20 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x141825980  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkgpConvexHullImpl_SortedTriangle_clearAndDeallocate {
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141825980)
-
-
-struct Elem {
-    uint64_t f[2];
+struct SortedTriangle {
+    uint64_t f[2];   // size 0x10
 };
-
-template <typename T>
-struct hkArrayBase {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc) {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArrayBase<Elem>;
 }   // namespace ns_hkArrayBase_hkgpConvexHullImpl_SortedTriangle_clearAndDeallocate
+// src: PC_PDB_2019 0x14005f6c0 (twin 0x141825980)
+template void hkArrayBase<ns_hkArrayBase_hkgpConvexHullImpl_SortedTriangle_clearAndDeallocate::SortedTriangle>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418259e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkgpConvexHullImpl_Vertex_clearAndDeallocate_2 {
-class hkMemoryAllocator {
-public:
-    virtual ~hkMemoryAllocator() {}
-    virtual void* blockAlloc(int numBytes) = 0;
-    virtual void blockFree(void* p, int numBytes) = 0;
-    virtual void* bufAlloc(int& reqNumBytesInOut) = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
+struct Vertex {
+    uint64_t f[8];   // size 0x40
 };
-
-struct hkgpConvexHullImpl {
-    struct Vertex {
-        uint8_t pad[0x40];
-    };
-};
-
-template <typename T>
-class hkArrayBase {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// src: PC_PDB_2019 0x1418259e0
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc) {
-    m_size = 0;
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-        int cap = m_capacityAndFlags & CAPACITY_MASK;
-        alloc.bufFree(m_data, cap * static_cast<int>(sizeof(T)));
-    }
-    m_data = nullptr;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-
-template void hkArrayBase<hkgpConvexHullImpl::Vertex>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkgpConvexHullImpl_Vertex_clearAndDeallocate_2
+template void hkArrayBase<ns_hkArrayBase_hkgpConvexHullImpl_Vertex_clearAndDeallocate_2::Vertex>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141825a40  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_VertexInfo_clearAndDeallocate {
@@ -7979,31 +7895,12 @@ template void hkArrayBase<hkArray<hkVector4f,hkContainerHeapAllocator> >::_clear
 
 // @f4 0x141825c30  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkFourTransposedPointsf_clearAndDeallocate {
-// src: PC_PDB_2019 0x141825c30
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* p, int32_t numBytes);
+struct hkFourTransposedPointsf {
+    uint64_t f[6];   // size 0x30
 };
-
-struct hkArrayBase {
-    void* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 48u));
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
 }   // namespace ns_hkArrayBase_hkFourTransposedPointsf_clearAndDeallocate
+// src: PC_PDB_2019 0x141825c30
+template void hkArrayBase<ns_hkArrayBase_hkFourTransposedPointsf_clearAndDeallocate::hkFourTransposedPointsf>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141825c80  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkSphere_clearAndDeallocate {
@@ -8050,70 +7947,21 @@ EdgeData* hkArrayBase_EdgeData_expandOne(EntryArray* array, void* alloc)
 
 // @f4 0x141825d50  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkgpConvexHullImpl_SortedEdge_expandOne {
-
-class hkArrayUtil
-{
-public:
-	static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+struct SortedEdge {
+    uint64_t f[3];   // size 0x18
 };
-
-namespace hkgpConvexHullImpl
-{
-	struct SortedEdge
-	{
-		char m_pad[24];
-	};
-}
-
-template <typename T>
-class hkArrayBase
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	T& _expandOne(hkMemoryAllocator& alloc);
-};
-
-// src: PC_PDB_2019 0x141825d50
-template <typename T>
-T& hkArrayBase<T>::_expandOne(hkMemoryAllocator& alloc)
-{
-	if (m_size == (m_capacityAndFlags & 0x3FFFFFFF))
-		hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-	T& ref = m_data[m_size];
-	++m_size;
-	return ref;
-}
-
-template class hkArrayBase<hkgpConvexHullImpl::SortedEdge>;
 }   // namespace ns_hkArrayBase_hkgpConvexHullImpl_SortedEdge_expandOne
+template ns_hkArrayBase_hkgpConvexHullImpl_SortedEdge_expandOne::SortedEdge& hkArrayBase<ns_hkArrayBase_hkgpConvexHullImpl_SortedEdge_expandOne::SortedEdge>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141825da0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkSphere_expandOne {
+struct hkSphere {
+    uint64_t f[2];   // size 0x10
+};
+}   // namespace ns_hkArrayBase_hkSphere_expandOne
 // addr: 0x1414f8f70
 // src: reasoned name -- Havok array expand-by-one for a 16-byte element type
-
-
-// Grows the array storage when it is full.
-void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
-
-
-struct hkArrayBase {
-    hkVector4f* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-hkVector4f& hkArrayBase_hkSphere_expandOne(hkArrayBase* array, hkMemoryAllocator& alloc)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(alloc, array, sizeof(hkVector4f));
-    }
-    return array->m_data[array->m_size++];
-}
-}   // namespace ns_hkArrayBase_hkSphere_expandOne
+template ns_hkArrayBase_hkSphere_expandOne::hkSphere& hkArrayBase<ns_hkArrayBase_hkSphere_expandOne::hkSphere>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141825df0  Havok/common/base/container/array/hkarray.inl:192
 template void hkArrayBase<hkVector4f>::_optimizeCapacity(hkMemoryAllocator&, int, unsigned int);
@@ -8218,33 +8066,11 @@ template void hkArrayBase<hkgpConvexHull*>::_pushBack(hkMemoryAllocator& alloc, 
 
 // @f4 0x141825f00  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkgpConvexHullImpl_Edge_pushBack {
-struct Edge
-{
-    uint64_t m_triangle;
-    uint64_t unk08;
+struct Edge {
+    uint64_t f[2];   // size 0x10
 };
-
-struct hkArrayBase_hkgpConvexHullImpl_Edge
-{
-    Edge* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserveMore(void* lock, void* owner, int size);
-
-void hkArrayBase_hkgpConvexHullImpl_Edge_pushBack(hkArrayBase_hkgpConvexHullImpl_Edge* array, void* alloc, const Edge* t)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, array, 0x10);
-
-    Edge* slot = array->m_data + array->m_size;
-    if (slot != 0)
-        *slot = *t;
-
-    array->m_size++;
-}
 }   // namespace ns_hkArrayBase_hkgpConvexHullImpl_Edge_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkgpConvexHullImpl_Edge_pushBack::Edge>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkgpConvexHullImpl_Edge_pushBack::Edge&);
 
 // @f4 0x141825f60  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkgpConvexHullImpl_Triangle_reserve {
@@ -8344,38 +8170,11 @@ HashSlot* hkArrayBase_EdgeData_reserve(HashTable* table, HashSlot* slot, void* a
 
 // @f4 0x141826050  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkgpConvexHullImpl_Vertex_reserve_2 {
-class hkMemoryAllocator {};
-struct hkResult {
-    int m_enum;
-    hkResult(int e = 0) : m_enum(e) {}
+struct Vertex {
+    uint64_t f[8];   // size 0x40
 };
-struct hkArrayUtil {
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
-};
-struct Elem {
-    uint8_t unk00[64];
-};
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkResult _reserve(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141826050
-template <>
-hkResult hkArrayBase<Elem>::_reserve(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        return hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    return hkResult(0);
-}
 }   // namespace ns_hkArrayBase_hkgpConvexHullImpl_Vertex_reserve_2
+template hkResult hkArrayBase<ns_hkArrayBase_hkgpConvexHullImpl_Vertex_reserve_2::Vertex>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418260a0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_VertexInfo_reserve {
@@ -9395,41 +9194,12 @@ template void hkArray<hkgpConvexHullImpl::Vertex*, hkContainerHeapAllocator>::cl
 
 // @f4 0x141827620  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkgpConvexHullImpl_Edge {
-// src: PC_PDB_2019 0x140060630 (twin 0x141827620)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
+struct Edge {
+    uint64_t f[2];   // size 0x10
 };
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[2];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkgpConvexHullImpl_Edge
+// src: PC_PDB_2019 0x140060630 (twin 0x141827620)
+template void hkArray<ns_hkArray_clearAndDeallocate_hkgpConvexHullImpl_Edge::Edge, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141827680  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_EdgeCollapseData_hkContainerTempAllocator_clearAndDeallocate {
@@ -9466,72 +9236,21 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418277a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_SortedTriangle {
-// src: PC_PDB_2019 0x140060630 (twin 0x1418277a0)
-
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[2];
+struct SortedTriangle {
+    uint64_t f[2];   // size 0x10
 };
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_SortedTriangle
+// src: PC_PDB_2019 0x140060630 (twin 0x1418277a0)
+template void hkArray<ns_hkArray_clearAndDeallocate_SortedTriangle::SortedTriangle, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141827800  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkgpConvexHull_2 {
-// src: PC_PDB_2019 0x140060630 (twin 0x141827800)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
+struct Vertex {
+    uint64_t f[8];   // size 0x40
 };
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[8];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkgpConvexHull_2
+// src: PC_PDB_2019 0x140060630 (twin 0x141827800)
+template void hkArray<ns_hkArray_clearAndDeallocate_hkgpConvexHull_2::Vertex, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141827860  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_VertexInfo_hkContainerHeapAllocator_clearAndDeallocate {
@@ -9611,40 +9330,12 @@ EdgeData* hkArray_EdgeData_hkContainerTempAllocator_expandOne(EntryArray* array)
 
 // @f4 0x141829ce0  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkgpConvexHullImpl_SortedEdge_hkContainerHeapAllocator_expandOne {
-// src: PC_PDB_2019 0x141829ce0
-
-class hkMemoryAllocator;
-
-extern "C" hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+struct SortedEdge {
+    uint64_t f[3];   // size 0x18
 };
-
-struct hkArrayUtil {
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int numElem);
-};
-
-struct hkgpConvexHullImpl {
-    struct SortedEdge {
-        char data[0x18];
-    };
-};
-
-
-template <typename T, typename Allocator>
-struct hkArray : hkArrayBase<T> {
-    T& expandOne() {
-        if (this->m_size == (this->m_capacityAndFlags & 0x3FFFFFFF)) {
-            hkArrayUtil::_reserveMore(Allocator::get(), this, static_cast<int>(sizeof(T)));
-        }
-        return this->m_data[this->m_size++];
-    }
-};
-
-template hkgpConvexHullImpl::SortedEdge&
-hkArray<hkgpConvexHullImpl::SortedEdge, hkContainerHeapAllocator>::expandOne();
 }   // namespace ns_hkArray_hkgpConvexHullImpl_SortedEdge_hkContainerHeapAllocator_expandOne
+// src: PC_PDB_2019 0x141829ce0
+template ns_hkArray_hkgpConvexHullImpl_SortedEdge_hkContainerHeapAllocator_expandOne::SortedEdge& hkArray<ns_hkArray_hkgpConvexHullImpl_SortedEdge_hkContainerHeapAllocator_expandOne::SortedEdge, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141829d30  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_hkSphere_hkContainerTempAllocator_expandOne {
@@ -10377,36 +10068,11 @@ template void hkArray<hkgpConvexHull*, hkContainerHeapAllocator>::pushBack(hkgpC
 
 // @f4 0x14182c8e0  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkgpConvexHullImpl_Edge_hkContainerHeapAllocator_pushBack {
-struct Edge
-{
-    uint64_t m_triangle;
-    uint64_t unknown008;
+struct Edge {
+    uint64_t f[2];   // size 0x10
 };
-
-struct hkArray_hkgpConvexHullImpl_Edge
-{
-    Edge* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-
-void hkArrayUtil_reserveMore(unsigned char* allocator, hkArray_hkgpConvexHullImpl_Edge* array, int entrySize);
-
-void hkArray_hkgpConvexHullImpl_Edge_hkContainerHeapAllocator_pushBack(hkArray_hkgpConvexHullImpl_Edge* array, const Edge* e)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(Edge));
-    Edge* entry = array->m_data + array->m_size;
-    if (entry != nullptr)
-    {
-        entry->m_triangle = e->m_triangle;
-        entry->unknown008 = e->unknown008;
-    }
-    array->m_size++;
-}
 }   // namespace ns_hkArray_hkgpConvexHullImpl_Edge_hkContainerHeapAllocator_pushBack
+template void hkArray<ns_hkArray_hkgpConvexHullImpl_Edge_hkContainerHeapAllocator_pushBack::Edge, hkContainerHeapAllocator>::pushBack(const ns_hkArray_hkgpConvexHullImpl_Edge_hkContainerHeapAllocator_pushBack::Edge&);
 
 // @f4 0x14182c940  Havok/common/base/container/array/hkarray.h:345
 template void hkArray<hkVector4f, hkContainerTempAllocator>::pushBack(const hkVector4f&);
@@ -11136,49 +10802,11 @@ int* hkArray_reserveExactly_hkgpConvexHullImpl(hkArray_hkgpConvexHullImpl_Sorted
 
 // @f4 0x14182d400  Havok/common/base/container/array/hkarray.h:347
 namespace ns_hkArray_reserveExactly_SortedTriangle {
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-struct hkContainerHeapAllocator {};
-
-enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult
-{
-    hkResult(hkResultEnum value) : m_enum(value) {}
-    hkResultEnum m_enum;
+struct SortedTriangle {
+    uint64_t f[2];   // size 0x10
 };
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
-};
-
-template <class Element>
-class hkArrayBase
-{
-protected:
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    hkResult reserveExactly(int size);
-};
-
-class hkgpConvexHullImpl { public: struct SortedTriangle; };
-// src: PC_PDB_2019 0x14182d400
-template <>
-hkResult hkArray<hkgpConvexHullImpl::SortedTriangle, hkContainerHeapAllocator>::reserveExactly(int size)
-{
-    if ((m_capacityAndFlags & 0x3fffffff) < size)
-        return hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, size, 16);
-    return HK_SUCCESS;
-}
 }   // namespace ns_hkArray_reserveExactly_SortedTriangle
+template hkResult hkArray<ns_hkArray_reserveExactly_SortedTriangle::SortedTriangle, hkContainerHeapAllocator>::reserveExactly(int);
 
 // @f4 0x14182d450  Havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.inl:18
 namespace ns_hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl_Triangle_hkgpConvexHull {

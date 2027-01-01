@@ -17683,33 +17683,11 @@ void hkArrayBase_hkBlockStreamBase_Block_ptr::hkArrayBase_hkBlockStreamBase_Bloc
 
 // @f4 0x1414d03f0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTaskGraph_Dependency_clearAndDeallocate {
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void bufFree(void*, int);
+struct Dependency {
+    uint32_t f[1];   // size 0x4
 };
-
-struct hkArrayBase_hkTaskGraph_Dependency
-{
-    float* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hkTaskGraph_Dependency_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hkTaskGraph_Dependency::hkArrayBase_hkTaskGraph_Dependency_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(*m_data));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hkTaskGraph_Dependency_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkTaskGraph_Dependency_clearAndDeallocate::Dependency>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1414d0450  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkTaskGraph_TaskInfo_clearAndDeallocate {
@@ -17816,142 +17794,35 @@ void hkArrayBase_hkMassElement::hkArrayBase_hkMassElement_clearAndDeallocate(hkM
 
 // @f4 0x1414d0570  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpBodyIdPair_clearAndDeallocate {
-typedef void* Element;
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void bufFree(void*, int);
+struct hknpBodyIdPair {
+    uint64_t f[1];   // size 0x8
 };
-struct hkArrayBase_hknpBodyIdPair
-{
-    Element* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hknpBodyIdPair_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hknpBodyIdPair::hkArrayBase_hknpBodyIdPair_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(Element));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hknpBodyIdPair_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hknpBodyIdPair_clearAndDeallocate::hknpBodyIdPair>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1414d05d0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkBlockStreamBase_LinkedRange_clearAndDeallocate {
-// Empties an hkArray of 32-byte elements and gives its buffer back to the given allocator, unless the array does
-// not own its buffer.
-
-
-// src: CommonLibF4 (RE/Havok/hkMemoryAllocator.h); a private stand-in until include/ has the type.
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* BlockAlloc(int32_t numBytes);
-    virtual void BlockFree(void* block, int32_t numBytes);
-    virtual void* BufAlloc(int32_t& numBytes);
-    virtual void bufFree(void* buffer, int32_t numBytes);
+struct LinkedRange {
+    uint64_t f[4];   // size 0x20
 };
-
-struct LinkedRange
-{
-    unsigned char unknown000[0x20];
-};
-
-// src: CommonLibF4 (RE/Havok/hkArray.h); a private stand-in until include/ has the type.
-class hkArrayBase_hkBlockStreamBase_LinkedRange
-{
-public:
-    enum
-    {
-        kCapacityMask = 0x3FFFFFFF,
-        kDontDeallocate = (int32_t)0x80000000
-    };
-
-    void hkArrayBase_hkBlockStreamBase_LinkedRange_clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    LinkedRange* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-void hkArrayBase_hkBlockStreamBase_LinkedRange::hkArrayBase_hkBlockStreamBase_LinkedRange_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & kDontDeallocate) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & kCapacityMask) * sizeof(LinkedRange));
-    m_data = 0;
-    m_capacityAndFlags = kDontDeallocate;
-}
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_LinkedRange_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkBlockStreamBase_LinkedRange_clearAndDeallocate::LinkedRange>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1414d0630  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpSolverSumVelocity_clearAndDeallocate {
-struct hknpSolverSumVelocity { const char* name; int type; const char* valueClass; int m_originalMotionId; };
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void bufFree(void*, int);
+struct hknpSolverSumVelocity {
+    uint64_t f[4];   // size 0x20
 };
-struct hkArrayBase_hknpSolverSumVelocity
-{
-    hknpSolverSumVelocity* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hknpSolverSumVelocity_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hknpSolverSumVelocity::hkArrayBase_hknpSolverSumVelocity_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(hknpSolverSumVelocity));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hknpSolverSumVelocity_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hknpSolverSumVelocity_clearAndDeallocate::hknpSolverSumVelocity>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1414d0690  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpSolverVelocity_clearAndDeallocate {
-struct hknpSolverVelocity { const char* name; int type; const char* valueClass; int flags; };
-
-struct hkMemoryAllocator
-{
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void bufFree(void*, int);
+struct hknpSolverVelocity {
+    uint64_t f[4];   // size 0x20
 };
-struct hkArrayBase_hknpSolverVelocity
-{
-    hknpSolverVelocity* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void hkArrayBase_hknpSolverVelocity_clearAndDeallocate(hkMemoryAllocator& allocator);
-};
-// src: New Vegas Havok array clear and deallocate reference.
-void hkArrayBase_hknpSolverVelocity::hkArrayBase_hknpSolverVelocity_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    m_size = 0;
-    if ((m_capacityAndFlags & 0x80000000) == 0)
-        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(hknpSolverVelocity));
-    m_data = 0;
-    m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArrayBase_hknpSolverVelocity_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hknpSolverVelocity_clearAndDeallocate::hknpSolverVelocity>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1414d06f0  Havok/physics/physics/dynamics/world/hknpWorld.cpp:343
 namespace ns_hknpWorldEx_detachBodyFromMotion {
@@ -18314,30 +18185,11 @@ void dispatchShapeCastQuery_hknpWorld(int64_t a1,int64_t *a2,int64_t *a3,uint64_
 
 // @f4 0x1414d0ad0  Havok/common/base/container/array/hkarray.inl:351
 namespace ns_hkArrayBase_hknpBodyIdPair_expandBy {
-struct hkArrayBase_hknpBodyIdPair {
-    uint64_t* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hknpBodyIdPair {
+    uint64_t f[1];   // size 0x8
 };
-
-extern "C" void hkArrayUtil_reserve(uint32_t* amount, void* source, hkArrayBase_hknpBodyIdPair* buffer, int32_t requiredCapacity, int32_t elementSize);
-
-uint64_t* hkArrayBase_hknpBodyIdPair_expandBy(hkArrayBase_hknpBodyIdPair* object, void* alloc, uint32_t count)
-{
-    int64_t index = object->m_size;
-    int32_t capacity = object->m_capacityAndFlags & 0x3fffffff;
-    int32_t required = (int32_t)(index + count);
-    if (capacity < required) {
-        capacity += capacity;
-        if (required < capacity) required = capacity;
-        uint32_t newCount;
-        hkArrayUtil_reserve(&newCount, alloc, object, required, 8);
-    }
-    uint64_t* data = object->m_data;
-    object->m_size += (int32_t)count;
-    return data + index;
-}
 }   // namespace ns_hkArrayBase_hknpBodyIdPair_expandBy
+template ns_hkArrayBase_hknpBodyIdPair_expandBy::hknpBodyIdPair* hkArrayBase<ns_hkArrayBase_hknpBodyIdPair_expandBy::hknpBodyIdPair>::_expandBy(hkMemoryAllocator&, int);
 
 // @f4 0x1414d0b40  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkTaskGraph_TaskInfo_expandOne {
@@ -19592,25 +19444,11 @@ void hkArrayBase::hkArrayBase_pushBack_hkHandle_2(Allocator& alloc, const Elemen
 
 // @f4 0x1414d2350  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpDeactivationState_reserve {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-
-struct hkArrayBase_hknpDeactivationState {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hknpDeactivationState {
+    uint64_t f[2];   // size 0x10
 };
-
-int32_t* hkArrayBase_hknpDeactivationState_reserve(hkArrayBase_hknpDeactivationState* self, int32_t* res, void* alloc, int n) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(res, alloc, self, (n < cap2) ? cap2 : n, 0x10);
-        return res;
-    }
-    *res = 0;
-    return res;
-}
 }   // namespace ns_hkArrayBase_hknpDeactivationState_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpDeactivationState_reserve::hknpDeactivationState>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1414d23a0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkBlockStreamBase_LinkedRange_reserve {
@@ -19680,18 +19518,11 @@ int32_t* hkArrayBase_hknpSolverVelocity_reserve(hkArrayBase_hknpSolverVelocity* 
 
 // @f4 0x1414d2490  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpDeactivationState_setSize {
-extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
-struct hkArrayBase_hknpDeactivationState { void* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
-void hkArrayBase_hknpDeactivationState_setSize(hkArrayBase_hknpDeactivationState* self, void* alloc, int numElem) {
-    int cap = self->m_capacityAndFlags & 0x3fffffff;
-    if (cap < numElem) {
-        int32_t res;
-        int cap2 = cap + cap;
-        hkArrayUtil_reserve(&res, alloc, self, (numElem < cap2) ? cap2 : numElem, 0x10);
-    }
-    self->m_size = numElem;
-}
+struct hknpDeactivationState {
+    uint64_t f[2];   // size 0x10
+};
 }   // namespace ns_hkArrayBase_hknpDeactivationState_setSize
+template void hkArrayBase<ns_hkArrayBase_hknpDeactivationState_setSize::hknpDeactivationState>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1414d24f0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkBlockStreamBase_LinkedRange_setSize {
@@ -20135,20 +19966,11 @@ void hkArrayBase_clear_hkHandle(hkArrayBase* apArg1)
 
 // @f4 0x1414d2a10  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkTaskGraph_Dependency_clear {
-struct hkArrayBase_hkTaskGraph_Dependency;
-
-struct hkArrayBase_hkTaskGraph_Dependency
-{
-    uint8_t pad0[0x8];
-    int m_size; // +0x8
+struct Dependency {
+    uint32_t f[1];   // size 0x4
 };
-
-
-void hkArrayBase_hkTaskGraph_Dependency_clear(hkArrayBase_hkTaskGraph_Dependency* apArg1)
-{
-    apArg1->m_size = 0;
-}
 }   // namespace ns_hkArrayBase_hkTaskGraph_Dependency_clear
+template void hkArrayBase<ns_hkArrayBase_hkTaskGraph_Dependency_clear::Dependency>::clear();
 
 // @f4 0x1414d2a20  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkTaskGraph_TaskInfo_clear {
@@ -20314,53 +20136,12 @@ void hkArray_hkTaskGraph_TaskInfo_hkContainerHeapAllocator_clearAndDeallocate(hk
 
 // @f4 0x1414d2cf0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkMassElement_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x0x
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void bufFree(void* p, int numBytes);
+struct hkMassElement {
+    uint64_t f[18];   // size 0x90
 };
-
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-extern hkContainerTempAllocator hkContainerTempAllocator_s_alloc;
-
-
-
-struct Elem
-{
-	char m_pad[144];
-};
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	void clearAndDeallocate();
-};
-
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template void hkArray<Elem, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_hkMassElement_hkContainerHeapAllocator_clearAndDeallocate
+// src: PC_PDB_2019 0x0x
+template void hkArray<ns_hkArray_hkMassElement_hkContainerHeapAllocator_clearAndDeallocate::hkMassElement, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1414d2d50  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_clearAndDeallocate {
@@ -20384,195 +20165,30 @@ template void hkArray<ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_clearAn
 
 // @f4 0x1414d2e10  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_LinkedRange {
-// src: PC_PDB_2019 0x1414d2e10
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void bufFree(void* p, int numBytes);
+struct LinkedRange {
+    uint64_t f[4];   // size 0x20
 };
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-namespace hkBlockStreamBase
-{
-	class LinkedRange
-	{
-		char m_pad[32];
-	};
-}
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-	void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x1414d2e10
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-// src: PC_PDB_2019 0x1414d2e10
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template void hkArray<hkBlockStreamBase::LinkedRange, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_LinkedRange
+// src: PC_PDB_2019 0x1414d2e10
+template void hkArray<ns_hkArray_clearAndDeallocate_LinkedRange::LinkedRange, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1414d2e70  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpSolverSumVelocity {
-// src: PC_PDB_2019 0x1414d2e70
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void bufFree(void* p, int numBytes);
+struct hknpSolverSumVelocity {
+    uint64_t f[4];   // size 0x20
 };
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-class hknpSolverSumVelocity
-{
-	char m_pad[32];
-};
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-	void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x1414d2e70
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-// src: PC_PDB_2019 0x1414d2e70
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template void hkArray<hknpSolverSumVelocity, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_hknpSolverSumVelocity
+// src: PC_PDB_2019 0x1414d2e70
+template void hkArray<ns_hkArray_clearAndDeallocate_hknpSolverSumVelocity::hknpSolverSumVelocity, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1414d2ed0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_clearAndDeallocate {
-// src: PC_PDB_2019 0x1414d2ed0
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void Unknown01();
-	virtual void Unknown02();
-	virtual void Unknown03();
-	virtual void bufFree(void* p, int numBytes);
+struct hknpSolverVelocity {
+    uint64_t f[4];   // size 0x20
 };
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-class hknpSolverVelocity
-{
-	char m_pad[32];
-};
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-	void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x1414d2ed0
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-// src: PC_PDB_2019 0x1414d2ed0
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template void hkArray<hknpSolverVelocity, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_clearAndDeallocate
+// src: PC_PDB_2019 0x1414d2ed0
+template void hkArray<ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_clearAndDeallocate::hknpSolverVelocity, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1414d2fc0  Havok/physics/physics/collide/narrowphase/detector/hknpCollisionDetector.h:43
 struct hknpCsContactJacInjector;

@@ -1308,83 +1308,11 @@ void hkMultipleVertexBuffer::operator delete(void* p, size_t nbytes) {
 
 // @f4 0x141f61060  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_ElementInfo {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* memory, int numBytes);
-    virtual void* bufAlloc(int& numBytes);
-    virtual void bufFree(void* memory, int numBytes);
+struct ElementInfo {
+    uint16_t f[1];   // size 0x2
 };
-
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-struct hkContainerHeapAllocator
-{
-    static hkMemoryAllocator& get()
-    {
-        return hkContainerHeapAllocator_s_alloc;
-    }
-};
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int numElems, int elemSize);
-};
-
-namespace hkMultipleVertexBuffer
-{
-struct ElementInfo
-{
-    unsigned short m_offset;
-};
-}
-
-
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T>
-{
-public:
-    hkArray& operator=(const hkArray& a);
-};
-
-// src: PC_PDB_2019 0x141f61060
-template <>
-hkArray<hkMultipleVertexBuffer::ElementInfo, hkContainerHeapAllocator>&
-hkArray<hkMultipleVertexBuffer::ElementInfo, hkContainerHeapAllocator>::operator=(const hkArray& a)
-{
-    const int otherSize = a.m_size;
-    const int minSize = otherSize > m_size ? m_size : otherSize;
-    const int capacity = m_capacityAndFlags & CAPACITY_MASK;
-    if (capacity < otherSize)
-    {
-        int newCapacity = otherSize;
-        if (newCapacity < capacity * 2)
-            newCapacity = capacity * 2;
-        hkResult result = hkArrayUtil::_reserve(hkContainerHeapAllocator::get(), this, newCapacity, static_cast<int>(sizeof(hkMultipleVertexBuffer::ElementInfo)));
-    }
-
-    const hkMultipleVertexBuffer::ElementInfo* source = a.m_data;
-    hkMultipleVertexBuffer::ElementInfo* dest = m_data;
-    for (int i = 0; i < minSize; ++i)
-        dest[i] = source[i];
-
-    const int count = otherSize - minSize;
-    const hkMultipleVertexBuffer::ElementInfo* source2 = a.m_data + minSize;
-    hkMultipleVertexBuffer::ElementInfo* dest2 = m_data + minSize;
-    for (int i = 0; i < count; ++i)
-    {
-        hkMultipleVertexBuffer::ElementInfo* p = dest2 + i;
-        if (p)
-            *p = source2[i];
-    }
-    m_size = otherSize;
-    return *this;
-}
 }   // namespace ns_hkArray_operator_assign_ElementInfo
+template hkArray<ns_hkArray_operator_assign_ElementInfo::ElementInfo,hkContainerHeapAllocator>& hkArray<ns_hkArray_operator_assign_ElementInfo::ElementInfo, hkContainerHeapAllocator>::operator=(const hkArray<ns_hkArray_operator_assign_ElementInfo::ElementInfo,hkContainerHeapAllocator>&);
 
 // @f4 0x141f61140  Havok/common/base/container/array/hkarray.inl:583
 namespace ns_hkArray_operator_assign_VertexBufferInfo {
@@ -1777,47 +1705,11 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141f61580  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_clearAndDeallocate {
-
-class hkMultipleVertexBuffer {
-public:
-    // Where one vertex element of the combined buffer lives.
-    struct ElementInfo {
-        uint8_t m_vertexBufferIndex;
-        uint8_t m_elementIndex;
-    };
+struct ElementInfo {
+    uint16_t f[1];   // size 0x2
 };
-
-template <typename T>
-class hkArrayBase {
-public:
-    enum {
-        CAPACITY_MASK = 0x3fffffff,
-        DONT_DEALLOCATE_FLAG = (int)0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-    void clear() { m_size = 0; }
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-// Empties the array and frees its buffer unless the buffer is not the array's to free.  src: PC_PDB_2019 0x141f61580
-template <typename T>
-void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
-{
-    clear();
-    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        alloc._bufFree<T>(m_data, getCapacity());
-    m_data = 0;
-    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-}
-
-template void hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::_clearAndDeallocate(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_clearAndDeallocate
+template void hkArrayBase<ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_clearAndDeallocate::ElementInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f615e0  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hkMultipleVertexBuffer_LockedElement_clearAndDeallocate {
@@ -1890,46 +1782,11 @@ void hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::_clearAndDeallocate(
 
 // @f4 0x141f61710  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_expandOne {
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
+struct ElementInfo {
+    uint16_t f[1];   // size 0x2
 };
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // Appends one uninitialized element and returns it.
-    // src: PC_PDB_2019 0x141f61710
-    T& _expandOne(hkMemoryAllocator& alloc)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        return m_data[m_size++];
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-namespace hkMultipleVertexBuffer {
-struct ElementInfo
-{
-    uint16_t unk00;
-};
-}
-
-template hkMultipleVertexBuffer::ElementInfo& hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::_expandOne(hkMemoryAllocator& alloc);
 }   // namespace ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_expandOne
+template ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_expandOne::ElementInfo& hkArrayBase<ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_expandOne::ElementInfo>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141f61760  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_hkMultipleVertexBuffer_VertexBufferInfo_expandOne {
@@ -2105,30 +1962,11 @@ HashSlot* hkArrayBase_hkMultipleVertexBuffer_VertexBufferInfo_reserve(hkArrayBas
 
 // @f4 0x141f618e0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkMultipleVertexBuffer_LockedElement_setSize {
-struct Elem {
-    uint8_t unk00[7];
+struct LockedElement {
+    uint8_t f[7];   // size 0x7
 };
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _setSize(hkMemoryAllocator& alloc, int n);
-};
-
-// src: PC_PDB_2019 0x141f618e0
-template <>
-void hkArrayBase<Elem>::_setSize(hkMemoryAllocator& alloc, int n) {
-    int cap = m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int cap2 = 2 * cap;
-        int newCap = (n < cap2) ? cap2 : n;
-        hkArrayUtil::_reserve(alloc, this, newCap, static_cast<int>(sizeof(Elem)));
-    }
-    m_size = n;
-}
 }   // namespace ns_hkArrayBase_hkMultipleVertexBuffer_LockedElement_setSize
+template void hkArrayBase<ns_hkArrayBase_hkMultipleVertexBuffer_LockedElement_setSize::LockedElement>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141f61970  Havok/common/base/container/array/hkarray.inl:90
 namespace ns_hkArrayBase_hkMultipleVertexBuffer_VertexBufferInfo_clear {
@@ -2220,115 +2058,21 @@ template void hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::clear();
 
 // @f4 0x141f61a20  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_ElementInfo {
-// src: PC_PDB_2019 0x141f61a20
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
+struct ElementInfo {
+    uint16_t f[1];   // size 0x2
 };
-
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-namespace hkMultipleVertexBuffer
-{
-	class ElementInfo;
-}
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-	void clearAndDeallocate();
-};
-
-// src: PC_PDB_2019 0x141f61a20
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 2);
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-// src: PC_PDB_2019 0x141f61a20
-template <typename T, typename A>
-void hkArray<T, A>::clearAndDeallocate()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * 2);
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-
-template void hkArray<hkMultipleVertexBuffer::ElementInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_ElementInfo
+// src: PC_PDB_2019 0x141f61a20
+template void hkArray<ns_hkArray_clearAndDeallocate_ElementInfo::ElementInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f61a80  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_LockedElement {
-// src: PC_PDB_2019 0x141f61a80
-class hkContainerHeapAllocator
-{
-public:
-	virtual void Unknown00();
-	virtual void blockAlloc();
-	virtual void blockFree();
-	virtual void bufAlloc();
-	virtual void bufFree(void* p, int numBytes);
+struct LockedElement {
+    uint8_t f[7];   // size 0x7
 };
-
-extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
-struct Elem
-{
-	char m_pad[7];
-};
-
-template <typename T, typename A>
-class hkArray
-{
-public:
-	T* m_data;
-	int m_size;
-	int m_capacityAndFlags;
-
-	~hkArray();
-};
-
-// src: PC_PDB_2019 0x141f61a80
-template <typename T, typename A>
-hkArray<T, A>::~hkArray()
-{
-	m_size = 0;
-	if (m_capacityAndFlags >= 0)
-	{
-		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
-		alloc.bufFree(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
-	}
-	m_data = 0;
-	m_capacityAndFlags = 0x80000000;
-}
-template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
 }   // namespace ns_hkArray_clearAndDeallocate_LockedElement
+// src: PC_PDB_2019 0x141f61a80
+template void hkArray<ns_hkArray_clearAndDeallocate_LockedElement::LockedElement, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f61ae0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_VertexBufferInfo {
@@ -2503,102 +2247,12 @@ template void hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::copy(
 
 // @f4 0x141f61cb0  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_copyFromArray {
-// Havok: copies another array into this one (element type without trivial copy).
-
-
-
-// src: Havok (class name)
-namespace hkTrait {
-    // src: Havok (class name)
-    template <bool VALUE>
-    struct TraitBool {
-    };
-}
-
-// src: Havok (class name)
-class hkArrayUtil {
-public:
-    // src: PC_PDB_2019 0x1414d7140
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqCapacity, int elementSize);
-
-    // src: Havok
-    template <typename T>
-    static void copy(T* dst, const T* src, int n)
-    {
-        for (int i = 0; i < n; ++i) {
-            dst[i] = src[i];
-        }
-    }
-
-    // src: Havok
-    template <typename T>
-    static void constructWithArray(T* t, int n, const T* tcopy)
-    {
-        for (int i = 0; i < n; ++i) {
-            new (t + i) T(tcopy[i]);
-        }
-    }
+struct ElementInfo {
+    uint16_t f[1];   // size 0x2
 };
-
-// src: Havok (class name)
-template <typename T>
-class hkArrayBase {
-public:
-    enum {
-        CAPACITY_MASK = 0x3FFFFFFF  // src: Havok
-    };
-
-    int getSize() const { return m_size; }
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // src: Havok
-    void reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n) {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-protected:
-    hkArrayBase& copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase& a, hkTrait::TraitBool<false>);
-
-public:
-    T* m_data;               // src: Havok
-    int m_size;              // src: Havok
-    int m_capacityAndFlags;  // src: Havok
-};
-
-// src: Havok (class name)
-class hkMultipleVertexBuffer {
-public:
-    // src: Havok (class name)
-    struct ElementInfo {
-        uint8_t m_vertexBufferIndex;  // src: Havok
-        uint8_t m_elementIndex;       // src: Havok
-    };
-};
-
-// src: PC_PDB_2019 0x141f61cb0
-template <typename T>
-hkArrayBase<T>& hkArrayBase<T>::copyFromArray(hkMemoryAllocator& alloc, const hkArrayBase<T>& a, hkTrait::TraitBool<false>)
-{
-    const int oldSize = m_size;
-    const int newSize = a.getSize();
-    const int copiedSize = newSize > oldSize ? oldSize : newSize;
-
-    reserve(alloc, newSize);
-    hkArrayUtil::copy(m_data, a.m_data, copiedSize);
-    hkArrayUtil::constructWithArray(m_data + copiedSize, newSize - copiedSize, a.m_data + copiedSize);
-    m_size = newSize;
-    return *this;
-}
-
-template hkArrayBase<hkMultipleVertexBuffer::ElementInfo>& hkArrayBase<hkMultipleVertexBuffer::ElementInfo>::copyFromArray(
-    hkMemoryAllocator& alloc, const hkArrayBase<hkMultipleVertexBuffer::ElementInfo>& a, hkTrait::TraitBool<false>);
 }   // namespace ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_copyFromArray
+// Havok: copies another array into this one (element type without trivial copy).
+template hkArrayBase<ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_copyFromArray::ElementInfo>& hkArrayBase<ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_copyFromArray::ElementInfo>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_copyFromArray::ElementInfo>&, hkTrait::TraitBool<0>);
 
 // @f4 0x141f61d90  Havok/common/base/container/array/hkarray.inl:137
 namespace ns_hkArrayBase_hkMultipleVertexBuffer_VertexBufferInfo_copyFromArray {
@@ -2682,29 +2336,11 @@ hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::copyFromArray(
 
 // @f4 0x141f61f40  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_ElementInfo {
-struct ElementInfo
-{
-    uint16_t value;
+struct ElementInfo {
+    uint16_t f[1];   // size 0x2
 };
-
-struct hkArray_hkMultipleVertexBuffer_ElementInfo
-{
-    ElementInfo* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-
-void hkArrayUtil_reserveMore(void* allocator, void* array, int entrySize);
-
-ElementInfo* hkArray_expandOne_hkMultipleVertexBuffer(hkArray_hkMultipleVertexBuffer_ElementInfo* array)
-{
-    if (array->m_size == (array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, sizeof(ElementInfo));
-    return array->m_data + array->m_size++;
-}
 }   // namespace ns_hkArray_expandOne_ElementInfo
+template ns_hkArray_expandOne_ElementInfo::ElementInfo& hkArray<ns_hkArray_expandOne_ElementInfo::ElementInfo, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141f61f90  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_VertexBufferInfo {
@@ -2915,56 +2551,8 @@ bool hkMultipleVertexBuffer_isSharable(hkMultipleVertexBuffer* apArg1)
 
 // @f4 0x141f620a0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hkMultipleVertexBuffer {
-// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
-class hkMemoryAllocator;
-
-
-
-// Havok's untyped array growth.  src: modding community (Buffout 4 PDB)
-struct hkArrayUtil {
-    // hkArrayUtil::_reserve  // src: modding community (Buffout 4 PDB)
-    static hkResult hkArrayUtil_reserve(hkMemoryAllocator& allocator, void* array, int requestedCapacity, int elementSize);
-    // hkArrayUtil::_reserveMore  // src: modding community (Buffout 4 PDB)
-    static void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
+struct LockedElement {
+    uint8_t f[7];   // size 0x7
 };
-
-// src: RTTI (class key)
-class hkMultipleVertexBuffer {
-public:
-    // class key unknown (no RTTI)
-    struct LockedElement {
-        uint8_t data[0x7];  // src: reasoned (the size the code uses)
-    };
-};
-
-
-// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator Havok containers use)
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
-struct hkContainerHeapAllocator {
-    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
-};
-
-// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T, class Allocator>
-class hkArray : public hkArrayBase<T> {
-public:
-    hkResult reserve(int n);
-    hkResult reserveExactly(int n);
-    void setSize(int n);
-};
-
-// Sets the item count, growing the block when needed.  src: modding community (Buffout 4 PDB)
-template <>
-void hkArray<hkMultipleVertexBuffer::LockedElement, hkContainerHeapAllocator>::setSize(int size)
-{
-    int capacity = getCapacity();
-    if (capacity < size) {
-        int doubled = capacity * 2;
-        int newCapacity = size < doubled ? doubled : size;
-        hkArrayUtil::hkArrayUtil_reserve(hkContainerHeapAllocator::get(), this, newCapacity, sizeof(hkMultipleVertexBuffer::LockedElement));
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_setSize_hkMultipleVertexBuffer
+template void hkArray<ns_hkArray_setSize_hkMultipleVertexBuffer::LockedElement, hkContainerHeapAllocator>::setSize(int);

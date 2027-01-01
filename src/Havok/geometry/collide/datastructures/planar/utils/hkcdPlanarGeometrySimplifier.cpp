@@ -831,26 +831,11 @@ template ns_hkArrayBase_hkndPlanarSimplificationImpl_PolyMtlPair_expandOne::hknd
 
 // @f4 0x141ff0b40  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_pushBack {
-struct QwordArray;
-
-struct hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair {
-    void** m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct EdgePolyPair {
+    uint64_t f[1];   // size 0x8
 };
-void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
-
-void hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_pushBack(hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair* array, void* alloc, void** t)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(alloc, (QwordArray*)array, 8);
-
-    void** slot = &array->m_data[array->m_size];
-    if (slot != 0)
-        *slot = *t;
-    ++array->m_size;
-}
 }   // namespace ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_pushBack
+template void hkArrayBase<ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_pushBack::EdgePolyPair>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_pushBack::EdgePolyPair&);
 
 // @f4 0x141ff0ba0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_reserve_VPolygonCollectionBase {
@@ -865,38 +850,11 @@ template hkResult hkArrayBase<hkHandle<unsigned int,0,ns_hkArrayBase_reserve_VPo
 
 // @f4 0x141ff0bf0  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_reserve {
-struct hkResult
-{
-    uint32_t m_enum;
+struct EdgePolyPair {
+    uint64_t f[1];   // size 0x8
 };
-
-struct hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserve(hkResult* slot, void* key, hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair* table, int capacity, int mode);
-
-hkResult* hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_reserve(hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(slot, alloc, table, n, 8);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_reserve::EdgePolyPair>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141ff0c40  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_VPolygonCollectionBase {
@@ -966,50 +924,19 @@ bool hkndPlanarSimplificationImpl_EdgePolyPair_edgeLess(const unsigned* left, co
 
 // @f4 0x141ff0e30  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_EdgePolyPair {
-struct hkArray_hkndPlanarSimplificationImpl_EdgePolyPair {
-    uint64_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct EdgePolyPair {
+    uint64_t f[1];   // size 0x8
 };
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(void* lockBase, hkArray_hkndPlanarSimplificationImpl_EdgePolyPair* array, uint32_t itemSize);
-
-uint64_t* hkArray_expandOne_EdgePolyPair(hkArray_hkndPlanarSimplificationImpl_EdgePolyPair* array)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
-
-    uint64_t* slot = &array->m_data[array->m_size];
-    array->m_size++;
-    return slot;
-}
 }   // namespace ns_hkArray_expandOne_EdgePolyPair
+template ns_hkArray_expandOne_EdgePolyPair::EdgePolyPair& hkArray<ns_hkArray_expandOne_EdgePolyPair::EdgePolyPair, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141ff0e80  Havok/common/base/container/array/hkarray.h:351
 namespace ns_hkArray_expandOne_PolyMtlPair {
-struct QwordArray;
-
-struct hkArray_hkndPlanarSimplificationImpl_PolyMtlPair {
-    uint64_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct PolyMtlPair {
+    uint64_t f[1];   // size 0x8
 };
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
-
-uint64_t* hkArray_expandOne_PolyMtlPair(hkArray_hkndPlanarSimplificationImpl_PolyMtlPair* array)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 8);
-
-    uint64_t* slot = &array->m_data[array->m_size];
-    array->m_size++;
-    return slot;
-}
 }   // namespace ns_hkArray_expandOne_PolyMtlPair
+template ns_hkArray_expandOne_PolyMtlPair::PolyMtlPair& hkArray<ns_hkArray_expandOne_PolyMtlPair::PolyMtlPair, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141ff0f50  Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometrySimplifier.cpp:57
 namespace ns_hkndPlanarSimplificationImpl_PolyMtlPair_less {
@@ -1033,28 +960,11 @@ bool hkndPlanarSimplificationImpl_EdgePolyPair_polyLess(const EdgePolyPair* pair
 
 // @f4 0x141ff0f90  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkndPlanarSimplificationImpl {
-struct QwordArray;
-
-struct hkArray_hkndPlanarSimplificationImpl_EdgePolyPair {
-    uint64_t* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
+struct EdgePolyPair {
+    uint64_t f[1];   // size 0x8
 };
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(void*,QwordArray*,uint32_t);
-
-void hkArray_pushBack_hkndPlanarSimplificationImpl(hkArray_hkndPlanarSimplificationImpl_EdgePolyPair* array, const uint64_t* e)
-{
-    if (array->m_size == (int32_t)(array->m_capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (QwordArray*)array, 8);
-
-    uint64_t* slot = &array->m_data[array->m_size];
-    if (slot != 0)
-        *slot = *e;
-    ++array->m_size;
-}
 }   // namespace ns_hkArray_pushBack_hkndPlanarSimplificationImpl
+template void hkArray<ns_hkArray_pushBack_hkndPlanarSimplificationImpl::EdgePolyPair, hkContainerHeapAllocator>::pushBack(const ns_hkArray_pushBack_hkndPlanarSimplificationImpl::EdgePolyPair&);
 
 // @f4 0x141ff0ff0  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_reserve_hkcdVertexGeometry {

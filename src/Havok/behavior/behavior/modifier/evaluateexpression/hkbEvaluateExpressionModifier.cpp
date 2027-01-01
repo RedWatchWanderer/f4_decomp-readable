@@ -1079,70 +1079,19 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141ed2640  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_reserve {
-struct hkResult
-{
-    uint32_t m_enum;
+struct InternalExpressionData {
+    uint16_t f[1];   // size 0x2
 };
-
-struct hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserve(hkResult* slot, void* key, hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData* table, int capacity, int mode);
-
-hkResult* hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_reserve(hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(slot, alloc, table, n, 2);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_reserve::InternalExpressionData>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141ed2690  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkbExpressionData_reserve {
-struct LocalHashSlot;
-struct LocalHashTable;
-
-struct hkArrayBase_hkbExpressionData
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
+struct hkbExpressionData {
+    uint64_t f[3];   // size 0x18
 };
-void hkArrayUtil_reserve(LocalHashSlot*,void*,LocalHashTable*,int,int);
-
-HashSlot* hkArrayBase_hkbExpressionData_reserve(hkArrayBase_hkbExpressionData* table, HashSlot* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((LocalHashSlot*)slot, alloc, (LocalHashTable*)table, n, 0x18);
-    }
-    else
-    {
-        slot->value = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hkbExpressionData_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hkbExpressionData_reserve::hkbExpressionData>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141ed26e0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hkbEvaluateExpressionModifier_InternalExpressionData_setSize {

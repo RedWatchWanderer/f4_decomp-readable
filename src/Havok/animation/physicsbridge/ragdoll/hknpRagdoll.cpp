@@ -1313,38 +1313,11 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x1418ddd00  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpBodyCinfo_reserve {
-struct hkResult
-{
-    uint32_t m_enum;
+struct hknpBodyCinfo {
+    uint64_t f[12];   // size 0x60
 };
-
-struct hkArrayBase_hknpBodyCinfo
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void hkArrayUtil_reserve(hkResult* slot, void* key, hkArrayBase_hknpBodyCinfo* table, int capacity, int mode);
-
-hkResult* hkArrayBase_hknpBodyCinfo_reserve(hkArrayBase_hknpBodyCinfo* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve(slot, alloc, table, n, 0x60);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hknpBodyCinfo_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpBodyCinfo_reserve::hknpBodyCinfo>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418ddd50  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hkRefPtr_hkReferencedObject_reserve_hknpRagdoll {
