@@ -11460,7 +11460,7 @@ void TESObjectREFR::AddLight()
     }
 
     ExtraDataList* extraList = *(ExtraDataList**)((uint8_t*)self + 0xe0);
-    if (extraList == nullptr || ((TESBoundObject*)extraList)->cFormType != 0x22 || self == pPlayer)
+    if (extraList == nullptr || *(uint8_t*)((uint8_t*)extraList + 0x1a) != 0x22 || self == pPlayer)
         return;
 
     if (ExtraDataList_GetLitWaterRefs(*(ExtraDataList**)((uint8_t*)self + 0x100)) != nullptr)

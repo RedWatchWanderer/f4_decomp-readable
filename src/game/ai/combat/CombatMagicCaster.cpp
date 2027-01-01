@@ -5148,15 +5148,15 @@ struct CombatMagicCasterReanimate
 
 struct CombatController
 {
-	unsigned __int64 pObject;
-	unsigned int hObject;
+	unsigned __int64 u0;
+	unsigned int u8;
 };
 
 CombatController* CombatMagicCasterReanimate_GetMagicTarget(CombatMagicCasterReanimate* apThis, CombatController* apArg1)
 {
 	unsigned int u282 = apThis->hTarget;
-	apArg1->pObject = 0;
-	apArg1->hObject = u282;
+	apArg1->u0 = 0;
+	apArg1->u8 = u282;
 	return apArg1;
 }
 }   // namespace ns_CombatMagicCasterReanimate_GetMagicTarget

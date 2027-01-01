@@ -5925,12 +5925,12 @@ struct CombatPathBuilder
 {
     void* m0; // +0x0
     uint8_t pad8[0x168];
-    CombatPathingRequest* spRequest; // +0x170
+    CombatPathingRequest* m170; // +0x170
     uint8_t pad178[0x50];
     int m1c8; // +0x1c8
     uint8_t pad1cc[0x4];
-    void* pSearch; // +0x1d0
-    void* spCoverSearch; // +0x1d8
+    void* m1d0; // +0x1d0
+    void* m1d8; // +0x1d8
     unsigned char m1e0; // +0x1e0
 };
 
@@ -5971,8 +5971,8 @@ void CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(Object2*, void*
 void* CombatNavmeshSearchT_ctor_CombatPathingSearchPolicyCovered(CombatPathBuilder* apBuilder)
 {
     CombatNavmeshSearch_ctor(apBuilder);
-    apBuilder->pSearch = 0;
-    apBuilder->spCoverSearch = 0;
+    apBuilder->m1d0 = 0;
+    apBuilder->m1d8 = 0;
     Object2* sub = (Object2*)&apBuilder->m1e0;
     sub->m0 = 0;
     sub->pRequest = 0;
@@ -5982,15 +5982,15 @@ void* CombatNavmeshSearchT_ctor_CombatPathingSearchPolicyCovered(CombatPathBuild
     sub->m1c = NiPoint3_ZERO_y;
     sub->m20 = NiPoint3_ZERO_z;
     (&sub->m24)[0] = 0;
-    CombatPathingRequest* value2 = apBuilder->spRequest;
+    CombatPathingRequest* value2 = apBuilder->m170;
     apBuilder->m0 = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyCovered;
     if (value2->SetupSearch(apBuilder) == 0)
     {
         apBuilder->m1c8 = 2;
     }
-    void* value3 = apBuilder->spCoverSearch;
-    apBuilder->pSearch = apBuilder;
-    CombatCoverSearch_SetRequest(value3, (&apBuilder->spRequest)[0]);
+    void* value3 = apBuilder->m1d8;
+    apBuilder->m1d0 = apBuilder;
+    CombatCoverSearch_SetRequest(value3, (&apBuilder->m170)[0]);
     CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(sub, apBuilder);
     return apBuilder;
 }
