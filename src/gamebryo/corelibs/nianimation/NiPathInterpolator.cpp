@@ -1579,8 +1579,7 @@ struct PositionTrackingStream {
 // src: reasoned name from transferring four bytes and advancing by the actual transfer count.
 void TransferStreamWord(PositionTrackingStream* os, void* value)
 {
-    const size_t transferred = os->dispatch[6](os, value, 4);
-    os->m_uiAbsoluteCurrentPos += transferred;
+    reinterpret_cast<NiBinaryStream*>(os)->Write(value, 4);
 }
 
 // @f4 0x141c23580  gamebryo/corelibs/nimain/NiStream.inl:22

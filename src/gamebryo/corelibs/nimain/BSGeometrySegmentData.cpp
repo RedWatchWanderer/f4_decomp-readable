@@ -4248,8 +4248,7 @@ struct CharStream
 };
 void NiBinaryStreamSave_unsigned_short(CharStream* os, const unsigned short* pValue, unsigned int uiNumEls)
 {
-    unsigned long long written = os->DoWrite(pValue, uiNumEls * 2u);
-    os->m_uiAbsoluteCurrentPos += written;
+    reinterpret_cast<NiBinaryStream*>(os)->Write(pValue, uiNumEls * 2u);
 }
 
 // @f4 0x141b9f890  gamebryo/corelibs/nimain/NiStream.inl:28
