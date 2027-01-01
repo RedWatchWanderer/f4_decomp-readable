@@ -306,11 +306,6 @@ CombatCoverReservation::CombatCoverReservation(const CombatCoverEdge& arCoverEdg
 
 // @f4 0x141004320  game/ai/combat/CombatCoverMap.cpp:247
 namespace ns_CombatCoverReservation_ReserveCover_CombatCoverEdgeSegment {
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 extern float fCombatCoverReservationRadius_uValue_str;
 static const float fReservationEpsilon = 0.0001f;
 
@@ -345,9 +340,7 @@ public:
     CombatCoverLocation(const CombatCoverEdge& arCoverEdge, const CombatCoverEdgeSegment& arCoverEdgeSegment,
                         const CombatCoverSearchData& arSearchData, float afCoverOffset) throw();
     static void* operator new(size_t aSize) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(aSize, 0, false);
+        return MemoryManager::Instance().Allocate(aSize, 0, false);
     }
     static void operator delete(void*) throw();
     char data[0xc0];
@@ -1337,12 +1330,6 @@ bool BSTScatterTableKernel_GetAt_CombatCoverMap(BSTScatterTableKernel* table, BS
 namespace ns_BSTScatterTableBase_KillTable_uint_CombatCoverReservation {
 struct PoolAllocator;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
 void BSTScatterTableBase_KillTable_uint_CombatCoverReservation(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* pentry = owner->entries;
@@ -1358,10 +1345,7 @@ void BSTScatterTableBase_KillTable_uint_CombatCoverReservation(PoolOwner* owner,
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
+            MemoryManager::Instance().Deallocate(block, false);
             owner->count = 0;
             owner->entries = 0;
         }
@@ -1627,10 +1611,6 @@ struct Collection {
 };
 
 void BSTScatterTableKernel_NoOpFunctor_CombatCoverReservation(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
 void BSTScatterTableBase_dtor_CombatCoverReservation(Collection* object)
@@ -1645,9 +1625,7 @@ void BSTScatterTableBase_dtor_CombatCoverReservation(Collection* object)
             ++entry;
         }
         Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+        MemoryManager::Instance().Deallocate(memory, false);
         object->size = 0;
         object->capacity = 0;
         object->entries = 0;
@@ -1708,21 +1686,6 @@ void CombatCoverReservation::CombatCoverReservation_dtor()
 
 // @f4 0x141006d10  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_CombatCoverReservation {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The engine's heap, set up on first use.
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -1749,7 +1712,7 @@ struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 struct Record {
-    void operator delete(void* block) { MemoryManager_Deallocate(GetMemoryManager(), block, false); }
+    void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     uint64_t CoverEdge_hEdge_pNavMeshInfo;
     uint64_t unk08;
@@ -1775,12 +1738,6 @@ uint32_t BSContainer_HashMapDeleter_operator_call_CombatCoverReservation(void* o
 
 // @f4 0x141006da0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatCoverReservation {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* a, void* b, void* c);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern int MemoryManager_Instance_cbuffer;
-
 // Stand-in for the object this function initializes; the only field touched is the
 // 64-bit handle at offset 0x10, which is cleared on entry.
 struct TrackedObject {
@@ -1794,9 +1751,7 @@ TrackedObject* BSTScatterTableEntry_scalar_deleting_dtor_CombatCoverReservation(
 {
     self->pNext = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -1804,13 +1759,8 @@ TrackedObject* BSTScatterTableEntry_scalar_deleting_dtor_CombatCoverReservation(
 
 // @f4 0x141006df0
 namespace ns_CombatCoverReservation_scalar_deleting_dtor {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void BSTArrayBase_dtor(void* base);
 void BSTArrayHeapAllocator_dtor(void* allocator);
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 
 struct ItemArray : BSTArrayHeapAllocator {
     BSTArrayBase items;
@@ -1847,10 +1797,7 @@ CombatCoverReservation* CombatCoverReservation_scalar_deleting_dtor(CombatCoverR
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1935,22 +1882,12 @@ template unsigned int BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>::AddUn
 
 // @f4 0x141007080  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatCoverReservation {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_CombatCoverReservation(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatCoverReservation
 
@@ -1987,20 +1924,9 @@ template void BSTArray<CombatCoverSegment, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141007210  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatCoverReservation {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_CombatCoverReservation(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatCoverReservation
 
@@ -2533,30 +2459,16 @@ void* BSTScatterTableEntry_QValue_CombatCoverReservation(UnkObject* self) {
 // @f4 0x141007800  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_CombatCoverReservation {
 // src: modding community
-struct MemoryManager;
 // src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 // src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 // src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
 extern "C" void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
 
 // src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 // src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
 
 
 // src: modding community
@@ -2588,9 +2500,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatCoverReservation() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
+        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
     capacity = uinewsize;
@@ -2618,7 +2528,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_CombatCoverReservation() {
             }
             ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatCoverReservation

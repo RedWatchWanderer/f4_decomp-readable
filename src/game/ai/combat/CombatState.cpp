@@ -40,6 +40,7 @@
 #include "layout/BSTArray_UnreachableLocation.h"
 #include "layout/CombatState.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -3318,13 +3319,6 @@ RefCell42a* NiPointer_CombatThreat_operator_assign_CombatState_2(RefCell42a* sel
 
 // @f4 0x141090fc0
 namespace ns_NiPointer_CombatThreat_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 struct CombatThreat {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -3345,9 +3339,7 @@ NiPointer_CombatThreat* NiPointer_CombatThreat_scalar_deleting_dtor(NiPointer_Co
     }
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
 
     return holder;

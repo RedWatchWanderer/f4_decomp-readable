@@ -1219,20 +1219,11 @@ PipboyPerksData::~PipboyPerksData()
 
 // @f4 0x140c34980
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_BGSPerk {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScrapSet_Entry_scalar_deleting_dtor_BGSPerk(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1240,11 +1231,6 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BGSPerk(void* apArg1, unsigned char
 
 // @f4 0x140c349d0
 namespace ns_PipboyPerksData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class PipboyPerksData;
 
 void PipboyPerksData_dtor(PipboyPerksData* object);  // PipboyPerksData's destructor
@@ -1255,10 +1241,7 @@ void* ScalarDeletingDestructor(PipboyPerksData* object, unsigned int flags)
 {
     PipboyPerksData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

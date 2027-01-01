@@ -16,22 +16,15 @@
 
 // @f4 0x14107c750  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterArmor {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterArmor_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterArmor(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -48,22 +41,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107c800  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterBoundItem_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterBoundItem(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -80,22 +66,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107c8b0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterChameleon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterChameleon_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterChameleon(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -112,22 +91,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107c960  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterCloak {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterCloak_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterCloak(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -144,22 +116,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107ca10  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterDisarm {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterDisarm_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterDisarm(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -176,22 +141,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107cac0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterInvisibility_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterInvisibility(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -208,22 +166,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107cb70  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterLight {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterLight_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterLight(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -239,19 +190,12 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 }   // namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterLight
 
 // @f4 0x14107cc20  game/ai/combat/CombatInventoryItem.h:443
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void CombatMagicCasterOffensive_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterOffensive(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterOffensive_ctor(result, object);
     }
@@ -259,22 +203,15 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagi
 
 // @f4 0x14107cc80  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterParalyze {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterParalyze_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterParalyze(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -291,19 +228,11 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107cd30  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterReanimate {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterReanimate_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterReanimate(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterReanimate_ctor(result, object);
     }
@@ -312,19 +241,11 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagi
 
 // @f4 0x14107cd90  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterRestore {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterRestore_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterRestore(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterRestore_ctor(result, object);
     }
@@ -333,22 +254,15 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagi
 
 // @f4 0x14107cdf0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterScript {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterScript_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterScript(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -365,22 +279,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107cea0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterStagger {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterStagger_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterStagger(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -397,22 +304,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107cf50  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterSummon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterSummon_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterSummon(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -429,22 +329,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107d000  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterTargetEffect_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -461,19 +354,11 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_Com
 
 // @f4 0x14107d0b0  game/ai/combat/CombatInventoryItem.h:443
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterWard_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterWard(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 40, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(40, 0, false);
     if (result != 0) {
         CombatMagicCasterWard_ctor(result, object);
     }
@@ -481,22 +366,15 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagi
 
 // @f4 0x14107d110  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterArmor {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterArmor_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterArmor(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -513,22 +391,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d1c0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterBoundItem_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterBoundItem(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -545,22 +416,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d270  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterChameleon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterChameleon_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterChameleon(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -577,22 +441,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d320  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterCloak {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterCloak_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterCloak(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -609,22 +466,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d3d0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterDisarm {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterDisarm_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterDisarm(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -641,22 +491,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d480  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterInvisibility_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterInvisibility(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -673,22 +516,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d530  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterLight {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterLight_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterLight(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -705,19 +541,11 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d5e0  game/ai/combat/CombatInventoryItem.h:443
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterOffensive_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterOffensive(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterOffensive_ctor(result, object);
     }
@@ -725,22 +553,15 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagi
 
 // @f4 0x14107d640  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterParalyze {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterParalyze_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterParalyze(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -758,19 +579,11 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 // @f4 0x14107d6f0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterReanimate {
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterReanimate_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterReanimate(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterReanimate_ctor(result, object);
     }
@@ -780,19 +593,11 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagi
 // @f4 0x14107d750  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterRestore {
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterRestore_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterRestore(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterRestore_ctor(result, object);
     }
@@ -801,22 +606,15 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagi
 
 // @f4 0x14107d7b0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterScript {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterScript_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterScript(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -833,22 +631,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d860  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterStagger {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterStagger_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterStagger(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -865,22 +656,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d910  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterSummon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterSummon_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterSummon(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -897,22 +681,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107d9c0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterTargetEffect_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -929,19 +706,11 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_Com
 
 // @f4 0x14107da70  game/ai/combat/CombatInventoryItem.h:443
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterWard_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagicCasterWard(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 40, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(40, 0, false);
     if (result != 0) {
         CombatMagicCasterWard_ctor(result, object);
     }
@@ -949,22 +718,15 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemScroll_CombatMagi
 
 // @f4 0x14107dad0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterArmor {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterArmor_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterArmor(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -981,22 +743,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 
 // @f4 0x14107db80  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterBoundItem_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterBoundItem(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1013,22 +768,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 
 // @f4 0x14107dc30  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterChameleon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterChameleon_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterChameleon(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1045,22 +793,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 
 // @f4 0x14107dce0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterCloak {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterCloak_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterCloak(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1077,22 +818,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 
 // @f4 0x14107dd90  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterDisarm {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterDisarm_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterDisarm(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1113,16 +847,12 @@ namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Com
 // CombatMagicCasterInvisibility>; constructs a CombatMagicCasterInvisibility bound to this item.
 // src: RTTI
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 
 extern char NiRefObject_vftable;  // NiRefObject vtable
 extern char CombatMagicCaster_vftable;  // CombatMagicCaster vtable
 extern char CombatMagicCasterInvisibility_vftable;  // CombatMagicCasterInvisibility vtable
 
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* pool, unsigned int size, unsigned int c, unsigned int d);
 extern "C" long _InterlockedIncrement(long* p);
 
 struct CombatInventoryItemStaff {
@@ -1170,10 +900,7 @@ struct CombatMagicCasterInvisibility : NiRefObject {
 };
 
 CombatMagicCasterInvisibility* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterInvisibility(CombatInventoryItemStaff* item) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CombatMagicCasterInvisibility), 0, 0);
+    void* mem = MemoryManager::Instance().Allocate(sizeof(CombatMagicCasterInvisibility), 0, false);
     if (mem) {
         CombatMagicCasterInvisibility* obj = (CombatMagicCasterInvisibility*)mem;
         obj->NiRefObject::NiRefObject();
@@ -1191,22 +918,15 @@ CombatMagicCasterInvisibility* CombatInventoryItemMagicT_CreateCaster_CombatInve
 
 // @f4 0x14107def0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterLight {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterLight_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterLight(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1224,19 +944,11 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 // @f4 0x14107dfa0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterOffensive {
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterOffensive_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterOffensive(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterOffensive_ctor(result, object);
     }
@@ -1290,11 +1002,6 @@ public:
 };
 
 extern volatile long NiRefObject_ms_uiObjects;  // live refcounted-object counter
-extern unsigned char MemoryManager_Instance_cbuffer;  // shared memory heap
-extern unsigned int MemoryManager_Instance_uiinitFence;   // heap init state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* heap, unsigned int* state);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int align, unsigned int flags);
 
 // src: RTTI (??_7NiRefObject@@6B@)
 class NiRefObject {
@@ -1326,10 +1033,8 @@ public:
 // src: RTTI (owner ?$CombatInventoryItemMagicT@VCombatInventoryItemStaff@@VCombatMagicCasterParalyze@@)
 CombatMagicCasterParalyze* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterParalyze(CombatInventoryItemStaff* item)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     CombatMagicCasterParalyze* mem =
-        (CombatMagicCasterParalyze*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+        (CombatMagicCasterParalyze*)MemoryManager::Instance().Allocate(0x20, 0, false);
     if (mem)
     {
         mem->CombatMagicCasterParalyze::CombatMagicCasterParalyze(item);
@@ -1341,19 +1046,11 @@ CombatMagicCasterParalyze* CombatInventoryItemMagicT_CreateCaster_CombatInventor
 
 // @f4 0x14107e0b0  game/ai/combat/CombatInventoryItem.h:443
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterReanimate_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterReanimate(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterReanimate_ctor(result, object);
     }
@@ -1362,19 +1059,11 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagic
 // @f4 0x14107e110  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterRestore {
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterRestore_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterRestore(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterRestore_ctor(result, object);
     }
@@ -1383,22 +1072,15 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagic
 
 // @f4 0x14107e170  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterScript {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterScript_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterScript(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1415,22 +1097,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 
 // @f4 0x14107e220  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterStagger {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterStagger_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterStagger(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1447,22 +1122,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 
 // @f4 0x14107e2d0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterSummon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterSummon_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterSummon(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1479,22 +1147,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 
 // @f4 0x14107e380  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterTargetEffect_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -1512,19 +1173,11 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_Comb
 // @f4 0x14107e430  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterWard {
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterWard_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagicCasterWard(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 40, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(40, 0, false);
     if (result != 0) {
         CombatMagicCasterWard_ctor(result, object);
     }
@@ -1533,20 +1186,9 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemStaff_CombatMagic
 
 // @f4 0x14107e490  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatMagicEffectData {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_CombatMagicEffectData(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatMagicEffectData
 

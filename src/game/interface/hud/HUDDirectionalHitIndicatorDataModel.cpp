@@ -1731,12 +1731,6 @@ void HUDDirectionalHitIndicatorDataArray_dtor(HUDDirectionalHitIndicatorDataArra
 
 // @f4 0x140a29890
 namespace ns_BSTEventSink_HUDModeEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct HUDModeEvent;
 
 // src: RTTI (BSTEventSink<HUDModeEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -1754,9 +1748,7 @@ void* BSTEventSink<HUDModeEvent>::BSTEventSink_HUDModeEvent_scalar_deleting_dtor
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1767,16 +1759,10 @@ namespace ns_BSTEventSink_scalar_deleting_dtor_DirectionalHitIndicatorResultEven
 // The event sink's virtual table.
 extern const void* const BSTEventSink_vftable_DirectionalHitIndicatorResultEvent[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 struct TriggerEnterEventSink
 {
     const void* const* vtable; // 0x00
 };
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, TriggerEnterEventSink* object, int mode);
 
 void* BSTEventSink_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent(TriggerEnterEventSink* sink, uint32_t flags)
 {
@@ -1784,9 +1770,7 @@ void* BSTEventSink_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent(Trigg
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, sink, 0);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -1794,22 +1778,14 @@ void* BSTEventSink_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent(Trigg
 
 // @f4 0x140a29930
 namespace ns_BSTValueEventSource_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_DirectionalHitIndicatorResultEvent_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSource_scalar_deleting_dtor_DirectionalHitIndicatorResultEvent(void* apArg1, int apArg2)
 {
     BSTValueEventSource_DirectionalHitIndicatorResultEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1818,13 +1794,9 @@ void* BSTValueEventSource_scalar_deleting_dtor_DirectionalHitIndicatorResultEven
 // @f4 0x140a29990
 namespace ns_BSTGlobalEvent_EventSource_HUDModeEvent_scalar_deleting_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 
 void BSTEventSource_HUDModeEvent_dtor(void* registration);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
@@ -1834,10 +1806,7 @@ void* BSTGlobalEvent_EventSource_HUDModeEvent_scalar_deleting_dtor(EventSinkObje
     object->vtable = &BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_HUDModeEvent = 0;
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1846,18 +1815,10 @@ void* BSTGlobalEvent_EventSource_HUDModeEvent_scalar_deleting_dtor(EventSinkObje
 // @f4 0x140a29a00
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_DirectionalHitIndicatorResultEvent {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 
@@ -1908,12 +1869,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_DirectionalHitIndic
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent;
 
@@ -1936,11 +1891,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_EventSource_DirectionalHitIndicatorResultEvent = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1948,13 +1899,8 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
 
 // @f4 0x140a29ae0
 namespace ns_HUDDirectionalHitIndicatorDataArray_scalar_deleting_dtor {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
 void BSTArrayBase_dtor(void* p);
 void BSTArrayHeapAllocator_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, void* c);
 
 // A BSTArray holder: the allocator occupies offset 0, the lock at 0x10.
 class HUDDirectionalHitIndicatorDataArray : public BSTArrayHeapAllocator {
@@ -1972,10 +1918,7 @@ HUDDirectionalHitIndicatorDataArray* HUDDirectionalHitIndicatorDataArray::HUDDir
     BSTArrayBase_dtor(&lock);
     BSTArrayHeapAllocator_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1983,22 +1926,14 @@ HUDDirectionalHitIndicatorDataArray* HUDDirectionalHitIndicatorDataArray::HUDDir
 
 // @f4 0x140a29b60
 namespace ns_HUDDirectionalHitIndicatorDataModel_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDDirectionalHitIndicatorDataModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDDirectionalHitIndicatorDataModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDDirectionalHitIndicatorDataModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

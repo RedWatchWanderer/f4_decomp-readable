@@ -1002,11 +1002,6 @@ uint32_t BSTArray_Add_IMovementPlayIdleResult(BSTArray* array, IMovementPlayIdle
 // @f4 0x140f40690  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_BSPathingSolution {
 extern "C" void BSPathingSolution_dtor(void* object);
-extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
-extern "C" void MemoryManager_Deallocate(void* manager, void* object, bool unk);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
 // A reference-counted object.  src: PDB 1.10.155 (name)
 struct BSPathingSolution
@@ -1033,9 +1028,7 @@ struct BSTSmartPointer_BSPathingSolution
             if (_InterlockedDecrement(&object->uiRefCount) == 0)
             {
                 BSPathingSolution_dtor(object);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+                MemoryManager::Instance().Deallocate(object, false);
             }
         }
     }
@@ -1267,21 +1260,13 @@ const IdleResultPtr& IdleResultPtr::operator=(const IdleResultPtr& aRhs) {
 
 // @f4 0x140f40d90
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathingSolution {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingSolution(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1289,12 +1274,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingSolution(OwnedObject* o
 
 // @f4 0x140f40de0
 namespace ns_PathingStreamLoadGame_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSPathingStreamRead, vtable slot 0 is its scalar deleting destructor)
 class BSPathingStreamRead
 {
@@ -1308,9 +1287,7 @@ void* BSPathingStreamRead::PathingStreamLoadGame_scalar_deleting_dtor(unsigned i
 {
 	this->BSPathingStreamRead::~BSPathingStreamRead();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1318,13 +1295,6 @@ void* BSPathingStreamRead::PathingStreamLoadGame_scalar_deleting_dtor(unsigned i
 
 // @f4 0x140f40e30
 namespace ns_PathingStreamSaveGame_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSPathingStreamWrite, vtable slot 0 is its scalar deleting destructor)
 class BSPathingStreamWrite
 {
@@ -1338,9 +1308,7 @@ void* BSPathingStreamWrite::PathingStreamSaveGame_scalar_deleting_dtor(unsigned 
 {
 	this->BSPathingStreamWrite::~BSPathingStreamWrite();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

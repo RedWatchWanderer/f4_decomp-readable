@@ -1485,17 +1485,6 @@ public:
 
 
 
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -1506,7 +1495,7 @@ public:
     void Destroy()
     {
         BSPathingSolution_dtor();
-        GetMemoryManager().Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 
     volatile long m_refCount;   // 00
@@ -1733,17 +1722,6 @@ public:
 
 
 
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -1754,7 +1732,7 @@ public:
     void Destroy()
     {
         BSPathingSolution_dtor();
-        GetMemoryManager().Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 
     volatile long m_refCount;   // 00
@@ -1968,17 +1946,6 @@ public:
 
 
 
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -1989,7 +1956,7 @@ public:
     void Destroy()
     {
         BSPathingSolution_dtor();
-        GetMemoryManager().Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 
     volatile long m_refCount;   // 00
@@ -2201,17 +2168,6 @@ public:
 
 
 
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019 (BSPathingSolution)
 class BSPathingSolution
 {
@@ -2222,7 +2178,7 @@ public:
     void Destroy()
     {
         BSPathingSolution_dtor();
-        GetMemoryManager().Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 
     volatile long m_refCount;   // 00
@@ -3346,12 +3302,8 @@ void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFlee(void* p, void
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathingGoalPolicyFlee(uint8_t* self, void* arg)
@@ -3368,10 +3320,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatCoveredPath_CombatPathingGoalP
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -3384,12 +3333,8 @@ void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFlee(void* p, void
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatSharedPathT_CombatPathingGoalPolicyFlee(uint8_t* self, void* arg)
@@ -3406,10 +3351,7 @@ void CombatPathT_SaveGame_CombatSharedPathT_CombatPathingGoalPolicyFlee(uint8_t*
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -3422,12 +3364,8 @@ void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyFlee(void* p, void
 void PathingStreamSaveGame_ctor(void* tmp, void* arg);
 void CombatPathManager_GetPath(void* mgr, void* self, void** out);
 void BSPathingSolution_dtor(void* p);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
 void PathingStreamSaveGame_dtor(void* tmp);
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 }
 
 void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicyFlee_CombatPathDestinationNone(uint8_t* self, void* arg)
@@ -3444,10 +3382,7 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicyFlee_CombatPa
         long* q = static_cast<long*>(p);
         if (q && _InterlockedDecrement(q) == 0) {
             BSPathingSolution_dtor(q);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, q, 0);
+            MemoryManager::Instance().Deallocate(q, false);
         }
         PathingStreamSaveGame_dtor(stream);
     }
@@ -3457,7 +3392,6 @@ void CombatPathT_SaveGame_CombatCoveredPath_CombatPathingGoalPolicyFlee_CombatPa
 namespace ns_CombatPathT_SaveGame_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFlee {
 struct SaveBuffer;
 struct PathingManager;
-struct MemoryManager;
 struct CombatPathT;
 struct BSPathingSolution
 {
@@ -3494,8 +3428,6 @@ struct CombatPathT
     void CombatPathT_SaveGame_CombatPathingGoalPolicyFlee_CombatPathDestinationNone(SaveBuffer* buffer);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern PathingManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 void CombatPath_SaveGame(CombatPathT* request, SaveBuffer* buffer);
@@ -3504,17 +3436,13 @@ PathingStream* PathingStreamSaveGame_ctor(PathingStream* stream, SaveBuffer* buf
 void PathingStreamSaveGame_dtor(PathingStream* stream);
 bool CombatPathManager_GetPath(PathingManager* manager, CombatPathT* request, BSPathingSolution** reference);
 void BSPathingSolution_dtor(BSPathingSolution* reference);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 inline void ReleaseReference(BSPathingSolution* reference)
 {
     if (reference && !_InterlockedDecrement(&reference->uiRefCount))
     {
         BSPathingSolution_dtor(reference);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, reference, false);
+        MemoryManager::Instance().Deallocate(reference, false);
     }
 }
 

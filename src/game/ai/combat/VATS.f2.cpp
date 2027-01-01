@@ -43,6 +43,7 @@
 #include "types/BGSEntryPoint.h"
 #include "types/bhkCharacterController.h"
 #include "layout/NiPointer_TESObjectREFR.h"
+#include "MemoryManager.h"
 
 // @f4 0x140fe3670  game/ai/combat/VATS.cpp:2497
 namespace ns_VATS_GetTargetPos {
@@ -1114,13 +1115,9 @@ extern bool VATSUtils_bWaitingForPath;
 extern float VATSUtils_DeferredPathLoc;
 extern float VATSUtils_DeferredPathLoc_y;
 extern float VATSUtils_DeferredPathLoc_z;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 bool BGSDeferredPathHelper_CheckAndReturnDeferredPath(void* owner, BSTSmartPointer_BSPathingSolution* curve);
 void BSPathingSolution_dtor(BSPathingSolution* curve);
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 
 namespace VATSUtils
 {
@@ -1179,9 +1176,7 @@ bool VATSUtils::HandleDeferredPath(float afTimeDelta)
 	if (curve && _InterlockedDecrement((long*)&curve->uiRefCount) == 0)
 	{
 		BSPathingSolution_dtor(curve);
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, curve, false);
+		MemoryManager::Instance().Deallocate(curve, false);
 	}
 	return result;
 }

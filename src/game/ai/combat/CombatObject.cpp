@@ -346,22 +346,12 @@ OwnedRef** NiPointer_CombatObjectBase_operator_assign(OwnedRef** destination, Ow
 
 // @f4 0x14108aa70  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatObjectBase {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_CombatObjectBase(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatObjectBase
 
@@ -1967,12 +1957,6 @@ struct BSTScatterTableBase
 	BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* pTable;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 void BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* entries, uint32_t hash, BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* entry);
 
@@ -1982,10 +1966,8 @@ void BSTScatterTableBase_Rehash_uint64_CombatObjectBase(BSTScatterTableBase* tab
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* entries = static_cast<BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase), 0, false));
+		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase), 0, false));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -2014,9 +1996,7 @@ void BSTScatterTableBase_Rehash_uint64_CombatObjectBase(BSTScatterTableBase* tab
 		}
 		++pentry;
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+	MemoryManager::Instance().Deallocate(poldTable, false);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_uint64_CombatObjectBase
 

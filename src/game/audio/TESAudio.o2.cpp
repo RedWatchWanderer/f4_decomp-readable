@@ -58,11 +58,6 @@ void BSTSmartPointerIntrusiveRefCount_TESAudio_RepeaterData_Release(RepeaterData
 
 // @f4 0x140c9e0e0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_Release_TESAudio {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct SpeechEntry {
     volatile long uiRefCount;
 };
@@ -73,10 +68,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_Release_TESAudio(SpeechEntry* a
         return;
     }
     if (_InterlockedDecrement(&apPtr->uiRefCount) == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, 0);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_Release_TESAudio
@@ -103,19 +95,12 @@ void BSTArray_BGSMusicType_ptr_BSTSmallArrayHeapAllocator_Remove(uint8_t* fields
 
 // @f4 0x140c9e1c0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_TESAudio {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
 namespace TESAudio { namespace VoiceCategoryMgmt {
 class SpeechEntry {
 public:
     long refCount;
     static void operator delete(void* storage) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
     }
 };
 }}
@@ -3077,15 +3062,11 @@ void atexit_MenuModeHandler_AudioIgnoresMenu() { BSTScatterTableBase_dtor_BSFixe
 
 // @f4 0x142bd6640
 namespace ns_atexit_AudioVolumeSettings {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char INIPrefSettingCollection_vftable[];
 extern unsigned char SettingT_INIPrefSettingCollection_vftable[];
 extern INIPrefSettingCollection* SettingT_INIPrefSettingCollection_pCollection;
 extern unsigned char AllAudioPauseLock[];
 
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void* MemoryManager_Allocate(void*, int, int, int);
 extern "C" void Setting_dtor(void*);
 
 struct VTable
@@ -3114,10 +3095,7 @@ static inline void InitCollection(void* collectionVtbl)
 {
     if (!SettingT_INIPrefSettingCollection_pCollection)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x128, 0, 0);
+        void* mem = MemoryManager::Instance().Allocate(0x128, 0, false);
         SettingT_INIPrefSettingCollection_pCollection = mem ? ConstructCollection(mem, collectionVtbl) : nullptr;
     }
 }
@@ -3389,20 +3367,10 @@ void atexit_TESAudio_SnapTransitionM() { BSTScatterTableBase_dtor_SnapTransition
 
 // @f4 0x142bd69a0
 namespace ns_atexit_TESAudio_VoiceCategoryMgmt_SpeakingA {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Shared state with an intrusive count in its first field; torn down by TESAudio_VoiceCategoryMgmt_SpeechEntry_dtor.

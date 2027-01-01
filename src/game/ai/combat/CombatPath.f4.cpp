@@ -423,28 +423,9 @@ class CombatController : public CombatEventSource
 {
 };
 
-extern char MemoryManager_Instance_cbuffer[];        // MemoryManager singleton storage
-extern unsigned int MemoryManager_Instance_uiinitFence;  // its init fence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 inline void operator delete(void* pMemory)
 {
-    MemoryManager::GetSingleton().Deallocate(pMemory, false);
+    MemoryManager::Instance().Deallocate(pMemory, false);
 }
 
 // Only the parts this function needs.
@@ -3260,25 +3241,6 @@ bool CombatPath::UpdateCurrentRequest()
 
 // @f4 0x1411dc340  game/ai/combat/CombatPath.cpp:262
 namespace ns_CombatPath_StartQueuedPath {
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -3342,7 +3304,7 @@ public:
     ~BSPathingSolution();
     static void operator delete(void* apMemory)
     {
-        MemoryManager::GetSingleton().Deallocate(apMemory, false);
+        MemoryManager::Instance().Deallocate(apMemory, false);
     }
 };
 
@@ -3643,25 +3605,6 @@ void CombatPathRequestWeightedMultiGoal::SaveGame(BGSSaveGameBuffer* apSaveGameB
 
 // @f4 0x1411dc860  game/ai/combat/CombatPath.cpp:1117
 namespace ns_CombatPathRequestStraightPath_Start {
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -3785,7 +3728,7 @@ public:
     ~BSPathingSolution();
     static void operator delete(void* apMemory)
     {
-        MemoryManager::GetSingleton().Deallocate(apMemory, false);
+        MemoryManager::Instance().Deallocate(apMemory, false);
     }
 };
 

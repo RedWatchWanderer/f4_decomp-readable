@@ -22,6 +22,7 @@
 #include "types/BSCriticalSection.h"
 #include "types/BSFixedStringCS.h"
 #include "BSHandleRefObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x140c48880  game/interface/PipboyWorkshopData.cpp:59
 namespace ns_PipboyWorkshopData_DoClearSink {
@@ -645,23 +646,6 @@ extern const BSFixedString PipboyWorkshopData_TextKeySC;
 extern const BSFixedString PipboyWorkshopData_ValueKeySC;
 extern const BSFixedString PipboyWorkshopData_RatingKeySC;
 extern const BSFixedString PipboyWorkshopData_RaiderKeySC;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
 
 class PipboyValue {
 public:
@@ -681,7 +665,7 @@ public:
     PipboyPrimitiveValue(const T& value, PipboyValue* parent) : PipboyValue(reinterpret_cast<uint64_t>(parent)), value(value) {}
     virtual ~PipboyPrimitiveValue();
 
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory);
 
 private:

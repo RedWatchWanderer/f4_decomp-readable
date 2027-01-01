@@ -1468,18 +1468,11 @@ NiObject* HUDSubtitleDisplayData_operator_assign(NiObject* object1, NiObject* ob
 // @f4 0x140ad7420
 namespace ns_BSTEventSink_scalar_deleting_dtor_ShowingLongSubtitleEvent {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_BSTValueRequestEvent_ShowingLongSubtitleEvent_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_ShowingLongSubtitleEvent(void** self, uint32_t flags) {
@@ -1493,18 +1486,11 @@ void* BSTEventSink_scalar_deleting_dtor_ShowingLongSubtitleEvent(void** self, ui
 
 // @f4 0x140ad7470
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_BSTValueRequestEvent_ShowingWideSubtitleEvent_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_ShowingWideSubtitleEvent(void** self, uint32_t flags) {
@@ -1517,12 +1503,6 @@ void* BSTEventSink_scalar_deleting_dtor_ShowingWideSubtitleEvent(void** self, ui
 
 // @f4 0x140ad74c0
 namespace ns_BSTEventSink_HUDSubtitleDisplayEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class HUDSubtitleDisplayEvent;
 
 // src: RTTI (BSTEventSink<HUDSubtitleDisplayEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -1540,9 +1520,7 @@ void* BSTEventSink<HUDSubtitleDisplayEvent>::BSTEventSink_HUDSubtitleDisplayEven
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1550,22 +1528,14 @@ void* BSTEventSink<HUDSubtitleDisplayEvent>::BSTEventSink_HUDSubtitleDisplayEven
 
 // @f4 0x140ad75c0
 namespace ns_BSTValueEventSource_ShowingLongSubtitleEvent_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_ShowingLongSubtitleEvent_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSource_ShowingLongSubtitleEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTValueEventSource_ShowingLongSubtitleEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1573,22 +1543,14 @@ void* BSTValueEventSource_ShowingLongSubtitleEvent_scalar_deleting_dtor(void* ap
 
 // @f4 0x140ad7620
 namespace ns_BSTValueEventSource_ShowingWideSubtitleEvent_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_ShowingWideSubtitleEvent_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSource_ShowingWideSubtitleEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTValueEventSource_ShowingWideSubtitleEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1598,12 +1560,6 @@ void* BSTValueEventSource_ShowingWideSubtitleEvent_scalar_deleting_dtor(void* ap
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDSubtitleDisplayEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDSubtitleDisplayEvent;
@@ -1627,11 +1583,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDSubtitleDisplayEvent = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1642,10 +1594,6 @@ namespace ns_BSTGlobalEvent_EventSource_HUDSubtitleDisplayEvent_scalar_deleting_
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDSubtitleDisplayEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_HUDSubtitleDisplayEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfHUDSubtitleDisplayEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfHUDSubtitleDisplayEvent(void* object, uint32_t flags) {
@@ -1653,10 +1601,7 @@ void* DeleteEventSourceOfHUDSubtitleDisplayEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_HUDSubtitleDisplayEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1666,11 +1611,6 @@ void* DeleteEventSourceOfHUDSubtitleDisplayEvent(void* object, uint32_t flags) {
 namespace ns_HUDSubtitleDisplayData_scalar_deleting_dtor {
 // HUDSubtitleDisplayData_scalar_deleting_dtor  // src: reasoned name from the call pattern (unregister/lock release)
 void BSFixedStringCS_dtor(void* object);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, int c);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 
 struct HUDSubtitleDisplayData {
     int unk00;
@@ -1683,9 +1623,7 @@ HUDSubtitleDisplayData* HUDSubtitleDisplayData_scalar_deleting_dtor(HUDSubtitleD
     BSFixedStringCS_dtor(&self->SubtitleText);
     BSFixedStringCS_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -1693,22 +1631,14 @@ HUDSubtitleDisplayData* HUDSubtitleDisplayData_scalar_deleting_dtor(HUDSubtitleD
 
 // @f4 0x140ad77d0
 namespace ns_HUDSubtitleText_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDSubtitleText_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDSubtitleText_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDSubtitleText_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

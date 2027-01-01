@@ -5,6 +5,7 @@
 #include "Actor.h"
 #include "types/ActorMover.h"
 #include "types/MovementControllerNPC.h"
+#include "MemoryManager.h"
 
 // @f4 0x140f1f0d0  game/ai/movement/ActorMover.cpp:175
 struct Object2;
@@ -45,13 +46,9 @@ struct BSPathingRequest
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_Pathing;
 extern uint8_t IMovementSetGoal_TypeString[];
 
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
 void* PathingRequest_ctor(void*);
 void Pathing_MakePathingLocation_TESWorldSpace(void*, void*, void*, void*, void*);
 void ActorMover_BuildRequest_BSPathingLocation(void*, void*, void*, float, void*, uint8_t);
@@ -62,11 +59,7 @@ uint8_t ActorMover_SetGoalAndAngle_NiPoint3(ActorMover* mover, void* aGoalLocati
                       float afAngleToFace, float afTargetRadius, float afTargetAngleTolerance,
                       void* apAvoidNodes)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    BSPathingRequest* pRequest = (BSPathingRequest*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140, 0, 0);
+    BSPathingRequest* pRequest = (BSPathingRequest*)MemoryManager::Instance().Allocate(0x140, 0, false);
     if (pRequest != 0)
     {
         pRequest = (BSPathingRequest*)PathingRequest_ctor(pRequest);

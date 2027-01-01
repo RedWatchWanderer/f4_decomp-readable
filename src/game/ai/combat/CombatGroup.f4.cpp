@@ -698,28 +698,6 @@ public:
 };
 
 
-// The engine heap.
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance();
-
-    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
 {

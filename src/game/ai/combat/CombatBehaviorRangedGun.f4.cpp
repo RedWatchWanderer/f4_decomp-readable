@@ -1985,11 +1985,6 @@ public:
 	const char* m_data;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 
 // src: RTTI (??_7?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NM@ZV?$CombatBe
@@ -2055,10 +2050,8 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorFunc1(const char* 
 	condition.m_function = RandomBoolChance;
 	condition.m_argument = *arChance;
 
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	AttackerFunctionRandomConditionalNode* node =
-		static_cast<AttackerFunctionRandomConditionalNode*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(AttackerFunctionRandomConditionalNode), 0, false));
+		static_cast<AttackerFunctionRandomConditionalNode*>(MemoryManager::Instance().Allocate(sizeof(AttackerFunctionRandomConditionalNode), 0, false));
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);
@@ -2226,17 +2219,9 @@ BufferPosition CommandBuffer::CombatBehaviorStack_Allocate_CombatBehaviorGunRelo
 
 // @f4 0x140894640  game/ai/combat/CombatBehaviorTree.inl:178
 namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorFunc1_float_Actor_CombatBehaviorAttacker {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 inline void* Allocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // src: RTTI; its default constructor is CombatBehaviorTreeNode_ctor.

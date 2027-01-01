@@ -12,6 +12,7 @@
 #include "shared/RegistryKey.h"
 #include "shared/UsesBSGFXFunctionHandler.h"
 #include "Scaleform_GFx_Value.h"
+#include "MemoryManager.h"
 
 // @f4 0x140a013e0  game/interface/components/ButtonHintBar.cpp:39
 namespace ns_ButtonHintBar_ctor {
@@ -446,20 +447,13 @@ Scaleform::GFx::Value& Scaleform::GFx::Value::Scaleform_GFx_Value_operator_assig
 namespace ns_BSTFunction_ButtonHintBar_scalar_deleting_dtor {
 extern const void* const BSTFunction_ButtonHintBar_vftable[];
 void BSGFxFunctionBase_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTFunctionOfButtonHintBar; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTFunctionOfButtonHintBar(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTFunction_ButtonHintBar_vftable;
     BSGFxFunctionBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -468,9 +462,6 @@ void* DeleteBSTFunctionOfButtonHintBar(void* object, uint32_t flags) {
 // @f4 0x140a01b90
 namespace ns_ButtonHintBar_scalar_deleting_dtor {
 struct LocalObject;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 
 struct Value
 {
@@ -507,8 +498,6 @@ struct ButtonHintBar
     Value SourceButtons;
 };
 
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, ButtonHintBar* object, int mode);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* target, Value* sub, void* context);
 void BSGFxShaderFXTarget_dtor(LocalObject*);
 
@@ -528,9 +517,7 @@ void* ButtonHintBar_scalar_deleting_dtor(ButtonHintBar* object, uint32_t flags)
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

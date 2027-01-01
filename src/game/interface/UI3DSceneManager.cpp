@@ -1245,11 +1245,7 @@ void MenuLight::AttachLightsToNode(NiNode* apNode)
 // @f4 0x1412b76a0  game/interface/UI3DSceneManager.cpp:731
 // src: PC_PDB_2019 0x1412b76a0 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
 void MenuLight_DeleteChildren(uint8_t*);
-void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 void MenuLight_DeleteChildren(uint8_t* self)
 {
@@ -1265,10 +1261,7 @@ void MenuLight_DeleteChildren(uint8_t* self)
         if ((t1 != (uint64_t)0)) {
             ((NiRefObject *)t1)->DecRefCount();
         }
-        if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t0, false);
+        MemoryManager::Instance().Deallocate((uint8_t*)t0, false);
         v0 = t0;
     } else {
         v0 = (uint64_t)0;
@@ -1390,18 +1383,8 @@ template BSTArray<INTERFACE_LIGHT_SCHEME, BSTArrayHeapAllocator>::~BSTArray();
 namespace ns_NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor {
 struct NiPointer_ImageSpaceModifierInstance { ImageSpaceModifierInstance* m_pObject; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor(NiPointer_ImageSpaceModifierInstance* self, uint32_t flags) {
@@ -1418,9 +1401,6 @@ void* NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor(NiPointer_ImageS
 
 // @f4 0x1412b7b80
 namespace ns_MenuLight_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -1445,9 +1425,7 @@ MenuLight* MenuLight_scalar_deleting_dtor(MenuLight* apThis, unsigned int auiFla
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }

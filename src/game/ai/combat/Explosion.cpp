@@ -5669,11 +5669,6 @@ Explosion::ExplosionTarget::ExplosionTarget()
 
 // @f4 0x140fb5110  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_Explosion_ExplosionTarget_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_Explosion_ExplosionTarget_dtor(ListNode* list)
 {
@@ -5683,9 +5678,7 @@ void BSSimpleList_Explosion_ExplosionTarget_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_Explosion_ExplosionTarget_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -6145,22 +6138,14 @@ template void InstantiateVtable<Explosion>();
 
 // @f4 0x140fb5620
 namespace ns_BSSimpleList_Explosion_ExplosionTarget_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSSimpleList_Explosion_ExplosionTarget_RemoveAll(void*, int, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSSimpleList_Explosion_ExplosionTarget_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSSimpleList_Explosion_ExplosionTarget_RemoveAll(apArg1, 0, 0);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6170,26 +6155,6 @@ void* BSSimpleList_Explosion_ExplosionTarget_scalar_deleting_dtor(void* apArg1, 
 namespace ns_ConcreteExplosionFactory_Explosion_0_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x140fb5680
 // Game/AI/Combat/Explosion.cpp
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 class Explosion;
 class IExplosionFactory;
@@ -6233,27 +6198,18 @@ void* ConcreteExplosionFactory_Explosion_0_scalar_deleting_dtor(ConcreteExplosio
 {
     p->ConcreteExplosionFactory<Explosion, 0>::~ConcreteExplosionFactory();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     return p;
 }
 }   // namespace ns_ConcreteExplosionFactory_Explosion_0_scalar_deleting_dtor
 
 // @f4 0x140fb5710
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_hknpBodyId {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScrapSet_Entry_scalar_deleting_dtor_hknpBodyId(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6261,11 +6217,6 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_hknpBodyId(void* apArg1, unsigned c
 
 // @f4 0x140fb5760
 namespace ns_Explosion_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Explosion;
 
 void Explosion_dtor(Explosion* object);  // Explosion's destructor
@@ -6276,10 +6227,7 @@ void* ScalarDeletingDestructor(Explosion* object, unsigned int flags)
 {
     Explosion_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }
@@ -6350,21 +6298,13 @@ struct ExplosionTarget {
     ItemArray LimbArray;
 };
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
-
 ExplosionTarget* Explosion_ExplosionTarget_scalar_deleting_dtor(ExplosionTarget* object, int flags)
 {
     object->LimbArray.Destroy();
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -6373,12 +6313,6 @@ ExplosionTarget* Explosion_ExplosionTarget_scalar_deleting_dtor(ExplosionTarget*
 
 // @f4 0x140fb5990  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_Explosion_ExplosionTarget_AddHead {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_Explosion_ExplosionTarget_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -6395,10 +6329,7 @@ void BSSimpleList_Explosion_ExplosionTarget_AddHead(ValueChainNode* head, void**
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -6552,19 +6483,13 @@ template void BSTArray<Explosion::Manager::TransientRefData>::ConstructDefaultIt
 
 // @f4 0x140fb5c50  game/ai/combat/Explosion.h:126
 namespace ns_ConcreteExplosionFactory_Explosion_0_Create {
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 void* Explosion_ctor_SpawnExplosionData(void* object, void* source);
 
 // Factory method (the creator itself is unused): allocates a 0x600-byte, 16-aligned object from the memory manager
 // and constructs it from source.
 void* ConcreteExplosionFactory_Explosion_0_Create(void* creator, void* arData)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x600, 0x10, true);
+    void* memory = MemoryManager::Instance().Allocate(0x600, 0x10, true);
     if (memory)
         return Explosion_ctor_SpawnExplosionData(memory, arData);
     return 0;
@@ -6955,18 +6880,8 @@ struct BSSimpleList_Explosion_ExplosionTarget_ptr   // the members used here
     BSSimpleList_Explosion_ExplosionTarget_ptr* m_pkNext;   // 0x08
 };
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void BSSimpleList_Explosion_ExplosionTarget_RemoveAll(BSSimpleList_Explosion_ExplosionTarget_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -7030,11 +6945,6 @@ struct NodePool;
 typedef void (*NodeCallback)(BSSimpleList_Explosion_ExplosionTarget_ptr* node, void* context);
 
 void BSSimpleList_Explosion_ExplosionTarget_RemoveAll(BSSimpleList_Explosion_ExplosionTarget_ptr* node, int arg1, int arg2);
-void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
-void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
-
-extern NodePool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_Explosion_ExplosionTarget_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
@@ -7052,9 +6962,7 @@ void BSSimpleList_Explosion_ExplosionTarget_RemoveHead(ItemList* list, NodeCallb
         else
         {
             BSSimpleList_Explosion_ExplosionTarget_RemoveAll(pkNext, 0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
+            MemoryManager::Instance().Deallocate(pkNext, false);
         }
     }
     else

@@ -421,20 +421,11 @@ public:
     IMovementParameters* MovementParametersFixed_scalar_deleting_dtor(uint32_t deleteFlags);
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 IMovementParameters* IMovementParameters::MovementParametersFixed_scalar_deleting_dtor(uint32_t deleteFlags)
 {
     IMovementParameters::~IMovementParameters();
     if (deleteFlags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

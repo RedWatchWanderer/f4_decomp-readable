@@ -934,9 +934,6 @@ void CombatBehaviorStack::StoreData(const NodePtr* arData)
 namespace ns_CombatBehaviorTreeNode_scalar_deleting_dtor {
 extern "C" const void* const CombatBehaviorTreeNode_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 struct DeletingMember
 {
     virtual ~DeletingMember();
@@ -951,8 +948,6 @@ struct CombatBehaviorTreeNode
     DeletingMember** pChildArray;
     uint32_t uiChildCount;
 };
-void MemoryManager_UpdateInitState(void*,int*);
-void MemoryManager_Deallocate(uint64_t* heap, CombatBehaviorTreeNode* object, int mode);
 
 CombatBehaviorTreeNode* CombatBehaviorTreeNode_scalar_deleting_dtor(CombatBehaviorTreeNode* object, uint32_t flags)
 {
@@ -969,9 +964,7 @@ CombatBehaviorTreeNode* CombatBehaviorTreeNode_scalar_deleting_dtor(CombatBehavi
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -133,7 +133,6 @@ PipboyCommandResult const* SortInventoryCommand::DoValidate() const
 }   // namespace ns_SortInventoryCommand_DoValidate
 
 // @f4 0x1409fae30  game/interface/companionapp/commands/SortInventoryCommand.cpp:56
-struct MemoryManager;
 struct InventoryCommand;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -145,9 +144,7 @@ void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t align
 // Takes memory from the game heap, setting the heap up first if needed.
 inline void* GameHeapAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // Command that re-sorts an inventory menu.
@@ -279,22 +276,14 @@ bool SortInventoryCommand_lambda_de0a3106_helper_func_cdecl(ManagedObject* const
 
 // @f4 0x1409fb0f0
 namespace ns_SortInventoryCommand_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PipboyCommand_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* SortInventoryCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

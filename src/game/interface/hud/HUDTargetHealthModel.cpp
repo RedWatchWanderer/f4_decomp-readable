@@ -31,6 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x140ad99d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDTargetHealthModel_lambda_3917b636_operator_call {
@@ -6863,13 +6864,6 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_ff05af96_operator_call()
 
 // @f4 0x140adf380
 namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerActivatePickRefEvent {
-extern "C" {
-void MemoryManager_UpdateInitState(void* a, uint32_t* b);
-void MemoryManager_Deallocate(void* a, void* sink, uint32_t c);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-}
-
 struct BSTValueEventSink_PlayerActivatePickRefEvent_BSTEventValueData {
     uint32_t pad;
     uint8_t OptionalValue_hasValue;
@@ -6880,9 +6874,7 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerActivatePic
 {
     if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -6890,13 +6882,6 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerActivatePic
 
 // @f4 0x140adf3d0
 namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerAutoAimActorEvent {
-extern "C" {
-void MemoryManager_UpdateInitState(void* a, uint32_t* b);
-void MemoryManager_Deallocate(void* a, void* sink, uint32_t c);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-}
-
 struct BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData {
     uint32_t pad;
     uint8_t OptionalValue_hasValue;
@@ -6907,9 +6892,7 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerAutoAimActo
 {
     if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -6917,13 +6900,6 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerAutoAimActo
 
 // @f4 0x140adf420
 namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSCommandTargetEvent {
-extern "C" {
-void MemoryManager_UpdateInitState(void* a, uint32_t* b);
-void MemoryManager_Deallocate(void* a, void* sink, uint32_t c);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-}
-
 struct BSTValueEventSink_VATSCommandTargetEvent_BSTEventValueData {
     uint32_t pad;
     uint8_t OptionalValue_hasValue;
@@ -6934,9 +6910,7 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSCommandTarget
 {
     if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -6944,13 +6918,6 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSCommandTarget
 
 // @f4 0x140adf470
 namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSForcedEnemyHealthPercentEvent {
-extern "C" {
-void MemoryManager_UpdateInitState(void* a, uint32_t* b);
-void MemoryManager_Deallocate(void* a, void* sink, uint32_t c);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-}
-
 struct BSTValueEventSink_BSTEventValueData {
     uint32_t pad;
     uint8_t OptionalValue_hasValue;
@@ -6961,9 +6928,7 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSForcedEnemyHe
 {
     if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

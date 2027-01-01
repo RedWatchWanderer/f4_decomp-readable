@@ -391,11 +391,6 @@ Factory* AutoRegisterPathing_ctor_MovementMessageActorCollision(Factory* factory
 
 // @f4 0x140f3b6b0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessageActorCollision {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementMessage;
 
 class MovementMessageActorCollision;
@@ -444,10 +439,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementMessageActorCollision
 {
     object->AutoRegisterCreator<MovementMessageActorCollision, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -455,11 +447,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementMessageActorCollision
 
 // @f4 0x140f3b700
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessageActorCollision {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementMessage;
 
 class MovementMessageActorCollision;
@@ -499,10 +486,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementMes
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementMessageActorCollision, MovementMessage>, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -510,11 +494,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementMes
 
 // @f4 0x140f3b750
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageActorCollision {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementMessage;
 
 class MovementMessageActorCollision;
@@ -572,10 +551,7 @@ void* ScalarDeletingDestructor(AutoRegisterPathing<MovementMessageActorCollision
 {
     object->AutoRegisterPathing<MovementMessageActorCollision, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>::~AutoRegisterPathing();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -583,11 +559,6 @@ void* ScalarDeletingDestructor(AutoRegisterPathing<MovementMessageActorCollision
 
 // @f4 0x140f3b7a0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageActorCollision {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementMessage;
 
 class MovementMessageActorCollision;
@@ -616,10 +587,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementMessageActorCollision, 
 {
     object->BSTDerivedCreator<MovementMessageActorCollision, MovementMessage>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -627,11 +595,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementMessageActorCollision, 
 
 // @f4 0x140f3b7f0
 namespace ns_IBSTCreator_MovementMessage_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementMessage;
 
 template <class TBase> struct IBSTCreator;
@@ -649,10 +612,7 @@ void* ScalarDeletingDestructor(IBSTCreator<MovementMessage>* object, unsigned in
 {
     object->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -660,11 +620,6 @@ void* ScalarDeletingDestructor(IBSTCreator<MovementMessage>* object, unsigned in
 
 // @f4 0x140f3b840
 namespace ns_MovementMessage_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementMessage;
 
 void MovementMessage_dtor(MovementMessage* object);  // MovementMessage's destructor
@@ -675,10 +630,7 @@ void* ScalarDeletingDestructor(MovementMessage* object, unsigned int flags)
 {
     MovementMessage_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -686,13 +638,6 @@ void* ScalarDeletingDestructor(MovementMessage* object, unsigned int flags)
 
 // @f4 0x140f3b8a0
 namespace ns_MovementMessageActorCollision_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void MovementMessage_dtor(void* object);
 
@@ -709,9 +654,7 @@ void* MovementMessageActorCollision::MovementMessageActorCollision_scalar_deleti
 {
 	this->MovementMessageActorCollision::~MovementMessageActorCollision();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -719,17 +662,6 @@ void* MovementMessageActorCollision::MovementMessageActorCollision_scalar_deleti
 
 // @f4 0x140f3b930  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementMessageActorCollision_MovementMessage_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct MessageHeader {
     MessageHeader() : type(0) {}
 
@@ -747,7 +679,7 @@ public:
     MovementMessageActorCollision() {}
     virtual ~MovementMessageActorCollision();
 
-    static void* operator new(size_t size) { return GetMemoryManager()->Allocate(size, 0, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory);
 
     uint32_t unk0c;
@@ -762,11 +694,6 @@ MovementMessageActorCollision* BSTDerivedCreator_MovementMessageActorCollision_M
 
 // @f4 0x140f3b990  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_MovementMessageActorCollision_MovementMessage_Destroy {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementMessageActorCollision;
 
 

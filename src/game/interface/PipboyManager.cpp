@@ -1275,8 +1275,6 @@ struct Object2
     unsigned char m1c;
 };
 
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" void* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_MenuCursor;
 class PlayerCharacter;
@@ -1287,8 +1285,6 @@ extern "C" Object2* WorkbenchMenuBase_InitParams_ctor(void*);
 extern "C" void PipboyManager_ProcessLoweringReason(PipboyManager*);
 extern "C" void PipboyManager_UpdateCursorConstraint(PipboyManager*, bool);
 extern "C" bool PlayerControls_DoAction(void*, int, int);
-extern "C" void* MemoryManager_Allocate(void*, int, int, int);
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void* InterfaceStrings_QExamineMenu();
 extern "C" void BSUIMessageData_SendUIPtrMessage(void*, int, Object2*);
 extern "C" void MenuCursor_ClearConstraints(void*);
@@ -1312,11 +1308,7 @@ void PipboyManager::LowerPipboy(int aeReason)
         {
             if (bResult)
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                {
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                void* result6 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
+                void* result6 = MemoryManager::Instance().Allocate(0 + 0x28, 0, false);
                 Object2* pparams;
                 if (result6 != 0)
                 {
@@ -3720,11 +3712,6 @@ int PipboyListeningFunctor_operator_call(Owner* self, Update* arspAnimGraph)
 
 // @f4 0x140c22730
 namespace ns_BSTEventSink_scalar_deleting_dtor_IsPipboyActiveEvent {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class IsPipboyActiveEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -3744,10 +3731,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<IsPipboyActiveE
 {
     object->BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3755,11 +3739,6 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<IsPipboyActiveE
 
 // @f4 0x140c22780
 namespace ns_BSTValueEventSource_IsPipboyActiveEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class IsPipboyActiveEvent;
 
 template <class T> class BSTValueEventSource;
@@ -3772,10 +3751,7 @@ void* ScalarDeletingDestructor(BSTValueEventSource<IsPipboyActiveEvent>* object,
 {
     BSTValueEventSource_IsPipboyActiveEvent_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3783,22 +3759,14 @@ void* ScalarDeletingDestructor(BSTValueEventSource<IsPipboyActiveEvent>* object,
 
 // @f4 0x140c227e0
 namespace ns_PipboyManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PipboyManager_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* PipboyManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PipboyManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

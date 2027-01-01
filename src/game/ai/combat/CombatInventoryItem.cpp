@@ -1737,20 +1737,13 @@ struct CombatInventoryItemRanged
 	unsigned int fOptimalRange;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* CombatInventoryItemComposite_vftable[];
 extern void* CombatInventoryItemRanged_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void CombatInventoryItem_ctor(Result1*, CombatInventoryItemRanged*);
 
 Result1* CombatInventoryItemRanged_Clone(CombatInventoryItemRanged* apThis)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x50, 0, false));
 	if (r1)
 	{
 	CombatInventoryItem_ctor(r1, apThis);
@@ -2093,21 +2086,14 @@ struct CombatInventoryItemThrown
 	unsigned int fOptimalRange;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* CombatInventoryItemComposite_vftable[];
 extern void* CombatInventoryItemRanged_vftable[];
 extern void* CombatInventoryItemThrown_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void CombatInventoryItem_ctor(Result1*, CombatInventoryItemThrown*);
 
 Result1* CombatInventoryItemThrown_Clone(CombatInventoryItemThrown* apThis)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x50, 0, false));
 	if (r1)
 	{
 	CombatInventoryItem_ctor(r1, apThis);
@@ -2199,21 +2185,14 @@ struct CombatInventoryItemGrenade
 	unsigned int fOptimalRange;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* CombatInventoryItemComposite_vftable[];
 extern void* CombatInventoryItemRanged_vftable[];
 extern void* CombatInventoryItemGrenade_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void CombatInventoryItem_ctor(Result1*, CombatInventoryItemGrenade*);
 
 Result1* CombatInventoryItemGrenade_Clone(CombatInventoryItemGrenade* apThis)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x50, 0, false));
 	if (r1)
 	{
 	CombatInventoryItem_ctor(r1, apThis);
@@ -2889,9 +2868,6 @@ namespace ns_CombatInventoryItemOneHandedBlock_Clone {
 extern const void* const CombatInventoryItemShield_vftable[];
 extern const void* const CombatInventoryItemOneHandedBlock_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 // src: RTTI
 struct CombatInventoryItemOneHandedBlock
 {
@@ -2900,16 +2876,11 @@ struct CombatInventoryItemOneHandedBlock
     int fMaxRange;
 };
 
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
 void CombatInventoryItem_ctor(CombatInventoryItemOneHandedBlock* item, const void* source);
 
 CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_Clone(const CombatInventoryItemOneHandedBlock* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    CombatInventoryItemOneHandedBlock* item = (CombatInventoryItemOneHandedBlock*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);
+    CombatInventoryItemOneHandedBlock* item = (CombatInventoryItemOneHandedBlock*)MemoryManager::Instance().Allocate(0x40, 0, false);
     if (item)
     {
         CombatInventoryItem_ctor(item, source);
@@ -3091,17 +3062,9 @@ extern "C" float CombatInventoryItemTorch_CalculateScore(void* self, CombatContr
 
 // @f4 0x14104fbe0  game/ai/combat/CombatInventoryItem.cpp:117
 namespace ns_CombatInventoryItemTorch_Clone {
-// MemoryManager singleton state and the init fence guarding it.
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 // Class vtable referenced by the clone.
 extern const unsigned char CombatInventoryItemTorch_vftable[];
 
-// MemoryManager::UpdateInitState
-void MemoryManager_UpdateInitState(unsigned char *state, unsigned int *initFence);
-// MemoryManager::Allocate
-void *MemoryManager_Allocate(unsigned char *state, unsigned int size, unsigned int align, bool zeroed);
 // CombatInventoryItem copy constructor
 void CombatInventoryItem_ctor(void *dest, void *source);
 
@@ -3118,11 +3081,8 @@ struct CombatInventoryItemTorch // src: PDB 1.10.155
 // CombatInventoryItemTorch::Clone // src: PDB 1.10.155
 CombatInventoryItemTorch *CombatInventoryItemTorch::Clone()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     CombatInventoryItemTorch *result =
-        (CombatInventoryItemTorch *)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x40, 0, false);
+        (CombatInventoryItemTorch *)MemoryManager::Instance().Allocate(0x40, 0, false);
     if (result != nullptr)
     {
         CombatInventoryItem_ctor(result, this);
@@ -6971,11 +6931,6 @@ void CombatInventoryItemTorch::CombatInventoryItemTorch_dtor()
 
 // @f4 0x141052620
 namespace ns_AutoRegisterCombatObject_CombatInventoryItemGrenade_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemGrenade;
 
 class CombatObjectBase;
@@ -7033,10 +6988,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemGrena
 {
     object->AutoRegisterCombatObject<CombatInventoryItemGrenade>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7044,11 +6996,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemGrena
 
 // @f4 0x141052670
 namespace ns_AutoRegisterCombatObject_CombatInventoryItemMelee_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemMelee;
 
 class CombatObjectBase;
@@ -7106,10 +7053,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMelee
 {
     object->AutoRegisterCombatObject<CombatInventoryItemMelee>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7117,11 +7061,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemMelee
 
 // @f4 0x1410526c0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatInventoryItemOneHandedBlock {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemOneHandedBlock;
 
 class CombatObjectBase;
@@ -7179,10 +7118,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemOneHa
 {
     object->AutoRegisterCombatObject<CombatInventoryItemOneHandedBlock>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7190,11 +7126,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemOneHa
 
 // @f4 0x141052710
 namespace ns_AutoRegisterCombatObject_CombatInventoryItemRanged_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemRanged;
 
 class CombatObjectBase;
@@ -7252,10 +7183,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemRange
 {
     object->AutoRegisterCombatObject<CombatInventoryItemRanged>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7263,11 +7191,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemRange
 
 // @f4 0x141052760
 namespace ns_AutoRegisterCombatObject_CombatInventoryItemShield_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemShield;
 
 class CombatObjectBase;
@@ -7325,10 +7248,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemShiel
 {
     object->AutoRegisterCombatObject<CombatInventoryItemShield>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7336,11 +7256,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemShiel
 
 // @f4 0x1410527b0
 namespace ns_AutoRegisterCombatObject_CombatInventoryItemThrown_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemThrown;
 
 class CombatObjectBase;
@@ -7398,10 +7313,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemThrow
 {
     object->AutoRegisterCombatObject<CombatInventoryItemThrown>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7409,11 +7321,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemThrow
 
 // @f4 0x141052800
 namespace ns_AutoRegisterCombatObject_CombatInventoryItemTorch_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemTorch;
 
 class CombatObjectBase;
@@ -7471,10 +7378,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemTorch
 {
     object->AutoRegisterCombatObject<CombatInventoryItemTorch>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7482,11 +7386,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatInventoryItemTorch
 
 // @f4 0x141052850
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemGrenade {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemGrenade;
 
 class CombatObjectBase;
@@ -7535,10 +7434,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemGrenade, B
 {
     object->AutoRegisterCreator<CombatInventoryItemGrenade, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7546,11 +7442,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemGrenade, B
 
 // @f4 0x1410528a0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemMelee {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemMelee;
 
 class CombatObjectBase;
@@ -7599,10 +7490,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMelee, BST
 {
     object->AutoRegisterCreator<CombatInventoryItemMelee, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7610,11 +7498,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemMelee, BST
 
 // @f4 0x1410528f0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemOneHandedBlock {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemOneHandedBlock;
 
 class CombatObjectBase;
@@ -7663,10 +7546,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemOneHandedB
 {
     object->AutoRegisterCreator<CombatInventoryItemOneHandedBlock, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7674,11 +7554,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemOneHandedB
 
 // @f4 0x141052940
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemRanged {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemRanged;
 
 class CombatObjectBase;
@@ -7727,10 +7602,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemRanged, BS
 {
     object->AutoRegisterCreator<CombatInventoryItemRanged, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7738,11 +7610,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemRanged, BS
 
 // @f4 0x141052990
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemShield {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemShield;
 
 class CombatObjectBase;
@@ -7791,10 +7658,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemShield, BS
 {
     object->AutoRegisterCreator<CombatInventoryItemShield, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7802,11 +7666,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemShield, BS
 
 // @f4 0x1410529e0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemThrown {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemThrown;
 
 class CombatObjectBase;
@@ -7855,10 +7714,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemThrown, BS
 {
     object->AutoRegisterCreator<CombatInventoryItemThrown, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7866,11 +7722,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemThrown, BS
 
 // @f4 0x141052a30
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatInventoryItemTorch {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemTorch;
 
 class CombatObjectBase;
@@ -7919,10 +7770,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemTorch, BST
 {
     object->AutoRegisterCreator<CombatInventoryItemTorch, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7930,11 +7778,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatInventoryItemTorch, BST
 
 // @f4 0x141052a80
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemGrenade {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemGrenade;
 
 class CombatObjectBase;
@@ -7974,10 +7817,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7985,11 +7825,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 
 // @f4 0x141052ad0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemMelee {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemMelee;
 
 class CombatObjectBase;
@@ -8029,10 +7864,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8040,11 +7872,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 
 // @f4 0x141052b20
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemOneHandedBlock {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemOneHandedBlock;
 
 class CombatObjectBase;
@@ -8084,10 +7911,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8095,11 +7919,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 
 // @f4 0x141052b70
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemRanged {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemRanged;
 
 class CombatObjectBase;
@@ -8139,10 +7958,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8150,11 +7966,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 
 // @f4 0x141052bc0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemShield {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemShield;
 
 class CombatObjectBase;
@@ -8194,10 +8005,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8205,11 +8013,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 
 // @f4 0x141052c10
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemThrown {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemThrown;
 
 class CombatObjectBase;
@@ -8249,10 +8052,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8260,11 +8060,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 
 // @f4 0x141052c60
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatInventoryItemTorch {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemTorch;
 
 class CombatObjectBase;
@@ -8304,10 +8099,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8315,11 +8107,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatInven
 
 // @f4 0x141052cb0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemGrenade {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemGrenade;
 
 class CombatObjectBase;
@@ -8348,10 +8135,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemGrenade, Com
 {
     object->BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8359,11 +8143,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemGrenade, Com
 
 // @f4 0x141052d00
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMelee {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemMelee;
 
 class CombatObjectBase;
@@ -8392,10 +8171,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMelee, Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8403,11 +8179,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMelee, Comba
 
 // @f4 0x141052d50
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemOneHandedBlock {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemOneHandedBlock;
 
 class CombatObjectBase;
@@ -8436,10 +8207,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemOneHandedBlo
 {
     object->BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8447,11 +8215,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemOneHandedBlo
 
 // @f4 0x141052da0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemRanged {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemRanged;
 
 class CombatObjectBase;
@@ -8480,10 +8243,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemRanged, Comb
 {
     object->BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8491,11 +8251,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemRanged, Comb
 
 // @f4 0x141052df0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemShield {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemShield;
 
 class CombatObjectBase;
@@ -8524,10 +8279,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemShield, Comb
 {
     object->BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8535,11 +8287,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemShield, Comb
 
 // @f4 0x141052e40
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemThrown {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemThrown;
 
 class CombatObjectBase;
@@ -8568,10 +8315,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemThrown, Comb
 {
     object->BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8579,11 +8323,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemThrown, Comb
 
 // @f4 0x141052e90
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemTorch {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemTorch;
 
 class CombatObjectBase;
@@ -8612,10 +8351,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemTorch, Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8623,11 +8359,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemTorch, Comba
 
 // @f4 0x141052ee0
 namespace ns_CombatObjectT_scalar_deleting_dtor_CombatFormObject {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BGSLoadFormBuffer;
 
 class BGSSaveFormBuffer;
@@ -8646,10 +8377,7 @@ void* ScalarDeletingDestructor(CombatObjectT<CombatFormObject, CombatObjectSaveL
 {
     CombatObjectBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8657,11 +8385,6 @@ void* ScalarDeletingDestructor(CombatObjectT<CombatFormObject, CombatObjectSaveL
 
 // @f4 0x141052f40
 namespace ns_CombatFormObject_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatFormObject;
 
 void CombatObjectBase_dtor(CombatFormObject* object);  // CombatFormObject's destructor
@@ -8672,10 +8395,7 @@ void* ScalarDeletingDestructor(CombatFormObject* object, unsigned int flags)
 {
     CombatObjectBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8697,11 +8417,6 @@ struct CombatInventoryItem
     TBO_InstanceData* Item_spInstanceData;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void*, int*);
-void MemoryManager_Deallocate(void*, void*, bool);
 void CombatObjectBase_dtor(CombatInventoryItem*);
 
 CombatInventoryItem* CombatInventoryItem_scalar_deleting_dtor(CombatInventoryItem* object, uint32_t flags)
@@ -8717,9 +8432,7 @@ CombatInventoryItem* CombatInventoryItem_scalar_deleting_dtor(CombatInventoryIte
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -8728,13 +8441,7 @@ CombatInventoryItem* CombatInventoryItem_scalar_deleting_dtor(CombatInventoryIte
 
 // @f4 0x141053020
 namespace ns_CombatInventoryItemComposite_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemComposite_scalar_deleting_dtor(FunctorObject* object, unsigned int flags)
@@ -8750,10 +8457,7 @@ void* CombatInventoryItemComposite_scalar_deleting_dtor(FunctorObject* object, u
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -8762,13 +8466,7 @@ void* CombatInventoryItemComposite_scalar_deleting_dtor(FunctorObject* object, u
 
 // @f4 0x1410530a0
 namespace ns_CombatInventoryItemGrenade_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemGrenade_scalar_deleting_dtor(FunctorObject* object, unsigned int flags)
@@ -8784,10 +8482,7 @@ void* CombatInventoryItemGrenade_scalar_deleting_dtor(FunctorObject* object, uns
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -8796,13 +8491,6 @@ void* CombatInventoryItemGrenade_scalar_deleting_dtor(FunctorObject* object, uns
 
 // @f4 0x141053120
 namespace ns_CombatInventoryItemMagic_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
-
 struct TBO_InstanceData
 {
     virtual ~TBO_InstanceData();
@@ -8826,9 +8514,7 @@ CombatInventoryItemMagic* CombatInventoryItemMagic_scalar_deleting_dtor(CombatIn
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, item, false);
+        MemoryManager::Instance().Deallocate(item, false);
     }
     return item;
 }
@@ -8836,13 +8522,7 @@ CombatInventoryItemMagic* CombatInventoryItemMagic_scalar_deleting_dtor(CombatIn
 
 // @f4 0x1410531a0
 namespace ns_CombatInventoryItemMelee_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMelee_scalar_deleting_dtor(FunctorObject* object, unsigned int flags)
@@ -8858,10 +8538,7 @@ void* CombatInventoryItemMelee_scalar_deleting_dtor(FunctorObject* object, unsig
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -8870,13 +8547,7 @@ void* CombatInventoryItemMelee_scalar_deleting_dtor(FunctorObject* object, unsig
 
 // @f4 0x141053220
 namespace ns_CombatInventoryItemOneHandedBlock_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemOneHandedBlock_scalar_deleting_dtor(FunctorObject* object, unsigned int flags)
@@ -8892,10 +8563,7 @@ void* CombatInventoryItemOneHandedBlock_scalar_deleting_dtor(FunctorObject* obje
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -8904,13 +8572,7 @@ void* CombatInventoryItemOneHandedBlock_scalar_deleting_dtor(FunctorObject* obje
 
 // @f4 0x1410532a0
 namespace ns_CombatInventoryItemRanged_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemRanged_scalar_deleting_dtor(FunctorObject* object, unsigned int flags)
@@ -8926,10 +8588,7 @@ void* CombatInventoryItemRanged_scalar_deleting_dtor(FunctorObject* object, unsi
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -8938,13 +8597,7 @@ void* CombatInventoryItemRanged_scalar_deleting_dtor(FunctorObject* object, unsi
 
 // @f4 0x141053320
 namespace ns_CombatInventoryItemShield_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemShield_scalar_deleting_dtor(FunctorObject* object, unsigned int flags)
@@ -8960,10 +8613,7 @@ void* CombatInventoryItemShield_scalar_deleting_dtor(FunctorObject* object, unsi
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -8972,13 +8622,7 @@ void* CombatInventoryItemShield_scalar_deleting_dtor(FunctorObject* object, unsi
 
 // @f4 0x1410533a0
 namespace ns_CombatInventoryItemThrown_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemThrown_scalar_deleting_dtor(FunctorObject* object, unsigned int flags)
@@ -8994,10 +8638,7 @@ void* CombatInventoryItemThrown_scalar_deleting_dtor(FunctorObject* object, unsi
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -9011,7 +8652,6 @@ extern unsigned char MemoryManager_Instance_cbuffer;
 
 void CombatObjectBase_dtor(FunctorObject* object);
 void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemTorch_scalar_deleting_dtor(FunctorObject* object, unsigned int flags)
@@ -9027,10 +8667,7 @@ void* CombatInventoryItemTorch_scalar_deleting_dtor(FunctorObject* object, unsig
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -9038,33 +8675,19 @@ void* CombatInventoryItemTorch_scalar_deleting_dtor(FunctorObject* object, unsig
 
 // @f4 0x1410534c0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatInventoryItemGrenade_CombatObjectBase_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemGrenade;
 
 class CombatObjectBase;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemGrenade_ctor_2(void* memory);  // CombatInventoryItemGrenade's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemGrenade on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemGrenade, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
     if (memory) {
         return CombatInventoryItemGrenade_ctor_2(memory);
     }
@@ -9074,33 +8697,19 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemGrenade, CombatObj
 
 // @f4 0x141053510  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatInventoryItemMelee_CombatObjectBase_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemMelee;
 
 class CombatObjectBase;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMelee_ctor_2(void* memory);  // CombatInventoryItemMelee's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMelee on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMelee, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
     if (memory) {
         return CombatInventoryItemMelee_ctor_2(memory);
     }
@@ -9110,33 +8719,19 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMelee, CombatObjec
 
 // @f4 0x141053560  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemOneHandedBlock {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemOneHandedBlock;
 
 class CombatObjectBase;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemOneHandedBlock_ctor_2(void* memory);  // CombatInventoryItemOneHandedBlock's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemOneHandedBlock on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemOneHandedBlock, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
     if (memory) {
         return CombatInventoryItemOneHandedBlock_ctor_2(memory);
     }
@@ -9146,33 +8741,19 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemOneHandedBlock, Co
 
 // @f4 0x1410535b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatInventoryItemRanged_CombatObjectBase_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemRanged;
 
 class CombatObjectBase;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemRanged_ctor_2(void* memory);  // CombatInventoryItemRanged's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemRanged on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemRanged, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
     if (memory) {
         return CombatInventoryItemRanged_ctor_2(memory);
     }
@@ -9182,33 +8763,19 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemRanged, CombatObje
 
 // @f4 0x141053600  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatInventoryItemShield_CombatObjectBase_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemShield;
 
 class CombatObjectBase;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemShield_ctor_2(void* memory);  // CombatInventoryItemShield's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemShield on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemShield, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
     if (memory) {
         return CombatInventoryItemShield_ctor_2(memory);
     }
@@ -9218,33 +8785,19 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemShield, CombatObje
 
 // @f4 0x141053650  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatInventoryItemThrown_CombatObjectBase_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemThrown;
 
 class CombatObjectBase;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemThrown_ctor_2(void* memory);  // CombatInventoryItemThrown's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemThrown on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemThrown, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
     if (memory) {
         return CombatInventoryItemThrown_ctor_2(memory);
     }
@@ -9254,33 +8807,19 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemThrown, CombatObje
 
 // @f4 0x1410536a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatInventoryItemTorch_CombatObjectBase_Create {
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemTorch;
 
 class CombatObjectBase;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemTorch_ctor_2(void* memory);  // CombatInventoryItemTorch's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemTorch on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemTorch, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
     if (memory) {
         return CombatInventoryItemTorch_ctor_2(memory);
     }

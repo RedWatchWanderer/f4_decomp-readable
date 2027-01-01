@@ -2397,13 +2397,9 @@ struct ArrayFunctor
     void* allocator;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern unsigned char BSTArrayBase_IAllocatorFunctor_vftable;
 
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 void BSScrapArrayAllocator_Deallocate(NiAVObject*);
 char* BSstristr_TESDataHandler(char*, const char*);
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, void*, int);
@@ -2431,9 +2427,7 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
                 char* p = elem->pString;
                 if (p != 0)
                 {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, 0);
+                    MemoryManager::Instance().Deallocate(p, false);
                     elem->pString = zero;
                 }
                 ++elem;
@@ -2486,9 +2480,7 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
                     char* data = value.pString;
                     if (data != 0)
                     {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, data, 0);
+                        MemoryManager::Instance().Deallocate(data, false);
                         value.pString = 0;
                     }
                 }
@@ -2530,9 +2522,7 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
             char* data = value.pString;
             if (data != 0)
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, data, 0);
+                MemoryManager::Instance().Deallocate(data, false);
                 value.pString = 0;
             }
         }

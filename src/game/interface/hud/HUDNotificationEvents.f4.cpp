@@ -9,35 +9,11 @@
 #include "types/BGSStoryManagerTreeForm.h"
 #include "types/BGSQuestObjective.h"
 #include "types/MapMarkerData.h"
+#include "MemoryManager.h"
 
 // @f4 0x140a645d0  game/interface/hud/HUDNotificationEvents.cpp:107
 // Builds a HUD notification for a quest: its title is the quest's name with the instance text filled in; an
 // unnamed quest makes a suppressed notification.
-
-// The engine heap.  src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // src: PC_PDB_2019 (class name)
 template <class T, int N>

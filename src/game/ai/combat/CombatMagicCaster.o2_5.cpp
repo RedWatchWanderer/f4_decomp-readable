@@ -426,12 +426,6 @@ struct BSTScatterTableBase
 	BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* pTable;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 void BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* entries, uint32_t hash, BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* entry);
 
@@ -441,10 +435,8 @@ void BSTScatterTableBase_Rehash_CombatMagicEffectData(BSTScatterTableBase* table
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr* entries = static_cast<BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr), 0, false));
+		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry_unsigned___int64_CombatMagicEffectData_ptr), 0, false));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -473,9 +465,7 @@ void BSTScatterTableBase_Rehash_CombatMagicEffectData(BSTScatterTableBase* table
 		}
 		++pentry;
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+	MemoryManager::Instance().Deallocate(poldTable, false);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatMagicEffectData
 

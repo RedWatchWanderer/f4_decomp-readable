@@ -87,10 +87,6 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int*);
-
 // src: modding community, the mutable string stores 16-bit length and capacity.
 struct BSString {
     char* data;
@@ -323,10 +319,7 @@ BookMenu::~BookMenu() {
         size_t required = 1;
         char* previous = buffer;
         if (static_cast<uint16_t>(required) > text.capacity) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            buffer = static_cast<char*>(MemoryManager_Instance_cbuffer.Allocate(required, 0, false));
+            buffer = static_cast<char*>(MemoryManager::Instance().Allocate(required, 0, false));
             text.data = buffer;
             size_t allocated = buffer ? required : 0;
             text.capacity = allocated <= UINT16_MAX ? static_cast<uint16_t>(allocated) : UINT16_MAX;
@@ -344,10 +337,7 @@ BookMenu::~BookMenu() {
                 text.data = nullptr;
             }
             if (previous != text.data && previous) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(previous, false);
+                MemoryManager::Instance().Deallocate(previous, false);
             }
         }
     }
@@ -2196,22 +2186,14 @@ void atexit_BookMenu_spBookREFR()
 
 // @f4 0x142bf0470
 namespace ns_atexit_BookMenu_strBookText {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BookMenu_strBookText;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void atexit_BookMenu_strBookText()
 {
     void* rbx = BookMenu_strBookText;
     if (rbx != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
+        MemoryManager::Instance().Deallocate(rbx, false);
         BookMenu_strBookText = 0;
     }
 }

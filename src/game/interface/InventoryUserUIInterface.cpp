@@ -3466,8 +3466,6 @@ extern uint32_t BSFixedStringCS_QEmptyString_local_static_guard;
 extern FixedString BSFixedStringCS_QEmptyString_empty;
 extern uint8_t atexit_BSFixedStringCS_QEmptyString_empty;
 extern FixedString PipboyInventoryData_ScaleWithDurationKeySC;
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 bool TESCondition_IsTrue_TESObjectREFR(const TESCondition* condition, void* a, void* b);
 bool EffectSetting_CheckConditions(EffectSetting* setting, void* a, void* b);
@@ -3487,8 +3485,6 @@ void Scaleform_GFx_Value_ObjectInterface_SetMember(void* obj, void* data, const 
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* ptr, Scaleform_GFx_Value* value, uint64_t data);
 void atexit_atonexit(void* callback);
 void Scaleform_GFx_Value_ObjectInterface_PushBack(void* obj, void* data, Source* source);
-void MemoryManager_UpdateInitState(uint64_t* allocator, int* state);
-void MemoryManager_Deallocate(uint64_t* allocator, void* ptr, int freeFlag);
 
 static inline void ClearBString(BSStringT_char_1& str)
 {
@@ -3518,9 +3514,7 @@ static inline void ReleaseBString(BSStringT_char_1& str)
     char* data = str.pString;
     if (data != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, 0);
+        MemoryManager::Instance().Deallocate(data, false);
         str.pString = 0;
     }
 }
@@ -7518,8 +7512,6 @@ LazyHolder* LazyHolder::BSTCachedCalculation_lambda_6e506556_operator_call()
 namespace ns_BGSObjectInstanceT_TESObjectWEAP_scalar_deleting_dtor {
 // Releases a held reference-counted object and optionally frees the holder.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 struct TBO_InstanceData
 {
     virtual ~TBO_InstanceData();
@@ -7532,18 +7524,13 @@ struct BGSObjectInstanceT_TESObjectWEAP
     TBO_InstanceData* spInstanceData;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, unsigned int* a_state);
-
 BGSObjectInstanceT_TESObjectWEAP* BGSObjectInstanceT_TESObjectWEAP_scalar_deleting_dtor(BGSObjectInstanceT_TESObjectWEAP* a_this, unsigned int a_flags)
 {
     TBO_InstanceData* object = a_this->spInstanceData;
     if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         delete object;
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(a_this, false);
+        MemoryManager::Instance().Deallocate(a_this, false);
     }
     return a_this;
 }
@@ -7556,11 +7543,7 @@ namespace ns_MainStatusHandler_scalar_deleting_dtor_InventoryUserUIInterface {
 extern "C" {
     extern char MainStatusHandler_vftable[];
     extern char BSTEventSink_MainStatus_StageEvent_vftable[];
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
     void MainStatus_UnregisterForStageEvents(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
 }
 
 struct MainStatusHandler_scalar_deleting_dtor_InventoryUserUIInterface {
@@ -7575,9 +7558,7 @@ MainStatusHandler_scalar_deleting_dtor_InventoryUserUIInterface::MainStatusHandl
     MainStatus_UnregisterForStageEvents(this);
     vptr = BSTEventSink_MainStatus_StageEvent_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 }   // namespace ns_MainStatusHandler_scalar_deleting_dtor_InventoryUserUIInterface
@@ -7720,11 +7701,6 @@ void BSTOptional_BGSObjectInstanceT_TESObjectWEAP_Create(OptionalPlacedF10* opti
 
 // @f4 0x140af7d80  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSStringT_char_1_DynamicMemoryManagementPol_BSScrapArrayAllocator {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool) throw();
-
 template<class Char, int MaxLength> class DynamicMemoryManagementPol {};
 template<class Char, int MaxLength, template<class, int> class Policy>
 class BSStringT : public Policy<Char, MaxLength> {
@@ -7734,9 +7710,7 @@ public:
     ~BSStringT() {
         Char* buffer = pString;
         if (buffer) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, false);
+            MemoryManager::Instance().Deallocate(buffer, false);
             pString = 0;
         }
     }

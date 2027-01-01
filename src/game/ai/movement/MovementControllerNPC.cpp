@@ -615,12 +615,7 @@ bool MovementControllerNPC::SelectIdle(
 
 // @f4 0x140f28070  game/ai/movement/MovementControllerNPC.cpp:822
 namespace ns_MovementControllerNPC_PlayIdle {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern char IMovementMessageInterface_TypeString;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
 class MovementMessagePlayIdle
 {
@@ -657,9 +652,7 @@ struct MovementControllerNPC
 
 void MovementControllerNPC_PlayIdle(MovementControllerNPC* self, uint32_t aIdleFormIDC, void* arDynamicIdleNameC, void* arCorrectionC, void* aspRequesterC)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb8, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb8, 0, false);
     MovementMessagePlayIdle* created = memory ? MovementMessagePlayIdle_ctor_uint(memory, aIdleFormIDC, arDynamicIdleNameC, arCorrectionC, aspRequesterC) : 0;
     MovementMessagePlayIdle* old = self->object;
     if (created != old)
@@ -6206,18 +6199,8 @@ extern "C" uint32_t SaveArbiter_operator_call(Holder* self, Obj* apArbiter)
 
 // @f4 0x140f2e070
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MovementMessage {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_MovementMessage(void** self, uint32_t flags) {
@@ -6231,10 +6214,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_MovementMessage(void** self, uin
 
 // @f4 0x140f2e0c0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MovementArbiter {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_MovementArbiter(void* apArg1, int apArg2)
@@ -6243,11 +6222,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_MovementArbiter(void* apArg1, in
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6255,18 +6230,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_MovementArbiter(void* apArg1, in
 
 // @f4 0x140f2e120
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_MovementMessage {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_MovementMessage(void** self, uint32_t flags) {
@@ -6283,13 +6248,6 @@ void* BSTSmartPointer_scalar_deleting_dtor_MovementMessage(void** self, uint32_t
 
 // @f4 0x140f2e190
 namespace ns_IMovementDirectControl_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -6306,9 +6264,7 @@ void* IMovementDirectControl::IMovementDirectControl_scalar_deleting_dtor(unsign
 {
 	this->IMovementDirectControl::~IMovementDirectControl();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -6316,11 +6272,6 @@ void* IMovementDirectControl::IMovementDirectControl_scalar_deleting_dtor(unsign
 
 // @f4 0x140f2e1f0
 namespace ns_IMovementMessageInterface_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // src: RTTI IMovementMessageInterface
 struct IMovementMessageInterface {
     const void* const* vtable;
@@ -6336,9 +6287,7 @@ IMovementMessageInterface* IMovementMessageInterface_ScalarDeletingDestructor(IM
     object->vtable = IMovementMessageInterface_vftable;
     IMovementInterface_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6346,13 +6295,6 @@ IMovementMessageInterface* IMovementMessageInterface_ScalarDeletingDestructor(IM
 
 // @f4 0x140f2e250
 namespace ns_IMovementMotionDrivenControl_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -6369,9 +6311,7 @@ void* IMovementMotionDrivenControl::IMovementMotionDrivenControl_scalar_deleting
 {
 	this->IMovementMotionDrivenControl::~IMovementMotionDrivenControl();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -6379,13 +6319,6 @@ void* IMovementMotionDrivenControl::IMovementMotionDrivenControl_scalar_deleting
 
 // @f4 0x140f2e2b0
 namespace ns_IMovementPlannerDirectControl_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -6402,9 +6335,7 @@ void* IMovementPlannerDirectControl::IMovementPlannerDirectControl_scalar_deleti
 {
 	this->IMovementPlannerDirectControl::~IMovementPlannerDirectControl();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -6412,11 +6343,6 @@ void* IMovementPlannerDirectControl::IMovementPlannerDirectControl_scalar_deleti
 
 // @f4 0x140f2e310
 namespace ns_IMovementQueryAnimDeltas_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class IMovementQueryAnimDeltas;
 
 void IMovementQueryAnimDeltas_dtor(IMovementQueryAnimDeltas* object);  // IMovementQueryAnimDeltas's destructor
@@ -6427,10 +6353,7 @@ void* ScalarDeletingDestructor(IMovementQueryAnimDeltas* object, unsigned int fl
 {
     IMovementQueryAnimDeltas_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6438,11 +6361,6 @@ void* ScalarDeletingDestructor(IMovementQueryAnimDeltas* object, unsigned int fl
 
 // @f4 0x140f2e370
 namespace ns_IMovementSelectIdle_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class IMovementSelectIdle;
 
 void IMovementSelectIdle_dtor(IMovementSelectIdle* object);  // IMovementSelectIdle's destructor
@@ -6453,10 +6371,7 @@ void* ScalarDeletingDestructor(IMovementSelectIdle* object, unsigned int flags)
 {
     IMovementSelectIdle_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6464,11 +6379,6 @@ void* ScalarDeletingDestructor(IMovementSelectIdle* object, unsigned int flags)
 
 // @f4 0x140f2e3d0
 namespace ns_IdleResultMovementData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: PDB 1.10.155 (name). An object seen only as the parts its destructor destroys.
 struct IdleResultMovementData {
     char unk000[0xd0];
@@ -6483,20 +6393,13 @@ void* IdleResultMovementData_scalar_deleting_dtor(IdleResultMovementData* object
 {
     BSFixedString_dtor(object->DynamicAnimationFilename);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 }   // namespace ns_IdleResultMovementData_scalar_deleting_dtor
 
 // @f4 0x140f2e430
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class MovementControllerNPC;
 
@@ -6508,20 +6411,13 @@ void* ScalarDeletingDestructor(MovementControllerNPC* object, unsigned int flags
 {
     MovementControllerNPC_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x140f2e490
 namespace ns_OptWarpToMessage_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathingLocation_dtor(void*, int);
 
 void* OptWarpToMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -6529,11 +6425,7 @@ void* OptWarpToMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLocation_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

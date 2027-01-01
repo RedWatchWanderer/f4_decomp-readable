@@ -1157,23 +1157,6 @@ void CombatBehaviorAcquireResource::Enter()
 
 // @f4 0x1410c64b0  game/ai/combat/CombatBehaviorResource.cpp:279
 namespace ns_CombatBehaviorAcquireResource_Update {
-extern char MemoryManager_Instance_cbuffer[];       // cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence;     // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void*, bool);
-protected:
-    static void UpdateInitState(char*, unsigned*);
-};
-
 template <class T> class CombatFlagsT
 {
 public:
@@ -1201,7 +1184,7 @@ class CombatBehaviorThread
 {
 public:
     ~CombatBehaviorThread();
-    void operator delete(void* p) { MemoryManager::GetSingleton().Deallocate(p, false); }
+    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     void Ascend();
     void SetFailed(bool);
     bool CheckParent(const CombatBehaviorThread*) const;
@@ -1988,11 +1971,6 @@ template BSTArray<BSTTuple<unsigned int,CombatBehaviorThread*>, BSTArrayHeapAllo
 
 // @f4 0x1410c72d0
 namespace ns_CombatBehaviorResource_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorResource;
 
 void CombatBehaviorResource_dtor(CombatBehaviorResource* object);  // CombatBehaviorResource's destructor
@@ -2003,10 +1981,7 @@ void* ScalarDeletingDestructor(CombatBehaviorResource* object, unsigned int flag
 {
     CombatBehaviorResource_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -37,13 +37,6 @@
 
 // @f4 0x141071b40
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterRestore_CombatObjectBase {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -59,9 +52,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -69,13 +60,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x141071b90
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterScript_CombatObjectBase {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -91,9 +75,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -101,13 +83,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x141071be0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterStagger_CombatObjectBase {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -123,9 +98,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -133,13 +106,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x141071c30
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterSummon_CombatObjectBase {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -155,9 +121,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -166,18 +130,10 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 // @f4 0x141071c80
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterTargetEffect_CombatObjectBase {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 
@@ -208,13 +164,6 @@ CombatMagicCasterTargetEffectFactory* CombatMagicCasterTargetEffectFactory::Auto
 
 // @f4 0x141071cd0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterWard_CombatObjectBase {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -230,9 +179,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -240,13 +187,6 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 
 // @f4 0x141071d20
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -262,9 +202,7 @@ void* IBSTCreator<CombatObjectBase>::BSTDerivedCreator_scalar_deleting_dtor_Comb
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -281,12 +219,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -294,10 +226,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -314,12 +243,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon>, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -327,10 +250,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -347,12 +267,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak>, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -360,10 +274,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -380,12 +291,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm>, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -393,10 +298,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -413,12 +315,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility>, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -426,10 +322,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -446,12 +339,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -459,10 +346,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -479,12 +363,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive>, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -492,10 +370,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -512,12 +387,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze>, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -525,10 +394,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -536,13 +402,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 
 // @f4 0x141071ff0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -558,9 +417,7 @@ void* IBSTCreator<CombatObjectBase>::BSTDerivedCreator_scalar_deleting_dtor_Comb
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -577,12 +434,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore>, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -590,10 +441,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -626,10 +474,6 @@ public:
 };
 
 // The manager's lock state word sits beside the manager object itself.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* manager, uint32_t* lockState);
-void MemoryManager_Deallocate(void* manager, void* object, uint32_t flags);
 
 typedef CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript> ScriptItemMagic;
 
@@ -637,9 +481,7 @@ void* BSTDerivedCreator<ScriptItemMagic, CombatObjectBase>::BSTDerivedCreator_sc
 {
     this->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -656,12 +498,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger>, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -669,10 +505,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -689,12 +522,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon>, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -702,10 +529,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -722,12 +546,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect>, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -735,10 +553,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -746,11 +561,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 
 // @f4 0x1410721d0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterWard {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemMagic;
 
 class CombatMagicCasterWard;
@@ -783,10 +593,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -794,11 +601,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072220
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterArmor;
@@ -831,10 +633,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -842,11 +641,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072270
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterBoundItem;
@@ -879,10 +673,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -890,11 +681,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x1410722c0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterChameleon;
@@ -927,10 +713,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -938,11 +721,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072310
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterCloak {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterCloak;
@@ -975,10 +753,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -986,11 +761,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072360
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterDisarm;
@@ -1023,10 +793,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1034,11 +801,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x1410723b0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterInvisibility;
@@ -1071,10 +833,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1082,11 +841,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072400
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterLight {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterLight;
@@ -1119,10 +873,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1130,11 +881,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072450
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterOffensive;
@@ -1167,10 +913,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterOffensive>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1178,11 +921,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x1410724a0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterParalyze {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterParalyze;
@@ -1215,10 +953,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1226,11 +961,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x1410724f0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterReanimate;
@@ -1263,10 +993,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1274,11 +1001,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072540
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterRestore;
@@ -1311,10 +1033,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1322,11 +1041,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072590
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterScript {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterScript;
@@ -1359,10 +1073,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1370,11 +1081,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x1410725e0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterStagger;
@@ -1407,10 +1113,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1418,11 +1121,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072630
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterSummon;
@@ -1455,10 +1153,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1466,11 +1161,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072680
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterTargetEffect;
@@ -1503,10 +1193,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1514,11 +1201,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x1410726d0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterWard {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterWard;
@@ -1551,10 +1233,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1562,11 +1241,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072720
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterArmor;
@@ -1599,10 +1273,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1610,11 +1281,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072770
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterBoundItem;
@@ -1647,10 +1313,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1658,11 +1321,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x1410727c0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterChameleon;
@@ -1695,10 +1353,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1706,11 +1361,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072810
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterCloak;
@@ -1743,10 +1393,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1754,11 +1401,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072860
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterDisarm;
@@ -1791,10 +1433,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1802,11 +1441,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x1410728b0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterInvisibility;
@@ -1839,10 +1473,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1850,11 +1481,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072900
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterLight {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterLight;
@@ -1887,10 +1513,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1898,11 +1521,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072950
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterOffensive;
@@ -1935,10 +1553,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1946,11 +1561,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x1410729a0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterParalyze;
@@ -1983,10 +1593,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1994,11 +1601,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x1410729f0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterReanimate;
@@ -2031,10 +1633,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2042,11 +1641,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072a40
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterRestore;
@@ -2079,10 +1673,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2090,11 +1681,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072a90
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterScript {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterScript;
@@ -2127,10 +1713,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2138,11 +1721,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072ae0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterStagger;
@@ -2175,10 +1753,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2186,11 +1761,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072b30
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterSummon;
@@ -2223,10 +1793,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2234,11 +1801,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072b80
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterTargetEffect;
@@ -2271,10 +1833,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2282,11 +1841,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072bd0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterWard {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemScroll;
 
 class CombatMagicCasterWard;
@@ -2319,10 +1873,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2330,11 +1881,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072c20
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterArmor;
@@ -2367,10 +1913,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2378,11 +1921,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072c70
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterBoundItem;
@@ -2415,10 +1953,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2426,11 +1961,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072cc0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterChameleon;
@@ -2463,10 +1993,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterChameleon>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2474,11 +2001,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072d10
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterCloak;
@@ -2511,10 +2033,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2522,11 +2041,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072d60
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterDisarm;
@@ -2559,10 +2073,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2570,11 +2081,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072db0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterInvisibility;
@@ -2607,10 +2113,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2618,11 +2121,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072e00
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterLight {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterLight;
@@ -2655,10 +2153,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2666,11 +2161,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072e50
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterOffensive;
@@ -2703,10 +2193,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2714,11 +2201,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072ea0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterParalyze;
@@ -2751,10 +2233,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2762,11 +2241,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072ef0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterReanimate;
@@ -2799,10 +2273,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2810,11 +2281,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072f40
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterRestore {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterRestore;
@@ -2847,10 +2313,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2858,11 +2321,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072f90
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterScript {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterScript;
@@ -2895,10 +2353,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2906,11 +2361,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141072fe0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterStagger;
@@ -2943,10 +2393,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2954,11 +2401,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141073030
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterSummon;
@@ -2991,10 +2433,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3002,11 +2441,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141073080
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterTargetEffect;
@@ -3039,10 +2473,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3050,11 +2481,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x1410730d0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterWard {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterWard;
@@ -3087,10 +2513,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3098,11 +2521,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 
 // @f4 0x141073120
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMagicCasterArmor_CombatObjectBase {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicCasterArmor;
 
 class CombatObjectBase;
@@ -3131,10 +2549,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterArmor, CombatO
 {
     object->BSTDerivedCreator<CombatMagicCasterArmor, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3142,11 +2557,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterArmor, CombatO
 
 // @f4 0x141073170
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMagicCasterBoundItem_CombatObjectBase {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicCasterBoundItem;
 
 class CombatObjectBase;
@@ -3175,10 +2585,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterBoundItem, Com
 {
     object->BSTDerivedCreator<CombatMagicCasterBoundItem, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3186,11 +2593,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterBoundItem, Com
 
 // @f4 0x1410731c0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMagicCasterChameleon_CombatObjectBase {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicCasterChameleon;
 
 class CombatObjectBase;
@@ -3219,10 +2621,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterChameleon, Com
 {
     object->BSTDerivedCreator<CombatMagicCasterChameleon, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3230,11 +2629,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterChameleon, Com
 
 // @f4 0x141073210
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMagicCasterCloak_CombatObjectBase {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicCasterCloak;
 
 class CombatObjectBase;
@@ -3263,10 +2657,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterCloak, CombatO
 {
     object->BSTDerivedCreator<CombatMagicCasterCloak, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3274,11 +2665,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterCloak, CombatO
 
 // @f4 0x141073260
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMagicCasterDisarm_CombatObjectBase {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicCasterDisarm;
 
 class CombatObjectBase;
@@ -3307,10 +2693,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterDisarm, Combat
 {
     object->BSTDerivedCreator<CombatMagicCasterDisarm, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3318,11 +2701,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterDisarm, Combat
 
 // @f4 0x1410732b0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMagicCasterInvisibility_CombatObjectBase {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicCasterInvisibility;
 
 class CombatObjectBase;
@@ -3351,10 +2729,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterInvisibility, 
 {
     object->BSTDerivedCreator<CombatMagicCasterInvisibility, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3362,11 +2737,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterInvisibility, 
 
 // @f4 0x141073300
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMagicCasterLight_CombatObjectBase {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicCasterLight;
 
 class CombatObjectBase;
@@ -3395,10 +2765,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterLight, CombatO
 {
     object->BSTDerivedCreator<CombatMagicCasterLight, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3406,11 +2773,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterLight, CombatO
 
 // @f4 0x141073350
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMagicCasterOffensive_CombatObjectBase {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicCasterOffensive;
 
 class CombatObjectBase;
@@ -3439,10 +2801,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterOffensive, Com
 {
     object->BSTDerivedCreator<CombatMagicCasterOffensive, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3450,11 +2809,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterOffensive, Com
 
 // @f4 0x1410733a0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMagicCasterParalyze_CombatObjectBase {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicCasterParalyze;
 
 class CombatObjectBase;
@@ -3483,10 +2837,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterParalyze, Comb
 {
     object->BSTDerivedCreator<CombatMagicCasterParalyze, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3494,11 +2845,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterParalyze, Comb
 
 // @f4 0x1410733f0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMagicCasterReanimate_CombatObjectBase {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicCasterReanimate;
 
 class CombatObjectBase;
@@ -3527,10 +2873,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterReanimate, Com
 {
     object->BSTDerivedCreator<CombatMagicCasterReanimate, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3538,11 +2881,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterReanimate, Com
 
 // @f4 0x141073440
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMagicCasterRestore_CombatObjectBase {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicCasterRestore;
 
 class CombatObjectBase;
@@ -3571,10 +2909,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterRestore, Comba
 {
     object->BSTDerivedCreator<CombatMagicCasterRestore, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3582,11 +2917,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterRestore, Comba
 
 // @f4 0x141073490
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMagicCasterScript_CombatObjectBase {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicCasterScript;
 
 class CombatObjectBase;
@@ -3615,10 +2945,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterScript, Combat
 {
     object->BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3626,11 +2953,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterScript, Combat
 
 // @f4 0x1410734e0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMagicCasterStagger_CombatObjectBase {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicCasterStagger;
 
 class CombatObjectBase;
@@ -3659,10 +2981,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterStagger, Comba
 {
     object->BSTDerivedCreator<CombatMagicCasterStagger, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3670,11 +2989,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterStagger, Comba
 
 // @f4 0x141073530
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMagicCasterSummon_CombatObjectBase {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicCasterSummon;
 
 class CombatObjectBase;
@@ -3703,10 +3017,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterSummon, Combat
 {
     object->BSTDerivedCreator<CombatMagicCasterSummon, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3714,11 +3025,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterSummon, Combat
 
 // @f4 0x141073580
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMagicCasterTargetEffect_CombatObjectBase {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicCasterTargetEffect;
 
 class CombatObjectBase;
@@ -3747,10 +3053,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterTargetEffect, 
 {
     object->BSTDerivedCreator<CombatMagicCasterTargetEffect, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3758,11 +3061,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterTargetEffect, 
 
 // @f4 0x1410735d0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMagicCasterWard_CombatObjectBase {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicCasterWard;
 
 class CombatObjectBase;
@@ -3791,10 +3089,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterWard, CombatOb
 {
     object->BSTDerivedCreator<CombatMagicCasterWard, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3802,21 +3097,13 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterWard, CombatOb
 
 // @f4 0x141073620
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatMagicEffectData {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_CombatMagicEffectData(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3824,13 +3111,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatMagicEffectData(OwnedObjec
 
 // @f4 0x141073670
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterArmor(FunctorObject* object, unsigned int flags)
@@ -3846,10 +3127,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3858,13 +3136,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
 // @f4 0x1410736f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterBoundItem(FunctorObject* object, unsigned int flags)
@@ -3880,10 +3152,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3892,13 +3161,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
 // @f4 0x141073770
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterChameleon(FunctorObject* object, unsigned int flags)
@@ -3914,10 +3177,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3926,13 +3186,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
 // @f4 0x1410737f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterCloak(FunctorObject* object, unsigned int flags)
@@ -3948,10 +3202,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3960,13 +3211,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
 // @f4 0x141073870
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterDisarm(FunctorObject* object, unsigned int flags)
@@ -3982,10 +3227,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3994,13 +3236,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
 // @f4 0x1410738f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterInvisibility(FunctorObject* object, unsigned int flags)
@@ -4016,10 +3252,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4028,13 +3261,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
 // @f4 0x141073970
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterLight {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterLight(FunctorObject* object, unsigned int flags)
@@ -4050,10 +3277,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4062,13 +3286,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
 // @f4 0x1410739f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterOffensive(FunctorObject* object, unsigned int flags)
@@ -4084,10 +3302,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4096,13 +3311,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
 // @f4 0x141073a70
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterParalyze(FunctorObject* object, unsigned int flags)
@@ -4118,10 +3327,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4130,13 +3336,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
 // @f4 0x141073af0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterReanimate(FunctorObject* object, unsigned int flags)
@@ -4152,10 +3352,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4164,13 +3361,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
 // @f4 0x141073b70
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterRestore(FunctorObject* object, unsigned int flags)
@@ -4186,10 +3377,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4212,11 +3400,6 @@ struct CombatInventoryItemMagicT
     TBO_InstanceData* Item_spInstanceData;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t*, int*);
-void MemoryManager_Deallocate(uint64_t*, OwnedObject*, int);
 void CombatObjectBase_dtor(CombatInventoryItemMagicT*);
 
 CombatInventoryItemMagicT* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterScript(CombatInventoryItemMagicT* object, uint32_t flags)
@@ -4232,9 +3415,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT_scalar_deleting_dtor_Combat
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, 0);
+        MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
     }
 
     return object;
@@ -4243,13 +3424,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT_scalar_deleting_dtor_Combat
 
 // @f4 0x141073c70
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterStagger(FunctorObject* object, unsigned int flags)
@@ -4265,10 +3440,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4277,13 +3449,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
 // @f4 0x141073cf0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterSummon(FunctorObject* object, unsigned int flags)
@@ -4299,10 +3465,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4323,13 +3486,7 @@ struct CombatInventoryItemMagicT : TBO_InstanceData
     TBO_InstanceData* Item_spInstanceData;
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void CombatObjectBase_dtor(TBO_InstanceData* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 CombatInventoryItemMagicT* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(CombatInventoryItemMagicT* object, uint32_t flags)
 {
@@ -4340,9 +3497,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT_scalar_deleting_dtor_Combat
     CombatObjectBase_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4350,13 +3505,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT_scalar_deleting_dtor_Combat
 
 // @f4 0x141073df0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterWard {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_CombatMagicCasterWard(FunctorObject* object, unsigned int flags)
@@ -4372,10 +3521,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4384,13 +3530,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
 // @f4 0x141073e70
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterArmor(FunctorObject* object, unsigned int flags)
@@ -4406,10 +3546,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4418,13 +3555,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
 // @f4 0x141073ef0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterBoundItem(FunctorObject* object, unsigned int flags)
@@ -4440,10 +3571,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4452,13 +3580,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
 // @f4 0x141073f70
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterChameleon(FunctorObject* object, unsigned int flags)
@@ -4474,10 +3596,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4505,12 +3624,7 @@ typedef CombatInventoryItemMagicT<CombatInventoryItemPotion,
                                   CombatMagicCasterCloak>
     TargetItem;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(TargetItem *item);
-void MemoryManager_UpdateInitState(char *manager, int *counter);
-void MemoryManager_Deallocate(char *manager, void *memory, unsigned int flags);
 
 // src: RTTI class and reasoned name for scalar deleting destruction.
 void *DestroyCombatInventoryItemMagicT(TargetItem *item, unsigned int flags) {
@@ -4522,10 +3636,7 @@ void *DestroyCombatInventoryItemMagicT(TargetItem *item, unsigned int flags) {
   }
   CombatObjectBase_dtor(item);
   if (flags & 1) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, item, 0);
+    MemoryManager::Instance().Deallocate(item, false);
   }
   return item;
 }
@@ -4533,13 +3644,7 @@ void *DestroyCombatInventoryItemMagicT(TargetItem *item, unsigned int flags) {
 
 // @f4 0x141074070
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterDisarm(FunctorObject* object, unsigned int flags)
@@ -4555,10 +3660,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4567,13 +3669,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
 // @f4 0x1410740f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterInvisibility(FunctorObject* object, unsigned int flags)
@@ -4589,10 +3685,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4601,13 +3694,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
 // @f4 0x141074170
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterLight {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterLight(FunctorObject* object, unsigned int flags)
@@ -4623,10 +3710,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4635,13 +3719,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
 // @f4 0x1410741f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterOffensive(FunctorObject* object, unsigned int flags)
@@ -4657,10 +3735,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4709,13 +3784,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT_scalar_deleting_dtor_Combat
 
 // @f4 0x1410742f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterReanimate(FunctorObject* object, unsigned int flags)
@@ -4731,10 +3800,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4743,13 +3809,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
 // @f4 0x141074370
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterRestore(FunctorObject* object, unsigned int flags)
@@ -4765,10 +3825,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4777,13 +3834,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
 // @f4 0x1410743f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterScript {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterScript(FunctorObject* object, unsigned int flags)
@@ -4799,10 +3850,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4811,13 +3859,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
 // @f4 0x141074470
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterStagger(FunctorObject* object, unsigned int flags)
@@ -4833,10 +3875,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4845,11 +3884,6 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
 // @f4 0x1410744f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterSummon {
-extern uint8_t  MemoryManager_Instance_cbuffer; // src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence; // src: reasoned
-
-void MemoryManager_UpdateInitState( void* heap, uint32_t* state );                       // src: reasoned
-void MemoryManager_Deallocate( void* heap, void* block, uint32_t zeroFlag );        // src: reasoned
 void CombatObjectBase_dtor( void* item );                                        // src: reasoned
 
 struct NiRefObject // src: RTTI
@@ -4876,11 +3910,7 @@ void* CombatInventoryItemMagicPotionSummon::ScalarDeletingDestructor( uint32_t f
     CombatObjectBase_dtor( this );
     if ( ( flags & 1 ) != 0 )
     {
-        if ( MemoryManager_Instance_uiinitFence != 2 )
-        {
-            MemoryManager_UpdateInitState( &MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence );
-        }
-        MemoryManager_Deallocate( &MemoryManager_Instance_cbuffer, this, 0 );
+        MemoryManager::Instance().Deallocate(this, false );
     }
     return this;
 }
@@ -4888,13 +3918,7 @@ void* CombatInventoryItemMagicPotionSummon::ScalarDeletingDestructor( uint32_t f
 
 // @f4 0x141074570
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(FunctorObject* object, unsigned int flags)
@@ -4910,10 +3934,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4922,13 +3943,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
 // @f4 0x1410745f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterWard {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_CombatMagicCasterWard(FunctorObject* object, unsigned int flags)
@@ -4944,10 +3959,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4957,12 +3969,8 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 // @f4 0x141074670
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterArmor {
 // Lock-ceremony globals (claim 115/133 family).
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
-extern void MemoryManager_UpdateInitState(void*, void*);
 extern void CombatObjectBase_dtor(void*);
-extern void MemoryManager_Deallocate(void*, void*, int);
 
 // Refcounted base embedded by pointer: vptr at +0, refc at +8, Slot0 at vtable+0.
 class TBO_InstanceData {
@@ -4988,10 +3996,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::CombatInventoryItemMagicT_
     }
     CombatObjectBase_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -4999,13 +4004,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::CombatInventoryItemMagicT_
 
 // @f4 0x1410746f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterBoundItem(FunctorObject* object, unsigned int flags)
@@ -5021,10 +4020,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5033,11 +4029,6 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
 // @f4 0x141074770
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterChameleon {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
-
 struct NiRefObject
 {
     virtual ~NiRefObject();
@@ -5062,9 +4053,7 @@ ReferenceOwner* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryIt
     CombatObjectBase_dtor(&owner->base);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, owner, 0);
+        MemoryManager::Instance().Deallocate(owner, false);
     }
     return owner;
 }
@@ -5073,10 +4062,6 @@ ReferenceOwner* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryIt
 // @f4 0x1410747f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterCloak {
 class HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
 
 // An object shared by reference count; the last release deletes it.
 struct TBO_InstanceData
@@ -5109,9 +4094,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::CombatInventoryItemMagicT_
     CombatObjectBase_dtor(this);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5119,13 +4102,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::CombatInventoryItemMagicT_
 
 // @f4 0x141074870
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterDisarm(FunctorObject* object, unsigned int flags)
@@ -5141,10 +4118,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5153,13 +4127,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
 // @f4 0x1410748f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterInvisibility(FunctorObject* object, unsigned int flags)
@@ -5175,10 +4143,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5187,15 +4152,9 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
 // @f4 0x141074970
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterLight {
-struct MemoryManager;
 struct ResourceOwnerBase;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void CombatObjectBase_dtor(ResourceOwnerBase* owner) throw();
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct TBO_InstanceData
 {
@@ -5237,9 +4196,7 @@ ResourceOwner* ResourceOwner::CombatInventoryItemMagicT_scalar_deleting_dtor_Com
     this->ResourceOwner::~ResourceOwner();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -5247,13 +4204,7 @@ ResourceOwner* ResourceOwner::CombatInventoryItemMagicT_scalar_deleting_dtor_Com
 
 // @f4 0x1410749f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterOffensive(FunctorObject* object, unsigned int flags)
@@ -5269,10 +4220,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5281,13 +4229,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
 // @f4 0x141074a70
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterParalyze(FunctorObject* object, unsigned int flags)
@@ -5303,10 +4245,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5315,13 +4254,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
 // @f4 0x141074af0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterReanimate(FunctorObject* object, unsigned int flags)
@@ -5337,10 +4270,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5350,18 +4280,10 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 // @f4 0x141074b70
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterRestore {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Base of reference-counted engine objects (NiRefObject).
@@ -5399,13 +4321,7 @@ ScrollRestoreInventoryItem* ScrollRestoreInventoryItem::CombatInventoryItemMagic
 
 // @f4 0x141074bf0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterScript {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterScript(FunctorObject* object, unsigned int flags)
@@ -5421,10 +4337,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5433,13 +4346,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
 // @f4 0x141074c70
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterStagger(FunctorObject* object, unsigned int flags)
@@ -5455,10 +4362,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5467,13 +4371,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
 // @f4 0x141074cf0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterSummon(FunctorObject* object, unsigned int flags)
@@ -5489,10 +4387,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5502,18 +4397,10 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 // @f4 0x141074d70
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Reference-counted object destroyed with delete when the last reference goes.
@@ -5553,13 +4440,7 @@ CombatInventoryItemScroll* CombatInventoryItemScroll::CombatInventoryItemMagicT_
 
 // @f4 0x141074df0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterWard {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_CombatMagicCasterWard(FunctorObject* object, unsigned int flags)
@@ -5575,10 +4456,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5587,13 +4465,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
 // @f4 0x141074e70
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterArmor(FunctorObject* object, unsigned int flags)
@@ -5609,10 +4481,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5621,13 +4490,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
 // @f4 0x141074ef0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterBoundItem(FunctorObject* object, unsigned int flags)
@@ -5643,10 +4506,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5655,13 +4515,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
 // @f4 0x141074f70
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterChameleon(FunctorObject* object, unsigned int flags)
@@ -5677,10 +4531,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5689,13 +4540,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
 // @f4 0x141074ff0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterCloak(FunctorObject* object, unsigned int flags)
@@ -5711,10 +4556,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5723,13 +4565,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
 // @f4 0x141075070
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterDisarm(FunctorObject* object, unsigned int flags)
@@ -5745,10 +4581,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5757,13 +4590,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
 // @f4 0x1410750f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterInvisibility(FunctorObject* object, unsigned int flags)
@@ -5779,10 +4606,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5791,13 +4615,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
 // @f4 0x141075170
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterLight {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterLight(FunctorObject* object, unsigned int flags)
@@ -5813,10 +4631,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5825,13 +4640,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
 // @f4 0x1410751f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterOffensive(FunctorObject* object, unsigned int flags)
@@ -5847,10 +4656,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5859,13 +4665,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
 // @f4 0x141075270
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterParalyze(FunctorObject* object, unsigned int flags)
@@ -5881,10 +4681,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5893,13 +4690,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
 // @f4 0x1410752f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterReanimate(FunctorObject* object, unsigned int flags)
@@ -5915,10 +4706,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -5967,13 +4755,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT_scalar_deleting_dtor_Combat
 
 // @f4 0x1410753f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterScript {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterScript(FunctorObject* object, unsigned int flags)
@@ -5989,10 +4771,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -6001,13 +4780,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
 // @f4 0x141075470
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterStagger(FunctorObject* object, unsigned int flags)
@@ -6023,10 +4796,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -6035,13 +4805,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
 // @f4 0x1410754f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterSummon(FunctorObject* object, unsigned int flags)
@@ -6057,10 +4821,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -6077,10 +4838,6 @@ struct CombatMagicCasterTargetEffect
 };
 
 class HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
 
 // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>  // src: RTTI
 struct CombatInventoryItemMagicStaff
@@ -6103,9 +4860,7 @@ CombatInventoryItemMagicStaff* CombatInventoryItemMagicStaff::CombatInventoryIte
     CombatObjectBase_dtor();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6113,13 +4868,7 @@ CombatInventoryItemMagicStaff* CombatInventoryItemMagicStaff::CombatInventoryIte
 
 // @f4 0x1410755f0
 namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterWard {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_CombatMagicCasterWard(FunctorObject* object, unsigned int flags)
@@ -6135,10 +4884,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -6147,13 +4893,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
 // @f4 0x141075670
 namespace ns_CombatInventoryItemPotion_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemPotion_scalar_deleting_dtor(FunctorObject* object, unsigned int flags)
@@ -6169,10 +4909,7 @@ void* CombatInventoryItemPotion_scalar_deleting_dtor(FunctorObject* object, unsi
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -6181,13 +4918,7 @@ void* CombatInventoryItemPotion_scalar_deleting_dtor(FunctorObject* object, unsi
 
 // @f4 0x1410756f0
 namespace ns_CombatInventoryItemScroll_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemScroll_scalar_deleting_dtor(FunctorObject* object, unsigned int flags)
@@ -6203,10 +4934,7 @@ void* CombatInventoryItemScroll_scalar_deleting_dtor(FunctorObject* object, unsi
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -6215,13 +4943,7 @@ void* CombatInventoryItemScroll_scalar_deleting_dtor(FunctorObject* object, unsi
 
 // @f4 0x141075770
 namespace ns_CombatInventoryItemStaff_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
-
 void CombatObjectBase_dtor(FunctorObject* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Deleting destructor: releases the held resource, runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CombatInventoryItemStaff_scalar_deleting_dtor(FunctorObject* object, unsigned int flags)
@@ -6237,10 +4959,7 @@ void* CombatInventoryItemStaff_scalar_deleting_dtor(FunctorObject* object, unsig
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -6249,11 +4968,6 @@ void* CombatInventoryItemStaff_scalar_deleting_dtor(FunctorObject* object, unsig
 
 // @f4 0x1410757f0
 namespace ns_CombatMagicCaster_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatFormObject;
 
 void CombatObjectBase_dtor(CombatFormObject* object);  // CombatFormObject's destructor
@@ -6298,10 +5012,7 @@ void* ScalarDeletingDestructor(CombatMagicCaster* object, unsigned int flags)
 {
     object->CombatMagicCaster::~CombatMagicCaster();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6309,11 +5020,6 @@ void* ScalarDeletingDestructor(CombatMagicCaster* object, unsigned int flags)
 
 // @f4 0x141075870
 namespace ns_CombatMagicCasterArmor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatFormObject;
 
 void CombatObjectBase_dtor(CombatFormObject* object);  // CombatFormObject's destructor
@@ -6364,10 +5070,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterArmor* object, unsigned int flag
 {
     object->CombatMagicCasterArmor::~CombatMagicCasterArmor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6378,10 +5081,6 @@ namespace ns_CombatMagicCasterBoundItem_scalar_deleting_dtor {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 extern "C" void CombatObjectBase_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* a, void* b, void* c);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
 
 // src: RTTI. A reference-counted effect handle whose second virtual slot frees it.
 class CombatInventoryItemMagic {
@@ -6409,9 +5108,7 @@ void* CombatMagicCasterBoundItem_scalar_deleting_dtor(CombatMagicCaster* self, i
     CombatObjectBase_dtor(self);
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -6419,11 +5116,6 @@ void* CombatMagicCasterBoundItem_scalar_deleting_dtor(CombatMagicCaster* self, i
 
 // @f4 0x141075970
 namespace ns_CombatMagicCasterChameleon_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatFormObject;
 
 void CombatObjectBase_dtor(CombatFormObject* object);  // CombatFormObject's destructor
@@ -6474,10 +5166,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterChameleon* object, unsigned int 
 {
     object->CombatMagicCasterChameleon::~CombatMagicCasterChameleon();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6485,11 +5174,6 @@ void* ScalarDeletingDestructor(CombatMagicCasterChameleon* object, unsigned int 
 
 // @f4 0x1410759f0
 namespace ns_CombatMagicCasterCloak_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatFormObject;
 
 void CombatObjectBase_dtor(CombatFormObject* object);  // CombatFormObject's destructor
@@ -6540,10 +5224,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterCloak* object, unsigned int flag
 {
     object->CombatMagicCasterCloak::~CombatMagicCasterCloak();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6551,11 +5232,6 @@ void* ScalarDeletingDestructor(CombatMagicCasterCloak* object, unsigned int flag
 
 // @f4 0x141075a70
 namespace ns_CombatMagicCasterDisarm_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatFormObject;
 
 void CombatObjectBase_dtor(CombatFormObject* object);  // CombatFormObject's destructor
@@ -6606,10 +5282,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterDisarm* object, unsigned int fla
 {
     object->CombatMagicCasterDisarm::~CombatMagicCasterDisarm();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6617,11 +5290,6 @@ void* ScalarDeletingDestructor(CombatMagicCasterDisarm* object, unsigned int fla
 
 // @f4 0x141075af0
 namespace ns_CombatMagicCasterInvisibility_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatFormObject;
 
 void CombatObjectBase_dtor(CombatFormObject* object);  // CombatFormObject's destructor
@@ -6672,10 +5340,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterInvisibility* object, unsigned i
 {
     object->CombatMagicCasterInvisibility::~CombatMagicCasterInvisibility();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6683,11 +5348,6 @@ void* ScalarDeletingDestructor(CombatMagicCasterInvisibility* object, unsigned i
 
 // @f4 0x141075b70
 namespace ns_CombatMagicCasterLight_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatFormObject;
 
 void CombatObjectBase_dtor(CombatFormObject* object);  // CombatFormObject's destructor
@@ -6738,10 +5398,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterLight* object, unsigned int flag
 {
     object->CombatMagicCasterLight::~CombatMagicCasterLight();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6749,11 +5406,6 @@ void* ScalarDeletingDestructor(CombatMagicCasterLight* object, unsigned int flag
 
 // @f4 0x141075bf0
 namespace ns_CombatMagicCasterOffensive_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatFormObject;
 
 void CombatObjectBase_dtor(CombatFormObject* object);  // CombatFormObject's destructor
@@ -6804,10 +5456,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterOffensive* object, unsigned int 
 {
     object->CombatMagicCasterOffensive::~CombatMagicCasterOffensive();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6815,11 +5464,6 @@ void* ScalarDeletingDestructor(CombatMagicCasterOffensive* object, unsigned int 
 
 // @f4 0x141075c70
 namespace ns_CombatMagicCasterParalyze_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatFormObject;
 
 void CombatObjectBase_dtor(CombatFormObject* object);  // CombatFormObject's destructor
@@ -6870,10 +5514,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterParalyze* object, unsigned int f
 {
     object->CombatMagicCasterParalyze::~CombatMagicCasterParalyze();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6909,13 +5550,9 @@ struct CombatInventoryItemMagic
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char CombatMagicCaster_vftable[];
 extern unsigned char CombatMagicCasterReanimate_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* CombatObjectBase_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatMagicCasterReanimate_scalar_deleting_dtor(CombatMagicCasterReanimate* apArg1, int apArg2)
 {
@@ -6941,11 +5578,7 @@ void* CombatMagicCasterReanimate_scalar_deleting_dtor(CombatMagicCasterReanimate
     CombatObjectBase_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6953,11 +5586,6 @@ void* CombatMagicCasterReanimate_scalar_deleting_dtor(CombatMagicCasterReanimate
 
 // @f4 0x141075da0
 namespace ns_CombatMagicCasterRestore_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatFormObject;
 
 void CombatObjectBase_dtor(CombatFormObject* object);  // CombatFormObject's destructor
@@ -7008,10 +5636,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterRestore* object, unsigned int fl
 {
     object->CombatMagicCasterRestore::~CombatMagicCasterRestore();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7019,11 +5644,6 @@ void* ScalarDeletingDestructor(CombatMagicCasterRestore* object, unsigned int fl
 
 // @f4 0x141075e20
 namespace ns_CombatMagicCasterScript_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
 void CombatObjectBase_dtor(void* object) throw();   // NiRefObject destructor body
 
 
@@ -7034,9 +5654,7 @@ class __declspec(novtable) CombatObject : public NiRefObject
 public:
     static void operator delete(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -7066,14 +5684,9 @@ void* CombatMagicCasterScript::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x141075ea0
 namespace ns_CombatMagicCasterStagger_scalar_deleting_dtor {
-struct MemoryManager;
 struct CombatMagicCaster;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const CombatMagicCaster_vftable[];
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void CombatObjectBase_dtor(CombatMagicCaster* caster);
 
 struct CombatInventoryItemMagic
@@ -7102,9 +5715,7 @@ CombatMagicCaster* CombatMagicCaster::CombatMagicCasterStagger_scalar_deleting_d
     CombatObjectBase_dtor(this);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -7112,11 +5723,6 @@ CombatMagicCaster* CombatMagicCaster::CombatMagicCasterStagger_scalar_deleting_d
 
 // @f4 0x141075f20
 namespace ns_CombatMagicCasterSummon_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatFormObject;
 
 void CombatObjectBase_dtor(CombatFormObject* object);  // CombatFormObject's destructor
@@ -7167,10 +5773,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterSummon* object, unsigned int fla
 {
     object->CombatMagicCasterSummon::~CombatMagicCasterSummon();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7178,11 +5781,6 @@ void* ScalarDeletingDestructor(CombatMagicCasterSummon* object, unsigned int fla
 
 // @f4 0x141075fa0
 namespace ns_CombatMagicCasterTargetEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatFormObject;
 
 void CombatObjectBase_dtor(CombatFormObject* object);  // CombatFormObject's destructor
@@ -7233,10 +5831,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterTargetEffect* object, unsigned i
 {
     object->CombatMagicCasterTargetEffect::~CombatMagicCasterTargetEffect();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7245,18 +5840,10 @@ void* ScalarDeletingDestructor(CombatMagicCasterTargetEffect* object, unsigned i
 // @f4 0x141076020
 namespace ns_CombatMagicCasterWard_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Reference-counted engine object (NiRefObject layout): slot 1 deletes the object.
@@ -7315,11 +5902,6 @@ CombatMagicCasterWard* CombatMagicCasterWard::CombatMagicCasterWard_scalar_delet
 
 // @f4 0x1410760a0
 namespace ns_CombatMagicItemData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMagicItemData;
 
 void CombatMagicItemData_dtor(CombatMagicItemData* object);  // CombatMagicItemData's destructor
@@ -7330,10 +5912,7 @@ void* ScalarDeletingDestructor(CombatMagicItemData* object, unsigned int flags)
 {
     CombatMagicItemData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7341,11 +5920,6 @@ void* ScalarDeletingDestructor(CombatMagicItemData* object, unsigned int flags)
 
 // @f4 0x141076100
 namespace ns_CombatMagicItemSkillChecker_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVCombatMagicItemSkillChecker@@)
 class CombatMagicItemSkillChecker : public MagicItemTraversalFunctor {
 public:
@@ -7360,10 +5934,7 @@ void* CombatMagicItemSkillChecker::ScalarDeletingDestructor(unsigned int flags)
 {
     this->CombatMagicItemSkillChecker::~CombatMagicItemSkillChecker();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -7420,22 +5991,12 @@ void CombatMagicEffectDataManager::AddEffectData(uint64_t auiKey, CombatMagicEff
 
 // @f4 0x1410761f0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatMagicEffectData {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_CombatMagicEffectData(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatMagicEffectData
 
@@ -8730,12 +7291,6 @@ bool CombatMagicCaster_CheckShouldEquip()
 
 // @f4 0x141077620  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterArmor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // Stand-in for CombatInventoryItem (src: RTTI); its copy constructor is CombatInventoryItem_ctor.
 class CombatInventoryItem_ctor_
 {
@@ -8745,9 +7300,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* memory);
 
@@ -8791,22 +7344,15 @@ CombatInventoryItem_ctor_* CombatInventoryItemMagicT<CombatInventoryItemMagic, C
 
 // @f4 0x1410776d0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterBoundItem(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8824,10 +7370,6 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
 
 // @f4 0x141077780  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterChameleon {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(void*, void*);
-extern void* MemoryManager_Allocate(void*, long, long, long);
 extern void CombatInventoryItem_ctor(void*, const void*);
 
 class CombatInventoryItemMagic;
@@ -8872,9 +7414,7 @@ typedef CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCha
 // Clones this item into a freshly allocated instance, or 0 when the allocator returns none.
 Item* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterChameleon(Item* self)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Item* p = (Item*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+    Item* p = (Item*)MemoryManager::Instance().Allocate(0x58, 0, false);
     if (p) {
         CombatInventoryItem_ctor(p, self);
         new (p) Item(self);
@@ -8886,22 +7426,15 @@ Item* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCaster
 
 // @f4 0x141077830  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterCloak {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterCloak;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterCloak(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8919,22 +7452,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
 
 // @f4 0x1410778e0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterDisarm {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterDisarm;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterDisarm(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8952,22 +7478,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
 
 // @f4 0x141077990  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterInvisibility;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterInvisibility(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8988,10 +7507,6 @@ namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagi
 // MemoryManager_Instance_uiinitFence is the one-time-init state of the global allocator (0 uninit, 1 busy, 2 ready);
 // MemoryManager_Instance_cbuffer is the allocator itself.  The two vtable names come from the executable's RTTI.
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* allocator, void* state);
-void* MemoryManager_Allocate(void* allocator, uint32_t size, uint32_t arg3, uint32_t arg4);
 void CombatInventoryItem_ctor(void* dest, const void* src);
 }
 
@@ -9027,10 +7542,7 @@ public:
 // src: RTTI (owner of virtual slot 10) and the allocator/helper symbols in the executable.
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterLight(CombatInventoryItemMagic* self)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+    void* mem = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (mem) {
         CombatInventoryItem_ctor(mem, self);
 
@@ -9049,22 +7561,15 @@ CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>* Com
 
 // @f4 0x141077af0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterOffensive {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterOffensive;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterOffensive(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9082,22 +7587,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
 
 // @f4 0x141077ba0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterParalyze {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterParalyze;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterParalyze(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9116,10 +7614,6 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
 // @f4 0x141077c50  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterReanimate {
 extern "C" {
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer;
-    void MemoryManager_UpdateInitState(void* object, void* guard);
-    void* MemoryManager_Allocate(void* pool, uint32_t size, uint32_t a3, uint32_t a4);
     void CombatInventoryItem_ctor(void* dest, const void* source);
 }
 
@@ -9167,10 +7661,7 @@ inline void* operator new(size_t, void* address) { return address; }
 
 // src: RTTI (virtual function slot 10 of CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate>)
 void* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterReanimate(CombatInventoryItemMagic* self) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* allocation = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+    void* allocation = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (allocation) {
         CombatInventoryItem_ctor(allocation, self);
         new (allocation) CombatInventoryItemMagic();
@@ -9195,22 +7686,15 @@ void* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCaster
 
 // @f4 0x141077d00  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterRestore {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterRestore(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9228,22 +7712,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
 
 // @f4 0x141077db0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterScript {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterScript;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterScript(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9261,22 +7738,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
 
 // @f4 0x141077e60  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterStagger {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterStagger;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterStagger(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9294,22 +7764,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
 
 // @f4 0x141077f10  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterSummon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterSummon;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterSummon(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9327,22 +7790,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
 
 // @f4 0x141077fc0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterTargetEffect;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9360,22 +7816,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
 
 // @f4 0x141078070  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterWard {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterWard;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterWard(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9394,22 +7843,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMag
 
 // @f4 0x141078120  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterArmor {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterArmor(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9428,22 +7870,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
 
 // @f4 0x1410781d0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterBoundItem;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterBoundItem(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9462,22 +7897,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
 
 // @f4 0x141078280  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterChameleon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterChameleon;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterChameleon(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9496,22 +7924,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
 
 // @f4 0x141078330  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterCloak {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterCloak(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9530,22 +7951,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
 
 // @f4 0x1410783e0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterDisarm {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterDisarm;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterDisarm(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9564,22 +7978,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
 
 // @f4 0x141078490  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterInvisibility;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterInvisibility(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9598,22 +8005,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
 
 // @f4 0x141078540  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterLight {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterLight(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9632,22 +8032,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
 
 // @f4 0x1410785f0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterOffensive {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterOffensive(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9666,22 +8059,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
 
 // @f4 0x1410786a0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterParalyze {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterParalyze(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9700,22 +8086,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
 
 // @f4 0x141078750  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterReanimate {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterReanimate;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterReanimate(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9734,22 +8113,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
 
 // @f4 0x141078800  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterRestore {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterRestore;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterRestore(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9768,22 +8140,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
 
 // @f4 0x1410788b0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterScript {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterScript;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterScript(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9802,22 +8167,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
 
 // @f4 0x141078960  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterStagger {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterStagger;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterStagger(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9836,22 +8194,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
 
 // @f4 0x141078a10  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterSummon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterSummon;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterSummon(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9870,22 +8221,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
 
 // @f4 0x141078ac0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterTargetEffect;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9904,22 +8248,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
 
 // @f4 0x141078b70  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterWard {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterWard;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterWard(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9938,22 +8275,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMa
 
 // @f4 0x141078c20  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterArmor {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterArmor;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterArmor(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9972,22 +8302,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
 
 // @f4 0x141078cd0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterBoundItem;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterBoundItem(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10006,22 +8329,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
 
 // @f4 0x141078d80  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterChameleon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterChameleon;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterChameleon(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10040,22 +8356,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
 
 // @f4 0x141078e30  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterCloak {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterCloak(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10074,22 +8383,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
 
 // @f4 0x141078ee0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterDisarm {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterDisarm;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterDisarm(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10108,22 +8410,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
 
 // @f4 0x141078f90  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterInvisibility;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterInvisibility(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10142,22 +8437,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
 
 // @f4 0x141079040  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterLight {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterLight;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterLight(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10176,22 +8464,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
 
 // @f4 0x1410790f0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterOffensive {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterOffensive;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterOffensive(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10210,22 +8491,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
 
 // @f4 0x1410791a0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterParalyze {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterParalyze;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterParalyze(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10244,22 +8518,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
 
 // @f4 0x141079250  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterReanimate {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterReanimate;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterReanimate(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10278,22 +8545,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
 
 // @f4 0x141079300  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterRestore {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterRestore;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterRestore(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10312,22 +8572,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
 
 // @f4 0x1410793b0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterScript {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterScript;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterScript(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10346,22 +8599,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
 
 // @f4 0x141079460  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterStagger {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterStagger;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterStagger(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10380,22 +8626,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMa
 
 // @f4 0x141079510  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterSummon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterSummon;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterSummon(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10419,12 +8658,8 @@ namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMag
 // src: RTTI owner from pack.json; allocator state and vtables from the shared symbol map.
 
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;   // ??_7CombatInventoryItemMagic@@6B@
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect;   // ??_7?$CombatInventoryItemMagicT@VCombatInventoryItemScroll@@VCombatMagicCasterTargetEffect@@@@6B@
-void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 void CombatInventoryItem_ctor(void* dst, const void* src);
 }
 
@@ -10446,9 +8681,7 @@ struct CombatInventoryItemMagicT {
 
 void* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(CombatInventoryItemMagicT* item)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CombatInventoryItemMagicT* copy = (CombatInventoryItemMagicT*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CombatInventoryItemMagicT), 0, false);
+    CombatInventoryItemMagicT* copy = (CombatInventoryItemMagicT*)MemoryManager::Instance().Allocate(sizeof(CombatInventoryItemMagicT), 0, false);
     if (copy) {
         CombatInventoryItem_ctor(copy, item);
         copy->vtable = &CombatInventoryItemMagic_vftable;
@@ -10466,22 +8699,15 @@ void* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCaste
 
 // @f4 0x141079670  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterWard {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterWard(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10503,7 +8729,6 @@ namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagi
 struct InventoryRecord;
 struct InventoryExtraData;
 struct MagicItem;
-struct MemoryManager;
 
 struct CombatInventoryItem {
     const void* dispatch;
@@ -10526,22 +8751,15 @@ struct CombatInventoryItemMagicT {
     CombatRange Range;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* CombatInventoryItemMagic_vftable[];
 extern const void* CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterArmor[];
 
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 CombatInventoryItem* CombatInventoryItem_ctor(CombatInventoryItem*, const CombatInventoryItem*);
 
 CombatInventoryItemMagicT* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterArmor(const CombatInventoryItemMagicT* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
     CombatInventoryItemMagicT* item = static_cast<CombatInventoryItemMagicT*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CombatInventoryItemMagicT), 0, false));
+        MemoryManager::Instance().Allocate(sizeof(CombatInventoryItemMagicT), 0, false));
     if (item) {
         CombatInventoryItem_ctor(&item->base, &source->base);
         item->base.dispatch = CombatInventoryItemMagic_vftable;
@@ -10559,22 +8777,15 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT_Clone_CombatInventoryItemSt
 
 // @f4 0x1410797d0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterBoundItem;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterBoundItem(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10593,22 +8804,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
 
 // @f4 0x141079880  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterChameleon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterChameleon;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterChameleon(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10627,22 +8831,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
 
 // @f4 0x141079930  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterCloak {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterCloak(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10661,22 +8858,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
 
 // @f4 0x1410799e0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterDisarm {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterDisarm;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterDisarm(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10695,22 +8885,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
 
 // @f4 0x141079a90  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterInvisibility(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10744,21 +8927,15 @@ struct CombatInventoryItemMagicT
     CombatInventoryItemMagicT* Clone() const;
 };
 
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" unsigned char CombatInventoryItemMagic_vftable[];  // src: RTTI - CombatInventoryItemMagic vtable
 extern "C" unsigned char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterLight[];  // src: RTTI - the derived vtable
-extern "C" void MemoryManager_UpdateInitState(void* heap, int32_t* state);
-extern "C" void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, uint32_t flags);
 extern "C" void CombatInventoryItem_ctor(void* object, const void* source);
 
 // Allocates a block from the engine heap (the debug check reports an unexpected
 // heap state first).  src: reasoned name
 inline void* AllocBlock(uint32_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // Copy-constructs a new item in a heap block and returns it.
@@ -10785,22 +8962,15 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::Clone() const
 
 // @f4 0x141079bf0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterOffensive {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterOffensive(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10819,22 +8989,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
 
 // @f4 0x141079ca0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterParalyze {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterParalyze(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10855,11 +9018,7 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterReanimate {
 extern char CombatInventoryItemMagic_vftable[];
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterReanimate[];
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
-extern void MemoryManager_UpdateInitState(void* state, uint32_t* flag);
-extern void* MemoryManager_Allocate(void* state, uint32_t size, uint32_t align, uint32_t flags);
 extern void CombatInventoryItem_ctor(void* self, const void* source);
 
 
@@ -10875,11 +9034,8 @@ struct CombatInventoryItemMagic {
 
 // Returns a copy of this object in a freshly allocated block of the same size.
 CombatInventoryItemMagic* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterReanimate(CombatInventoryItemMagic* self) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
     CombatInventoryItemMagic* copy =
-        static_cast<CombatInventoryItemMagic*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, 0));
+        static_cast<CombatInventoryItemMagic*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (copy != nullptr) {
         CombatInventoryItem_ctor(copy, self);
         copy->vtable = CombatInventoryItemMagic_vftable;
@@ -10897,22 +9053,15 @@ CombatInventoryItemMagic* CombatInventoryItemMagicT_Clone_CombatInventoryItemSta
 
 // @f4 0x141079e00  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterRestore {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterRestore(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10931,22 +9080,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
 
 // @f4 0x141079eb0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterScript {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterScript;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterScript(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10965,22 +9107,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
 
 // @f4 0x141079f60  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterStagger {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterStagger;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterStagger(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -10999,22 +9134,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
 
 // @f4 0x14107a010  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterSummon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterSummon;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterSummon(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -11033,22 +9161,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
 
 // @f4 0x14107a0c0  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterTargetEffect;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -11067,22 +9188,15 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
 
 // @f4 0x14107a170  game/ai/combat/CombatInventoryItem.h:444
 namespace ns_CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterWard {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagic_vftable;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterWard;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterWard(const CopiedObject* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -11102,11 +9216,6 @@ CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMag
 // @f4 0x14107a240  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterArmor {
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemMagic;
 
 class CombatMagicCasterArmor;
@@ -11117,17 +9226,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor(memory);
     }
@@ -11137,11 +9242,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a290  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemMagic;
 
@@ -11153,17 +9253,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem(memory);
     }
@@ -11173,11 +9269,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a2e0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterChameleon {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemMagic;
 
@@ -11189,17 +9280,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon(memory);
     }
@@ -11209,11 +9296,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a330  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterCloak {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemMagic;
 
@@ -11225,17 +9307,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak(memory);
     }
@@ -11245,11 +9323,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a380  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterDisarm {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemMagic;
 
@@ -11261,17 +9334,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm(memory);
     }
@@ -11281,11 +9350,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a3d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemMagic;
 
@@ -11297,17 +9361,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility(memory);
     }
@@ -11317,11 +9377,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a420  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterLight {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemMagic;
 
@@ -11333,17 +9388,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight(memory);
     }
@@ -11353,11 +9404,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a470  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterOffensive {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemMagic;
 
@@ -11369,17 +9415,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive(memory);
     }
@@ -11389,11 +9431,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a4c0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterParalyze {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemMagic;
 
@@ -11405,17 +9442,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze(memory);
     }
@@ -11425,11 +9458,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a510  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterReanimate {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemMagic;
 
@@ -11441,17 +9469,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate(memory);
     }
@@ -11461,11 +9485,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a560  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterRestore {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemMagic;
 
@@ -11477,17 +9496,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore(memory);
     }
@@ -11497,11 +9512,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a5b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterScript {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemMagic;
 
@@ -11513,17 +9523,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterScript(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterScript(memory);
     }
@@ -11533,11 +9539,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a600  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterStagger {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemMagic;
 
@@ -11549,17 +9550,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger(memory);
     }
@@ -11569,11 +9566,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a650  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterSummon {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemMagic;
 
@@ -11585,17 +9577,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon(memory);
     }
@@ -11605,11 +9593,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a6a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterTargetEffect {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemMagic;
 
@@ -11621,17 +9604,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatMagicCaster_2(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatMagicCaster_2(memory);
     }
@@ -11641,11 +9620,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a6f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemMagic_CombatMagicCasterWard {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemMagic;
 
@@ -11657,17 +9631,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard(memory);
     }
@@ -11677,11 +9647,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a740  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterArmor {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemPotion;
 
@@ -11693,17 +9658,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_CombatMagicCaster_2(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_CombatMagicCaster_2(memory);
     }
@@ -11713,11 +9674,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a790  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterBoundItem {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemPotion;
 
@@ -11729,17 +9685,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem(memory);
     }
@@ -11749,11 +9701,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a7e0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterChameleon {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemPotion;
 
@@ -11765,17 +9712,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon(memory);
     }
@@ -11785,11 +9728,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a830  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterCloak {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemPotion;
 
@@ -11801,17 +9739,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak(memory);
     }
@@ -11821,11 +9755,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a880  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterDisarm {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemPotion;
 
@@ -11837,17 +9766,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm(memory);
     }
@@ -11857,11 +9782,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a8d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterInvisibility {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemPotion;
 
@@ -11873,17 +9793,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility(memory);
     }
@@ -11893,11 +9809,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a920  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterLight {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemPotion;
 
@@ -11909,17 +9820,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight(memory);
     }
@@ -11929,20 +9836,13 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107a970  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterOffensive {
-struct MemoryManager;
 struct OffensivePotionItem;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 OffensivePotionItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive(void* storage);
 
 inline void* AllocateCombatItem(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 OffensivePotionItem* BSTDerivedCreator_Create_CombatInventoryItemPotion()
@@ -11956,11 +9856,6 @@ OffensivePotionItem* BSTDerivedCreator_Create_CombatInventoryItemPotion()
 // @f4 0x14107a9c0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterParalyze {
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemPotion;
 
 class CombatMagicCasterParalyze;
@@ -11971,17 +9866,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze(memory);
     }
@@ -11991,11 +9882,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107aa10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterReanimate {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemPotion;
 
@@ -12007,17 +9893,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate(memory);
     }
@@ -12027,11 +9909,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107aa60  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterRestore {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemPotion;
 
@@ -12043,17 +9920,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore(memory);
     }
@@ -12063,11 +9936,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107aab0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterScript {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemPotion;
 
@@ -12079,17 +9947,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterScript(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterScript(memory);
     }
@@ -12099,11 +9963,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ab00  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterStagger {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemPotion;
 
@@ -12115,17 +9974,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger(memory);
     }
@@ -12135,11 +9990,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ab50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterSummon {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemPotion;
 
@@ -12151,17 +10001,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon(memory);
     }
@@ -12171,11 +10017,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107aba0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterTargetEffect {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemPotion;
 
@@ -12187,17 +10028,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(memory);
     }
@@ -12207,11 +10044,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107abf0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemPotion_CombatMagicCasterWard {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemPotion;
 
@@ -12223,17 +10055,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard(memory);
     }
@@ -12243,11 +10071,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ac40  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterArmor {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemScroll;
 
@@ -12259,17 +10082,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor(memory);
     }
@@ -12279,11 +10098,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ac90  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterBoundItem {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemScroll;
 
@@ -12295,17 +10109,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem(memory);
     }
@@ -12315,11 +10125,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ace0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterChameleon {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemScroll;
 
@@ -12331,17 +10136,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon(memory);
     }
@@ -12351,11 +10152,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ad30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterCloak {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemScroll;
 
@@ -12367,17 +10163,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak(memory);
     }
@@ -12387,11 +10179,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ad80  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterDisarm {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemScroll;
 
@@ -12403,17 +10190,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm(memory);
     }
@@ -12423,11 +10206,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107add0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterInvisibility {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemScroll;
 
@@ -12439,17 +10217,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility(memory);
     }
@@ -12459,11 +10233,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ae20  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterLight {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemScroll;
 
@@ -12475,17 +10244,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight(memory);
     }
@@ -12495,11 +10260,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107ae70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterOffensive {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemScroll;
 
@@ -12511,17 +10271,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive(memory);
     }
@@ -12531,11 +10287,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107aec0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterParalyze {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemScroll;
 
@@ -12547,17 +10298,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze(memory);
     }
@@ -12567,11 +10314,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107af10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterReanimate {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemScroll;
 
@@ -12583,17 +10325,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate(memory);
     }
@@ -12603,11 +10341,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107af60  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterRestore {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemScroll;
 
@@ -12619,17 +10352,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore(memory);
     }
@@ -12639,11 +10368,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107afb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterScript {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemScroll;
 
@@ -12655,17 +10379,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript(memory);
     }
@@ -12675,11 +10395,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b000  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterStagger {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemScroll;
 
@@ -12691,17 +10406,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger(memory);
     }
@@ -12711,11 +10422,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b050  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterSummon {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemScroll;
 
@@ -12727,17 +10433,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon(memory);
     }
@@ -12747,11 +10449,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b0a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterTargetEffect {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemScroll;
 
@@ -12763,17 +10460,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(memory);
     }
@@ -12783,11 +10476,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b0f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemScroll_CombatMagicCasterWard {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemScroll;
 
@@ -12799,17 +10487,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_CombatMagicCaster_2(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_CombatMagicCaster_2(memory);
     }
@@ -12819,11 +10503,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b140  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterArmor {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemStaff;
 
@@ -12835,17 +10514,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor(memory);
     }
@@ -12855,11 +10530,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b190  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterBoundItem {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemStaff;
 
@@ -12871,17 +10541,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem(memory);
     }
@@ -12891,32 +10557,19 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b1e0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterChameleon {
-struct MemoryManager;
 struct MenuInstance;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 MenuInstance* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon(void* storage);
 
 MenuInstance* BSTDerivedCreator_Create_CombatInventoryItemStaff()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
     return storage ? CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon(storage) : 0;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterChameleon
 
 // @f4 0x14107b230  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterCloak {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemStaff;
 
@@ -12928,17 +10581,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak(memory);
     }
@@ -12948,11 +10597,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b280  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterDisarm {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemStaff;
 
@@ -12964,17 +10608,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm(memory);
     }
@@ -12984,11 +10624,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b2d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterInvisibility {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemStaff;
 
@@ -13000,17 +10635,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility(memory);
     }
@@ -13020,11 +10651,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b320  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterLight {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemStaff;
 
@@ -13036,17 +10662,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight(memory);
     }
@@ -13056,11 +10678,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b370  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterOffensive {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemStaff;
 
@@ -13072,17 +10689,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive(memory);
     }
@@ -13092,11 +10705,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b3c0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterParalyze {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemStaff;
 
@@ -13108,17 +10716,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze(memory);
     }
@@ -13128,11 +10732,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b410  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterReanimate {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemStaff;
 
@@ -13144,17 +10743,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate(memory);
     }
@@ -13164,11 +10759,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b460  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterRestore {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemStaff;
 
@@ -13180,17 +10770,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_CombatMagicCaster_2(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_CombatMagicCaster_2(memory);
     }
@@ -13200,11 +10786,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b4b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterScript {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemStaff;
 
@@ -13216,17 +10797,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript(memory);
     }
@@ -13236,11 +10813,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b500  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterStagger {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemStaff;
 
@@ -13252,17 +10824,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger(memory);
     }
@@ -13272,11 +10840,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b550  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterSummon {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemStaff;
 
@@ -13288,17 +10851,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon(memory);
     }
@@ -13308,11 +10867,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 
 // @f4 0x14107b5a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterTargetEffect {
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatInventoryItemStaff;
 
@@ -13324,17 +10878,13 @@ template <class TDerived, class TBase> struct BSTDerivedCreator;
 
 template <class T0, class T1> class CombatInventoryItemMagicT;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(memory);
     }
@@ -13345,11 +10895,6 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInven
 // @f4 0x14107b5f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterWard {
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatInventoryItemStaff;
 
 class CombatMagicCasterWard;
@@ -13357,17 +10902,13 @@ class CombatMagicCasterWard;
 
 
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard(void* memory);  // CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>'s constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard> on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard(memory);
     }
@@ -13382,12 +10923,6 @@ extern const void* const NiRefObject_vftable[];
 extern const void* const CombatMagicCasterArmor_vftable[];
 // NiRefObject::ms_uiObjects, the live object count.
 extern long NiRefObject_ms_uiObjects;
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for CombatMagicCasterScript.
 struct MagicCasterScript {
@@ -13414,11 +10949,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterArmor_CombatObjectBase_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MagicCasterScript), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterArmor_CombatObjectBase_Create
@@ -13430,12 +10961,6 @@ extern const void* const NiRefObject_vftable[];
 extern const void* const CombatMagicCasterBoundItem_vftable[];
 // NiRefObject::ms_uiObjects, the live object count.
 extern long NiRefObject_ms_uiObjects;
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for CombatMagicCasterScript.
 struct MagicCasterScript {
@@ -13462,11 +10987,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterBoundItem_CombatObjectBase_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MagicCasterScript), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterBoundItem_CombatObjectBase_Create
@@ -13478,12 +10999,6 @@ extern const void* const NiRefObject_vftable[];
 extern const void* const CombatMagicCasterChameleon_vftable[];
 // NiRefObject::ms_uiObjects, the live object count.
 extern long NiRefObject_ms_uiObjects;
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for CombatMagicCasterScript.
 struct MagicCasterScript {
@@ -13510,11 +11025,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterChameleon_CombatObjectBase_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MagicCasterScript), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterChameleon_CombatObjectBase_Create
@@ -13526,12 +11037,6 @@ extern const void* const NiRefObject_vftable[];
 extern const void* const CombatMagicCasterCloak_vftable[];
 // NiRefObject::ms_uiObjects, the live object count.
 extern long NiRefObject_ms_uiObjects;
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for CombatMagicCasterScript.
 struct MagicCasterScript {
@@ -13558,11 +11063,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterCloak_CombatObjectBase_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MagicCasterScript), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterCloak_CombatObjectBase_Create
@@ -13574,12 +11075,6 @@ extern const void* const NiRefObject_vftable[];
 extern const void* const CombatMagicCasterDisarm_vftable[];
 // NiRefObject::ms_uiObjects, the live object count.
 extern long NiRefObject_ms_uiObjects;
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for CombatMagicCasterScript.
 struct MagicCasterScript {
@@ -13606,11 +11101,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterDisarm_CombatObjectBase_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MagicCasterScript), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterDisarm_CombatObjectBase_Create
@@ -13622,12 +11113,6 @@ extern const void* const NiRefObject_vftable[];
 extern const void* const CombatMagicCasterInvisibility_vftable[];
 // NiRefObject::ms_uiObjects, the live object count.
 extern long NiRefObject_ms_uiObjects;
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for CombatMagicCasterScript.
 struct MagicCasterScript {
@@ -13654,11 +11139,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterInvisibility_CombatObjectBase_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MagicCasterScript), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterInvisibility_CombatObjectBase_Create
@@ -13670,12 +11151,6 @@ extern const void* const NiRefObject_vftable[];
 extern const void* const CombatMagicCasterLight_vftable[];
 // NiRefObject::ms_uiObjects, the live object count.
 extern long NiRefObject_ms_uiObjects;
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for CombatMagicCasterScript.
 struct MagicCasterScript {
@@ -13702,22 +11177,13 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterLight_CombatObjectBase_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MagicCasterScript), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterLight_CombatObjectBase_Create
 
 // @f4 0x14107b950  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatMagicCasterOffensive_CombatObjectBase_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-
 extern long NiRefObject_ms_uiObjects;
 
 class NiRefObject {
@@ -13770,10 +11236,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x14107b950
 CombatObjectBase* BSTDerivedCreator<CombatMagicCasterOffensive, CombatObjectBase>::Create() const {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CombatMagicCasterOffensive), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(CombatMagicCasterOffensive), 0, false);
     return new (storage) CombatMagicCasterOffensive;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterOffensive_CombatObjectBase_Create
@@ -13785,12 +11248,6 @@ extern const void* const NiRefObject_vftable[];
 extern const void* const CombatMagicCasterParalyze_vftable[];
 // NiRefObject::ms_uiObjects, the live object count.
 extern long NiRefObject_ms_uiObjects;
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for CombatMagicCasterScript.
 struct MagicCasterScript {
@@ -13817,11 +11274,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterParalyze_CombatObjectBase_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MagicCasterScript), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterParalyze_CombatObjectBase_Create
@@ -13831,10 +11284,7 @@ namespace ns_BSTDerivedCreator_CombatMagicCasterReanimate_CombatObjectBase_Creat
 // src: RTTI. BSTDerivedCreator<CombatMagicCasterReanimate, CombatObjectBase>, virtual slot 1: creates a new
 // reanimate caster (MemoryManager-allocated NiRefObject, counted in the live-object total, fields cleared).
 
-extern int MemoryManager_Instance_uiinitFence;               // MemoryManager singleton init state
-extern MemoryManager MemoryManager_Instance_cbuffer;     // MemoryManager singleton
 extern volatile long NiRefObject_ms_uiObjects;     // NiRefObject live object count
-void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
 
 // src: RTTI (NiRefObject)
 class NiRefObject
@@ -13845,9 +11295,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* block);
 
@@ -13909,27 +11357,7 @@ template class BSTDerivedCreator<CombatMagicCasterReanimate, CombatObjectBase>;
 
 // @f4 0x14107bad0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatMagicCasterRestore_CombatObjectBase_Create {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -14003,7 +11431,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatMagicCasterRestore, CombatObjectBase>::Create()
 {
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0x30, 0, false);  // sizeof(CombatMagicCasterRestore)
+    void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);  // sizeof(CombatMagicCasterRestore)
     return memory ? new (memory) CombatMagicCasterRestore : 0;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterRestore_CombatObjectBase_Create
@@ -14015,12 +11443,6 @@ extern const void* const NiRefObject_vftable[];
 extern const void* const CombatMagicCasterScript_vftable[];
 // NiRefObject::ms_uiObjects, the live object count.
 extern long NiRefObject_ms_uiObjects;
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for CombatMagicCasterScript.
 struct MagicCasterScript {
@@ -14047,11 +11469,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterScript_CombatObjectBase_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MagicCasterScript), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterScript_CombatObjectBase_Create
@@ -14063,12 +11481,6 @@ extern const void* const NiRefObject_vftable[];
 extern const void* const CombatMagicCasterStagger_vftable[];
 // NiRefObject::ms_uiObjects, the live object count.
 extern long NiRefObject_ms_uiObjects;
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for CombatMagicCasterScript.
 struct MagicCasterScript {
@@ -14095,11 +11507,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterStagger_CombatObjectBase_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MagicCasterScript), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterStagger_CombatObjectBase_Create
@@ -14111,12 +11519,6 @@ extern const void* const NiRefObject_vftable[];
 extern const void* const CombatMagicCasterSummon_vftable[];
 // NiRefObject::ms_uiObjects, the live object count.
 extern long NiRefObject_ms_uiObjects;
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for CombatMagicCasterScript.
 struct MagicCasterScript {
@@ -14143,11 +11545,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterSummon_CombatObjectBase_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MagicCasterScript), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterSummon_CombatObjectBase_Create
@@ -14159,12 +11557,6 @@ extern const void* const NiRefObject_vftable[];
 extern const void* const CombatMagicCasterTargetEffect_vftable[];
 // NiRefObject::ms_uiObjects, the live object count.
 extern long NiRefObject_ms_uiObjects;
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for CombatMagicCasterScript.
 struct MagicCasterScript {
@@ -14191,22 +11583,13 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterTargetEffect_CombatObjectBase_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MagicCasterScript), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterTargetEffect_CombatObjectBase_Create
 
 // @f4 0x14107bd10  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatMagicCasterWard_CombatObjectBase_Create {
-void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, int flags);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 
 struct AITimer {
@@ -14261,10 +11644,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, 0);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     virtual void GetObjectType();
@@ -14282,22 +11662,15 @@ CombatMagicCasterWard* BSTDerivedCreator_CombatMagicCasterWard_CombatObjectBase_
 
 // @f4 0x14107bd90  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterArmor {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterArmor_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterArmor(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -14314,22 +11687,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_Comb
 
 // @f4 0x14107be40  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterBoundItem {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterBoundItem_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterBoundItem(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -14346,22 +11712,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_Comb
 
 // @f4 0x14107bef0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterChameleon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterChameleon_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterChameleon(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -14378,22 +11737,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_Comb
 
 // @f4 0x14107bfa0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterCloak {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterCloak_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterCloak(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -14410,22 +11762,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_Comb
 
 // @f4 0x14107c050  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterDisarm {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterDisarm_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterDisarm(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -14442,22 +11787,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_Comb
 
 // @f4 0x14107c100  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterInvisibility {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterInvisibility_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterInvisibility(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -14474,22 +11812,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_Comb
 
 // @f4 0x14107c1b0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterLight {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterLight_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterLight(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -14508,19 +11839,11 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_Comb
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterOffensive {
 struct NodePool;
 
-extern NodePool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
-void* MemoryManager_Allocate(NodePool* pool, int size, int flags, int reserved);
 void CombatMagicCasterOffensive_ctor(void* slot, void* object);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterOffensive(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* slot = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+    void* slot = MemoryManager::Instance().Allocate(0x30, 0, false);
     if (slot != NULL)
         CombatMagicCasterOffensive_ctor(slot, object);
 }
@@ -14528,22 +11851,15 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagic
 
 // @f4 0x14107c2c0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterParalyze {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterParalyze_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterParalyze(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -14560,22 +11876,6 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_Comb
 
 // @f4 0x14107c370  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterReanimate {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct Object;
 
 Object* CombatMagicCasterReanimate_ctor(void* memory, void* source);
@@ -14583,7 +11883,7 @@ Object* CombatMagicCasterReanimate_ctor(void* memory, void* source);
 // Allocates and constructs a new object from the source; nothing when out of memory.
 Object* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterReanimate(void* source)
 {
-    void* memory = MemoryManager_Allocate(GetMemoryManager(), 0x30, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);
     if (memory)
         return CombatMagicCasterReanimate_ctor(memory, source);
     return nullptr;
@@ -14592,19 +11892,11 @@ Object* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMa
 
 // @f4 0x14107c3d0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterRestore {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void CombatMagicCasterRestore_ctor(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterRestore(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 48, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(48, 0, false);
     if (result != 0) {
         CombatMagicCasterRestore_ctor(result, object);
     }
@@ -14613,22 +11905,15 @@ void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagic
 
 // @f4 0x14107c430  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterScript {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterScript_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterScript(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -14645,22 +11930,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_Comb
 
 // @f4 0x14107c4e0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterStagger {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterStagger_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterStagger(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -14677,22 +11955,15 @@ HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_Comb
 
 // @f4 0x14107c590  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterSummon {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern char NiRefObject_vftable;
 extern char CombatMagicCaster_vftable;
 extern char CombatMagicCasterSummon_vftable;
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterSummon(RefOwner* owner)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -14717,7 +11988,6 @@ extern char CombatMagicCaster_vftable;   // CombatMagicCaster vftable
 extern char CombatMagicCasterTargetEffect_vftable;   // CombatMagicCasterTargetEffect vftable
 extern long NiRefObject_ms_uiObjects;
 void MemoryManager_UpdateInitState(void* a, void* b);
-void* MemoryManager_Allocate(void* allocator, unsigned int size, unsigned int flags, unsigned int extra);
 }
 
 // The owning inventory item. Its first slot pair is a reference count; the
@@ -14760,10 +12030,7 @@ struct TargetCaster {
 };
 
 TargetCaster* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(MagicItemOwner* owner) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    TargetCaster* caster = (TargetCaster*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20u, 0u, 0u);
+    TargetCaster* caster = (TargetCaster*)MemoryManager::Instance().Allocate(0x20u, 0u, 0u);
     if (caster) {
         caster->vftable = &NiRefObject_vftable;
         caster->m_uiRefCount = 0;
@@ -14781,18 +12048,11 @@ TargetCaster* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_Co
 
 // @f4 0x14107c6f0  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterWard {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
 void CombatMagicCasterWard_ctor(void* slot, void* object);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterWard(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* slot = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+    void* slot = MemoryManager::Instance().Allocate(0x28, 0, false);
     if (slot != NULL)
         CombatMagicCasterWard_ctor(slot, object);
 }
