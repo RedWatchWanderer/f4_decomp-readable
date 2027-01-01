@@ -4283,92 +4283,92 @@ int BSDismember_lambda_0f436a40_operator_call(lambda_0f436a40* self, bhkNPCollis
     int t28;
     __int64 t32;
     int t34;
-    v_lh3 = (__int64)((__int64)(apColObj));
+    v_lh3 = (__int64)(apColObj);
     if ((__int64)(apColObj) != (__int64)0) {
-        t2 = (__int64)((__int64)&apColObj->m_uiRefCount);
+        t2 = (__int64)&apColObj->m_uiRefCount;
         t4 = (int)_InterlockedIncrement((long*)(t2));
     }
     v1004 = self->cacheColObjSet;
-    v1005 = (unsigned int)((unsigned int)0);
+    v1005 = (unsigned int)0;
     if ((__int64)v1004->Map.pRoot == v1005) {
         v1006 = (__int64)(v1004->Map.pAvailNodes);
         if (v1006 != (__int64)0) {
-            v1007 = (__int64)(*(__int64*)((char*)(v1006) + 48));
-            v1004->Map.pAvailNodes = reinterpret_cast<Node*>((__int64)(v1007));
+            v1007 = *(__int64*)((char*)(v1006) + 48);
+            v1004->Map.pAvailNodes = reinterpret_cast<Node*>(v1007);
         } else {
-            v1008 = (unsigned int)((int)128);
+            v1008 = (unsigned int)(128);
             v1009 = v1004;
-            allocate = (__int64)BSTObjectArenaScrapAlloc_Allocate((__int64)(v1009), (int)((int)(v1008)));
-            v1004->Map.uiAllocatedSize += (int)6;
-            v1006 = (__int64)(allocate);
+            allocate = BSTObjectArenaScrapAlloc_Allocate((__int64)(v1009), (int)(v1008));
+            v1004->Map.uiAllocatedSize += 6;
+            v1006 = allocate;
         }
         *(int*)((char*)(v1006) + 104) = (int)((unsigned int)(v1005));
-        v1004->Map.pRoot = reinterpret_cast<Node*>((__int64)(v1006));
-        *(__int64*)((char*)(v1006) + 48) = (__int64)(v1005);
+        v1004->Map.pRoot = reinterpret_cast<Node*>(v1006);
+        *(__int64*)((char*)(v1006) + 48) = v1005;
     }
     v1023 = v1004->Map.pRoot;
-    v1024 = (__int64)((__int64)&v_lh0);
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1024);
-    v1025 = (__int64)((__int64)&lframe + (__int64)16);
-    v1026 = (__int64)((__int64)&lframe);
-    v1027 = (__int64)((__int64)&v_lh3);
-    v1028 = (__int64)((__int64)&v_lh1);
-    v1029 = (__int64)((__int64)&v_lh3);
+    v1024 = (__int64)&v_lh0;
+    *(__int64*)((char*)((__int64)&lframe) + 16) = v1024;
+    v1025 = (__int64)&lframe + (__int64)16;
+    v1026 = (__int64)&lframe;
+    v1027 = (__int64)&v_lh3;
+    v1028 = (__int64)&v_lh1;
+    v1029 = (__int64)&v_lh3;
     v1030 = v1023;
     v1031 = v1004;
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1005);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1005);
+    *(__int64*)((char*)((__int64)&lframe)) = v1005;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = v1005;
     v_lh1 = (int)((unsigned int)(v1005));
-    *(int*)((char*)((__int64)&lframe) + 24) = (int)((int)1);
-    BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_PreviousValueInvokedDetect((__int64)(v1031), (__int64)(v1030), (__int64)(v1028), (__int64)(v1026), (__int64)(v1029), (__int64)(v1027), (__int64)(v1025), (unsigned char)((unsigned char)(v1005)));
+    *(int*)((char*)((__int64)&lframe) + 24) = 1;
+    BSTBTreePolicy_InsertEntry_NiPointer_bhkNPCollisionObject_PreviousValueInvokedDetect((__int64)(v1031), (__int64)(v1030), v1028, v1026, v1029, v1027, v1025, (unsigned char)(v1005));
     if (v_lh1 != (int)((unsigned int)(v1005))) {
         v1045 = (__int64)(v1004->Map.pAvailNodes);
         if (v1045 != (__int64)0) {
-            v1046 = (__int64)(*(__int64*)((char*)(v1045) + 48));
-            v1004->Map.pAvailNodes = reinterpret_cast<Node*>((__int64)(v1046));
+            v1046 = *(__int64*)((char*)(v1045) + 48);
+            v1004->Map.pAvailNodes = reinterpret_cast<Node*>(v1046);
         } else {
-            v1047 = (unsigned int)((int)128);
+            v1047 = (unsigned int)(128);
             v1048 = v1004;
-            allocate2 = (__int64)BSTObjectArenaScrapAlloc_Allocate((__int64)(v1048), (int)((int)(v1047)));
-            v1004->Map.uiAllocatedSize += (int)6;
-            v1045 = (__int64)(allocate2);
+            allocate2 = BSTObjectArenaScrapAlloc_Allocate((__int64)(v1048), (int)(v1047));
+            v1004->Map.uiAllocatedSize += 6;
+            v1045 = allocate2;
         }
-        *(int*)((char*)(v1045) + 104) = (int)((int)1);
+        *(int*)((char*)(v1045) + 104) = 1;
         *(__int64*)((char*)(v1045) + 48) = (__int64)(v1023);
-        v1062 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
-        *(__int64*)((char*)(v1045)) = (__int64)(v1062);
-        v1063 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
+        v1062 = *(__int64*)((char*)((__int64)&lframe));
+        *(__int64*)((char*)(v1045)) = v1062;
+        v1063 = *(__int64*)((char*)((__int64)&lframe));
         if (v1063 != (__int64)0) {
-            t22 = (__int64)((__int64)&*(int*)((char*)(v1063) + 8));
+            t22 = (__int64)&*(int*)((char*)(v1063) + 8);
             t24 = (int)_InterlockedIncrement((long*)(t22));
         }
-        *(__int64*)((char*)(v1045)) = (__int64)(v1063);
-        v1064 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 8));
-        *(__int64*)((char*)(v1045) + 56) = (__int64)(v1064);
-        v1004->Map.pRoot = reinterpret_cast<Node*>((__int64)(v1045));
+        *(__int64*)((char*)(v1045)) = v1063;
+        v1064 = *(__int64*)((char*)((__int64)&lframe) + 8);
+        *(__int64*)((char*)(v1045) + 56) = v1064;
+        v1004->Map.pRoot = reinterpret_cast<Node*>(v1045);
     }
     count2 = (unsigned int)(lframe.count);
     v1066 = (((__int64*)&lframe)[0]);
     v1004->Map.uiActiveEntry += (int)(count2);
     if (v1066 != (__int64)0) {
-        t26 = (__int64)((__int64)&*(int*)((char*)(v1066) + 8));
+        t26 = (__int64)&*(int*)((char*)(v1066) + 8);
         t28 = (int)_InterlockedDecrement((long*)(t26));
-        if (t28 == (int)0) {
-            v1067 = (__int64)(*(__int64*)((char*)(v1066)));
+        if (t28 == 0) {
+            v1067 = *(__int64*)((char*)(v1066));
             ((NiRefObject*)(v1066))->DeleteThis();
         }
     }
-    v1081 = (__int64)(v_lh3);
+    v1081 = v_lh3;
     if (v1081 != (__int64)0) {
-        t32 = (__int64)((__int64)&*(int*)((char*)(v1081) + 8));
+        t32 = (__int64)&*(int*)((char*)(v1081) + 8);
         t34 = (int)_InterlockedDecrement((long*)(t32));
-        if (t34 == (int)0) {
-            v1082 = (__int64)(*(__int64*)((char*)(v1081)));
+        if (t34 == 0) {
+            v1082 = *(__int64*)((char*)(v1081));
             ((vc1*)(v1081))->DeleteThis();
         }
     }
-    v1096 = (unsigned int)((unsigned int)0);
-    return (int)((int)(v1096));
+    v1096 = (unsigned int)0;
+    return (int)(v1096);
 }
 }   // namespace ns_BSDismember_lambda_0f436a40_operator_call
 

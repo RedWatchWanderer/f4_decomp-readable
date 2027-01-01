@@ -3240,31 +3240,31 @@ void PersistentStringInfo_ResolveID(__int64 self, unsigned int auiID, __int64 ar
     __int64 v1052;
     __int64 v1053;
     unsigned char t2;
-    v1002 = (__int64)((__int64)(arString));
-    if ((unsigned int)(auiID) == (unsigned int)0) {
-        v1003 = (unsigned int)((int)(*(int*)BSFixedStringCS_QEmptyString_local_static_guard));
+    v1002 = arString;
+    if (auiID == (unsigned int)0) {
+        v1003 = (unsigned int)(*(int*)BSFixedStringCS_QEmptyString_local_static_guard);
         t2 = (unsigned char)((unsigned char)(v1003) & (unsigned char)1);
         if (t2 == (unsigned char)0) {
-            v1004 = (unsigned int)(v1003 | (unsigned int)1);
-            v1005 = (__int64)((__int64)"");
-            v1006 = (__int64)((__int64)BSFixedStringCS_QEmptyString_empty);
+            v1004 = v1003 | (unsigned int)1;
+            v1005 = (__int64)"";
+            v1006 = (__int64)BSFixedStringCS_QEmptyString_empty;
             *(int*)BSFixedStringCS_QEmptyString_local_static_guard = (int)(v1004);
-            BSFixedStringCS_ctor_char((__int64)(v1006), (__int64)(v1005));
-            v1020 = (__int64)((__int64)atexit_BSFixedStringCS_QEmptyString_empty);
-            atexit_atonexit((__int64)(v1020));
+            BSFixedStringCS_ctor_char(v1006, v1005);
+            v1020 = (__int64)atexit_BSFixedStringCS_QEmptyString_empty;
+            atexit_atonexit(v1020);
         }
-        v1034 = (__int64)((__int64)BSFixedStringCS_QEmptyString_empty);
-        v1035 = (__int64)(v1002);
-        BSFixedStringCS_operator_assign((__int64)(v1035), (__int64)(v1034));
+        v1034 = (__int64)BSFixedStringCS_QEmptyString_empty;
+        v1035 = v1002;
+        BSFixedStringCS_operator_assign(v1035, v1034);
         return;
     }
-    v1037 = (__int64)((__int64)&auiID);
-    v1038 = (__int64)((__int64)(self) + (__int64)8);
-    bSFixedStringCS = (unsigned char)BSTScatterTableBase_GetAtImpl_uint_BSFixedStringCS((__int64)(v1038), (void*)((__int64)(v1037)));
+    v1037 = (__int64)&auiID;
+    v1038 = self + (__int64)8;
+    bSFixedStringCS = BSTScatterTableBase_GetAtImpl_uint_BSFixedStringCS(v1038, (void*)(v1037));
     if (bSFixedStringCS == (unsigned char)0) {
-        v1052 = (__int64)((__int64)ErrorStringC);
-        v1053 = (__int64)(v1002);
-        BSFixedStringCS_operator_assign((__int64)(v1053), (__int64)(v1052));
+        v1052 = (__int64)ErrorStringC;
+        v1053 = v1002;
+        BSFixedStringCS_operator_assign(v1053, v1052);
         return;
     }
     return;

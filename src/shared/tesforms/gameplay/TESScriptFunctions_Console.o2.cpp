@@ -11831,24 +11831,24 @@ int TESContainer_ForEachContainerObject_lambda_bbe79b56(TESContainer* self, lamb
     __int64 v1024;
     __int64 v1025;
     unsigned int v1039;
-    v1007 = (unsigned int)((unsigned int)0);
+    v1007 = (unsigned int)0;
     v1008 = arFunc;
     v1009 = self;
-    v1010 = (unsigned int)(v1007);
-    if ((unsigned int)self->uiNumContainerObjects > v1010) {
-        v1011 = (unsigned int)(v1007 + (unsigned int)1);
+    v1010 = v1007;
+    if (self->uiNumContainerObjects > v1010) {
+        v1011 = v1007 + (unsigned int)1;
         do {
             v1012 = (__int64)(v1009->pContainerObjectsA);
-            v1013 = (unsigned int)(v1010);
-            v1014 = (__int64)(*(__int64*)((char*)(v1012) + (v1013)*8));
+            v1013 = v1010;
+            v1014 = *(__int64*)((char*)(v1012) + (v1013)*8);
             if (v1014 != (__int64)0) {
                 v1015 = (unsigned int)(*(int*)((char*)(v1014)));
                 v1016 = v1008->ritem;
-                v1017 = (__int64)(*(__int64*)((char*)(v1014) + 8));
-                v1016->pObject = reinterpret_cast<TESBoundObject*>((__int64)(v1017));
+                v1017 = *(__int64*)((char*)(v1014) + 8);
+                v1016->pObject = reinterpret_cast<TESBoundObject*>(v1017);
                 v1018 = v1016->spStackData.pPtr;
                 if (v1018 != (__int64)0) {
-                    v1019 = (unsigned int)((v1015 < v1011) ? v1011 : v1015);
+                    v1019 = (v1015 < v1011) ? v1011 : v1015;
                     v1018->uiCount = (int)(v1019);
                 }
                 v1020 = v1008->arFunctor;
@@ -11858,19 +11858,19 @@ int TESContainer_ForEachContainerObject_lambda_bbe79b56(TESContainer* self, lamb
                 v1023 = (__int64)(v1020->pactor);
                 *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1021);
                 *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1022);
-                *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1023);
-                v1024 = (__int64)((__int64)&v_lh0);
-                v1025 = (__int64)((__int64)&lframe);
-                *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1024);
-                BGSInventoryItem_ForEachStack_lambda_37053430((__int64)(v1021), (__int64)(v1025), (int)((int)(v1013)));
+                *(__int64*)((char*)((__int64)&lframe) + 16) = v1023;
+                v1024 = (__int64)&v_lh0;
+                v1025 = (__int64)&lframe;
+                *(__int64*)((char*)((__int64)&lframe) + 24) = v1024;
+                BGSInventoryItem_ForEachStack_lambda_37053430((__int64)(v1021), v1025, (int)(v1013));
             }
-            v1010 = (unsigned int)(v1010 + (unsigned int)1);
-        } while (v1010 < (unsigned int)v1009->uiNumContainerObjects);
-        v1039 = (unsigned int)(v1011);
+            v1010 = v1010 + (unsigned int)1;
+        } while (v1010 < v1009->uiNumContainerObjects);
+        v1039 = v1011;
     } else {
-        v1039 = (unsigned int)((int)1);
+        v1039 = (unsigned int)(1);
     }
-    return (int)((int)(v1039));
+    return (int)(v1039);
 }
 }   // namespace ns_TESContainer_ForEachContainerObject_lambda_bbe79b56
 

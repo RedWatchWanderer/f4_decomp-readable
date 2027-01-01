@@ -556,34 +556,34 @@ void KillAddonLoopingSound(__int64 arNodeExtra)
     int v_w_rax;
     __int64 t17;
     int t19;
-    v1002 = (__int64)((__int64)(arNodeExtra));
-    v1003 = (__int64)((__int64)(arNodeExtra) + (__int64)24);
-    BSSoundHandle_Stop((__int64)(v1003));
-    v1017 = (__int64)((__int64)AddonLoopLock);
-    v1018 = (unsigned int)((unsigned int)0);
-    BSSpinLock_Lock((__int64)(v1017), (int)((int)(v1018)));
-    v1032 = (__int64)((__int64)&v_lh2);
-    v1033 = (unsigned int)((unsigned int)0);
-    v1034 = (__int64)(v1002);
-    BSCRC32_GenerateCRC_uint64((__int64)(v1032), (__int64)(v1034), (int)((int)(v1033)));
+    v1002 = arNodeExtra;
+    v1003 = arNodeExtra + (__int64)24;
+    BSSoundHandle_Stop(v1003);
+    v1017 = (__int64)AddonLoopLock;
+    v1018 = (unsigned int)0;
+    BSSpinLock_Lock(v1017, (int)(v1018));
+    v1032 = (__int64)&v_lh2;
+    v1033 = (unsigned int)0;
+    v1034 = v1002;
+    BSCRC32_GenerateCRC_uint64(v1032, v1034, (int)(v1033));
     v1048 = (unsigned int)(v_lh2);
-    v1049 = (__int64)((__int64)(*(__int64*)AddonLoopingSoundMap_pTable));
-    v1050 = (__int64)((__int64)&v_lh1);
-    v1051 = (__int64)((__int64)&arNodeExtra);
-    v1052 = (__int64)((__int64)AddonLoopingSoundMap_at_8);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSAddonNodeSoundHandleExtra((__int64)(v1052), (__int64)(v1049), (int)((int)(v1048)), (__int64)(v1051), (__int64)(v1050));
-    v1066 = (unsigned int)((int)(*(int*)AddonLoopLock_uiLockCount));
-    v1067 = (unsigned int)(v1066 + (unsigned int)(-1));
+    v1049 = *(__int64*)AddonLoopingSoundMap_pTable;
+    v1050 = (__int64)&v_lh1;
+    v1051 = (__int64)&arNodeExtra;
+    v1052 = (__int64)AddonLoopingSoundMap_at_8;
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSAddonNodeSoundHandleExtra(v1052, v1049, (int)(v1048), v1051, v1050);
+    v1066 = (unsigned int)(*(int*)AddonLoopLock_uiLockCount);
+    v1067 = v1066 + (unsigned int)(-1);
     if (v1067 == (unsigned int)0) {
         *(int*)AddonLoopLock = (int)(v1067);
         _mm_mfence();
-        t13 = (__int64)((__int64)AddonLoopLock_uiLockCount);
+        t13 = (__int64)AddonLoopLock_uiLockCount;
         v_w_rax = (int)_InterlockedCompareExchange((long*)(t13), (long)((int)(v1067)), (long)((int)(v1066)));
-        (int)((int)(v1066)); return;
+        (int)(v1066); return;
     }
-    t17 = (__int64)((__int64)AddonLoopLock_uiLockCount);
+    t17 = (__int64)AddonLoopLock_uiLockCount;
     t19 = (int)_InterlockedDecrement((long*)(t17));
-    (int)((int)(v1066));
+    (int)(v1066);
 }
 
 // @f4 0x1402e23e0  shared/tesforms/objects/BGSAddonNode.cpp:360

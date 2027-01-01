@@ -1651,8 +1651,8 @@ void bhkWorld_GetOrigin(__int64 self, NiPoint3* arOrigin)
     __m128 t5003;
     __m128 v1028;
     v1001 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_4_bhkWorld));
-    v1002 = (float)((float)(*(float*)fHk2BSScaleSC_bhkWorld));
-    v1003 = _mm_and_ps(v1001, *(__m128*)((char*)((__int64)(self)) + 80));
+    v1002 = *(float*)fHk2BSScaleSC_bhkWorld;
+    v1003 = _mm_and_ps(v1001, *(__m128*)((char*)(self) + 80));
     v1004 = (__m128)(v1003);
     v1005 = _mm_shuffle_ps(v1004, v1003, (int)78);
     v1006 = _mm_or_ps(v1005, v1003);
@@ -1663,7 +1663,7 @@ void bhkWorld_GetOrigin(__int64 self, NiPoint3* arOrigin)
     v1010 = _mm_mul_ss(v1009, t5001);
     _mm_store_ss((float*)((__int64)&arOrigin->x), v1010);
     v1011 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_8_bhkWorld));
-    v1012 = _mm_and_ps(v1011, *(__m128*)((char*)((__int64)(self)) + 80));
+    v1012 = _mm_and_ps(v1011, *(__m128*)((char*)(self) + 80));
     v1013 = (__m128)(v1012);
     v1014 = _mm_shuffle_ps(v1013, v1012, (int)78);
     v1015 = _mm_or_ps(v1014, v1012);
@@ -1674,7 +1674,7 @@ void bhkWorld_GetOrigin(__int64 self, NiPoint3* arOrigin)
     v1019 = _mm_mul_ss(v1018, t5002);
     _mm_store_ss((float*)((__int64)&arOrigin->y), v1019);
     v1020 = (__m128)((__m128)(*(__m128*)hkVector4fComparison_maskToComparison_16_bhkWorld));
-    std::atomic_signal_fence(std::memory_order_seq_cst); v1021 = _mm_and_ps(v1020, *(__m128*)((char*)((__int64)(self)) + 80));
+    std::atomic_signal_fence(std::memory_order_seq_cst); v1021 = _mm_and_ps(v1020, *(__m128*)((char*)(self) + 80));
     v1022 = (__m128)(v1021);
     v1023 = _mm_shuffle_ps(v1022, v1021, (int)78);
     v1024 = _mm_or_ps(v1023, v1021);
@@ -1720,38 +1720,38 @@ float bhkWorld_SethkOrigin(layout::bhkWorld* self, __int64 arOrigin)
     __m128 v1071;
     float t5001;
     v1007 = self;
-    v1009 = (unsigned int)((int)5433);
-    v1010 = (__int64)((__int64)(arOrigin));
-    v1011 = (unsigned int)((int)1);
+    v1009 = (unsigned int)(5433);
+    v1010 = arOrigin;
+    v1011 = (unsigned int)(1);
     if (bhkAutoWorldMark_UseEmptyMarks == 0) {
         if (v1007 == (__int64)0) goto LocalL;
         v1012 = v1007->spWorldNP.m_pntr;
         if (v1012 == (__int64)0) goto LCopy;
-        v1013 = (__int64)(reinterpret_cast<__int64>(v1012) + (__int64)1752);
-        BSReadWriteLock_LockForWrite((__int64)(v1013));
+        v1013 = reinterpret_cast<__int64>(v1012) + (__int64)1752;
+        BSReadWriteLock_LockForWrite(v1013);
         goto LCopy;
     }
-    v1011 = (unsigned int)((int)2);
+    v1011 = (unsigned int)(2);
     LocalL:;
     v1012 = nullptr;
     LCopy:;
     v1027 = v1007->spWorldNP.m_pntr;
-    v1028 = (__int64)((__int64)&effectiveOrigin);
-    v1029 = (unsigned int)((unsigned int)0);
-    v1030 = (__int64)(v1010);
-    hknpWorld_shiftBroadPhase((__int64)(v1027), (__int64)(v1030), (__int64)(v1028), (int)((int)(v1029)));
+    v1028 = (__int64)&effectiveOrigin;
+    v1029 = (unsigned int)0;
+    v1030 = v1010;
+    hknpWorld_shiftBroadPhase((__int64)(v1027), v1030, v1028, (int)(v1029));
     if (v1012 != (__int64)0) {
-        v1044 = (__int64)(reinterpret_cast<__int64>(v1012) + (__int64)1752);
+        v1044 = reinterpret_cast<__int64>(v1012) + (__int64)1752;
         if (v1011 == (unsigned int)0) {
-            BSReadWriteLock_UnlockRead((__int64)(v1044));
+            BSReadWriteLock_UnlockRead(v1044);
         } else {
-            BSReadWriteLock_UnlockWrite((__int64)(v1044));
+            BSReadWriteLock_UnlockWrite(v1044);
         }
     }
     v1071 = (__m128)(*(__m128*)((char*)((__int64)&effectiveOrigin)));
     *(__m128*)(&v1007->Origin) = (__m128)(v1071);
     t5001 = _mm_cvtss_f32(v1071);
-    return (float)(t5001);
+    return t5001;
 }
 }   // namespace ns_bhkWorld_SethkOrigin
 

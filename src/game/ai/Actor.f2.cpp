@@ -2587,38 +2587,38 @@ float Actor_GetStanceEyeLevel(Actor* self, __int64 arStance)
     float v1072;
     unsigned char t3;
     v1005 = (__int64)(self->pCurrentProcess);
-    v1006 = (__int64)((__int64)(arStance));
+    v1006 = arStance;
     v1007 = self;
     v1005 = (__int64)(v1005 != (__int64)0 ? ((Process*)v1005)->QInner() : NULL);
     if (v1005 != (__int64)0) {
         v1008 = (unsigned int)(*(int*)((char*)(v1005) + 44));
-        v1009 = (unsigned int)(v1008 >> (unsigned char)9);
+        v1009 = v1008 >> (unsigned char)9;
         v1010 = (unsigned char)(~(unsigned char)(v1009));
         t3 = (unsigned char)(v1010 & (unsigned char)1);
         if (t3 == (unsigned char)0) {
-            v1011 = (float)(*(float*)((char*)(v1005) + 20));
+            v1011 = *(float*)((char*)(v1005) + 20);
             goto LocalL;
         }
     }
-    calculateCachedEyeLevel = (float)Actor_CalculateCachedEyeLevel((__int64)((__int64)(self)), (__int64)((__int64)(arStance)), (__int64)(v1005));
-    v1011 = (float)(calculateCachedEyeLevel);
+    calculateCachedEyeLevel = Actor_CalculateCachedEyeLevel((__int64)(self), arStance, v1005);
+    v1011 = calculateCachedEyeLevel;
     LocalL:;
     v1025 = v1007;
-    height = (float)Actor_GetHeight((__int64)(v1025));
+    height = Actor_GetHeight((__int64)(v1025));
     v1039 = v1007->pCurrentProcess;
-    v1040 = (float)(height);
-    v1041 = (float)(v1040 - v1011);
+    v1040 = height;
+    v1041 = v1040 - v1011;
     if (v1039 != (__int64)0) {
-        v1042 = (__int64)(v1006);
-        v1050 = (float)AIProcess_GetStanceHeight((__int64)(v1039), (__int64)(v1042));
-        v1056 = (float)((float)0);
+        v1042 = v1006;
+        v1050 = AIProcess_GetStanceHeight((__int64)(v1039), v1042);
+        v1056 = (float)0;
         if (v1050 != v1056) goto LCopy;
     }
     v1057 = v1007;
-    v1050 = (float)Actor_GetHeight((__int64)(v1057));
+    v1050 = Actor_GetHeight((__int64)(v1057));
     LCopy:;
-    v1072 = (float)(v1050 - v1041);
-    return (float)(v1072);
+    v1072 = v1050 - v1041;
+    return v1072;
 }
 }   // namespace ns_Actor_GetStanceEyeLevel
 
@@ -8067,44 +8067,44 @@ float CalcFallingDamage(Actor* arActor, float afFallDistance, float afMinFallHei
     __int64 v1048;
     Actor* v1049;
     unsigned int v1050;
-    v1005 = (float)((float)0);
-    v1006 = (float)((float)(afFallDistance));
+    v1005 = (float)0;
+    v1006 = afFallDistance;
     v1007 = arActor;
-    v1008 = (float)((float)(afMinFallHeightMult));
-    fresult = (float)(v1005);
+    v1008 = afMinFallHeightMult;
+    fresult = v1005;
     if (!(v1006 <= v1005)) {
         v1009 = arActor->pParentCell;
-        v1010 = (__int64)((__int64)(arActor) + (__int64)208);
-        v1011 = (unsigned int)((unsigned int)0);
-        v1012 = (float)((float)(*(float*)fShouldersUnderwaterThreshold_uValue_str));
-        pointDeepUnderWater = (float)Actor_IsPointDeepUnderWater((float)(v1005), (__int64)(v1010), (__int64)(v1009), (int)((int)(v1011)));
+        v1010 = (__int64)(arActor) + (__int64)208;
+        v1011 = (unsigned int)0;
+        v1012 = *(float*)fShouldersUnderwaterThreshold_uValue_str;
+        pointDeepUnderWater = Actor_IsPointDeepUnderWater(v1005, v1010, (__int64)(v1009), (int)(v1011));
         if (!(pointDeepUnderWater >= v1012)) {
-            if (reinterpret_cast<__int64>(v1007) == (__int64)(*(__int64*)TESObjectREFR_pPlayerRefr)) {
-                v1027 = (float)((float)(*(float*)fJumpFallHeightMin_uValue_str));
-                ffallHeightMult = (float)((float)(*(float*)fJumpFallHeightMult_uValue_str));
-                fexponent = (float)((float)(*(float*)fJumpFallHeightExponent_uValue_str));
+            if (reinterpret_cast<__int64>(v1007) == *(__int64*)TESObjectREFR_pPlayerRefr) {
+                v1027 = *(float*)fJumpFallHeightMin_uValue_str;
+                ffallHeightMult = *(float*)fJumpFallHeightMult_uValue_str;
+                fexponent = *(float*)fJumpFallHeightExponent_uValue_str;
             } else {
-                v1027 = (float)((float)(*(float*)fJumpFallHeightMinNPC_uValue_str));
-                ffallHeightMult = (float)((float)(*(float*)fJumpFallHeightMultNPC_uValue_str));
-                fexponent = (float)((float)(*(float*)fJumpFallHeightExponentNPC_uValue_str));
+                v1027 = *(float*)fJumpFallHeightMinNPC_uValue_str;
+                ffallHeightMult = *(float*)fJumpFallHeightMultNPC_uValue_str;
+                fexponent = *(float*)fJumpFallHeightExponentNPC_uValue_str;
             }
-            v1030 = (float)(v1027 * v1008);
+            v1030 = v1027 * v1008;
             if (!(v1006 <= v1030)) {
-                v1031 = (float)(v1006 - v1030);
-                v1032 = (float)(v1031 * ffallHeightMult);
-                v1033 = (float)(fexponent);
-                v1034 = (float)(v1032);
-                powf = (float)powf_2((float)(v1034), (float)(v1033));
-                v1048 = (__int64)((__int64)&fresult);
+                v1031 = v1006 - v1030;
+                v1032 = v1031 * ffallHeightMult;
+                v1033 = fexponent;
+                v1034 = v1032;
+                powf = powf_2(v1034, v1033);
+                v1048 = (__int64)&fresult;
                 v1049 = v1007;
-                v1050 = (unsigned int)((int)58);
-                fresult = (float)(powf);
-                BGSEntryPoint_HandleEntryPoint((int)((int)(v1050)), (__int64)(v1049), (__int64)(v1048));
+                v1050 = (unsigned int)(58);
+                fresult = powf;
+                BGSEntryPoint_HandleEntryPoint((int)(v1050), (__int64)(v1049), v1048);
             }
         }
     }
-    v1005 = (float)(fresult);
-    return (float)(v1005);
+    v1005 = fresult;
+    return v1005;
 }
 
 // @f4 0x140dcd290  game/ai/Actor.cpp:34251

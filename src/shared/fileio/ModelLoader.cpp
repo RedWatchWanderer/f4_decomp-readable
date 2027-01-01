@@ -395,87 +395,87 @@ void QueuedReference_dtor(__int64 self)
     int t28;
     __int64 t33;
     int t35;
-    v1006 = (__int64)((__int64)QueuedReference_vftable_QueuedFile);
-    v1007 = (__int64)((__int64)(self));
-    v1008 = (__int64)((__int64)&spref);
-    *(__int64*)((char*)((__int64)(self))) = (__int64)(v1006);
-    v1009 = (__int64)((__int64)QueuedReference_vftable_BSResource);
-    v1010 = (unsigned int)((unsigned int)0);
-    *(__int64*)((char*)((__int64)(self)) + 96) = (__int64)(v1009);
-    v1011 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 776));
-    v1012 = (__int64)((__int64)&v_lh0);
+    v1006 = (__int64)QueuedReference_vftable_QueuedFile;
+    v1007 = self;
+    v1008 = (__int64)&spref;
+    *(__int64*)((char*)(self)) = v1006;
+    v1009 = (__int64)QueuedReference_vftable_BSResource;
+    v1010 = (unsigned int)0;
+    *(__int64*)((char*)(self) + 96) = v1009;
+    v1011 = (unsigned int)(*(int*)((char*)(self) + 776));
+    v1012 = (__int64)&v_lh0;
     v_lh0 = (int)(v1011);
-    spref = (__int64)(v1010);
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1012), (__int64)(v1008));
-    v1026 = (__int64)(spref);
-    v1027 = (unsigned int)((int)(-1));
+    spref = v1010;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(v1012, v1008);
+    v1026 = spref;
+    v1027 = (unsigned int)(-1);
     if (v1026 != (__int64)0) {
-        if ((__int64)*(__int64*)((char*)(v1026) + 240) == v1010) {
-            v1028 = (__int64)(v1026 + (__int64)72);
-            hasAnimationGraphManager = (unsigned char)IAnimationGraphManagerHolder_HasAnimationGraphManager((__int64)(v1028));
+        if (*(__int64*)((char*)(v1026) + 240) == v1010) {
+            v1028 = v1026 + (__int64)72;
+            hasAnimationGraphManager = IAnimationGraphManagerHolder_HasAnimationGraphManager(v1028);
             if (hasAnimationGraphManager != (unsigned char)0) {
-                v1042 = (__int64)(v1007 + (__int64)216);
-                v1043 = (unsigned int)((unsigned int)(v1010) + (unsigned int)2);
-                v1044 = (__int64)((__int64)&spref);
-                v1045 = (__int64)((__int64)&animloaderTask);
-                AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint((__int64)(v1045), (__int64)(v1044), (__int64)(v1042), (int)((int)(v1043)), (int)((int)3));
-                v1059 = (__int64)(*(__int64*)((char*)((__int64)&animloaderTask) + 792));
+                v1042 = v1007 + (__int64)216;
+                v1043 = (unsigned int)(v1010) + (unsigned int)2;
+                v1044 = (__int64)&spref;
+                v1045 = (__int64)&animloaderTask;
+                AnimationSystemUtils_QueuedReferenceAnimationTask_ctor_uint(v1045, v1044, v1042, (int)(v1043), 3);
+                v1059 = *(__int64*)((char*)((__int64)&animloaderTask) + 792);
                 if (v1059 != (__int64)0) {
-                    v1060 = (__int64)(v1059 + (__int64)32);
-                    v1061 = (unsigned int)(v1027);
-                    t13 = (__int64)((__int64)&*(int*)((char*)(v1060) + 8));
+                    v1060 = v1059 + (__int64)32;
+                    v1061 = v1027;
+                    t13 = (__int64)&*(int*)((char*)(v1060) + 8);
                     interlockedDecrement = (int)_InterlockedDecrement((long*)(t13));
-                    t15 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
+                    t15 = interlockedDecrement & (unsigned int)1023;
                     if (t15 == (unsigned int)0) {
-                        v1064 = (__int64)(*(__int64*)((char*)(v1060)));
+                        v1064 = *(__int64*)((char*)(v1060));
                         ((NiRefObject*)(v1060))->DeleteThis();
                     }
                 }
-                v1078 = (__int64)((__int64)&animloaderTask);
-                IAnimationGraphManagerLoadingTask_dtor((__int64)(v1078));
+                v1078 = (__int64)&animloaderTask;
+                IAnimationGraphManagerLoadingTask_dtor(v1078);
             }
-            v1026 = (__int64)(spref);
+            v1026 = spref;
         }
         if (v1026 != (__int64)0) {
-            v1092 = (__int64)(v1026 + (__int64)32);
-            v1093 = (unsigned int)(v1027);
-            t20 = (__int64)((__int64)&*(int*)((char*)(v1092) + 8));
+            v1092 = v1026 + (__int64)32;
+            v1093 = v1027;
+            t20 = (__int64)&*(int*)((char*)(v1092) + 8);
             interlockedDecrement2 = (int)_InterlockedDecrement((long*)(t20));
-            t22 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
+            t22 = interlockedDecrement2 & (unsigned int)1023;
             if (t22 == (unsigned int)0) {
-                v1096 = (__int64)(*(__int64*)((char*)(v1092)));
+                v1096 = *(__int64*)((char*)(v1092));
                 ((vc1*)(v1092))->DeleteThis();
             }
         }
     }
-    v1110 = (__int64)(*(__int64*)((char*)(v1007) + 792));
-    v1111 = (unsigned int)((int)1);
+    v1110 = *(__int64*)((char*)(v1007) + 792);
+    v1111 = (unsigned int)(1);
     if (v1110 != (__int64)0) {
-        t26 = (__int64)((__int64)&*(int*)((char*)(v1110) + 48));
+        t26 = (__int64)&*(int*)((char*)(v1110) + 48);
         t28 = (int)_InterlockedDecrement((long*)(t26));
-        if (t28 == (int)0) {
-            v1112 = (__int64)(*(__int64*)((char*)(v1110)));
-            v1113 = (unsigned int)(v1111);
-            ((IOTask*)(v1110))->s0((int)((int)(v1113)));
+        if (t28 == 0) {
+            v1112 = *(__int64*)((char*)(v1110));
+            v1113 = v1111;
+            ((IOTask*)(v1110))->s0((int)(v1113));
         }
     }
-    v1127 = (__int64)(*(__int64*)((char*)(v1007) + 784));
+    v1127 = *(__int64*)((char*)(v1007) + 784);
     if (v1127 != (__int64)0) {
-        t33 = (__int64)((__int64)&*(int*)((char*)(v1127) + 8));
+        t33 = (__int64)&*(int*)((char*)(v1127) + 8);
         t35 = (int)_InterlockedDecrement((long*)(t33));
-        if (t35 == (int)0) {
-            v1128 = (__int64)(*(__int64*)((char*)(v1127)));
+        if (t35 == 0) {
+            v1128 = *(__int64*)((char*)(v1127));
             ((vc3*)(v1127))->DeleteThis();
         }
     }
-    v1142 = (__int64)(v1007 + (__int64)1040);
+    v1142 = v1007 + (__int64)1040;
     do {
-        v1142 = (__int64)(v1142 + (__int64)(-280));
-        if ((__int64)*(__int64*)((char*)(v1142)) != v1010) {
-            *(__int64*)((char*)(v1142)) = (__int64)(v1010);
+        v1142 = v1142 + (__int64)(-280);
+        if (*(__int64*)((char*)(v1142)) != v1010) {
+            *(__int64*)((char*)(v1142)) = v1010;
         }
-        v1111 = (unsigned int)(v1111 - (unsigned int)1);
-    } while ((int)(v1111) >= (int)0);
+        v1111 = v1111 - (unsigned int)1;
+    } while ((int)(v1111) >= 0);
     }
     *(__int64*)((char*)(self)) = (__int64)TESModelDB_TESQueuedHandles_vftable_QueuedFile;
     *(__int64*)((char*)(self) + 96) = (__int64)TESModelDB_TESQueuedHandles_vftable_BSResource;

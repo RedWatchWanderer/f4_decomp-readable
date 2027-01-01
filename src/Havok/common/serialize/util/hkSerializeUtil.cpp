@@ -676,84 +676,84 @@ unsigned int hkSerializeUtil_isLoadable(__int64 sr)
     unsigned int v1168;
     __int64 v_lh0;
     __int64 v1003;
-    v1003 = (__int64)((__int64)(sr));
-    if ((__int64)(sr) != (__int64)0) {
+    v1003 = sr;
+    if (sr != (__int64)0) {
         __int64 v1070;
-        v1004 = (__int64)(*(__int64*)((char*)((__int64)(sr))));
-        v1005 = (__int64)((__int64)&v_lh0);
-        v1010 = (__int64)((hkStreamReader*)((__int64)(sr)))->isOk((__int64)(v1005));
-        if ((unsigned char)*(unsigned char*)((char*)(v1010)) != (unsigned char)0) {
-            v1019 = (__int64)((__int64)&v_lh0);
-            v1020 = (__int64)(v1003);
-            detectFormat = (__int64)hkTagfileReader_detectFormat((__int64)(v1019), (__int64)(v1020));
-            if ((int)*(int*)((char*)(detectFormat)) > (int)1) {
+        v1004 = *(__int64*)((char*)(sr));
+        v1005 = (__int64)&v_lh0;
+        v1010 = ((hkStreamReader*)(sr))->isOk(v1005);
+        if (*(unsigned char*)((char*)(v1010)) != (unsigned char)0) {
+            v1019 = (__int64)&v_lh0;
+            v1020 = v1003;
+            detectFormat = hkTagfileReader_detectFormat(v1019, v1020);
+            if (*(int*)((char*)(detectFormat)) > 1) {
                 return (unsigned int)1;
             }
-            v1036 = (__int64)((__int64)&details + (__int64)8);
-            hkStringPtr_ctor((__int64)(v1036));
-            v1050 = (unsigned int)((unsigned int)0);
-            v1051 = (__int64)((__int64)&details);
-            v1052 = (unsigned int)((unsigned int)0);
-            v1053 = (__int64)(v1003);
-            *(__int64*)((char*)((__int64)&details) + 24) = (__int64)(v1050);
+            v1036 = (__int64)&details + (__int64)8;
+            hkStringPtr_ctor(v1036);
+            v1050 = (unsigned int)0;
+            v1051 = (__int64)&details;
+            v1052 = (unsigned int)0;
+            v1053 = v1003;
+            *(__int64*)((char*)((__int64)&details) + 24) = v1050;
             *(int*)((char*)((__int64)&details) + 32) = (int)((unsigned int)(v1050));
-            *(int*)((char*)((__int64)&details) + 36) = (int)((int)((-2147483647 - 1)));
-            hkSerializeUtil_detectFormat_hkStreamReader_FormatDetails((__int64)(v1053), (__int64)(v1051), (int)((int)(v1052)));
+            *(int*)((char*)((__int64)&details) + 36) = (-2147483647 - 1);
+            hkSerializeUtil_detectFormat_hkStreamReader_FormatDetails(v1053, v1051, (int)(v1052));
             v1067 = (unsigned int)(*(int*)((char*)((__int64)&details)));
-            if (v1067 == (int)2) {
-                v1068 = (unsigned int)((unsigned int)(v1050) + (unsigned int)4);
-                v1069 = (__int64)((__int64)hkStructureLayout_HostLayoutRules);
-                v1070 = (__int64)((__int64)&details + (__int64)16);
-                memCmp = (int)hkString_memCmp((__int64)(v1070), (__int64)(v1069), (int)((int)(v1068)));
+            if (v1067 == 2) {
+                v1068 = (unsigned int)(v1050) + (unsigned int)4;
+                v1069 = (__int64)hkStructureLayout_HostLayoutRules;
+                v1070 = (__int64)&details + (__int64)16;
+                memCmp = hkString_memCmp(v1070, v1069, (int)(v1068));
                 if (memCmp == (unsigned int)0) {
-                    currentVersion = (__int64)hkVersionUtil_getCurrentVersion();
-                    v1097 = (__int64)(*(__int64*)((char*)((__int64)&details) + 8));
-                    v1098 = (__int64)(v1097 & (__int64)(-2));
+                    currentVersion = hkVersionUtil_getCurrentVersion();
+                    v1097 = *(__int64*)((char*)((__int64)&details) + 8);
+                    v1098 = v1097 & (__int64)(-2);
                     if (v1098 != (__int64)0) {
                         if (currentVersion == (__int64)0) goto LocalL;
-                        v1099 = (__int64)(currentVersion);
-                        v1104 = (int)hkString_strCmp((__int64)(v1098), (__int64)(v1099));
+                        v1099 = currentVersion;
+                        v1104 = hkString_strCmp(v1098, v1099);
                     } else {
-                        v1113 = (__int64)(-currentVersion);
-                        v1104 = (unsigned int)((currentVersion != (__int64)0) ? (unsigned int)(-1) : (unsigned int)0);
+                        v1113 = -currentVersion;
+                        v1104 = (currentVersion != (__int64)0) ? (unsigned int)(-1) : (unsigned int)0;
                     }
                     if (v1104 != (unsigned int)0) goto LocalL;
-                    v1114 = (unsigned int)((int)(*(int*)hkBinaryPackfileWriter_CURRENT_FILE_VERSION));
-                    if ((int)*(int*)((char*)((__int64)&details) + 4) == (int)(v1114)) goto LCopy;
+                    v1114 = (unsigned int)(*(int*)hkBinaryPackfileWriter_CURRENT_FILE_VERSION);
+                    if (*(int*)((char*)((__int64)&details) + 4) == (int)(v1114)) goto LCopy;
                     goto LocalL;
                 }
                 v1067 = (unsigned int)(*(int*)((char*)((__int64)&details)));
             }
             if (v1067 != (unsigned int)3) goto LType;
             LocalL:;
-            v1115 = (__int64)((__int64)(*(__int64*)hkSingleton_hkSerializeDeprecated_s_instance));
-            v1116 = (__int64)((__int64)&details);
-            v1117 = (__int64)(*(__int64*)((char*)(v1115)));
-            v1122 = (int)((hkSerializeDeprecated*)(v1115))->isLoadable((__int64)(v1116));
+            v1115 = *(__int64*)hkSingleton_hkSerializeDeprecated_s_instance;
+            v1116 = (__int64)&details;
+            v1117 = *(__int64*)((char*)(v1115));
+            v1122 = ((hkSerializeDeprecated*)(v1115))->isLoadable(v1116);
             if (v1122 == (unsigned int)0) goto LType;
             LCopy:;
-            v1131 = (unsigned int)((int)1);
+            v1131 = (unsigned int)(1);
             goto L141501e35;
             LType:;
-            v1131 = (unsigned int)((unsigned int)(v1050));
+            v1131 = (unsigned int)(v1050);
             L141501e35:;
             v1132 = (unsigned int)(*(int*)((char*)((__int64)&details) + 36));
             *(int*)((char*)((__int64)&details) + 32) = (int)((unsigned int)(v1050));
-            if ((int)(v1132) >= (int)0) {
-                v1134 = (__int64)(*(__int64*)((char*)((__int64)&details) + 24));
-                v1135 = (unsigned int)(v1132 & (unsigned int)1073741823);
-                v1137 = (unsigned int)(v1135 + v1135);
+            if ((int)(v1132) >= 0) {
+                v1134 = *(__int64*)((char*)((__int64)&details) + 24);
+                v1135 = v1132 & (unsigned int)1073741823;
+                v1137 = v1135 + v1135;
                 dealloc((__int64)hkContainerHeapAllocator_s_alloc, v1134, v1137);
             }
-            *(__int64*)((char*)((__int64)&details) + 24) = (__int64)(v1050);
-            *(int*)((char*)((__int64)&details) + 36) = (int)((int)((-2147483647 - 1)));
-            hkStringPtr_dtor((__int64)((__int64)&details + (__int64)8));
-            v1166 = (unsigned int)(v1131);
-            return (unsigned int)(v1166);
+            *(__int64*)((char*)((__int64)&details) + 24) = v1050;
+            *(int*)((char*)((__int64)&details) + 36) = (-2147483647 - 1);
+            hkStringPtr_dtor((__int64)&details + (__int64)8);
+            v1166 = v1131;
+            return v1166;
         }
     }
-    v1168 = (unsigned int)((unsigned int)0);
-    return (unsigned int)(v1168);
+    v1168 = (unsigned int)0;
+    return v1168;
 }
 }   // namespace ns_hkSerializeUtil_isLoadable
 

@@ -3550,12 +3550,12 @@ unsigned char BSResource_QPathSeparator(int);
 inline void Help_1(__int64 v1007, unsigned int v1009)
 {
     ;
-    *(unsigned char*)((char*)(v1007)) = (unsigned char)((unsigned char)(v1009));
+    *(unsigned char*)((char*)(v1007)) = (unsigned char)(v1009);
 }
 
 static inline void Help_2(unsigned char& v1015, unsigned int v1009)
 {
-    v1015 = (unsigned char)((unsigned char (*)(int))((__int64)((*(__int64*)imp_toupper))))((int)((int)(v1009)));
+    v1015 = ((unsigned char (*)(int))((*(__int64*)imp_toupper)))((int)(v1009));
 }
 
 static __forceinline void Help_3(unsigned int& v1009, __int64& v1005)
@@ -3575,9 +3575,9 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
     unsigned char pathSeparator;
     __int64 v1039;
     unsigned int v1010;
-    v1006 = (__int64)((__int64)(apDest));
-    ps = (__int64)((__int64)(apSource));
-    pd = (__int64)((__int64)(apDest));
+    v1006 = apDest;
+    ps = apSource;
+    pd = apDest;
 
     bcontinue = ((unsigned char)1);
     unsigned int c;
@@ -3587,28 +3587,28 @@ __int64 AppResourceCaching_Manager_UpcasePath(__int64 self, __int64 apDest, __in
             __int64& v1005_in1 = ps;
             v1009_in1 = (unsigned int)(*(signed char*)((char*)(v1005_in1)));
         }
-        ps = (__int64)(ps + (__int64)1);
+        ps = ps + (__int64)1;
         if (c != (unsigned int)0) {
             if (c != (unsigned int)47) {
                 if (c != (unsigned int)92) {
-                    v1010 = (unsigned int)(c + (int)(-97));
+                    v1010 = c + -97;
                     if (v1010 > (unsigned int)25) goto LocalL;
                     Help_2(v1015, c);
-                    *(unsigned char*)((char*)(pd)) = (unsigned char)(v1015);
+                    *(unsigned char*)((char*)(pd)) = v1015;
                     goto LCopy;
                 }
             }
-            pathSeparator = (unsigned char)BSResource_QPathSeparator((int)((int)(c)));
-            *(unsigned char*)((char*)(pd)) = (unsigned char)(pathSeparator);
+            pathSeparator = BSResource_QPathSeparator((int)(c));
+            *(unsigned char*)((char*)(pd)) = pathSeparator;
             goto LCopy;
         }
         bcontinue = ((unsigned char)0);
         LocalL:Help_1(pd, c);
         LCopy:;
-        pd = (__int64)(pd + (__int64)1);
+        pd = pd + (__int64)1;
     } while (bcontinue != (unsigned char)0);
-    v1039 = (__int64)(v1006);
-    return (__int64)(v1039);
+    v1039 = v1006;
+    return v1039;
 }
 
 // @f4 0x142a9e0b0  bsresource/bsresourcestreamer.h:162

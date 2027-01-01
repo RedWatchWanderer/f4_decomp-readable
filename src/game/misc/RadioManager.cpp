@@ -8083,54 +8083,54 @@ void BSTScatterTableBase_KillTable_lambda_90003d2a(__int64 self, __int64 aFuncto
     unsigned int v1090;
     __int64 v1091;
     unsigned int v1105;
-    v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 32));
-    v1008 = (unsigned int)((unsigned int)0);
-    v1009 = (unsigned int)((unsigned char)(abFreeMemory));
-    (&v1010)[0] = (__int64)((__int64)(self));
+    v1007 = *(__int64*)((char*)(self) + 32);
+    v1008 = (unsigned int)0;
+    v1009 = (unsigned int)(abFreeMemory);
+    (&v1010)[0] = self;
     if (v1007 != (__int64)0) {
-        uisize = (unsigned int)(*(int*)((char*)((__int64)(self)) + 4));
+        uisize = (unsigned int)(*(int*)((char*)(self) + 4));
         if (uisize != (unsigned int)0) {
-            v1012 = (__int64)(v1007 + (__int64)24);
+            v1012 = v1007 + (__int64)24;
             do {
-                uisize = (unsigned int)(uisize - (unsigned int)1);
-                if ((__int64)*(__int64*)((char*)(v1012)) != v1008) {
+                uisize = uisize - (unsigned int)1;
+                if (*(__int64*)((char*)(v1012)) != v1008) {
                     v1013 = _mm_loadu_ps((float*)((__int64)&*(float*)((char*)(v1012) - 20)));
                     v1014 = (__int64)((char*)&lframe + 8);
-                    *(__m128*)(&lframe) = (__m128)(v1013);
-                    valid = (unsigned char)BSSoundHandle_IsValid((void*)(v1014));
+                    *&lframe = (__m128)(v1013);
+                    valid = BSSoundHandle_IsValid((void*)(v1014));
                     if (valid != (unsigned char)0) {
                         v1028 = (__int64)((char*)&lframe + 8);
-                        v1029 = (unsigned int)((unsigned int)0);
+                        v1029 = (unsigned int)0;
                         BSSoundHandle_Release((void*)(v1028), (unsigned char)(v1029));
                     }
                     v1043 = (__int64)&lframe;
-                    valid2 = (unsigned char)BSSoundHandle_IsValid((void*)(v1043));
+                    valid2 = BSSoundHandle_IsValid((void*)(v1043));
                     if (valid2 != (unsigned char)0) {
                         v1057 = (__int64)&lframe;
-                        v1058 = (unsigned int)((unsigned int)0);
+                        v1058 = (unsigned int)0;
                         BSSoundHandle_Release((void*)(v1057), (unsigned char)(v1058));
                     }
-                    *(__int64*)((char*)(v1012)) = (__int64)(v1008);
+                    *(__int64*)((char*)(v1012)) = v1008;
                 }
-                v1012 = (__int64)(v1012 + (__int64)32);
+                v1012 = v1012 + (__int64)32;
             } while (uisize != (unsigned int)0);
         }
-        if ((unsigned char)(v1009) != (unsigned char)0) {
-            v1073 = (__int64)(*(__int64*)((char*)(v1010) + 32));
-            if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                v1074 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                v1075 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
+        if (v1009 != (unsigned char)0) {
+            v1073 = *(__int64*)((char*)(v1010) + 32);
+            if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                v1074 = (__int64)MemoryManager_Instance_uiinitFence;
+                v1075 = (__int64)MemoryManager_Instance_cbuffer;
                 MemoryManager_UpdateInitState((void*)(v1075), (void*)(v1074));
             }
-            v1089 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            v1090 = (unsigned int)((unsigned int)0);
-            v1091 = (__int64)(v1073);
+            v1089 = (__int64)MemoryManager_Instance_cbuffer;
+            v1090 = (unsigned int)0;
+            v1091 = v1073;
             MemoryManager_Deallocate((void*)(v1089), (void*)(v1091), (int)(v1090));
             *(int*)((char*)(v1010) + 4) = (int)((unsigned int)(v1008));
-            *(__int64*)((char*)(v1010) + 32) = (__int64)(v1008);
+            *(__int64*)((char*)(v1010) + 32) = v1008;
         }
     } else {
-        *(int*)((char*)((__int64)(self)) + 4) = (int)((unsigned int)(v1008));
+        *(int*)((char*)(self) + 4) = (int)((unsigned int)(v1008));
     }
     v1105 = (unsigned int)(*(int*)((char*)(v1010) + 4));
     *(int*)((char*)(v1010) + 8) = (int)(v1105);

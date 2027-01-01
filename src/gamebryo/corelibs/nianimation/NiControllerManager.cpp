@@ -3749,140 +3749,140 @@ __int64 NiControllerManager_CreateTempBlendSequence(__int64 self, __int64 pkSequ
     __int64 t46;
     int t48;
     unsigned char t51;
-    v1009 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 188));
-    uiArraySize = (unsigned int)(*(int*)((char*)((__int64)(pkSequence)) + 24));
-    v1011 = (unsigned int)((unsigned int)0);
-    v1012 = (__int64)((__int64)(pkSequenceToSynchronize));
-    v1013 = (__int64)((__int64)(pkSequence));
-    v1014 = (__int64)((__int64)(self));
+    v1009 = (unsigned int)(*(int*)((char*)(self) + 188));
+    uiArraySize = (unsigned int)(*(int*)((char*)(pkSequence) + 24));
+    v1011 = (unsigned int)0;
+    v1012 = pkSequenceToSynchronize;
+    v1013 = pkSequence;
+    v1014 = self;
     v_lh0.value = (int)((unsigned int)(v1011));
-    v1015 = (unsigned int)((unsigned int)(v1011));
-    ui = (unsigned int)((unsigned int)(v1011));
+    v1015 = (unsigned int)(v1011);
+    ui = (unsigned int)(v1011);
     if (v1009 != (unsigned int)0) {
-        v1017 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 176));
+        v1017 = *(__int64*)((char*)(self) + 176);
         LocalL:;
-        v1018 = (__int64)(*(__int64*)((char*)(v1017)));
-        if ((int)*(int*)((char*)(v1018) + 104) != (int)((unsigned int)(v1015))) {
-            ui = (unsigned int)(ui + (unsigned int)1);
-            v1017 = (__int64)(v1017 + (__int64)8);
+        v1018 = *(__int64*)((char*)(v1017));
+        if (*(int*)((char*)(v1018) + 104) != (int)((unsigned int)(v1015))) {
+            ui = ui + (unsigned int)1;
+            v1017 = v1017 + (__int64)8;
             if (ui < v1009) goto LocalL;
         } else {
-            v1015 = (__int64)(v1018);
+            v1015 = v1018;
         }
     }
-    v1019 = (unsigned char)((unsigned char)0);
+    v1019 = (unsigned char)0;
     if (v1015 == (__int64)0) {
-        if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-            v1020 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-            v1021 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            MemoryManager_UpdateInitState((__int64)(v1021), (__int64)(v1020));
+        if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+            v1020 = (__int64)MemoryManager_Instance_uiinitFence;
+            v1021 = (__int64)MemoryManager_Instance_cbuffer;
+            MemoryManager_UpdateInitState(v1021, v1020);
         }
-        v1035 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-        v1036 = (unsigned int)((unsigned int)0);
-        v1037 = (unsigned int)((unsigned int)0);
-        v1038 = (unsigned int)((int)184);
-        allocate = (__int64)MemoryManager_Allocate((__int64)(v1035), (int)((int)(v1038)), (int)((int)(v1037)), (int)((int)(v1036)));
-        v1052 = (unsigned int)((int)1);
-        v1053 = (__int64)(allocate);
+        v1035 = (__int64)MemoryManager_Instance_cbuffer;
+        v1036 = (unsigned int)0;
+        v1037 = (unsigned int)0;
+        v1038 = (unsigned int)(184);
+        allocate = MemoryManager_Allocate(v1035, (int)(v1038), (int)(v1037), (int)(v1036));
+        v1052 = (unsigned int)(1);
+        v1053 = allocate;
         if (allocate != (__int64)0) {
             v1054 = (__int64)(const char*)"__TempBlendSequence__";
-            v1055 = (__int64)((__int64)&v_lh1);
-            v1011 = (unsigned int)(v1052);
-            v1060 = (__int64)BSFixedString_ctor_char((__int64)(v1055), (const char*)v1054);
-            v1069 = (unsigned int)(v1052 + (unsigned int)11);
-            v1070 = (unsigned int)(uiArraySize);
-            v1071 = (__int64)(v1060);
-            v1072 = (__int64)(v1053);
-            bSFixedString = (__int64)NiControllerSequence_ctor_BSFixedString((__int64)(v1072), (__int64)(v1071), (int)((int)(v1070)), (int)((int)(v1069)));
-            v1015 = (__int64)(bSFixedString);
+            v1055 = (__int64)&v_lh1;
+            v1011 = v1052;
+            v1060 = BSFixedString_ctor_char(v1055, (const char*)v1054);
+            v1069 = v1052 + (unsigned int)11;
+            v1070 = uiArraySize;
+            v1071 = v1060;
+            v1072 = v1053;
+            bSFixedString = NiControllerSequence_ctor_BSFixedString(v1072, v1071, (int)(v1070), (int)(v1069));
+            v1015 = bSFixedString;
         } else {
-            v1015 = (__int64)(v1011);
+            v1015 = v1011;
         }
         t21 = (unsigned char)((unsigned char)(v1052) & (unsigned char)(v1011));
         if (t21 != (unsigned char)0) {
-            v1086 = (__int64)((__int64)&v_lh1);
-            BSFixedString_dtor((__int64)(v1086));
+            v1086 = (__int64)&v_lh1;
+            BSFixedString_dtor(v1086);
         }
         if (v1015 != (__int64)0) {
-            t25 = (__int64)((__int64)&*(int*)((char*)(v1015) + 8));
+            t25 = (__int64)&*(int*)((char*)(v1015) + 8);
             t27 = (int)_InterlockedIncrement((long*)(t25));
         }
-        v1100 = (__int64)(v1014 + (__int64)176);
+        v1100 = v1014 + (__int64)176;
         v1101 = (unsigned int)(*(int*)((char*)(v1100) + 8));
-        if ((int)*(int*)((char*)(v1100) + 12) == (int)(v1101)) {
+        if (*(int*)((char*)(v1100) + 12) == (int)(v1101)) {
             if (v1101 != (unsigned int)0) {
-                v1052 = (unsigned int)(v1101 + v1101);
+                v1052 = v1101 + v1101;
             }
-            v1102 = (unsigned int)(v1052);
-            v1103 = (__int64)(v1100);
-            NiTSet_Realloc_NiPointer((__int64)(v1103), (int)((int)(v1102)));
+            v1102 = v1052;
+            v1103 = v1100;
+            NiTSet_Realloc_NiPointer(v1103, (int)(v1102));
         }
         v1117 = (unsigned int)(*(int*)((char*)(v1100) + 12));
-        v1118 = (__int64)(*(__int64*)((char*)(v1100)));
-        t32 = (__int64)(v1117 << (int)3);
-        v1120 = (__int64)(v1118 + t32);
-        v1121 = (unsigned int)((unsigned int)(v1117) + (unsigned int)1);
+        v1118 = *(__int64*)((char*)(v1100));
+        t32 = v1117 << 3;
+        v1120 = v1118 + t32;
+        v1121 = (unsigned int)(v1117) + (unsigned int)1;
         *(int*)((char*)(v1100) + 12) = (int)(v1121);
-        v1122 = (__int64)(*(__int64*)((char*)(v1120)));
+        v1122 = *(__int64*)((char*)(v1120));
         if (v1122 != v1015) {
             if (v1015 != (__int64)0) {
-                t35 = (__int64)((__int64)&*(int*)((char*)(v1015) + 8));
+                t35 = (__int64)&*(int*)((char*)(v1015) + 8);
                 t37 = (int)_InterlockedIncrement((long*)(t35));
             }
-            *(__int64*)((char*)(v1120)) = (__int64)(v1015);
+            *(__int64*)((char*)(v1120)) = v1015;
             if (v1122 != (__int64)0) {
-                t39 = (__int64)((__int64)&*(int*)((char*)(v1122) + 8));
+                t39 = (__int64)&*(int*)((char*)(v1122) + 8);
                 t41 = (int)_InterlockedDecrement((long*)(t39));
-                if (t41 == (int)0) {
-                    v1123 = (__int64)(*(__int64*)((char*)(v1122)));
-                    ((NiRefObject*)(v1122))->DeleteThis((__int64)(v1120));
+                if (t41 == 0) {
+                    v1123 = *(__int64*)((char*)(v1122));
+                    ((NiRefObject*)(v1122))->DeleteThis(v1120);
                 }
             }
         }
         if (v1015 != (__int64)0) {
-            t46 = (__int64)((__int64)&*(int*)((char*)(v1015) + 8));
+            t46 = (__int64)&*(int*)((char*)(v1015) + 8);
             t48 = (int)_InterlockedDecrement((long*)(t46));
-            if (t48 == (int)0) {
-                v1137 = (__int64)(*(__int64*)((char*)(v1015)));
-                v1138 = (__int64)(v1015);
-                ((void (*)(__int64))(*(__int64*)((char*)(v1137) + 8)))((__int64)(v1138));
+            if (t48 == 0) {
+                v1137 = *(__int64*)((char*)(v1015));
+                v1138 = v1015;
+                ((void (*)(__int64))(*(__int64*)((char*)(v1137) + 8)))(v1138);
             }
         }
-        v1152 = (unsigned int)((int)(*(int*)BSFixedString_QEmptyString_local_static_guard));
+        v1152 = (unsigned int)(*(int*)BSFixedString_QEmptyString_local_static_guard);
         t51 = (unsigned char)((unsigned char)(v1152) & (unsigned char)1);
         if (t51 == (unsigned char)0) {
-            v1153 = (unsigned int)(v1152 | (unsigned int)1);
+            v1153 = v1152 | (unsigned int)1;
             v1154 = (__int64)"";
-            v1155 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
+            v1155 = (__int64)BSFixedString_QEmptyString_empty;
             *(int*)BSFixedString_QEmptyString_local_static_guard = (int)(v1153);
-            BSFixedString_ctor_char((__int64)(v1155), (const char*)v1154);
-            v1169 = (__int64)((__int64)atexit_BSFixedString_QEmptyString_empty);
+            BSFixedString_ctor_char(v1155, (const char*)v1154);
+            v1169 = (__int64)atexit_BSFixedString_QEmptyString_empty;
             atexit((void (*)(void))v1169);
         }
-        v1183 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
-        v1184 = (unsigned int)((unsigned int)0);
-        v1185 = (__int64)(v1015);
-        v1186 = (__int64)(v1014);
-        NiControllerManager_AddSequence((__int64)(v1186), (__int64)(v1185), (__int64)(v1183), (int)((int)(v1184)));
+        v1183 = (__int64)BSFixedString_QEmptyString_empty;
+        v1184 = (unsigned int)0;
+        v1185 = v1015;
+        v1186 = v1014;
+        NiControllerManager_AddSequence(v1186, v1185, v1183, (int)(v1184));
     } else {
-        v1200 = (__int64)(v1015);
-        NiControllerSequence_ClearTargets((__int64)(v1200));
-        if ((__int64)*(__int64*)((char*)(v1015) + 96) == v1011) {
-            *(__int64*)((char*)(v1015) + 96) = (__int64)(v1014);
+        v1200 = v1015;
+        NiControllerSequence_ClearTargets(v1200);
+        if (*(__int64*)((char*)(v1015) + 96) == v1011) {
+            *(__int64*)((char*)(v1015) + 96) = v1014;
         }
-        v1214 = (__int64)(*(__int64*)((char*)(v1014) + 56));
-        v1215 = (__int64)(v1015 + (__int64)136);
-        v1216 = (__int64)(v1214 + (__int64)16);
-        BSFixedString_operator_assign((__int64)(v1215), (__int64)(v1216));
-        v1019 = (unsigned char)((unsigned char)1);
+        v1214 = *(__int64*)((char*)(v1014) + 56);
+        v1215 = v1015 + (__int64)136;
+        v1216 = v1214 + (__int64)16;
+        BSFixedString_operator_assign(v1215, v1216);
+        v1019 = (unsigned char)1;
     }
-    v1230 = (__int64)(v1012);
-    v1231 = (unsigned int)(uiArraySize);
-    v1232 = (__int64)(v1015);
-    v1233 = (__int64)(v1013);
-    NiControllerSequence_PopulatePoseSequence((__int64)(v1233), (__int64)(v1232), (int)((int)(v1231)), (__int64)(v1230), (unsigned char)(v1019));
-    v1247 = (__int64)(v1015);
-    return (__int64)(v1247);
+    v1230 = v1012;
+    v1231 = uiArraySize;
+    v1232 = v1015;
+    v1233 = v1013;
+    NiControllerSequence_PopulatePoseSequence(v1233, v1232, (int)(v1231), v1230, v1019);
+    v1247 = v1015;
+    return v1247;
 }
 }   // namespace ns_NiControllerManager_CreateTempBlendSequence
 

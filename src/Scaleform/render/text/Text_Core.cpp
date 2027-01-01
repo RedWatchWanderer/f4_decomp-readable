@@ -773,34 +773,34 @@ __int64 Scaleform_HashSetBase_findIndex_ParagraphFormat(__int64 self, __int64 ke
     __int64 t4;
     __int64 t10;
     __int64 t11;
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+    v1004 = *(__int64*)((char*)(self));
     if (v1004 == (__int64)0) {
-        v1005 = (__int64)((__int64)(-1));
-        return (__int64)(v1005);
+        v1005 = (__int64)(-1);
+        return v1005;
     }
-    v1007 = (__int64)(*(__int64*)((char*)((__int64)(key))));
-    v1023 = (__int64)((__int64)Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash((__int64)(v1007)) & (__int64)*(__int64*)((char*)(v1004) + 8));
-    v1024 = (__int64)(v1023);
-    v1025 = (__int64)(v1023 + (__int64)1);
-    t3 = (__int64)(v1025 << (int)1);
-    v1026 = (__int64)(v1023 + t3);
-    t4 = (__int64)(v1026 << (int)3);
-    v1027 = (__int64)(v1004 + t4);
-    if ((__int64)*(__int64*)((char*)(v1027)) != (__int64)(-2) && (__int64)*(__int64*)((char*)(v1027) + 8) == v1023) {
+    v1007 = *(__int64*)((char*)(key));
+    v1023 = Scaleform_Render_Text_ParagraphFormat_HashFunctor_CalcHash(v1007) & *(__int64*)((char*)(v1004) + 8);
+    v1024 = v1023;
+    v1025 = v1023 + (__int64)1;
+    t3 = v1025 << 1;
+    v1026 = v1023 + t3;
+    t4 = v1026 << 3;
+    v1027 = v1004 + t4;
+    if (*(__int64*)((char*)(v1027)) != (__int64)(-2) && *(__int64*)((char*)(v1027) + 8) == v1023) {
         for (;;) {
-            if ((__int64)*(__int64*)((char*)(v1027) + 8) == v1023 && (__int64)*(__int64*)((char*)(v1027) + 16) == v1007) goto LCopy;
-            v1024 = (__int64)(*(__int64*)((char*)(v1027)));
+            if (*(__int64*)((char*)(v1027) + 8) == v1023 && *(__int64*)((char*)(v1027) + 16) == v1007) goto LCopy;
+            v1024 = *(__int64*)((char*)(v1027));
             if (v1024 == (__int64)(-1)) break;
-            v1028 = (__int64)(v1024 + (__int64)1);
-            t10 = (__int64)(v1028 << (int)1);
-            v1029 = (__int64)(v1024 + t10);
-            t11 = (__int64)(v1029 << (int)3);
-            v1027 = (__int64)(v1004 + t11);
+            v1028 = v1024 + (__int64)1;
+            t10 = v1028 << 1;
+            v1029 = v1024 + t10;
+            t11 = v1029 << 3;
+            v1027 = v1004 + t11;
         }
     }
-    v1024 = (__int64)((__int64)(-1));
+    v1024 = (__int64)(-1);
     LCopy:;
-    return (__int64)(v1024);
+    return v1024;
 }
 
 // @f4 0x14226e4f0  Scaleform/kernel/sf_hash.h:681

@@ -14976,30 +14976,30 @@ int BGSTESObjectREFRBindings_lambda_ca0d0b9c_operator_call(lambda_ca0d0b9c* self
     v1007 = (unsigned int)(self->usUniqueID);
     v1008 = self->aFunctor;
     v1009 = aItem->spStackData.pPtr;
-    v1010 = (unsigned int)((int)1);
-    v1011 = (unsigned int)((unsigned int)0);
+    v1010 = (unsigned int)(1);
+    v1011 = (unsigned int)0;
     LocalL:;
     if (v1009 != (__int64)0) {
         v1012 = v1009->spExtra.pPtr;
-        v1013 = (__int64)((__int64)&v_lh1);
-        v1014 = (__int64)((__int64)&v_lh0);
-        v_lh0 = (unsigned short)((unsigned short)(v1011));
+        v1013 = (__int64)&v_lh1;
+        v1014 = (__int64)&v_lh0;
+        v_lh0 = (unsigned short)(v1011);
         v_lh1 = (int)(v1011);
-        ExtraDataList_GetUniqueID((__int64)(v1012), (__int64)(v1014), (__int64)(v1013));
-        v1010 = (unsigned int)((int)1);
+        ExtraDataList_GetUniqueID((__int64)(v1012), v1014, v1013);
+        v1010 = (unsigned int)(1);
         if (v_lh0 == (unsigned short)(v1007)) {
             v1028 = v1009->spExtra.pPtr;
             v1029 = v1008->aFunctor;
-            v1010 = (unsigned int)(v1011);
-            ownerAsRef = (__int64)ExtraDataList_GetOwnerAsRef((__int64)(v1028));
+            v1010 = v1011;
+            ownerAsRef = ExtraDataList_GetOwnerAsRef((__int64)(v1028));
             v1043 = (__int64)(v1029->pretVal);
-            *(__int64*)((char*)(v1043)) = (__int64)(ownerAsRef);
+            *(__int64*)((char*)(v1043)) = ownerAsRef;
         }
         v1009 = v1009->spNextStack.pPtr;
         if (v1010 == (unsigned int)1) goto LocalL;
     }
-    v1044 = (unsigned int)(v1010);
-    return (int)((int)(v1044));
+    v1044 = v1010;
+    return (int)(v1044);
 }
 }   // namespace ns_BGSTESObjectREFRBindings_lambda_ca0d0b9c_operator_call
 

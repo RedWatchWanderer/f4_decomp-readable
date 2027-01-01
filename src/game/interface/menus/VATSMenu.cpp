@@ -5100,53 +5100,53 @@ unsigned int BSTArray_Add_PartInfo_896(__int64 self, __int64 aP0, layout::NiPoin
     int t16;
     __int64 t18;
     int t20;
-    v1006 = (unsigned int)(*(int*)((char*)((__int64)(self))));
-    v1007 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable);
-    v1008 = (__int64)((__int64)(self));
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)((__int64)(self));
-    v1009 = (__int64)((__int64)&lframe);
-    v1010 = (unsigned int)(v1006 & (unsigned int)2147483647);
-    v1011 = (__int64)((__int64)(self) + (__int64)904);
-    v1012 = (unsigned int)((int)56);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1007);
-    iindex = (int)BSTArrayBase_AddUninitialized((__int64)(v1011), (__int64)(v1009), (int)((int)(v1010)), (int)((int)(v1012)));
-    v1026 = (__int64)((__int64)(-1));
+    v1006 = (unsigned int)(*(int*)((char*)(self)));
+    v1007 = (__int64)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_896_vftable;
+    v1008 = self;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = self;
+    v1009 = (__int64)&lframe;
+    v1010 = v1006 & (unsigned int)2147483647;
+    v1011 = self + (__int64)904;
+    v1012 = (unsigned int)(56);
+    *(__int64*)((char*)((__int64)&lframe)) = v1007;
+    iindex = BSTArrayBase_AddUninitialized(v1011, v1009, (int)(v1010), (int)(v1012));
+    v1026 = (__int64)(-1);
     if (iindex != (unsigned int)(-1)) {
         v1028 = aP1->m_pObject;
         if (v1028 != (__int64)0) {
-            t7 = (__int64)((__int64)&v1028->m_uiRefCount);
+            t7 = (__int64)&v1028->m_uiRefCount;
             t9 = (int)_InterlockedIncrement((long*)(t7));
         }
-        t10 = (int)((int)*(int*)((char*)(v1008)) & (int)((-2147483647 - 1)));
-        if (t10 != (int)0) {
+        t10 = *(int*)((char*)(v1008)) & (-2147483647 - 1);
+        if (t10 != 0) {
             v1029 = (void*)(v1008 + (__int64)8);
         } else {
             v1029 = (void*)(*(__int64*)((char*)(v1008) + 8));
         }
         v1030 = (__int64)(iindex);
-        v1031 = (__int64)(v1030 * (__int64)56);
+        v1031 = v1030 * (__int64)56;
         v1032 = (unsigned char*)(v1031 + (__int64)v1029);
         if (v1032 != 0) {
-            v1033 = (unsigned int)((unsigned int)0);
-            *(__int64*)((char*)(v1032)) = (__int64)(v1033);
+            v1033 = (unsigned int)0;
+            *(__int64*)((char*)(v1032)) = v1033;
             (&*(__int64*)((char*)(v1032) + 8))[0] = (__int64)(v1028);
             if (v1028 != (__int64)0) {
-                t14 = (__int64)((__int64)&v1028->m_uiRefCount);
+                t14 = (__int64)&v1028->m_uiRefCount;
                 t16 = (int)_InterlockedIncrement((long*)(t14));
             }
             *(__int64*)((char*)(v1032) + 8) = (__int64)(v1028);
-            *(__int64*)((char*)(v1032) + 16) = (__int64)(v1033);
-            *(__int64*)((char*)(v1032) + 32) = (__int64)(v1026);
-            *(int*)((char*)(v1032) + 40) = (int)((int)(-1082130432));
-            *(int*)((char*)(v1032) + 44) = (int)((int)(-1082130432));
+            *(__int64*)((char*)(v1032) + 16) = v1033;
+            *(__int64*)((char*)(v1032) + 32) = v1026;
+            *(int*)((char*)(v1032) + 40) = -1082130432;
+            *(int*)((char*)(v1032) + 44) = -1082130432;
             *(int*)((char*)(v1032) + 48) = (int)((unsigned int)(v1033));
-            *(unsigned short*)((char*)(v1032) + 52) = (unsigned short)((unsigned short)(v1033));
-            *(__int64*)((char*)(v1032) + 24) = (__int64)(v1026);
+            *(unsigned short*)((char*)(v1032) + 52) = (unsigned short)(v1033);
+            *(__int64*)((char*)(v1032) + 24) = v1026;
         }
         if (v1028 != (__int64)0) {
-            t18 = (__int64)((__int64)&v1028->m_uiRefCount);
+            t18 = (__int64)&v1028->m_uiRefCount;
             t20 = (int)_InterlockedDecrement((long*)(t18));
-            if (t20 == (int)0) {
+            if (t20 == 0) {
                 ((NiRefObject*)(v1028))->DeleteThis();
             }
         }

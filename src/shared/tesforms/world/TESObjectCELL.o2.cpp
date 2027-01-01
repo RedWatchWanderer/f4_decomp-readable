@@ -2656,44 +2656,44 @@ unsigned char BSTBTreePolicy_Search_CollectedObjectData(__int64 apNode, __int64 
     __int64 v1024;
     unsigned char v1025;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    v1004 = (__int64)((__int64)(arKey));
-    v1005 = (__int64)((__int64)(apNode));
+    v1004 = arKey;
+    v1005 = apNode;
     do {
         v1006 = (unsigned int)(*(int*)((char*)(v1005) + 248));
-        uileft = (unsigned int)((unsigned int)0);
-        uiright = (unsigned int)(v1006);
+        uileft = (unsigned int)0;
+        uiright = v1006;
         if (v1006 != (unsigned int)0) {
             v1009 = (unsigned int)(*(int*)((char*)(v1004)));
             do {
-                v1010 = (unsigned int)(uiright + uileft);
-                uiindex = (unsigned int)(v1010 >> (int)1);
-                v1012 = (unsigned int)(uiindex);
-                v1013 = (__int64)(v1012 + v1012);
+                v1010 = uiright + uileft;
+                uiindex = v1010 >> 1;
+                v1012 = uiindex;
+                v1013 = v1012 + v1012;
                 if (v1009 <= (unsigned int)*(int*)((char*)(v1005) + (v1013)*8)) {
-                    uiright = (unsigned int)(uiindex);
+                    uiright = uiindex;
                 } else {
-                    uileft = (unsigned int)(uiindex + (unsigned int)1);
+                    uileft = uiindex + (unsigned int)1;
                 }
             } while (uileft < uiright);
             if (uiright < v1006) {
-                v1014 = (unsigned int)(uiright);
-                v1015 = (__int64)(v1014 + v1014);
-                if ((int)*(int*)((char*)(v1005) + (v1015)*8) == (int)(v1009)) {
-                    v1019 = (__int64)(*(__int64*)((char*)((__int64)(arFunctor))));
-                    v1022 = (unsigned int)(uiright);
-                    v1023 = (__int64)(v1022 + v1022);
-                    v1024 = (__int64)(*(__int64*)((char*)(v1005) + (v1023)*8 + 8));
-                    *(__int64*)((char*)(v1019)) = (__int64)(v1024);
-                    v1025 = (unsigned char)((unsigned char)1);
-                    return (unsigned char)(v1025);
+                v1014 = uiright;
+                v1015 = v1014 + v1014;
+                if (*(int*)((char*)(v1005) + (v1015)*8) == (int)(v1009)) {
+                    v1019 = *(__int64*)((char*)(arFunctor));
+                    v1022 = uiright;
+                    v1023 = v1022 + v1022;
+                    v1024 = *(__int64*)((char*)(v1005) + (v1023)*8 + 8);
+                    *(__int64*)((char*)(v1019)) = v1024;
+                    v1025 = (unsigned char)1;
+                    return v1025;
                 }
             }
         }
-        v1001 = (unsigned int)(uiright);
-        v1005 = (__int64)(*(__int64*)((char*)(v1005) + (v1001)*8 + 160));
+        v1001 = uiright;
+        v1005 = *(__int64*)((char*)(v1005) + (v1001)*8 + 160);
     } while (v1005 != (__int64)0);
-    v1016 = (unsigned char)((unsigned char)0);
-    return (unsigned char)(v1016);
+    v1016 = (unsigned char)0;
+    return v1016;
 }
 }   // namespace ns_BSTBTreePolicy_Search_CollectedObjectData
 

@@ -1858,70 +1858,70 @@ int BSResource_TGetOrCreateStream_AsyncStream(__int64 apNameText, __int64 arResu
     unsigned int v1110;
     __int64 v_l8;
     __int64 v_w_rsp;
-    v1006 = (__int64)((__int64)(arResult));
-    v1007 = (__int64)((__int64)(apNameText));
-    v1008 = (__int64)((__int64)(apNameText));
-    v1009 = (__int64)((__int64)&plocation + (__int64)8);
-    v1010 = (__int64)((__int64)(apOptionalStart));
-    v1011 = (unsigned int)((unsigned char)(abWriteable));
-    BSResource_ID_ctor_char_BSResourceID((__int64)(v1009), (__int64)(v1008));
-    v1025 = (unsigned int)((int)1);
-    if ((unsigned char)(v1011) == (unsigned char)0) {
-        v1026 = (__int64)((__int64)&plocation);
-        reader = (__int64)BSResource_SDirectory2_GetReader((__int64)(v1026));
-        v1040 = (__int64)((__int64)&plocation + (__int64)8);
-        v1041 = (__int64)(v1006);
-        v1042 = (__int64)(*(__int64*)((char*)(reader)));
-        asyncStream = (unsigned char)BSResource_SDirectory2_Retrieve_AsyncStream((__int64)(v1042), (__int64)(v1040), (__int64)(v1041));
-        v1056 = (__int64)(*(__int64*)((char*)((__int64)&plocation)));
+    v1006 = arResult;
+    v1007 = apNameText;
+    v1008 = apNameText;
+    v1009 = (__int64)&plocation + (__int64)8;
+    v1010 = apOptionalStart;
+    v1011 = (unsigned int)(abWriteable);
+    BSResource_ID_ctor_char_BSResourceID(v1009, v1008);
+    v1025 = (unsigned int)(1);
+    if (v1011 == (unsigned char)0) {
+        v1026 = (__int64)&plocation;
+        reader = BSResource_SDirectory2_GetReader(v1026);
+        v1040 = (__int64)&plocation + (__int64)8;
+        v1041 = v1006;
+        v1042 = *(__int64*)((char*)(reader));
+        asyncStream = BSResource_SDirectory2_Retrieve_AsyncStream(v1042, v1040, v1041);
+        v1056 = *(__int64*)((char*)((__int64)&plocation));
         v1025 = (unsigned char)(asyncStream == (unsigned char)0);
-        BSResource_SDirectory2_HandlePolicy_ReleaseReader((__int64)(v1056));
+        BSResource_SDirectory2_HandlePolicy_ReleaseReader(v1056);
         if (v1025 == (unsigned int)0) goto LocalL;
     }
-    if ((unsigned char)(*(unsigned char*)BSResource_AllowRuntimeStreamCreation) == (unsigned char)0) {
-        if ((unsigned char)(v1011) == (unsigned char)0) goto LocalL;
+    if (*BSResource_AllowRuntimeStreamCreation == (unsigned char)0) {
+        if (v1011 == (unsigned char)0) goto LocalL;
     }
-    v1070 = (__int64)((__int64)BSResource_LocationTree_vftable);
-    v1071 = (unsigned char)((unsigned char)0);
-    *(__int64*)((char*)((__int64)&plocation) + 56) = (__int64)(v1010);
-    *(__int64*)((char*)((__int64)&plocation) + 40) = (__int64)(v1070);
-    v1072 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_GlobalPaths));
-    *(__int64*)((char*)((__int64)&plocation)) = (__int64)((__int64)0);
-    *(__int64*)((char*)((__int64)&plocation) + 64) = (__int64)(v1072);
-    v1073 = (__int64)((__int64)BSResource_RegisterFoundStreamTraverser_vftable);
-    *(unsigned char*)((char*)((__int64)&plocation) + 48) = (unsigned char)((unsigned char)(v1071));
-    *(__int64*)((char*)((__int64)&plocation) + 24) = (__int64)(v1073);
-    v1074 = (__int64)((__int64)&plocation + (__int64)8);
-    *(__int64*)((char*)((__int64)&plocation) + 32) = (__int64)(v1074);
+    v1070 = (__int64)BSResource_LocationTree_vftable;
+    v1071 = (unsigned char)0;
+    *(__int64*)((char*)((__int64)&plocation) + 56) = v1010;
+    *(__int64*)((char*)((__int64)&plocation) + 40) = v1070;
+    v1072 = *(__int64*)BSTSingletonSDMBase_pinstanceS_GlobalPaths;
+    *(__int64*)((char*)((__int64)&plocation)) = (__int64)0;
+    *(__int64*)((char*)((__int64)&plocation) + 64) = v1072;
+    v1073 = (__int64)BSResource_RegisterFoundStreamTraverser_vftable;
+    *(unsigned char*)((char*)((__int64)&plocation) + 48) = v1071;
+    *(__int64*)((char*)((__int64)&plocation) + 24) = v1073;
+    v1074 = (__int64)&plocation + (__int64)8;
+    *(__int64*)((char*)((__int64)&plocation) + 32) = v1074;
     if (v1007 != (__int64)0) {
-        v1075 = (__int64)((__int64)&plocation + (__int64)24);
-        v1076 = (__int64)((__int64)&plocation);
-        v1077 = (__int64)((__int64)&plocation + (__int64)40);
-        v1078 = (__int64)(v1006);
-        v1079 = (__int64)(v1007);
-        v1084 = (int)((int (*)(__int64, __int64, __int64, __int64, unsigned char, __int64))((__int64)(*(__int64*)BSResource_TGetOrCreateStream_data_2)))((__int64)(v1077), (__int64)(v1079), (__int64)(v1078), (__int64)(v1076), (unsigned char)((unsigned char)(v1011)), (__int64)(v1075));
+        v1075 = (__int64)&plocation + (__int64)24;
+        v1076 = (__int64)&plocation;
+        v1077 = (__int64)&plocation + (__int64)40;
+        v1078 = v1006;
+        v1079 = v1007;
+        v1084 = ((int (*)(__int64, __int64, __int64, __int64, unsigned char, __int64))(*(__int64*)BSResource_TGetOrCreateStream_data_2))(v1077, v1079, v1078, v1076, v1011, v1075);
         v1071 = (unsigned int)(*(unsigned char*)((char*)((__int64)&plocation) + 48));
-        v1025 = (unsigned int)(v1084);
+        v1025 = v1084;
     } else {
-        v1025 = (unsigned int)((int)2);
+        v1025 = (unsigned int)(2);
     }
-    v1093 = (__int64)((__int64)BSResource_LocationTraverser_vftable);
-    *(__int64*)((char*)((__int64)&plocation) + 24) = (__int64)(v1093);
-    v1094 = (__int64)((__int64)BSResource_Location_vftable);
-    *(__int64*)((char*)((__int64)&plocation) + 40) = (__int64)(v1094);
-    if ((unsigned char)(v1071) != (unsigned char)0) {
-        v1095 = (__int64)((__int64)&plocation + (__int64)40);
-        ((void (*)(__int64))((__int64)(*(__int64*)lambda_b53adc36_operator_call_data)))((__int64)(v1095));
+    v1093 = (__int64)BSResource_LocationTraverser_vftable;
+    *(__int64*)((char*)((__int64)&plocation) + 24) = v1093;
+    v1094 = (__int64)BSResource_Location_vftable;
+    *(__int64*)((char*)((__int64)&plocation) + 40) = v1094;
+    if (v1071 != (unsigned char)0) {
+        v1095 = (__int64)&plocation + (__int64)40;
+        ((void (*)(__int64))(*(__int64*)lambda_b53adc36_operator_call_data))(v1095);
     }
     LocalL:;
-    v1109 = (__int64)((__int64)&v_l8);
-    v1110 = (unsigned int)(v1025);
+    v1109 = (__int64)&v_l8;
+    v1110 = v1025;
     (*(__int64*)((char*)(v1109) + 16));
     (*(__int64*)((char*)(v1109) + 24));
     (*(__int64*)((char*)(v1109) + 32));
     (*(__int64*)((char*)(v1109) + 40));
-    v_w_rsp = (__int64)(v1109);
-    return (int)((int)(v1110));
+    v_w_rsp = v1109;
+    return (int)(v1110);
 }
 }   // namespace ns_BSResource_TGetOrCreateStream_AsyncStream
 
@@ -1975,70 +1975,70 @@ int BSResource_TGetOrCreateStream_Stream(__int64 apNameText, __int64 arResult, u
     unsigned int v1110;
     __int64 v_l8;
     __int64 v_w_rsp;
-    v1006 = (__int64)((__int64)(arResult));
-    v1007 = (__int64)((__int64)(apNameText));
-    v1008 = (__int64)((__int64)(apNameText));
-    v1009 = (__int64)((__int64)&plocation + (__int64)8);
-    v1010 = (__int64)((__int64)(apOptionalStart));
-    v1011 = (unsigned int)((unsigned char)(abWriteable));
-    BSResource_ID_ctor_char_BSResourceID((__int64)(v1009), (__int64)(v1008));
-    v1025 = (unsigned int)((int)1);
-    if ((unsigned char)(v1011) == (unsigned char)0) {
-        v1026 = (__int64)((__int64)&plocation);
-        reader = (__int64)BSResource_SDirectory2_GetReader((__int64)(v1026));
-        v1040 = (__int64)((__int64)&plocation + (__int64)8);
-        v1041 = (__int64)(v1006);
-        v1042 = (__int64)(*(__int64*)((char*)(reader)));
-        stream = (unsigned char)BSResource_SDirectory2_Retrieve_ID_Stream((__int64)(v1042), (__int64)(v1040), (__int64)(v1041));
-        v1056 = (__int64)(*(__int64*)((char*)((__int64)&plocation)));
+    v1006 = arResult;
+    v1007 = apNameText;
+    v1008 = apNameText;
+    v1009 = (__int64)&plocation + (__int64)8;
+    v1010 = apOptionalStart;
+    v1011 = (unsigned int)(abWriteable);
+    BSResource_ID_ctor_char_BSResourceID(v1009, v1008);
+    v1025 = (unsigned int)(1);
+    if (v1011 == (unsigned char)0) {
+        v1026 = (__int64)&plocation;
+        reader = BSResource_SDirectory2_GetReader(v1026);
+        v1040 = (__int64)&plocation + (__int64)8;
+        v1041 = v1006;
+        v1042 = *(__int64*)((char*)(reader));
+        stream = BSResource_SDirectory2_Retrieve_ID_Stream(v1042, v1040, v1041);
+        v1056 = *(__int64*)((char*)((__int64)&plocation));
         v1025 = (unsigned char)(stream == (unsigned char)0);
-        BSResource_SDirectory2_HandlePolicy_ReleaseReader((__int64)(v1056));
+        BSResource_SDirectory2_HandlePolicy_ReleaseReader(v1056);
         if (v1025 == (unsigned int)0) goto LocalL;
     }
-    if ((unsigned char)(*(unsigned char*)BSResource_AllowRuntimeStreamCreation) == (unsigned char)0) {
-        if ((unsigned char)(v1011) == (unsigned char)0) goto LocalL;
+    if (*BSResource_AllowRuntimeStreamCreation == (unsigned char)0) {
+        if (v1011 == (unsigned char)0) goto LocalL;
     }
-    v1070 = (__int64)((__int64)BSResource_LocationTree_vftable);
-    v1071 = (unsigned char)((unsigned char)0);
-    *(__int64*)((char*)((__int64)&plocation) + 56) = (__int64)(v1010);
-    *(__int64*)((char*)((__int64)&plocation) + 40) = (__int64)(v1070);
-    v1072 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_GlobalPaths));
-    *(__int64*)((char*)((__int64)&plocation)) = (__int64)((__int64)0);
-    *(__int64*)((char*)((__int64)&plocation) + 64) = (__int64)(v1072);
-    v1073 = (__int64)((__int64)BSResource_RegisterFoundStreamTraverser_vftable);
-    *(unsigned char*)((char*)((__int64)&plocation) + 48) = (unsigned char)((unsigned char)(v1071));
-    *(__int64*)((char*)((__int64)&plocation) + 24) = (__int64)(v1073);
-    v1074 = (__int64)((__int64)&plocation + (__int64)8);
-    *(__int64*)((char*)((__int64)&plocation) + 32) = (__int64)(v1074);
+    v1070 = (__int64)BSResource_LocationTree_vftable;
+    v1071 = (unsigned char)0;
+    *(__int64*)((char*)((__int64)&plocation) + 56) = v1010;
+    *(__int64*)((char*)((__int64)&plocation) + 40) = v1070;
+    v1072 = *(__int64*)BSTSingletonSDMBase_pinstanceS_GlobalPaths;
+    *(__int64*)((char*)((__int64)&plocation)) = (__int64)0;
+    *(__int64*)((char*)((__int64)&plocation) + 64) = v1072;
+    v1073 = (__int64)BSResource_RegisterFoundStreamTraverser_vftable;
+    *(unsigned char*)((char*)((__int64)&plocation) + 48) = v1071;
+    *(__int64*)((char*)((__int64)&plocation) + 24) = v1073;
+    v1074 = (__int64)&plocation + (__int64)8;
+    *(__int64*)((char*)((__int64)&plocation) + 32) = v1074;
     if (v1007 != (__int64)0) {
-        v1075 = (__int64)((__int64)&plocation + (__int64)24);
-        v1076 = (__int64)((__int64)&plocation);
-        v1077 = (__int64)((__int64)&plocation + (__int64)40);
-        v1078 = (__int64)(v1006);
-        v1079 = (__int64)(v1007);
-        v1084 = (int)((int (*)(__int64, __int64, __int64, __int64, unsigned char, __int64))((__int64)(*(__int64*)BSResource_TGetOrCreateStream_data)))((__int64)(v1077), (__int64)(v1079), (__int64)(v1078), (__int64)(v1076), (unsigned char)((unsigned char)(v1011)), (__int64)(v1075));
+        v1075 = (__int64)&plocation + (__int64)24;
+        v1076 = (__int64)&plocation;
+        v1077 = (__int64)&plocation + (__int64)40;
+        v1078 = v1006;
+        v1079 = v1007;
+        v1084 = ((int (*)(__int64, __int64, __int64, __int64, unsigned char, __int64))(*(__int64*)BSResource_TGetOrCreateStream_data))(v1077, v1079, v1078, v1076, v1011, v1075);
         v1071 = (unsigned int)(*(unsigned char*)((char*)((__int64)&plocation) + 48));
-        v1025 = (unsigned int)(v1084);
+        v1025 = v1084;
     } else {
-        v1025 = (unsigned int)((int)2);
+        v1025 = (unsigned int)(2);
     }
-    v1093 = (__int64)((__int64)BSResource_LocationTraverser_vftable);
-    *(__int64*)((char*)((__int64)&plocation) + 24) = (__int64)(v1093);
-    v1094 = (__int64)((__int64)BSResource_Location_vftable);
-    *(__int64*)((char*)((__int64)&plocation) + 40) = (__int64)(v1094);
-    if ((unsigned char)(v1071) != (unsigned char)0) {
-        v1095 = (__int64)((__int64)&plocation + (__int64)40);
-        ((void (*)(__int64))((__int64)(*(__int64*)lambda_b53adc36_operator_call_data)))((__int64)(v1095));
+    v1093 = (__int64)BSResource_LocationTraverser_vftable;
+    *(__int64*)((char*)((__int64)&plocation) + 24) = v1093;
+    v1094 = (__int64)BSResource_Location_vftable;
+    *(__int64*)((char*)((__int64)&plocation) + 40) = v1094;
+    if (v1071 != (unsigned char)0) {
+        v1095 = (__int64)&plocation + (__int64)40;
+        ((void (*)(__int64))(*(__int64*)lambda_b53adc36_operator_call_data))(v1095);
     }
     LocalL:;
-    v1109 = (__int64)((__int64)&v_l8);
-    v1110 = (unsigned int)(v1025);
+    v1109 = (__int64)&v_l8;
+    v1110 = v1025;
     (*(__int64*)((char*)(v1109) + 16));
     (*(__int64*)((char*)(v1109) + 24));
     (*(__int64*)((char*)(v1109) + 32));
     (*(__int64*)((char*)(v1109) + 40));
-    v_w_rsp = (__int64)(v1109);
-    return (int)((int)(v1110));
+    v_w_rsp = v1109;
+    return (int)(v1110);
 }
 }   // namespace ns_BSResource_TGetOrCreateStream_Stream
 

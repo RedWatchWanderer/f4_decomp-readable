@@ -3337,8 +3337,8 @@ static __forceinline void Help_2(unsigned int& v1044, unsigned int& v1004)
 
 __forceinline void Help_3(__int64& v1005, __int64& a0, __int64& v1006, __int64& a1)
 {
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(a0))));
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(a1)) + 8));
+    v1005 = *(__int64*)((char*)(a0));
+    v1006 = *(__int64*)((char*)(a1) + 8);
 }
 
 static __forceinline bool Cond_1(__int64 v1008)
@@ -3362,36 +3362,36 @@ int Actor_lambda_36dd7852_operator_call(__int64 self, __int64 apContObj)
     unsigned char v1032;
     __int64 v1041;
     unsigned int v1044;
-    v1004 = (unsigned int)((int)1);
-    if ((__int64)(apContObj) == (__int64)0) goto LType;
+    v1004 = (unsigned int)(1);
+    if (apContObj == (__int64)0) goto LType;
     Help_3(v1005, self, v1006, apContObj);
     unsigned int v1007;
-    v1007 = (unsigned int)(*(int*)((char*)((__int64)(apContObj))));
-    *(__int64*)((char*)(v1005)) = (__int64)(v1006);
-    v1008 = (__int64)(*(__int64*)((char*)(v1005) + 8));
+    v1007 = (unsigned int)(*(int*)((char*)(apContObj)));
+    *(__int64*)((char*)(v1005)) = v1006;
+    v1008 = *(__int64*)((char*)(v1005) + 8);
     if (v1008 != (__int64)0) {
-        v1007 = (unsigned int)((v1007 < v1004) ? v1004 : v1007);
+        v1007 = (v1007 < v1004) ? v1004 : v1007;
         *(int*)((char*)(v1008) + 32) = (int)(v1007);
     }
-    v1009 = (__int64)(*(__int64*)((char*)((__int64)(self))));
-    v1010 = (__int64)((*(__int64*)((char*)((__int64)(self)) + 8)));
-    v1011 = (__int64)(*(__int64*)((char*)(v1009)));
+    v1009 = *(__int64*)((char*)(self));
+    v1010 = (*(__int64*)((char*)(self) + 8));
+    v1011 = *(__int64*)((char*)(v1009));
     if (v1011 == (__int64)0) goto LCopy;
     (*(__int64*)((char*)(v1011)));
-    v1017 = (unsigned char)((TESForm*)(v1011))->s48((__int64)((__int64)(apContObj)), (__int64)(v1005), (int)((int)(v1007)));
+    v1017 = ((TESForm*)(v1011))->s48(apContObj, v1005, (int)(v1007));
     if (v1017 == (unsigned char)0) goto LCopy;
-    v1026 = (__int64)(*(__int64*)((char*)(v1009)));
+    v1026 = *(__int64*)((char*)(v1009));
     (*(__int64*)((char*)(v1026)));
-    v1032 = (unsigned char)((MagicItem*)(v1026))->s113();
+    v1032 = ((MagicItem*)(v1026))->s113();
     if (v1032 != (unsigned char)0) {
-        v1041 = (__int64)(*(__int64*)((char*)(v1009)));
-        *(__int64*)((char*)(v1010)) = (__int64)(v1041);
-        v1004 = (unsigned int)((unsigned int)0);
+        v1041 = *(__int64*)((char*)(v1009));
+        *(__int64*)((char*)(v1010)) = v1041;
+        v1004 = (unsigned int)0;
     }
     LCopy:;
     LType:;
-    v1044 = (unsigned int)(v1004);
-    return (int)((int)(v1044));
+    v1044 = v1004;
+    return (int)(v1044);
 }
 }   // namespace ns_Actor_lambda_36dd7852_operator_call
 
@@ -8472,12 +8472,12 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
     unsigned int v1062;
 
 
-    v1006 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 16));
+    v1006 = (unsigned int)(*(int*)((char*)(self) + 16));
     ;
-    v1008 = (__int64)((__int64)(functor));
-    v1009 = (__int64)((__int64)(self));
+    v1008 = functor;
+    v1009 = self;
     ;
-    v1010.rz_v = (__int64)(((BA_167e*)((__int64)(self)))->begin()); v1007 = (__int64)(((BA_167e*)((__int64)(self)))->end());
+    v1010.rz_v = (__int64)(((BA_167e*)(self))->begin()); v1007 = (__int64)(((BA_167e*)(self))->end());
     ;
     ;
     ;
@@ -8487,38 +8487,38 @@ struct BA_167e { struct E { char b[40]; }; E* data; __int64 pad; unsigned int si
     ;
     if (v1010.rz_v != v1007) {
         do {
-            v1013 = (__int64)(*(__int64*)((char*)(v1008)));
-            rz_v2 = (__int64)(*(__int64*)((char*)(v1010.rz_v)));
+            v1013 = *(__int64*)((char*)(v1008));
+            rz_v2 = *(__int64*)((char*)(v1010.rz_v));
             v1015 = (unsigned int)(*(unsigned char*)((char*)(v1013)));
-            if ((unsigned char)*(unsigned char*)((char*)(rz_v2) + 26) == (unsigned char)(v1015)) {
-                v1016 = (__int64)(*(__int64*)((char*)(v1008) + 8));
-                v1017 = (__int64)(*(__int64*)((char*)(v1010.rz_v) + 32));
-                v1018 = (__int64)(*(__int64*)((char*)(v1016)));
-                v1019 = (__int64)(*(__int64*)((char*)(v1018)));
-                v1020 = (__int64)(*(__int64*)((char*)(v1019)));
-                if ((__int64)*(__int64*)((char*)(v1017) + 16) == v1020) {
-                    v1021 = (__int64)(*(__int64*)((char*)(v1018) + 8));
+            if (*(unsigned char*)((char*)(rz_v2) + 26) == (unsigned char)(v1015)) {
+                v1016 = *(__int64*)((char*)(v1008) + 8);
+                v1017 = *(__int64*)((char*)(v1010.rz_v) + 32);
+                v1018 = *(__int64*)((char*)(v1016));
+                v1019 = *(__int64*)((char*)(v1018));
+                v1020 = *(__int64*)((char*)(v1019));
+                if (*(__int64*)((char*)(v1017) + 16) == v1020) {
+                    v1021 = *(__int64*)((char*)(v1018) + 8);
                     v1022 = (unsigned int)(*(int*)((char*)(v1021)));
-                    v1023 = (unsigned int)(((unsigned int)*(int*)((char*)(v1017) + 24) < v1022) ? (unsigned int)*(int*)((char*)(v1017) + 24) : v1022);
+                    v1023 = ((unsigned int)*(int*)((char*)(v1017) + 24) < v1022) ? (unsigned int)*(int*)((char*)(v1017) + 24) : v1022;
                     *(int*)((char*)(v1017) + 24) = (int)(v1023);
-                    v1024 = (__int64)(*(__int64*)((char*)(v1018) + 8));
+                    v1024 = *(__int64*)((char*)(v1018) + 8);
                     *(int*)((char*)(v1024)) -= (int)(v1023);
-                    v1025 = (__int64)(*(__int64*)((char*)(v1018) + 16));
+                    v1025 = *(__int64*)((char*)(v1018) + 16);
                     v1026.rz_v = (unsigned int)(*(int*)((char*)(v1010.rz_v) + 24));
-                    v1027 = (__int64)(*(__int64*)((char*)(v1025)));
-                    v1032 = (__int64)((Actor*)(v1025))->GetBiped((int)((int)(v1023)), (__int64)(v1017));
-                    v1041 = (__int64)(*(__int64*)((char*)(v1018) + 16));
+                    v1027 = *(__int64*)((char*)(v1025));
+                    v1032 = ((Actor*)(v1025))->GetBiped((int)(v1023), v1017);
+                    v1041 = *(__int64*)((char*)(v1018) + 16);
 
-                    v1043 = (__int64)(v1032);
-                    rz_v3 = (unsigned int)(v1026.rz_v);
-                    Actor_AdjustArrowsInQuiver((__int64)(v1041), (__int64)(v1043), (int)((int)(rz_v3)), (int)((int)(((unsigned int)((unsigned int)0)))));
+                    v1043 = v1032;
+                    rz_v3 = v1026.rz_v;
+                    Actor_AdjustArrowsInQuiver(v1041, v1043, (int)(rz_v3), (int)(((unsigned int)0)));
                 }
             }
-            v1010.rz_v = (__int64)(v1010.rz_v + (__int64)40);
+            v1010.rz_v = v1010.rz_v + (__int64)40;
         } while (v1010.rz_v != v1007);
     }
-    v1062 = (unsigned int)((int)1);
-    return (int)((int)(v1062));
+    v1062 = (unsigned int)(1);
+    return (int)(v1062);
 }
 }   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_6952106a
 

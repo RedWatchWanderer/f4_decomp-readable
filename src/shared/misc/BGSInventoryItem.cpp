@@ -5949,15 +5949,15 @@ unsigned char ExtraDataList_GetQuickkeyIndex(__int64);
 
 static __forceinline void Help_1(__int64& v1027, __int64& v1005, __int64& v1028, __int64& v1004, __int64& v1029, unsigned char& v1034)
 {
-    v1027 = (__int64)(*(__int64*)((char*)(v1005) + 16));
-    v1028 = (__int64)(*(__int64*)((char*)(v1004) + 24));
-    v1029 = (__int64)(*(__int64*)((char*)(v1027) + 24));
-    v1034 = (unsigned char)ExtraDataList_GetQuickkeyIndex((__int64)(v1029));
+    v1027 = *(__int64*)((char*)(v1005) + 16);
+    v1028 = *(__int64*)((char*)(v1004) + 24);
+    v1029 = *(__int64*)((char*)(v1027) + 24);
+    v1034 = ExtraDataList_GetQuickkeyIndex(v1029);
 }
 static __forceinline void Help_2(__int64& a2, unsigned int& v1007, __int64& v1008, __int64& a0)
 {
-    *(unsigned short*)((char*)((__int64)(a2)) + 36) = (unsigned short)((unsigned short)(v1007));
-    v1008 = (__int64)(((*(__int64*)((char*)((__int64)(a0)) + 16))));
+    *(unsigned short*)((char*)(a2) + 36) = (unsigned short)(v1007);
+    v1008 = (*(__int64*)((char*)(a0) + 16));
 }
 
 static __forceinline void Help_3(unsigned int& v1009, __int64& v1008, unsigned short& v1010, unsigned short& v1011, unsigned int& v1007, __int64& a2)
@@ -5989,14 +5989,14 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1,
     __int64 v1043;
     unsigned int v1044;
     unsigned char t1;
-    v1003 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
-    v1004 = (__int64)((__int64)(arStack));
-    t1 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1003) + 36) & (unsigned char)7);
-    v1005 = (__int64)((__int64)(self));
+    v1003 = *(__int64*)((char*)(self) + 16);
+    v1004 = arStack;
+    t1 = (unsigned char)(*(unsigned char*)((char*)(v1003) + 36) & (unsigned char)7);
+    v1005 = self;
     if (t1 != (unsigned char)0) {
         unsigned int v1007;
-        v1006 = (unsigned int)(*(unsigned short*)((char*)((__int64)(arStack)) + 36));
-        v1007 = (unsigned int)(v1006 & (unsigned int)(-8));
+        v1006 = (unsigned int)(*(unsigned short*)((char*)(arStack) + 36));
+        v1007 = v1006 & (unsigned int)(-8);
         Help_2(arStack, v1007, v1008, self);
         {
             unsigned int& v1009_in1 = v1009;
@@ -6008,19 +6008,19 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1,
             v1009_in1 = (unsigned int)(*(unsigned short*)((char*)(v1008_in1) + 36));
             v1010_in1 = (unsigned short)((unsigned short)(v1009_in1) & (unsigned short)7);
             v1011_in1 = (unsigned short)((unsigned short)(v1007_in1) | v1010_in1);
-            *(unsigned short*)((char*)((__int64)(a2_in1)) + 36) = (unsigned short)(v1011_in1);
+            *(unsigned short*)((char*)(a2_in1) + 36) = v1011_in1;
         }
     }
-    v1012 = (__int64)(*(__int64*)((signed char*)((__int64)(self)) + 16));
+    v1012 = *(__int64*)((signed char*)(self) + 16);
     __int64 v1013;
-    v1013 = (__int64)(*(__int64*)((char*)(v1012) + 24));
-    favorite = (unsigned char)ExtraDataList_IsFavorite((__int64)(v1013));
+    v1013 = *(__int64*)((char*)(v1012) + 24);
+    favorite = ExtraDataList_IsFavorite(v1013);
     __int64 v1029;
     if (favorite != (unsigned char)0) {
         Help_1(v1027, v1005, v1028, v1004, v1029, v1034);
-        v1043 = (__int64)(v1028);
+        v1043 = v1028;
         v1044 = (unsigned int)(v1034);
-        ExtraDataList_SetFavorite((__int64)(v1043), (int)((int)(v1044)));
+        ExtraDataList_SetFavorite(v1043, (int)(v1044));
     }
     return;
 }

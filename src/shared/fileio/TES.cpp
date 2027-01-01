@@ -11008,8 +11008,8 @@ static __forceinline void Help_1(unsigned int& v1008, __int64& v1005, __int64& v
 
 static __forceinline void Help_2(__int64& v1011, __int64 v1005, unsigned int& v1006, __int64 v1010, __int64 v1009, unsigned int v1007)
 {
-    v1011 = (__int64)(*(__int64*)((char*)(v1005) + 8));
-    v1006 = (unsigned int)(((__int64)*(__int64*)((char*)(v1010) + v1011) == v1009) ? v1007 : v1006);
+    v1011 = *(__int64*)((char*)(v1005) + 8);
+    v1006 = (*(__int64*)((char*)(v1010) + v1011) == v1009) ? v1007 : v1006;
 }
 static inline void Help_3(__int64& v1004, __int64 a0, __int64& v1003, __int64 a1)
 {
@@ -11019,7 +11019,6 @@ static inline void Help_3(__int64& v1004, __int64 a0, __int64& v1003, __int64 a1
 
 int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64 self, __int64 aspRef, int a2)
 {
-
     __int64 v1004;
     __int64 v1005;
 
@@ -11033,50 +11032,50 @@ int FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call(__int64
     unsigned int v1027;
     unsigned int v1030;
     __int64 v1003;
-    v1004 = (__int64)((__int64)(self));
-    v1003 = (__int64)(*(__int64*)((char*)((__int64)(aspRef))));
+    v1004 = self;
+    v1003 = *(__int64*)((char*)(aspRef));
     __int64 v1011;
     if (v1003 != (__int64)0) {
         __int64 v1010;
         unsigned int v1006;
-        v1005 = (__int64)(*(__int64*)((char*)((__int64)(self))));
-        v1006 = (unsigned int)((int)(-1));
-        v1007 = (unsigned int)((unsigned int)0);
+        v1005 = *(__int64*)((char*)(self));
+        v1006 = (unsigned int)(-1);
+        v1007 = (unsigned int)0;
         {
             unsigned int& v1008_in1 = v1008;
             __int64& v1005_in1 = v1005;
             __int64& v1009_in1 = v1009;
             __int64& v1003_in1 = v1003;
             v1008_in1 = (unsigned int)(*(int*)((char*)(v1005_in1) + 24));
-            v1009_in1 = (__int64)(*(__int64*)((char*)(v1003_in1) + 224));
+            v1009_in1 = *(__int64*)((char*)(v1003_in1) + 224);
         }
         if (v1008 != (unsigned int)0) {
-            v1010 = (unsigned int)(v1007);
+            v1010 = v1007;
             LocalL:;
             if (v1006 == (unsigned int)(-1)) {
                 Help_2(v1011, v1005, v1006, v1010, v1009, v1007);
-                v1007 = (unsigned int)(v1007 + (unsigned int)1);
-                v1010 = (__int64)(v1010 + (__int64)8);
+                v1007 = v1007 + (unsigned int)1;
+                v1010 = v1010 + (__int64)8;
                 if (v1007 < v1008) goto LocalL;
                 if (v1006 == (unsigned int)(-1)) {
                   ;
           {
-            v1027 = (unsigned int)((int)1);
-          return (int)((int)(v1027));
+            v1027 = (unsigned int)(1);
+          return (int)(v1027);
           }
                 }
             }
-            v1012 = (__int64)(*(__int64*)((char*)(v1004) + 8));
-            v1013 = (__int64)(*(__int64*)((char*)(v1012)));
-            BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add((__int64)(v1013), (__int64)((__int64)(aspRef)));
+            v1012 = *(__int64*)((char*)(v1004) + 8);
+            v1013 = *(__int64*)((char*)(v1012));
+            BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add(v1013, aspRef);
         }
         ;
-        v1027 = (unsigned int)((int)1);
-        return (int)((int)(v1027));
+        v1027 = (unsigned int)(1);
+        return (int)(v1027);
     }
     else {
-    v1030 = (unsigned int)((int)1);
-    return (int)((int)(v1030));
+    v1030 = (unsigned int)(1);
+    return (int)(v1030);
 }
 }
 }   // namespace ns_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences_operator_call

@@ -1827,44 +1827,44 @@ int BarterMenu_lambda_86793691_operator_call(__int64 self, __int64 arEntry, __in
     __int64 v1062;
     __int64 v_l8;
     __int64 v_w_rsp;
-    v1004 = (__int64)((__int64)(self));
-    v1005 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface));
-    v1006 = (__int64)((__int64)(arEntry));
-    requestInventoryItem = (__int64)BGSInventoryInterface_RequestInventoryItem((__int64)(v1005), (__int64)((__int64)(arEntry)), (__int64)((__int64)(a2)));
-    v1020 = (__int64)(*(__int64*)((char*)(v1004)));
-    v1021 = (unsigned int)((unsigned int)0);
-    if (requestInventoryItem == (__int64)*(__int64*)((char*)(v1020))) {
-        v1022 = (__int64)(*(__int64*)((char*)(v1004) + 8));
-        v1023 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface));
-        v1024 = (__int64)(v1006);
-        *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1022);
-        v1025 = (__int64)(*(__int64*)((char*)(v1004) + 16));
-        *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1006);
-        *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1025);
-        requestInventoryItem2 = (__int64)BGSInventoryInterface_RequestInventoryItem((__int64)(v1023), (__int64)(v1024), (__int64)(v1020));
+    v1004 = self;
+    v1005 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
+    v1006 = arEntry;
+    requestInventoryItem = BGSInventoryInterface_RequestInventoryItem(v1005, arEntry, a2);
+    v1020 = *(__int64*)((char*)(v1004));
+    v1021 = (unsigned int)0;
+    if (requestInventoryItem == *(__int64*)((char*)(v1020))) {
+        v1022 = *(__int64*)((char*)(v1004) + 8);
+        v1023 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
+        v1024 = v1006;
+        *(__int64*)((char*)((__int64)&lframe)) = v1022;
+        v1025 = *(__int64*)((char*)(v1004) + 16);
+        *(__int64*)((char*)((__int64)&lframe) + 16) = v1006;
+        *(__int64*)((char*)((__int64)&lframe) + 8) = v1025;
+        requestInventoryItem2 = BGSInventoryInterface_RequestInventoryItem(v1023, v1024, v1020);
         if (requestInventoryItem2 != (__int64)0) {
-            v1039 = (__int64)((__int64)&v_lh0);
-            v1040 = (__int64)((__int64)&lframe + (__int64)24);
+            v1039 = (__int64)&v_lh0;
+            v1040 = (__int64)&lframe + (__int64)24;
             v_lh0 = (int)(v1021);
-            *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)(v1039);
-            v1041 = (__int64)((__int64)&v_lh1);
+            *(__int64*)((char*)((__int64)&lframe) + 32) = v1039;
+            v1041 = (__int64)&v_lh1;
             v_lh1 = (int)(v1021);
-            *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(v1041);
-            v1042 = (__int64)((__int64)&lframe);
-            *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1006);
-            *(__int64*)((char*)((__int64)&lframe) + 48) = (__int64)(v1042);
-            v1043 = (__int64)(requestInventoryItem2);
-            BGSInventoryItem_ForEachStack_lambda_6847ba7c((__int64)(v1043), (__int64)(v1040));
+            *(__int64*)((char*)((__int64)&lframe) + 40) = v1041;
+            v1042 = (__int64)&lframe;
+            *(__int64*)((char*)((__int64)&lframe) + 24) = v1006;
+            *(__int64*)((char*)((__int64)&lframe) + 48) = v1042;
+            v1043 = requestInventoryItem2;
+            BGSInventoryItem_ForEachStack_lambda_6847ba7c(v1043, v1040);
         }
     }
-    v1057 = (__int64)(*(__int64*)((char*)(v1004) + 16));
-    v1058 = (__int64)((__int64)&v_l8);
-    v1059 = (__int64)(*(__int64*)((char*)(v1058) + 40));
-    v1060 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1057)) == (unsigned char)(v1021));
-    v1061 = (unsigned int)(v1060);
-    v1062 = (__int64)(*(__int64*)((char*)(v1058) + 32));
-    v_w_rsp = (__int64)(v1058);
-    return (int)((int)(v1061));
+    v1057 = *(__int64*)((char*)(v1004) + 16);
+    v1058 = (__int64)&v_l8;
+    v1059 = *(__int64*)((char*)(v1058) + 40);
+    v1060 = (unsigned char)(*(unsigned char*)((char*)(v1057)) == (unsigned char)(v1021));
+    v1061 = v1060;
+    v1062 = *(__int64*)((char*)(v1058) + 32);
+    v_w_rsp = v1058;
+    return (int)(v1061);
 }
 }   // namespace ns_BarterMenu_lambda_86793691_operator_call
 

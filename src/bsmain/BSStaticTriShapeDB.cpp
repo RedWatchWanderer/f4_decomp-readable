@@ -4561,44 +4561,44 @@ __int64 BSStaticTriShapeDB_Manager_ctor(__int64 self)
     __int64 v1096;
     __int64 v1110;
     __int64 v1125;
-    v1003 = (__int64)((__int64)BSTEventSink_BSResource_Archive2_ClearRegistryEvent_vftable);
-    v1004 = (__int64)((__int64)(self));
-    *(__int64*)((char*)((__int64)(self))) = (__int64)(v1003);
-    v1005 = (__int64)((__int64)(self) + (__int64)8);
+    v1003 = (__int64)BSTEventSink_BSResource_Archive2_ClearRegistryEvent_vftable;
+    v1004 = self;
+    *(__int64*)((char*)(self)) = v1003;
+    v1005 = self + (__int64)8;
     if (v1005 != (__int64)0) {
-        v1006 = (__int64)(v1005 + (__int64)(-8));
-        *(__int64*)BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager = (__int64)(v1006);
+        v1006 = v1005 + (__int64)(-8);
+        *(__int64*)BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager = v1006;
     } else {
-        *(__int64*)BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager = (__int64)((__int64)0);
+        *(__int64*)BSTSingletonSDMBase_pinstanceS_BSStaticTriShapeDB_Manager = (__int64)0;
     }
-    v1007 = (__int64)((__int64)BSStaticTriShapeDB_Manager_vftable);
-    v1008 = (__int64)((__int64)(self) + (__int64)12);
-    v1009 = (unsigned int)((unsigned int)0);
-    *(__int64*)((char*)(v1008) - 12) = (__int64)(v1007);
-    v1010 = (unsigned int)((int)4096);
-    BSBTreeFile_MemoryPager_ctor((__int64)(v1008), (int)((int)(v1009)), (int)((int)(v1010)));
-    v1024 = (__int64)(v1004 + (__int64)16);
-    v1025 = (__int64)(v1004 + (__int64)12);
-    BSStaticTriShapeDB_Index_ctor((__int64)(v1024), (__int64)(v1025));
+    v1007 = (__int64)BSStaticTriShapeDB_Manager_vftable;
+    v1008 = self + (__int64)12;
+    v1009 = (unsigned int)0;
+    *(__int64*)((char*)(v1008) - 12) = v1007;
+    v1010 = (unsigned int)(4096);
+    BSBTreeFile_MemoryPager_ctor(v1008, (int)(v1009), (int)(v1010));
+    v1024 = v1004 + (__int64)16;
+    v1025 = v1004 + (__int64)12;
+    BSStaticTriShapeDB_Index_ctor(v1024, v1025);
     SpinLockStandIn* lock = (SpinLockStandIn*)(v1004 + 56);
     lock->owningThread = 0;
     lock->lockCount = 0;
     lock->whole;
-    v1040 = (__int64)(v1004 + (__int64)64);
-    BSTArrayHeapAllocator_ctor((__int64)(v1040));
-    v1054 = (__int64)(v1004 + (__int64)80);
-    BSTArrayBase_ctor((__int64)(v1054));
-    v1068 = (__int64)(v1004 + (__int64)88);
-    BSTArrayHeapAllocator_ctor((__int64)(v1068));
-    v1082 = (__int64)(v1004 + (__int64)104);
-    BSTArrayBase_ctor((__int64)(v1082));
-    v1096 = (__int64)(v1004 + (__int64)112);
-    BSTArrayHeapAllocator_ctor((__int64)(v1096));
-    v1110 = (__int64)(v1004 + (__int64)128);
-    BSTArrayBase_ctor((__int64)(v1110));
-    *(unsigned char*)((char*)(v1004) + 136) = (unsigned char)((unsigned char)0);
-    v1125 = (__int64)(v1004);
-    return (__int64)(v1125);
+    v1040 = v1004 + (__int64)64;
+    BSTArrayHeapAllocator_ctor(v1040);
+    v1054 = v1004 + (__int64)80;
+    BSTArrayBase_ctor(v1054);
+    v1068 = v1004 + (__int64)88;
+    BSTArrayHeapAllocator_ctor(v1068);
+    v1082 = v1004 + (__int64)104;
+    BSTArrayBase_ctor(v1082);
+    v1096 = v1004 + (__int64)112;
+    BSTArrayHeapAllocator_ctor(v1096);
+    v1110 = v1004 + (__int64)128;
+    BSTArrayBase_ctor(v1110);
+    *(unsigned char*)((char*)(v1004) + 136) = (unsigned char)0;
+    v1125 = v1004;
+    return v1125;
 }
 }   // namespace ns_BSStaticTriShapeDB_Manager_ctor
 

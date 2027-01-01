@@ -21115,18 +21115,18 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_UpvalueDescription(hkbInterna
         if (v1005 != (__int64)0) {
             do {
                 v1006 = v1004->m_buffer;
-                v1007 = (__int64)(reinterpret_cast<__int64>(v1006) + (__int64)112);
+                v1007 = reinterpret_cast<__int64>(v1006) + (__int64)112;
                 if (v1005 == v1007) {
                     v1004 = v1004->m_nextNode;
                     if (v1004 != (__int64)0) {
                         v1005 = (__int64)(v1004->m_buffer);
                     } else {
                         std::atomic_signal_fence(std::memory_order_seq_cst);
-                        v1005 = (unsigned int)((unsigned int)0);
+                        v1005 = (unsigned int)0;
                         v1004 = nullptr;
                     }
                 } else {
-                    v1005 = (__int64)(v1005 + (__int64)16);
+                    v1005 = v1005 + (__int64)16;
                 }
             } while (v1005 != (__int64)v1003->m_bufferNextPlace && v1005 != (__int64)0);
         }
@@ -21137,10 +21137,10 @@ void hkbInternal_hks_HksDynamicDestructVector_dtor_UpvalueDescription(hkbInterna
         do {
             v1010 = v1003->m_state;
             v1011 = v1009->m_nextNode;
-            v1012 = (unsigned int)((int)33);
+            v1012 = (unsigned int)(33);
             v1013 = v1010->m_global;
-            v1014 = (unsigned int)(v1012 + (unsigned int)119);
-            hkbInternal_hks_MemoryManager_release((__int64)(v1013), (__int64)(v1009), (int)((int)(v1014)), (int)((int)(v1012)));
+            v1014 = v1012 + (unsigned int)119;
+            hkbInternal_hks_MemoryManager_release((__int64)(v1013), (__int64)(v1009), (int)(v1014), (int)(v1012));
             v1009 = v1011;
         } while (v1011 != (__int64)0);
     }

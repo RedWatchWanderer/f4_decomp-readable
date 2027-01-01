@@ -945,92 +945,92 @@ void BGSDecalManager_RemoveAllDecals_bool(__int64 self, bool abSkipPermanent)
       int t22;
       __int64 t29;
       int t31;
-      v1007 = (unsigned int)((unsigned int)0);
+      v1007 = (unsigned int)0;
       v1008 = (unsigned int)((unsigned char)(abSkipPermanent));
-      v1009 = (__int64)((__int64)(self));
-      *(__int64*)((char*)((__int64)(self)) + 4) = (__int64)(v1007);
-      *(__int64*)((char*)((__int64)(self)) + 12) = (__int64)(v1007);
+      v1009 = self;
+      *(__int64*)((char*)(self) + 4) = v1007;
+      *(__int64*)((char*)(self) + 12) = v1007;
       BGSDecalManager_RemoveAllDecals();
       if ((unsigned char)(v1008) != (unsigned char)0) {
-          v1023 = (__int64)(v1009 + (__int64)8600);
-          v1024 = (__int64)((__int64)&v_lh1);
-          v1025 = (unsigned char)((unsigned char)1);
-          BSTArray_ConditionalRemove_BGSDecalNode((__int64)(v1023), (__int64)(v1024), (unsigned char)(v1025));
+          v1023 = v1009 + (__int64)8600;
+          v1024 = (__int64)&v_lh1;
+          v1025 = (unsigned char)1;
+          BSTArray_ConditionalRemove_BGSDecalNode(v1023, v1024, v1025);
       } else {
-          v1039 = (__int64)(v1009);
-          BGSDecalManager_RemoveAllPermanentDecals((__int64)(v1039));
-          i = (unsigned int)((unsigned int)(v1007));
+          v1039 = v1009;
+          BGSDecalManager_RemoveAllPermanentDecals(v1039);
+          i = (unsigned int)(v1007);
           if ((unsigned int)*(int*)((char*)(v1009) + 8616) > (unsigned int)(v1007)) {
               do {
-                  v1054 = (__int64)(*(__int64*)((char*)(v1009) + 8600));
-                  v1055 = (unsigned int)(i);
-                  v1056 = (__int64)(*(__int64*)((char*)(v1054) + (v1055)*8));
+                  v1054 = *(__int64*)((char*)(v1009) + 8600);
+                  v1055 = i;
+                  v1056 = *(__int64*)((char*)(v1054) + (v1055)*8);
                   if (v1056 != (__int64)0) {
-                      v1057 = (__int64)(*(__int64*)((char*)(v1056) + 40));
+                      v1057 = *(__int64*)((char*)(v1056) + 40);
                       if (v1057 != (__int64)0) {
-                          parentFadeNode = (__int64)BSFadeNode_FindParentFadeNode((__int64)(v1057));
-                          v1071 = (__int64)(parentFadeNode);
+                          parentFadeNode = BSFadeNode_FindParentFadeNode(v1057);
+                          v1071 = parentFadeNode;
                           if (parentFadeNode != (__int64)0) {
-                              t11 = (__int64)((__int64)&*(int*)((char*)(parentFadeNode) + 8));
+                              t11 = (__int64)&*(int*)((char*)(parentFadeNode) + 8);
                               t13 = (int)_InterlockedIncrement((long*)(t11));
                           }
-                          v1072 = (__int64)(*(__int64*)((char*)(v1056) + 40));
-                          v1073 = (__int64)(v1056);
-                          v1074 = (__int64)(*(__int64*)((char*)(v1072)));
-                          ((NiNode*)(v1072))->DetachChild((__int64)(v1073));
+                          v1072 = *(__int64*)((char*)(v1056) + 40);
+                          v1073 = v1056;
+                          v1074 = *(__int64*)((char*)(v1072));
+                          ((NiNode*)(v1072))->DetachChild(v1073);
                           if (v1071 != (__int64)0) {
                               *(__int64*)((char*)(v1071) + 264) &= (__int64)(-1073741825);
-                              v1088 = (unsigned int)((int)(-1));
-                              v1089 = (__int64)(v1071);
+                              v1088 = (unsigned int)(-1);
+                              v1089 = v1071;
                               BSFadeNode_UpdateGeomArray((void*)(v1089), 0xffffffffu);
-                              t20 = (__int64)((__int64)&*(int*)((char*)(v1071) + 8));
+                              t20 = (__int64)&*(int*)((char*)(v1071) + 8);
                               t22 = (int)_InterlockedDecrement((long*)(t20));
-                              if (t22 == (int)0) {
-                                  v1103 = (__int64)(*(__int64*)((char*)(v1071)));
-                                  v1104 = (__int64)(v1071);
+                              if (t22 == 0) {
+                                  v1103 = *(__int64*)((char*)(v1071));
+                                  v1104 = v1071;
                                   reinterpret_cast<BSFadeNode*>(v1104)->DeleteThis();
                               }
                           }
                       }
                   }
-                  i = (unsigned int)(i + (unsigned int)1);
+                  i = i + (unsigned int)1;
               } while (i < (unsigned int)*(int*)((char*)(v1009) + 8616));
           }
-          v1119 = (__int64)(*(__int64*)((char*)(v1009) + 8600));
+          v1119 = *(__int64*)((char*)(v1009) + 8600);
           if (v1119 != (__int64)0) {
               v1120 = (unsigned int)(*(int*)((char*)(v1009) + 8616));
               if (v1120 != (unsigned int)0) {
-                  v1121 = (unsigned int)(v1120);
+                  v1121 = v1120;
                   do {
-                      v1122 = (__int64)(*(__int64*)((char*)(v1119)));
+                      v1122 = *(__int64*)((char*)(v1119));
                       if (v1122 != (__int64)0) {
-                          t29 = (__int64)((__int64)&*(int*)((char*)(v1122) + 8));
+                          t29 = (__int64)&*(int*)((char*)(v1122) + 8);
                           t31 = (int)_InterlockedDecrement((long*)(t29));
-                          if (t31 == (int)0) {
-                              v1123 = (__int64)(*(__int64*)((char*)(v1122)));
+                          if (t31 == 0) {
+                              v1123 = *(__int64*)((char*)(v1122));
                               ((NiRefObject*)(v1122))->DeleteThis();
                           }
                       }
-                      v1119 = (__int64)(v1119 + (__int64)8);
-                      v1121 = (__int64)(v1121 - (__int64)1);
+                      v1119 = v1119 + (__int64)8;
+                      v1121 = v1121 - (__int64)1;
                   } while (v1121 != (__int64)0);
               }
-              v1137 = (__int64)(v1009 + (__int64)8600);
-              BSTArrayHeapAllocator_Deallocate((__int64)(v1137));
+              v1137 = v1009 + (__int64)8600;
+              BSTArrayHeapAllocator_Deallocate(v1137);
               *(int*)((char*)(v1009) + 8616) = (int)((unsigned int)(v1007));
           }
       }
-      v1153 = (__int64)((__int64)&v_lh0);
-      v1154 = (__int64)(v1009 + (__int64)8576);
-      BSTArray_ForEach_BGSDecalEmitter((__int64)(v1154), (__int64)(v1153));
-      if ((__int64)*(__int64*)((char*)(v1009) + 8576) != v1007) {
-          v1168 = (__int64)(v1009 + (__int64)8576);
-          BSTArrayHeapAllocator_Deallocate((__int64)(v1168));
+      v1153 = (__int64)&v_lh0;
+      v1154 = v1009 + (__int64)8576;
+      BSTArray_ForEach_BGSDecalEmitter(v1154, v1153);
+      if (*(__int64*)((char*)(v1009) + 8576) != v1007) {
+          v1168 = v1009 + (__int64)8576;
+          BSTArrayHeapAllocator_Deallocate(v1168);
           *(int*)((char*)(v1009) + 8592) = (int)((unsigned int)(v1007));
       }
-      v1182 = (__int64)(v1009 + (__int64)8688);
-      v1183 = (unsigned int)((unsigned int)0);
-      v1184 = (unsigned int)((int)252);
+      v1182 = v1009 + (__int64)8688;
+      v1183 = (unsigned int)0;
+      v1184 = (unsigned int)(252);
     }
     memset((void*)(v1009 + 8688), 0, 0xfc);
 }

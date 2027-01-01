@@ -5160,75 +5160,75 @@ int Workshop_lambda_9dace970_operator_call(__int64 self, __int64 arspItemSnapPoi
     __int64 v_l8;
     unsigned char t9;
     __int64 v_w_rsp;
-    v1004 = (__int64)((__int64)(self));
-    v1005 = (__int64)((__int64)(arspItemSnapPoint));
-    v1006 = (__int64)((__int64)(arspItemSnapPoint));
-    v1011 = (unsigned char)IsValidSnapPoint((__int64)(v1005));
-    v1020 = (unsigned int)((unsigned int)0);
+    v1004 = self;
+    v1005 = arspItemSnapPoint;
+    v1006 = arspItemSnapPoint;
+    v1011 = IsValidSnapPoint(v1005);
+    v1020 = (unsigned int)0;
     if (v1011 != (unsigned char)0) {
-        v1021 = (__int64)(*(__int64*)((char*)(v1004) + 8));
-        v1022 = (__int64)(*(__int64*)((char*)(v1004)));
-        *(__int64*)((char*)((__int64)&lframe) + 48) = (__int64)(v1006);
-        *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1021);
-        v1023 = (__int64)(*(__int64*)((char*)(v1004) + 16));
-        *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1022);
-        *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)(v1023);
-        v1024 = (__int64)(*(__int64*)((char*)(v1004) + 24));
-        v_lh0 = (__int64)(v1020);
-        *(__int64*)((char*)((__int64)&lframe) + 40) = (__int64)(v1024);
-        v1025 = (__int64)(*(__int64*)((char*)(v1004) + 32));
-        *(__int64*)((char*)((__int64)&lframe) + 56) = (__int64)(v1025);
-        v1026 = (__int64)(*(__int64*)((char*)(v1004) + 40));
-        *(__int64*)((char*)((__int64)&lframe) + 64) = (__int64)(v1026);
-        v1027 = (__int64)(*(__int64*)((char*)(v1004) + 48));
-        *(__int64*)((char*)((__int64)&lframe) + 72) = (__int64)(v1027);
-        v1028 = (__int64)(*(__int64*)((char*)(v1004) + 56));
-        *(__int64*)((char*)((__int64)&lframe) + 80) = (__int64)(v1028);
-        v1029 = (__int64)(*(__int64*)((char*)(v1004) + 64));
-        *(__int64*)((char*)((__int64)&lframe) + 88) = (__int64)(v1029);
-        v1030 = (__int64)(*(__int64*)((char*)(v1004) + 72));
-        *(__int64*)((char*)((__int64)&lframe) + 96) = (__int64)(v1030);
-        v1031 = (__int64)(*(__int64*)((char*)(v1004) + 80));
-        *(__int64*)((char*)((__int64)&lframe) + 104) = (__int64)(v1031);
+        v1021 = *(__int64*)((char*)(v1004) + 8);
+        v1022 = *(__int64*)((char*)(v1004));
+        *(__int64*)((char*)((__int64)&lframe) + 48) = v1006;
+        *(__int64*)((char*)((__int64)&lframe) + 24) = v1021;
+        v1023 = *(__int64*)((char*)(v1004) + 16);
+        *(__int64*)((char*)((__int64)&lframe) + 16) = v1022;
+        *(__int64*)((char*)((__int64)&lframe) + 32) = v1023;
+        v1024 = *(__int64*)((char*)(v1004) + 24);
+        v_lh0 = v1020;
+        *(__int64*)((char*)((__int64)&lframe) + 40) = v1024;
+        v1025 = *(__int64*)((char*)(v1004) + 32);
+        *(__int64*)((char*)((__int64)&lframe) + 56) = v1025;
+        v1026 = *(__int64*)((char*)(v1004) + 40);
+        *(__int64*)((char*)((__int64)&lframe) + 64) = v1026;
+        v1027 = *(__int64*)((char*)(v1004) + 48);
+        *(__int64*)((char*)((__int64)&lframe) + 72) = v1027;
+        v1028 = *(__int64*)((char*)(v1004) + 56);
+        *(__int64*)((char*)((__int64)&lframe) + 80) = v1028;
+        v1029 = *(__int64*)((char*)(v1004) + 64);
+        *(__int64*)((char*)((__int64)&lframe) + 88) = v1029;
+        v1030 = *(__int64*)((char*)(v1004) + 72);
+        *(__int64*)((char*)((__int64)&lframe) + 96) = v1030;
+        v1031 = *(__int64*)((char*)(v1004) + 80);
+        *(__int64*)((char*)((__int64)&lframe) + 104) = v1031;
         if (v1022 != (__int64)0) {
-            v1032 = (__int64)(*(__int64*)((char*)(v1022)));
-            v1037 = (__int64)((TESObjectREFR*)(v1022))->s140();
+            v1032 = *(__int64*)((char*)(v1022));
+            v1037 = ((TESObjectREFR*)(v1022))->s140();
             if (v1037 != (__int64)0) {
-                v1046 = (__int64)((__int64)BSConnectPoint_Parents_TagS);
-                v1047 = (__int64)(v1037);
-                extraData = (__int64)NiObjectNET_GetExtraData((__int64)(v1047), (__int64)(v1046));
-                v1061 = (__int64)(extraData);
+                v1046 = (__int64)BSConnectPoint_Parents_TagS;
+                v1047 = v1037;
+                extraData = NiObjectNET_GetExtraData(v1047, v1046);
+                v1061 = extraData;
                 if (extraData != (__int64)0) {
-                    v1062 = (unsigned int)((int)(*(int*)anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_251b328c));
+                    v1062 = (unsigned int)(*(int*)anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_251b328c);
                     t9 = (unsigned char)((unsigned char)(v1062) & (unsigned char)1);
                     if (t9 == (unsigned char)0) {
-                        v1063 = (unsigned int)(v1062 | (unsigned int)1);
-                        v1064 = (__int64)((__int64)"WorkshopConnectPoints");
+                        v1063 = v1062 | (unsigned int)1;
+                        v1064 = (__int64)"WorkshopConnectPoints";
                         *(int*)anonymous_namespace_ForEachConnectPoint_local_static_guard_lambda_251b328c = (int)(v1063);
-                        v1065 = (__int64)((__int64)anonymous_namespace_ForEachConnectPoint_lambda_251b328c_parentNameStr);
-                        BSFixedString_ctor_char((__int64)(v1065), (__int64)(v1064));
-                        v1079 = (__int64)((__int64)atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_251b328c);
-                        atexit_atonexit((__int64)(v1079));
+                        v1065 = (__int64)anonymous_namespace_ForEachConnectPoint_lambda_251b328c_parentNameStr;
+                        BSFixedString_ctor_char(v1065, v1064);
+                        v1079 = (__int64)atexit_anonymous_namespace_ForEachConnectPoint_parentNameStr_lambda_251b328c;
+                        atexit_atonexit(v1079);
                     }
-                    v1093 = (__int64)((__int64)&v_lh0);
-                    v1094 = (__int64)(v1061 + (__int64)24);
-                    v1095 = (__int64)((__int64)&lframe);
-                    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1093);
-                    v1096 = (__int64)((__int64)&lframe + (__int64)16);
-                    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1096);
-                    BSTArray_ForEach_lambda_aad38bcc((__int64)(v1094), (__int64)(v1095));
+                    v1093 = (__int64)&v_lh0;
+                    v1094 = v1061 + (__int64)24;
+                    v1095 = (__int64)&lframe;
+                    *(__int64*)((char*)((__int64)&lframe)) = v1093;
+                    v1096 = (__int64)&lframe + (__int64)16;
+                    *(__int64*)((char*)((__int64)&lframe) + 8) = v1096;
+                    BSTArray_ForEach_lambda_aad38bcc(v1094, v1095);
                 }
             }
         }
     }
-    v1110 = (__int64)(*(__int64*)((char*)(v1004) + 56));
-    v1111 = (__int64)((__int64)&v_l8);
-    v1112 = (__int64)(*(__int64*)((char*)(v1111) + 24));
-    v1113 = (__int64)(*(__int64*)((char*)(v1111) + 32));
-    v1114 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1110)) == (unsigned char)(v1020));
-    v1115 = (unsigned int)(v1114);
-    v_w_rsp = (__int64)(v1111);
-    return (int)((int)(v1115));
+    v1110 = *(__int64*)((char*)(v1004) + 56);
+    v1111 = (__int64)&v_l8;
+    v1112 = *(__int64*)((char*)(v1111) + 24);
+    v1113 = *(__int64*)((char*)(v1111) + 32);
+    v1114 = (unsigned char)(*(unsigned char*)((char*)(v1110)) == (unsigned char)(v1020));
+    v1115 = v1114;
+    v_w_rsp = v1111;
+    return (int)(v1115);
 }
 }   // namespace ns_Workshop_lambda_9dace970_operator_call
 
@@ -14399,29 +14399,29 @@ int Workshop_lambda_7a779191_helper_func_cdecl(__int64 arGrid, __int64 abRemove)
     unsigned char v1004;
     {
     unsigned int v1053;
-    v1002 = (__int64)(*(__int64*)((char*)((__int64)(arGrid))));
+    v1002 = *(__int64*)((char*)(arGrid));
     {
           unsigned int& v1003_in1 = v1003;
           __int64 v1002_in1 = v1002;
           unsigned char& v1004_in1 = v1004;
           v1003_in1 = (unsigned int)(*(int*)((char*)(v1002_in1) + 12));
-          v1004_in1 = (bool)(v1003_in1 == (unsigned int)*(int*)((char*)(v1002_in1) + 16));
+          v1004_in1 = v1003_in1 == (unsigned int)*(int*)((char*)(v1002_in1) + 16);
       }
-    *(unsigned char*)((char*)((__int64)(abRemove))) = (unsigned char)(v1004);
+    *(unsigned char*)((char*)(abRemove)) = v1004;
     if (v1004 != (unsigned char)0) {
-        v1005 = (__int64)(*(__int64*)((char*)((__int64)(arGrid))));
+        v1005 = *(__int64*)((char*)(arGrid));
         if (v1005 != (__int64)0) {
-            v1006 = (__int64)(v1005);
-            PowerUtils_PowerGrid_dtor((__int64)(v1006), (__int64)((__int64)(abRemove)), (unsigned char)(v1004));
-            if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                v1020 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                v1021 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                MemoryManager_UpdateInitState((__int64)(v1021), (__int64)(v1020));
+            v1006 = v1005;
+            PowerUtils_PowerGrid_dtor(v1006, abRemove, v1004);
+            if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                v1020 = (__int64)MemoryManager_Instance_uiinitFence;
+                v1021 = (__int64)MemoryManager_Instance_cbuffer;
+                MemoryManager_UpdateInitState(v1021, v1020);
             }
-            v1035 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            v1036 = (unsigned int)((unsigned int)0);
-            v1037 = (__int64)(v1005);
-            MemoryManager_Deallocate((__int64)(v1035), (__int64)(v1037), (int)((int)(v1036)));
+            v1035 = (__int64)MemoryManager_Instance_cbuffer;
+            v1036 = (unsigned int)0;
+            v1037 = v1005;
+            MemoryManager_Deallocate(v1035, v1037, (int)(v1036));
         }
     }
     return BSContainer::Continue;
@@ -14537,55 +14537,55 @@ void WriteReference(layout::BSFile* arFile, layout::TESObjectREFR* arRefr)
                 worldSpace2 = TESObjectREFR_GetWorldSpace((__int64)(v1019));
                 v1033 = (unsigned int)(static_cast<int>(worldSpace2->iFormID));
             } else {
-                v1033 = (unsigned int)((unsigned int)0);
+                v1033 = (unsigned int)0;
             }
             v1034 = arRefr->pParentCell;
             *(int*)((char*)((__int64)&lframe)) = (int)(v1033);
-            v1035 = (__int64)((__int64)&v_lh1);
+            v1035 = (__int64)&v_lh1;
             v1036 = (unsigned int)(static_cast<int>(v1034->iFormID));
             v1037 = arRefr->data.pObjectReference;
-            v1038 = (unsigned int)((int)4);
+            v1038 = (unsigned int)(4);
             v_lh3 = (int)(v1036);
             v1039 = (unsigned int)(static_cast<int>(v1037->iFormID));
             v1040 = (unsigned int)(static_cast<int>(arRefr->iFormID));
             v_lh1 = (int)(v1040);
-            v1041 = (__int64)(*(__int64*)((char*)(arFile)));
+            v1041 = *(__int64*)((char*)(arFile));
             v_lh2 = (int)(v1039);
             v1042 = arFile;
-            v1047 = (__int64)((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1041) + 48)))((__int64)(v1042), (__int64)(v1035), (int)((int)(v1038)));
-            v1056 = (__int64)((__int64)&v_lh2);
-            v1057 = (unsigned int)((int)4);
+            v1047 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1041) + 48)))((__int64)(v1042), v1035, (int)(v1038));
+            v1056 = (__int64)&v_lh2;
+            v1057 = (unsigned int)(4);
             arFile->m_uiAbsoluteCurrentPos += v1047;
-            arFile->uiResult = (__int64)(v1047);
-            v1058 = (__int64)(*(__int64*)((char*)(arFile)));
+            arFile->uiResult = v1047;
+            v1058 = *(__int64*)((char*)(arFile));
             v1059 = arFile;
-            v1064 = (__int64)((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1058) + 48)))((__int64)(v1059), (__int64)(v1056), (int)((int)(v1057)));
-            v1073 = (__int64)((__int64)&v_lh3);
-            v1074 = (unsigned int)((int)4);
+            v1064 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1058) + 48)))((__int64)(v1059), v1056, (int)(v1057));
+            v1073 = (__int64)&v_lh3;
+            v1074 = (unsigned int)(4);
             arFile->m_uiAbsoluteCurrentPos += v1064;
-            arFile->uiResult = (__int64)(v1064);
-            v1075 = (__int64)(*(__int64*)((char*)(arFile)));
+            arFile->uiResult = v1064;
+            v1075 = *(__int64*)((char*)(arFile));
             v1076 = arFile;
-            v1081 = (__int64)((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1075) + 48)))((__int64)(v1076), (__int64)(v1073), (int)((int)(v1074)));
-            v1090 = (__int64)((__int64)&lframe);
-            v1091 = (unsigned int)((int)4);
+            v1081 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1075) + 48)))((__int64)(v1076), v1073, (int)(v1074));
+            v1090 = (__int64)&lframe;
+            v1091 = (unsigned int)(4);
             arFile->m_uiAbsoluteCurrentPos += v1081;
-            arFile->uiResult = (__int64)(v1081);
-            v1092 = (__int64)(*(__int64*)((char*)(arFile)));
+            arFile->uiResult = v1081;
+            v1092 = *(__int64*)((char*)(arFile));
             v1093 = arFile;
-            v1098 = (__int64)((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1092) + 48)))((__int64)(v1093), (__int64)(v1090), (int)((int)(v1091)));
-            v1107 = (__int64)((__int64)&lframe + (__int64)16);
+            v1098 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1092) + 48)))((__int64)(v1093), v1090, (int)(v1091));
+            v1107 = (__int64)&lframe + (__int64)16;
             v1108 = arRefr;
-            v1109 = (float)((float)(*(float*)real_3f800000_global));
-            *(float*)((char*)((__int64)&lframe) + 76) = (float)(v1109);
+            v1109 = *(float*)real_3f800000_global;
+            *(float*)((char*)((__int64)&lframe) + 76) = v1109;
             arFile->m_uiAbsoluteCurrentPos += v1098;
-            arFile->uiResult = (__int64)(v1098);
-            TESObjectREFR_GetTransform((__int64)(v1108), (__int64)(v1107));
-            v1123 = (__int64)(*(__int64*)((char*)(arFile)));
-            v1124 = (__int64)((__int64)&lframe + (__int64)16);
-            v1125 = (unsigned int)((int)64);
+            arFile->uiResult = v1098;
+            TESObjectREFR_GetTransform((__int64)(v1108), v1107);
+            v1123 = *(__int64*)((char*)(arFile));
+            v1124 = (__int64)&lframe + (__int64)16;
+            v1125 = (unsigned int)(64);
             v1126 = arFile;
-            v1131 = (__int64)((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1123) + 48)))((__int64)(v1126), (__int64)(v1124), (int)((int)(v1125)));
+            v1131 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1123) + 48)))((__int64)(v1126), v1124, (int)(v1125));
             arFile->m_uiAbsoluteCurrentPos += v1131;
         }
     }

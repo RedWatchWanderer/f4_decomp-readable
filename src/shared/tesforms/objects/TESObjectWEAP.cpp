@@ -2943,12 +2943,12 @@ void TESObjectWEAP_SetOverrideProjectile(__int64 self, __int64 apProj)
         int v1004;
         {
           __int64 v_lh0;
-          v1001 = (__int64)((__int64)(apProj));
-          v1002 = (__int64)((__int64)(self) + (__int64)408);
-          v1003 = (__int64)((__int64)&v_lh0);
+          v1001 = apProj;
+          v1002 = self + (__int64)408;
+          v1003 = (__int64)&v_lh0;
         }
-        v1004 = (unsigned int)((unsigned int)0);
-        SetRangedData_lambda_9a19d451_BGSProjectile((__int64)(v1003), (__int64)(v1002), (int)((int)(v1004)), (__int64)(v1001));
+        v1004 = (unsigned int)0;
+        SetRangedData_lambda_9a19d451_BGSProjectile(v1003, v1002, v1004, v1001);
       }
     }
     return;

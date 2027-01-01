@@ -2699,38 +2699,38 @@ void TESNPC_StoreUniqueActor(__int64 apActor)
     unsigned char tESNPC2;
     __int64 v1099;
     Actor* pprevActor;
-    originalObjectReference = (__int64)TESObjectREFR_GetOriginalObjectReference();
-    v1015 = (__int64)((__int64)UniqueActorLock);
-    v1016 = (__int64)(originalObjectReference);
-    pnpc = (__int64)(originalObjectReference);
-    BSReadWriteLock_LockForWrite((__int64)(v1015));
-    v1030 = (__int64)((__int64)&v_lh1);
-    v1031 = (unsigned int)((unsigned int)0);
-    v1032 = (__int64)(v1016);
-    BSCRC32_GenerateCRC_uint64((void*)((__int64)(v1030)), (__int64)(v1032), (int)((int)(v1031)));
+    originalObjectReference = TESObjectREFR_GetOriginalObjectReference();
+    v1015 = (__int64)UniqueActorLock;
+    v1016 = originalObjectReference;
+    pnpc = originalObjectReference;
+    BSReadWriteLock_LockForWrite(v1015);
+    v1030 = (__int64)&v_lh1;
+    v1031 = (unsigned int)0;
+    v1032 = v1016;
+    BSCRC32_GenerateCRC_uint64((void*)(v1030), v1032, (int)(v1031));
     v1046 = (unsigned int)(v_lh1);
-    v1047 = (__int64)((__int64)(*(__int64*)UniqueActorMap_pTable));
-    v1048 = (__int64)((__int64)&pprevActor);
-    v1049 = (__int64)((__int64)&pnpc);
-    v1050 = (__int64)((__int64)UniqueActorMap_at_8);
-    v1051 = (__int64)((__int64)&apActor);
-    v1052 = (unsigned int)(v1046);
-    tESNPC = (__int64)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESNPC_Actor_TESNPC((__int64)(v1050), (__int64)(v1047), (int)((int)(v1052)), (void*)((__int64)(v1049)), (void*)((__int64)(v1051)), (void*)((__int64)(v1048)));
+    v1047 = *(__int64*)UniqueActorMap_pTable;
+    v1048 = (__int64)&pprevActor;
+    v1049 = (__int64)&pnpc;
+    v1050 = (__int64)UniqueActorMap_at_8;
+    v1051 = (__int64)&apActor;
+    v1052 = v1046;
+    tESNPC = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESNPC_Actor_TESNPC(v1050, v1047, (int)(v1052), (void*)(v1049), (void*)(v1051), (void*)(v1048));
     if ((unsigned char)(tESNPC) == (unsigned char)0) {
         do {
-            v1066 = (__int64)((__int64)UniqueActorMap_at_8);
-            BSTScatterTableBase_Rehash_TESNPC_Actor((__int64)(v1066));
-            v1080 = (__int64)((__int64)(*(__int64*)UniqueActorMap_pTable));
-            v1081 = (__int64)((__int64)&pprevActor);
-            v1082 = (__int64)((__int64)&apActor);
-            v1083 = (__int64)((__int64)&pnpc);
-            v1084 = (__int64)((__int64)UniqueActorMap_at_8);
-            v1085 = (unsigned int)(v1046);
-            tESNPC2 = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESNPC_Actor_TESNPC((__int64)(v1084), (__int64)(v1080), (int)((int)(v1085)), (void*)((__int64)(v1083)), (void*)((__int64)(v1082)), (void*)((__int64)(v1081)));
+            v1066 = (__int64)UniqueActorMap_at_8;
+            BSTScatterTableBase_Rehash_TESNPC_Actor(v1066);
+            v1080 = *(__int64*)UniqueActorMap_pTable;
+            v1081 = (__int64)&pprevActor;
+            v1082 = (__int64)&apActor;
+            v1083 = (__int64)&pnpc;
+            v1084 = (__int64)UniqueActorMap_at_8;
+            v1085 = v1046;
+            tESNPC2 = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESNPC_Actor_TESNPC(v1084, v1080, (int)(v1085), (void*)(v1083), (void*)(v1082), (void*)(v1081));
         } while (tESNPC2 == (unsigned char)0);
     }
-    v1099 = (__int64)((__int64)UniqueActorLock);
-    BSReadWriteLock_UnlockWrite((__int64)(v1099));
+    v1099 = (__int64)UniqueActorLock;
+    BSReadWriteLock_UnlockWrite(v1099);
     return;
 }
 }   // namespace ns_TESNPC_StoreUniqueActor
@@ -2821,80 +2821,80 @@ unsigned char TESNPC_AddMorphPreset(layout::TESNPC* self, unsigned int auiPreset
     unsigned char noOpPreviousValueFunctor2;
     unsigned int v1141;
     __int64 v_lh3;
-    afValue = (float)((float)(afValue));
+    afValue = afValue;
     v1004 = self;
     v1005 = self->pFormRace;
-    v1006 = (unsigned int)((unsigned int)(auiPresetID));
-    v_lh0 = (unsigned char)((unsigned char)0);
+    v1006 = auiPresetID;
+    v_lh0 = (unsigned char)0;
     if (v1005 != (__int64)0) {
-        morphPreset = (__int64)TESRace_GetMorphPreset((__int64)(v1005));
+        morphPreset = TESRace_GetMorphPreset((__int64)(v1005));
         if (morphPreset != (__int64)0) {
             v1020 = v1004->pFormRace;
-            v1021 = (unsigned int)(v1006);
-            ownerMorphGroupForPreset = (__int64)TESRace_GetOwnerMorphGroupForPreset((__int64)(v1020), (int)((int)(v1021)));
+            v1021 = v1006;
+            ownerMorphGroupForPreset = TESRace_GetOwnerMorphGroupForPreset((__int64)(v1020), (int)(v1021));
             v1035 = v1004->pMorphSliderValues;
-            *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(ownerMorphGroupForPreset);
+            *(__int64*)((char*)((__int64)&lframe) + 8) = ownerMorphGroupForPreset;
             if (v1035 != (__int64)0) {
-                v1036 = (__int64)((__int64)&lframe + (__int64)8);
-                v1037 = (__int64)((__int64)&lframe + (__int64)16);
-                v1038 = (__int64)(reinterpret_cast<__int64>(v1035) + (__int64)8);
-                *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1036);
-                v1039 = (__int64)((__int64)&v_lh0);
+                v1036 = (__int64)&lframe + (__int64)8;
+                v1037 = (__int64)&lframe + (__int64)16;
+                v1038 = reinterpret_cast<__int64>(v1035) + (__int64)8;
+                *(__int64*)((char*)((__int64)&lframe) + 24) = v1036;
+                v1039 = (__int64)&v_lh0;
                 *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1004);
-                *(__int64*)((char*)((__int64)&lframe) + 32) = (__int64)(v1039);
-                BSTScatterTableBase_ForEachImpl_lambda_515a81c7((__int64)(v1038), (__int64)(v1037));
+                *(__int64*)((char*)((__int64)&lframe) + 32) = v1039;
+                BSTScatterTableBase_ForEachImpl_lambda_515a81c7(v1038, v1037);
             }
             v1053 = (unsigned int)(v_lh0);
             if ((unsigned char)(v1053) == (unsigned char)0) {
                 return (unsigned char)(v1053 & 0xff);
             }
             if ((__int64)v1004->pMorphSliderValues == (__int64)0) {
-                v1054 = (unsigned int)((int)48);
-                v1059 = (__int64)operator_new((int)((int)(v1054)));
-                v1068 = (unsigned int)((unsigned int)0);
+                v1054 = (unsigned int)(48);
+                v1059 = operator_new((int)(v1054));
+                v1068 = (unsigned int)0;
                 if (v1059 != (__int64)0) {
-                    v1069 = (__int64)((__int64)BSTScatterTableKernel_deadbeef_uint_float);
-                    *(__int64*)((char*)(v1059) + 12) = (__int64)(v1068);
+                    v1069 = (__int64)BSTScatterTableKernel_deadbeef_uint_float;
+                    *(__int64*)((char*)(v1059) + 12) = v1068;
                     *(int*)((char*)(v1059) + 20) = (int)((unsigned int)(v1068));
-                    *(__int64*)((char*)(v1059) + 24) = (__int64)(v1069);
-                    *(__int64*)((char*)(v1059) + 40) = (__int64)(v1068);
+                    *(__int64*)((char*)(v1059) + 24) = v1069;
+                    *(__int64*)((char*)(v1059) + 40) = v1068;
                 } else {
-                    v1059 = (__int64)(v1068);
+                    v1059 = v1068;
                 }
-                v1004->pMorphSliderValues = reinterpret_cast<layout::BSTHashMap_unsigned_int_float*>((__int64)(v1059));
+                v1004->pMorphSliderValues = reinterpret_cast<layout::BSTHashMap_unsigned_int_float*>(v1059);
             }
             v1070 = v1004->pMorphSliderValues;
-            v1071 = (__int64)((__int64)&lframe);
-            v1072 = (unsigned int)((unsigned int)0);
-            v1073 = (unsigned int)(v1006);
-            v1074 = (__int64)(reinterpret_cast<__int64>(v1070) + (__int64)8);
-            BSCRC32_GenerateCRC_2((__int64)(v1071), (int)((int)(v1073)), (int)((int)(v1072)));
+            v1071 = (__int64)&lframe;
+            v1072 = (unsigned int)0;
+            v1073 = v1006;
+            v1074 = reinterpret_cast<__int64>(v1070) + (__int64)8;
+            BSCRC32_GenerateCRC_2(v1071, (int)(v1073), (int)(v1072));
             v1088 = (unsigned int)(*(int*)((char*)((__int64)&lframe)));
-            v1089 = (__int64)(*(__int64*)((char*)(v1074) + 32));
-            v1090 = (__int64)((__int64)&v_lh3);
-            v1091 = (__int64)((__int64)&auiPresetID);
-            v1092 = (unsigned int)(v1088);
-            v1093 = (__int64)((__int64)&afValue);
-            v1094 = (__int64)(v1074);
-            noOpPreviousValueFunctor = (unsigned char)BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor((__int64)(v1094), (__int64)(v1089), (int)((int)(v1092)), (__int64)(v1091), (__int64)(v1093), (__int64)(v1090));
+            v1089 = *(__int64*)((char*)(v1074) + 32);
+            v1090 = (__int64)&v_lh3;
+            v1091 = (__int64)&auiPresetID;
+            v1092 = v1088;
+            v1093 = (__int64)&afValue;
+            v1094 = v1074;
+            noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1094, v1089, (int)(v1092), v1091, v1093, v1090);
             if (noOpPreviousValueFunctor == (unsigned char)0) {
                 do {
-                    v1108 = (__int64)(v1074);
-                    BSTScatterTableBase_Rehash_uint_float((__int64)(v1108));
-                    v1122 = (__int64)(*(__int64*)((char*)(v1074) + 32));
-                    v1123 = (__int64)((__int64)&v_lh3);
-                    v1124 = (__int64)((__int64)&afValue);
-                    v1125 = (__int64)((__int64)&auiPresetID);
-                    v1126 = (unsigned int)(v1088);
-                    v1127 = (__int64)(v1074);
-                    noOpPreviousValueFunctor2 = (unsigned char)BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor((__int64)(v1127), (__int64)(v1122), (int)((int)(v1126)), (__int64)(v1125), (__int64)(v1124), (__int64)(v1123));
+                    v1108 = v1074;
+                    BSTScatterTableBase_Rehash_uint_float(v1108);
+                    v1122 = *(__int64*)((char*)(v1074) + 32);
+                    v1123 = (__int64)&v_lh3;
+                    v1124 = (__int64)&afValue;
+                    v1125 = (__int64)&auiPresetID;
+                    v1126 = v1088;
+                    v1127 = v1074;
+                    noOpPreviousValueFunctor2 = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1127, v1122, (int)(v1126), v1125, v1124, v1123);
                 } while (noOpPreviousValueFunctor2 == (unsigned char)0);
             }
         }
         v1141 = (unsigned int)(v_lh0);
         return (unsigned char)(v1141);
     }
-    v1053 = (unsigned char)((unsigned char)0);
+    v1053 = (unsigned char)0;
     return (unsigned char)(v1053);
 }
 }   // namespace ns_TESNPC_AddMorphPreset
@@ -3464,42 +3464,42 @@ void TESNPC_GetFacialBoneRegionTransform(layout::TESNPC* self, unsigned int auiR
     v1004 = self;
     v1005 = self->pFacialBoneRegionSliderValues;
     v1006 = arTransform;
-    v1007 = (unsigned int)((unsigned int)(auiRegionID));
+    v1007 = auiRegionID;
     if (v1005 != (__int64)0) {
-        v1008 = (__int64)((__int64)&auiRegionID);
-        v1009 = (__int64)(reinterpret_cast<__int64>(v1005) + (__int64)8);
-        transform = (unsigned char)BSTScatterTableBase_GetAtImpl_Transform((__int64)(v1009), (__int64)(v1008));
+        v1008 = (__int64)&auiRegionID;
+        v1009 = reinterpret_cast<__int64>(v1005) + (__int64)8;
+        transform = BSTScatterTableBase_GetAtImpl_Transform(v1009, v1008);
         if (transform != (unsigned char)0) return;
     }
     v1023 = v1004->pFormRace;
     if (v1023 != (__int64)0) {
-        v1024 = (unsigned int)(v1007);
-        uint = (__int64)TESRace_GetFacialBoneRegion_uint((__int64)(v1023), (int)((int)(v1024)));
+        v1024 = v1007;
+        uint = TESRace_GetFacialBoneRegion_uint((__int64)(v1023), (int)(v1024));
         if (uint != (__int64)0) {
-            v1038 = (__int64)(uint);
+            v1038 = uint;
             v1039 = v1006;
-            BGSCharacterMorph_Transform_operator_assign((__int64)(v1039), (__int64)(v1038));
+            BGSCharacterMorph_Transform_operator_assign((__int64)(v1039), v1038);
             return;
         }
     }
-    v1043 = (float)((float)(*(float*)NiPoint3_ZERO));
-    v1006->kPosition.x = (float)(v1043);
-    v1044 = (float)((float)(*(float*)NiPoint3_ZERO_y));
-    v1006->kPosition.y = (float)(v1044);
-    v1045 = (float)((float)(*(float*)NiPoint3_ZERO_z));
-    v1006->kPosition.z = (float)(v1045);
-    v1046 = (float)((float)(*(float*)NiPoint3_ZERO));
-    v1006->kRotation.x = (float)(v1046);
-    v1047 = (float)((float)(*(float*)NiPoint3_ZERO_y));
-    v1006->kRotation.y = (float)(v1047);
-    v1048 = (float)((float)(*(float*)NiPoint3_ZERO_z));
-    v1006->kRotation.z = (float)(v1048);
-    v1049 = (float)((float)(*(float*)NiPoint3_ZERO));
-    v1006->kScale.x = (float)(v1049);
-    v1050 = (float)((float)(*(float*)NiPoint3_ZERO_y));
-    v1006->kScale.y = (float)(v1050);
-    v1051 = (float)((float)(*(float*)NiPoint3_ZERO_z));
-    v1006->kScale.z = (float)(v1051);
+    v1043 = *(float*)NiPoint3_ZERO;
+    v1006->kPosition.x = v1043;
+    v1044 = *(float*)NiPoint3_ZERO_y;
+    v1006->kPosition.y = v1044;
+    v1045 = *(float*)NiPoint3_ZERO_z;
+    v1006->kPosition.z = v1045;
+    v1046 = *(float*)NiPoint3_ZERO;
+    v1006->kRotation.x = v1046;
+    v1047 = *(float*)NiPoint3_ZERO_y;
+    v1006->kRotation.y = v1047;
+    v1048 = *(float*)NiPoint3_ZERO_z;
+    v1006->kRotation.z = v1048;
+    v1049 = *(float*)NiPoint3_ZERO;
+    v1006->kScale.x = v1049;
+    v1050 = *(float*)NiPoint3_ZERO_y;
+    v1006->kScale.y = v1050;
+    v1051 = *(float*)NiPoint3_ZERO_z;
+    v1006->kScale.z = v1051;
     return;
 }
 }   // namespace ns_TESNPC_GetFacialBoneRegionTransform

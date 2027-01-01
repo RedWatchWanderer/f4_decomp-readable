@@ -1469,7 +1469,7 @@ static inline __int64 GetParent(__int64 a1)
     __int64 v1008 = ((VM_vol*)a1)->mf0;
     __int64 v1009 = *(__int64*)((char*)(a1) + 264);
     __int64 v1010 = v1008 - 1;
-    __int64 v1012 = (unsigned int)((unsigned int)v1010 & 63u);
+    __int64 v1012 = (unsigned int)v1010 & 63u;
     __int64 v1013 = (__int64)((unsigned __int64)v1010 >> 6);
     __int64 v1014 = v1012 * 136;
     __int64 v1015 = *(__int64*)(v1009 + v1013 * 8);
@@ -1512,7 +1512,7 @@ Traits* Traits::Scaleform_GFx_AS3_ClassTraits_Traits_ctor_ClassInfo(__int64 vm, 
     v1005 = ci;
     v1006 = vm;
     v1007 = this;
-    v1017 = (*(__int64*)((char*)(vm) + 240) != 0 && *(unsigned char*)Scaleform_GFx_AS3_VMAppDomain_Enabled != 0)
+    v1017 = (*(__int64*)((char*)(vm) + 240) != 0 && *Scaleform_GFx_AS3_VMAppDomain_Enabled != 0)
         ? GetParent(vm)
         : ((Scaleform::GFx::AS3::VM*)vm)->CurrentDomain;
     retrieveParentClassTraits = Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(v1006, v1005, v1017);

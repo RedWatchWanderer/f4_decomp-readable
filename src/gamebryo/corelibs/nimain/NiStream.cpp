@@ -723,43 +723,43 @@ int NiStream_ReadMultipleLinkIDs(layout::NiStream* self)
     __int64 t9;
     v1003 = reinterpret_cast<layout::NiBinaryStream*>(self->m_pkIstr);
     v1004 = self;
-    v1005 = (__int64)((__int64)&uiNum);
-    v1006 = (__int64)(*(__int64*)((char*)(v1003)));
-    v1007 = (unsigned int)((int)4);
+    v1005 = (__int64)&uiNum;
+    v1006 = *(__int64*)((char*)(v1003));
+    v1007 = (unsigned int)(4);
     v1008 = v1003;
-    v1013 = (__int64)((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1006) + 40)))((__int64)(v1008), (__int64)(v1005), (int)((int)(v1007)));
-    v1023 = (unsigned int)((int)4);
+    v1013 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1006) + 40)))((__int64)(v1008), v1005, (int)(v1007));
+    v1023 = (unsigned int)(4);
     v1003->m_uiAbsoluteCurrentPos += v1013;
-    v1025 = (unsigned int)((int)2816);
-    v1027 = (__int64)((__int64)&lframe);
-    v1028 = (__int64)((__int64)(*(__int64*)pLinkIDBlocksAS));
-    v1029 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
+    v1025 = (unsigned int)(2816);
+    v1027 = (__int64)&lframe;
+    v1028 = *(__int64*)pLinkIDBlocksAS;
+    v1029 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     v1030 = (unsigned int)(*(int*)((char*)(v1028) + 16));
-    v1031 = (__int64)(v1028 + (__int64)24);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1029);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1028);
-    addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1031), (__int64)(v1027), (int)((int)(v1030)), (int)((int)(v1023)));
+    v1031 = v1028 + (__int64)24;
+    *(__int64*)((char*)((__int64)&lframe)) = v1029;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = v1028;
+    addUninitialized = BSTArrayBase_AddUninitialized(v1031, v1027, (int)(v1030), (int)(v1023));
     if (addUninitialized != (unsigned int)(-1)) {
-        v1045 = (unsigned int)(addUninitialized);
-        v1046 = (__int64)(*(__int64*)((char*)(v1028) + 8));
-        t9 = (__int64)(v1045 << (int)2);
-        v1047 = (__int64)(v1046 + t9);
+        v1045 = addUninitialized;
+        v1046 = *(__int64*)((char*)(v1028) + 8);
+        t9 = v1045 << 2;
+        v1047 = v1046 + t9;
         if (v1047 != (__int64)0) {
-            v1048 = (unsigned int)(uiNum);
+            v1048 = uiNum;
             *(int*)((char*)(v1047)) = (int)(v1048);
         }
     }
-    v1049 = (unsigned int)(uiNum);
-    ui = (unsigned int)((unsigned int)0);
+    v1049 = uiNum;
+    ui = (unsigned int)0;
     if (v1049 != (unsigned int)0) {
         do {
             v1051 = v1004;
             NiStream_ReadLinkID((__int64)(v1051));
-            v1049 = (unsigned int)(uiNum);
-            ui = (unsigned int)(ui + (unsigned int)1);
+            v1049 = uiNum;
+            ui = ui + (unsigned int)1;
         } while (ui < v1049);
     }
-    return (int)((int)(v1049));
+    return (int)(v1049);
 }
 }   // namespace ns_NiStream_ReadMultipleLinkIDs
 

@@ -10193,46 +10193,46 @@ __int64 Scaleform_GFx_AS3_NamespaceInstanceFactory_GetNamespace(__int64 self, in
         __int64& a2_in1 = uri;
         __int64& v1007_in1 = v1007;
         __int64& a0_in1 = self;
-        v1006_in1 = (__int64)(*(__int64*)((char*)((__int64)(a2_in1))));
-        v1007_in1 = (__int64)((__int64)(a0_in1));
+        v1006_in1 = *(__int64*)((char*)(a2_in1));
+        v1007_in1 = a0_in1;
     }
-    v1008 = (__int64)((__int64)(self) + (__int64)16);
-    *(int*)((char*)(v1006) + 24) += (int)1;
-    v1009 = (__int64)(*(__int64*)((char*)(v1008)));
+    v1008 = self + (__int64)16;
+    *(int*)((char*)(v1006) + 24) += 1;
+    v1009 = *(__int64*)((char*)(v1008));
     v1010 = (unsigned int)(*(int*)((char*)(v1006) + 24));
-    v1011 = (unsigned int)((unsigned int)0);
+    v1011 = (unsigned int)0;
     *(int*)((char*)((__int64)&key)) = (int)((unsigned int)(kind));
-    *(__int64*)((char*)((__int64)&key) + 8) = (__int64)(v1006);
+    *(__int64*)((char*)((__int64)&key) + 8) = v1006;
     if (v1009 != (__int64)0) {
         v1012 = (unsigned int)(*(int*)((char*)(v1006) + 28));
-        v1013 = (unsigned int)((unsigned int)(kind));
-        v1014 = (__int64)((__int64)&key);
-        v1015 = (unsigned int)(v1012 & (unsigned int)16777215);
-        v1016 = (unsigned int)(v1015 << (unsigned char)2);
-        v1017 = (__int64)(v1016 ^ v1013);
-        v1018 = (__int64)(v1017 & (__int64)*(__int64*)((char*)(v1009) + 8));
-        v1023 = (__int64)Scaleform_HashSetBase_findIndexCore_Namespace((__int64)(v1008), (__int64)(v1014), (__int64)(v1018));
+        v1013 = (unsigned int)(kind);
+        v1014 = (__int64)&key;
+        v1015 = v1012 & (unsigned int)16777215;
+        v1016 = v1015 << (unsigned char)2;
+        v1017 = v1016 ^ v1013;
+        v1018 = v1017 & *(__int64*)((char*)(v1009) + 8);
+        v1023 = Scaleform_HashSetBase_findIndexCore_Namespace(v1008, v1014, v1018);
         if (v1023 >= (__int64)0) {
-            v1032 = (__int64)(v1023 + v1023);
-            v1011 = (__int64)(*(__int64*)((char*)(v1009) + (v1032)*8 + 24));
+            v1032 = v1023 + v1023;
+            v1011 = *(__int64*)((char*)(v1009) + (v1032)*8 + 24);
             goto LocalL;
         }
     }
-    v1033 = (__int64)(*(__int64*)((char*)(v1007) + 24));
+    v1033 = *(__int64*)((char*)(v1007) + 24);
     if (v1033 != (__int64)0) {
-        v1034 = (__int64)(*(__int64*)((char*)(v1033) + 128));
-        v1011 = (__int64)(*(__int64*)(424 + (char*)(v1034)));
+        v1034 = *(__int64*)((char*)(v1033) + 128);
+        v1011 = *(__int64*)(424 + (char*)(v1034));
         LocalL:;
     }
 
-    v1035 = (unsigned int)(v1010 + (unsigned int)(-1));
+    v1035 = v1010 + (unsigned int)(-1);
     *(int*)((char*)(v1006) + 24) = (int)(v1035);
     if (v1035 == (unsigned int)0) {
-        v1036 = (__int64)(v1006);
-        Scaleform_GFx_ASStringNode_ReleaseNode((__int64)(v1036), (int)((int)(v1035)));
+        v1036 = v1006;
+        Scaleform_GFx_ASStringNode_ReleaseNode(v1036, (int)(v1035));
     }
-    v1053 = (__int64)(v1011);
-    return (__int64)(v1053);
+    v1053 = v1011;
+    return v1053;
 }
 }   // namespace ns_Scaleform_GFx_AS3_NamespaceInstanceFactory_GetNamespace
 

@@ -4261,7 +4261,6 @@ __int64 BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(__int64, __in
 
 __int64 BSSystemFileStreamer_Streamer_ReleaseRequest(layout::BSSystemFileStreamer_Streamer* self, __int64 apReq)
 {
-
     __int64 v1005;
     __int64 v1006;
 
@@ -4271,33 +4270,33 @@ __int64 BSSystemFileStreamer_Streamer_ReleaseRequest(layout::BSSystemFileStreame
     __int64 v1024;
     __int64 v1004;
     auto t1 = reinterpret_cast<__int64>(self->pControlRequestQueue);
-    v1004 = (__int64)(t1);
-    v1005 = (__int64)((__int64)(apReq));
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(apReq))));
+    v1004 = t1;
+    v1005 = apReq;
+    v1006 = *(__int64*)((char*)(apReq));
     __int64 v1007;
-    v1007 = (__int64)(*(__int64*)((char*)(v1006) + 112));
+    v1007 = *(__int64*)((char*)(v1006) + 112);
     {
       __int64 v1008;
-    v1008 = (__int64)(*(__int64*)((char*)(v1006) + 64));
-    v1009 = (__int64)(v1004 + (__int64)1376768);
-    v1014 = (__int64)BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer((__int64)(v1009), (__int64)(v1006));
+    v1008 = *(__int64*)((char*)(v1006) + 64);
+    v1009 = v1004 + (__int64)1376768;
+    v1014 = BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(v1009, v1006);
     if (v1007 != (__int64)0) {
         uival = (unsigned int)(*(int*)((char*)(v1007)));
         {
               __int64& v1014_in1 = v1014;
               unsigned int& v1023_in1 = uival;
               __int64& v1007_in1 = v1007;
-              v1014_in1 = (unsigned int)(v1023_in1 + (unsigned int)1);
+              v1014_in1 = v1023_in1 + (unsigned int)1;
               *(int*)((char*)(v1007_in1)) = (int)((unsigned int)(v1014_in1));
           }
     }
     if (v1008 != (__int64)0) {
-        v1024 = (__int64)(*(__int64*)((char*)(v1008)));
-        v1014 = (__int64)((__int64 (*)(__int64))((__int64)(*(__int64*)imp_SetEvent)))((__int64)(v1024));
+        v1024 = *(__int64*)((char*)(v1008));
+        v1014 = ((__int64 (*)(__int64))(*(__int64*)imp_SetEvent))(v1024);
     }
     }
-    *(__int64*)((char*)(v1005)) = (__int64)((__int64)0);
-    return (__int64)(v1014);
+    *(__int64*)((char*)(v1005)) = (__int64)0;
+    return v1014;
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_ReleaseRequest
 

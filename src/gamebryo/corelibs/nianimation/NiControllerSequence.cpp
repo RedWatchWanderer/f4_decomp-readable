@@ -843,73 +843,73 @@ float NiControllerSequence_GetKeyTimeAt_BSFixedString(NiControllerSequence* self
     unsigned char t1;
     __int64 t7;
     __int64 t22;
-    v1007 = (unsigned int)((int)(*(int*)BSFixedString_QEmptyString_local_static_guard));
+    v1007 = (unsigned int)(*(int*)BSFixedString_QEmptyString_local_static_guard);
     v1008 = kTextKey;
 
     t1 = (unsigned char)((unsigned char)(v1007) & (unsigned char)1);
     if (t1 == (unsigned char)0) {
-        v1010 = (unsigned int)(v1007 | (unsigned int)1);
-        v1011 = (__int64)((__int64)"");
-        v1012 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
+        v1010 = v1007 | (unsigned int)1;
+        v1011 = (__int64)"";
+        v1012 = (__int64)BSFixedString_QEmptyString_empty;
         *(int*)BSFixedString_QEmptyString_local_static_guard = (int)(v1010);
-        BSFixedString_ctor_char((__int64)(v1012), (__int64)(v1011));
-        v1026 = (__int64)((__int64)atexit_BSFixedString_QEmptyString_empty);
-        atexit_atonexit((__int64)(v1026));
+        BSFixedString_ctor_char(v1012, v1011);
+        v1026 = (__int64)atexit_BSFixedString_QEmptyString_empty;
+        atexit_atonexit(v1026);
     }
-    v1040 = (__int64)((__int64)(*(__int64*)BSFixedString_QEmptyString_empty));
+    v1040 = *(__int64*)BSFixedString_QEmptyString_empty;
     if ((__int64)v1008->pData == v1040) {
-        v1041 = (float)((float)(*(float*)real_ff7fffff));
-        return (float)(v1041);
+        v1041 = *(float*)real_ff7fffff;
+        return v1041;
     }
-    v1044 = (__int64)((__int64)NiRefObject_vftable);
-    v1045 = (unsigned int)((unsigned int)0);
-    *(__int64*)((char*)((__int64)&kMatchObject)) = (__int64)(v1044);
+    v1044 = (__int64)NiRefObject_vftable;
+    v1045 = (unsigned int)0;
+    *(__int64*)((char*)((__int64)&kMatchObject)) = v1044;
     *(int*)((char*)((__int64)&kMatchObject) + 8) = (int)(v1045);
-    t7 = (__int64)((__int64)NiRefObject_ms_uiObjects);
+    t7 = (__int64)NiRefObject_ms_uiObjects;
     _InterlockedIncrement((long*)(t7));
-    v1046 = (__int64)((__int64)NiTextKeyMatch_vftable);
-    v_l402 = (__int64)((__int64)&pair1.v_l40);
-    *(__int64*)((char*)((__int64)&kMatchObject)) = (__int64)(v1046);
-    BSFixedString_ctor((__int64)(v_l402));
-    v_l322 = (__int64)((__int64)&pair1.v_l32);
-    BSFixedString_ctor((__int64)(v_l322));
-    v_l323 = (__int64)((__int64)&pair1.v_l32);
+    v1046 = (__int64)NiTextKeyMatch_vftable;
+    v_l402 = (__int64)&pair1.v_l40;
+    *(__int64*)((char*)((__int64)&kMatchObject)) = v1046;
+    BSFixedString_ctor(v_l402);
+    v_l322 = (__int64)&pair1.v_l32;
+    BSFixedString_ctor(v_l322);
+    v_l323 = (__int64)&pair1.v_l32;
     v1076 = v1008;
-    BSFixedString_operator_assign((__int64)(v_l323), (__int64)(v1076));
+    BSFixedString_operator_assign(v_l323, (__int64)(v1076));
     v1090 = self->m_spTextKeys.m_pObject;
     if (v1090 != (__int64)0) {
         v1091 = (unsigned int)(static_cast<int>(v1090->m_uiNumKeys));
         v1092 = v1090->m_pKeys;
         if (v1091 != (unsigned int)0) {
             do {
-                v1093 = (unsigned int)(v1045);
-                v1094 = (__int64)(reinterpret_cast<__int64>(v1092) + (__int64)8);
-                v1095 = (__int64)((__int64)&kMatchObject);
-                v1096 = (__int64)(v1093 << (unsigned char)4);
-                v1097 = (__int64)(v1094 + v1096);
+                v1093 = v1045;
+                v1094 = reinterpret_cast<__int64>(v1092) + (__int64)8;
+                v1095 = (__int64)&kMatchObject;
+                v1096 = v1093 << (unsigned char)4;
+                v1097 = v1094 + v1096;
                 v1103 = (unsigned char)((NiTextKeyMatch *)v1095)->IsKeyMatch(*(const BSFixedString *)v1097);
                 if (v1103 != (unsigned char)0) {
-                    v1148 = (unsigned int)(v1045);
-                    v1149 = (__int64)(v1148 + v1148);
-                    v1112 = (float)(*(float*)((char*)(v1092) + (v1149)*8));
+                    v1148 = v1045;
+                    v1149 = v1148 + v1148;
+                    v1112 = *(float*)((char*)(v1092) + (v1149)*8);
                     goto LocalL;
                 }
-                v1045 = (unsigned int)(v1045 + (unsigned int)1);
+                v1045 = v1045 + (unsigned int)1;
             } while (v1045 < v1091);
         }
     }
-    v1112 = (float)((float)(*(float*)real_ff7fffff));
+    v1112 = *(float*)real_ff7fffff;
     LocalL:;
-    v_l324 = (__int64)((__int64)&pair1.v_l32);
-    *(__int64*)((char*)((__int64)&kMatchObject)) = (__int64)(v1046);
-    BSFixedString_dtor((__int64)(v_l324));
-    v_l403 = (__int64)((__int64)&pair1.v_l40);
-    BSFixedString_dtor((__int64)(v_l403));
-    v1143 = (float)(v1112);
-    *(__int64*)((char*)((__int64)&kMatchObject)) = (__int64)(v1044);
-    t22 = (__int64)((__int64)NiRefObject_ms_uiObjects);
+    v_l324 = (__int64)&pair1.v_l32;
+    *(__int64*)((char*)((__int64)&kMatchObject)) = v1046;
+    BSFixedString_dtor(v_l324);
+    v_l403 = (__int64)&pair1.v_l40;
+    BSFixedString_dtor(v_l403);
+    v1143 = v1112;
+    *(__int64*)((char*)((__int64)&kMatchObject)) = v1044;
+    t22 = (__int64)NiRefObject_ms_uiObjects;
     _InterlockedDecrement((long*)(t22));
-    return (float)(v1143);
+    return v1143;
 }
 }   // namespace ns_NiControllerSequence_GetKeyTimeAt_BSFixedString
 

@@ -2604,93 +2604,93 @@ void CombatProjectileAimController_FinishLoadGame(__int64 self)
     unsigned char t1;
     __int64 t31;
     unsigned int t33;
-    v1007 = (unsigned int)((int)(*(int*)BSFixedString_QEmptyString_local_static_guard));
-    v1008 = (__int64)((__int64)(self));
+    v1007 = (unsigned int)(*(int*)BSFixedString_QEmptyString_local_static_guard);
+    v1008 = self;
     t1 = (unsigned char)((unsigned char)(v1007) & (unsigned char)1);
     if (t1 == (unsigned char)0) {
-        v1009 = (unsigned int)(v1007 | (unsigned int)1);
-        v1010 = (__int64)((__int64)"");
-        v1011 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
+        v1009 = v1007 | (unsigned int)1;
+        v1010 = (__int64)"";
+        v1011 = (__int64)BSFixedString_QEmptyString_empty;
         *(int*)BSFixedString_QEmptyString_local_static_guard = (int)(v1009);
-        BSFixedString_ctor_char((__int64)(v1011), (__int64)(v1010));
+        BSFixedString_ctor_char(v1011, v1010);
         atexit((void(*)())(uintptr_t)atexit_BSFixedString_QEmptyString_empty);
     }
-    v1039 = (__int64)((__int64)(*(__int64*)BSFixedString_QEmptyString_empty));
-    if ((__int64)*(__int64*)((char*)(v1008) + 200) != v1039) {
+    v1039 = *(__int64*)BSFixedString_QEmptyString_empty;
+    if (*(__int64*)((char*)(v1008) + 200) != v1039) {
         v1040 = *(HandleManager**)((char*)(v1008) + 16);
-        v1041 = (unsigned int)((unsigned int)0);
+        v1041 = (unsigned int)0;
         if (v1040 != (__int64)0) {
-            count2 = (unsigned int)v1040->count;
+            count2 = v1040->count;
             table2 = (__int64)v1040->table;
-            v1044 = (__int64)((__int64)BSUntypedPointerHandle_21_5_hNull);
+            v1044 = (__int64)BSUntypedPointerHandle_21_5_hNull;
             v_lh0 = (int)(count2);
-            v1045 = (__int64)((__int64)&v_lh0);
-            v1046 = (__int64)((table2 != (__int64)0) ? v1044 : v1045);
-            *(__int64*)((char*)((__int64)&spattacker) + 16) = (__int64)(table2);
+            v1045 = (__int64)&v_lh0;
+            v1046 = (table2 != (__int64)0) ? v1044 : v1045;
+            *(__int64*)((char*)((__int64)&spattacker) + 16) = table2;
             v1047 = (unsigned int)(*(int*)((char*)(v1046)));
             *(int*)((char*)((__int64)&spattacker) + 24) = (int)(v1047);
-            v1048 = (__int64)((__int64)&spattacker + (__int64)16);
+            v1048 = (__int64)&spattacker + (__int64)16;
         } else {
-            *(__int64*)((char*)((__int64)&spattacker) + 32) = (__int64)(v1041);
+            *(__int64*)((char*)((__int64)&spattacker) + 32) = v1041;
             *(int*)((char*)((__int64)&spattacker) + 40) = (int)((unsigned int)(v1041));
-            v1048 = (__int64)((__int64)&spattacker + (__int64)32);
+            v1048 = (__int64)&spattacker + (__int64)32;
         }
-        v1049 = (__int64)(*(__int64*)((char*)(v1048)));
+        v1049 = *(__int64*)((char*)(v1048));
         v1039 = (unsigned int)(*(int*)((char*)(v1048) + 8));
-        *(__int64*)((char*)((__int64)&spattacker)) = (__int64)(v1041);
-        *(__int64*)((char*)((__int64)&spattacker) + 48) = (__int64)(v1049);
+        *(__int64*)((char*)((__int64)&spattacker)) = v1041;
+        *(__int64*)((char*)((__int64)&spattacker) + 48) = v1049;
         *(int*)((char*)((__int64)&spattacker) + 56) = (int)((unsigned int)(v1039));
         if ((unsigned int)(v1039) != (unsigned int)0) {
-            v1050 = (__int64)((__int64)&spattacker);
-            v1051 = (__int64)((__int64)&spattacker + (__int64)56);
-            v1039 = (__int64)BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2((__int64)(v1051), (__int64)(v1050));
-            v1041 = (__int64)(*(__int64*)((char*)((__int64)&spattacker)));
-            v1049 = (__int64)(v1041);
-            *(__int64*)((char*)((__int64)&spattacker) + 8) = (__int64)(v1041);
+            v1050 = (__int64)&spattacker;
+            v1051 = (__int64)&spattacker + (__int64)56;
+            v1039 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(v1051, v1050);
+            v1041 = *(__int64*)((char*)((__int64)&spattacker));
+            v1049 = v1041;
+            *(__int64*)((char*)((__int64)&spattacker) + 8) = v1041;
         } else {
-            *(__int64*)((char*)((__int64)&spattacker) + 8) = (__int64)(v1049);
+            *(__int64*)((char*)((__int64)&spattacker) + 8) = v1049;
         }
         if (v1049 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1049) + 768) != (__int64)0) {
-                v1065 = (__int64)(v1049);
-                v1039 = (__int64)(__int64)((Actor *)v1065)->Get3D();
+            if (*(__int64*)((char*)(v1049) + 768) != (__int64)0) {
+                v1065 = v1049;
+                v1039 = (__int64)((Actor *)v1065)->Get3D();
                 if (v1039 != (__int64)0) {
-                    v1078 = (__int64)((__int64)(*(__int64*)FixedStrings_strProjectileNode));
-                    if ((__int64)*(__int64*)((char*)(v1008) + 200) == v1078) {
+                    v1078 = *(__int64*)FixedStrings_strProjectileNode;
+                    if (*(__int64*)((char*)(v1008) + 200) == v1078) {
                         v1080 = (unsigned int)(*(unsigned char*)((char*)(v1008) + 48));
-                        v1081 = (__int64)(v1049);
-                        v1082 = (__int64)(*(__int64*)((char*)(v1049) + 768));
-                        v1087 = (__int64)(__int64)(&((Actor *)v1081)->GetBiped());
-                        v1096 = (unsigned int)(v1080);
-                        v1097 = (__int64)(v1049);
-                        v1098 = (__int64)(v1087);
-                        v1099 = (__int64)(v1082);
-                        v1104 = (__int64)AIProcess_GetWeaponBone((__int64)(v1099), (__int64)(v1097), (__int64)(v1098), (int)((int)(v1096)));
+                        v1081 = v1049;
+                        v1082 = *(__int64*)((char*)(v1049) + 768);
+                        v1087 = (__int64)(&((Actor *)v1081)->GetBiped());
+                        v1096 = v1080;
+                        v1097 = v1049;
+                        v1098 = v1087;
+                        v1099 = v1082;
+                        v1104 = AIProcess_GetWeaponBone(v1099, v1097, v1098, (int)(v1096));
                         if (v1104 != (__int64)0) goto LocalL;
                     }
-                    v1116 = (__int64)(v1049);
-                    v1104 = (__int64)(__int64)((Actor *)v1116)->Get3D();
+                    v1116 = v1049;
+                    v1104 = (__int64)((Actor *)v1116)->Get3D();
                     LocalL:;
-                    v1128 = (unsigned char)((unsigned char)1);
-                    v1129 = (__int64)(v1008 + (__int64)200);
-                    v1130 = (__int64)(v1104);
+                    v1128 = (unsigned char)1;
+                    v1129 = v1008 + (__int64)200;
+                    v1130 = v1104;
                     v1131 = (unsigned int)(v1128);
                     objectByName = (__int64)BSUtilities_GetObjectByName((void*)(v1130), (void*)(v1129), true, true);
-                    v1145 = (__int64)(v1008 + (__int64)184);
-                    v1146 = (__int64)(objectByName);
-                    v1039 = (__int64)NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra((__int64)(v1145), (__int64)(v1146));
+                    v1145 = v1008 + (__int64)184;
+                    v1146 = objectByName;
+                    v1039 = NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra(v1145, v1146);
                 }
             }
         }
         if (v1041 != (__int64)0) {
-            v1160 = (__int64)(v1041 + (__int64)32);
-            v1161 = (unsigned int)((int)(-1));
-            t31 = (__int64)((__int64)&*(int*)((char*)(v1160) + 8));
+            v1160 = v1041 + (__int64)32;
+            v1161 = (unsigned int)(-1);
+            t31 = (__int64)&*(int*)((char*)(v1160) + 8);
             v1039 = (__int64)(uint32_t)_InterlockedDecrement((long*)(t31));
-            t33 = (unsigned int)((unsigned int)(v1039) & 1023);
+            t33 = (unsigned int)(v1039) & 1023;
             if (t33 == (unsigned int)0) {
-                v1163 = (__int64)(*(__int64*)((char*)(v1160)));
-                v1039 = (__int64)((NiRefObject*)(v1160))->DeleteThis();
+                v1163 = *(__int64*)((char*)(v1160));
+                v1039 = ((NiRefObject*)(v1160))->DeleteThis();
             }
         }
     }

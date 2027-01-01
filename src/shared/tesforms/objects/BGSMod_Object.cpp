@@ -6305,33 +6305,33 @@ __int64 BGSTypedKeywordValue_5_Load(BGSTypedKeywordValue* self, int auiID, __int
     __int64 v1051;
     unsigned int v1064;
     __int64 v1065;
-    v1002 = (unsigned int)((unsigned int)(auiID));
+    v1002 = (unsigned int)(auiID);
     v1003 = self;
     v_lh1 = (int)((unsigned int)(v1002));
     if ((unsigned int)(auiID) != (unsigned int)0) {
-        if ((__int64)(apOwner) != (__int64)0) {
-            v1004 = (unsigned int)((int)(-1));
-            v1005 = (__int64)((__int64)(apOwner));
-            file = (__int64)TESForm_GetFile((__int64)(v1005), (int)((int)(v1004)));
-            v1019 = (__int64)((__int64)&v_lh1);
-            v1020 = (__int64)(file);
-            TESForm_AddCompileIndex((__int64)(v1019), (__int64)(v1020));
+        if (apOwner != (__int64)0) {
+            v1004 = (unsigned int)(-1);
+            v1005 = apOwner;
+            file = TESForm_GetFile(v1005, (int)(v1004));
+            v1019 = (__int64)&v_lh1;
+            v1020 = file;
+            TESForm_AddCompileIndex(v1019, v1020);
             v1034 = (unsigned int)(v_lh1);
-            formByNumericID = (__int64)TESForm_GetFormByNumericID((int)((int)(v1034)));
-            v1048 = (__int64)((__int64)BGSKeyword_RTTI_Type_Descriptor);
-            v1049 = (__int64)((__int64)TESForm_RTTI_Type_Descriptor);
-            v1050 = (unsigned int)((unsigned int)0);
-            v1051 = (__int64)(formByNumericID);
-            v1002 = (__int64)RTDynamicCast((__int64)(v1051), (int)((int)(v1050)), (__int64)(v1049), (__int64)(v1048), (int)((int)0));
+            formByNumericID = TESForm_GetFormByNumericID((int)(v1034));
+            v1048 = (__int64)BGSKeyword_RTTI_Type_Descriptor;
+            v1049 = (__int64)TESForm_RTTI_Type_Descriptor;
+            v1050 = (unsigned int)0;
+            v1051 = formByNumericID;
+            v1002 = RTDynamicCast(v1051, (int)(v1050), v1049, v1048, 0);
         }
     }
     if (v1002 != (__int64)0) {
-        v1064 = (unsigned int)((int)5);
-        v1065 = (__int64)(v1002);
-        v1002 = (__int64)BGSKeyword_GetIndexForTypedKeyword((__int64)(v1065), (int)((int)(v1064)));
-        v1003->KeywordIndex = (unsigned short)((unsigned short)(v1002));
+        v1064 = (unsigned int)(5);
+        v1065 = v1002;
+        v1002 = BGSKeyword_GetIndexForTypedKeyword(v1065, (int)(v1064));
+        v1003->KeywordIndex = (unsigned short)(v1002);
     }
-    return (__int64)(v1002);
+    return v1002;
 }
 }   // namespace ns_BGSTypedKeywordValue_5_Load
 

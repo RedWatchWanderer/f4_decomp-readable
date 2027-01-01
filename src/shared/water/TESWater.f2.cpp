@@ -251,50 +251,50 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
     unsigned char t18;
     __int64 t21;
     int t23;
-    v1009 = (unsigned int)((unsigned int)0);
-    v1010 = (unsigned int)((unsigned char)(abEnable));
-    v1011 = (unsigned int)((unsigned int)(v1009));
-    v1012 = (float)((float)(afFadeAmount));
-    v1013 = (__int64)((__int64)(self));
-    v1014 = (float)((float)0);
+    v1009 = (unsigned int)0;
+    v1010 = (unsigned int)(abEnable);
+    v1011 = (unsigned int)(v1009);
+    v1012 = afFadeAmount;
+    v1013 = self;
+    v1014 = (float)0;
     v_lh1 = (float)0;
-    if ((unsigned char)(abEnable) != (unsigned char)0 && !(v1012 <= v1014)) {
-        *(unsigned char*)((char*)((__int64)(self)) + 191) = (unsigned char)((unsigned char)1);
+    if (abEnable != (unsigned char)0 && !(v1012 <= v1014)) {
+        *(unsigned char*)((char*)(self) + 191) = (unsigned char)1;
     } else {
-        if ((unsigned char)*(unsigned char*)((char*)((__int64)(self)) + 191) == (unsigned char)(v1011)) return;
-        *(unsigned char*)((char*)((__int64)(self)) + 191) = (unsigned char)((unsigned char)(v1011));
-        v1012 = (float)(v1014);
+        if (*(unsigned char*)((char*)(self) + 191) == (unsigned char)(v1011)) return;
+        *(unsigned char*)((char*)(self) + 191) = (unsigned char)(v1011);
+        v1012 = v1014;
     }
-    i = (unsigned int)((unsigned int)(v1009));
-    if ((unsigned int)*(int*)((char*)((__int64)(self)) + 40) > v1011) {
+    i = (unsigned int)(v1009);
+    if ((unsigned int)*(int*)((char*)(self) + 40) > v1011) {
         do {
-            v1016 = (__int64)(*(__int64*)((char*)(v1013) + 24));
-            v1017 = (unsigned int)(i);
-            v1018 = (__int64)(*(__int64*)((char*)(v1016) + (v1017)*8));
+            v1016 = *(__int64*)((char*)(v1013) + 24);
+            v1017 = i;
+            v1018 = *(__int64*)((char*)(v1016) + (v1017)*8);
             if (v1018 != (__int64)0) {
-                v1019 = (__int64)(*(__int64*)((char*)(v1018) + 40));
-                v1011 = (unsigned int)(v1011 | (unsigned int)1);
+                v1019 = *(__int64*)((char*)(v1018) + 40);
+                v1011 = v1011 | (unsigned int)1;
                 if (v1019 != (__int64)0) {
-                    t7 = (__int64)((__int64)&*(int*)((char*)(v1019) + 8));
+                    t7 = (__int64)&*(int*)((char*)(v1019) + 8);
                     _InterlockedIncrement((long*)(t7));
                 }
-                *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1019);
-                v1020 = (__int64)((__int64)&lframe + (__int64)8);
+                *(__int64*)((char*)((__int64)&lframe) + 8) = v1019;
+                v1020 = (__int64)&lframe + (__int64)8;
             } else {
-                v1011 = (unsigned int)(v1011 | (unsigned int)2);
-                *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1009);
-                v1020 = (__int64)((__int64)&lframe);
+                v1011 = v1011 | (unsigned int)2;
+                *(__int64*)((char*)((__int64)&lframe)) = v1009;
+                v1020 = (__int64)&lframe;
             }
-            v1021 = (__int64)(*(__int64*)((char*)(v1020)));
+            v1021 = *(__int64*)((char*)(v1020));
             t10 = (unsigned char)((unsigned char)(v1011) & (unsigned char)2);
             if (t10 != (unsigned char)0) {
-                v1022 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
-                v1011 = (unsigned int)(v1011 & (unsigned int)(-3));
+                v1022 = *(__int64*)((char*)((__int64)&lframe));
+                v1011 = v1011 & (unsigned int)(-3);
                 if (v1022 != (__int64)0) {
-                    t13 = (__int64)((__int64)&*(int*)((char*)(v1022) + 8));
+                    t13 = (__int64)&*(int*)((char*)(v1022) + 8);
                     t15 = (int)_InterlockedDecrement((long*)(t13));
-                    if (t15 == (int)0) {
-                        v1023 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
+                    if (t15 == 0) {
+                        v1023 = *(__int64*)((char*)((__int64)&lframe));
                         (*(__int64*)((char*)(v1023)));
                         ((vc0*)(v1023))->s1();
                     }
@@ -302,28 +302,28 @@ void TESWaterSystem_ToggleWaterRipples(__int64 self, unsigned char abEnable, flo
             }
             t18 = (unsigned char)((unsigned char)(v1011) & (unsigned char)1);
             if (t18 != (unsigned char)0) {
-                v1037 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 8));
-                v1011 = (unsigned int)(v1011 & (unsigned int)(-2));
+                v1037 = *(__int64*)((char*)((__int64)&lframe) + 8);
+                v1011 = v1011 & (unsigned int)(-2);
                 if (v1037 != (__int64)0) {
-                    t21 = (__int64)((__int64)&*(int*)((char*)(v1037) + 8));
+                    t21 = (__int64)&*(int*)((char*)(v1037) + 8);
                     t23 = (int)_InterlockedDecrement((long*)(t21));
-                    if (t23 == (int)0) {
-                        v1038 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 8));
+                    if (t23 == 0) {
+                        v1038 = *(__int64*)((char*)((__int64)&lframe) + 8);
                         (*(__int64*)((char*)(v1038)));
                         ((vc1*)(v1038))->s1();
                     }
                 }
             }
             if (v1021 != (__int64)0) {
-                v1053 = (__int64)(v1021);
-                v1054 = (unsigned char)((unsigned char)(v1010) == (unsigned char)0);
-                ((NiAVObject *)v1053)->SetAppCulled((unsigned char)(v1054));
-                v1068 = (__int64)((__int64)&v_lh1);
-                v1069 = (__int64)(v1021);
-                v_lh1 = (float)(v1012);
-                BSVisit_TraverseScenegraphGeometries_DoFadeWaterRipples((__int64)(v1069), (__int64)(v1068));
+                v1053 = v1021;
+                v1054 = (unsigned char)(v1010 == (unsigned char)0);
+                ((NiAVObject *)v1053)->SetAppCulled(v1054);
+                v1068 = (__int64)&v_lh1;
+                v1069 = v1021;
+                v_lh1 = v1012;
+                BSVisit_TraverseScenegraphGeometries_DoFadeWaterRipples(v1069, v1068);
             }
-            i = (unsigned int)(i + (unsigned int)1);
+            i = i + (unsigned int)1;
         } while (i < (unsigned int)*(int*)((char*)(v1013) + 40));
     }
     return;

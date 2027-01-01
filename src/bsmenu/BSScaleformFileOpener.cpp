@@ -2218,38 +2218,38 @@ void ScaleformFile_MemoryFile_dtor(__int64 self)
     __int64 t5;
     __int64 t8;
     __int64 t10;
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 48));
-    v1005 = (__int64)((__int64)ScaleformFile_MemoryFile_vftable);
-    v1006 = (__int64)((__int64)(self));
-    *(__int64*)((char*)((__int64)(self))) = (__int64)(v1005);
+    v1004 = *(__int64*)((char*)(self) + 48);
+    v1005 = (__int64)ScaleformFile_MemoryFile_vftable;
+    v1006 = self;
+    *(__int64*)((char*)(self)) = v1005;
     if (v1004 != (__int64)0) {
-        v1007 = (__int64)(v1004);
-        v1008 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_ScaleformFile));
-        releaseEntryAction = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction((__int64)(v1007));
+        v1007 = v1004;
+        v1008 = *(__int64*)BSTSingletonSDMBase_pinstanceS_ScaleformFile;
+        releaseEntryAction = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1007);
         if (releaseEntryAction != (unsigned char)0) {
             v1022 = (unsigned int)(*(int*)((char*)(v1008) + 2480));
-            v1023 = (__int64)(v1004);
-            v1024 = (unsigned int)(v1022 + (unsigned int)1);
-            v1025 = (unsigned int)(v1024 & (unsigned int)1);
-            t4 = (__int64)(v1025 << (int)1);
-            v1026 = (__int64)(v1025 + t4);
-            v1027 = (__int64)(v1026 + (__int64)304);
-            t5 = (__int64)(v1027 << (int)3);
-            v1028 = (__int64)(v1008 + t5);
-            BSResource_EntryQueue_Push_ScaleformFile((__int64)(v1028), (__int64)(v1023));
+            v1023 = v1004;
+            v1024 = v1022 + (unsigned int)1;
+            v1025 = v1024 & (unsigned int)1;
+            t4 = v1025 << 1;
+            v1026 = v1025 + t4;
+            v1027 = v1026 + (__int64)304;
+            t5 = v1027 << 3;
+            v1028 = v1008 + t5;
+            BSResource_EntryQueue_Push_ScaleformFile(v1028, v1023);
         }
     }
-    v1043 = (__int64)(*(__int64*)((char*)(v1006) + 16));
-    v1045 = (__int64)(v1043 & (__int64)(-4));
-    t8 = (__int64)((__int64)&*(int*)((char*)(v1045) + 8));
+    v1043 = *(__int64*)((char*)(v1006) + 16);
+    v1045 = v1043 & (__int64)(-4);
+    t8 = (__int64)&*(int*)((char*)(v1045) + 8);
     t10 = (int)_InterlockedDecrement((long*)(t8));
-    if (t10 == (int)0) {
-        v1046 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
+    if (t10 == 0) {
+        v1046 = *(__int64*)Scaleform_Memory_pGlobalHeap;
         __assume(v1046 != 0);
-        ((MemoryHeap*)(v1046))->Free((__int64)(v1045));
+        ((MemoryHeap*)(v1046))->Free(v1045);
     }
-    v1061 = (__int64)(v1006);
-    Scaleform_RefCountImplCore_dtor((__int64)(v1061));
+    v1061 = v1006;
+    Scaleform_RefCountImplCore_dtor(v1061);
     return;
 }
 }   // namespace ns_ScaleformFile_MemoryFile_dtor

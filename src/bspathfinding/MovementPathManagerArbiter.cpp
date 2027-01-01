@@ -1731,124 +1731,124 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; void MovementPathManagerArbiter
     __int64 v1186;
     unsigned char t22;
     unsigned char t30;
-    v1011 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 56));
-    v1012 = (unsigned int)((unsigned int)0);
-    v1013 = (__int64)((__int64)(self));
-    v1014 = (__int64)((__int64)&lframe + (__int64)40);
-    v1015 = (__int64)((__int64)(arUpdateData));
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1012);
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1012);
+    v1011 = (unsigned int)(*(int*)((char*)(self) + 56));
+    v1012 = (unsigned int)0;
+    v1013 = self;
+    v1014 = (__int64)&lframe + (__int64)40;
+    v1015 = arUpdateData;
+    *(__int64*)((char*)((__int64)&lframe) + 16) = v1012;
+    *(__int64*)((char*)((__int64)&lframe) + 24) = v1012;
     *(int*)((char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1012));
-    v_pre102 = *(int*)((char*)((__int64)(self)) + 56); v_pre108 = *(int*)((char*)((__int64)(self)) + 56); BSTArrayBase_ctor((__int64)(v1014));
-    v1029 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    v1030 = (unsigned int)(((unsigned int)(v_pre102)));
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1029);
-    v1031 = (__int64)((__int64)&lframe + (__int64)16);
-    v1032 = (unsigned int)((unsigned int)(v1012) + (unsigned int)64);
-    v1033 = (__int64)((__int64)&lframe);
-    v1034 = (__int64)((__int64)&lframe + (__int64)40);
-    v1035 = (unsigned int)((((unsigned int)(v_pre108)) > v1011) ? v1011 : v1030);
+    v_pre102 = *(int*)((char*)(self) + 56); v_pre108 = *(int*)((char*)(self) + 56); BSTArrayBase_ctor(v1014);
+    v1029 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    v1030 = ((unsigned int)(v_pre102));
+    *(__int64*)((char*)((__int64)&lframe)) = v1029;
+    v1031 = (__int64)&lframe + (__int64)16;
+    v1032 = (unsigned int)(v1012) + (unsigned int)64;
+    v1033 = (__int64)&lframe;
+    v1034 = (__int64)&lframe + (__int64)40;
+    v1035 = (((unsigned int)(v_pre108)) > v1011) ? v1011 : v1030;
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1031);
     *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1012));
-    v1040 = (__int64)BSTArrayBase_InitialReserve((__int64)(v1034), (__int64)(v1033), (int)((int)(v1035)), (int)((int)(v1032)));
-    v1049 = (__int64)((__int64)BSTArrayBase_IAllocatorFunctor_vftable);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1049);
+    v1040 = BSTArrayBase_InitialReserve(v1034, v1033, (int)(v1035), (int)(v1032));
+    v1049 = (__int64)BSTArrayBase_IAllocatorFunctor_vftable;
+    *(__int64*)((char*)((__int64)&lframe)) = v1049;
     if ((unsigned char)(v1040) != (unsigned char)0) {
         if (v1011 != (unsigned int)0) {
-            v1050 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
-            v1051 = (unsigned int)(v1011);
-            v1052 = (__int64)(v1050);
+            v1050 = *(__int64*)((char*)((__int64)&lframe) + 24);
+            v1051 = v1011;
+            v1052 = v1050;
             do {
-                v1040 = (__int64)((v1052 + (__int64)50) + (__int64)(-50));
+                v1040 = (v1052 + (__int64)50) + (__int64)(-50);
                 if (v1040 != (__int64)0) {
-                    v1053 = (__int64)((v1052 + (__int64)50) + (__int64)(-42));
+                    v1053 = (v1052 + (__int64)50) + (__int64)(-42);
                     *(int*)((char*)(v1040)) = (int)((unsigned int)(v1012));
-                    v1040 = (__int64)BSPathingLocation_ctor((__int64)(v1053));
+                    v1040 = BSPathingLocation_ctor(v1053);
                     *(int*)((char*)((v1052 + (__int64)50)) + 6) = (int)((unsigned int)(v1012));
                     std::atomic_signal_fence(std::memory_order_seq_cst); *(unsigned char*)((char*)((v1052 + (__int64)50))) |= (unsigned char)2;
                 }
-                v1052 = (__int64)(v1052 + (__int64)64);
-                v1051 = (__int64)(v1051 - (__int64)1);
+                v1052 = v1052 + (__int64)64;
+                v1051 = v1051 - (__int64)1;
             } while (v1051 != (__int64)0);
             *(int*)((char*)((__int64)&lframe) + 40) = (int)(v1011);
         }
     }
-    v1066 = (unsigned int)((unsigned int)(v1012));
-    v1067 = (unsigned int)((unsigned int)(v1012));
+    v1066 = (unsigned int)(v1012);
+    v1067 = (unsigned int)(v1012);
     if ((unsigned int)*(int*)((char*)(v1013) + 56) > (unsigned int)(v1012)) {
         do {
-            v1068 = (__int64)(*(__int64*)((char*)(v1013) + 40));
-            v1069 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
-            v1070 = (unsigned int)(v1067);
-            v1071 = (__int64)(*(__int64*)((char*)(v1068) + (v1070)*8));
-            v1072 = (__int64)(v1070 << (unsigned char)6);
-            v1073 = (__int64)(v1015);
-            v1074 = (__int64)(*(__int64*)((char*)(v1071)));
-            v1075 = (__int64)(v1069 + v1072);
-            v1076 = (__int64)(v1071);
-            ((IMovementPathManagerAgent*)(v1076))->PathManagerUpdate((__int64)(v1073), (__int64)(v1075));
-            v1090 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
-            v1091 = (__int64)((__int64)&v_lh0);
+            v1068 = *(__int64*)((char*)(v1013) + 40);
+            v1069 = *(__int64*)((char*)((__int64)&lframe) + 24);
+            v1070 = v1067;
+            v1071 = *(__int64*)((char*)(v1068) + (v1070)*8);
+            v1072 = v1070 << (unsigned char)6;
+            v1073 = v1015;
+            v1074 = *(__int64*)((char*)(v1071));
+            v1075 = v1069 + v1072;
+            v1076 = v1071;
+            ((IMovementPathManagerAgent*)(v1076))->PathManagerUpdate(v1073, v1075);
+            v1090 = *(__int64*)((char*)((__int64)&lframe) + 24);
+            v1091 = (__int64)&v_lh0;
             v1092 = (unsigned int)(*(int*)((char*)(v1072) + v1090));
-            v1093 = (__int64)(v1071);
+            v1093 = v1071;
             v_lh0 = (int)(v1092);
-            v1094 = (__int64)(*(__int64*)((char*)(v1013) + 120));
-            v1095 = (__int64)(*(__int64*)((char*)(v1094)));
-            ((vc1*)(v1094))->TrackAgentData((__int64)(v1093), (__int64)(v1091));
-            v1066 = (unsigned int)((v_lh0 > (int)(v1066)) ? (unsigned int)(v_lh0) : v1066);
-            v1067 = (unsigned int)(v1067 + (unsigned int)1);
+            v1094 = *(__int64*)((char*)(v1013) + 120);
+            v1095 = *(__int64*)((char*)(v1094));
+            ((vc1*)(v1094))->TrackAgentData(v1093, v1091);
+            v1066 = (v_lh0 > (int)(v1066)) ? (unsigned int)(v_lh0) : v1066;
+            v1067 = v1067 + (unsigned int)1;
         } while (v1067 < (unsigned int)*(int*)((char*)(v1013) + 56));
     }
-    v1109 = (__int64)(*(__int64*)((char*)(v1013) + 80));
+    v1109 = *(__int64*)((char*)(v1013) + 80);
     if (v1109 != (__int64)0) {
         v1112 = (unsigned int)(*(int*)((char*)(v1109) + 216));
-        v1113 = (unsigned int)(v1112 >> (unsigned char)11);
+        v1113 = v1112 >> (unsigned char)11;
         t22 = (unsigned char)((unsigned char)(v1113) & (unsigned char)1);
         if (t22 != (unsigned char)0) goto LocalL;
     }
-    v1114 = (__int64)((__int64)&v_lh0);
-    v1115 = (unsigned int)(v1066);
-    v1116 = (__int64)(v1013);
-    *(unsigned char*)&v_lh0 = (unsigned char)((unsigned char)(v1012));
-    processAgentResult = (__int64)MovementPathManagerArbiter_ProcessAgentResult((__int64)(v1116), (int)((int)(v1115)), (__int64)(v1114));
+    v1114 = (__int64)&v_lh0;
+    v1115 = v1066;
+    v1116 = v1013;
+    *(unsigned char*)&v_lh0 = (unsigned char)(v1012);
+    processAgentResult = MovementPathManagerArbiter_ProcessAgentResult(v1116, (int)(v1115), v1114);
     if ((unsigned char)(v_lh0) != (unsigned char)(v1012)) {
-        for (unsigned int i = (unsigned int)((unsigned int)(v1012)); i < (unsigned int)*(int*)((char*)(v1013) + 56); i = (unsigned int)(i + (unsigned int)1)) {
-            v1131 = (unsigned int)(i);
-            v1132 = (__int64)(v1131 << (unsigned char)6);
-            v1133 = (__int64)(v1132 + (__int64)*(__int64*)((char*)((__int64)&lframe) + 24));
-            if ((int)*(int*)((char*)(v1133)) == (int)4) {
-                t30 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1133) + 50) & (unsigned char)2);
+        for (unsigned int i = (unsigned int)(v1012); i < (unsigned int)*(int*)((char*)(v1013) + 56); i = i + (unsigned int)1) {
+            v1131 = i;
+            v1132 = v1131 << (unsigned char)6;
+            v1133 = v1132 + *(__int64*)((char*)((__int64)&lframe) + 24);
+            if (*(int*)((char*)(v1133)) == 4) {
+                t30 = (unsigned char)(*(unsigned char*)((char*)(v1133) + 50) & (unsigned char)2);
                 if (t30 <= (unsigned char)0) {
-                    v1134 = (__int64)((__int64)(*(__int64*)BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS));
-                    v1135 = (float)(*(float*)((char*)(v1133) + 56));
-                    v1136 = (__int64)(v1133 + (__int64)8);
-                    v1137 = (__int64)(*(__int64*)((char*)(v1134)));
-                    v1138 = (unsigned int)((unsigned int)0);
-                    ((IStaticAvoidNodeManager*)(v1134))->s1((__int64)(v1136), (float)(v1135), (int)((int)(v1138)));
+                    v1134 = *(__int64*)BSTSingletonExplicit_IStaticAvoidNodeManager_QinstancePtr_pInstanceS;
+                    v1135 = *(float*)((char*)(v1133) + 56);
+                    v1136 = v1133 + (__int64)8;
+                    v1137 = *(__int64*)((char*)(v1134));
+                    v1138 = (unsigned int)0;
+                    ((IStaticAvoidNodeManager*)(v1134))->s1(v1136, v1135, (int)(v1138));
                 }
             }
         }
     }
     LocalL:;
-    v1152 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
+    v1152 = *(__int64*)((char*)((__int64)&lframe) + 24);
     if (v1152 != (__int64)0) {
         v1155 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 40));
         if (v1155 != (unsigned int)0) {
-            v1156 = (__int64)(v1152 + (__int64)8);
-            v1157 = (unsigned int)(v1155);
+            v1156 = v1152 + (__int64)8;
+            v1157 = v1155;
             do {
-                v1158 = (__int64)(v1156);
-                BSPathingLocation_dtor((__int64)(v1158));
-                v1156 = (__int64)(v1156 + (__int64)64);
-                v1157 = (__int64)(v1157 - (__int64)1);
+                v1158 = v1156;
+                BSPathingLocation_dtor(v1158);
+                v1156 = v1156 + (__int64)64;
+                v1157 = v1157 - (__int64)1;
             } while (v1157 != (__int64)0);
         }
-        v1172 = (__int64)((__int64)&lframe + (__int64)16);
-        BSScrapArrayAllocator_Deallocate((__int64)(v1172));
+        v1172 = (__int64)&lframe + (__int64)16;
+        BSScrapArrayAllocator_Deallocate(v1172);
         *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1012));
     }
-    v1186 = (__int64)((__int64)&lframe + (__int64)40);
-    BSTArrayBase_dtor((__int64)(v1186));
+    v1186 = (__int64)&lframe + (__int64)40;
+    BSTArrayBase_dtor(v1186);
     return;
 }
 }   // namespace ns_MovementPathManagerArbiter_UpdateProcessingPath

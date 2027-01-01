@@ -2245,34 +2245,34 @@ unsigned char BSTScatterTableKernel_GetAt_BSNavmeshEdgeHandle(__int64 self, __in
     unsigned int v1012;
     __int64 t2;
     __int64 t3;
-    v1003 = (unsigned int)((unsigned int)0);
-    v1004 = (__int64)((__int64)(self));
-    if ((__int64)(apTable) != (__int64)0) {
-        v1005 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 4));
-        v1006 = (unsigned int)((unsigned int)(auiHashValue));
-        v1007 = (unsigned int)(v1005 - (unsigned int)1);
-        v1008 = (__int64)(v1007 & v1006);
-        t2 = (__int64)(v1008 << (int)2);
-        v1009 = (__int64)(v1008 + t2);
-        t3 = (__int64)(v1009 << (int)3);
-        v1001 = (__int64)((__int64)(apTable) + t3);
+    v1003 = (unsigned int)0;
+    v1004 = self;
+    if (apTable != (__int64)0) {
+        v1005 = (unsigned int)(*(int*)((char*)(self) + 4));
+        v1006 = (unsigned int)(auiHashValue);
+        v1007 = v1005 - (unsigned int)1;
+        v1008 = v1007 & v1006;
+        t2 = v1008 << 2;
+        v1009 = v1008 + t2;
+        t3 = v1009 << 3;
+        v1001 = apTable + t3;
         if (v1001 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1001) + 32) != v1003) {
-                v1010 = (__int64)(*(__int64*)((char*)((__int64)(aKey))));
+            if (*(__int64*)((char*)(v1001) + 32) != v1003) {
+                v1010 = *(__int64*)((char*)(aKey));
                 while (true) {
-                    if ((__int64)*(__int64*)((char*)(v1001)) == v1010) {
-                        v1011 = (unsigned int)(*(unsigned short*)((char*)((__int64)(aKey)) + 8));
-                        if ((unsigned short)*(unsigned short*)((char*)(v1001) + 8) == (unsigned short)(v1011)) {
-                            v1012 = (unsigned int)(*(int*)((char*)((__int64)(aKey)) + 16));
-                            if ((int)*(int*)((char*)(v1001) + 16) == (int)(v1012)) {
+                    if (*(__int64*)((char*)(v1001)) == v1010) {
+                        v1011 = (unsigned int)(*(unsigned short*)((char*)(aKey) + 8));
+                        if (*(unsigned short*)((char*)(v1001) + 8) == (unsigned short)(v1011)) {
+                            v1012 = (unsigned int)(*(int*)((char*)(aKey) + 16));
+                            if (*(int*)((char*)(v1001) + 16) == (int)(v1012)) {
                                 v1003 = v1001;
                                 break;
                             }
                         }
                     }
-                    v1001 = (__int64)(*(__int64*)((char*)(v1001) + 32));
+                    v1001 = *(__int64*)((char*)(v1001) + 32);
                     if (v1001 == (__int64)0) break;
-                    if (v1001 == (__int64)*(__int64*)((char*)(v1004) + 16)) break;
+                    if (v1001 == *(__int64*)((char*)(v1004) + 16)) break;
                 }
             }
         }
@@ -3480,34 +3480,34 @@ unsigned char BSTScatterTableKernel_QContainsKey_BSNavmeshEdgeHandle(__int64 sel
     unsigned int v1012;
     __int64 t2;
     __int64 t3;
-    v1003 = (unsigned int)((unsigned int)0);
-    v1004 = (__int64)((__int64)(self));
-    if ((__int64)(apTable) != (__int64)0) {
-        v1005 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 4));
-        v1006 = (unsigned int)((unsigned int)(auiHashValue));
-        v1007 = (unsigned int)(v1005 - (unsigned int)1);
-        v1008 = (__int64)(v1007 & v1006);
-        t2 = (__int64)(v1008 << (int)2);
-        v1009 = (__int64)(v1008 + t2);
-        t3 = (__int64)(v1009 << (int)3);
-        v1001 = (__int64)((__int64)(apTable) + t3);
+    v1003 = (unsigned int)0;
+    v1004 = self;
+    if (apTable != (__int64)0) {
+        v1005 = (unsigned int)(*(int*)((char*)(self) + 4));
+        v1006 = (unsigned int)(auiHashValue);
+        v1007 = v1005 - (unsigned int)1;
+        v1008 = v1007 & v1006;
+        t2 = v1008 << 2;
+        v1009 = v1008 + t2;
+        t3 = v1009 << 3;
+        v1001 = apTable + t3;
         if (v1001 != (__int64)0) {
-            if ((__int64)*(__int64*)((char*)(v1001) + 32) != v1003) {
-                v1010 = (__int64)(*(__int64*)((char*)((__int64)(aKey))));
+            if (*(__int64*)((char*)(v1001) + 32) != v1003) {
+                v1010 = *(__int64*)((char*)(aKey));
                 while (true) {
-                    if ((__int64)*(__int64*)((char*)(v1001)) == v1010) {
-                        v1011 = (unsigned int)(*(unsigned short*)((char*)((__int64)(aKey)) + 8));
-                        if ((unsigned short)*(unsigned short*)((char*)(v1001) + 8) == (unsigned short)(v1011)) {
-                            v1012 = (unsigned int)(*(int*)((char*)((__int64)(aKey)) + 16));
-                            if ((int)*(int*)((char*)(v1001) + 16) == (int)(v1012)) {
+                    if (*(__int64*)((char*)(v1001)) == v1010) {
+                        v1011 = (unsigned int)(*(unsigned short*)((char*)(aKey) + 8));
+                        if (*(unsigned short*)((char*)(v1001) + 8) == (unsigned short)(v1011)) {
+                            v1012 = (unsigned int)(*(int*)((char*)(aKey) + 16));
+                            if (*(int*)((char*)(v1001) + 16) == (int)(v1012)) {
                                 v1003 = v1001;
                                 break;
                             }
                         }
                     }
-                    v1001 = (__int64)(*(__int64*)((char*)(v1001) + 32));
+                    v1001 = *(__int64*)((char*)(v1001) + 32);
                     if (v1001 == (__int64)0) break;
-                    if (v1001 == (__int64)*(__int64*)((char*)(v1004) + 16)) break;
+                    if (v1001 == *(__int64*)((char*)(v1004) + 16)) break;
                 }
             }
         }

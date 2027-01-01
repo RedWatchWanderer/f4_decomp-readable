@@ -10183,35 +10183,35 @@ struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetC
     v1005 = self;
     if ((__int64)arDisplayData->pDisplayNameText == (__int64)0) {
         if ((__int64)arDisplayData->pOwnerQuest == (__int64)0) {
-            if ((int)arDisplayData->uiOwnerInstance == (int)(-2)) {
-                v1006 = (__int64)((__int64)(arDisplayData) + (__int64)24);
-                v1007 = (__int64)((__int64)(self) + (__int64)24);
-                BSFixedStringCS_operator_assign((__int64)(v1007), (__int64)(v1006));
+            if ((int)arDisplayData->uiOwnerInstance == -2) {
+                v1006 = (__int64)(arDisplayData) + (__int64)24;
+                v1007 = (__int64)(self) + (__int64)24;
+                BSFixedStringCS_operator_assign(v1007, v1006);
                 v1021 = (unsigned int)(v1004->usCustomNameLength);
-                v1005->usCustomNameLength = (unsigned short)((unsigned short)(v1021));
+                v1005->usCustomNameLength = v1021;
                 if ((__int64)v1005->pDisplayNameText == (__int64)0) {
                     if ((__int64)v1005->pOwnerQuest == (__int64)0) {
-                        if ((int)v1005->uiOwnerInstance == (int)(-2)) {
-                            v1022 = (__int64)(reinterpret_cast<__int64>(v1005) + (__int64)24);
-                            length = (int)BSFixedStringCS_QLength((__int64)(v1022));
-                            v1036 = (unsigned int)((unsigned short)(v1021));
+                        if ((int)v1005->uiOwnerInstance == -2) {
+                            v1022 = reinterpret_cast<__int64>(v1005) + (__int64)24;
+                            length = (int)BSFixedStringCS_QLength(v1022);
+                            v1036 = (unsigned int)(v1021);
                             if (length > v1036) {
-                                v1037 = (unsigned int)((int)259);
-                                if ((unsigned short)(v1021) < (unsigned short)(v1037)) {
-                                    v1037 = (unsigned int)((unsigned short)(v1021));
+                                v1037 = (unsigned int)(259);
+                                if (v1021 < (unsigned short)(v1037)) {
+                                    v1037 = (unsigned int)(v1021);
                                 }
-                                v1038 = (__int64)(reinterpret_cast<__int64>(v1005) + (__int64)24);
+                                v1038 = reinterpret_cast<__int64>(v1005) + (__int64)24;
                                 v1039 = (unsigned int)(v1037);
-                                string = (__int64)BSFixedStringCS_QString((__int64)(v1038));
-                                v1053 = (__int64)(v1039 + (__int64)1);
-                                v1054 = (__int64)((__int64)&lframe);
-                                v1055 = (__int64)(string);
-                                v1056 = (unsigned int)((unsigned int)(v1039));
-                                imp_strncpy_s((__int64)(v1054), (__int64)(v1053), (__int64)(v1055), (int)((int)(v1056)));
-                                v1070 = (__int64)((__int64)&lframe);
-                                v1071 = (__int64)(reinterpret_cast<__int64>(v1005) + (__int64)24);
-                                *(unsigned char*)((char*)((__int64)&lframe) + v1039) = (unsigned char)((unsigned char)0);
-                                BSFixedStringCS_operator_shl((__int64)(v1071), (__int64)(v1070));
+                                string = BSFixedStringCS_QString(v1038);
+                                v1053 = v1039 + (__int64)1;
+                                v1054 = (__int64)&lframe;
+                                v1055 = string;
+                                v1056 = (unsigned int)(v1039);
+                                imp_strncpy_s(v1054, v1053, v1055, (int)(v1056));
+                                v1070 = (__int64)&lframe;
+                                v1071 = reinterpret_cast<__int64>(v1005) + (__int64)24;
+                                *(unsigned char*)((char*)((__int64)&lframe) + v1039) = (unsigned char)0;
+                                BSFixedStringCS_operator_shl(v1071, v1070);
                             }
                         }
                     }

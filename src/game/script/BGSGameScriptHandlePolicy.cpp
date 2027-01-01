@@ -489,49 +489,49 @@ unsigned char GameScript_HandlePolicy_IsHandleObjectAvailable(__int64 self, unsi
     __int64 v1086;
     unsigned char v1087;
     unsigned char t20;
-    v1003 = (__int64)((__int64)(auiHandle));
+    v1003 = (__int64)(auiHandle);
     v1004 = (__int64)((unsigned __int64)(v1003) >> (unsigned char)48);
     if ((unsigned short)(v1004) == (unsigned short)0) {
-        v1005 = (__int64)((__int64)(auiHandle));
-        v1006 = (unsigned int)((int)65535);
+        v1005 = (__int64)(auiHandle);
+        v1006 = (unsigned int)(65535);
         v1007 = (__int64)((unsigned __int64)(v1005) >> (unsigned char)32);
-        v1008 = (unsigned int)((unsigned int)(auiHandle));
+        v1008 = (unsigned int)(auiHandle);
         if ((unsigned short)(v1007) != (unsigned short)(v1006)) {
-            v1009 = (unsigned int)((unsigned int)0);
-            v1014 = (__int64)TESForm_GetFormByNumericID((int)((int)(v1008)));
+            v1009 = (unsigned int)0;
+            v1014 = TESForm_GetFormByNumericID((int)(v1008));
             if (v1014 != (__int64)0) {
-                if ((unsigned char)*(unsigned char*)((char*)(v1014) + 26) == (unsigned char)80) {
+                if (*(unsigned char*)((char*)(v1014) + 26) == (unsigned char)80) {
                     v1023 = (unsigned int)((unsigned short)(v1007));
-                    v1024 = (__int64)(v1014);
-                    v1014 = (__int64)TESQuest_GetAlias_uint((__int64)(v1024), (int)((int)(v1023)));
-                    v1009 = (__int64)(v1014);
+                    v1024 = v1014;
+                    v1014 = TESQuest_GetAlias_uint(v1024, (int)(v1023));
+                    v1009 = v1014;
                 }
             }
             v1039 = (unsigned char)(v1009 != (__int64)0);
-            return (unsigned char)(v1039);
+            return v1039;
         }
-        formByNumericID = (__int64)TESForm_GetFormByNumericID((int)((int)(v1008)));
+        formByNumericID = TESForm_GetFormByNumericID((int)(v1008));
         v1054 = (unsigned char)(formByNumericID != (__int64)0);
-        return (unsigned char)(v1054);
+        return v1054;
     }
     if ((unsigned short)(v1004) == (unsigned short)1) {
-        inventoryObjectBase = (__int64)GameScript_GetInventoryObjectBase((__int64)((unsigned __int64)(auiHandle) >> (unsigned char)32), (__int64)(auiHandle));
+        inventoryObjectBase = GameScript_GetInventoryObjectBase((__int64)(auiHandle >> (unsigned char)32), (__int64)(auiHandle));
         v1070 = (unsigned char)(inventoryObjectBase != (__int64)0);
-        return (unsigned char)(v1070);
+        return v1070;
     }
     if ((unsigned short)(v1004) == (unsigned short)2) {
-        v1071 = (unsigned int)((unsigned int)(auiHandle));
-        formByNumericID2 = (__int64)TESForm_GetFormByNumericID((int)((int)(v1071)));
+        v1071 = (unsigned int)(auiHandle);
+        formByNumericID2 = TESForm_GetFormByNumericID((int)(v1071));
         v1085 = (unsigned char)(formByNumericID2 != (__int64)0);
-        return (unsigned char)(v1085);
+        return v1085;
     }
     if ((unsigned short)(v1004) == (unsigned short)3) {
-        v1086 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BSInputEnableManager));
-        t20 = (unsigned char)BSInputEnableManager_IsLayerInUse((__int64)(v1086), (__int64)((__int64)(auiHandle)));
-        return (unsigned char)(t20);
+        v1086 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
+        t20 = BSInputEnableManager_IsLayerInUse(v1086, (__int64)(auiHandle));
+        return t20;
     }
-    v1087 = (unsigned char)((unsigned char)0);
-    return (unsigned char)(v1087);
+    v1087 = (unsigned char)0;
+    return v1087;
 }
 }   // namespace ns_GameScript_HandlePolicy_IsHandleObjectAvailable
 

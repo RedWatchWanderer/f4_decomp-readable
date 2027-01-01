@@ -712,91 +712,91 @@ int BSTextureArray_StaticTextureIndexed_StartLoadSlices(StaticTextureIndexed* se
     unsigned char t14;
     __int64 t24;
     __int64 t25;
-    ui = (unsigned int)((unsigned int)0);
-    v1008 = (unsigned int)((unsigned int)(auiLoadCount));
-    v1009 = (__int64)((__int64)(apToLoadA));
+    ui = (unsigned int)0;
+    v1008 = auiLoadCount;
+    v1009 = apToLoadA;
     v1010 = self;
     __int64 setSize;
-    if ((unsigned int)(auiLoadCount) > (unsigned int)self->uiSliceCount) {
+    if (auiLoadCount > self->uiSliceCount) {
         v1011 = self->pRendererTexture;
         if (v1011 != (__int64)0) {
-            v1012 = (__int64)((__int64)BSGraphics_gRenderer);
-            BSGraphics_Renderer_DecRef_Texture((__int64)(v1012), (__int64)(v1011));
+            v1012 = (__int64)BSGraphics_gRenderer;
+            BSGraphics_Renderer_DecRef_Texture(v1012, (__int64)(v1011));
             v1010->pRendererTexture = reinterpret_cast<layout::BSGraphics_Texture*>((__int64)(ui));
         }
-        v1026 = (__int64)(reinterpret_cast<__int64>(v1010) + (__int64)96);
+        v1026 = reinterpret_cast<__int64>(v1010) + (__int64)96;
         if ((__int64)v1010->ContainedIDs.pBuffer != ui) {
-            *(int*)((char*)(v1026) + 16) = (int)((unsigned int)(ui));
+            *(int*)((char*)(v1026) + 16) = (int)(ui);
         }
-        v1027 = (unsigned int)(v1008);
-        setSize = (__int64)BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetSize((__int64)(v1026), (int)((int)(v1027)));
+        v1027 = v1008;
+        setSize = BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetSize(v1026, (int)(v1027));
         v1010->uiSliceCount = (int)(v1008);
     }
-    ((VolatileSlot*)((char*)(v1010) + 88))->value = (unsigned int)((unsigned int)(ui));
+    ((VolatileSlot*)((char*)(v1010) + 88))->value = ui;
     v1010->uiLoadCount = (int)(v1008);
     v1010->uiFailureCount = (int)(v1008);
-    v1010->uiStreamLoadedCount = (int)((unsigned int)(ui));
+    v1010->uiStreamLoadedCount = (int)(ui);
     if (v1008 != (unsigned int)0) {
-        v1040 = (__int64)(v1009 + (__int64)12);
+        v1040 = v1009 + (__int64)12;
         do {
             v1041 = (unsigned int)(*(int*)((char*)(v1040)));
-            *(unsigned char*)((char*)(v1040) + 8) = (unsigned char)((unsigned char)0);
-            if ((unsigned int)(v1041) < (unsigned int)v1010->uiSliceCount) {
-                t10 = (__int64)(v1041 << (int)1);
-                v1042 = (__int64)(v1041 + t10);
+            *(unsigned char*)((char*)(v1040) + 8) = (unsigned char)0;
+            if ((unsigned int)(v1041) < v1010->uiSliceCount) {
+                t10 = v1041 << 1;
+                v1042 = v1041 + t10;
                 v1043 = (__int64)(v1010->ContainedIDs.pBuffer);
                 v1044 = (unsigned int)(*(int*)((char*)(v1043) + (v1042)*4 + 4));
-                t11 = (__int64)(v1042 << (int)2);
-                v1045 = (__int64)(v1043 + t11);
+                t11 = v1042 << 2;
+                v1045 = v1043 + t11;
                 v1046 = (unsigned int)(*(int*)((char*)(v1040) - 8));
                 v1047 = (unsigned int)(*(int*)((char*)(v1045)));
-                v1048 = (__int64)(v1046 << (unsigned char)32);
-                v1049 = (__int64)(v1044 << (unsigned char)32);
-                v1050 = (__int64)(v1049 | v1047);
+                v1048 = v1046 << (unsigned char)32;
+                v1049 = v1044 << (unsigned char)32;
+                v1050 = v1049 | v1047;
                 v1051 = (unsigned int)(*(int*)((char*)(v1040) - 12));
-                v1052 = (__int64)(v1048 | v1051);
+                v1052 = v1048 | v1051;
                 v1053 = (unsigned int)(*(int*)((char*)(v1040) - 4));
                 v1054 = (unsigned char)(v1050 == v1052);
-                v1055 = (bool)((int)*(int*)((char*)(v1045) + 8) == (int)(v1053));
+                v1055 = *(int*)((char*)(v1045) + 8) == (int)(v1053);
                 t14 = (unsigned char)(v1055 & v1054);
                 if (t14 != (unsigned char)0) {
-                    *(unsigned char*)((char*)(v1040) + 8) = (unsigned char)((unsigned char)1);
-                    v1010->uiFailureCount -= (int)1;
-                    v1010->uiLooseLoadedCount += (int)1;
+                    *(unsigned char*)((char*)(v1040) + 8) = (unsigned char)1;
+                    v1010->uiFailureCount -= 1;
+                    v1010->uiLooseLoadedCount += 1;
                     continue;
                 }
-                v1056 = (unsigned int)((unsigned int)(ui));
+                v1056 = ui;
                 v1058 = (__int64)&((LoadDesc*)(v1009))[v1056];
                 v1059 = v1010;
-                bwasLooseLoaded = (unsigned char)BSTextureArray_StaticTexture_LoadSliceFromDesc((__int64)(v1059), (__int64)(v1058), (__int64)(v1045));
+                bwasLooseLoaded = BSTextureArray_StaticTexture_LoadSliceFromDesc((__int64)(v1059), v1058, v1045);
                 if ((__int64)v1010->pRendererTexture == (__int64)0) break;
-                if ((unsigned char)*(unsigned char*)((char*)(v1040) + 8) != (unsigned char)0) {
-                    v1010->uiFailureCount -= (int)1;
+                if (*(unsigned char*)((char*)(v1040) + 8) != (unsigned char)0) {
+                    v1010->uiFailureCount -= 1;
                     if (bwasLooseLoaded != (unsigned char)0) {
-                        v1010->uiLooseLoadedCount += (int)1;
+                        v1010->uiLooseLoadedCount += 1;
                     }
                     v1073 = (unsigned int)(*(int*)((char*)(v1040)));
-                    t24 = (v1073 << (int)1);
-                    v1074 = (__int64)(v1073 + t24);
+                    t24 = (v1073 << 1);
+                    v1074 = v1073 + t24;
                     v1075 = (__int64)(v1010->ContainedIDs.pBuffer);
-                    t25 = (__int64)(v1074 << (int)2);
-                    v1076 = (__int64)(v1075 + t25);
+                    t25 = v1074 << 2;
+                    v1076 = v1075 + t25;
                     v1077 = (unsigned int)(*(int*)((char*)(v1040) - 4));
                     *(int*)((char*)(v1076) + 8) = (int)(v1077);
                     v1078 = (unsigned int)(*(int*)((char*)(v1040) - 8));
                     v1079 = (unsigned int)(*(int*)((char*)(v1040) - 12));
-                    v1080 = (__int64)(v1078 << (unsigned char)32);
-                    v1081 = (__int64)(v1080 | v1079);
+                    v1080 = v1078 << (unsigned char)32;
+                    v1081 = v1080 | v1079;
                     *(int*)((char*)(v1076)) = (int)((unsigned int)(v1081));
                     v1082 = (__int64)((unsigned __int64)(v1081) >> (unsigned char)32);
                     *(int*)((char*)(v1076) + 4) = (int)((unsigned int)(v1082));
                 }
             }
-        } while (((++ui), (v1040 = (__int64)(v1040 + (__int64)24)), ui) < v1008);
+        } while (((++ui), (v1040 = v1040 + (__int64)24), ui) < v1008);
     }
-    v1084 = (unsigned int)(v1008 - (unsigned int)v1010->uiFailureCount);
-    v1087 = (unsigned int)(v1084);
-    return (int)((int)(v1087));
+    v1084 = v1008 - v1010->uiFailureCount;
+    v1087 = v1084;
+    return (int)(v1087);
 }
 }   // namespace ns_BSTextureArray_StaticTextureIndexed_StartLoadSlices
 

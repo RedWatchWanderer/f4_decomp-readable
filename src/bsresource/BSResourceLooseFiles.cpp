@@ -1156,8 +1156,8 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
         v1024 = v1023 | 1u;
         *(unsigned int*)S1_BSResourceLooseFiles = v1024;
         pathSeparator = (unsigned char)BSResource_QPathSeparator();
-        *(unsigned char*)cSep_1 = 0;
-        *(unsigned char*)cSep = pathSeparator;
+        *cSep_1 = 0;
+        *cSep = pathSeparator;
     }
     v1038 = (__int64)&bcompleted;
     v1039 = (__int64)&bcompleted + 16;
@@ -1168,7 +1168,7 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
         if (errorcode == 0) {
             v1054 = *(unsigned int*)((char*)&bcompleted + 288);
             v1055 = v1054;
-            v1056 = (unsigned int)(v1055 >> 4);
+            v1056 = v1055 >> 4;
             t9 = (unsigned char)(v1056 & 1u);
             if (t9 != 0) {
                 v1057 = *(unsigned char*)((char*)&bcompleted + 332);
@@ -1184,7 +1184,7 @@ void BSResource_TraversePath(__int64 apPathWithDevice, __int64 apBarePath, __int
                 v1065 = v1062 - v1009;
                 v1067 = v1065 + 260;
                 strcpy_s((char*)v1064, (size_t)v1067, (const char*)((char*)&bcompleted + 332));
-                strcat_s((char*)v1009, (size_t)(uiappend + 1), (const char*)cSep);
+                strcat_s((char*)v1009, uiappend + 1, (const char*)cSep);
                 v1097 = arLocation;
                 v1098 = apBarePath;
                 v1099 = (__int64)uiappend + v1009;

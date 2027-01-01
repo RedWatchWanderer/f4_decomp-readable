@@ -584,14 +584,14 @@ bool Cond_1(unsigned int v1011, unsigned int v1012)
 
 static __forceinline void Help_1(__int64& v1009, __int64& a0, unsigned int& v1011)
 {
-    v1009 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 8));
-    v1011 = (unsigned int)((int)(-1));
+    v1009 = *(__int64*)((char*)(a0) + 8);
+    v1011 = (unsigned int)(-1);
 }
 
 static __forceinline void Help_2(unsigned int& v1011, __int64& v1006, __int64& v1015, __int64& v1013, unsigned int& v1014)
 {
-    v1011 = (unsigned int)(((__int64)*(__int64*)((char*)(v1006) + v1015) == v1013) ? v1014 : v1011);
-    v1014 = (unsigned int)(v1014 + (unsigned int)1);
+    v1011 = (*(__int64*)((char*)(v1006) + v1015) == v1013) ? v1014 : v1011;
+    v1014 = v1014 + (unsigned int)1;
 }
 
 static __forceinline int Body(__int64 a0, __int64 a1)
@@ -609,36 +609,36 @@ static __forceinline int Body(__int64 a0, __int64 a1)
     __int64 v1013;
     __int64 v1015;
     unsigned int v1021;
-    v1004 = (__int64)(*(__int64*)((unsigned char*)((__int64)(a0))));
-    auto t1 = *(__int64*)((char*)((__int64)(a1)) + 8);
-    v1005 = (__int64)(t1);
-    v1006 = (unsigned int)(*(int*)((char*)((__int64)(a1))));
-    *(__int64*)((char*)(v1004)) = (__int64)(v1005);
+    v1004 = *(__int64*)((unsigned char*)(a0));
+    auto t1 = *(__int64*)((char*)(a1) + 8);
+    v1005 = t1;
+    v1006 = (unsigned int)(*(int*)((char*)(a1)));
+    *(__int64*)((char*)(v1004)) = v1005;
     {
-      v1007 = (__int64)((*(__int64*)((char*)(v1004) + 8)));
+      v1007 = (*(__int64*)((char*)(v1004) + 8));
     }
-    v1008 = (unsigned int)((int)1);
+    v1008 = (unsigned int)(1);
     if (v1007 != (__int64)0) {
-        v1006 = (unsigned int)(((unsigned int)(v1006) < v1008) ? v1008 : (unsigned int)(v1006));
+        v1006 = ((unsigned int)(v1006) < v1008) ? v1008 : (unsigned int)(v1006);
         *(int*)((char*)(v1007) + 32) = (int)((unsigned int)(v1006));
     }
-    v1010 = (__int64)(*(__int64*)((unsigned char*)((__int64)(a0))));
+    v1010 = *(__int64*)((unsigned char*)(a0));
     Help_1(v1009, a0, v1011);
     v1012 = (unsigned int)(*(int*)((char*)(v1009) + 24));
-    v1013 = (__int64)(*(__int64*)((char*)(v1010)));
-    v1014 = (unsigned int)((unsigned int)0);
+    v1013 = *(__int64*)((char*)(v1010));
+    v1014 = (unsigned int)0;
     if (v1012 != (unsigned int)0) {
-        v1006 = (unsigned int)(v1014);
+        v1006 = v1014;
         LocalL:;
         if (v1011 == (unsigned int)(-1)) {
-            v1015 = (__int64)(*(__int64*)((char*)(v1009) + 8));
+            v1015 = *(__int64*)((char*)(v1009) + 8);
             Help_2(v1011, v1006, v1015, v1013, v1014);
-            v1006 = (__int64)(v1006 + (__int64)8);
+            v1006 = v1006 + (__int64)8;
             if (v1014 < v1012) goto LocalL;
         }
     }
     if (Cond_1(v1011, v1012)) {
-        v1021 = (int)BGSInventoryItem_SumStackCounts((__int64)(v1010), (int)((int)(v1011)), (unsigned int)((int)(v1014)), (__int64)(v1006));
+        v1021 = BGSInventoryItem_SumStackCounts(v1010, (int)(v1011), (unsigned int)((int)(v1014)), v1006);
         *(int*)((char*)(v1009) + 32) += (int)(v1021);
     }
     return (int)v1008;
@@ -647,7 +647,7 @@ static __forceinline int Body(__int64 a0, __int64 a1)
 int TESConditionFunctions_lambda_e89c6a3b_operator_call(__int64 self, __int64 apContObj)
 {
     int ret_p2;
-    if ((__int64)(apContObj) != (__int64)0) {
+    if (apContObj != (__int64)0) {
         ret_p2 = Body(self, apContObj);
     } else {
         ret_p2 = 1;
@@ -2986,7 +2986,7 @@ struct IComplexType {
 
 static __forceinline bool Cond_1(unsigned int v1003)
 {
-    return v1003 > (unsigned int)6u;
+    return v1003 > 6u;
 }
 
 static __forceinline void Help_1(unsigned char& v1023, int& v1008, int& v1025, unsigned int& v1014)
@@ -2997,14 +2997,14 @@ static __forceinline void Help_1(unsigned char& v1023, int& v1008, int& v1025, u
 
 static __forceinline void Help_2(unsigned int& v1026, int v1008, unsigned int& v1027, unsigned int& v1028, int v1025)
 {
-    v1026 = (unsigned int)(((unsigned char)(v1008) != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0);
-    v1027 = (unsigned int)(v1026 & (int)10);
+    v1026 = ((unsigned char)(v1008) != (unsigned char)0) ? (unsigned int)(-1) : (unsigned int)0;
+    v1027 = v1026 & 10;
     v1028 = (int)(v1027 + v1025);
 }
 
 static __forceinline bool Cond_2(unsigned int v1007)
 {
-    return v1007 > (unsigned int)6u;
+    return v1007 > 6u;
 }
 
 unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
@@ -3023,48 +3023,48 @@ unsigned int BSScript_TypeInfo_GetRawType(__int64 self)
     unsigned int v1028;
     unsigned char t6;
     unsigned int v1029;
-    unsigned int v1002 = (int)(*(int*)((char*)((__int64)(self))));
+    unsigned int v1002 = *(int*)((char*)(self));
     unsigned char t3;
     if (v1002 >= (unsigned int)18) {
         unsigned int v1027;
-        v1003 = (unsigned int)(v1002 + (int)(-11));
+        v1003 = v1002 + -11;
         if (Cond_1(v1003)) {
-            v1004 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+            v1004 = *(__int64*)((char*)(self));
             t3 = (unsigned char)((unsigned char)(v1004) & (unsigned char)1);
             if (t3 == (unsigned char)0) {
-                pcomplexType = (__int64)(v1004);
+                pcomplexType = v1004;
                 goto LocalL;
             }
         }
-        v1004 = (*(__int64*)((char*)((__int64)(self))));
-        v1006 = (__int64)(v1004);
-        pcomplexType = (__int64)(v1006 & (__int64)(-2));
+        v1004 = (*(__int64*)((char*)(self)));
+        v1006 = v1004;
+        pcomplexType = v1006 & (__int64)(-2);
         LocalL:;
-        v1007 = (unsigned int)(*(int*)((char*)((__int64)(self))) + (int)(-11));
+        v1007 = (unsigned int)(*(int*)((char*)(self)) + -11);
         if (Cond_2(v1007)) {
             t6 = (unsigned char)((unsigned char)(v1004) & (bool)1u);
             if (t6 == (unsigned char)0) {
-                v1008 = (unsigned int)((unsigned int)0);
+                v1008 = (unsigned int)0;
                 goto LCopy;
             }
         }
-        v1008 = (unsigned int)((int)1);
+        v1008 = (unsigned int)(1);
         LCopy:;
-        v1009 = (__int64)(*(__int64*)((char*)(pcomplexType)));
-        v1014 = (int)((IComplexType*)(pcomplexType))->s1((__int64)(v1004), (int)((unsigned int)(v1002)));
+        v1009 = *(__int64*)((char*)(pcomplexType));
+        v1014 = ((IComplexType*)(pcomplexType))->s1(v1004, (int)(v1002));
         {
             unsigned char& v1023_in1 = v1023;
             int& v1008_in1 = v1008;
             int& v1025_in1 = v1025;
             unsigned int& v1014_in1 = v1014;
             v1023_in1 = (unsigned char)(-(unsigned char)(v1008_in1));
-            v1025_in1 = (unsigned int)(v1014_in1);
+            v1025_in1 = v1014_in1;
             Help_2(v1026, v1008, v1027, v1028, v1025);
         }
         return ((int)(v1028));
     } else {
-        v1029 = (unsigned int)(v1002);
-        return (int)((int)(v1029));
+        v1029 = v1002;
+        return (int)(v1029);
     }
 }
 }   // namespace ns_BSScript_TypeInfo_GetRawType

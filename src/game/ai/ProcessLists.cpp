@@ -14377,8 +14377,8 @@ __int64 DeferredDeleter_Add_MuzzleFlash(__int64);
 __int64 MuzzleFlash_Update(__int64, float, __int64);
 static __forceinline void Help_1(unsigned int& v1052, __int64& t9, __int64& v1051, __int64& v1029)
 {
-    v1052 = (unsigned int)((int)(-1));
-    t9 = (__int64)((__int64)&*(int*)((char*)(v1051) + 8));
+    v1052 = (unsigned int)(-1);
+    t9 = (__int64)&*(int*)((char*)(v1051) + 8);
     v1029 = (unsigned int)_InterlockedDecrement((long*)(t9));
 }
 
@@ -14405,36 +14405,36 @@ __int64 ProcessListJobs_MFJobData_Process(MFJobData* self)
     v1003 = self->pFlash;
     MFJobData* v1004;
     v1004 = self;
-    v1005 = (__int64)((__int64)&v_lh0);
+    v1005 = (__int64)&v_lh0;
     v1006 = (unsigned int)(static_cast<int>(v1003->hParentReference.iBits));
     {
       __int64 pparentref;
-    pparentref = (__int64)((__int64)0);
+    pparentref = (__int64)0;
     v_lh0 = (int)(v1006);
-    v1007 = (__int64)((__int64)&pparentref);
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1005), (__int64)(v1007));
-    v1021 = (__int64)(pparentref);
+    v1007 = (__int64)&pparentref;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(v1005, v1007);
+    v1021 = pparentref;
     }
     v1022 = v1004->pFlash;
     float v1023;
-    v1023 = (float)(v1004->fDeltaTime);
-    v1024 = (__int64)(v1021);
-    v1029 = (__int64)MuzzleFlash_Update((__int64)(v1022), (float)(v1023), (__int64)(v1024));
+    v1023 = v1004->fDeltaTime;
+    v1024 = v1021;
+    v1029 = MuzzleFlash_Update((__int64)(v1022), v1023, v1024);
     if ((unsigned char)v1004->bRemoved != (unsigned char)0) {
         v1038 = v1004->pFlash;
-        v1029 = (__int64)DeferredDeleter_Add_MuzzleFlash((__int64)(v1038));
+        v1029 = DeferredDeleter_Add_MuzzleFlash((__int64)(v1038));
     }
     if (v1021 != (__int64)0) {
         __int64 t9;
-        v1051 = (__int64)(v1021 + (__int64)32);
+        v1051 = v1021 + (__int64)32;
         Help_1(v1052, t9, v1051, v1029);
-        t11 = (unsigned int)((int)(v1029) & (unsigned int)1023);
+        t11 = (int)(v1029) & (unsigned int)1023;
         if (t11 == (unsigned int)0) {
-            v1054 = (__int64)(*(__int64*)((char*)(v1051)));
-            v1029 = (__int64)((NiRefObject*)(v1051))->DeleteThis();
+            v1054 = *(__int64*)((char*)(v1051));
+            v1029 = ((NiRefObject*)(v1051))->DeleteThis();
         }
     }
-    return (__int64)(v1029);
+    return v1029;
 }
 }   // namespace ns_ProcessListJobs_MFJobData_Process
 

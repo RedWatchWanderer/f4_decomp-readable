@@ -1263,9 +1263,9 @@ extern unsigned char BSTArrayBase_IAllocatorFunctor_vftable_global[];
 inline __int64 ehdtor(__int64 a0)
 {
     __int64 v1001;
-    v1001 = (__int64)((__int64)BSTArrayBase_IAllocatorFunctor_vftable_global);
-    *(__int64*)((char*)((__int64)(a0))) = (__int64)(v1001);
-    return (__int64)(v1001);
+    v1001 = (__int64)BSTArrayBase_IAllocatorFunctor_vftable_global;
+    *(__int64*)((char*)(a0)) = v1001;
+    return v1001;
 }
 struct LFrame { __int64 q[3]; LFrame(__int64 table, __int64 allocator) { q[0] = table; q[1] = allocator; } ~LFrame() { ehdtor((__int64)this); } };
 
@@ -1286,33 +1286,33 @@ int BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add(layout::BSTArr
     __int64 v1026;
     unsigned int v1027;
     v1002 = self;
-    v1003 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
+    v1003 = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     {
         LFrame lframe(v1003, (__int64)(self));
-        v1004 = (__int64)((__int64)(self) + (__int64)16);
-        v1005 = (unsigned int)((int)592);
+        v1004 = (__int64)(self) + (__int64)16;
+        v1005 = (unsigned int)(592);
         v1006 = (unsigned int)(static_cast<int>(v1002->iAllocSize));
-        v1007 = (__int64)((__int64)&lframe);
-        iindex = (int)BSTArrayBase_AddUninitialized((__int64)(v1004), (__int64)(v1007), (int)((int)(v1006)), (int)((int)(v1005)));
-        v1021 = (unsigned int)(iindex);
+        v1007 = (__int64)&lframe;
+        iindex = BSTArrayBase_AddUninitialized(v1004, v1007, (int)(v1006), (int)(v1005));
+        v1021 = iindex;
     }
     if (iindex != (unsigned int)(-1)) {
-        v1022 = (unsigned int)(v1021);
-        v1023 = (__int64)(v1022 * (__int64)592);
-        v1024 = (__int64)(v1023 + (__int64)v1002->pBuffer);
+        v1022 = v1021;
+        v1023 = v1022 * (__int64)592;
+        v1024 = v1023 + (__int64)v1002->pBuffer;
         if (v1024 != (__int64)0) {
-            v1025 = (unsigned int)((unsigned int)0);
+            v1025 = (unsigned int)0;
             *(int*)((char*)(v1024)) = (int)((unsigned int)(v1025));
-            *(int*)((char*)(v1024) + 4) = (int)((int)1065353216);
-            *(__int64*)((char*)(v1024) + 8) = (__int64)((__int64)1065353216);
-            v1026 = (__int64)((__int64)(*(__int64*)NiPoint2_ZERO));
-            *(__int64*)((char*)(v1024) + 16) = (__int64)(v1026);
-            *(__int64*)((char*)(v1024) + 568) = (__int64)(v1025);
-            *(unsigned char*)((char*)(v1024) + 576) = (unsigned char)((unsigned char)1);
+            *(int*)((char*)(v1024) + 4) = 1065353216;
+            *(__int64*)((char*)(v1024) + 8) = (__int64)1065353216;
+            v1026 = *(__int64*)NiPoint2_ZERO;
+            *(__int64*)((char*)(v1024) + 16) = v1026;
+            *(__int64*)((char*)(v1024) + 568) = v1025;
+            *(unsigned char*)((char*)(v1024) + 576) = (unsigned char)1;
         }
     }
-    v1027 = (unsigned int)(v1021);
-    return (int)((int)(v1027));
+    v1027 = v1021;
+    return (int)(v1027);
 }
 }   // namespace ns_BSTArray_BSGraphics_CameraStateData_BSTArrayHeapAllocator_Add
 

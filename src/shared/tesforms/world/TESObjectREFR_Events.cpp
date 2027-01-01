@@ -2551,68 +2551,68 @@ void TESObjectREFR_Events_SendHit(layout::NiPointer_TESObjectREFR* ahTarget, lay
     unsigned int t24;
     __int64 v_w_rsp;
     v1005 = ahTarget;
-    v1006 = (__int64)((__int64)&lframe);
-    v1007 = (unsigned int)((unsigned int)(auiProjectileFormID));
-    v1008 = (unsigned int)((unsigned int)(auiSourceFormID));
+    v1006 = (__int64)&lframe;
+    v1007 = auiProjectileFormID;
+    v1008 = auiSourceFormID;
     v1009 = ahCause;
-    HitData_ctor((__int64)(v1006));
+    HitData_ctor(v1006);
     v1023 = v1005->m_pObject;
     *(__int64*)((char*)((__int64)&lframe) + 224) = (__int64)(v1023);
     if (v1023 != (__int64)0) {
-        t3 = (__int64)((__int64)&v1023->m_uiRefCount);
+        t3 = (__int64)&v1023->m_uiRefCount;
         t5 = (int)_InterlockedIncrement((long*)(t3));
     }
     *(__int64*)((char*)((__int64)&lframe) + 224) = (__int64)(v1023);
     v1024 = v1009->m_pObject;
     *(__int64*)((char*)((__int64)&lframe) + 232) = (__int64)(v1024);
     if (v1024 != (__int64)0) {
-        t7 = (__int64)((__int64)&v1024->m_uiRefCount);
+        t7 = (__int64)&v1024->m_uiRefCount;
         t9 = (int)_InterlockedIncrement((long*)(t7));
     }
-    v1025 = (__int64)((__int64)(arMaterial));
-    v1026 = (__int64)((__int64)&lframe + (__int64)240);
+    v1025 = arMaterial;
+    v1026 = (__int64)&lframe + (__int64)240;
     *(__int64*)((char*)((__int64)&lframe) + 232) = (__int64)(v1024);
-    BSFixedString_ctor_2((__int64)(v1026), (__int64)(v1025));
+    BSFixedString_ctor_2(v1026, v1025);
     *(int*)((char*)((__int64)&lframe) + 248) = (int)(v1008);
     *(int*)((char*)((__int64)&lframe) + 252) = (int)(v1007);
-    *(unsigned char*)((char*)((__int64)&lframe) + 256) = (unsigned char)((unsigned char)0);
-    tESHitEvent = (__int64)QSource_TESHitEvent();
-    v1053 = (__int64)((__int64)&lframe);
-    v1054 = (__int64)(tESHitEvent);
-    BSTEventSource_TESHitEvent_Notify((__int64)(v1054), (__int64)(v1053));
-    v1068 = (__int64)((__int64)&lframe + (__int64)240);
-    BSFixedString_dtor((__int64)(v1068));
-    v1082 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 232));
-    v1083 = (unsigned int)((int)(-1));
+    *(unsigned char*)((char*)((__int64)&lframe) + 256) = (unsigned char)0;
+    tESHitEvent = QSource_TESHitEvent();
+    v1053 = (__int64)&lframe;
+    v1054 = tESHitEvent;
+    BSTEventSource_TESHitEvent_Notify(v1054, v1053);
+    v1068 = (__int64)&lframe + (__int64)240;
+    BSFixedString_dtor(v1068);
+    v1082 = *(__int64*)((char*)((__int64)&lframe) + 232);
+    v1083 = (unsigned int)(-1);
     if (v1082 != (__int64)0) {
-        v1084 = (__int64)(v1082 + (__int64)32);
-        v1085 = (unsigned int)(v1083);
-        t16 = (__int64)((__int64)&*(int*)((char*)(v1084) + 8));
+        v1084 = v1082 + (__int64)32;
+        v1085 = v1083;
+        t16 = (__int64)&*(int*)((char*)(v1084) + 8);
         interlockedDecrement = (int)_InterlockedDecrement((long*)(t16));
-        t18 = (unsigned int)(interlockedDecrement & (unsigned int)1023);
+        t18 = interlockedDecrement & (unsigned int)1023;
         if (t18 == (unsigned int)0) {
-            v1088 = (__int64)(*(__int64*)((char*)(v1084)));
+            v1088 = *(__int64*)((char*)(v1084));
             ((NiRefObject*)(v1084))->DeleteThis();
         }
     }
-    v1102 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 224));
+    v1102 = *(__int64*)((char*)((__int64)&lframe) + 224);
     if (v1102 != (__int64)0) {
-        v1103 = (__int64)(v1102 + (__int64)32);
-        t22 = (__int64)((__int64)&*(int*)((char*)(v1103) + 8));
+        v1103 = v1102 + (__int64)32;
+        t22 = (__int64)&*(int*)((char*)(v1103) + 8);
         interlockedDecrement2 = (int)_InterlockedDecrement((long*)(t22));
-        t24 = (unsigned int)(interlockedDecrement2 & (unsigned int)1023);
+        t24 = interlockedDecrement2 & (unsigned int)1023;
         if (t24 == (unsigned int)0) {
-            v1106 = (__int64)(*(__int64*)((char*)(v1103)));
+            v1106 = *(__int64*)((char*)(v1103));
             ((vc1*)(v1103))->DeleteThis();
         }
     }
-    v1120 = (__int64)((__int64)&lframe);
-    HitData_dtor((__int64)(v1120));
-    v1134 = (__int64)((__int64)&v_l8);
-    v1135 = (__int64)(*(__int64*)((char*)(v1134) + 16));
-    v1136 = (__int64)(*(__int64*)((char*)(v1134) + 24));
-    v1137 = (__int64)(*(__int64*)((char*)(v1134) + 32));
-    v_w_rsp = (__int64)(v1134);
+    v1120 = (__int64)&lframe;
+    HitData_dtor(v1120);
+    v1134 = (__int64)&v_l8;
+    v1135 = *(__int64*)((char*)(v1134) + 16);
+    v1136 = *(__int64*)((char*)(v1134) + 24);
+    v1137 = *(__int64*)((char*)(v1134) + 32);
+    v_w_rsp = v1134;
     return;
 }
 }   // namespace ns_TESObjectREFR_Events_SendHit_NiPointer

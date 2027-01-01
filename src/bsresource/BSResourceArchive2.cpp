@@ -80,9 +80,9 @@ void BSResource_RegisterArchiveMemoryCacheList(__int64 apNameTextList)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    BSResource_TraverseNameTextList_lambda_427b6610((__int64)((__int64)(apNameTextList)), (__int64)(v1001));
+    BSResource_TraverseNameTextList_lambda_427b6610(apNameTextList, v1001);
     return;
 }
 }   // namespace ns_BSResource_RegisterArchiveMemoryCacheList
@@ -96,9 +96,9 @@ void BSResource_RegisterArchive2MemoryCacheList(__int64 apNameTextList)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    BSResource_TraverseNameTextList_lambda_427b6610((__int64)((__int64)(apNameTextList)), (__int64)(v1001));
+    BSResource_TraverseNameTextList_lambda_427b6610(apNameTextList, v1001);
     return;
 }
 }   // namespace ns_BSResource_RegisterArchive2MemoryCacheList
@@ -112,9 +112,9 @@ void BSResource_RegisterArchiveRetainFileNameList(__int64 apNameTextList)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    BSResource_TraverseNameTextList_lambda_31941621((__int64)((__int64)(apNameTextList)), (__int64)(v1001));
+    BSResource_TraverseNameTextList_lambda_31941621(apNameTextList, v1001);
     return;
 }
 }   // namespace ns_BSResource_RegisterArchiveRetainFileNameList

@@ -1473,32 +1473,32 @@ struct U_lframe { __int64 q[2]; U_lframe() {} }; bool Archive_InvalidateFile(lay
     unsigned char v1043;
     unsigned char v1046;
     __int64 t13;
-    v1003 = (__int64)((__int64)(arFileNameHash));
-    v1004 = (__int64)((__int64)&uidirectoryIndex);
-    v1005 = (unsigned int)((unsigned int)0);
+    v1003 = arFileNameHash;
+    v1004 = (__int64)&uidirectoryIndex;
+    v1005 = (unsigned int)0;
     v1006 = self;
-    directory = (unsigned char)Archive_FindDirectory((__int64)((__int64)(self)), (__int64)((__int64)(arDirectoryHash)), (__int64)(v1004), (int)((int)(v1005)));
+    directory = (unsigned char)Archive_FindDirectory((__int64)(self), arDirectoryHash, v1004, (int)(v1005));
     if (directory != (unsigned char)0) {
-        v1020 = (__int64)(v1003);
-        v1021 = (__int64)(*(__int64*)((char*)((__int64)&uidirectoryIndex)));
-        v1022 = (__int64)((__int64)&uidirectoryIndex + (__int64)8);
+        v1020 = v1003;
+        v1021 = *(__int64*)((char*)((__int64)&uidirectoryIndex));
+        v1022 = (__int64)&uidirectoryIndex + (__int64)8;
         v1023 = v1006;
-        v1024 = (__int64)(v1021);
-        fileInDirectory = (unsigned char)Archive_FindFileInDirectory((__int64)(v1023), (__int64)(v1024), (__int64)(v1020), (__int64)(v1022), (__int64)((__int64)0), (unsigned char)((unsigned char)0));
+        v1024 = v1021;
+        fileInDirectory = (unsigned char)Archive_FindFileInDirectory((__int64)(v1023), v1024, v1020, v1022, (__int64)0, (unsigned char)0);
         if (fileInDirectory != (unsigned char)0) {
             v1038 = v1006->pDirectories;
-            v1039 = (__int64)(*(__int64*)((char*)((__int64)&uidirectoryIndex) + 8));
-            t13 = (__int64)(v1021 << (int)1);
-            v1040 = (__int64)(v1021 + t13);
-            v1041 = (__int64)(v1039 << (unsigned char)4);
-            v1042 = (__int64)(v1041 + (__int64)*(__int64*)((char*)(v1038) + (v1040)*8 + 16));
-            v1043 = (unsigned char)((unsigned char)1);
-            *(int*)((char*)(v1042) + 12) &= (int)((-2147483647 - 1));
-            return ((unsigned char)(v1043)) != 0;
+            v1039 = *(__int64*)((char*)((__int64)&uidirectoryIndex) + 8);
+            t13 = v1021 << 1;
+            v1040 = v1021 + t13;
+            v1041 = v1039 << (unsigned char)4;
+            v1042 = v1041 + *(__int64*)((char*)(v1038) + (v1040)*8 + 16);
+            v1043 = (unsigned char)1;
+            *(int*)((char*)(v1042) + 12) &= (-2147483647 - 1);
+            return v1043 != 0;
         }
     }
-    v1046 = (unsigned char)((unsigned char)0);
-    return ((unsigned char)(v1046)) != 0;
+    v1046 = (unsigned char)0;
+    return v1046 != 0;
 }
 }   // namespace ns_Archive_InvalidateFile
 

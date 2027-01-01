@@ -892,124 +892,124 @@ uint8_t BSScriptInternalEventRelay_lambda_52f4adbe_operator_call(__int64 self, _
     __int64 v1276;
     __int64 v_l8;
     __int64 v_w_rsp;
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(self))));
+    v1006 = *(__int64*)((char*)(self));
     v1007 = (unsigned char)0;
-    v1008 = (__int64)((__int64)(arArgs));
-    v1009 = (__int64)((__int64)(self));
-    if ((__int64)*(__int64*)((char*)(v1006)) == 0) {
-        v1010 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 24));
-        v1011 = (__int64)(*(__int64*)((char*)(v1010)));
-        v1012 = (__int64)(v1011 + (__int64)16);
-        string = (__int64)BSFixedString_QString((__int64)(v1012));
-        v1026 = (__int64)(*(__int64*)((char*)(v1009) + 8));
-        v1027 = (__int64)(*(__int64*)((char*)(v1009) + 16));
-        v1028 = (__int64)(*(__int64*)((char*)(v1026)));
+    v1008 = arArgs;
+    v1009 = self;
+    if (*(__int64*)((char*)(v1006)) == 0) {
+        v1010 = *(__int64*)((char*)(self) + 24);
+        v1011 = *(__int64*)((char*)(v1010));
+        v1012 = v1011 + (__int64)16;
+        string = BSFixedString_QString(v1012);
+        v1026 = *(__int64*)((char*)(v1009) + 8);
+        v1027 = *(__int64*)((char*)(v1009) + 16);
+        v1028 = *(__int64*)((char*)(v1026));
         object2 = (__int64)((SmartPtr*)(*(void**)((char*)(v1009) + 16)))->object;
-        v1030 = (__int64)(string);
-        v1031 = (__int64)(*(__int64*)((char*)(v1009)));
-        v1032 = (int)0;
-        v1037 = (unsigned char)DoPolicyCall((IVirtualMachine*)(v1026), (SmartPtr*)(v1027), (void*)(v1030), (int)(v1032), (SmartPtr*)(v1009), (unsigned char)(v1007));
+        v1030 = string;
+        v1031 = *(__int64*)((char*)(v1009));
+        v1032 = 0;
+        v1037 = DoPolicyCall((IVirtualMachine*)(v1026), (SmartPtr*)(v1027), (void*)(v1030), v1032, (SmartPtr*)(v1009), v1007);
         if (v1037 != (unsigned char)0) {
-            v1046 = (__int64)(*(__int64*)((char*)(v1009)));
-            if ((__int64)*(__int64*)((char*)(v1046)) != 0) goto LocalL;
+            v1046 = *(__int64*)((char*)(v1009));
+            if (*(__int64*)((char*)(v1046)) != 0) goto LocalL;
         }
-        v1047 = (__int64)(*(__int64*)((char*)(v1009) + 24));
-        v1048 = (__int64)(*(__int64*)((char*)(v1009) + 8));
-        v1049 = (__int64)(*(__int64*)((char*)(v1009)));
-        v1050 = (__int64)(*(__int64*)((char*)(v1047)));
-        v1051 = (__int64)(*(__int64*)((char*)(v1048)));
-        v1052 = (__int64)(v1050 + (__int64)16);
-        v1057 = (unsigned char)((vc1*)(v1048))->s23((__int64)(v1052), (__int64)(v1049));
+        v1047 = *(__int64*)((char*)(v1009) + 24);
+        v1048 = *(__int64*)((char*)(v1009) + 8);
+        v1049 = *(__int64*)((char*)(v1009));
+        v1050 = *(__int64*)((char*)(v1047));
+        v1051 = *(__int64*)((char*)(v1048));
+        v1052 = v1050 + (__int64)16;
+        v1057 = ((vc1*)(v1048))->s23(v1052, v1049);
         if (v1057 != (unsigned char)0) {
-            v1066 = (__int64)(*(__int64*)((char*)(v1009)));
-            if ((__int64)*(__int64*)((char*)(v1066)) != 0) {
-                v1067 = (__int64)(*(__int64*)((char*)(v1009) + 8));
-                v1068 = (__int64)(*(__int64*)((char*)(v1009) + 16));
-                v1069 = (__int64)(*(__int64*)((char*)(v1067)));
-                v1074 = (__int64)((vc2*)(v1067))->s53();
-                v1083 = (__int64)(*(__int64*)((char*)(v1068)));
-                v1084 = (__int64)(v1066);
-                v1085 = (__int64)(v1074);
-                BSScript_ObjectBindPolicy_BindObject((__int64)(v1085), (__int64)(v1084), (__int64)(v1083));
+            v1066 = *(__int64*)((char*)(v1009));
+            if (*(__int64*)((char*)(v1066)) != 0) {
+                v1067 = *(__int64*)((char*)(v1009) + 8);
+                v1068 = *(__int64*)((char*)(v1009) + 16);
+                v1069 = *(__int64*)((char*)(v1067));
+                v1074 = ((vc2*)(v1067))->s53();
+                v1083 = *(__int64*)((char*)(v1068));
+                v1084 = v1066;
+                v1085 = v1074;
+                BSScript_ObjectBindPolicy_BindObject(v1085, v1084, v1083);
             }
         }
     }
 LocalL:;
-    v1099 = (__int64)(*(__int64*)((char*)(v1009)));
-    if ((__int64)*(__int64*)((char*)(v1099)) != 0) {
+    v1099 = *(__int64*)((char*)(v1009));
+    if (*(__int64*)((char*)(v1099)) != 0) {
         v1100 = (__int64)0;
-        v1101 = (__int64)((__int64)&sourceObj + (__int64)40);
-        *(__int64*)((char*)((__int64)&sourceObj) + 16) = (__int64)(v1100);
-        *(__int64*)((char*)((__int64)&sourceObj) + 24) = (__int64)(v1100);
+        v1101 = (__int64)&sourceObj + (__int64)40;
+        *(__int64*)((char*)((__int64)&sourceObj) + 16) = v1100;
+        *(__int64*)((char*)((__int64)&sourceObj) + 24) = v1100;
         *(int*)((char*)((__int64)&sourceObj) + 32) = (int)((unsigned int)(v1100));
-        BSTArrayBase_ctor((__int64)(v1101));
-        v1115 = (__int64)(*(__int64*)((char*)(v1009) + 32));
-        v1116 = (__int64)(*(__int64*)((char*)(v1115) + 24));
+        BSTArrayBase_ctor(v1101);
+        v1115 = *(__int64*)((char*)(v1009) + 32);
+        v1116 = *(__int64*)((char*)(v1115) + 24);
         if (v1116 == (__int64)0) {
             BadFunctionCall();
         }
-        v1129 = (__int64)(*(__int64*)((char*)(v1116)));
-        v1130 = (__int64)((__int64)&sourceObj + (__int64)16);
-        v1135 = (unsigned char)((vc3*)(v1116))->s2((__int64)(v1130));
-        v1007 = (unsigned char)(v1135);
+        v1129 = *(__int64*)((char*)(v1116));
+        v1130 = (__int64)&sourceObj + (__int64)16;
+        v1135 = ((vc3*)(v1116))->s2(v1130);
+        v1007 = v1135;
         if (v1135 != (unsigned char)0) {
             v1144 = (unsigned int)(*(int*)((char*)((__int64)&sourceObj) + 40));
-            v1145 = (__int64)(v1008);
-            v1146 = (unsigned int)(v1144 + (unsigned int)1);
-            BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize((__int64)(v1145), (int)((int)(v1146)));
-            v1160 = (__int64)(*(__int64*)((char*)(v1009) + 24));
-            v1161 = (__int64)(*(__int64*)((char*)(v1009)));
-            *(__int64*)((char*)((__int64)&sourceObj)) = (__int64)(v1100);
-            v1162 = (__int64)((__int64)&sourceObj);
-            *(__int64*)((char*)((__int64)&sourceObj) + 8) = (__int64)(v1100);
+            v1145 = v1008;
+            v1146 = v1144 + (unsigned int)1;
+            BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(v1145, (int)(v1146));
+            v1160 = *(__int64*)((char*)(v1009) + 24);
+            v1161 = *(__int64*)((char*)(v1009));
+            *(__int64*)((char*)((__int64)&sourceObj)) = v1100;
+            v1162 = (__int64)&sourceObj;
+            *(__int64*)((char*)((__int64)&sourceObj) + 8) = v1100;
             *(int*)((char*)((__int64)&sourceObj)) = (int)((unsigned int)(v1100));
-            BSScript_Variable_FromObject_ObjectTypeInfo((__int64)(v1162), (__int64)(v1161), (__int64)(v1160));
-            v1176 = (__int64)(*(__int64*)((char*)(v1008) + 8));
-            v1177 = (__int64)((__int64)&sourceObj);
-            BSScript_Variable_Assign((__int64)(v1176), (__int64)(v1177));
-            v1191 = (unsigned int)((unsigned int)(v1100));
+            BSScript_Variable_FromObject_ObjectTypeInfo(v1162, v1161, v1160);
+            v1176 = *(__int64*)((char*)(v1008) + 8);
+            v1177 = (__int64)&sourceObj;
+            BSScript_Variable_Assign(v1176, v1177);
+            v1191 = (unsigned int)(v1100);
             if ((unsigned int)*(int*)((char*)((__int64)&sourceObj) + 40) > v1191) {
                 do {
-                    v1192 = (unsigned int)(v1191 + (unsigned int)1);
-                    v1193 = (unsigned int)(v1191);
-                    v1194 = (__int64)(v1193 << (unsigned char)4);
-                    v1195 = (unsigned int)(v1192);
-                    v1196 = (__int64)(v1194 + (__int64)*(__int64*)((char*)((__int64)&sourceObj) + 24));
-                    v1197 = (__int64)(v1195 << (unsigned char)4);
-                    v1198 = (__int64)(v1197 + (__int64)*(__int64*)((char*)(v1008) + 8));
-                    BSScript_Variable_Assign((__int64)(v1198), (__int64)(v1196));
-                    v1191 = (unsigned int)(v1192);
+                    v1192 = v1191 + (unsigned int)1;
+                    v1193 = v1191;
+                    v1194 = v1193 << (unsigned char)4;
+                    v1195 = v1192;
+                    v1196 = v1194 + *(__int64*)((char*)((__int64)&sourceObj) + 24);
+                    v1197 = v1195 << (unsigned char)4;
+                    v1198 = v1197 + *(__int64*)((char*)(v1008) + 8);
+                    BSScript_Variable_Assign(v1198, v1196);
+                    v1191 = v1192;
                 } while (v1192 < (unsigned int)*(int*)((char*)((__int64)&sourceObj) + 40));
             }
-            v1212 = (__int64)((__int64)&sourceObj);
-            BSScript_Variable_Cleanup((__int64)(v1212));
+            v1212 = (__int64)&sourceObj;
+            BSScript_Variable_Cleanup(v1212);
         }
-        v1226 = (__int64)(*(__int64*)((char*)((__int64)&sourceObj) + 24));
+        v1226 = *(__int64*)((char*)((__int64)&sourceObj) + 24);
         if (v1226 != (__int64)0) {
             v1227 = (unsigned int)(*(int*)((char*)((__int64)&sourceObj) + 40));
             if (v1227 != (unsigned int)0) {
-                v1228 = (unsigned int)(v1227);
+                v1228 = v1227;
                 do {
-                    v1229 = (__int64)(v1226);
-                    BSScript_Variable_Cleanup((__int64)(v1229));
-                    v1226 = (__int64)(v1226 + (__int64)16);
-                    v1228 = (__int64)(v1228 - (__int64)1);
+                    v1229 = v1226;
+                    BSScript_Variable_Cleanup(v1229);
+                    v1226 = v1226 + (__int64)16;
+                    v1228 = v1228 - (__int64)1;
                 } while (v1228 != (__int64)0);
             }
-            v1243 = (__int64)((__int64)&sourceObj + (__int64)16);
-            BSScrapArrayAllocator_Deallocate((__int64)(v1243));
+            v1243 = (__int64)&sourceObj + (__int64)16;
+            BSScrapArrayAllocator_Deallocate(v1243);
             *(int*)((char*)((__int64)&sourceObj) + 40) = (int)((unsigned int)(v1100));
         }
-        v1257 = (__int64)((__int64)&sourceObj + (__int64)40);
-        BSTArrayBase_dtor((__int64)(v1257));
+        v1257 = (__int64)&sourceObj + (__int64)40;
+        BSTArrayBase_dtor(v1257);
     }
-    v1271 = (__int64)((__int64)&v_l8);
-    v1272 = (unsigned int)((unsigned char)(v1007));
-    v1273 = (__int64)(*(__int64*)((char*)(v1271) + 16));
-    v1274 = (__int64)(*(__int64*)((char*)(v1271) + 24));
-    v1275 = (__int64)(*(__int64*)((char*)(v1271) + 32));
-    v1276 = (__int64)(*(__int64*)((char*)(v1271) + 40));
-    v_w_rsp = (__int64)(v1271);
+    v1271 = (__int64)&v_l8;
+    v1272 = (unsigned int)(v1007);
+    v1273 = *(__int64*)((char*)(v1271) + 16);
+    v1274 = *(__int64*)((char*)(v1271) + 24);
+    v1275 = *(__int64*)((char*)(v1271) + 32);
+    v1276 = *(__int64*)((char*)(v1271) + 40);
+    v_w_rsp = v1271;
     return (uint8_t)(v1272);
 }
 }   // namespace ns_BSScriptInternalEventRelay_lambda_52f4adbe_operator_call

@@ -1556,80 +1556,80 @@ void AddConnectedPreferredMeshes(__int64 arOutAllowedMeshesA, __int64 arOriginIn
     __int64 t18;
     __int64 t19;
     __int64 t25;
-    v1008 = (unsigned int)(*(unsigned short*)((char*)((__int64)(arOriginInfo)) + 58));
-    if ((unsigned short)*(unsigned short*)((char*)((__int64)(arOriginInfo)) + 88) < (unsigned short)(v1008)) {
-        v1013 = (unsigned int)((unsigned int)0);
-        v1014 = (__int64)((__int64)&lframe + (__int64)40);
-        *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1013);
-        *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1013);
+    v1008 = (unsigned int)(*(unsigned short*)((char*)(arOriginInfo) + 58));
+    if (*(unsigned short*)((char*)(arOriginInfo) + 88) < (unsigned short)(v1008)) {
+        v1013 = (unsigned int)0;
+        v1014 = (__int64)&lframe + (__int64)40;
+        *(__int64*)((char*)((__int64)&lframe) + 16) = v1013;
+        *(__int64*)((char*)((__int64)&lframe) + 24) = v1013;
         *(int*)((char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1013));
-        BSTArrayBase_ctor((__int64)(v1014));
-        v1028 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-        *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1028);
-        v1029 = (__int64)((__int64)&lframe + (__int64)16);
-        v1030 = (unsigned int)((unsigned int)(v1013) + (unsigned int)8);
-        v1031 = (unsigned int)((unsigned int)(v1013) + (unsigned int)32);
-        v1032 = (__int64)((__int64)&lframe);
-        v1033 = (__int64)((__int64)&lframe + (__int64)40);
-        *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1029);
-        BSTArrayBase_InitialReserve((__int64)(v1033), (__int64)(v1032), (int)((int)(v1031)), (int)((int)(v1030)));
-        v1047 = (__int64)((__int64)(*(__int64*)BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS));
+        BSTArrayBase_ctor(v1014);
+        v1028 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        *(__int64*)((char*)((__int64)&lframe)) = v1028;
+        v1029 = (__int64)&lframe + (__int64)16;
+        v1030 = (unsigned int)(v1013) + (unsigned int)8;
+        v1031 = (unsigned int)(v1013) + (unsigned int)32;
+        v1032 = (__int64)&lframe;
+        v1033 = (__int64)&lframe + (__int64)40;
+        *(__int64*)((char*)((__int64)&lframe) + 8) = v1029;
+        BSTArrayBase_InitialReserve(v1033, v1032, (int)(v1031), (int)(v1030));
+        v1047 = *(__int64*)BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
         (*(__int64*)((char*)(v1047)));
-        v1049 = (__int64)((__int64)(*(__int64*)BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS));
-        v1057 = (float)((BSPathingCellManager*)(v1047))->s0();
-        v1063 = (__int64)((__int64)&lframe + (__int64)16);
-        v1064 = (__int64)(arOrigin);
-        v1065 = (__int64)(arOriginInfo);
-        v1066 = (__int64)(v1049);
-        v1067 = (float)(v1057);
-        BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint((__int64)(v1066), (__int64)(v1065), (__int64)(v1064), (float)(v1067), (__int64)(v1063));
-        v1081 = (unsigned int)((unsigned int)(v1013));
+        v1049 = *(__int64*)BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
+        v1057 = ((BSPathingCellManager*)(v1047))->s0();
+        v1063 = (__int64)&lframe + (__int64)16;
+        v1064 = arOrigin;
+        v1065 = arOriginInfo;
+        v1066 = v1049;
+        v1067 = v1057;
+        BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint(v1066, v1065, v1064, v1067, v1063);
+        v1081 = (unsigned int)(v1013);
         if ((unsigned int)*(int*)((char*)((__int64)&lframe) + 40) > (unsigned int)(v1013)) {
             do {
-                v1082 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
-                v1083 = (unsigned int)(v1081);
-                v1084 = (unsigned int)((unsigned int)0);
-                v1085 = (__int64)(*(__int64*)((char*)(v1082) + (v1083)*8));
+                v1082 = *(__int64*)((char*)((__int64)&lframe) + 24);
+                v1083 = v1081;
+                v1084 = (unsigned int)0;
+                v1085 = *(__int64*)((char*)(v1082) + (v1083)*8);
                 v1086 = (unsigned int)(*(int*)((char*)(v1085)));
-                v1087 = (__int64)((__int64)&v_lh1);
-                v1088 = (unsigned int)(v1086);
-                BSCRC32_GenerateCRC_2((__int64)(v1087), (int)((int)(v1088)), (int)((int)(v1084)));
-                v1102 = (__int64)(*(__int64*)((char*)(aspLoadedNavmeshes) + 40));
+                v1087 = (__int64)&v_lh1;
+                v1088 = v1086;
+                BSCRC32_GenerateCRC_2(v1087, (int)(v1088), (int)(v1084));
+                v1102 = *(__int64*)((char*)(aspLoadedNavmeshes) + 40);
                 if (v1102 != (__int64)0) {
                     v1103 = (unsigned int)(*(int*)((char*)(aspLoadedNavmeshes) + 12));
                     v1104 = (unsigned int)(v_lh1);
-                    v1105 = (unsigned int)(v1103 - (unsigned int)1);
-                    v1106 = (__int64)(v1105 & v1104);
-                    t18 = (__int64)(v1106 << (int)1);
-                    v1107 = (__int64)(v1106 + t18);
-                    t19 = (__int64)(v1107 << (int)3);
-                    v1108 = (__int64)(v1102 + t19);
-                    if (v1108 != (__int64)0 && (__int64)*(__int64*)((char*)(v1108) + 16) != v1013) {
+                    v1105 = v1103 - (unsigned int)1;
+                    v1106 = v1105 & v1104;
+                    t18 = v1106 << 1;
+                    v1107 = v1106 + t18;
+                    t19 = v1107 << 3;
+                    v1108 = v1102 + t19;
+                    if (v1108 != (__int64)0 && *(__int64*)((char*)(v1108) + 16) != v1013) {
                         for (;;) {
-                            if ((int)*(int*)((char*)(v1108)) != (int)(v1086)) {
-                                v1108 = (__int64)(*(__int64*)((char*)(v1108) + 16));
-                                if (v1108 != (__int64)0 && v1108 != (__int64)*(__int64*)((char*)(aspLoadedNavmeshes) + 24)) continue;
+                            if (*(int*)((char*)(v1108)) != (int)(v1086)) {
+                                v1108 = *(__int64*)((char*)(v1108) + 16);
+                                if (v1108 != (__int64)0 && v1108 != *(__int64*)((char*)(aspLoadedNavmeshes) + 24)) continue;
                             } else {
-                                v1109 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
-                                v1110 = (__int64)(arOutAllowedMeshesA);
-                                t25 = (__int64)(v1083 << (int)3);
-                                v1111 = (__int64)(v1109 + t25);
-                                AddUnique_BSNavmeshInfo_BSScrapArrayAllocator((__int64)(v1110), (__int64)(v1111));
+                                v1109 = *(__int64*)((char*)((__int64)&lframe) + 24);
+                                v1110 = arOutAllowedMeshesA;
+                                t25 = v1083 << 3;
+                                v1111 = v1109 + t25;
+                                AddUnique_BSNavmeshInfo_BSScrapArrayAllocator(v1110, v1111);
                             }
                             break;
                         }
                     }
                 }
-                v1081 = (unsigned int)(v1081 + (unsigned int)1);
+                v1081 = v1081 + (unsigned int)1;
             } while (v1081 < (unsigned int)*(int*)((char*)((__int64)&lframe) + 40));
         }
-        if ((__int64)*(__int64*)((char*)((__int64)&lframe) + 24) != v1013) {
-            v1126 = (__int64)((__int64)&lframe + (__int64)16);
-            BSScrapArrayAllocator_Deallocate((__int64)(v1126));
+        if (*(__int64*)((char*)((__int64)&lframe) + 24) != v1013) {
+            v1126 = (__int64)&lframe + (__int64)16;
+            BSScrapArrayAllocator_Deallocate(v1126);
             *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1013));
         }
-        v1140 = (__int64)((__int64)&lframe + (__int64)40);
-        v1008 = (__int64)BSTArrayBase_dtor((__int64)(v1140));
+        v1140 = (__int64)&lframe + (__int64)40;
+        v1008 = BSTArrayBase_dtor(v1140);
     }
 }
 }   // namespace ns_AddConnectedPreferredMeshes

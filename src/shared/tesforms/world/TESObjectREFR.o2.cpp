@@ -19984,51 +19984,51 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(__int64 apAVObject, __
     __int64 v1062;
     __int64 v1063;
     __int64 v1064;
-    i = (unsigned int)((unsigned int)0);
-    v1006 = (__int64)((__int64)(apAVObject));
+    i = (unsigned int)0;
+    v1006 = apAVObject;
     econtrol = (int)(i);
     __int64 v1015;
-    if ((__int64)(apAVObject) != (__int64)0) {
+    if (apAVObject != (__int64)0) {
         __int64 v1025;
-        v1008 = (__int64)(*(__int64*)((char*)((__int64)(apAVObject)) + 256));
+        v1008 = *(__int64*)((char*)(apAVObject) + 256);
         if (v1008 != (__int64)0) {
-            v1009 = (__int64)(*(__int64*)((char*)(v1008)));
-            v1010 = (__int64)(v1008);
-            v1015 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1009) + 200)))((__int64)(v1010));
+            v1009 = *(__int64*)((char*)(v1008));
+            v1010 = v1008;
+            v1015 = ((__int64 (*)(__int64))(*(__int64*)((char*)(v1009) + 200)))(v1010);
             if (v1015 != (__int64)0) {
-                v1024 = (__int64)((__int64)(visitor));
-                v1025 = (__int64)(*(__int64*)((char*)(v1024)));
-                if ((__int64)*(__int64*)((char*)(v1025)) == (__int64)(econtrol)) {
-                    *(__int64*)((char*)(v1025)) = (__int64)(v1008);
+                v1024 = visitor;
+                v1025 = *(__int64*)((char*)(v1024));
+                if (*(__int64*)((char*)(v1025)) == (__int64)(econtrol)) {
+                    *(__int64*)((char*)(v1025)) = v1008;
                 }
-                v1026 = (__int64)(*(__int64*)((char*)(v1024) + 8));
-                *(int*)((char*)(v1026)) += (int)1;
-                v1027 = (__int64)(*(__int64*)((char*)(v1024) + 16));
-                v1028 = (__int64)(*(__int64*)((char*)(v1008)));
-                v1029 = (__int64)(*(__int64*)((char*)(v1027)));
-                v1030 = (__int64)(v1008);
-                ((void (*)(__int64, __int64))(*(__int64*)((char*)(v1028) + 360)))((__int64)(v1030), (__int64)(v1029));
+                v1026 = *(__int64*)((char*)(v1024) + 8);
+                *(int*)((char*)(v1026)) += 1;
+                v1027 = *(__int64*)((char*)(v1024) + 16);
+                v1028 = *(__int64*)((char*)(v1008));
+                v1029 = *(__int64*)((char*)(v1027));
+                v1030 = v1008;
+                ((void (*)(__int64, __int64))(*(__int64*)((char*)(v1028) + 360)))(v1030, v1029);
             }
         }
-        v1044 = (__int64)(*(__int64*)((char*)(v1006)));
-        v1045 = (__int64)(v1006);
-        v1050 = (__int64)((__int64 (*)(__int64))(*(__int64*)((char*)(v1044) + 32)))((__int64)(v1045));
-        v_lh2 = (__int64)(v1050);
+        v1044 = *(__int64*)((char*)(v1006));
+        v1045 = v1006;
+        v1050 = ((__int64 (*)(__int64))(*(__int64*)((char*)(v1044) + 32)))(v1045);
+        v_lh2 = v1050;
         if (v1050 != (__int64)0) {
             icount = (unsigned int)(*(unsigned short*)((char*)(v1050) + 306));
             v_lh0 = (int)(icount);
             if (icount != (unsigned int)0) {
-                v1060 = (__int64)((__int64)(visitor));
+                v1060 = visitor;
                 v1061 = (__int64)(i);
                 LocalL:;
-                if (econtrol != (int)1) {
-                    v1062 = (__int64)(*(__int64*)((char*)(v1050) + 296));
-                    v1063 = (__int64)(v1060);
-                    v1064 = (__int64)(*(__int64*)((char*)(v1061) + v1062));
-                    econtrol = (int)(BSVisit_TraverseScenegraphNPCollision_lambda_a848c772((__int64)(v1064), (__int64)(v1063)));
+                if (econtrol != 1) {
+                    v1062 = *(__int64*)((char*)(v1050) + 296);
+                    v1063 = v1060;
+                    v1064 = *(__int64*)((char*)(v1061) + v1062);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_a848c772(v1064, v1063);
                     i = i + (uint32_t)1;
-                    v1061 = (__int64)(v1061 + (__int64)8);
-                    v1050 = (__int64)(v_lh2);
+                    v1061 = v1061 + (__int64)8;
+                    v1050 = v_lh2;
                     if (i < (uint32_t)(v_lh0)) goto LocalL;
                 }
             }

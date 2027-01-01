@@ -5898,30 +5898,28 @@ struct Fl_32_48It { __int64* p; Fl_32_48It(__int64* q) : p(q) {} __int64& operat
     if (lockList != (__int64)0) {
         eformType = (unsigned int)(lockList->cFormType);
         if (eformType == (unsigned int)45) {
-            v1021 = (__int64)((arActor));
-            actorBase = (__int64)Actor_GetActorBase((__int64)(v1021));
+            v1021 = (arActor);
+            actorBase = Actor_GetActorBase(v1021);
             v1035 = (unsigned char)(actorBase == reinterpret_cast<__int64>(v1019));
-            vret = (((unsigned char)(v1035)) != 0); goto L_ret;
+            vret = (v1035 != 0); goto L_ret;
         }
         if (eformType == (unsigned int)94) {
-            v1038 = (__int64)((arActor));
+            v1038 = (arActor);
             v1039 = 0;
-            actorBase2 = (__int64)Actor_GetActorBase((__int64)(v1038));
+            actorBase2 = Actor_GetActorBase(v1038);
 
-            v1055 = (__int64)(actorBase2);
+            v1055 = actorBase2;
 
             for (__int64 fl_x53 : *(Fl_32_48*)(v1019)) {
-
                 if (fl_x53 == v1055) {
                 v1039 = 1; break;
                 }
-
             }
 
             vret = v1039; goto L_ret;
         }
     }
-    v1066 = (unsigned char)((unsigned char)0);
+    v1066 = (unsigned char)0;
     L_ret:; return vret;
 }
 }   // namespace ns_TESObjectCELL_GetActorInLockList

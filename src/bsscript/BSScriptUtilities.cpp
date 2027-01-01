@@ -1298,24 +1298,24 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
     __int64 v1095;
 
     unsigned char v1126;
-    v1008 = (__int64)(*(__int64*)((char*)((__int64)(aInput))));
+    v1008 = *(__int64*)((char*)(aInput));
 
-    uiobjTypeCount = (unsigned int)((unsigned int)0);
-
-
-    v1013 = (unsigned int)(uiobjTypeCount + (unsigned int)4);
-    v1014 = (__int64)((__int64)&v_lh1);
+    uiobjTypeCount = (unsigned int)0;
 
 
-    uistructTypeCount = (unsigned int)(uiobjTypeCount);
-    v1022 = (int)reinterpret_cast<BSStorage*>(aInput)->Read((int)((int)(v1013)), (__int64)(v1014));
+    v1013 = uiobjTypeCount + (unsigned int)4;
+    v1014 = (__int64)&v_lh1;
+
+
+    uistructTypeCount = uiobjTypeCount;
+    v1022 = reinterpret_cast<BSStorage*>(aInput)->Read((int)(v1013), v1014);
     if (v1022 == (unsigned int)0) {
-        v1031 = (__int64)(*(__int64*)((char*)(aInput)));
+        v1031 = *(__int64*)((char*)(aInput));
         uiobjTypeCount = (unsigned int)(v_lh1);
-        v1032 = (__int64)((__int64)&v_lh1);
-        v1033 = (unsigned int)((int)4);
+        v1032 = (__int64)&v_lh1;
+        v1033 = (unsigned int)(4);
 
-        v1039 = (int)reinterpret_cast<BSStorage*>(aInput)->Read((int)((int)(v1033)), (__int64)(v1032));
+        v1039 = reinterpret_cast<BSStorage*>(aInput)->Read((int)(v1033), v1032);
         if (v1039 == (unsigned int)0) {
             uistructTypeCount = (unsigned int)(v_lh1);
             bretVal = ((unsigned char)1);
@@ -1325,31 +1325,29 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
     bretVal = ((unsigned char)0);
     LocalL:;
 
-    rmap = (__int64)BSScript_Internal_ReadableTypeTable_GetSaveTypeInfo((__int64)(self));
-    v1063 = (unsigned int)(uistructTypeCount + uiobjTypeCount);
-    v1064 = (__int64)(rmap + (__int64)8);
-    BSTScatterTableBase_ReserveImpl_ReadableTypeTable((__int64)(v1064), (int)((int)(v1063)));
+    rmap = BSScript_Internal_ReadableTypeTable_GetSaveTypeInfo(self);
+    v1063 = uistructTypeCount + uiobjTypeCount;
+    v1064 = rmap + (__int64)8;
+    BSTScatterTableBase_ReserveImpl_ReadableTypeTable(v1064, (int)(v1063));
 
-    rstringTable = (__int64)(__int64)(&((BSScript::IVMSaveLoadInterface *)arSaveLoadInterface)->GetReadableStringTable());
-    v1093 = (__int64)(rstringTable);
+    rstringTable = (__int64)(&((BSScript::IVMSaveLoadInterface *)arSaveLoadInterface)->GetReadableStringTable());
+    v1093 = rstringTable;
     if (bretVal != (unsigned char)0) {
+        v1095 = rstringTable;
 
-        v1095 = (__int64)(rstringTable);
 
-
-        rstringTable = (unsigned char)BSScript_Internal_ReadableTypeTable_ReadObjTable((__int64)(self), (__int64)(aInput), (__int64)(v1095), (__int64)(arVM), (int)((int)(uiobjTypeCount)));
+        rstringTable = BSScript_Internal_ReadableTypeTable_ReadObjTable(self, aInput, v1095, arVM, (int)(uiobjTypeCount));
         if ((unsigned char)(rstringTable) != (unsigned char)0) {
-
-            rstringTable = (unsigned char)BSScript_Internal_ReadableTypeTable_ReadStructTable((__int64)(self), (__int64)(aInput), (__int64)(v1093), (__int64)(arVM), (int)((int)(uistructTypeCount)));
+            rstringTable = BSScript_Internal_ReadableTypeTable_ReadStructTable(self, aInput, v1093, arVM, (int)(uistructTypeCount));
             if ((unsigned char)(rstringTable) != (unsigned char)0) {
-                v1126 = (unsigned char)((unsigned char)1);
+                v1126 = (unsigned char)1;
                 goto LCopy;
             }
         }
     }
-    v1126 = (unsigned char)((unsigned char)0);
+    v1126 = (unsigned char)0;
     LCopy:;
-    return (unsigned char)(v1126);
+    return v1126;
 }
 }   // namespace ns_BSScript_Internal_ReadableTypeTable_Init
 
@@ -3844,7 +3842,7 @@ __int64 BSScript_MakeFullyQualifiedStructName(__int64 a0, __int64 asParentObjTyp
     unsigned int v1006 = (unsigned int)BSFixedString_QEmptyString_local_static_guard;
     unsigned char t1 = (unsigned char)((unsigned char)v1006 & (unsigned char)1);
     if (t1 == (unsigned char)0) {
-        unsigned int v1010 = (unsigned int)(v1006 | (unsigned int)1);
+        unsigned int v1010 = v1006 | (unsigned int)1;
         BSFixedString_QEmptyString_local_static_guard = (int)v1010;
         BSFixedString_ctor_char((__int64)BSFixedString_QEmptyString_empty, (__int64)"");
         atexit((void(*)())(uintptr_t)atexit_BSFixedString_QEmptyString_empty);

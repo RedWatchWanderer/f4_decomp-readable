@@ -6213,45 +6213,45 @@ int ExamineMenu_lambda_b79c7cef_operator_call(lambda_b79c7cef* self, layout::BGS
     v1004 = self;
     v1005 = (unsigned int)(static_cast<int>(arData->uiObjectID));
     v1006 = arData;
-    v1007 = (unsigned int)((int)1);
-    pmod = BGSObjectInstanceExtra_GetModFromID((int)((int)(v1005)));
+    v1007 = (unsigned int)(1);
+    pmod = BGSObjectInstanceExtra_GetModFromID((int)(v1005));
 
         if (pmod != (__int64)0) {
           __int64 v1028;
             v1021 = v1004->arFunctor;
-            if ((unsigned char)v1006->bDisabled == (unsigned char)0) {
+            if (v1006->bDisabled == (unsigned char)0) {
                 v1022 = (__int64)(v1021->abIgnoreCollections);
-                if ((unsigned char)*(unsigned char*)((char*)(v1022)) != (unsigned char)0) {
+                if (*(unsigned char*)((char*)(v1022)) != (unsigned char)0) {
                     v1023 = (unsigned int)(static_cast<int>(pmod->iFormFlags));
-                    v1024 = (unsigned int)(v1023 >> (unsigned char)7);
+                    v1024 = v1023 >> (unsigned char)7;
                     t5 = (unsigned char)((unsigned char)(v1007) & (unsigned char)(v1024));
                     if (t5 != (unsigned char)0) {
                         ;
-        v1032 = (unsigned int)(v1007);
-        { eres = (int)((int)(v1032)); goto exit_p2;
+        v1032 = v1007;
+        { eres = (int)(v1032); goto exit_p2;
                     }
                 }
                 }
               {
                 auto t1 = reinterpret_cast<__int64>(v1021->arFunctor);
-                v1025 = (__int64)(t1);
+                v1025 = t1;
               }
-                if (reinterpret_cast<__int64>(pmod) == (__int64)*(__int64*)((char*)(v1025))) {
-                    v1026 = (__int64)(*(__int64*)((char*)(v1025) + 8));
+                if (reinterpret_cast<__int64>(pmod) == *(__int64*)((char*)(v1025))) {
+                    v1026 = *(__int64*)((char*)(v1025) + 8);
                     v1027 = (unsigned int)(v1006->ucRank);
-                    if ((unsigned char)*(unsigned char*)((char*)(v1026)) == (unsigned char)(v1027)) {
-                        v1028 = (__int64)(((*(__int64*)((char*)(v1025) + 16))));
-                        *(unsigned char*)((char*)(v1028)) = (unsigned char)((unsigned char)(v1007));
+                    if (*(unsigned char*)((char*)(v1026)) == (unsigned char)(v1027)) {
+                        v1028 = (*(__int64*)((char*)(v1025) + 16));
+                        *(unsigned char*)((char*)(v1028)) = (unsigned char)(v1007);
                     }
                 }
-                v1029 = (__int64)(*(__int64*)((char*)(v1025) + 16));
-                v1030 = (unsigned int)((unsigned int)0);
-                v1007 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1029)) == (unsigned char)(v1030));
+                v1029 = *(__int64*)((char*)(v1025) + 16);
+                v1030 = (unsigned int)0;
+                v1007 = (unsigned char)(*(unsigned char*)((char*)(v1029)) == (unsigned char)(v1030));
             }
         }
     } while (0);
-    v1032 = (unsigned int)(v1007);
-    eres = (int)((int)(v1032));
+    v1032 = v1007;
+    eres = (int)(v1032);
     exit_p2:
     return eres;
 }

@@ -311,13 +311,13 @@ void SummonCreatureEffect_Finish(__int64 self)
     __int64 t37;
     unsigned int t39;
     int count;
-    v1004 = (__int64)((__int64)(self));
-    v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 88));
+    v1004 = self;
+    v1005 = *(__int64*)((char*)(self) + 88);
     if (v1005 != (__int64)0) {
-        targetAsActor = (__int64)MagicTarget_GetTargetAsActor((__int64)(v1005));
-        v1019 = (__int64)(targetAsActor);
+        targetAsActor = MagicTarget_GetTargetAsActor(v1005);
+        v1019 = targetAsActor;
     } else {
-        v1019 = (unsigned int)((unsigned int)0);
+        v1019 = (unsigned int)0;
     }
     v1020 = (unsigned int)(*(int*)((char*)(v1004) + 176));
     {
@@ -325,69 +325,69 @@ void SummonCreatureEffect_Finish(__int64 self)
         __int64 spsummonedCreature;
         __int64 v1021;
         __int64 v1022;
-        v1021 = (__int64)((__int64)&spsummonedCreature);
-        v1022 = (__int64)((__int64)&v_lh0);
+        v1021 = (__int64)&spsummonedCreature;
+        v1022 = (__int64)&v_lh0;
         v_lh0 = (int)(v1020);
-        spsummonedCreature = (__int64)((__int64)0);
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2((__int64)(v1022), (__int64)(v1021));
-        v1036 = (__int64)(spsummonedCreature);
+        spsummonedCreature = (__int64)0;
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(v1022, v1021);
+        v1036 = spsummonedCreature;
     }
     if (v1036 != (__int64)0) {
         if (v1019 != (__int64)0) {
             v1037 = (unsigned int)(*(int*)((char*)(v1036) + 16));
-            v1038 = (unsigned int)(v1037 >> (unsigned char)5);
+            v1038 = v1037 >> (unsigned char)5;
             t7 = (unsigned char)((unsigned char)(v1038) & (unsigned char)1);
             if (t7 == (unsigned char)0) {
-                if ((__int64)*(__int64*)((char*)(v1036) + 768) != (__int64)0) {
-                    v1039 = (__int64)(v1036);
-                    processLevel = (int)Actor_GetProcessLevel((__int64)(v1039));
+                if (*(__int64*)((char*)(v1036) + 768) != (__int64)0) {
+                    v1039 = v1036;
+                    processLevel = Actor_GetProcessLevel(v1039);
                     if (processLevel == (unsigned int)0) {
-                        v1054 = (unsigned int)((unsigned int)0);
-                        v1055 = (__int64)(v1036);
-                        v1060 = (unsigned char)((Actor *)v1055)->IsDead((int)((int)(v1054)));
+                        v1054 = (unsigned int)0;
+                        v1055 = v1036;
+                        v1060 = (unsigned char)((Actor *)v1055)->IsDead((int)(v1054));
                         if (v1060 == (unsigned char)0) {
-                            v1069 = (float)((float)0);
-                            v1070 = (unsigned char)((unsigned char)1);
-                            v1071 = (unsigned int)((unsigned int)0);
-                            v1072 = (__int64)(v1036);
-                            Actor_Kill((__int64)(v1072), (int)((int)(v1071)), (float)(v1069), (unsigned char)(v1070), (unsigned char)(v1060));
+                            v1069 = (float)0;
+                            v1070 = (unsigned char)1;
+                            v1071 = (unsigned int)0;
+                            v1072 = v1036;
+                            Actor_Kill(v1072, (int)(v1071), v1069, v1070, v1060);
                         }
-                        v1086 = (__int64)(*(__int64*)((char*)(v1036) + 768));
-                        v1087 = (__int64)(v1036);
-                        AIProcess_FadeAndDelete((__int64)(v1086), (__int64)(v1087));
-                        v1101 = (__int64)(v1004);
-                        v1102 = (__int64)(v1036);
-                        Actor_CleanupCommandedActor((__int64)(v1102), (__int64)(v1101));
+                        v1086 = *(__int64*)((char*)(v1036) + 768);
+                        v1087 = v1036;
+                        AIProcess_FadeAndDelete(v1086, v1087);
+                        v1101 = v1004;
+                        v1102 = v1036;
+                        Actor_CleanupCommandedActor(v1102, v1101);
                         goto LocalL;
                     }
                 }
-                v1116 = (__int64)(v1004);
-                v1117 = (__int64)(v1036);
-                Actor_CleanupCommandedActor((__int64)(v1117), (__int64)(v1116));
-                v1132 = (unsigned char)((unsigned char)1);
-                v1133 = (__int64)(v1036);
-                ((Actor *)v1133)->SetDelete((unsigned char)(v1132));
-                v1147 = (__int64)((__int64)(*(__int64*)TaskQueueInterface_pInstance));
-                v1148 = (__int64)(v1036);
-                TaskQueueInterface_QueueSet3DNull((__int64)(v1147), (__int64)(v1148));
+                v1116 = v1004;
+                v1117 = v1036;
+                Actor_CleanupCommandedActor(v1117, v1116);
+                v1132 = (unsigned char)1;
+                v1133 = v1036;
+                ((Actor *)v1133)->SetDelete(v1132);
+                v1147 = *(__int64*)TaskQueueInterface_pInstance;
+                v1148 = v1036;
+                TaskQueueInterface_QueueSet3DNull(v1147, v1148);
             }
             LocalL:;
-            v1162 = (__int64)((__int64)(*(__int64*)BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager));
-            v1163 = (unsigned int)((unsigned int)0);
-            v1164 = (__int64)(v1019);
-            v1165 = (__int64)(v1036);
-            BGSDynamicPersistenceManager_DemoteReference((__int64)(v1162), (__int64)(v1165), (__int64)(v1164), (int)((int)(v1163)));
+            v1162 = *(__int64*)BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
+            v1163 = (unsigned int)0;
+            v1164 = v1019;
+            v1165 = v1036;
+            BGSDynamicPersistenceManager_DemoteReference(v1162, v1165, v1164, (int)(v1163));
         }
     }
-    v1178 = (__int64)(*(__int64*)((char*)(v1004) + 184));
+    v1178 = *(__int64*)((char*)(v1004) + 184);
     if (v1178 != (__int64)0) {
         ((ReferenceEffect*)(v1178))->Detach();
     }
     if (v1036 != (__int64)0) {
-        v1194 = (__int64)(v1036 + (__int64)32);
-        t37 = (__int64)((__int64)&*(int*)((char*)(v1194) + 8));
+        v1194 = v1036 + (__int64)32;
+        t37 = (__int64)&*(int*)((char*)(v1194) + 8);
         count = _InterlockedDecrement((long*)(t37));
-        t39 = (unsigned int)((unsigned int)(count) & (unsigned int)1023);
+        t39 = (unsigned int)(count) & (unsigned int)1023;
         if (t39 == (unsigned int)0) {
             ((void (*)(__int64))(*(void***)v1194)[1])(v1194);
         }

@@ -672,9 +672,9 @@ extern bool bnet_Logger_s_logFct[];
 void bnet_Logger_Log_bnet_BdkTestLogT(int, __int64, __int64, __int64) throw();
 __forceinline void Help_1(__int64& v1002, unsigned int& v1003, __int64& v1004, __int64 v1001)
 {
-    v1002 = (__int64)((__int64)"Download stat increment failed,\nServer message:\n%s\n\nAdditional information:\n%s");
-    v1003 = (unsigned int)((int)1);
-    v1004 = (__int64)(v1001 + (__int64)552);
+    v1002 = (__int64)"Download stat increment failed,\nServer message:\n%s\n\nAdditional information:\n%s";
+    v1003 = (unsigned int)(1);
+    v1004 = v1001 + (__int64)552;
 }
 
 static __forceinline void Help_2(unsigned int& v1003, __int64& v1002, __int64& v1005, __int64& v1004)
@@ -684,36 +684,33 @@ static __forceinline void Help_2(unsigned int& v1003, __int64& v1002, __int64& v
 
 static __forceinline void Help_3(__int64& v1001, __int64& a4, __int64& v1002, unsigned int& v1003, __int64& v1004)
 {
-    v1001 = (__int64)((__int64)(a4));
+    v1001 = a4;
     Help_1(v1002, v1003, v1004, v1001);
 }
 
 void bnet_DownloadFlow_OnDownloadStatIncremented(__int64 a0, __int64 a1, __int64 a2, __int64 a3, __int64 a4)
 {
-
     {
-
       unsigned int v1003;
 
       __int64 v1002;
       {
-
-        *(int*)((char*)((__int64)(a0)) + 704) = (int)((int)3);
+        *(int*)((char*)(a0) + 704) = 3;
         __int64 v1001;
-        if ((__int64)(a3) != (__int64)0) {
+        if (a3 != (__int64)0) {
             __int64 v1005;
             __int64 v1004;
-            if ((__int64)(*(__int64*)bnet_Logger_s_logFct) != (__int64)0) {
-                if ((int)(*(int*)bnet_Logger_s_minSeverity) <= (int)1) {
-                    if ((int)(*(int*)bnet_Logger_s_maxDetail) >= (int)0) {
+            if (*(__int64*)bnet_Logger_s_logFct != (__int64)0) {
+                if (*(int*)bnet_Logger_s_minSeverity <= 1) {
+                    if (*(int*)bnet_Logger_s_maxDetail >= 0) {
                         Help_3(v1001, a4, v1002, v1003, v1004);
-                        v1005 = (__int64)(v1001 + (__int64)24);
+                        v1005 = v1001 + (__int64)24;
                         {
                             unsigned int& v1003_in1 = v1003;
                             __int64& v1002_in1 = v1002;
                             __int64& v1005_in1 = v1005;
                             __int64& v1004_in1 = v1004;
-                            bnet_Logger_Log_bnet_BdkTestLogT((int)((int)(v1003_in1)), (__int64)(v1002_in1), (__int64)(v1005_in1), (__int64)(v1004_in1));
+                            bnet_Logger_Log_bnet_BdkTestLogT((int)(v1003_in1), v1002_in1, v1005_in1, v1004_in1);
                         }
                         return;
                     }

@@ -379,77 +379,77 @@ __int64 BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer(__int64 sel
     __int64 v1130;
     __int64 v1135;
     __int64 v1144;
-    v1005 = (__int64)((__int64)(self) + (__int64)40);
-    v1006 = (__int64)((__int64)(apBufferDefinition));
-    v1007 = (__int64)((__int64)&v_lh0);
-    v1008 = (__int64)((__int64)(self));
-    v1009 = (__int64)((__int64)&lframe);
-    v1010 = (unsigned int)((unsigned int)0);
-    v1011 = (__int64)(v1005);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1007);
-    (&lframe.q[1])[0] = (__int64)((__int64)(apBufferDefinition));
-    v_lh0 = (__int64)(v1010);
-    BSTObjectArena_ForEach_BSClothUtils((__int64)(v1011), (__int64)(v1009));
-    v1025 = (__int64)(v_lh0);
+    v1005 = self + (__int64)40;
+    v1006 = apBufferDefinition;
+    v1007 = (__int64)&v_lh0;
+    v1008 = self;
+    v1009 = (__int64)&lframe;
+    v1010 = (unsigned int)0;
+    v1011 = v1005;
+    *(__int64*)((char*)((__int64)&lframe)) = v1007;
+    (&lframe.q[1])[0] = apBufferDefinition;
+    v_lh0 = v1010;
+    BSTObjectArena_ForEach_BSClothUtils(v1011, v1009);
+    v1025 = v_lh0;
     if (v1025 == (__int64)0) {
-        v1026 = (__int64)(*(__int64*)((char*)(v1006) + 16));
-        v_lh1 = (__int64)(v1010);
-        v1027 = (__int64)(v1026 & (__int64)(-2));
-        v_lh2 = (__int64)(v1027);
+        v1026 = *(__int64*)((char*)(v1006) + 16);
+        v_lh1 = v1010;
+        v1027 = v1026 & (__int64)(-2);
+        v_lh2 = v1027;
         if (v1027 != (__int64)0) {
-            v1028 = (__int64)(*(__int64*)((char*)(v1008) + 32));
-            v1029 = (__int64)((__int64)&v_lh2);
-            v1030 = (__int64)((__int64)&lframe);
-            *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1029);
-            v1031 = (__int64)((__int64)&v_lh1);
-            *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1031);
-            BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5((__int64)(v1028), (__int64)(v1030));
-            v1045 = (__int64)(v_lh1);
+            v1028 = *(__int64*)((char*)(v1008) + 32);
+            v1029 = (__int64)&v_lh2;
+            v1030 = (__int64)&lframe;
+            *(__int64*)((char*)((__int64)&lframe)) = v1029;
+            v1031 = (__int64)&v_lh1;
+            *(__int64*)((char*)((__int64)&lframe) + 8) = v1031;
+            BSVisit_TraverseScenegraphGeometries_lambda_ab125ee5(v1028, v1030);
+            v1045 = v_lh1;
             if (v1045 != (__int64)0) {
-                v1046 = (__int64)(v1005);
-                bSClothUtils = (__int64)BSTObjectArena_Mesh_BSTObjectArenaScrapAlloc_Reserve((__int64)(v1046));
-                v1060 = (__int64)(bSClothUtils);
+                v1046 = v1005;
+                bSClothUtils = BSTObjectArena_Mesh_BSTObjectArenaScrapAlloc_Reserve(v1046);
+                v1060 = bSClothUtils;
                 if (bSClothUtils != (__int64)0) {
-                    v1061 = (__int64)(bSClothUtils + (__int64)32);
-                    *(__int64*)((char*)(bSClothUtils) + 8) = (__int64)(v1010);
-                    *(__int64*)((char*)(bSClothUtils) + 16) = (__int64)(v1010);
+                    v1061 = bSClothUtils + (__int64)32;
+                    *(__int64*)((char*)(bSClothUtils) + 8) = v1010;
+                    *(__int64*)((char*)(bSClothUtils) + 16) = v1010;
                     *(int*)((char*)(bSClothUtils) + 24) = (int)((unsigned int)(v1010));
-                    BSTArrayBase_ctor((__int64)(v1061));
+                    BSTArrayBase_ctor(v1061);
                 } else {
-                    v1060 = (__int64)(v1010);
+                    v1060 = v1010;
                 }
-                v1075 = (__int64)((__int64)&lframe + (__int64)16);
-                v1076 = (__int64)(v1045);
-                v_lh0 = (__int64)(v1060);
-                *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1060);
-                *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1006);
-                BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d((__int64)(v1076), (__int64)(v1075));
+                v1075 = (__int64)&lframe + (__int64)16;
+                v1076 = v1045;
+                v_lh0 = v1060;
+                *(__int64*)((char*)((__int64)&lframe) + 16) = v1060;
+                *(__int64*)((char*)((__int64)&lframe) + 24) = v1006;
+                BSVisit_TraverseScenegraphGeometries_lambda_ce4fe95d(v1076, v1075);
             }
-            v1025 = (__int64)(v_lh0);
+            v1025 = v_lh0;
             if (v1025 != (__int64)0) goto LocalL;
         }
-        v1090 = (unsigned int)((unsigned int)0);
+        v1090 = (unsigned int)0;
         return (__int64)((int)(v1090));
     }
     LocalL:;
     v1095 = (unsigned int)(*(int*)((char*)(v1006) + 28));
-    v1096 = (__int64)(*(__int64*)((char*)(v1025) + 16));
-    v1097 = (__int64)(*(__int64*)((char*)(v1096) + (v1095)*8));
-    v1098 = (unsigned int)((int)(*(int*)hkMemoryRouter_s_memoryRouter));
+    v1096 = *(__int64*)((char*)(v1025) + 16);
+    v1097 = *(__int64*)((char*)(v1096) + (v1095)*8);
+    v1098 = (unsigned int)(*(int*)hkMemoryRouter_s_memoryRouter);
     v1103 = TlsGetValue(v1098);
-    v1112 = (unsigned int)((int)320);
-    v1113 = (__int64)(*(__int64*)((char*)v1103 + 88));
-    v1114 = (__int64)(*(__int64*)(v1113));
-    v1119 = (__int64)((hkMemoryAllocator*)(v1113))->blockAlloc((int)((int)(v1112)));
+    v1112 = (unsigned int)(320);
+    v1113 = *(__int64*)((char*)v1103 + 88);
+    v1114 = *(__int64*)(v1113);
+    v1119 = ((hkMemoryAllocator*)(v1113))->blockAlloc((int)(v1112));
     if (v1119 != (__int64)0) {
-        v1128 = (__int64)(v1006);
-        v1129 = (__int64)(v1097);
-        v1130 = (__int64)(v1119);
-        v1135 = (__int64)BSClothUtils_BSTriShapeBuffer_ctor((__int64)(v1130), (__int64)(v1129), (__int64)(v1128));
-        v1010 = (__int64)(v1135);
+        v1128 = v1006;
+        v1129 = v1097;
+        v1130 = v1119;
+        v1135 = BSClothUtils_BSTriShapeBuffer_ctor(v1130, v1129, v1128);
+        v1010 = v1135;
     }
-    v1144 = (__int64)(v1010);
-    return (__int64)(v1144);
+    v1144 = v1010;
+    return v1144;
 }
 }   // namespace ns_BSClothUtils_BSInstantiationUtil_instantiateBSTriShapeBuffer
 

@@ -15212,15 +15212,15 @@ __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __
     unsigned char t19;
     unsigned int t21;
     v1004 = (unsigned int)((unsigned char)(discard_result));
-    *(unsigned char*)((char*)((__int64)(self)) + 1) = (unsigned char)((unsigned char)0);
-    v1005 = (__int64)((__int64)(self));
-    *(unsigned char*)((char*)((__int64)(self))) = (unsigned char)((unsigned char)(v1004));
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(file)) + 40));
-    v1007 = (__int64)(*(__int64*)((char*)(v1006) + 144));
-    *(__int64*)((char*)((__int64)(self)) + 16) = (__int64)((__int64)0);
-    *(__int64*)((char*)((__int64)(self)) + 8) = (__int64)(v1007);
-    v1008 = (__int64)(*(__int64*)((char*)((__int64)(file)) + 40));
-    v1009 = (__int64)(v1008 + (__int64)96);
+    *(unsigned char*)((char*)(self) + 1) = (unsigned char)0;
+    v1005 = self;
+    *(unsigned char*)((char*)(self)) = (unsigned char)(v1004);
+    v1006 = *(__int64*)((char*)(file) + 40);
+    v1007 = *(__int64*)((char*)(v1006) + 144);
+    *(__int64*)((char*)(self) + 16) = (__int64)0;
+    *(__int64*)((char*)(self) + 8) = v1007;
+    v1008 = *(__int64*)((char*)(file) + 40);
+    v1009 = v1008 + (__int64)96;
     {
         __int64& a0_in1 = self;
         __int64& v1009_in1 = v1009;
@@ -15229,108 +15229,108 @@ __int64 Scaleform_GFx_AS3_CallFrame_ctor_Value(__int64 self, __int64 invoker, __
         __int64& v1011_in1 = v1011;
         __int64& v1012_in1 = v1012;
         __int64& a5_in1 = _saved_scope;
-        *(__int64*)((char*)((__int64)(a0_in1)) + 24) = (__int64)(v1009_in1);
-        v1010_in1 = (__int64)(*(__int64*)((char*)((__int64)(a2_in1)) + 40));
-        v1011_in1 = (__int64)(*(__int64*)((char*)(v1010_in1) + 48));
-        v1012_in1 = (__int64)((__int64)(a5_in1));
+        *(__int64*)((char*)(a0_in1) + 24) = v1009_in1;
+        v1010_in1 = *(__int64*)((char*)(a2_in1) + 40);
+        v1011_in1 = *(__int64*)((char*)(v1010_in1) + 48);
+        v1012_in1 = a5_in1;
     }
-    *(__int64*)((char*)(v1005) + 40) = (__int64)((__int64)(file));
-    *(__int64*)((char*)(v1005) + 56) = (__int64)(v1012);
-    v1013 = (__int64)((__int64)(ot));
-    *(__int64*)((char*)(v1005) + 32) = (__int64)(v1011);
-    *(__int64*)((char*)(v1005) + 64) = (__int64)(v1013);
+    *(__int64*)((char*)(v1005) + 40) = file;
+    *(__int64*)((char*)(v1005) + 56) = v1012;
+    v1013 = ot;
+    *(__int64*)((char*)(v1005) + 32) = v1011;
+    *(__int64*)((char*)(v1005) + 64) = v1013;
     *(int*)((char*)(v1005) + 48) = (int)((unsigned int)(mbi_ind));
-    v1014 = (__int64)(*(__int64*)((char*)((__int64)(file)) + 40));
-    v1015 = (__int64)(v1014 + (__int64)136);
-    *(__int64*)((char*)(v1005) + 72) = (__int64)(v1015);
-    (&((CallFrameStub*)v1005)->DefXMLNamespace)[0] = (__int64)((__int64)0);
-    v1016 = (unsigned int)(*(int*)((char*)((__int64)(invoker))));
+    v1014 = *(__int64*)((char*)(file) + 40);
+    v1015 = v1014 + (__int64)136;
+    *(__int64*)((char*)(v1005) + 72) = v1015;
+    (&((CallFrameStub*)v1005)->DefXMLNamespace)[0] = (__int64)0;
+    v1016 = (unsigned int)(*(int*)((char*)(invoker)));
     *(int*)((char*)(v1005) + 104) = (int)(v1016);
-    v1017 = (__int64)(*(__int64*)((char*)((__int64)(invoker)) + 8));
-    *(__int64*)((char*)(v1005) + 112) = (__int64)(v1017);
-    v1018 = (__int64)(*(__int64*)((char*)((__int64)(invoker)) + 16));
-    *(__int64*)((char*)(v1005) + 120) = (__int64)(v1018);
-    v1019 = (__int64)(*(__int64*)((char*)((__int64)(invoker)) + 24));
-    *(__int64*)((char*)(v1005) + 128) = (__int64)(v1019);
-    v1020 = (unsigned int)(*(int*)((char*)((__int64)(invoker))));
-    v1021 = (unsigned int)(v1020);
-    v1022 = (unsigned int)(v1021 & (unsigned int)31);
+    v1017 = *(__int64*)((char*)(invoker) + 8);
+    *(__int64*)((char*)(v1005) + 112) = v1017;
+    v1018 = *(__int64*)((char*)(invoker) + 16);
+    *(__int64*)((char*)(v1005) + 120) = v1018;
+    v1019 = *(__int64*)((char*)(invoker) + 24);
+    *(__int64*)((char*)(v1005) + 128) = v1019;
+    v1020 = (unsigned int)(*(int*)((char*)(invoker)));
+    v1021 = v1020;
+    v1022 = v1021 & (unsigned int)31;
     unsigned int v1027;
-    if ((int)(v1022) > (int)9) {
-        v1023 = (unsigned int)(v1020 >> (unsigned char)9);
+    if ((int)(v1022) > 9) {
+        v1023 = v1020 >> (unsigned char)9;
         t2 = (unsigned char)((unsigned char)(v1023) & (unsigned char)1);
         if (t2 != (unsigned char)0) {
-            v1024 = (__int64)(*(__int64*)((char*)((__int64)(invoker)) + 8));
-            *(int*)((char*)(v1024)) += (int)1;
+            v1024 = *(__int64*)((char*)(invoker) + 8);
+            *(int*)((char*)(v1024)) += 1;
             goto LocalL;
         }
         if (v1022 != (unsigned int)10) {
-            if ((int)(v1022) <= (int)10) goto LocalL;
-            if ((int)(v1022) > (int)15) {
-                if ((int)(v1022) > (int)17) goto LocalL;
-                v1025 = (__int64)(*(__int64*)((char*)((__int64)(invoker)) + 24));
+            if ((int)(v1022) <= 10) goto LocalL;
+            if ((int)(v1022) > 15) {
+                if ((int)(v1022) > 17) goto LocalL;
+                v1025 = *(__int64*)((char*)(invoker) + 24);
             } else {
-                v1025 = (__int64)(*(__int64*)((char*)((__int64)(invoker)) + 16));
+                v1025 = *(__int64*)((char*)(invoker) + 16);
             }
             if (v1025 == (__int64)0) goto LocalL;
             v1026 = (unsigned int)(*(int*)((char*)(v1025) + 32));
-            v1027 = (unsigned int)(v1026 + (unsigned int)1);
-            v1028 = (unsigned int)(v1027 & (unsigned int)(-1883242497));
+            v1027 = v1026 + (unsigned int)1;
+            v1028 = v1027 & (unsigned int)(-1883242497);
             *(int*)((char*)(v1025) + 32) = (int)(v1028);
             goto LocalL;
         }
-        v1029 = (__int64)(*(__int64*)((char*)((__int64)(invoker)) + 16));
-        *(int*)((char*)(v1029) + 24) += (int)1;
+        v1029 = *(__int64*)((char*)(invoker) + 16);
+        *(int*)((char*)(v1029) + 24) += 1;
     }
     LocalL:;
-    v1030 = (__int64)(*(__int64*)((char*)((__int64)(file)) + 40));
+    v1030 = *(__int64*)((char*)(file) + 40);
     v1031 = (__int64)(*(int*)((char*)(v1005) + 48));
-    v1032 = (__int64)(*(__int64*)((char*)(v1030) + 64));
-    v1033 = (__int64)(v1030 + (__int64)64);
-    *(__int64*)((char*)(v1005) + 80) = (__int64)(v1032);
-    v1034 = (__int64)(*(__int64*)((char*)(v1033) + 8));
-    *(__int64*)((char*)(v1005) + 96) = (__int64)(v1034);
-    v1035 = (__int64)(*(__int64*)((char*)(v1005) + 40));
-    v1036 = (__int64)(*(__int64*)((char*)(v1035) + 152));
-    v1037 = (__int64)(*(__int64*)((char*)(v1036) + 344));
-    v1038 = (__int64)(*(__int64*)((char*)(v1037) + (v1031)*8));
+    v1032 = *(__int64*)((char*)(v1030) + 64);
+    v1033 = v1030 + (__int64)64;
+    *(__int64*)((char*)(v1005) + 80) = v1032;
+    v1034 = *(__int64*)((char*)(v1033) + 8);
+    *(__int64*)((char*)(v1005) + 96) = v1034;
+    v1035 = *(__int64*)((char*)(v1005) + 40);
+    v1036 = *(__int64*)((char*)(v1035) + 152);
+    v1037 = *(__int64*)((char*)(v1036) + 344);
+    v1038 = *(__int64*)((char*)(v1037) + (v1031)*8);
     v1039 = (unsigned int)(*(unsigned short*)((char*)(v1038) + 28));
     v1040 = (unsigned short)((unsigned short)(v1039) + (unsigned short)1);
-    Scaleform_GFx_AS3_ValueStack_Reserve((__int64)(v1033), (unsigned short)(v1040), (__int64)(v1031));
+    Scaleform_GFx_AS3_ValueStack_Reserve(v1033, v1040, v1031);
     v1054 = (unsigned int)(*(unsigned short*)((char*)(v1038) + 32));
-    v1055 = (__int64)(*(__int64*)((char*)(v1005) + 24));
-    Scaleform_GFx_AS3_ValueRegisterFile_Reserve((__int64)(v1055), (int)((int)(v1054)));
-    v1069 = (__int64)(*(__int64*)((char*)(v1005) + 40));
-    v1070 = (__int64)(*(__int64*)((char*)(v1069) + 40));
-    v1071 = (__int64)(v1070 + (__int64)640);
-    v1072 = (__int64)(*(__int64*)((char*)(v1071)));
+    v1055 = *(__int64*)((char*)(v1005) + 24);
+    Scaleform_GFx_AS3_ValueRegisterFile_Reserve(v1055, (int)(v1054));
+    v1069 = *(__int64*)((char*)(v1005) + 40);
+    v1070 = *(__int64*)((char*)(v1069) + 40);
+    v1071 = v1070 + (__int64)640;
+    v1072 = *(__int64*)((char*)(v1071));
     if (v1072 != (__int64)0) {
-        v1073 = (__int64)(v1005 + (__int64)88);
-        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All_2((__int64)(v1073), (__int64)(v1072));
-        v1087 = (__int64)((__int64)&_saved_scope);
+        v1073 = v1005 + (__int64)88;
+        Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All_2(v1073, v1072);
+        v1087 = (__int64)&_saved_scope;
         if (v1087 != v1071) {
-            v1088 = (__int64)(*(__int64*)((char*)(v1071)));
+            v1088 = *(__int64*)((char*)(v1071));
             if (v1088 != (__int64)0) {
                 t19 = (unsigned char)((unsigned char)(v1088) & (unsigned char)1);
                 if (t19 != (unsigned char)0) {
-                    v1089 = (__int64)(v1088 + (__int64)(-1));
-                    *(__int64*)((char*)(v1071)) = (__int64)(v1089);
+                    v1089 = v1088 + (__int64)(-1);
+                    *(__int64*)((char*)(v1071)) = v1089;
                     goto LCopy;
                 }
                 v1090 = (unsigned int)(*(int*)((char*)(v1088) + 32));
-                t21 = (unsigned int)(v1090 & (unsigned int)4194303);
+                t21 = v1090 & (unsigned int)4194303;
                 if (t21 != (unsigned int)0) {
-                    v1091 = (unsigned int)(v1090 - (unsigned int)1);
+                    v1091 = v1090 - (unsigned int)1;
                     *(int*)((char*)(v1088) + 32) = (int)(v1091);
-                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((__int64)(v1088));
+                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(v1088);
                 }
             }
             LCopy:;
-            *(__int64*)((char*)(v1071)) = (__int64)((__int64)0);
+            *(__int64*)((char*)(v1071)) = (__int64)0;
         }
     }
-    v1107 = (__int64)(v1005);
-    return (__int64)(v1107);
+    v1107 = v1005;
+    return v1107;
 }
 }   // namespace ns_Scaleform_GFx_AS3_CallFrame_ctor_Value
 

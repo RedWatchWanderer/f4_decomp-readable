@@ -255,76 +255,76 @@ void MovementAvoidanceManager_Update(__int64 self)
     int v_w_rax;
     __int64 t23;
     int t25;
-    v1005 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_ProcessLists));
-    v1006 = (unsigned int)((unsigned int)0);
-    v1007 = (__int64)((__int64)(self));
+    v1005 = *(__int64*)BSTSingletonSDMBase_pinstanceS_ProcessLists;
+    v1006 = (unsigned int)0;
+    v1007 = self;
     v1008 = (unsigned int)(*(int*)((char*)(v1005) + 32));
-    v1009 = (__int64)((__int64)&lframe + (__int64)40);
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1006);
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1006);
+    v1009 = (__int64)&lframe + (__int64)40;
+    *(__int64*)((char*)((__int64)&lframe) + 16) = v1006;
+    *(__int64*)((char*)((__int64)&lframe) + 24) = v1006;
     *(int*)((char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1006));
-    BSTArrayBase_ctor((__int64)(v1009));
-    v1023 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    v1024 = (unsigned int)(v1008 + (unsigned int)1);
-    v1025 = (unsigned int)((unsigned int)(v1006) + (unsigned int)44);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1023);
-    v1026 = (__int64)((__int64)&lframe + (__int64)16);
-    v1027 = (__int64)((__int64)&lframe);
-    v1028 = (__int64)((__int64)&lframe + (__int64)40);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1026);
-    BSTArrayBase_InitialReserve((__int64)(v1028), (__int64)(v1027), (int)((int)(v1024)), (int)((int)(v1025)));
-    v1042 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_ProcessLists));
-    v1043 = (__int64)((__int64)&lframe + (__int64)16);
+    BSTArrayBase_ctor(v1009);
+    v1023 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    v1024 = v1008 + (unsigned int)1;
+    v1025 = (unsigned int)(v1006) + (unsigned int)44;
+    *(__int64*)((char*)((__int64)&lframe)) = v1023;
+    v1026 = (__int64)&lframe + (__int64)16;
+    v1027 = (__int64)&lframe;
+    v1028 = (__int64)&lframe + (__int64)40;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = v1026;
+    BSTArrayBase_InitialReserve(v1028, v1027, (int)(v1024), (int)(v1025));
+    v1042 = *(__int64*)BSTSingletonSDMBase_pinstanceS_ProcessLists;
+    v1043 = (__int64)&lframe + (__int64)16;
     std::atomic_signal_fence(std::memory_order_seq_cst);
-    v1044 = (unsigned int)((unsigned int)(v1006));
-    collectAvoidanceData = (__int64)(v1043);
-    v1045 = (unsigned char)((unsigned char)1);
+    v1044 = (unsigned int)(v1006);
+    collectAvoidanceData = v1043;
+    v1045 = (unsigned char)1;
     if ((unsigned int)*(int*)((char*)(v1042) + 80) > v1044) {
         LocalL:;
         if (v1045 != (unsigned char)0) {
-            v1046 = (__int64)(*(__int64*)((char*)(v1042) + 64));
-            v1047 = (unsigned int)(v1044);
-            v1048 = (__int64)((__int64)&v_lh0);
+            v1046 = *(__int64*)((char*)(v1042) + 64);
+            v1047 = v1044;
+            v1048 = (__int64)&v_lh0;
             v1049 = (unsigned int)(*(int*)((char*)(v1046) + (v1047)*4));
             v_lh0 = (int)(v1049);
-            v1050 = (__int64)((__int64)&collectAvoidanceData);
-            v1045 = (unsigned char)CollectHighActorsAvoidanceData_operator_call((__int64)(v1050), (__int64)(v1048));
-            v1044 = (unsigned int)(v1044 + (unsigned int)1);
+            v1050 = (__int64)&collectAvoidanceData;
+            v1045 = CollectHighActorsAvoidanceData_operator_call(v1050, v1048);
+            v1044 = v1044 + (unsigned int)1;
             if (v1044 < (unsigned int)*(int*)((char*)(v1042) + 80)) goto LocalL;
         }
     }
-    v1063 = (unsigned int)((int)(*(int*)hPlayer));
-    v1064 = (__int64)((__int64)&v_lh1);
-    v1065 = (__int64)((__int64)&collectAvoidanceData);
+    v1063 = (unsigned int)(*(int*)hPlayer);
+    v1064 = (__int64)&v_lh1;
+    v1065 = (__int64)&collectAvoidanceData;
     v_lh1 = (int)(v1063);
-    CollectHighActorsAvoidanceData_operator_call((__int64)(v1065), (__int64)(v1064));
-    v1079 = (__int64)(v1007 + (__int64)12);
-    v1080 = (__int64)(v1079);
-    v1081 = (unsigned int)((unsigned int)0);
-    BSSpinLock_Lock((__int64)(v1080), (int)((int)(v1081)));
-    v1095 = (__int64)(v1007 + (__int64)24);
-    v1096 = (__int64)((__int64)&lframe + (__int64)16);
-    BSTArray_CopyTo_IMovementAvoidanceManager((__int64)(v1096), (__int64)(v1095));
+    CollectHighActorsAvoidanceData_operator_call(v1065, v1064);
+    v1079 = v1007 + (__int64)12;
+    v1080 = v1079;
+    v1081 = (unsigned int)0;
+    BSSpinLock_Lock(v1080, (int)(v1081));
+    v1095 = v1007 + (__int64)24;
+    v1096 = (__int64)&lframe + (__int64)16;
+    BSTArray_CopyTo_IMovementAvoidanceManager(v1096, v1095);
     if (v1079 != (__int64)0) {
         v1110 = (unsigned int)(*(int*)((char*)(v1079) + 4));
-        v1111 = (unsigned int)(v1110 + (unsigned int)(-1));
+        v1111 = v1110 + (unsigned int)(-1);
         if (v1111 == (unsigned int)0) {
             *(int*)((char*)(v1079)) = (int)((unsigned int)(v1006));
             _mm_mfence();
-            t19 = (__int64)((__int64)&*(int*)((char*)(v1079) + 4));
+            t19 = (__int64)&*(int*)((char*)(v1079) + 4);
             v_w_rax = (int)_InterlockedCompareExchange((long*)(t19), (long)((int)(v1006)), (long)((int)(v1110)));
         } else {
-            t23 = (__int64)((__int64)&*(int*)((char*)(v1079) + 4));
+            t23 = (__int64)&*(int*)((char*)(v1079) + 4);
             t25 = (int)_InterlockedDecrement((long*)(t23));
         }
     }
-    if ((__int64)*(__int64*)((char*)((__int64)&lframe) + 24) != v1006) {
-        v1112 = (__int64)((__int64)&lframe + (__int64)16);
-        BSScrapArrayAllocator_Deallocate((__int64)(v1112));
+    if (*(__int64*)((char*)((__int64)&lframe) + 24) != v1006) {
+        v1112 = (__int64)&lframe + (__int64)16;
+        BSScrapArrayAllocator_Deallocate(v1112);
         *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1006));
     }
-    v1126 = (__int64)((__int64)&lframe + (__int64)40);
-    BSTArrayBase_dtor((__int64)(v1126));
+    v1126 = (__int64)&lframe + (__int64)40;
+    BSTArrayBase_dtor(v1126);
     return;
 }
 }   // namespace ns_MovementAvoidanceManager_Update

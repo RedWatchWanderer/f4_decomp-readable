@@ -6359,57 +6359,57 @@ void Scaleform_Render_Text_StyledText_Clear(layout::Text_StyledText* self)
     __int64 v1099;
     unsigned int v1100;
     __int64 v1101;
-    v1009 = (__int64)(static_cast<__int64>(self->Paragraphs.Data.Size));
-    v1010 = (unsigned int)((unsigned int)0);
+    v1009 = static_cast<__int64>(self->Paragraphs.Data.Size);
+    v1010 = (unsigned int)0;
     v1011 = self;
-    v1012 = (unsigned int)((unsigned int)(v1010));
+    v1012 = (unsigned int)(v1010);
     if (v1009 != (__int64)0) {
-        v1013 = (__int64)((__int64)Scaleform_Render_Text_Allocator_vftable);
+        v1013 = (__int64)Scaleform_Render_Text_Allocator_vftable;
         do {
             if ((__int64)v1011->pTextAllocator.pObject == v1010) {
-                v1014 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
+                v1014 = *(__int64*)Scaleform_Memory_pGlobalHeap;
                 v1015 = v1011;
-                v1016 = (__int64)(*(__int64*)((char*)(v1014)));
-                v1021 = (__int64)((MemoryHeap*)(v1014))->GetAllocHeap((__int64)(v1015));
+                v1016 = *(__int64*)((char*)(v1014));
+                v1021 = ((MemoryHeap*)(v1014))->GetAllocHeap((__int64)(v1015));
                 v1039 = ((vc2*)v1021)->alloc(144, 0);
-                v1048 = (__int64)(v1039);
+                v1048 = v1039;
                 if (v1039 != (__int64)0) {
                     vc3* fmt = (vc3*)v1039;
                     fmt->m8 = 1;
                     fmt->m0 = v1013;
                     fmt->m10 = v1010;
                     (&fmt->m18)[0] = v1010;
-                    *(int*)((char*)(v1039) + 32) = (int)((int)100);
-                    *(int*)((char*)(v1039) + 36) = (int)((int)100);
-                    *(int*)((char*)(v1039) + 40) = (int)((int)1);
-                    *(__int64*)((char*)(v1039) + 48) = (__int64)(v1021);
-                    Scaleform_Render_Text_TextFormat_ctor_MemoryHeap((__int64)(v1039 + (__int64)56), (__int64)(v1021));
-                    *(unsigned char*)((char*)(v1048) + 136) = (unsigned char)((unsigned char)(v1010));
+                    *(int*)((char*)(v1039) + 32) = 100;
+                    *(int*)((char*)(v1039) + 36) = 100;
+                    *(int*)((char*)(v1039) + 40) = 1;
+                    *(__int64*)((char*)(v1039) + 48) = v1021;
+                    Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(v1039 + (__int64)56, v1021);
+                    *(unsigned char*)((char*)(v1048) + 136) = (unsigned char)(v1010);
                 } else {
-                    v1048 = (__int64)(v1010);
+                    v1048 = v1010;
                 }
                 v1064 = v1011->pTextAllocator.pObject;
                 if (v1064 != (__int64)0) {
                     Scaleform_RefCountNTSImpl_Release((__int64)(v1064));
                 }
-                v1011->pTextAllocator.pObject = reinterpret_cast<layout::Text_Allocator*>((__int64)(v1048));
+                v1011->pTextAllocator.pObject = reinterpret_cast<layout::Text_Allocator*>(v1048);
             }
             v1078 = v1011->Paragraphs.Data.Data;
-            v1079 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
-            v1080 = (__int64)(*(__int64*)((char*)(v1078) + (v1012)*8));
-            v1081 = (__int64)(*(__int64*)((char*)(v1079)));
-            v1082 = (__int64)(*(__int64*)((char*)(v1080)));
-            ((vc1*)(v1079))->Free((__int64)(v1082));
-            v1012 = (__int64)(v1012 + (__int64)1);
-            *(__int64*)((char*)(v1080)) = (__int64)(v1010);
-            *(__int64*)((char*)(v1080) + 16) = (__int64)(v1010);
-            *(__int64*)((char*)(v1080) + 8) = (__int64)(v1010);
+            v1079 = *(__int64*)Scaleform_Memory_pGlobalHeap;
+            v1080 = *(__int64*)((char*)(v1078) + (v1012)*8);
+            v1081 = *(__int64*)((char*)(v1079));
+            v1082 = *(__int64*)((char*)(v1080));
+            ((vc1*)(v1079))->Free(v1082);
+            v1012 = v1012 + (__int64)1;
+            *(__int64*)((char*)(v1080)) = v1010;
+            *(__int64*)((char*)(v1080) + 16) = v1010;
+            *(__int64*)((char*)(v1080) + 8) = v1010;
         } while ((unsigned __int64)(v1012) < (unsigned __int64)(v1009));
     }
-    v1099 = (__int64)(reinterpret_cast<__int64>(v1011) + (__int64)24);
-    v1100 = (unsigned int)((unsigned int)0);
-    v1101 = (__int64)(v1099);
-    Scaleform_ArrayDataBase_ResizeNoConstruct_ParagraphPtrWrapper((__int64)(v1099), (__int64)(v1101), (int)((int)(v1100)));
+    v1099 = reinterpret_cast<__int64>(v1011) + (__int64)24;
+    v1100 = (unsigned int)0;
+    v1101 = v1099;
+    Scaleform_ArrayDataBase_ResizeNoConstruct_ParagraphPtrWrapper(v1099, v1101, (int)(v1100));
     v1011->RTFlags &= (unsigned char)254;
     return;
 }

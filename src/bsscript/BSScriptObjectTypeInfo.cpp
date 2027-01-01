@@ -339,35 +339,35 @@ bool BSScript_ObjectTypeInfo_HasVariableRecurse(layout::BSScript_ObjectTypeInfo*
     unsigned char v1068;
     __int64 t5; bool vret = true;
     v1004 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 64));
-    v1007 = (unsigned int)(v1004 & (unsigned int)3);
+    v1007 = v1004 & (unsigned int)3;
     v1008 = self;
     if (v1007 == (unsigned int)3 || ((unsigned char)(abCheckValid) == (unsigned char)0 && v1007 == (unsigned int)2)) {
-        v1009 = (__int64)((__int64)(asName));
-        string = (__int64)BSFixedString_QString((__int64)(v1009));
+        v1009 = asName;
+        string = BSFixedString_QString(v1009);
         v1023 = (unsigned int)(*(int*)((char*)(v1008) + 64));
-        v1024 = (unsigned int)(v1023);
-        v1025 = (__int64)(string);
+        v1024 = v1023;
+        v1025 = string;
         v1026 = (__int64)(v1008->pData);
         v1027 = (__int64)((unsigned __int64)(v1024) >> (unsigned char)3);
-        v1028 = (unsigned int)(v1023 >> (unsigned char)8);
-        v1029 = (unsigned int)((unsigned int)(v1027) & (unsigned int)31);
-        v1030 = (unsigned int)(v1028 & (unsigned int)1023);
-        t5 = (__int64)(v1029 << (int)3);
-        v1031 = (__int64)(v1026 + t5);
+        v1028 = v1023 >> (unsigned char)8;
+        v1029 = (unsigned int)(v1027) & (unsigned int)31;
+        v1030 = v1028 & (unsigned int)1023;
+        t5 = v1029 << 3;
+        v1031 = v1026 + t5;
         v1032 = v1008;
-        variableInfo = (__int64)BSScript_ObjectTypeInfo_BinarySearch_VariableInfo((__int64)(v1032), (__int64)(v1031), (int)((int)(v1030)), (__int64)(v1025));
+        variableInfo = BSScript_ObjectTypeInfo_BinarySearch_VariableInfo((__int64)(v1032), v1031, (int)(v1030), v1025);
         if (variableInfo != (__int64)0) goto LCopy;
     }
     v1046 = v1008->pParentTypeInfo.pPtr;
     if (v1046 != (__int64)0) {
-        v1048 = (__int64)((asName));
-        v1053 = ((((unsigned char)BSScript_ObjectTypeInfo_HasVariableRecurse(v1046, (__int64)(v1048), (int)((int)(((unsigned char)(abCheckValid)))))) != 0) != 0) != 0;
+        v1048 = (asName);
+        v1053 = ((((unsigned char)BSScript_ObjectTypeInfo_HasVariableRecurse(v1046, v1048, (int)(((unsigned char)(abCheckValid))))) != 0) != 0) != 0;
         if (v1053 != (unsigned char)0) goto LCopy;
     }
-    v1062 = (unsigned char)((unsigned char)0);
+    v1062 = (unsigned char)0;
     vret = false; goto L_ret;
     LCopy:;
-    v1068 = (unsigned char)((unsigned char)1);
+    v1068 = (unsigned char)1;
     L_ret:; return vret;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_HasVariableRecurse

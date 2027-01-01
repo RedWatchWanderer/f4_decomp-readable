@@ -301,16 +301,16 @@ void BGSBtoDB_OutputCache(__int64 apStream, unsigned int auiMinReferences)
     __int64 v1044;
     __int64 t6;
     __int64 t7;
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)((__int64)(apStream));
-    v1004 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB));
-    v1005 = (__int64)((__int64)&lframe + (__int64)16);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1005);
-    *(int*)((char*)((__int64)&lframe) + 412) = (int)((unsigned int)(auiMinReferences));
-    v1006 = (__int64)((__int64)&v_lh0);
-    v1007 = (__int64)((__int64)&lframe);
-    v1008 = (__int64)(v1004 + (__int64)384);
-    v_lh0 = (__int64)((__int64)0);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1006);
+    *(__int64*)((char*)((__int64)&lframe) + 16) = apStream;
+    v1004 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
+    v1005 = (__int64)&lframe + (__int64)16;
+    *(__int64*)((char*)((__int64)&lframe)) = v1005;
+    *(int*)((char*)((__int64)&lframe) + 412) = (int)(auiMinReferences);
+    v1006 = (__int64)&v_lh0;
+    v1007 = (__int64)&lframe;
+    v1008 = v1004 + (__int64)384;
+    v_lh0 = (__int64)0;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = v1006;
     {
         __int64& v1008_in1 = v1008;
         __int64& v1007_in1 = v1007;
@@ -328,23 +328,23 @@ void BGSBtoDB_OutputCache(__int64 apStream, unsigned int auiMinReferences)
         __int64& v1043_in1 = v1043;
         __int64& t7_in1 = t7;
         __int64& v1044_in1 = v1044;
-        BSResource_REntryCache_ForEach_lambda_3ad60681((__int64)(v1008_in1), (__int64)(v1007_in1));
-        v1022_in1 = (__int64)(v_lh0_in1);
+        BSResource_REntryCache_ForEach_lambda_3ad60681(v1008_in1, v1007_in1);
+        v1022_in1 = v_lh0_in1;
         if (v1022_in1 != (__int64)0) {
-            v1023_in1 = (__int64)(v1022_in1);
-            v1024_in1 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB));
-            v1029_in1 = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction((__int64)(v1023_in1));
+            v1023_in1 = v1022_in1;
+            v1024_in1 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
+            v1029_in1 = BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1023_in1);
             if (v1029_in1 != (unsigned char)0) {
                 v1038_in1 = (unsigned int)(*(int*)((char*)(v1024_in1) + 86784));
-                v1039_in1 = (__int64)(v1022_in1);
+                v1039_in1 = v1022_in1;
                 v1040_in1 = (int)(v1038_in1 + (unsigned int)127);
-                v1041_in1 = (unsigned int)(v1040_in1 & (unsigned int)127);
-                t6_in1 = (__int64)(v1041_in1 << (int)1);
-                v1042_in1 = (__int64)(v1041_in1 + t6_in1);
-                v1043_in1 = (__int64)(v1042_in1 + (__int64)10464);
-                t7_in1 = (__int64)(v1043_in1 << (int)3);
-                v1044_in1 = (__int64)(v1024_in1 + t7_in1);
-                BSResource_EntryQueue_Push_BGSDistantObjectBlock((__int64)(v1044_in1), (__int64)(v1039_in1));
+                v1041_in1 = v1040_in1 & (unsigned int)127;
+                t6_in1 = v1041_in1 << 1;
+                v1042_in1 = v1041_in1 + t6_in1;
+                v1043_in1 = v1042_in1 + (__int64)10464;
+                t7_in1 = v1043_in1 << 3;
+                v1044_in1 = v1024_in1 + t7_in1;
+                BSResource_EntryQueue_Push_BGSDistantObjectBlock(v1044_in1, v1039_in1);
             }
         }
     }
@@ -1206,39 +1206,39 @@ void BGSDistantObjectBlock::SetMapMode(bool abSet)
     __int64 v1057;
     __int64 v1062;
 
-    v1003 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB));
+    v1003 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
     bool functor = abSet;
     v1004 = (__int64)128;
-    v1005 = (__int64)(v1003 + (__int64)256);
-    v_lh2 = (__int64)(v1005);
-    v1006 = (__int64)(v1005 + (__int64)83456);
+    v1005 = v1003 + (__int64)256;
+    v_lh2 = v1005;
+    v1006 = v1005 + (__int64)83456;
     do {
-        v1007 = (__int64)((__int64)&v_lh2);
-        v1008 = (__int64)(v1006);
-        BSResource_EntryBucketQueue_Process_lambda_102c47dd((__int64)(v1008), (__int64)(v1007));
-        v1004 = (__int64)(v1004 - (__int64)1);
+        v1007 = (__int64)&v_lh2;
+        v1008 = v1006;
+        BSResource_EntryBucketQueue_Process_lambda_102c47dd(v1008, v1007);
+        v1004 = v1004 - (__int64)1;
     } while (v1004 != (__int64)0);
 
-    v1022 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB));
-    v1023 = (__int64)((__int64)&functor);
-    v1024 = (__int64)((__int64)&lframe);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1023);
-    v1025 = (__int64)((__int64)&v_lh1);
-    v1026 = (__int64)(v1022 + (__int64)384);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1025);
-    v_lh1 = (__int64)(v1004);
-    BSResource_REntryCache_ForEach_lambda_bd2eb0f3((__int64)(v1026), (__int64)(v1024));
+    v1022 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
+    v1023 = (__int64)&functor;
+    v1024 = (__int64)&lframe;
+    *(__int64*)((char*)((__int64)&lframe)) = v1023;
+    v1025 = (__int64)&v_lh1;
+    v1026 = v1022 + (__int64)384;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = v1025;
+    v_lh1 = v1004;
+    BSResource_REntryCache_ForEach_lambda_bd2eb0f3(v1026, v1024);
 
-    v1040 = (__int64)(v_lh1);
+    v1040 = v_lh1;
     if (v1040 != (__int64)0) {
-        v1041 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB));
-        v1042 = (__int64)(v1040);
-        releaseEntryAction = (unsigned char)BSResource_EntryDBBaseUtil_ReleaseEntryAction((__int64)(v1042));
+        v1041 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
+        v1042 = v1040;
+        releaseEntryAction = BSResource_EntryDBBaseUtil_ReleaseEntryAction(v1042);
         if (releaseEntryAction != (unsigned char)0) {
             LocalDB* pDB = (LocalDB*)v1041;
-            v1057 = (__int64)(v1040);
-            v1062 = (__int64)((__int64)pDB->kRing.GetPrevQueue());
-            BSResource_EntryQueue_Push_BGSDistantObjectBlock((__int64)(v1062), (__int64)(v1057));
+            v1057 = v1040;
+            v1062 = (__int64)pDB->kRing.GetPrevQueue();
+            BSResource_EntryQueue_Push_BGSDistantObjectBlock(v1062, v1057);
         }
     }
     return;

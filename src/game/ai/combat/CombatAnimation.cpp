@@ -789,9 +789,9 @@ void CombatAnimation_FindAnimation(__int64 self)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    CombatAnimation_FindAnimation_lambda_0dd91ace((__int64)((__int64)(self)), (__int64)(v1001));
+    CombatAnimation_FindAnimation_lambda_0dd91ace(self, v1001);
     return;
 }
 

@@ -1907,116 +1907,116 @@ void Sky_ActivateWeatherSounds(__int64 self, __int64 apWeather)
     __int64 allocate;
     __int64 v1119;
     __int64 v1120;
-    if ((__int64)(apWeather) != (__int64)0) {
-        v1009 = (__int64)((__int64)(apWeather) + (__int64)3528);
-        v1010 = (__int64)((__int64)(apWeather));
-        v1011 = (__int64)((__int64)(self));
+    if (apWeather != (__int64)0) {
+        v1009 = apWeather + (__int64)3528;
+        v1010 = apWeather;
+        v1011 = self;
         if (v1009 != (__int64)0) {
-            v1012 = (unsigned int)((unsigned int)0);
+            v1012 = (unsigned int)0;
             LocalL:;
-            v1013 = (__int64)(*(__int64*)((char*)(v1009)));
+            v1013 = *(__int64*)((char*)(v1009));
             if (v1013 != (__int64)0) {
-                v1014 = (__int64)(*(__int64*)((char*)(v1013)));
+                v1014 = *(__int64*)((char*)(v1013));
                 if (v1014 != (__int64)0) {
                     v1015 = (unsigned int)(*(int*)((char*)(v1013) + 8));
                     uisoundFormID = (unsigned int)(*(int*)((char*)(v1014) + 20));
-                    if (v1015 != (unsigned int)1 || (unsigned char)(*(unsigned char*)bPrecipitation_uValue_str) != (unsigned char)(v1012)) {
+                    if (v1015 != (unsigned int)1 || *bPrecipitation_uValue_str != (unsigned char)(v1012)) {
                         baddSound = ((unsigned char)1);
                     } else {
                         std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = ((unsigned char)0);
                     }
-                    if ((__int64)(baddSound) & 1) { v1017 = (__int64)(*(__int64*)((char*)(v1011) + 880)); } else { v1017 = (__int64)(*(__int64*)((char*)(v1011) + 880)); }
+                    if ((__int64)(baddSound) & 1) { v1017 = *(__int64*)((char*)(v1011) + 880); } else { v1017 = *(__int64*)((char*)(v1011) + 880); }
                     if ((unsigned char)(baddSound) != (unsigned char)0) {
                         LType:;
                         if (v1017 != (__int64)0) {
-                            v1018 = (__int64)(*(__int64*)((char*)(v1017)));
+                            v1018 = *(__int64*)((char*)(v1017));
                             if (v1018 != (__int64)0) {
-                                v1019 = (__int64)(*(__int64*)((char*)(v1018) + 16));
+                                v1019 = *(__int64*)((char*)(v1018) + 16);
                                 if (v1019 != (__int64)0) {
                                     v1020 = (unsigned int)(*(int*)((char*)(v1019) + 20));
                                 } else {
-                                    v1020 = (unsigned int)((unsigned int)(v1012));
+                                    v1020 = (unsigned int)(v1012);
                                 }
-                                if (v1020 == uisoundFormID && (__int64)*(__int64*)((char*)(v1018) + 8) == v1010) {
-                                    if ((int)*(int*)((char*)(v1018) + 24) == (int)(v1015)) {
+                                if (v1020 == uisoundFormID && *(__int64*)((char*)(v1018) + 8) == v1010) {
+                                    if (*(int*)((char*)(v1018) + 24) == (int)(v1015)) {
                                         std::atomic_signal_fence(std::memory_order_seq_cst); baddSound = ((unsigned char)0);
                                         goto L1406548bb;
                                     }
                                 }
                                 baddSound = ((unsigned char)1);
                                 L1406548bb:;
-                                v1017 = (__int64)(*(__int64*)((char*)(v1017) + 8));
+                                v1017 = *(__int64*)((char*)(v1017) + 8);
                                 if ((unsigned char)(baddSound) != (unsigned char)0) goto LType;
                                 goto L1406549d2;
                             }
                         }
                         if ((unsigned char)(baddSound) != (unsigned char)0) {
-                            soundHand.f0 = (int)((int)(-1));
-                            soundHand.f4 = (unsigned short)((unsigned short)(v1012));
-                            instance = (__int64)BSAudioManager_QInstance();
-                            v1034 = (float)((float)0);
-                            v1035 = (__int64)(v1014 + (__int64)32);
-                            v1036 = (__int64)((__int64)&soundHand);
-                            v1037 = (__int64)(instance);
-                            BSAudioManager_GetSoundHandle((__int64)(v1037), (__int64)(v1036), (__int64)(v1035), (float)(v1034), (int)((int)(v1012)), (__int64)(v1012));
-                            if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                                v1051 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                                v1052 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                                MemoryManager_UpdateInitState((__int64)(v1052), (__int64)(v1051));
+                            soundHand.f0 = -1;
+                            soundHand.f4 = (unsigned short)(v1012);
+                            instance = BSAudioManager_QInstance();
+                            v1034 = (float)0;
+                            v1035 = v1014 + (__int64)32;
+                            v1036 = (__int64)&soundHand;
+                            v1037 = instance;
+                            BSAudioManager_GetSoundHandle(v1037, v1036, v1035, v1034, (int)(v1012), v1012);
+                            if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                                v1051 = (__int64)MemoryManager_Instance_uiinitFence;
+                                v1052 = (__int64)MemoryManager_Instance_cbuffer;
+                                MemoryManager_UpdateInitState(v1052, v1051);
                             }
-                            v1066 = (unsigned int)((unsigned int)0);
-                            v1067 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                            v1068 = (unsigned int)((unsigned int)0);
-                            v1069 = (unsigned int)(v1066 + (unsigned int)32);
-                            v1004s = (__int64)MemoryManager_Allocate((__int64)(v1067), (int)((int)(v1069)), (int)((int)(v1068)), (int)((int)(v1066)));
-                            v1082 = (__int64)(v1004s);
+                            v1066 = (unsigned int)0;
+                            v1067 = (__int64)MemoryManager_Instance_cbuffer;
+                            v1068 = (unsigned int)0;
+                            v1069 = v1066 + (unsigned int)32;
+                            v1004s = MemoryManager_Allocate(v1067, (int)(v1069), (int)(v1068), (int)(v1066));
+                            v1082 = v1004s;
                             if (v1004s != (__int64)0) {
-                                v1083 = (__int64)(*(__int64*)((char*)(v1013)));
+                                v1083 = *(__int64*)((char*)(v1013));
                                 std::atomic_signal_fence(std::memory_order_seq_cst); v1084 = (unsigned int)(*(int*)((char*)(v1013) + 8));
-                                v1085 = (__int64)((*(__int64*)&soundHand));
-                                std::atomic_signal_fence(std::memory_order_seq_cst); *(__int64*)((char*)(v1004s)) = (__int64)(v1085);
-                                *(__int64*)((char*)(v1004s) + 16) = (__int64)(v1083);
+                                v1085 = (*(__int64*)&soundHand);
+                                std::atomic_signal_fence(std::memory_order_seq_cst); *(__int64*)((char*)(v1004s)) = v1085;
+                                *(__int64*)((char*)(v1004s) + 16) = v1083;
                                 *(int*)((char*)(v1004s) + 24) = (int)(v1084);
-                                *(__int64*)((char*)(v1004s) + 8) = (__int64)(v1010);
+                                *(__int64*)((char*)(v1004s) + 8) = v1010;
                                 *(int*)((char*)(v1004s) + 28) = (int)((unsigned int)(v1012));
                             } else {
-                                v1082 = (__int64)(v1012);
+                                v1082 = v1012;
                             }
-                            v1086 = (__int64)(*(__int64*)((char*)(v1011) + 880));
+                            v1086 = *(__int64*)((char*)(v1011) + 880);
                             if (v1082 != (__int64)0) {
-                                if ((__int64)*(__int64*)((char*)(v1086)) != v1012) {
-                                    if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                                        v1087 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                                        v1088 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                                        MemoryManager_UpdateInitState((__int64)(v1088), (__int64)(v1087));
+                                if (*(__int64*)((char*)(v1086)) != v1012) {
+                                    if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                                        v1087 = (__int64)MemoryManager_Instance_uiinitFence;
+                                        v1088 = (__int64)MemoryManager_Instance_cbuffer;
+                                        MemoryManager_UpdateInitState(v1088, v1087);
                                     }
-                                    v1102 = (unsigned int)((unsigned int)0);
-                                    v1103 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                                    v1104 = (unsigned int)((unsigned int)0);
-                                    v1105 = (unsigned int)(v1102 + (unsigned int)16);
-                                    allocate = (__int64)MemoryManager_Allocate((__int64)(v1103), (int)((int)(v1105)), (int)((int)(v1104)), (int)((int)(v1102)));
-                                    v1119 = (__int64)(allocate);
+                                    v1102 = (unsigned int)0;
+                                    v1103 = (__int64)MemoryManager_Instance_cbuffer;
+                                    v1104 = (unsigned int)0;
+                                    v1105 = v1102 + (unsigned int)16;
+                                    allocate = MemoryManager_Allocate(v1103, (int)(v1105), (int)(v1104), (int)(v1102));
+                                    v1119 = allocate;
                                     if (allocate != (__int64)0) {
-                                        v1120 = (__int64)(*(__int64*)((char*)(v1086)));
-                                        *(__int64*)((char*)(allocate) + 8) = (__int64)(v1012);
-                                        *(__int64*)((char*)(allocate)) = (__int64)(v1120);
+                                        v1120 = *(__int64*)((char*)(v1086));
+                                        *(__int64*)((char*)(allocate) + 8) = v1012;
+                                        *(__int64*)((char*)(allocate)) = v1120;
                                     } else {
-                                        v1119 = (__int64)(v1012);
+                                        v1119 = v1012;
                                     }
-                                    v1004s = (__int64)(*(__int64*)((char*)(v1086) + 8));
-                                    *(__int64*)((char*)(v1119) + 8) = (__int64)(v1004s);
-                                    *(__int64*)((char*)(v1086) + 8) = (__int64)(v1119);
+                                    v1004s = *(__int64*)((char*)(v1086) + 8);
+                                    *(__int64*)((char*)(v1119) + 8) = v1004s;
+                                    *(__int64*)((char*)(v1086) + 8) = v1119;
                                 }
-                                *(__int64*)((char*)(v1086)) = (__int64)(v1082);
+                                *(__int64*)((char*)(v1086)) = v1082;
                             }
-                            if ((int)*(int*)((char*)(v1013) + 8) == (int)3) {
-                                *(unsigned char*)SkySound_ucThunderCount = (unsigned char)((unsigned char)(*(unsigned char*)SkySound_ucThunderCount) + (unsigned char)1);
+                            if (*(int*)((char*)(v1013) + 8) == 3) {
+                                *SkySound_ucThunderCount = (unsigned char)(*SkySound_ucThunderCount + (unsigned char)1);
                             }
                         }
                     }
                 }
                 L1406549d2:;
-                v1009 = (__int64)(*(__int64*)((char*)(v1009) + 8));
+                v1009 = *(__int64*)((char*)(v1009) + 8);
                 if (v1009 != (__int64)0) goto LocalL;
             }
         }

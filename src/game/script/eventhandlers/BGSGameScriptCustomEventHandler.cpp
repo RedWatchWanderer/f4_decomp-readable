@@ -1800,50 +1800,50 @@ int BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call(__int64 self, 
     __int64 v1062;
     unsigned int v1063;
     unsigned int v1064;
-    v1004 = (__int64)(*(__int64*)((char*)((__int64)(self))));
-    v1005 = (unsigned int)((unsigned int)0);
-    v1006 = (__int64)((__int64)(self));
-    if ((unsigned char)*(unsigned char*)((char*)(v1004)) != (unsigned char)(v1005)) {
-        v1007 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
-        v1008 = (__int64)(*(__int64*)((char*)((__int64)(apObj))));
-        v1009 = (__int64)(*(__int64*)((char*)(v1007)));
-        v1014 = (__int64)((IVMSaveLoadInterface*)(v1007))->GetSaveHandleForObject((__int64)(v1008));
-        v1023 = (__int64)(*(__int64*)((char*)(v1006) + 8));
-        v_lh0 = (__int64)(v1014);
-        if ((unsigned char)*(unsigned char*)((char*)(v1023) + 24) != (unsigned char)(v1005)) {
-            if ((__int64)*(__int64*)((char*)(v1023) + 16) != v1005) {
-                v1024 = (unsigned int)((unsigned int)(v1005) + (unsigned int)8);
-                v1025 = (__int64)(v1023);
-                prepareStreamBuffer = (int)BSStorage_PrepareStreamBuffer((__int64)(v1025), (int)((int)(v1024)));
+    v1004 = *(__int64*)((char*)(self));
+    v1005 = (unsigned int)0;
+    v1006 = self;
+    if (*(unsigned char*)((char*)(v1004)) != (unsigned char)(v1005)) {
+        v1007 = *(__int64*)((char*)(self) + 16);
+        v1008 = *(__int64*)((char*)(apObj));
+        v1009 = *(__int64*)((char*)(v1007));
+        v1014 = ((IVMSaveLoadInterface*)(v1007))->GetSaveHandleForObject(v1008);
+        v1023 = *(__int64*)((char*)(v1006) + 8);
+        v_lh0 = v1014;
+        if (*(unsigned char*)((char*)(v1023) + 24) != (unsigned char)(v1005)) {
+            if (*(__int64*)((char*)(v1023) + 16) != v1005) {
+                v1024 = (unsigned int)(v1005) + (unsigned int)8;
+                v1025 = v1023;
+                prepareStreamBuffer = BSStorage_PrepareStreamBuffer(v1025, (int)(v1024));
                 if (prepareStreamBuffer != (unsigned int)0) goto LocalL;
-                v1039 = (__int64)(*(__int64*)((char*)(v1023) + 16));
-                v1040 = (__int64)(v_lh0);
-                v1041 = (__int64)(*(__int64*)((char*)(v1039) + 16));
-                *(__int64*)((char*)(v1041)) = (__int64)(v1040);
+                v1039 = *(__int64*)((char*)(v1023) + 16);
+                v1040 = v_lh0;
+                v1041 = *(__int64*)((char*)(v1039) + 16);
+                *(__int64*)((char*)(v1041)) = v1040;
                 *(__int64*)((char*)(v1039) + 16) += (__int64)8;
-                v1042 = (unsigned int)((unsigned int)(v1005) + (unsigned int)1);
+                v1042 = (unsigned int)(v1005) + (unsigned int)1;
                 goto LCopy;
             }
         }
-        v1043 = (__int64)(*(__int64*)((char*)(v1023)));
-        v1044 = (__int64)((__int64)&v_lh0);
-        v1045 = (unsigned int)((int)8);
-        v1046 = (__int64)(v1023);
-        v1051 = (int)((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1043) + 40)))((__int64)(v1046), (int)((int)(v1045)), (__int64)(v1044));
+        v1043 = *(__int64*)((char*)(v1023));
+        v1044 = (__int64)&v_lh0;
+        v1045 = (unsigned int)(8);
+        v1046 = v1023;
+        v1051 = ((int (*)(__int64, int, __int64))(*(__int64*)((char*)(v1043) + 40)))(v1046, (int)(v1045), v1044);
         if (v1051 == (unsigned int)0) {
-            std::atomic_signal_fence(std::memory_order_seq_cst); v1042 = (unsigned int)((int)1);
+            std::atomic_signal_fence(std::memory_order_seq_cst); v1042 = (unsigned int)(1);
             goto LCopy;
         }
     }
     LocalL:;
-    v1042 = (unsigned int)((unsigned int)(v1005));
+    v1042 = (unsigned int)(v1005);
     LCopy:;
-    v1060 = (__int64)(*(__int64*)((char*)(v1006)));
-    *(unsigned char*)((char*)(v1060)) = (unsigned char)((unsigned char)(v1042));
-    v1062 = (__int64)(*(__int64*)((char*)(v1006)));
-    v1063 = (unsigned int)((unsigned char)*(unsigned char*)((char*)(v1062)) != (unsigned char)(v1005));
-    v1064 = (unsigned int)(v1063);
-    return (int)((int)(v1064));
+    v1060 = *(__int64*)((char*)(v1006));
+    *(unsigned char*)((char*)(v1060)) = (unsigned char)(v1042);
+    v1062 = *(__int64*)((char*)(v1006));
+    v1063 = (unsigned int)(*(unsigned char*)((char*)(v1062)) != (unsigned char)(v1005));
+    v1064 = v1063;
+    return (int)(v1064);
 }
 }   // namespace ns_BGSGameScriptCustomEventHandler_lambda_28cbda7f_operator_call
 

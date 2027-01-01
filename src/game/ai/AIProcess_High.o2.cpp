@@ -1967,59 +1967,59 @@ void FindActorEyeGeometry(__int64 apActor, __int64 arGeo)
     int t25;
     __int64 t29;
     int t31;
-    v1005 = (unsigned int)((unsigned int)0);
-    v1006 = (__int64)((__int64)(arGeo));
-    v1007 = (__int64)((__int64)(apActor));
-    if ((__int64)(apActor) != (__int64)0) {
-        nPC = (__int64)Actor_GetNPC();
-        headPart = (__int64)TESNPC_GetHeadPart_2((__int64)(nPC), (unsigned int)((unsigned int)(v1005) + (unsigned int)2));
-        v1036 = (__int64)(headPart);
+    v1005 = (unsigned int)0;
+    v1006 = arGeo;
+    v1007 = apActor;
+    if (apActor != (__int64)0) {
+        nPC = Actor_GetNPC();
+        headPart = TESNPC_GetHeadPart_2(nPC, (unsigned int)(v1005) + (unsigned int)2);
+        v1036 = headPart;
         if (headPart != (__int64)0) {
-            v1037 = (__int64)((__int64)(*(__int64*)pPlayer));
+            v1037 = *(__int64*)pPlayer;
             if (v1007 == v1037) {
                 (*(__int64*)((char*)(v1037)));
-                v1043 = (__int64)((PlayerCharacter*)(v1037))->GetCurrent3D();
+                v1043 = ((PlayerCharacter*)(v1037))->GetCurrent3D();
             } else {
                 (*(__int64*)((char*)(v1007)));
-                v1053 = (__int64)(v1007);
-                v1043 = (__int64)((TESObjectREFR*)(v1053))->Get3D();
+                v1053 = v1007;
+                v1043 = ((TESObjectREFR*)(v1053))->Get3D();
             }
-            objectByName = (__int64)BSUtilities_GetObjectByName((__int64)(v1043), (__int64)(v1036 + (__int64)368), true, true);
+            objectByName = BSUtilities_GetObjectByName(v1043, v1036 + (__int64)368, true, true);
             if (objectByName != (__int64)0) {
-                t13 = (__int64)((__int64)&*(int*)((char*)(objectByName) + 8));
+                t13 = (__int64)&*(int*)((char*)(objectByName) + 8);
                 _InterlockedIncrement((long*)(t13));
                 (*(__int64*)((char*)(objectByName)));
-                v1083 = (__int64)(objectByName);
-                v1005 = (__int64)(objectByName);
-                v1088 = (__int64)((NiObject*)(v1083))->IsGeometry();
+                v1083 = objectByName;
+                v1005 = objectByName;
+                v1088 = ((NiObject*)(v1083))->IsGeometry();
                 goto LocalL;
             }
         }
     }
-    v1088 = (__int64)(v1005);
+    v1088 = v1005;
     LocalL:;
-    v1097 = (__int64)(*(__int64*)((char*)(v1006)));
+    v1097 = *(__int64*)((char*)(v1006));
     if (v1097 != v1088) {
         if (v1088 != (__int64)0) {
-            t19 = (__int64)((__int64)&*(int*)((char*)(v1088) + 8));
+            t19 = (__int64)&*(int*)((char*)(v1088) + 8);
             _InterlockedIncrement((long*)(t19));
         }
-        *(__int64*)((char*)(v1006)) = (__int64)(v1088);
+        *(__int64*)((char*)(v1006)) = v1088;
         if (v1097 != (__int64)0) {
-            t23 = (__int64)((__int64)&*(int*)((char*)(v1097) + 8));
+            t23 = (__int64)&*(int*)((char*)(v1097) + 8);
             t25 = (int)_InterlockedDecrement((long*)(t23));
-            if (t25 == (int)0) {
+            if (t25 == 0) {
                 (*(__int64*)((char*)(v1097)));
                 ((NiRefObject*)(v1097))->DeleteThis();
             }
         }
     }
     if (v1005 != (__int64)0) {
-        t29 = (__int64)((__int64)&*(int*)((char*)(v1005) + 8));
+        t29 = (__int64)&*(int*)((char*)(v1005) + 8);
         t31 = (int)_InterlockedDecrement((long*)(t29));
-        if (t31 == (int)0) {
+        if (t31 == 0) {
             (*(__int64*)((char*)(v1005)));
-            v1115 = (__int64)(v1005);
+            v1115 = v1005;
             ((vc4*)(v1115))->DeleteThis();
         }
     }
@@ -2378,17 +2378,17 @@ void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData,
         uichannelCount = (unsigned int)(static_cast<int>((reinterpret_cast<layout::TESRace*>(arActor->pRace))->pPhonemeTargetsA.iSize));
         if (uichannelCount == (unsigned int)0) {
             v1004 = (unsigned int)(v1002->Data.iFlags);
-            v1005 = (unsigned int)(v1004 >> (int)1);
+            v1005 = v1004 >> 1;
             t3 = (unsigned char)((unsigned char)(v1005) & (unsigned char)1);
             if (t3 != (unsigned char)0) {
-                std::atomic_signal_fence(std::memory_order_seq_cst); uichannelCount = (unsigned int)((int)43);
+                std::atomic_signal_fence(std::memory_order_seq_cst); uichannelCount = (unsigned int)(43);
             }
             std::atomic_signal_fence(std::memory_order_seq_cst); if (uichannelCount == (unsigned int)0) return;
         }
-        if ((int)v1002->pPhonemeTargetsA.iSize != (int)0) {
+        if ((int)v1002->pPhonemeTargetsA.iSize != 0) {
             v1006 = (__int64)(v1002->pPhonemeTargetsA.pBuffer);
-            v1007 = (__int64)((__int64)72 + reinterpret_cast<__int64>(arActor));
-            NonMorphFaceManagement_RequestInstanceHandle((__int64)(arData), (int)((int)(uichannelCount)), (__int64)(v1006), (__int64)(v1007));
+            v1007 = (__int64)72 + reinterpret_cast<__int64>(arActor);
+            NonMorphFaceManagement_RequestInstanceHandle((__int64)(arData), (int)(uichannelCount), v1006, v1007);
             return;
         }
     }

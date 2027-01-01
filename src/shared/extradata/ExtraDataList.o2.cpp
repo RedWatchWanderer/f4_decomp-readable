@@ -3382,28 +3382,27 @@ int ExtraDataList_lambda_fd7f5e64_operator_call(lambda_fd7f5e64* self, layout::E
     v1006 = self->__this;
     v1007 = (unsigned int)(*(unsigned char*)((char*)(v1004)));
     v1008 = arData;
-    referenceFromData = ExtraLinkedRef_GetReferenceFromData((__int64)(v1006), (__int64)((__int64)(arData)), (int)((int)(v1007)));
+    referenceFromData = ExtraLinkedRef_GetReferenceFromData((__int64)(v1006), (__int64)(arData), (int)(v1007));
 
     v1023 = referenceFromData; v1024 = v1008->pKeyword; v1022 = v1005->arFunc;
     if (referenceFromData != (__int64)0) {
-
-        transientLinkedRefKeyword = (unsigned char)ExtraLinkedRef_IsTransientLinkedRefKeyword((__int64)(v1024));
+        transientLinkedRefKeyword = ExtraLinkedRef_IsTransientLinkedRefKeyword((__int64)(v1024));
         if (transientLinkedRefKeyword == (unsigned char)0) {
             v1038 = v1022->apOwner;
             v1039 = v1023->spExtraList.pPtr;
-            v1040 = (__int64)((__int64)&v_lh0);
+            v1040 = (__int64)&v_lh0;
             ;
-            v1054 = (unsigned int)((unsigned int)0);
+            v1054 = (unsigned int)0;
             v1055 = v1039;
             ;
-            ExtraDataList_RemoveLinkedRefChild((__int64)(v1055), (__int64)(TESObjectREFR_GetHandle((__int64)(v1038), (__int64)(v1040))), (int)((int)(v1054)));
+            ExtraDataList_RemoveLinkedRefChild((__int64)(v1055), TESObjectREFR_GetHandle((__int64)(v1038), v1040), (int)(v1054));
         }
         v1070 = v1022->apOwner;
         v1071 = v1023->spExtraList.pPtr;
         ExtraDataList_RemovePromotedRefOwner((__int64)(v1071), (__int64)(v1070));
     }
-    v1087 = (unsigned int)((int)1);
-    return (int)((int)(v1087));
+    v1087 = (unsigned int)(1);
+    return (int)(v1087);
 }
 }   // namespace ns_ExtraDataList_lambda_fd7f5e64_operator_call
 

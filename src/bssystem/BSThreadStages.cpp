@@ -326,9 +326,9 @@ void BSThreadStagesManager_Kill(__int64 self)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    BSThreadStagesManager_ForEach_lambda_89f1a5d9((__int64)((__int64)(self)), (__int64)(v1001));
+    BSThreadStagesManager_ForEach_lambda_89f1a5d9(self, v1001);
     return;
 }
 

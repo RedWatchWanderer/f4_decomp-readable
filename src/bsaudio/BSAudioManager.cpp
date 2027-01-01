@@ -2251,44 +2251,44 @@ int BSAudioManager_IsValid(__int64 self)
     __int64 v1072;
     __int64 t6;
     __int64 t7;
-    v1003 = (__int64)((__int64)(self));
-    multisoundMasterID = (int)BSAudioManager_GetMultisoundMasterID();
-    v1017 = (__int64)((__int64)StateMapRWLock);
-    v1018 = (unsigned int)(multisoundMasterID);
-    BSReadWriteLock_LockForRead((__int64)(v1017));
-    v1032 = (__int64)((__int64)&v_lh0);
-    v1033 = (unsigned int)((unsigned int)0);
-    v1034 = (unsigned int)(v1018);
-    BSCRC32_GenerateCRC_2((__int64)(v1032), (int)((int)(v1034)), (int)((int)(v1033)));
-    v1048 = (__int64)(*(__int64*)((char*)(v1003) + 128));
+    v1003 = self;
+    multisoundMasterID = BSAudioManager_GetMultisoundMasterID();
+    v1017 = (__int64)StateMapRWLock;
+    v1018 = multisoundMasterID;
+    BSReadWriteLock_LockForRead(v1017);
+    v1032 = (__int64)&v_lh0;
+    v1033 = (unsigned int)0;
+    v1034 = v1018;
+    BSCRC32_GenerateCRC_2(v1032, (int)(v1034), (int)(v1033));
+    v1048 = *(__int64*)((char*)(v1003) + 128);
     if (v1048 != (__int64)0) {
         v1049 = (unsigned int)(*(int*)((char*)(v1003) + 100));
         v1050 = (unsigned int)(v_lh0);
-        v1051 = (unsigned int)(v1049 - (unsigned int)1);
-        v1041 = (__int64)(v1051 & v1050);
-        t6 = (__int64)(v1041 << (int)1);
-        v1052 = (__int64)(v1041 + t6);
-        t7 = (__int64)(v1052 << (int)3);
-        v1053 = (__int64)(v1048 + t7);
-        if (v1053 != (__int64)0 && (__int64)*(__int64*)((char*)(v1053) + 16) != (__int64)0) {
+        v1051 = v1049 - (unsigned int)1;
+        v1041 = v1051 & v1050;
+        t6 = v1041 << 1;
+        v1052 = v1041 + t6;
+        t7 = v1052 << 3;
+        v1053 = v1048 + t7;
+        if (v1053 != (__int64)0 && *(__int64*)((char*)(v1053) + 16) != (__int64)0) {
             do {
-                if ((int)*(int*)((char*)(v1053)) == (int)(v1018)) {
+                if (*(int*)((char*)(v1053)) == (int)(v1018)) {
                     if (v1053 <= (__int64)0 && v1053 >= (__int64)0) break;
-                    v1072 = (__int64)(*(__int64*)((char*)(v1053) + 8));
-                    if (v1072 == (__int64)0 || (int)*(int*)((char*)(v1072) + 24) != (int)(v1018)) break;
-                    v1054 = (unsigned char)((unsigned char)1);
+                    v1072 = *(__int64*)((char*)(v1053) + 8);
+                    if (v1072 == (__int64)0 || *(int*)((char*)(v1072) + 24) != (int)(v1018)) break;
+                    v1054 = (unsigned char)1;
                     goto LType;
                 }
-                v1053 = (__int64)(*(__int64*)((char*)(v1053) + 16));
-            } while (v1053 != (__int64)0 && v1053 != (__int64)*(__int64*)((char*)(v1003) + 112));
+                v1053 = *(__int64*)((char*)(v1053) + 16);
+            } while (v1053 != (__int64)0 && v1053 != *(__int64*)((char*)(v1003) + 112));
         }
     }
-    v1054 = (unsigned char)((unsigned char)0);
+    v1054 = (unsigned char)0;
     LType:;
-    v1055 = (__int64)((__int64)StateMapRWLock);
-    BSReadWriteLock_UnlockRead((__int64)(v1055));
+    v1055 = (__int64)StateMapRWLock;
+    BSReadWriteLock_UnlockRead(v1055);
     v1069 = (unsigned int)(v1054);
-    return (int)((int)(v1069));
+    return (int)(v1069);
 }
 }   // namespace ns_BSAudioManager_IsValid
 
@@ -4806,73 +4806,73 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
     __int64 t22;
     __int64 t23;
     unsigned char t31;
-    v1011 = (unsigned int)((unsigned int)0);
-    v1012 = (float)((float)(*(float*)real_bf800000));
-    v1013 = (__int64)((__int64)(self));
-    v1014 = (__int64)((__int64)&lframe + (__int64)40);
-    v1015 = (__int64)((__int64)(apMSound));
-    v1016 = (unsigned int)((unsigned int)(auiMSID));
-    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)(v1011);
-    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)(v1011);
+    v1011 = (unsigned int)0;
+    v1012 = *(float*)real_bf800000;
+    v1013 = self;
+    v1014 = (__int64)&lframe + (__int64)40;
+    v1015 = apMSound;
+    v1016 = auiMSID;
+    *(__int64*)((char*)((__int64)&lframe) + 16) = v1011;
+    *(__int64*)((char*)((__int64)&lframe) + 24) = v1011;
     *(int*)((char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1011));
-    BSTArrayBase_ctor((__int64)(v1014));
-    v1030 = (__int64)((__int64)&lframe + (__int64)16);
+    BSTArrayBase_ctor(v1014);
+    v1030 = (__int64)&lframe + (__int64)16;
     v1031 = (unsigned int)(v1016);
-    v1032 = (__int64)(v1015);
-    BSMultisound_GetForwardingList((__int64)(v1032), (int)((int)(v1031)), (__int64)(v1030));
-    v1046 = (__int64)(v1015);
-    masterID = (int)BSMultisound_QMasterID((__int64)(v1046));
+    v1032 = v1015;
+    BSMultisound_GetForwardingList(v1032, (int)(v1031), v1030);
+    v1046 = v1015;
+    masterID = BSMultisound_QMasterID(v1046);
     v1060 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 32));
-    v1061 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
-    v1062 = (unsigned int)(masterID);
-    v1063 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    v1064 = (__int64)((__int64)&lframe);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1063);
-    v1065 = (__int64)((__int64)&lframe + (__int64)16);
-    v1066 = (__int64)((__int64)&lframe + (__int64)40);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1065);
-    insertUninitialized = (unsigned char)BSTArrayBase_InsertUninitialized((__int64)(v1066), (__int64)(v1064), (__int64)(v1061), (int)((int)(v1060)), (int)((int)(v1011)), (int)((int)4));
-    v1080 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
+    v1061 = *(__int64*)((char*)((__int64)&lframe) + 24);
+    v1062 = masterID;
+    v1063 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    v1064 = (__int64)&lframe;
+    *(__int64*)((char*)((__int64)&lframe)) = v1063;
+    v1065 = (__int64)&lframe + (__int64)16;
+    v1066 = (__int64)&lframe + (__int64)40;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = v1065;
+    insertUninitialized = (unsigned char)BSTArrayBase_InsertUninitialized(v1066, v1064, v1061, (int)(v1060), (int)(v1011), 4);
+    v1080 = *(__int64*)((char*)((__int64)&lframe) + 24);
     if (insertUninitialized != (unsigned char)0) {
         std::atomic_signal_fence(std::memory_order_seq_cst); if (v1080 != (__int64)0) {
             *(int*)((char*)(v1080)) = (int)(v1062);
-            v1080 = (__int64)(*(__int64*)((char*)((__int64)&lframe) + 24));
+            v1080 = *(__int64*)((char*)((__int64)&lframe) + 24);
         }
     }
     v1081 = (unsigned int)(*(int*)((char*)((__int64)&lframe) + 40));
-    v1082 = (__int64)(v1080);
-    v1083 = (__int64)(v1011);
-    v1084.rz_v = (__int64)(((unsigned int)(v1081) == (unsigned int)0) ? v1011 : v1082);
+    v1082 = v1080;
+    v1083 = v1011;
+    v1084.rz_v = ((unsigned int)(v1081) == (unsigned int)0) ? v1011 : v1082;
     if ((unsigned int)(v1081) != (unsigned int)0) {
-        std::atomic_signal_fence(std::memory_order_seq_cst); t16 = (__int64)(v1081 << (int)2);
-        v1083 = (__int64)(v1080 + t16);
+        std::atomic_signal_fence(std::memory_order_seq_cst); t16 = v1081 << 2;
+        v1083 = v1080 + t16;
     }
     if (v1084.rz_v != v1083) {
         do {
             rz_v2 = (unsigned int)(*(int*)((char*)(v1084.rz_v)));
-            v1086 = (__int64)(*(__int64*)((char*)(v1013)));
-            v1087 = (__int64)((__int64)&v_lh0);
-            v1088 = (unsigned int)(rz_v2);
-            v1089 = (unsigned int)((unsigned int)0);
-            BSCRC32_GenerateCRC_2((__int64)(v1087), (int)((int)(v1088)), (int)((int)(v1089)));
-            v1103 = (__int64)(*(__int64*)((char*)(v1086) + 80));
-            v1104 = (__int64)(v1011);
+            v1086 = *(__int64*)((char*)(v1013));
+            v1087 = (__int64)&v_lh0;
+            v1088 = rz_v2;
+            v1089 = (unsigned int)0;
+            BSCRC32_GenerateCRC_2(v1087, (int)(v1088), (int)(v1089));
+            v1103 = *(__int64*)((char*)(v1086) + 80);
+            v1104 = v1011;
             if (v1103 != (__int64)0) {
                 v1105 = (unsigned int)(*(int*)((char*)(v1086) + 52));
                 v1106 = (unsigned int)(v_lh0);
-                v1107 = (unsigned int)(v1105 - (unsigned int)1);
-                v1108 = (__int64)(v1107 & v1106);
-                t22 = (__int64)(v1108 << (int)1);
-                v1094 = (__int64)(v1108 + t22);
-                t23 = (__int64)(v1094 << (int)3);
-                v1109 = (__int64)(v1103 + t23);
-                if (v1109 != (__int64)0 && (__int64)*(__int64*)((char*)(v1109) + 16) != v1104) {
+                v1107 = v1105 - (unsigned int)1;
+                v1108 = v1107 & v1106;
+                t22 = v1108 << 1;
+                v1094 = v1108 + t22;
+                t23 = v1094 << 3;
+                v1109 = v1103 + t23;
+                if (v1109 != (__int64)0 && *(__int64*)((char*)(v1109) + 16) != v1104) {
                     for (;;) {
-                        if ((int)*(int*)((char*)(v1109)) != (int)(rz_v2)) {
-                            v1109 = (__int64)(*(__int64*)((char*)(v1109) + 16));
-                            if (v1109 != (__int64)0 && v1109 != (__int64)*(__int64*)((char*)(v1086) + 64)) continue;
+                        if (*(int*)((char*)(v1109)) != (int)(rz_v2)) {
+                            v1109 = *(__int64*)((char*)(v1109) + 16);
+                            if (v1109 != (__int64)0 && v1109 != *(__int64*)((char*)(v1086) + 64)) continue;
                         } else {
-                            v1104 = (__int64)(v1109);
+                            v1104 = v1109;
                         }
                         break;
                     }
@@ -4880,36 +4880,36 @@ struct U_lframe { __int64 q[6]; U_lframe() {} }; int BSAudioManager_lambda_1be2c
             }
             if (GetAtEntry(v1104, v1111)) {
                 v1112 = (unsigned int)(*(int*)((char*)(v1111) + 152));
-                v1113 = (unsigned int)(v1112 >> (unsigned char)5);
+                v1113 = v1112 >> (unsigned char)5;
                 t31 = (unsigned char)((unsigned char)(v1113) & (unsigned char)1);
                 if (t31 != (unsigned char)0) goto LType;
             }
-            v1084.rz_v = (__int64)(v1084.rz_v + (__int64)4);
+            v1084.rz_v = v1084.rz_v + (__int64)4;
         } while (v1084.rz_v != v1083);
         goto L141ad4cdf;
         LType:;
-        v1012 = (float)(*(float*)((char*)(v1111) + 168));
+        v1012 = *(float*)((char*)(v1111) + 168);
         L141ad4cdf:;
     }
-    v1116 = (float)(v1012);
-    v1117 = (__int64)(v1015);
-    update = (unsigned char)BSMultisound_Update((__int64)(v1117), (float)(v1116));
+    v1116 = v1012;
+    v1117 = v1015;
+    update = (unsigned char)BSMultisound_Update(v1117, v1116);
     if (update == (unsigned char)0) {
-        v1135 = (__int64)(*(__int64*)((char*)(v1013) + 8));
-        reserve = (__int64)BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve((__int64)(v1135));
+        v1135 = *(__int64*)((char*)(v1013) + 8);
+        reserve = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(v1135);
         if (reserve != (__int64)0) {
             *(int*)((char*)(reserve)) = (int)(v1016);
         }
     }
-    if ((__int64)*(__int64*)((char*)((__int64)&lframe) + 24) != v1011) {
-        v1151 = (__int64)((__int64)&lframe + (__int64)16);
-        BSScrapArrayAllocator_Deallocate((__int64)(v1151));
+    if (*(__int64*)((char*)((__int64)&lframe) + 24) != v1011) {
+        v1151 = (__int64)&lframe + (__int64)16;
+        BSScrapArrayAllocator_Deallocate(v1151);
         *(int*)((char*)((__int64)&lframe) + 40) = (int)((unsigned int)(v1011));
     }
-    v1165 = (__int64)((__int64)&lframe + (__int64)40);
-    BSTArrayBase_dtor((__int64)(v1165));
-    v1179 = (unsigned int)((int)1);
-    return (int)((int)(v1179));
+    v1165 = (__int64)&lframe + (__int64)40;
+    BSTArrayBase_dtor(v1165);
+    v1179 = (unsigned int)(1);
+    return (int)(v1179);
 }
 }   // namespace ns_BSAudioManager_lambda_1be2ce7b_operator_call
 
