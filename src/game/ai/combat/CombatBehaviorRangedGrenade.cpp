@@ -7703,7 +7703,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGrenade() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGrenade() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -7712,7 +7712,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGrenade);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGrenade);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGrenade
 
@@ -7852,7 +7852,7 @@ void CombatBlackboardManager_AddMember(Blackboard* blackboard, TimestampKey* key
 int atexit_atonexit(void (*cleanup)());
 void atexit_LastGrenadeThrowTimeStampKey();
 
-int init_LastGrenadeThrowTimeStampKey()
+void init_LastGrenadeThrowTimeStampKey()
 {
     CombatBlackboardMemberBase_ctor(&LastGrenadeThrowTimeStampKey, "LastGrenadeThrowTimeStamp");
     LastGrenadeThrowTimeStampKey.dispatch = CombatBlackboardKey_AITimeStamp_vftable;
@@ -7863,7 +7863,7 @@ int init_LastGrenadeThrowTimeStampKey()
     CombatBlackboardManager_AddMember(BSTSingletonImplicit_CombatBlackboardManager_QInstance(), &LastGrenadeThrowTimeStampKey);
     *context = previous;
 
-    return atexit_atonexit(atexit_LastGrenadeThrowTimeStampKey);
+    atexit_atonexit(atexit_LastGrenadeThrowTimeStampKey);
 }
 }   // namespace ns_init_LastGrenadeThrowTimeStampKey
 
@@ -7872,10 +7872,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorRangedGrenade {
 extern float fHk2BSScaleSC_CombatBehaviorRangedGrenade;
 extern float fBS2HkScaleSC_CombatBehaviorRangedGrenade;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatBehaviorRangedGrenade()
+void init_bhkConvert_fBS2HkScaleSC_CombatBehaviorRangedGrenade()
 {
     fBS2HkScaleSC_CombatBehaviorRangedGrenade = 1.0f / fHk2BSScaleSC_CombatBehaviorRangedGrenade;
-    return 1.0f / fHk2BSScaleSC_CombatBehaviorRangedGrenade;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorRangedGrenade
 
@@ -8040,10 +8039,10 @@ void atexit_BSTSingletonImplicit_instance_helper();
 int BSTScatterTableBase_dtor_BSFixedString_CombatBlackboardMemberBase(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int atexit_BSTSingletonImplicit_instance_CombatBlackboardManager()
+void atexit_BSTSingletonImplicit_instance_CombatBlackboardManager()
 {
     BSTScatterTableBase_dtor_CombatBlackboardFlag(&instance_at_38);
-    return BSTScatterTableBase_dtor_BSFixedString_CombatBlackboardMemberBase(atexit_BSTSingletonImplicit_instance_helper);
+    BSTScatterTableBase_dtor_BSFixedString_CombatBlackboardMemberBase(atexit_BSTSingletonImplicit_instance_helper);
 }
 }   // namespace ns_atexit_BSTSingletonImplicit_instance_CombatBlackboardManager
 

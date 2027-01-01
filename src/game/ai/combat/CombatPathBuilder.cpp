@@ -2177,19 +2177,18 @@ float CombatPathBuilder::GetTargetHeight() const
 }   // namespace ns_CombatPathBuilder_GetTargetHeight
 
 // @f4 0x1411e5140  game/ai/combat/CombatPathBuilder.cpp:552
-uint32_t CombatPathBuilder_AdvanceStage(layout::CombatPathBuilder* self)
+void CombatPathBuilder_AdvanceStage(layout::CombatPathBuilder* self)
 {
     const uint32_t value1 = self->eState;
     if (!(value1 <= 1)) {
         if (!(value1 != 2)) {
             self->eState = 0;
-            return value1;
+            return;
         }
-        return value1;
+        return;
     }
     self->uiStage = (self->uiStage + 1);
     self->eState = 0;
-    return value1;
 }
 
 // @f4 0x1411e5400  game/ai/combat/CombatPathBuilder.cpp:1288
@@ -8771,7 +8770,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathBuilder() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathBuilder() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -8780,7 +8779,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathBuilder);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatPathBuilder);
 }
 
 // @f4 0x142ac0390  bsmain/bspointerhandlemanager.h:614
@@ -8874,10 +8873,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatPathBuilder {
 extern float fHk2BSScaleSC_CombatPathBuilder;
 extern float fBS2HkScaleSC_CombatPathBuilder;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatPathBuilder()
+void init_bhkConvert_fBS2HkScaleSC_CombatPathBuilder()
 {
     fBS2HkScaleSC_CombatPathBuilder = 1.0f / fHk2BSScaleSC_CombatPathBuilder;
-    return 1.0f / fHk2BSScaleSC_CombatPathBuilder;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatPathBuilder
 

@@ -1346,7 +1346,7 @@ public:
     virtual uint64_t Invoke(uint32_t) = 0;
 };
 
-uint64_t PlayerCharacter_EffectActiveStatusChanged(uint64_t self, uint64_t apEffect)
+void PlayerCharacter_EffectActiveStatusChanged(uint64_t self, uint64_t apEffect)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -1360,18 +1360,18 @@ uint64_t PlayerCharacter_EffectActiveStatusChanged(uint64_t self, uint64_t apEff
     }
     localState1.value2 = 2;
     const uint64_t callResult361 = PlayerActiveEffectChanged_QEventSource();
-    const uint64_t callResult491 = BSTEventSource_PlayerActiveEffectChanged_Event_Notify(callResult361, reinterpret_cast<uintptr_t>(&localState1));
+    BSTEventSource_PlayerActiveEffectChanged_Event_Notify(callResult361, reinterpret_cast<uintptr_t>(&localState1));
     const uint64_t value12 = localState1.value1;
     if (value12 == 0) {
-        return callResult491;
+        return;
     } else {
         const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value12)->value));
         if (atomicValue641 != 0) {
-            return callResult491;
+            return;
         } else {
             const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value12);
-            const uint64_t callResult781 = reinterpret_cast<ActiveEffect*>(value12)->Invoke(1);
-            return callResult781;
+            reinterpret_cast<ActiveEffect*>(value12)->Invoke(1);
+            return;
         }
     }
 }

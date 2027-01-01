@@ -1088,9 +1088,9 @@ struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96 {
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96* owner)
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96* owner)
 {
-    return BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
+    BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_Deallocate
 
@@ -1361,7 +1361,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Aim
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModelPlayerComponent() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModelPlayerComponent() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1370,7 +1370,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimMod
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModelPlayerComponent);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AimModelPlayerComponent);
 }
 
 // @f4 0x142a70b00  bsmain/bspointerhandlemanager.h:614
@@ -1488,10 +1488,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_AimModelPlayerComponent {
 extern float fHk2BSScaleSC_AimModelPlayerComponent;
 extern float fBS2HkScaleSC_AimModelPlayerComponent;
 
-float init_bhkConvert_fBS2HkScaleSC_AimModelPlayerComponent()
+void init_bhkConvert_fBS2HkScaleSC_AimModelPlayerComponent()
 {
     fBS2HkScaleSC_AimModelPlayerComponent = 1.0f / fHk2BSScaleSC_AimModelPlayerComponent;
-    return 1.0f / fHk2BSScaleSC_AimModelPlayerComponent;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_AimModelPlayerComponent
 

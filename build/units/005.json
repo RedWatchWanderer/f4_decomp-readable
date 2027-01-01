@@ -15142,7 +15142,7 @@
 },
 {
 "address":"0x142a73dc0",
-"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PassengerInteraction@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PassengerInteraction@@YAHXZ",
+"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PassengerInteraction@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PassengerInteraction@@YAXXZ",
 "size":39
 },
 {
@@ -15192,7 +15192,7 @@
 },
 {
 "address":"0x142a73ee0",
-"symbol":"?init_bhkConvert_fBS2HkScaleSC_PassengerInteraction@ns_init_bhkConvert_fBS2HkScaleSC_PassengerInteraction@@YAMXZ",
+"symbol":"?init_bhkConvert_fBS2HkScaleSC_PassengerInteraction@ns_init_bhkConvert_fBS2HkScaleSC_PassengerInteraction@@YAXXZ",
 "size":25
 },
 {
@@ -16648,7 +16648,7 @@
 },
 {
 "address":"0x142a740a0",
-"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Perks@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Perks@@YAHXZ",
+"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Perks@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Perks@@YAXXZ",
 "size":39
 },
 {
@@ -16688,7 +16688,7 @@
 },
 {
 "address":"0x142a74160",
-"symbol":"?init_bhkConvert_fBS2HkScaleSC_Perks@ns_init_bhkConvert_fBS2HkScaleSC_Perks@@YAMXZ",
+"symbol":"?init_bhkConvert_fBS2HkScaleSC_Perks@ns_init_bhkConvert_fBS2HkScaleSC_Perks@@YAXXZ",
 "size":25
 },
 {
@@ -20411,7 +20411,7 @@
 "?PlayerCamera_GetCameraPosition@ns_PlayerCharacter_GetLookingAtLocation@@YA_NPEAXPEAUNiPoint3@1@_N@Z":"0x141249d70",
 "?PlayerCamera_QCameraEquals@ns_PlayerCharacter_AIControlledActivate@@YA_NPEBVPlayerCamera@1@I@Z":"0x14124e7f0",
 "?PlayerCamera_QCameraEquals@ns_PlayerCharacter_StopDialogueCamera@@YA_NPEAUGameSettings@1@I@Z":"0x14124e7f0",
-"?PlayerCamera_StartTempForced3rdPerson@ns_PlayerCharacter_InitiateCannibalPackage@@YAPEAXPEAX@Z":"0x14124a3d0",
+"?PlayerCamera_StartTempForced3rdPerson@ns_PlayerCharacter_InitiateCannibalPackage@@YAXPEAX@Z":"0x14124a3d0",
 "?PlayerCamera_StopDialogueMode@ns_PlayerCharacter_StopDialogueCamera@@YAXPEAUGameSettings@1@_N@Z":"0x14124ad90",
 "?PlayerCharacterQuestEvent_QEventSource@@YAPEAUOwner@@PEAUObject@@@Z":"0x140e97370",
 "?PlayerCharacterQuestEvent_QEventSource@ns_PlayerCharacterQuestEvent_Notify@@YAPEAXXZ":"0x140e97370",
@@ -21097,7 +21097,7 @@
 },
 {
 "address":"0x140eb1d00",
-"symbol":"?PlayerCharacter_ModPickPocketWarning@@YAMPEAUPlayerCharacter@layout@@@Z",
+"symbol":"?PlayerCharacter_ModPickPocketWarning@@YAXPEAUPlayerCharacter@layout@@@Z",
 "size":41
 },
 {
@@ -21122,7 +21122,7 @@
 },
 {
 "address":"0x140eb3850",
-"symbol":"?PlayerCharacter_UpdateLowHealthIMod@ns_PlayerCharacter_UpdateLowHealthIMod@@YA_NPEAVPlayerCharacter@1@M@Z",
+"symbol":"?PlayerCharacter_UpdateLowHealthIMod@ns_PlayerCharacter_UpdateLowHealthIMod@@YAXPEAVPlayerCharacter@1@M@Z",
 "size":60
 },
 {
@@ -24243,7 +24243,7 @@
 },
 {
 "address":"0x142aaa920",
-"symbol":"?init_fFirstPersonLookAtVertOffset@ns_init_fFirstPersonLookAtVertOffset@@YAHXZ",
+"symbol":"?init_fFirstPersonLookAtVertOffset@ns_init_fFirstPersonLookAtVertOffset@@YAXXZ",
 "size":104
 },
 {
@@ -24268,7 +24268,7 @@
 },
 {
 "address":"0x142aaabc0",
-"symbol":"?init_fLowHealthIModStrengthMin@ns_init_fLowHealthIModStrengthMin@@YA_JXZ",
+"symbol":"?init_fLowHealthIModStrengthMin@ns_init_fLowHealthIModStrengthMin@@YAXXZ",
 "size":104
 },
 {
@@ -24278,7 +24278,7 @@
 },
 {
 "address":"0x142aaacc0",
-"symbol":"?init_fMaxCommandTravelShiftMult@ns_init_fMaxCommandTravelShiftMult@@YAHXZ",
+"symbol":"?init_fMaxCommandTravelShiftMult@ns_init_fMaxCommandTravelShiftMult@@YAXXZ",
 "size":104
 },
 {
@@ -24333,7 +24333,7 @@
 },
 {
 "address":"0x142aab370",
-"symbol":"?init_fPlayerGrabThrowStrengthMult@ns_init_fPlayerGrabThrowStrengthMult@@YAHXZ",
+"symbol":"?init_fPlayerGrabThrowStrengthMult@ns_init_fPlayerGrabThrowStrengthMult@@YAXXZ",
 "size":104
 },
 {
@@ -24343,12 +24343,12 @@
 },
 {
 "address":"0x142aab530",
-"symbol":"?init_fPlayerThirdPowerArmorAccelerationDampenTimeS@ns_init_fPlayerThirdPowerArmorAccelerationDampenTimeS@@YAHXZ",
+"symbol":"?init_fPlayerThirdPowerArmorAccelerationDampenTimeS@ns_init_fPlayerThirdPowerArmorAccelerationDampenTimeS@@YAXXZ",
 "size":104
 },
 {
 "address":"0x142aab5a0",
-"symbol":"?init_fPlayerThirdPowerArmorDecelerationDampenTimeS@ns_init_fPlayerThirdPowerArmorDecelerationDampenTimeS@@YAHXZ",
+"symbol":"?init_fPlayerThirdPowerArmorDecelerationDampenTimeS@ns_init_fPlayerThirdPowerArmorDecelerationDampenTimeS@@YAXXZ",
 "size":104
 },
 {
@@ -32069,7 +32069,7 @@
 },
 {
 "address":"0x142aa9b40",
-"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter@@YAHXZ",
+"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter@@YAXXZ",
 "size":39
 },
 {
@@ -32234,7 +32234,7 @@
 },
 {
 "address":"0x142aaa660",
-"symbol":"?init_bhkConvert_fBS2HkScaleSC_PlayerCharacter@ns_init_bhkConvert_fBS2HkScaleSC_PlayerCharacter@@YAMXZ",
+"symbol":"?init_bhkConvert_fBS2HkScaleSC_PlayerCharacter@ns_init_bhkConvert_fBS2HkScaleSC_PlayerCharacter@@YAXXZ",
 "size":25
 },
 {
@@ -33857,7 +33857,7 @@
 },
 {
 "address":"0x140ec0c00",
-"symbol":"?PlayerCharacter_EffectActiveStatusChanged@ns_PlayerCharacter_EffectActiveStatusChanged@@YA_K_K0@Z",
+"symbol":"?PlayerCharacter_EffectActiveStatusChanged@ns_PlayerCharacter_EffectActiveStatusChanged@@YAX_K0@Z",
 "size":86
 },
 {
@@ -38756,7 +38756,7 @@
 },
 {
 "address":"0x142aabd40",
-"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter_Combat@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter_Combat@@YAHXZ",
+"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter_Combat@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerCharacter_Combat@@YAXXZ",
 "size":39
 },
 {
@@ -38826,7 +38826,7 @@
 },
 {
 "address":"0x142aabf80",
-"symbol":"?init_bhkConvert_fBS2HkScaleSC_PlayerCharacter_Combat@ns_init_bhkConvert_fBS2HkScaleSC_PlayerCharacter_Combat@@YAMXZ",
+"symbol":"?init_bhkConvert_fBS2HkScaleSC_PlayerCharacter_Combat@ns_init_bhkConvert_fBS2HkScaleSC_PlayerCharacter_Combat@@YAXXZ",
 "size":25
 },
 {
@@ -40553,7 +40553,7 @@
 },
 {
 "address":"0x142aacf60",
-"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerRegionState@@YAHXZ",
+"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerRegionState@@YAXXZ",
 "size":39
 },
 {
@@ -40603,7 +40603,7 @@
 },
 {
 "address":"0x142aad040",
-"symbol":"?init_bhkConvert_fBS2HkScaleSC_PlayerRegionState@ns_init_bhkConvert_fBS2HkScaleSC_PlayerRegionState@@YAMXZ",
+"symbol":"?init_bhkConvert_fBS2HkScaleSC_PlayerRegionState@ns_init_bhkConvert_fBS2HkScaleSC_PlayerRegionState@@YAXXZ",
 "size":25
 },
 {
@@ -41362,7 +41362,7 @@
 },
 {
 "address":"0x1409d13d0",
-"symbol":"?PowerArmor_InitializePowerArmorRaceExtra@@YAPEAXPEAULinkOwner@@@Z",
+"symbol":"?PowerArmor_InitializePowerArmorRaceExtra@@YAXPEAULinkOwner@@@Z",
 "size":34
 },
 {
@@ -42552,12 +42552,12 @@
 },
 {
 "address":"0x1409dd040",
-"symbol":"?FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound@ns_FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound@@YAPEAXPEAD@Z",
+"symbol":"?FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound@ns_FindPowerArmorUnwearablesConditionFunctor_UnequipAllFound@@YAXPEAD@Z",
 "size":28
 },
 {
 "address":"0x1409dd060",
-"symbol":"?RemoveLeveledExtraFunctor_WriteDataImpl@ns_RemoveLeveledExtraFunctor_WriteDataImpl@@YA_NPEAX0PEAUStack@1@@Z",
+"symbol":"?RemoveLeveledExtraFunctor_WriteDataImpl@ns_RemoveLeveledExtraFunctor_WriteDataImpl@@YAXPEAX0PEAUStack@1@@Z",
 "size":9
 },
 {
@@ -42597,7 +42597,7 @@
 },
 {
 "address":"0x142a74240",
-"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor@@YAHXZ",
+"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PowerArmor@@YAXXZ",
 "size":39
 },
 {
@@ -42667,7 +42667,7 @@
 },
 {
 "address":"0x142a743d0",
-"symbol":"?init_PowerArmor_bPreloadPAEnter@ns_init_PowerArmor_bPreloadPAEnter@@YA_JXZ",
+"symbol":"?init_PowerArmor_bPreloadPAEnter@ns_init_PowerArmor_bPreloadPAEnter@@YAXXZ",
 "size":94
 },
 {
@@ -42677,7 +42677,7 @@
 },
 {
 "address":"0x142a74490",
-"symbol":"?init_bhkConvert_fBS2HkScaleSC_PowerArmor@ns_init_bhkConvert_fBS2HkScaleSC_PowerArmor@@YAMXZ",
+"symbol":"?init_bhkConvert_fBS2HkScaleSC_PowerArmor@ns_init_bhkConvert_fBS2HkScaleSC_PowerArmor@@YAXXZ",
 "size":25
 },
 {
@@ -42747,7 +42747,7 @@
 },
 {
 "address":"0x142bc6480",
-"symbol":"?atexit_PowerArmor_EventHandlerInstance@ns_atexit_PowerArmor_EventHandlerInstance@@YAPEAXXZ",
+"symbol":"?atexit_PowerArmor_EventHandlerInstance@ns_atexit_PowerArmor_EventHandlerInstance@@YAXXZ",
 "size":43
 },
 {
@@ -45022,7 +45022,7 @@
 },
 {
 "address":"0x142a746b0",
-"symbol":"?init_fPowerArmorLimbDamageFactor@ns_init_fPowerArmorLimbDamageFactor@@YAHXZ",
+"symbol":"?init_fPowerArmorLimbDamageFactor@ns_init_fPowerArmorLimbDamageFactor@@YAXXZ",
 "size":104
 },
 {
@@ -46227,7 +46227,7 @@
 },
 {
 "address":"0x140f10a20",
-"symbol":"?ProcessLists_GetClosestActorWithinRangeOfPoint@@YA_K_K000@Z",
+"symbol":"?ProcessLists_GetClosestActorWithinRangeOfPoint@@YAX_K000@Z",
 "size":38
 },
 {
@@ -46327,7 +46327,7 @@
 },
 {
 "address":"0x140f12590",
-"symbol":"?ProcessListJobs_RagdollVelocityUpdateJob@ns_ProcessListJobs_RagdollVelocityUpdateJob@@YA_K_K@Z",
+"symbol":"?ProcessListJobs_RagdollVelocityUpdateJob@ns_ProcessListJobs_RagdollVelocityUpdateJob@@YAX_K@Z",
 "size":48
 },
 {
@@ -47397,7 +47397,7 @@
 },
 {
 "address":"0x142aad780",
-"symbol":"?init_bhkConvert_fBS2HkScaleSC_ProcessLists@ns_init_bhkConvert_fBS2HkScaleSC_ProcessLists@@YAMXZ",
+"symbol":"?init_bhkConvert_fBS2HkScaleSC_ProcessLists@ns_init_bhkConvert_fBS2HkScaleSC_ProcessLists@@YAXXZ",
 "size":25
 },
 {
@@ -47502,7 +47502,7 @@
 },
 {
 "address":"0x142be4b70",
-"symbol":"?atexit_processListMovementInterfaceSingleton@ns_atexit_processListMovementInterfaceSingleton@@YAPEAXXZ",
+"symbol":"?atexit_processListMovementInterfaceSingleton@ns_atexit_processListMovementInterfaceSingleton@@YAXXZ",
 "size":26
 },
 {
@@ -50161,7 +50161,7 @@
 },
 {
 "address":"0x142aad810",
-"symbol":"?init_fClothTimingBudget@ns_init_fClothTimingBudget@@YAHXZ",
+"symbol":"?init_fClothTimingBudget@ns_init_fClothTimingBudget@@YAXXZ",
 "size":104
 },
 {
@@ -50905,7 +50905,7 @@
 },
 {
 "address":"0x140f1c920",
-"symbol":"?RefrInteraction_FinishLoadGame@@YA_K_K@Z",
+"symbol":"?RefrInteraction_FinishLoadGame@@YAX_K@Z",
 "size":42
 },
 {
@@ -51135,7 +51135,7 @@
 },
 {
 "address":"0x142aadc60",
-"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction@@YAHXZ",
+"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_RefrInteraction@@YAXXZ",
 "size":39
 },
 {
@@ -51190,7 +51190,7 @@
 },
 {
 "address":"0x142aadd50",
-"symbol":"?init_bhkConvert_fBS2HkScaleSC_RefrInteraction@@YAMXZ",
+"symbol":"?init_bhkConvert_fBS2HkScaleSC_RefrInteraction@@YAXXZ",
 "size":25
 },
 {
@@ -51931,7 +51931,7 @@
 },
 {
 "address":"0x142aade50",
-"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActionData@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActionData@@YAHXZ",
+"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActionData@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESActionData@@YAXXZ",
 "size":39
 },
 {
@@ -51971,7 +51971,7 @@
 },
 {
 "address":"0x142aadf10",
-"symbol":"?init_bhkConvert_fBS2HkScaleSC_TESActionData@ns_init_bhkConvert_fBS2HkScaleSC_TESActionData@@YAMXZ",
+"symbol":"?init_bhkConvert_fBS2HkScaleSC_TESActionData@ns_init_bhkConvert_fBS2HkScaleSC_TESActionData@@YAXXZ",
 "size":25
 },
 {
@@ -53575,7 +53575,7 @@
 },
 {
 "address":"0x1409e4da0",
-"symbol":"?BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster@@YAI_K0@Z",
+"symbol":"?BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster@@YAX_K0@Z",
 "size":16
 },
 {
@@ -53600,7 +53600,7 @@
 },
 {
 "address":"0x142a74ae0",
-"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ViewCaster@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ViewCaster@@YAHXZ",
+"symbol":"?init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ViewCaster@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ViewCaster@@YAXXZ",
 "size":39
 },
 {
@@ -53665,7 +53665,7 @@
 },
 {
 "address":"0x142a74e60",
-"symbol":"?init_bhkConvert_fBS2HkScaleSC_ViewCaster@ns_init_bhkConvert_fBS2HkScaleSC_ViewCaster@@YAMXZ",
+"symbol":"?init_bhkConvert_fBS2HkScaleSC_ViewCaster@ns_init_bhkConvert_fBS2HkScaleSC_ViewCaster@@YAXXZ",
 "size":25
 },
 {

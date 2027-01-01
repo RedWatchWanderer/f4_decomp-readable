@@ -425,10 +425,9 @@ void InitINISetting_bUseNavMeshForMovement_Actor()
 extern float fHk2BSScaleSC_Actor;
 extern float fBS2HkScaleSC_Actor;
 
-float init_bhkConvert_fBS2HkScaleSC_Actor()
+void init_bhkConvert_fBS2HkScaleSC_Actor()
 {
     fBS2HkScaleSC_Actor = 1.0f / fHk2BSScaleSC_Actor;
-    return 1.0f / fHk2BSScaleSC_Actor;
 }
 
 // @f4 0x142aa5a70  game/ai/Actor.cpp:987

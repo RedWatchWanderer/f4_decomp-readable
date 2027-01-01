@@ -479,13 +479,13 @@ void* CombatState_Disarmed(ForwardTarget* target);  // the forwarded call
 struct CombatController {
     char unk00[0x48];
     ForwardTarget* pCombatState;  // 48
-    void* Disarmed();
+    void Disarmed();
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* CombatController::Disarmed()
+void CombatController::Disarmed()
 {
-    return CombatState_Disarmed(pCombatState);
+    CombatState_Disarmed(pCombatState);
 }
 }   // namespace ns_CombatController_Disarmed
 
@@ -844,13 +844,13 @@ void* CombatState_DamagedByAttacker(ForwardTarget* target);  // the forwarded ca
 struct CombatController {
     char unk00[0x48];
     ForwardTarget* pCombatState;  // 48
-    void* DamagedByAttacker();
+    void DamagedByAttacker();
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* CombatController::DamagedByAttacker()
+void CombatController::DamagedByAttacker()
 {
-    return CombatState_DamagedByAttacker(pCombatState);
+    CombatState_DamagedByAttacker(pCombatState);
 }
 }   // namespace ns_CombatController_DamagedByAttacker
 
@@ -9641,9 +9641,9 @@ struct BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384 {
 };
 
 // src: reasoned name (one instance of a forwarding template). Forwards to the held target.
-void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384* owner)
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Deallocate(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384* owner)
 {
-    return BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
+    BSTSmallArrayHeapAllocatorCore_Deallocate(owner->pAllocator);
 }
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Deallocate
 
@@ -11389,7 +11389,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -11398,7 +11398,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatController
 
@@ -11612,10 +11612,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatController {
 extern float fHk2BSScaleSC_CombatController;
 extern float fBS2HkScaleSC_CombatController;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatController()
+void init_bhkConvert_fBS2HkScaleSC_CombatController()
 {
     fBS2HkScaleSC_CombatController = 1.0f / fHk2BSScaleSC_CombatController;
-    return 1.0f / fHk2BSScaleSC_CombatController;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatController
 

@@ -3181,7 +3181,7 @@ void* AIProcess_ComputeLastTimeProcessed(void*);
 void* AIProcess_ClearActionHeadTrackTarget(void*, void*, int);
 void* AIProcess_SetRunOncePackage(void*, int, void*);
 void* MovementControllerNPC_SetAIDriven(void*);
-void* PlayerCamera_StartTempForced3rdPerson(void*);
+void PlayerCamera_StartTempForced3rdPerson(void*);
 float NiPoint3_GetZAngleFromVector(void*);
 
 void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)

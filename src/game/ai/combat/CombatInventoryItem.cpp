@@ -351,7 +351,7 @@ public:
     virtual uint64_t GetEquipType(uint32_t) = 0;
 };
 
-uint32_t CombatInventoryItem_Initialize(layout::CombatInventoryItem* self, CombatInventoryItemSlot* arSlot)
+void CombatInventoryItem_Initialize(layout::CombatInventoryItem* self, CombatInventoryItemSlot* arSlot)
 {
     const BGSEquipSlot* value1 = arSlot->pEquipSlot;
     self->Slot.pEquipSlot = value1;
@@ -369,7 +369,6 @@ uint32_t CombatInventoryItem_Initialize(layout::CombatInventoryItem* self, Comba
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_67*>(self)->GetEquipType(1);
     self->Flags.Flags = (self->Flags.Flags & 0xffff0fffu);
     self->Flags.Flags = (self->Flags.Flags | (static_cast<uint32_t>(callResult4) << 12));
-    return (static_cast<uint32_t>(callResult4) << 12);
 }
 
 // @f4 0x14104dbb0  game/ai/combat/CombatInventoryItem.cpp:68
@@ -9499,7 +9498,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatInventoryItem() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatInventoryItem() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -9508,7 +9507,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatInventoryItem);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatInventoryItem);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatInventoryItem
 
@@ -9673,10 +9672,10 @@ void atexit_registerCombatInventoryItemGrenade();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatInventoryItemGrenade()
+void init_registerCombatInventoryItemGrenade()
 {
     AutoRegisterCombatObject_CombatInventoryItemGrenade_ctor(&registerCombatInventoryItemGrenade);
-    return atexit_atonexit(atexit_registerCombatInventoryItemGrenade);
+    atexit_atonexit(atexit_registerCombatInventoryItemGrenade);
 }
 }   // namespace ns_init_registerCombatInventoryItemGrenade
 
@@ -9689,10 +9688,10 @@ void atexit_registerCombatInventoryItemMelee();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatInventoryItemMelee()
+void init_registerCombatInventoryItemMelee()
 {
     AutoRegisterCombatObject_CombatInventoryItemMelee_ctor(&registerCombatInventoryItemMelee);
-    return atexit_atonexit(atexit_registerCombatInventoryItemMelee);
+    atexit_atonexit(atexit_registerCombatInventoryItemMelee);
 }
 }   // namespace ns_init_registerCombatInventoryItemMelee
 
@@ -9704,10 +9703,10 @@ void atexit_registerCombatInventoryItemOneHandedBlock();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatInventoryItemOneHandedBlock()
+void init_registerCombatInventoryItemOneHandedBlock()
 {
     AutoRegisterCombatObject_CombatInventoryItemOneHandedBlock_ctor(&registerCombatInventoryItemOneHandedBlock);
-    return atexit_atonexit(atexit_registerCombatInventoryItemOneHandedBlock);
+    atexit_atonexit(atexit_registerCombatInventoryItemOneHandedBlock);
 }
 
 // @f4 0x142ab93c0  game/ai/combat/CombatInventoryItem.cpp:56
@@ -9719,10 +9718,10 @@ void atexit_registerCombatInventoryItemRanged();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatInventoryItemRanged()
+void init_registerCombatInventoryItemRanged()
 {
     AutoRegisterCombatObject_CombatInventoryItemRanged_ctor(&registerCombatInventoryItemRanged);
-    return atexit_atonexit(atexit_registerCombatInventoryItemRanged);
+    atexit_atonexit(atexit_registerCombatInventoryItemRanged);
 }
 }   // namespace ns_init_registerCombatInventoryItemRanged
 
@@ -9735,10 +9734,10 @@ void atexit_registerCombatInventoryItemShield();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatInventoryItemShield()
+void init_registerCombatInventoryItemShield()
 {
     AutoRegisterCombatObject_CombatInventoryItemShield_ctor(&registerCombatInventoryItemShield);
-    return atexit_atonexit(atexit_registerCombatInventoryItemShield);
+    atexit_atonexit(atexit_registerCombatInventoryItemShield);
 }
 }   // namespace ns_init_registerCombatInventoryItemShield
 
@@ -9751,10 +9750,10 @@ void atexit_registerCombatInventoryItemThrown();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatInventoryItemThrown()
+void init_registerCombatInventoryItemThrown()
 {
     AutoRegisterCombatObject_CombatInventoryItemThrown_ctor(&registerCombatInventoryItemThrown);
-    return atexit_atonexit(atexit_registerCombatInventoryItemThrown);
+    atexit_atonexit(atexit_registerCombatInventoryItemThrown);
 }
 }   // namespace ns_init_registerCombatInventoryItemThrown
 
@@ -9767,10 +9766,10 @@ void atexit_registerCombatInventoryItemTorch();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatInventoryItemTorch()
+void init_registerCombatInventoryItemTorch()
 {
     AutoRegisterCombatObject_CombatInventoryItemTorch_ctor(&registerCombatInventoryItemTorch);
-    return atexit_atonexit(atexit_registerCombatInventoryItemTorch);
+    atexit_atonexit(atexit_registerCombatInventoryItemTorch);
 }
 }   // namespace ns_init_registerCombatInventoryItemTorch
 

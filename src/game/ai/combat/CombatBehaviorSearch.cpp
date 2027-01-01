@@ -255,7 +255,7 @@ uint64_t AITimer_SaveGame(uint64_t, uint64_t);
 uint64_t AITimeStamp_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint64_t CombatBehaviorContextSearch_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
+void CombatBehaviorContextSearch_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextSearch();
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self);
@@ -273,7 +273,6 @@ uint64_t CombatBehaviorContextSearch_SaveGame(uint64_t self, uint64_t apSaveGame
     const uint64_t value1001 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
     *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value971) + value1001) = value731;
     *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value761 + 4);
-    return value1001;
 }
 }   // namespace ns_CombatBehaviorContextSearch_SaveGame
 
@@ -2222,10 +2221,10 @@ namespace ns_CombatPathingGoalPolicySearchWander_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(uint64_t, uint64_t);
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 
-uint64_t CombatPathingGoalPolicySearchWander_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatPathingGoalPolicySearchWander_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, self + 0x8);
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x18, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x18, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
 }
 }   // namespace ns_CombatPathingGoalPolicySearchWander_LoadGame
 

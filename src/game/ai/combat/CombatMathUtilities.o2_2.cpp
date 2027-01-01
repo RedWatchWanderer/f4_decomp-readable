@@ -1279,8 +1279,8 @@ uintptr_t BGSSaveGameBuffer_SaveDataEndian(void* context, void* payload, unsigne
                       unsigned int alignment, unsigned int flags);
 
 // src: REASONED forwards a payload after its header with fixed size and alignment.
-uintptr_t ForwardFixedPayload(void* apSaveGameBuffer, void* arShape) {
-    return BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, static_cast<unsigned char*>(arShape) + 4, 24, 4, 0);
+void ForwardFixedPayload(void* apSaveGameBuffer, void* arShape) {
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, static_cast<unsigned char*>(arShape) + 4, 24, 4, 0);
 }
 }   // namespace ns_CombatMathUtilities_SaveShape_CombatMathUtilities_AABB
 

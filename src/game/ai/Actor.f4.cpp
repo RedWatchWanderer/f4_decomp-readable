@@ -19122,7 +19122,7 @@ void PackageTarget_dtor(uint8_t *);
 
 int64_t AIProcess_GetPackageThatIsRunning_2(int64_t);
 
-uint8_t PlayerCharacter_ModPickPocketWarning(uint64_t);
+void PlayerCharacter_ModPickPocketWarning(uint64_t);
 inline bool bit_21(uint32_t f) { return (f >> 21) & 1; }
 
 class MemoryContextScope {

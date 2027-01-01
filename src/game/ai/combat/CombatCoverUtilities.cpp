@@ -280,12 +280,12 @@ namespace ns_CombatCoverData_LoadGame {
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t CombatFlagsT_short_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatCoverData_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatCoverData_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x4, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x5, 1, 1);
-    return CombatFlagsT_short_LoadGame(self + 0x6, apLoadGameBuffer);
+    CombatFlagsT_short_LoadGame(self + 0x6, apLoadGameBuffer);
 }
 }   // namespace ns_CombatCoverData_LoadGame
 

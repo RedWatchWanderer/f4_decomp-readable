@@ -1205,7 +1205,7 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint64_t CombatMagicCaster_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatMagicCaster_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatFormObject();
     const uint64_t callResult241 = CombatObjectT_Load_CombatFormObject_BGSSaveFormBuffer(apLoadGameBuffer);
@@ -1226,7 +1226,6 @@ uint64_t CombatMagicCaster_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t callResult751 = reinterpret_cast<CombatInventoryItemMagic*>(value681)->GetMagic();
     *reinterpret_cast<uint64_t*>(self + 0x18) = callResult751;
-    return callResult751;
 }
 }   // namespace ns_CombatMagicCaster_LoadGame
 

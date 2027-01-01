@@ -881,7 +881,7 @@ float Actor::GetBaseActorValue(const ActorValueInfo& info) const
 // @f4 0x140df7020  game/ai/Actor_ActorValueOwner.cpp:273
 uint64_t Actor_AlterActorValue_SetBaseActorValueFunctor(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint64_t Actor_SetBaseActorValue(uint64_t self, uint64_t arInfo, float afValue)
+void Actor_SetBaseActorValue(uint64_t self, uint64_t arInfo, float afValue)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -892,14 +892,13 @@ uint64_t Actor_SetBaseActorValue(uint64_t self, uint64_t arInfo, float afValue)
     localState1.value3 = afValue;
     localState1.value2 = arInfo;
     localState1.value1 = (self + 0xffffffffffffffa8ULL);
-    const uint64_t callResult1 = Actor_AlterActorValue_SetBaseActorValueFunctor((self + 0xffffffffffffffa8ULL), arInfo, reinterpret_cast<uintptr_t>(&localState1), 0);
-    return callResult1;
+    Actor_AlterActorValue_SetBaseActorValueFunctor((self + 0xffffffffffffffa8ULL), arInfo, reinterpret_cast<uintptr_t>(&localState1), 0);
 }
 
 // @f4 0x140df7050  game/ai/Actor_ActorValueOwner.cpp:313
 uint64_t Actor_AlterActorValue_ModBaseActorValueFunctor(uint64_t, uint64_t, uint64_t, uint32_t);
 
-uint64_t Actor_ModBaseActorValue(uint64_t self, uint64_t arInfo, float afDelta)
+void Actor_ModBaseActorValue(uint64_t self, uint64_t arInfo, float afDelta)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -910,8 +909,7 @@ uint64_t Actor_ModBaseActorValue(uint64_t self, uint64_t arInfo, float afDelta)
     localState1.value3 = afDelta;
     localState1.value2 = arInfo;
     localState1.value1 = (self + 0xffffffffffffffa8ULL);
-    const uint64_t callResult1 = Actor_AlterActorValue_ModBaseActorValueFunctor((self + 0xffffffffffffffa8ULL), arInfo, reinterpret_cast<uintptr_t>(&localState1), 0);
-    return callResult1;
+    Actor_AlterActorValue_ModBaseActorValueFunctor((self + 0xffffffffffffffa8ULL), arInfo, reinterpret_cast<uintptr_t>(&localState1), 0);
 }
 
 // @f4 0x140df7110  game/ai/Actor_ActorValueOwner.cpp:492
@@ -6075,7 +6073,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_ActorValueOwner() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_ActorValueOwner() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -6084,7 +6082,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_ActorValueOwner);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_ActorValueOwner);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Actor_ActorValueOwner
 
@@ -6205,10 +6203,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor_ActorValueOwner {
 extern float fHk2BSScaleSC_Actor_ActorValueOwner;
 extern float fBS2HkScaleSC_Actor_ActorValueOwner;
 
-float init_bhkConvert_fBS2HkScaleSC_Actor_ActorValueOwner()
+void init_bhkConvert_fBS2HkScaleSC_Actor_ActorValueOwner()
 {
     fBS2HkScaleSC_Actor_ActorValueOwner = 1.0f / fHk2BSScaleSC_Actor_ActorValueOwner;
-    return 1.0f / fHk2BSScaleSC_Actor_ActorValueOwner;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Actor_ActorValueOwner
 

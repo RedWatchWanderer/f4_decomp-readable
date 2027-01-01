@@ -51,14 +51,14 @@ void DestroyGameSetting_fFirstPersonLookAtVertOffset();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fFirstPersonLookAtVertOffset()
+void init_fFirstPersonLookAtVertOffset()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_GameSettingCollection_InitCollection();
 	SettingT_GameSettingCollection_pCollection->Add(&fFirstPersonLookAtVertOffset);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyGameSetting_fFirstPersonLookAtVertOffset);
+	atexit_atonexit(DestroyGameSetting_fFirstPersonLookAtVertOffset);
 }
 }   // namespace ns_init_fFirstPersonLookAtVertOffset
 
@@ -112,7 +112,7 @@ __int64 atexit_atonexit(__int64);          // register an atexit callback
 void atexit_fLowHealthIModStrengthMin();                    // atexit destructor for the setting
 
 
-__int64 init_fLowHealthIModStrengthMin()
+void init_fLowHealthIModStrengthMin()
 {
     int savedGuard = etMemContextS;
     etMemContextS = 99;
@@ -124,7 +124,7 @@ __int64 init_fLowHealthIModStrengthMin()
 
     etMemContextS = savedGuard;
 
-    return atexit_atonexit((__int64)atexit_fLowHealthIModStrengthMin);
+    atexit_atonexit((__int64)atexit_fLowHealthIModStrengthMin);
 }
 }   // namespace ns_init_fLowHealthIModStrengthMin
 
@@ -152,14 +152,14 @@ void DestroyINISetting_fMaxCommandTravelShiftMult_Pathing();  // src: symbol nam
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fMaxCommandTravelShiftMult()
+void init_fMaxCommandTravelShiftMult()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fMaxCommandTravelShiftMult);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fMaxCommandTravelShiftMult_Pathing);
+	atexit_atonexit(DestroyINISetting_fMaxCommandTravelShiftMult_Pathing);
 }
 }   // namespace ns_init_fMaxCommandTravelShiftMult
 
@@ -312,14 +312,14 @@ void DestroyINISetting_fPlayerGrabThrowStrengthMult_Gameplay();  // src: symbol 
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fPlayerGrabThrowStrengthMult()
+void init_fPlayerGrabThrowStrengthMult()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fPlayerGrabThrowStrengthMult);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fPlayerGrabThrowStrengthMult_Gameplay);
+	atexit_atonexit(DestroyINISetting_fPlayerGrabThrowStrengthMult_Gameplay);
 }
 }   // namespace ns_init_fPlayerGrabThrowStrengthMult
 
@@ -363,14 +363,14 @@ void DestroyINISetting_fPlayerThirdPowerArmorAccelerationDampenTime_Controls(); 
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fPlayerThirdPowerArmorAccelerationDampenTimeS()
+void init_fPlayerThirdPowerArmorAccelerationDampenTimeS()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fPlayerThirdPowerArmorAccelerationDampenTimeS);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fPlayerThirdPowerArmorAccelerationDampenTime_Controls);
+	atexit_atonexit(DestroyINISetting_fPlayerThirdPowerArmorAccelerationDampenTime_Controls);
 }
 }   // namespace ns_init_fPlayerThirdPowerArmorAccelerationDampenTimeS
 
@@ -393,14 +393,14 @@ void DestroyINISetting_fPlayerThirdPowerArmorDecelerationDampenTime_Controls(); 
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fPlayerThirdPowerArmorDecelerationDampenTimeS()
+void init_fPlayerThirdPowerArmorDecelerationDampenTimeS()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fPlayerThirdPowerArmorDecelerationDampenTimeS);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fPlayerThirdPowerArmorDecelerationDampenTime_Controls);
+	atexit_atonexit(DestroyINISetting_fPlayerThirdPowerArmorDecelerationDampenTime_Controls);
 }
 }   // namespace ns_init_fPlayerThirdPowerArmorDecelerationDampenTimeS
 

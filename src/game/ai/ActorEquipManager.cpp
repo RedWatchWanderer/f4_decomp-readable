@@ -3864,10 +3864,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorEquipManager {
 extern float fHk2BSScaleSC_ActorEquipManager;
 extern float fBS2HkScaleSC_ActorEquipManager;
 
-float init_bhkConvert_fBS2HkScaleSC_ActorEquipManager()
+void init_bhkConvert_fBS2HkScaleSC_ActorEquipManager()
 {
     fBS2HkScaleSC_ActorEquipManager = 1.0f / fHk2BSScaleSC_ActorEquipManager;
-    return 1.0f / fHk2BSScaleSC_ActorEquipManager;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorEquipManager
 

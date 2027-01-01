@@ -4161,16 +4161,15 @@ void BSTOptional_NiPoint3_SetValue(BSTOptional_NiPoint3* self, const NiPoint3* v
 }   // namespace ns_BSTOptional_NiPoint3_SetValue
 
 // @f4 0x1409e4da0  bscore/BSTOptional.h:258
-uint32_t BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster(uint64_t self, uint64_t arValue)
+void BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster(uint64_t self, uint64_t arValue)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x4);
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arValue);
     *reinterpret_cast<uint32_t*>(self) = value2;
     if (value1 != 0) {
-        return value2;
+        return;
     }
     *reinterpret_cast<uint8_t*>(self + 0x4) = 1;
-    return value2;
 }
 
 // @f4 0x1409e4db0  bscore/BSTOptional.h:242
@@ -4467,7 +4466,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Vie
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ViewCaster() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ViewCaster() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4476,7 +4475,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ViewCa
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ViewCaster);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ViewCaster);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ViewCaster
 
@@ -4616,10 +4615,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ViewCaster {
 extern float fHk2BSScaleSC_ViewCaster;
 extern float fBS2HkScaleSC_ViewCaster;
 
-float init_bhkConvert_fBS2HkScaleSC_ViewCaster()
+void init_bhkConvert_fBS2HkScaleSC_ViewCaster()
 {
     fBS2HkScaleSC_ViewCaster = 1.0f / fHk2BSScaleSC_ViewCaster;
-    return 1.0f / fHk2BSScaleSC_ViewCaster;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ViewCaster
 

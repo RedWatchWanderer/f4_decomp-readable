@@ -2572,7 +2572,7 @@ __int64 AIProcess_GetWeaponBone(__int64, __int64, __int64, int);
 void BSFixedString_ctor_char(__int64, __int64);
 void* BSUtilities_GetObjectByName(void*, void*, bool, bool);
 
-__int64 CombatProjectileAimController_FinishLoadGame(__int64 self)
+void CombatProjectileAimController_FinishLoadGame(__int64 self)
 {
     struct { __int64 q[8]; } spattacker;
     unsigned int v1007;
@@ -2709,7 +2709,6 @@ __int64 CombatProjectileAimController_FinishLoadGame(__int64 self)
             }
         }
     }
-    return (__int64)(v1039);
 }
 }   // namespace ns_CombatProjectileAimController_FinishLoadGame
 
@@ -9048,10 +9047,10 @@ void atexit_registerCombatAimController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatAimController()
+void init_registerCombatAimController()
 {
     AutoRegisterCombatObject_CombatAimController_ctor(&registerCombatAimController);
-    return atexit_atonexit(atexit_registerCombatAimController);
+    atexit_atonexit(atexit_registerCombatAimController);
 }
 }   // namespace ns_init_registerCombatAimController
 
@@ -9064,10 +9063,10 @@ void atexit_registerCombatDisableAimController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatDisableAimController()
+void init_registerCombatDisableAimController()
 {
     AutoRegisterCombatObject_CombatDisableAimController_ctor(&registerCombatDisableAimController);
-    return atexit_atonexit(atexit_registerCombatDisableAimController);
+    atexit_atonexit(atexit_registerCombatDisableAimController);
 }
 }   // namespace ns_init_registerCombatDisableAimController
 
@@ -9080,10 +9079,10 @@ void atexit_registerCombatMatchTargetAimController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMatchTargetAimController()
+void init_registerCombatMatchTargetAimController()
 {
     AutoRegisterCombatObject_CombatMatchTargetAimController_ctor(&registerCombatMatchTargetAimController);
-    return atexit_atonexit(atexit_registerCombatMatchTargetAimController);
+    atexit_atonexit(atexit_registerCombatMatchTargetAimController);
 }
 }   // namespace ns_init_registerCombatMatchTargetAimController
 
@@ -9096,10 +9095,10 @@ void atexit_registerCombatMeleeAimController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMeleeAimController()
+void init_registerCombatMeleeAimController()
 {
     AutoRegisterCombatObject_CombatMeleeAimController_ctor(&registerCombatMeleeAimController);
-    return atexit_atonexit(atexit_registerCombatMeleeAimController);
+    atexit_atonexit(atexit_registerCombatMeleeAimController);
 }
 }   // namespace ns_init_registerCombatMeleeAimController
 
@@ -9112,10 +9111,10 @@ void atexit_registerCombatProjectileAimController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatProjectileAimController()
+void init_registerCombatProjectileAimController()
 {
     AutoRegisterCombatObject_CombatProjectileAimController_ctor(&registerCombatProjectileAimController);
-    return atexit_atonexit(atexit_registerCombatProjectileAimController);
+    atexit_atonexit(atexit_registerCombatProjectileAimController);
 }
 }   // namespace ns_init_registerCombatProjectileAimController
 
@@ -9128,10 +9127,10 @@ void atexit_registerCombatProjectileDebugData();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatProjectileDebugData()
+void init_registerCombatProjectileDebugData()
 {
     AutoRegisterCombatObject_CombatProjectileDebugData_ctor(&registerCombatProjectileDebugData);
-    return atexit_atonexit(atexit_registerCombatProjectileDebugData);
+    atexit_atonexit(atexit_registerCombatProjectileDebugData);
 }
 }   // namespace ns_init_registerCombatProjectileDebugData
 
@@ -9144,10 +9143,10 @@ void atexit_registerCombatTrackTargetAimController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatTrackTargetAimController()
+void init_registerCombatTrackTargetAimController()
 {
     AutoRegisterCombatObject_CombatTrackTargetAimController_ctor(&registerCombatTrackTargetAimController);
-    return atexit_atonexit(atexit_registerCombatTrackTargetAimController);
+    atexit_atonexit(atexit_registerCombatTrackTargetAimController);
 }
 }   // namespace ns_init_registerCombatTrackTargetAimController
 

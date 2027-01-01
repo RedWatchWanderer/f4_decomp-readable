@@ -6178,7 +6178,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMelee() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMelee() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -6187,7 +6187,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMelee);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorMelee);
 }
 
 // @f4 0x142abe460  bsmain/bspointerhandlemanager.h:614
@@ -6450,10 +6450,10 @@ void atexit_registerCombatMeleeDebugData();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMeleeDebugData()
+void init_registerCombatMeleeDebugData()
 {
     AutoRegisterCombatObject_CombatMeleeDebugData_ctor(&registerCombatMeleeDebugData);
-    return atexit_atonexit(atexit_registerCombatMeleeDebugData);
+    atexit_atonexit(atexit_registerCombatMeleeDebugData);
 }
 }   // namespace ns_init_registerCombatMeleeDebugData
 

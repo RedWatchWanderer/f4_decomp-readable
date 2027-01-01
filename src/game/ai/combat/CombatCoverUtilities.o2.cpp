@@ -3503,9 +3503,9 @@ namespace ns_CombatPathT_SetupDestination_CombatCoverUtilities {
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatCoverUtilities(char* rcx)
+void CombatPathT_SetupDestination_CombatCoverUtilities(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 256, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 256, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatCoverUtilities
 
@@ -3515,9 +3515,9 @@ namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPat
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
+void CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 200, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 200, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -3527,9 +3527,9 @@ namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGen
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
+void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 168, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 168, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -3539,9 +3539,9 @@ namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_Co
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
+void CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 112, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 112, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -4130,7 +4130,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverUtilities() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverUtilities() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4139,7 +4139,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverUtilities);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverUtilities);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatCoverUtilities
 
@@ -4385,10 +4385,10 @@ void atexit_registerCombatCoverLocation();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatCoverLocation()
+void init_registerCombatCoverLocation()
 {
     AutoRegisterCombatObject_CombatCoverLocation_ctor(&registerCombatCoverLocation);
-    return atexit_atonexit(atexit_registerCombatCoverLocation);
+    atexit_atonexit(atexit_registerCombatCoverLocation);
 }
 }   // namespace ns_init_registerCombatCoverLocation
 
@@ -4401,10 +4401,10 @@ void atexit_registerCombatCoverSearch();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatCoverSearch()
+void init_registerCombatCoverSearch()
 {
     AutoRegisterCombatObject_CombatCoverSearch_ctor(&registerCombatCoverSearch);
-    return atexit_atonexit(atexit_registerCombatCoverSearch);
+    atexit_atonexit(atexit_registerCombatCoverSearch);
 }
 }   // namespace ns_init_registerCombatCoverSearch
 
@@ -4417,10 +4417,10 @@ void atexit_registerCombatCoverSearchDebugData();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatCoverSearchDebugData()
+void init_registerCombatCoverSearchDebugData()
 {
     AutoRegisterCombatObject_CombatCoverSearchDebugData_ctor(&registerCombatCoverSearchDebugData);
-    return atexit_atonexit(atexit_registerCombatCoverSearchDebugData);
+    atexit_atonexit(atexit_registerCombatCoverSearchDebugData);
 }
 }   // namespace ns_init_registerCombatCoverSearchDebugData
 
@@ -4433,10 +4433,10 @@ void atexit_registerCombatCoverSearchResult();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatCoverSearchResult()
+void init_registerCombatCoverSearchResult()
 {
     AutoRegisterCombatObject_CombatCoverSearchResult_ctor(&registerCombatCoverSearchResult);
-    return atexit_atonexit(atexit_registerCombatCoverSearchResult);
+    atexit_atonexit(atexit_registerCombatCoverSearchResult);
 }
 }   // namespace ns_init_registerCombatCoverSearchResult
 
@@ -4449,10 +4449,10 @@ void atexit_registerCombatEnterCoverPathController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatEnterCoverPathController()
+void init_registerCombatEnterCoverPathController()
 {
     AutoRegisterCombatObject_CombatEnterCoverPathController_ctor(&registerCombatEnterCoverPathController);
-    return atexit_atonexit(atexit_registerCombatEnterCoverPathController);
+    atexit_atonexit(atexit_registerCombatEnterCoverPathController);
 }
 }   // namespace ns_init_registerCombatEnterCoverPathController
 
@@ -4465,10 +4465,10 @@ void atexit_registerCombatMantlePathController();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_registerCombatMantlePathController()
+void init_registerCombatMantlePathController()
 {
     AutoRegisterCombatObject_CombatMantlePathController_ctor(&registerCombatMantlePathController);
-    return atexit_atonexit(atexit_registerCombatMantlePathController);
+    atexit_atonexit(atexit_registerCombatMantlePathController);
 }
 }   // namespace ns_init_registerCombatMantlePathController
 
