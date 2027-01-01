@@ -162,6 +162,12 @@ void BGSVisitProceduresProcess::BGSVisitProceduresProcess_Visit(IProcedure* apPr
 
 // @f4 0x140716e10  shared/ai/BGSProcessContext.cpp:78
 namespace ns_BGSVisitProceduresInitActorLocation_dtor {
+struct BGSVisitProceduresInitActorLocation
+{
+    char pad0[0x8];
+    uint64_t pInitialLocation; // +0x8
+};
+
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 extern uint8_t IVisitProcedures_vftable[];
 extern uint8_t BGSVisitProceduresInitActorLocation_vftable[];
@@ -175,7 +181,7 @@ void BGSVisitProceduresInitActorLocation_dtor(uint64_t *self)
   uint64_t iAIWorldLocation;
   int64_t *iAIWorldLocation2;
 
-  int64_t *value1 = (int64_t *)self[1];
+  int64_t *value1 = (int64_t *)reinterpret_cast<BGSVisitProceduresInitActorLocation*>(self)->pInitialLocation;
   *self = (uint64_t)BGSVisitProceduresInitActorLocation_vftable;
   if (value1 != nullptr) {
     value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
@@ -185,7 +191,7 @@ void BGSVisitProceduresInitActorLocation_dtor(uint64_t *self)
       reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
     }
   }
-  self[1] = 0;
+  reinterpret_cast<BGSVisitProceduresInitActorLocation*>(self)->pInitialLocation = 0;
   *self = (uint64_t)IVisitProcedures_vftable;
 }
 }   // namespace ns_BGSVisitProceduresInitActorLocation_dtor
@@ -519,6 +525,12 @@ void BGSProcessContext_SetNodeFailed(UnkObject* self) {
 }
 
 // @f4 0x140717110  shared/ai/BGSProcessContext.cpp:149
+struct BGSVisitProceduresGetSandboxExecState
+{
+    char pad0[0x8];
+    uint64_t pResult; // +0x8
+};
+
 class DispatchInterface_16 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -555,7 +567,7 @@ void BGSVisitProceduresGetSandboxExecState_Visit(uint64_t self, uint64_t apProce
         return;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
+    reinterpret_cast<BGSVisitProceduresGetSandboxExecState*>(self)->pResult = value3;
 }
 
 // @f4 0x140717160  bsmain/BSQueuedResourceCollection.h:216

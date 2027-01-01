@@ -180,36 +180,53 @@ TESUseWeaponPackageData* TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW3(
 
 // @f4 0x140724140  shared/ai/PackageDataUseWeapon.cpp:96
 namespace ns_TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2 {
+struct PACK_USE_WEAPON_DATA_PKW2
+{
+    uint8_t bAlwaysHit; // +0x0
+    uint8_t bDoNoDamage; // +0x1
+    uint8_t bCrouch; // +0x2
+    uint8_t bHoldFire; // +0x3
+    uint8_t bVolleyFire; // +0x4
+    char pad5[0x1];
+    unsigned short sBurstCount; // +0x6
+    unsigned short sVolleyShotsMin; // +0x8
+    unsigned short sVolleyShotsMax; // +0xA
+    uint32_t fVolleyWaitMin; // +0xC
+    uint32_t fVolleyWaitMax; // +0x10
+};
+
 extern unsigned char TESUseWeaponPackageData_vftable[];
 
 uint64_t TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2(uint64_t self, uint64_t eDialData)
 {
+    TESUseWeaponPackageData* pThis = reinterpret_cast<TESUseWeaponPackageData*>(self);
+    PACK_USE_WEAPON_DATA_PKW2* pPACK_USE_WEAPON_DATA_PKW2 = reinterpret_cast<PACK_USE_WEAPON_DATA_PKW2*>(eDialData);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESUseWeaponPackageData_vftable);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
-    const uint8_t value241 = *reinterpret_cast<const uint8_t*>(eDialData);
-    *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(value241));
-    const uint8_t value301 = *reinterpret_cast<const uint8_t*>(eDialData + 0x1);
-    *reinterpret_cast<uint8_t*>(self + 0x19) = static_cast<uint8_t>(static_cast<uint32_t>(value301));
-    const uint8_t value371 = *reinterpret_cast<const uint8_t*>(eDialData + 0x2);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = static_cast<uint8_t>(static_cast<uint32_t>(value371));
-    const uint8_t value441 = *reinterpret_cast<const uint8_t*>(eDialData + 0x3);
-    *reinterpret_cast<uint8_t*>(self + 0x1b) = static_cast<uint8_t>(static_cast<uint32_t>(value441));
-    const uint8_t value511 = *reinterpret_cast<const uint8_t*>(eDialData + 0x4);
-    *reinterpret_cast<uint8_t*>(self + 0x1c) = static_cast<uint8_t>(static_cast<uint32_t>(value511));
-    const uint16_t value581 = *reinterpret_cast<const uint16_t*>(eDialData + 0x6);
-    *reinterpret_cast<uint8_t*>(self + 0x1d) = static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value511)) & 0xffffffffffffff00ULL) | static_cast<uint8_t>(value581 <= 0)));
-    const uint16_t value691 = *reinterpret_cast<const uint16_t*>(eDialData + 0x6);
-    *reinterpret_cast<uint16_t*>(self + 0x1e) = static_cast<uint16_t>(static_cast<uint32_t>(value691));
-    const uint16_t value771 = *reinterpret_cast<const uint16_t*>(eDialData + 0x8);
-    *reinterpret_cast<uint16_t*>(self + 0x20) = static_cast<uint16_t>(static_cast<uint32_t>(value771));
-    const uint16_t value851 = *reinterpret_cast<const uint16_t*>(eDialData + 0xa);
-    *reinterpret_cast<uint16_t*>(self + 0x22) = static_cast<uint16_t>(static_cast<uint32_t>(value851));
-    const uint32_t value931 = *reinterpret_cast<const uint32_t*>(eDialData + 0xc);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value931;
-    const uint32_t value991 = *reinterpret_cast<const uint32_t*>(eDialData + 0x10);
-    *reinterpret_cast<uint32_t*>(self + 0x28) = value991;
+    reinterpret_cast<uint64_t&>(pThis->pAttackTarget) = static_cast<uint64_t>(0);
+    reinterpret_cast<uint64_t&>(pThis->pTargetLocation) = static_cast<uint64_t>(0);
+    reinterpret_cast<uint64_t&>(pThis->pWeapon) = static_cast<uint64_t>(0);
+    const uint8_t value241 = pPACK_USE_WEAPON_DATA_PKW2->bAlwaysHit;
+    reinterpret_cast<uint8_t&>(pThis->bAlwaysHit) = static_cast<uint8_t>(static_cast<uint32_t>(value241));
+    const uint8_t value301 = pPACK_USE_WEAPON_DATA_PKW2->bDoNoDamage;
+    reinterpret_cast<uint8_t&>(pThis->bDoNoDamage) = static_cast<uint8_t>(static_cast<uint32_t>(value301));
+    const uint8_t value371 = pPACK_USE_WEAPON_DATA_PKW2->bCrouch;
+    reinterpret_cast<uint8_t&>(pThis->bCrouch) = static_cast<uint8_t>(static_cast<uint32_t>(value371));
+    const uint8_t value441 = pPACK_USE_WEAPON_DATA_PKW2->bHoldFire;
+    reinterpret_cast<uint8_t&>(pThis->bHoldFire) = static_cast<uint8_t>(static_cast<uint32_t>(value441));
+    const uint8_t value511 = pPACK_USE_WEAPON_DATA_PKW2->bVolleyFire;
+    reinterpret_cast<uint8_t&>(pThis->bVolleyFire) = static_cast<uint8_t>(static_cast<uint32_t>(value511));
+    const uint16_t value581 = pPACK_USE_WEAPON_DATA_PKW2->sBurstCount;
+    reinterpret_cast<uint8_t&>(pThis->bRepeatFire) = static_cast<uint8_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value511)) & 0xffffffffffffff00ULL) | static_cast<uint8_t>(value581 <= 0)));
+    const uint16_t value691 = pPACK_USE_WEAPON_DATA_PKW2->sBurstCount;
+    reinterpret_cast<uint16_t&>(pThis->sBurstCount) = static_cast<uint16_t>(static_cast<uint32_t>(value691));
+    const uint16_t value771 = pPACK_USE_WEAPON_DATA_PKW2->sVolleyShotsMin;
+    reinterpret_cast<uint16_t&>(pThis->sVolleyShotsMin) = static_cast<uint16_t>(static_cast<uint32_t>(value771));
+    const uint16_t value851 = pPACK_USE_WEAPON_DATA_PKW2->sVolleyShotsMax;
+    reinterpret_cast<uint16_t&>(pThis->sVolleyShotsMax) = static_cast<uint16_t>(static_cast<uint32_t>(value851));
+    const uint32_t value931 = pPACK_USE_WEAPON_DATA_PKW2->fVolleyWaitMin;
+    reinterpret_cast<uint32_t&>(pThis->fVolleyWaitMin) = value931;
+    const uint32_t value991 = pPACK_USE_WEAPON_DATA_PKW2->fVolleyWaitMax;
+    reinterpret_cast<uint32_t&>(pThis->fVolleyWaitMax) = value991;
     return self;
 }
 }   // namespace ns_TESUseWeaponPackageData_ctor_PACK_USE_WEAPON_DATA_PKW2

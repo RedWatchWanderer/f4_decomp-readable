@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include "shared/NiBoundingVolume.h"
 #include "types/NiCapsule.h"
+#include "types/NiStream.h"
 
 // @f4 0x141beca40  gamebryo/corelibs/nicollision/NiCapsuleBV.cpp:549
 namespace ns_NiCapsuleBV_CreateFromStream {
@@ -86,10 +87,10 @@ void NiCapsuleBV_LoadBinary(uint64_t self, uint64_t stream)
     NiBoundingVolume_LoadBinary();
     NiPoint3_LoadBinary(self + 0x8, stream);
     NiPoint3_LoadBinary(self + 0x14, stream);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
+    const uint64_t value4 = reinterpret_cast<const uint64_t&>(reinterpret_cast<NiStream*>(stream)->m_pkIstr);
     const uint64_t callResult4 = reinterpret_cast<NiBinaryStream*>(value4)->DoRead(self + 0x20, 4);
     *reinterpret_cast<uint64_t*>(value4 + 0x8) = (*reinterpret_cast<const uint64_t*>(value4 + 0x8) + callResult4);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
+    const uint64_t value8 = reinterpret_cast<const uint64_t&>(reinterpret_cast<NiStream*>(stream)->m_pkIstr);
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_67*>(value8)->DoRead(self + 0x3c, 4);
     *reinterpret_cast<uint64_t*>(value8 + 0x8) = (*reinterpret_cast<const uint64_t*>(value8 + 0x8) + callResult5);
     NiCapsuleBV_CalculateCapsule(self);

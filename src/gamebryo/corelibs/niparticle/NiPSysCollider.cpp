@@ -34,6 +34,16 @@
 
 // @f4 0x141c80c40  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:88
 namespace ns_NiPSysCollider_CopyMembers {
+struct NiPSysCollider
+{
+    char pad0[0x10];
+    uint32_t m_fBounce; // +0x10
+    uint8_t m_bSpawnOnCollide; // +0x14
+    uint8_t m_bDieOnCollide; // +0x15
+    char pad16[0x22];
+    uint64_t m_spNext; // +0x38
+};
+
 uint64_t NiObject_CopyMembers();
 class NiObject {
 public:
@@ -77,23 +87,25 @@ public:
 
 void NiPSysCollider_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
 {
+    NiPSysCollider* pThis = reinterpret_cast<NiPSysCollider*>(self);
+    NiPSysCollider* pNiPSysCollider = reinterpret_cast<NiPSysCollider*>(pkDest);
     NiObject_CopyMembers();
-    const uint32_t value291 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    *reinterpret_cast<uint32_t*>(pkDest + 0x10) = value291;
-    const uint8_t value351 = *reinterpret_cast<const uint8_t*>(self + 0x14);
-    *reinterpret_cast<uint8_t*>(pkDest + 0x14) = static_cast<uint8_t>(static_cast<uint32_t>(value351));
-    const uint8_t value421 = *reinterpret_cast<const uint8_t*>(self + 0x15);
-    *reinterpret_cast<uint8_t*>(pkDest + 0x15) = static_cast<uint8_t>(static_cast<uint32_t>(value421));
-    const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    const uint32_t value291 = pThis->m_fBounce;
+    pNiPSysCollider->m_fBounce = value291;
+    const uint8_t value351 = pThis->m_bSpawnOnCollide;
+    pNiPSysCollider->m_bSpawnOnCollide = static_cast<uint8_t>(static_cast<uint32_t>(value351));
+    const uint8_t value421 = pThis->m_bDieOnCollide;
+    pNiPSysCollider->m_bDieOnCollide = static_cast<uint8_t>(static_cast<uint32_t>(value421));
+    const uint64_t value491 = pThis->m_spNext;
     if (value491 != 0) {
         const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value491);
         const uint64_t callResult641 = reinterpret_cast<NiObject*>(value491)->CreateClone(kCloning);
-        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(pkDest + 0x38);
+        const uint64_t value701 = pNiPSysCollider->m_spNext;
         if (value701 != callResult641) {
             if (callResult641 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult641)->value);
             }
-            *reinterpret_cast<uint64_t*>(pkDest + 0x38) = callResult641;
+            pNiPSysCollider->m_spNext = callResult641;
             if (value701 != 0) {
                 const uint32_t atomicValue971 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value));
                 if (atomicValue971 == 0) {
@@ -155,6 +167,15 @@ void NiPSysCollider_LoadBinary(NiPSysCollider* self, NiStream& stream)
 
 // @f4 0x141c80d90  gamebryo/corelibs/niparticle/NiPSysCollider.cpp:164
 namespace ns_NiPSysCollider_LinkObject {
+struct NiPSysCollider
+{
+    char pad0[0x18];
+    uint64_t m_pkSpawnModifier; // +0x18
+    char pad20[0x10];
+    uint64_t m_pkManager; // +0x30
+    uint64_t m_spNext; // +0x38
+};
+
 uint64_t NiObject_LinkObject();
 uint64_t NiStream_GetObjectFromLinkID(uint64_t);
 struct InterlockedWord4At8 {
@@ -169,20 +190,21 @@ public:
 
 void NiPSysCollider_LinkObject(uint64_t self, uint64_t kStream)
 {
+    NiPSysCollider* pThis = reinterpret_cast<NiPSysCollider*>(self);
     NiObject_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = callResult241;
+    pThis->m_pkSpawnModifier = callResult241;
     const uint64_t callResult361 = NiStream_GetObjectFromLinkID(kStream);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = callResult361;
+    pThis->m_pkManager = callResult361;
     const uint64_t callResult481 = NiStream_GetObjectFromLinkID(kStream);
-    const uint64_t value531 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    const uint64_t value531 = pThis->m_spNext;
     if (value531 == callResult481) {
         return;
     } else {
         if (callResult481 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult481)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x38) = callResult481;
+        pThis->m_spNext = callResult481;
         if (value531 == 0) {
             return;
         } else {

@@ -89,7 +89,7 @@ void BGSFeaturedItemMessage_InitComponent(uint64_t self, uint64_t apOwner)
             const uint32_t value521 = outputValue1;
             const uint64_t callResult561 = TESForm_GetFormByNumericID(value521);
             const uint64_t callResult881 = RTDynamicCast(callResult561, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSMessage_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(self + 0x8) = callResult881;
+            reinterpret_cast<uint64_t&>(reinterpret_cast<BGSFeaturedItemMessage*>(self)->pFeaturedItemMessage) = callResult881;
         }
     }
 }

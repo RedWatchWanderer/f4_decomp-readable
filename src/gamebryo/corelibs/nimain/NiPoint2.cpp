@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <float.h>
+#include "fields/NiStream.h"
 
 // @f4 0x141ba6330  gamebryo/corelibs/nimain/NiPoint2.cpp:24
 class NiBinaryStream {
@@ -27,10 +28,10 @@ public:
 
 void NiPoint2_LoadBinary(uint64_t self, uint64_t stream)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::NiStream*>(stream)->m_pkIstr);
     const uint64_t callResult1 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(self, 4);
     *reinterpret_cast<uint64_t*>(value1 + 0x8) = (*reinterpret_cast<const uint64_t*>(value1 + 0x8) + callResult1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(stream + 0x398);
+    const uint64_t value5 = reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::NiStream*>(stream)->m_pkIstr);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface141ba6330_49*>(value5)->DoRead(self + 0x4, 4);
     *reinterpret_cast<uint64_t*>(value5 + 0x8) = (*reinterpret_cast<const uint64_t*>(value5 + 0x8) + callResult2);
 }

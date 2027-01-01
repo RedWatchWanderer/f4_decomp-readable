@@ -149,6 +149,15 @@ namespace NVFlex
 }   // namespace ns_NVFlex_DebrisNode_AttachRigidBody
 
 // @f4 0x140265d90  shared/nvflex/DebrisNode.cpp:114
+namespace NVFlex
+{
+struct DebrisNode
+{
+    char pad0[0x140];
+    uint64_t m_instanceManager; // +0x140
+};
+}
+
 uint64_t NVFlex_DebrisInstanceManager_RemoveDebrisInstance(uint64_t);
 uint64_t TaskQueueInterface_QueueNodeDetach(uint64_t, uint64_t);
 
@@ -157,7 +166,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 void NVFlex_DebrisNode_DetachRigidBody(uint64_t self, uint64_t node)
 {
     if (node != 0) {
-        const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x140);
+        const uint64_t value101 = reinterpret_cast<NVFlex::DebrisNode*>(self)->m_instanceManager;
         NVFlex_DebrisInstanceManager_RemoveDebrisInstance(value101);
         const uint64_t value251 = TaskQueueInterface_pInstance;
         TaskQueueInterface_QueueNodeDetach(value251, node);

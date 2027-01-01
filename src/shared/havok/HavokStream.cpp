@@ -416,12 +416,12 @@ extern unsigned char hkBaseObject_vftable[];
 uint64_t HavokFileStreambufReader_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HavokFileStreambufReader_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(reinterpret_cast<HavokFileStreambufReader*>(self)->pFile);
     if (value2 == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
     }
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    const uint8_t value3 = reinterpret_cast<HavokFileStreambufReader*>(self)->bOwned;
     if (value3 == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
         return reinterpret_cast<uintptr_t>(hkBaseObject_vftable);
@@ -604,6 +604,13 @@ HavokFileStreambufWriter* HavokFileStreambufWriter_ctor(HavokFileStreambufWriter
 
 // @f4 0x140633a40  shared/havok/HavokStream.cpp:782
 namespace ns_HavokFileStreambufWriter_dtor {
+struct HavokFileStreambufWriter
+{
+    char pad0[0x10];
+    uint64_t pFile; // +0x10
+    uint8_t bOwned; // +0x18
+};
+
 class BSFile {
 public:
 
@@ -615,10 +622,10 @@ extern unsigned char hkBaseObject_vftable[];
 
 uint64_t HavokFileStreambufWriter_dtor(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    const uint8_t value1 = reinterpret_cast<HavokFileStreambufWriter*>(self)->bOwned;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HavokFileStreambufWriter_vftable);
     if (value1 != 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint64_t value3 = reinterpret_cast<HavokFileStreambufWriter*>(self)->pFile;
         if (value3 != 0) {
             const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
             delete reinterpret_cast<BSFile*>(value3);

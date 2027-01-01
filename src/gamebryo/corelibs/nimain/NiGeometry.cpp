@@ -54,10 +54,10 @@ void NiGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
     uint8_t* createSharedClone2;
     ((NiGeometry *)pkDest)->SetModelData((NiGeometryData *)(*(uint64_t *)&((fields::NiGeometry *)self)->m_spModelData_m_pObject));
     NiAVObject_CopyMembers(self, pkDest, kCloning);
-    uint64_t t0 = *(uint64_t*)(self + 0x128);
+    uint64_t t0 = reinterpret_cast<uint64_t&>(reinterpret_cast<NiGeometry*>(self)->spProperties[1]);
     if (t0 != (uint64_t)0) {
         createSharedClone = NiObject_CreateSharedClone((uint8_t*)t0, kCloning);
-        t2 = *(uint64_t*)(pkDest + 0x128);
+        t2 = reinterpret_cast<uint64_t&>(reinterpret_cast<NiGeometry*>(pkDest)->spProperties[1]);
         if (t2 != (uint64_t)createSharedClone) {
             if ((uint64_t)createSharedClone != (uint64_t)0) {
                 _InterlockedIncrement((long*)(createSharedClone + 0x8));
@@ -65,7 +65,7 @@ void NiGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
             } else {
                 v0 = 0;
             }
-            *(uint64_t*)(pkDest + 0x128) = (uint64_t)v0;
+            reinterpret_cast<uint64_t&>(reinterpret_cast<NiGeometry*>(pkDest)->spProperties[1]) = (uint64_t)v0;
             if (t2 != (uint64_t)0) {
                 interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t2 + 0x8));
                 if (interlockedDecrement == 0) {
@@ -74,7 +74,7 @@ void NiGeometry_CopyMembers(uint8_t* self, uint8_t* pkDest, uint8_t* kCloning)
             }
         }
     }
-    uint64_t t4 = *(uint64_t*)(self + 0x120);
+    uint64_t t4 = reinterpret_cast<uint64_t&>(reinterpret_cast<NiGeometry*>(self)->spProperties[0]);
     if (t4 != (uint64_t)0) {
         t5 = *(uint64_t*)(pkDest);
         createSharedClone2 = NiObject_CreateSharedClone((uint8_t*)t4, kCloning);

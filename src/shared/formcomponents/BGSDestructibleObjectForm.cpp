@@ -60,7 +60,7 @@ public:
 
 uint64_t DestructibleObjectStage_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(reinterpret_cast<DestructibleObjectStage*>(self)->pReplacementModel);
     if (value1 == 0) {
         return BSFixedString_dtor(self + 0x28);
     }

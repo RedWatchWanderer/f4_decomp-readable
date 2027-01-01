@@ -135389,7 +135389,7 @@
 },
 {
 "address":"0x141c20f70",
-"symbol":"?NiTransformInterpolator_GetScaleData@@YA_K_K000@Z",
+"symbol":"?NiTransformInterpolator_GetScaleData@@YA_KPEAVNiTransformInterpolator@@_K11@Z",
 "size":42
 },
 {
@@ -137289,7 +137289,7 @@
 },
 {
 "address":"0x141be26a0",
-"symbol":"?NiBoxBV_ctor_NiPoint3@ns_NiBoxBV_ctor_NiPoint3@@YA_KPEAE000_K1@Z",
+"symbol":"?NiBoxBV_ctor_NiPoint3@ns_NiBoxBV_ctor_NiPoint3@@YA_KPEAEPEAVNiPoint3@@1111@Z",
 "size":191
 },
 {

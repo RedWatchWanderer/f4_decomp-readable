@@ -40,6 +40,7 @@
 #include "types/NiPosKey.h"
 #include "types/NiFloatKey.h"
 #include "shared/NiAnimationKey.h"
+#include "types/NiTransformInterpolator.h"
 
 // @f4 0x141c1fc00  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:521
 namespace ns_NiTransformInterpolator_CreateClone {
@@ -1020,17 +1021,18 @@ unsigned __int64 NiTransformData::GetScaleAnim(Arg1* uiNumKeys, Arg2* eType, Arg
 }   // namespace ns_NiTransformData_GetScaleAnim
 
 // @f4 0x141c20f70  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:134
-uint64_t NiTransformInterpolator_GetScaleData(uint64_t self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
+uint64_t NiTransformInterpolator_GetScaleData(NiTransformInterpolator* self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x38);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->m_spData);
+    NiTransformData* pNiTransformData = reinterpret_cast<NiTransformData*>(value1);
     if (value1 != 0) {
-        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x14);
+        const uint16_t value2 = pNiTransformData->m_usNumScaleKeys;
         *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value2);
         const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
         *reinterpret_cast<uint32_t*>(eType) = value4;
-        const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value1 + 0x26);
+        const uint8_t value6 = pNiTransformData->m_ucScaleSize;
         *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value1 + 0x38);
+        const uint64_t value8 = reinterpret_cast<const uint64_t&>(pNiTransformData->m_pkScaleKeys);
         return value8;
     }
     *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value1);

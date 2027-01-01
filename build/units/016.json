@@ -108722,12 +108722,12 @@
 },
 {
 "address":"0x14066a330",
-"symbol":"?BSResourceFaceGenBinaryFile_seek@@YAE_K0@Z",
+"symbol":"?BSResourceFaceGenBinaryFile_seek@@YAEPEAVBSResourceFaceGenBinaryFile@@_K@Z",
 "size":36
 },
 {
 "address":"0x14066a360",
-"symbol":"?BSResourceFaceGenBinaryFile_close@@YAX_K@Z",
+"symbol":"?BSResourceFaceGenBinaryFile_close@@YAXPEAVBSResourceFaceGenBinaryFile@@@Z",
 "size":42
 },
 {
@@ -169757,7 +169757,7 @@
 },
 {
 "address":"0x14015b7b0",
-"symbol":"?TESLeveledList_SetCalcAllBelow@@YAXPEAE_N@Z",
+"symbol":"?TESLeveledList_SetCalcAllBelow@@YAXPEAVTESLeveledList@@_N@Z",
 "size":14
 },
 {
@@ -169767,7 +169767,7 @@
 },
 {
 "address":"0x14015b7e0",
-"symbol":"?TESLeveledList_SetMultCalc@@YAXPEAE_N@Z",
+"symbol":"?TESLeveledList_SetMultCalc@@YAXPEAVTESLeveledList@@_N@Z",
 "size":14
 },
 {
@@ -169777,7 +169777,7 @@
 },
 {
 "address":"0x14015b810",
-"symbol":"?TESLeveledList_SetUseAll@@YAXPEAE_N@Z",
+"symbol":"?TESLeveledList_SetUseAll@@YAXPEAVTESLeveledList@@_N@Z",
 "size":14
 },
 {
@@ -169792,7 +169792,7 @@
 },
 {
 "address":"0x14015ba20",
-"symbol":"?TESLeveledList_AddKeywordChancesToInstanceFilter@@YAX_K0@Z",
+"symbol":"?TESLeveledList_AddKeywordChancesToInstanceFilter@@YAXPEAVTESLeveledList@@_K@Z",
 "size":28
 },
 {
@@ -171356,7 +171356,7 @@
 },
 {
 "address":"0x14015ffd0",
-"symbol":"?TESModel_LoadFlags@@YAX_K0@Z",
+"symbol":"?TESModel_LoadFlags@@YAXPEAVTESModel@@_K@Z",
 "size":45
 },
 {
@@ -248951,7 +248951,7 @@
 },
 {
 "address":"0x14005ccf0",
-"symbol":"?CellHfCollision_lambda_99ec5571_helper_func_cdecl@ns_CellHfCollision_lambda_99ec5571_helper_func_cdecl@@YAI_K@Z",
+"symbol":"?CellHfCollision_lambda_99ec5571_helper_func_cdecl@ns_CellHfCollision_lambda_99ec5571_helper_func_cdecl@@YAIPEAVbhkNPCollisionObject@@@Z",
 "size":91
 },
 {
@@ -250290,12 +250290,12 @@
 },
 {
 "address":"0x140631df0",
-"symbol":"?hknpContactSolverEvent_getShapeKeyA@ns_hknpContactSolverEvent_getShapeKeyA@@YAI_K@Z",
+"symbol":"?hknpContactSolverEvent_getShapeKeyA@ns_hknpContactSolverEvent_getShapeKeyA@@YAIPEAUhknpContactSolverEvent@@@Z",
 "size":58
 },
 {
 "address":"0x140631e30",
-"symbol":"?hknpContactSolverEvent_getShapeKeyB@ns_hknpContactSolverEvent_getShapeKeyB@@YAI_K@Z",
+"symbol":"?hknpContactSolverEvent_getShapeKeyB@ns_hknpContactSolverEvent_getShapeKeyB@@YAIPEAUhknpContactSolverEvent@@@Z",
 "size":59
 },
 {

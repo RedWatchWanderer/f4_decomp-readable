@@ -15,6 +15,7 @@
 #include "BSPathingLocation.h"
 #include "layout/BSTSmartPointer_IValidateGoalFunctor.h"
 #include "layout/PathingRequestClosePoint.h"
+#include "fields/PathingRequestClosePoint.h"
 
 // @f4 0x14078e5e0  shared/pathfinding/searches/PathingRequestClosePoint.cpp:35
 namespace ns_PathingRequestClosePoint_ctor {
@@ -335,19 +336,20 @@ public:
 
 void PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
 {
+    fields::PathingRequestClosePoint* pThis = reinterpret_cast<fields::PathingRequestClosePoint*>(self);
     PathingRequest_Write();
-    const float value3 = *reinterpret_cast<const float*>(self + 0x178);
+    const float value3 = pThis->fMinDistance;
     reinterpret_cast<DispatchInterface_23*>(arStream)->DoWrite(value3);
-    const float value6 = *reinterpret_cast<const float*>(self + 0x17c);
+    const float value6 = pThis->fMaxDistance;
     reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(value6);
-    const uint8_t value9 = *reinterpret_cast<const uint8_t*>(self + 0x180);
+    const uint8_t value9 = pThis->bPreferredTrisOnly;
     reinterpret_cast<DispatchInterface_44*>(arStream)->DoWrite(static_cast<uint32_t>(value9));
-    const uint8_t value12 = *reinterpret_cast<const uint8_t*>(self + 0x181);
+    const uint8_t value12 = pThis->NonPreferredTrisOnly;
     reinterpret_cast<DispatchInterface_54*>(arStream)->DoWrite(static_cast<uint32_t>(value12));
     BSPathingLocation_Write(self + 0x148, arStream);
-    const uint8_t value16 = *reinterpret_cast<const uint8_t*>(self + 0x182);
+    const uint8_t value16 = pThis->bStochastic;
     reinterpret_cast<DispatchInterface_73*>(arStream)->DoWrite(static_cast<uint32_t>(value16));
-    const uint8_t value19 = *reinterpret_cast<const uint8_t*>(self + 0x183);
+    const uint8_t value19 = pThis->bSucceeded;
     reinterpret_cast<DispatchInterface_8d*>(arStream)->DoWrite(static_cast<uint32_t>(value19));
 }
 

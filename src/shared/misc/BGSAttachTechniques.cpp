@@ -2686,14 +2686,24 @@ namespace BSAttachTechniques { class BSAttachTechnique; }
 template void BSTDefaultScatterTable<BSFixedString, BSAttachTechniques::BSAttachTechnique*>::TableKernel::NoOpFunctor(const BSFixedString&, BSAttachTechniques::BSAttachTechnique* const&);
 
 // @f4 0x140175620  shared/misc/BGSAttachTechniques.cpp:704
+struct RefAttachTechniqueInput
+{
+    char pad0[0x10];
+    uint64_t spAttaching; // +0x10
+    char pad18[0x18];
+    uint64_t pHavokWorld; // +0x30
+    unsigned int uiCollisionGroup; // +0x38
+};
+
 uint64_t bhkWorld_AddObjects(uint64_t, uint64_t, uint8_t, uint32_t, uint32_t, uint8_t, uint64_t);
 
 uint8_t BGSHavokGeometryAttach_AttachPolicy_Process(uint64_t self, uint64_t arData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arData + 0x30);
+    RefAttachTechniqueInput* pRefAttachTechniqueInput = reinterpret_cast<RefAttachTechniqueInput*>(arData);
+    const uint64_t value1 = pRefAttachTechniqueInput->pHavokWorld;
     if (value1 != 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arData + 0x38);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arData + 0x10);
+        const uint32_t value2 = pRefAttachTechniqueInput->uiCollisionGroup;
+        const uint64_t value3 = pRefAttachTechniqueInput->spAttaching;
         bhkWorld_AddObjects(value1, value3, 1, 0, value2, 0, 0);
         return 1;
     }

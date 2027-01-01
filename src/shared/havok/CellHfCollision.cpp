@@ -443,22 +443,23 @@ public:
     virtual uint64_t DeleteThis() = 0;
 };
 
-uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(uint64_t pcolObj)
+uint32_t CellHfCollision_lambda_99ec5571_helper_func_cdecl(bhkNPCollisionObject* pcolObj)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(pcolObj + 0x10);
+    const uint64_t value61 = reinterpret_cast<const uint64_t&>(pcolObj->m_pkSceneObject);
+    NiAVObject* pNiAVObject = reinterpret_cast<NiAVObject*>(value61);
     if (value61 != 0) {
-        const uint64_t value151 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
+        const uint64_t value151 = reinterpret_cast<const uint64_t&>(pNiAVObject->m_spCollisionObject);
         if (value151 != 0) {
-            *reinterpret_cast<uint64_t*>(value61 + 0x100) = 0;
+            reinterpret_cast<uint64_t&>(pNiAVObject->m_spCollisionObject) = 0;
             const uint32_t atomicValue381 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value151 + 0x8)->fetch_sub(1) - 1);
             if (atomicValue381 == 0) {
                 const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value151);
                 reinterpret_cast<NiRefObject*>(value151)->DeleteThis();
             }
         }
-        const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value61 + 0x100);
+        const uint64_t value501 = reinterpret_cast<const uint64_t&>(pNiAVObject->m_spCollisionObject);
         if (value501 != 0) {
-            const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value501 + 0x10);
+            const uint64_t value621 = reinterpret_cast<const uint64_t&>(reinterpret_cast<::NiCollisionObject*>(value501)->m_pkSceneObject);
             if (value621 != value61) {
                 const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value501);
                 reinterpret_cast<NiCollisionObject*>(value501)->SetSceneGraphObject(value61);

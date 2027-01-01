@@ -230,7 +230,7 @@ void BGSAIWorldLocationInteriorCell_SaveGame(const void* self, BGSSaveFormBuffer
     if (newSize > apSaveGameBuffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
 
-    unsigned char* data = *reinterpret_cast<unsigned char**>(reinterpret_cast<char*>(apSaveGameBuffer) + 0x08);
+    unsigned char* data = reinterpret_cast<unsigned char*&>(apSaveGameBuffer->Buffer);
     float* destination = reinterpret_cast<float*>(data + size);
     destination[0] = x;
     destination[1] = y;

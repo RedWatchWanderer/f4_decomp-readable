@@ -348,9 +348,9 @@ extern unsigned char NiFloatsExtraData_vftable[];
 uint64_t NiFloatsExtraData_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiFloatsExtraData_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(reinterpret_cast<NiFloatsExtraData*>(self)->m_pfValue);
     NiFree_NiMemoryDefines(value2);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<NiFloatsExtraData*>(self)->m_pfValue) = 0;
     return NiExtraData_dtor(self);
 }
 

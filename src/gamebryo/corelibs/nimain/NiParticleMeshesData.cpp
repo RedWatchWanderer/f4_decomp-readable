@@ -23,6 +23,12 @@ void NiParticleMeshesData_LoadBinary(void* apArg1, void* kStream)
 }
 
 // @f4 0x141bd3af0  gamebryo/corelibs/nimain/NiParticleMeshesData.cpp:114
+struct NiParticleMeshesData
+{
+    char pad0[0x90];
+    uint64_t m_spParticleMeshes; // +0x90
+};
+
 uint64_t NiParticlesData_LinkObject();
 uint64_t NiStream_GetObjectFromLinkID(uint64_t);
 struct InterlockedWord4At8 {
@@ -39,14 +45,14 @@ void NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
 {
     NiParticlesData_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x90);
+    const uint64_t value291 = reinterpret_cast<NiParticleMeshesData*>(self)->m_spParticleMeshes;
     if (value291 == callResult241) {
         return;
     } else {
         if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
-        *reinterpret_cast<uint64_t*>(self + 0x90) = callResult241;
+        reinterpret_cast<NiParticleMeshesData*>(self)->m_spParticleMeshes = callResult241;
         if (value291 == 0) {
             return;
         } else {

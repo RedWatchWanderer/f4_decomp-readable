@@ -13,6 +13,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiParticleInfo.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c637d0  gamebryo/corelibs/niparticle/NiPSysData.cpp:133
 namespace ns_NiPSysData_CreateClone {
@@ -99,7 +100,7 @@ void NiPSysData_SaveBinary(int64_t self,int64_t kStream)
   uint8_t bHasRotationSpeeds [8];
   NiParticlesData_SaveBinary();
   bHasRotationSpeeds[0] = *(int64_t *)&((fields::NiPSysData *)self)->m_pfRotationSpeeds != 0;
-  int64_t *value1 = *(int64_t **)(kStream + 0x3a0);
+  int64_t *value1 = reinterpret_cast<int64_t *&>(reinterpret_cast<NiStream*>(kStream)->m_pkOstr);
   int64_t value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(bHasRotationSpeeds), (uint64_t)(1));
   value1[1] += value2;
 }
@@ -231,9 +232,9 @@ uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 void NiPSysData_ReplaceRotationSpeeds(uint64_t self, uint64_t pfRotationSpeeds)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x98);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::NiPSysData*>(self)->m_pfRotationSpeeds);
     NiFree_NiMemoryDefines(value1);
-    *reinterpret_cast<uint64_t*>(self + 0x98) = pfRotationSpeeds;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<fields::NiPSysData*>(self)->m_pfRotationSpeeds) = pfRotationSpeeds;
 }
 
 // @f4 0x141c643d0  gamebryo/corelibs/niparticle/NiPSysData.cpp:75

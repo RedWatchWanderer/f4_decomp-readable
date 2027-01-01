@@ -36,6 +36,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "types/BGSProcessContext.h"
 
 // @f4 0x1406e1a80  bsmain/BSModelDB.h:365
 namespace ns_BGSProcedureGuard_lambda_3763db3e_ctor {
@@ -603,7 +604,7 @@ struct Node
 void BGSProcedureGuard_ProcessHigh(void** object, Node** arContext)
 {
     Node* first = *arContext;
-    Node* rexecState = arContext[1];
+    Node* rexecState = reinterpret_cast<Node*&>(reinterpret_cast<BGSProcessContext*>(arContext)->rExecState);
     void* value = first->unknown010;
     void* result = BGSProcedureBase_ParameterArray_GetParam_2(object + 1, 1, value);
     if (result != nullptr)
@@ -1027,7 +1028,7 @@ struct Node
 void BGSProcedureGuardArea_ProcessHigh(void** object, Node** arContext)
 {
     Node* first = *arContext;
-    Node* rexecState = arContext[1];
+    Node* rexecState = reinterpret_cast<Node*&>(reinterpret_cast<BGSProcessContext*>(arContext)->rExecState);
     void* value = first->unknown010;
     void* result = BGSProcedureBase_ParameterArray_GetParam_2(object + 1, 1, value);
     if (result != nullptr)

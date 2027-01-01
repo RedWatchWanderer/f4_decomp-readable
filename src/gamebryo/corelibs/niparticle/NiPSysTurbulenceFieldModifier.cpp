@@ -235,16 +235,17 @@ extern unsigned char NiPSysTurbulenceFieldModifier_vftable[];
 
 uint64_t NiPSysTurbulenceFieldModifier_ctor_char(uint64_t self, uint64_t pcName, uint64_t pkFieldObj, uint64_t fMagnitude, float fAttenuation, uint64_t bUseMaxDistance, float fMaxDistance, float fFrequency)
 {
+    NiPSysTurbulenceFieldModifier* pThis = reinterpret_cast<NiPSysTurbulenceFieldModifier*>(self);
     NiPSysFieldModifier_ctor_char(fAttenuation, pcName, pkFieldObj, fMagnitude, fAttenuation, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(bUseMaxDistance))), fMaxDistance);
-    *reinterpret_cast<uint32_t*>(self + 0x58) = 0xff7fffffu;
+    reinterpret_cast<uint32_t&>(pThis->m_fLastUpdateTime) = 0xff7fffffu;
     const float value731 = 9.99999975e-05f;
-    *reinterpret_cast<float*>(self + 0x50) = fFrequency;
+    pThis->m_fFrequency = fFrequency;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiPSysTurbulenceFieldModifier_vftable);
     if (!(fFrequency >= value731)) {
-        *reinterpret_cast<uint32_t*>(self + 0x54) = 0x461c4000;
+        reinterpret_cast<uint32_t&>(pThis->m_fFrequencyUpdateTime) = 0x461c4000;
     } else {
         const float value1061 = 1.0f;
-        *reinterpret_cast<float*>(self + 0x54) = (value1061 / fFrequency);
+        pThis->m_fFrequencyUpdateTime = (value1061 / fFrequency);
     }
     return self;
 }

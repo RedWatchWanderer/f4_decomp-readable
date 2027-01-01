@@ -1379,9 +1379,10 @@ void NiCollisionData::SetPropagationMode(uint32_t ePropagation)
 // @f4 0x141be1220  gamebryo/corelibs/nicollision/NiOBBRoot.inl:32
 // src: PDB 1.10.155 name NiOBBRoot::SetVelocity; description (ours): copies the observed fields in order.
 void NiOBBRoot_SetVelocity(uint32_t* dest, const uint32_t* velocity) {
-    dest[7] = velocity[0];
-    dest[8] = velocity[1];
-    dest[9] = velocity[2];
+    NiOBBRoot* pThis = reinterpret_cast<NiOBBRoot*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->m_velocity.x) = velocity[0];
+    reinterpret_cast<uint32_t&>(pThis->m_velocity.y) = velocity[1];
+    reinterpret_cast<uint32_t&>(pThis->m_velocity.z) = velocity[2];
 }
 
 // @f4 0x142af0720  gamebryo/corelibs/nicollision/NiCollisionData.cpp:25

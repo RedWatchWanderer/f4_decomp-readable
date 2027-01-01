@@ -196011,7 +196011,7 @@
 },
 {
 "address":"0x1406e53c0",
-"symbol":"?BGSProcedureHover_InitActorAnimPose@@YA_K_K0@Z",
+"symbol":"?BGSProcedureHover_InitActorAnimPose@@YA_K_KPEAVBGSProcessContext@@@Z",
 "size":115
 },
 {
@@ -199664,7 +199664,7 @@
 },
 {
 "address":"0x1406ea0f0",
-"symbol":"?BGSVisitProceduresInitActorLocation_SetRandomizeLocation@@YAXPEAEE@Z",
+"symbol":"?BGSVisitProceduresInitActorLocation_SetRandomizeLocation@@YAXPEAVBGSVisitProceduresInitActorLocation@@E@Z",
 "size":4
 },
 {
@@ -202906,7 +202906,7 @@
 },
 {
 "address":"0x1406f0450",
-"symbol":"?BGSProcedurePatrolExecState_CleanUp@ns_BGSProcedurePatrolExecState_CleanUp@@YAX_K0@Z",
+"symbol":"?BGSProcedurePatrolExecState_CleanUp@ns_BGSProcedurePatrolExecState_CleanUp@@YAX_KPEAVBGSProcedureCleanUpContext@@@Z",
 "size":112
 },
 {

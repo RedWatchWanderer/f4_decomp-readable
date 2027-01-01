@@ -11,6 +11,7 @@
 #include "types/NiRTTI.h"
 #include "types/NiCloningProcess.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c68230  gamebryo/corelibs/niparticle/NiPSysAirFieldModifier.cpp:310
 namespace ns_NiPSysAirFieldModifier_CreateClone {
@@ -164,28 +165,29 @@ void NiPoint3_SaveBinary(uint64_t, uint64_t);
 
 void NiPSysAirFieldModifier_SaveBinary(int64_t self,int64_t kStream)
 {
+  NiStream* pNiStream = reinterpret_cast<NiStream*>(kStream);
   uint8_t kBool [8];
   NiPSysFieldModifier_SaveBinary();
   NiPoint3_SaveBinary((uint64_t)(self + 0x60),(uint64_t)(kStream));
-  int64_t *value1 = *(int64_t **)(kStream + 0x3a0);
+  int64_t *value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkOstr);
   int64_t value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x78), (uint64_t)(4));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x7c), (uint64_t)(4));
   value1[1] += value2;
   kBool[0] = *(uint8_t *)&((fields::NiPSysAirFieldModifier *)self)->m_bInheritRotation;
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
   value1[1] += value2;
   kBool[0] = *(uint8_t *)&((fields::NiPSysAirFieldModifier *)self)->m_bComponentOnly;
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
   value1[1] += value2;
   kBool[0] = *(uint8_t *)&((fields::NiPSysAirFieldModifier *)self)->m_bEnableSpread;
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(kBool), (uint64_t)(1));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x3a0);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x84), (uint64_t)(4));
   value1[1] += value2;
 }

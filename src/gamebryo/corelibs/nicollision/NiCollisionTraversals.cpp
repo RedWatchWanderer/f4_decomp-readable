@@ -35,11 +35,20 @@
 
 // @f4 0x141bdc230  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:102
 namespace ns_NiCollisionTraversals_IFindIntersections_ctor {
+namespace NiCollisionTraversals
+{
+struct IFindIntersections
+{
+    char pad0[0x8];
+    unsigned int uiRefCount; // +0x8
+};
+}
+
 extern void* NiCollisionTraversals_IFindIntersections_vftable[];
 
 void** NiCollisionTraversals_IFindIntersections_ctor(void** apThis)
 {
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
+	reinterpret_cast<NiCollisionTraversals::IFindIntersections*>(apThis)->uiRefCount = 0;
 	*apThis = NiCollisionTraversals_IFindIntersections_vftable;
 	return apThis;
 }

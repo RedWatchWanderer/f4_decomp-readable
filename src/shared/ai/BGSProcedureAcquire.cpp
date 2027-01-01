@@ -41,6 +41,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "types/BGSProcessParams.h"
 
 // @f4 0x1406c1a50  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureAcquire_lambda_3917b636_operator_call {
@@ -130,6 +131,12 @@ uint32_t BGSProcedureAcquire::GetNumParamsExpected()
 
 // @f4 0x1406c1d80  shared/ai/BGSProcedureAcquire.cpp:302
 namespace ns_BGSProcedureAcquire_Process {
+struct BGSProcessContext
+{
+    uint64_t rParams; // +0x0
+    uint64_t rExecState; // +0x8
+};
+
 class BGSProcedureAcquire {
 public:
     virtual void ReservedSlot0() = 0;
@@ -148,13 +155,13 @@ uint64_t BGSProcedureAcquire_ProcessHigh(uint64_t, uint64_t, uint64_t);
 
 void BGSProcedureAcquire_Process(uint64_t self, uint64_t arContext)
 {
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    const uint64_t value2 = reinterpret_cast<BGSProcessContext*>(arContext)->rExecState;
     reinterpret_cast<BGSProcedureAcquire*>(self)->InitExecState();
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
     if (value4 != 0) {
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arContext);
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + 0x300);
+        const uint64_t value5 = reinterpret_cast<BGSProcessContext*>(arContext)->rParams;
+        const uint64_t value6 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSProcessParams*>(value5)->rProcessingActor);
+        const uint64_t value7 = reinterpret_cast<const uint64_t&>(reinterpret_cast<Actor*>(value6)->pCurrentProcess);
         if (value7 != 0) {
             BGSProcedureAcquire_ProcessHigh(self, arContext, value6);
             return;

@@ -2289,7 +2289,7 @@ void *ConcreteFormFactory_IngredientItem_33_GetFormName(ConcreteFormFactoryIngre
 
 bool TestFlag(void* self, unsigned int bit)
 {
-    unsigned short flags = *(unsigned short*)((char*)self + 0x180);
+    unsigned short flags = reinterpret_cast<fields::IngredientItem*>(self)->gamedata_usKnownEffectFlags;
     return (flags & (1u << bit)) != 0;
 }
 

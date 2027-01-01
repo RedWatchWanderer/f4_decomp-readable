@@ -1137,7 +1137,7 @@ void BSTScatterTableBase_Rehash_TESForm_BGSLocalizedString(unsigned char* table)
 {
     typedef ScatterGrowSlot<uint64_t, 16> Slot;
     ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
+    Slot*& entries = reinterpret_cast<Slot*&>(reinterpret_cast<BSTScatterTableBase<BSTScatterTableTraits<TESForm const *,BGSLocalizedString,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<TESForm const *>,BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm const *,BGSLocalizedString,BSTScatterTableDefaultKVStorage> >,8> >*>(table)->pTable);
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;

@@ -238,21 +238,22 @@ void NiStream_ReadLinkID(uint64_t);
 void NiTimeController_LoadBinary(int64_t self,int64_t kStream)
 
 {
+  NiStream* pNiStream = reinterpret_cast<NiStream*>(kStream);
   NiObject_LoadBinary();
   NiStream_ReadLinkID((uint64_t)(kStream));
-  int64_t *value1 = *(int64_t **)(kStream + 0x398);
+  int64_t *value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   int64_t value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x10), (uint64_t)(2));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x398);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x14), (uint64_t)(4));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x398);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x18), (uint64_t)(4));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x398);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x1c), (uint64_t)(4));
   value1[1] += value2;
-  value1 = *(int64_t **)(kStream + 0x398);
+  value1 = reinterpret_cast<int64_t *&>(pNiStream->m_pkIstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoRead(reinterpret_cast<void*>(self + 0x20), (uint64_t)(4));
   value1[1] += value2;
   NiStream_ReadLinkID((uint64_t)(kStream));

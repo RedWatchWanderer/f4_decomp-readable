@@ -573,6 +573,12 @@ void BSTScatterTableBase_dtor_BShkNonTransformController(BSTScatterTableBase* se
 
 // @f4 0x140667200
 namespace ns_BGShkPhonemeController_dtor {
+struct BGShkPhonemeController
+{
+    char pad0[0x10];
+    uint64_t spTarget; // +0x10
+};
+
 uint64_t BSFixedString_dtor(uint64_t);
 class NiRefObject {
 public:
@@ -585,7 +591,7 @@ extern unsigned char BShkNonTransformController_vftable[];
 void BGShkPhonemeController_dtor(uint64_t self)
 {
     BSFixedString_dtor((self + 0x18));
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value2 = reinterpret_cast<BGShkPhonemeController*>(self)->spTarget;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BShkNonTransformController_vftable);
     if (value2 == 0) {
         return;

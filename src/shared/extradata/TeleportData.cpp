@@ -30,6 +30,7 @@
 #include "types/BGSWorldLocation.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "types/DoorTeleportData.h"
 
 // @f4 0x1400dfe30  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -566,13 +567,14 @@ uint64_t DoorTeleportData_GetTeleportSpace();
 
 uint64_t DoorTeleportData_GetTeleportWorldLocation(uint64_t self, BGSWorldLocation* arOutTeleportWorld)
 {
+    DoorTeleportData* pThis = reinterpret_cast<DoorTeleportData*>(self);
     const uint64_t callResult1 = DoorTeleportData_GetTeleportSpace();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0xc);
+    const uint32_t value2 = reinterpret_cast<const uint32_t&>(pThis->position.x);
     arOutTeleportWorld->pSpace = reinterpret_cast<TESForm*>(callResult1);
     *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.x) = value2;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint32_t value5 = reinterpret_cast<const uint32_t&>(pThis->position.y);
     *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.y) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x14);
+    const uint32_t value7 = reinterpret_cast<const uint32_t&>(pThis->position.z);
     *reinterpret_cast<uint32_t*>(&arOutTeleportWorld->Point.z) = value7;
     return callResult1;
 }
@@ -716,7 +718,7 @@ void DoorTeleportData_SetConnectedCellsPublic(uint64_t self, uint64_t apDoorRef,
                 TESObjectCELL_SetWarnToLeave(callResult311, 0);
             }
         }
-        const uint64_t value791 = *reinterpret_cast<const uint64_t*>(apDoorRef + 0xb8);
+        const uint64_t value791 = reinterpret_cast<const uint64_t&>(reinterpret_cast<TESObjectREFR*>(apDoorRef)->pParentCell);
         if (value791 != 0) {
             const uint64_t callResult941 = TESObjectCELL_GetOwner(value791);
             if (callResult941 != 0) {

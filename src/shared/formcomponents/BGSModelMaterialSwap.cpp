@@ -61,16 +61,16 @@ uint64_t BGSModelMaterialSwap_dtor(uint64_t self)
     TESModel_ClearDataComponent();
     const uint8_t value481 = TESDataHandler_bSaveLoad;
     if (value481 == 0) {
-        const uint64_t value541 = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        const uint64_t value541 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSModelMaterialSwap*>(self)->pSwapForm);
         if (value541 != 0) {
-            const uint32_t value631 = *reinterpret_cast<const uint32_t*>(value541 + 0x10);
+            const uint32_t value631 = reinterpret_cast<::BGSMaterialSwap*>(value541)->iFormFlags;
             if ((static_cast<uint8_t>((value631 >> 14)) & 1) != 0) {
                 const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value541);
                 delete reinterpret_cast<BGSMaterialSwap*>(value541);
             }
         }
     }
-    *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<BGSModelMaterialSwap*>(self)->pSwapForm) = 0;
     return TESModel_dtor(self);
 }
 }   // namespace ns_BGSModelMaterialSwap_dtor

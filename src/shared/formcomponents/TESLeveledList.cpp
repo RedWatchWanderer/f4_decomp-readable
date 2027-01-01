@@ -482,12 +482,13 @@ void TESLeveledList_dtor(void** apThis)
 // @f4 0x14015b670  shared/formcomponents/TESLeveledList.cpp:87
 // src: PDB 1.10.155 name TESLeveledList::InitializeDataComponent; description (ours): initializes the selected object fields to their observed default values.
 void TESLeveledList_InitializeDataComponent(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
+    TESLeveledList* pThis = reinterpret_cast<TESLeveledList*>(fields);
+    reinterpret_cast<uint64_t&>(pThis->pLeveledListA) = 0;
     *reinterpret_cast<uint32_t*>(fields + 40) = 0;
-    fields[44] = 0;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
+    pThis->cMaxUseAllCount = 0;
+    reinterpret_cast<uint64_t&>(pThis->pScriptAddedListA) = 0;
+    reinterpret_cast<uint64_t&>(pThis->pChanceGlobal) = 0;
+    reinterpret_cast<uint64_t&>(pThis->pKeywordChanceA) = 0;
 }
 
 // @f4 0x14015b690  shared/formcomponents/TESLeveledList.cpp:105
@@ -639,11 +640,11 @@ bool TESLeveledList_GetCalcAllBelow(Self* self)
 
 // @f4 0x14015b7b0  shared/formcomponents/TESLeveledList.cpp:147
 // src: PDB 1.10.155 name TESLeveledList::SetCalcAllBelow; description (ours): sets or clears one field bit according to the requested state.
-void TESLeveledList_SetCalcAllBelow(uint8_t* fields, bool abAllBelow) {
+void TESLeveledList_SetCalcAllBelow(TESLeveledList* fields, bool abAllBelow) {
     if (abAllBelow) {
-        fields[43] |= 0x1;
+        fields->cLLFlags |= 0x1;
     } else {
-        fields[43] &= ~0x1;
+        fields->cLLFlags &= ~0x1;
     }
 }
 
@@ -683,11 +684,11 @@ bool TESLeveledList::GetMultCalc() const
 
 // @f4 0x14015b7e0  shared/formcomponents/TESLeveledList.cpp:169
 // src: PDB 1.10.155 name TESLeveledList::SetMultCalc; description (ours): sets or clears one field bit according to the requested state.
-void TESLeveledList_SetMultCalc(uint8_t* fields, bool abVal) {
+void TESLeveledList_SetMultCalc(TESLeveledList* fields, bool abVal) {
     if (abVal) {
-        fields[43] |= 0x2;
+        fields->cLLFlags |= 0x2;
     } else {
-        fields[43] &= ~0x2;
+        fields->cLLFlags &= ~0x2;
     }
 }
 
@@ -706,11 +707,11 @@ bool TESLeveledList_GetUseAll(const Flags* apThis)
 
 // @f4 0x14015b810  shared/formcomponents/TESLeveledList.cpp:190
 // src: PDB 1.10.155 name TESLeveledList::SetUseAll; description (ours): sets or clears one field bit according to the requested state.
-void TESLeveledList_SetUseAll(uint8_t* fields, bool abVal) {
+void TESLeveledList_SetUseAll(TESLeveledList* fields, bool abVal) {
     if (abVal) {
-        fields[43] |= 0x4;
+        fields->cLLFlags |= 0x4;
     } else {
-        fields[43] &= ~0x4;
+        fields->cLLFlags &= ~0x4;
     }
 }
 
@@ -988,10 +989,10 @@ void TESLeveledList::SetSpecialGlobal(TESGlobal* apGlobal)
 // @f4 0x14015ba20  shared/formcomponents/TESLeveledList.cpp:428
 uint64_t BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(uint64_t, uint64_t);
 
-void TESLeveledList_AddKeywordChancesToInstanceFilter(uint64_t self, uint64_t arFilter)
+void TESLeveledList_AddKeywordChancesToInstanceFilter(TESLeveledList* self, uint64_t arFilter)
 {
     uint64_t outputValue1 = arFilter;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(self->pKeywordChanceA);
     BGSTypedFormValuePair_ForEachPair_lambda_41c785e8(reinterpret_cast<uintptr_t>(&outputValue1), value2);
 }
 
@@ -2301,6 +2302,22 @@ Unknown* Unknown::BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocato
 }   // namespace ns_BSTArray_BSTTuple_BGSKeyword_unsigned_int_BSScrapArrayAllocator_ctor_TESLeveledList
 
 // @f4 0x14015ec30  shared/formcomponents/TESLeveledList.h:94
+struct CALCED_OBJECT
+{
+    uint64_t pObject; // +0x0
+    uint64_t pOverrideName; // +0x8
+    int iCount; // +0x10
+    char pad14[0x1C];
+    unsigned int InstanceFilter_uiLevelOverride; // +0x30
+    unsigned char InstanceFilter_cTierStartLevel; // +0x34
+    unsigned char InstanceFilter_cAltLevelsPerTier; // +0x35
+    uint8_t InstanceFilter_bEpic; // +0x36
+    char pad37[0x1];
+    uint64_t InstanceFilter_KeywordChanceA_pScrapHeap; // +0x38
+    uint64_t InstanceFilter_KeywordChanceA_pBuffer; // +0x40
+    unsigned int InstanceFilter_KeywordChanceA_uiAllocSize; // +0x48
+};
+
 uint64_t ContainerItemExtra_ctor(uint64_t);
 uint64_t BSTArrayBase_ctor(uint64_t);
 uint64_t ContainerItemExtra_Copy(uint64_t, uint64_t);
@@ -2308,30 +2325,32 @@ uint64_t BSTArray_CopyTo_BGSKeyword_uint(uint64_t, uint64_t);
 
 uint64_t CALCED_OBJECT_ctor(uint64_t self, uint64_t arCopy)
 {
+    CALCED_OBJECT* pThis = reinterpret_cast<CALCED_OBJECT*>(self);
+    CALCED_OBJECT* pCALCED_OBJECT = reinterpret_cast<CALCED_OBJECT*>(arCopy);
     ContainerItemExtra_ctor((self + 0x18));
-    *reinterpret_cast<uint32_t*>(self + 0x30) = 0;
+    pThis->InstanceFilter_uiLevelOverride = 0;
     *reinterpret_cast<uint16_t*>(self + 0x34) = static_cast<uint16_t>(0);
-    *reinterpret_cast<uint8_t*>(self + 0x36) = static_cast<uint8_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x38) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x40) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0x48) = 0;
+    pThis->InstanceFilter_bEpic = static_cast<uint8_t>(0);
+    pThis->InstanceFilter_KeywordChanceA_pScrapHeap = static_cast<uint64_t>(0);
+    pThis->InstanceFilter_KeywordChanceA_pBuffer = static_cast<uint64_t>(0);
+    pThis->InstanceFilter_KeywordChanceA_uiAllocSize = 0;
     BSTArrayBase_ctor(self + 0x50);
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arCopy);
-    *reinterpret_cast<uint64_t*>(self) = value9;
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(arCopy + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value11;
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(arCopy + 0x10);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = value13;
+    const uint64_t value9 = pCALCED_OBJECT->pObject;
+    pThis->pObject = value9;
+    const uint64_t value11 = pCALCED_OBJECT->pOverrideName;
+    pThis->pOverrideName = value11;
+    const uint32_t value13 = pCALCED_OBJECT->iCount;
+    pThis->iCount = value13;
     ContainerItemExtra_Copy(self + 0x18, arCopy + 0x18);
-    const uint32_t value16 = *reinterpret_cast<const uint32_t*>(arCopy + 0x30);
-    *reinterpret_cast<uint32_t*>(self + 0x30) = value16;
-    const uint8_t value18 = *reinterpret_cast<const uint8_t*>(arCopy + 0x34);
-    *reinterpret_cast<uint8_t*>(self + 0x34) = static_cast<uint8_t>(static_cast<uint32_t>(value18));
-    const uint8_t value20 = *reinterpret_cast<const uint8_t*>(arCopy + 0x35);
-    *reinterpret_cast<uint8_t*>(self + 0x35) = static_cast<uint8_t>(static_cast<uint32_t>(value20));
+    const uint32_t value16 = pCALCED_OBJECT->InstanceFilter_uiLevelOverride;
+    pThis->InstanceFilter_uiLevelOverride = value16;
+    const uint8_t value18 = pCALCED_OBJECT->InstanceFilter_cTierStartLevel;
+    pThis->InstanceFilter_cTierStartLevel = static_cast<uint8_t>(static_cast<uint32_t>(value18));
+    const uint8_t value20 = pCALCED_OBJECT->InstanceFilter_cAltLevelsPerTier;
+    pThis->InstanceFilter_cAltLevelsPerTier = static_cast<uint8_t>(static_cast<uint32_t>(value20));
     BSTArray_CopyTo_BGSKeyword_uint(arCopy + 0x38, self + 0x38);
-    const uint8_t value23 = *reinterpret_cast<const uint8_t*>(arCopy + 0x36);
-    *reinterpret_cast<uint8_t*>(self + 0x36) = static_cast<uint8_t>(static_cast<uint32_t>(value23));
+    const uint8_t value23 = pCALCED_OBJECT->InstanceFilter_bEpic;
+    pThis->InstanceFilter_bEpic = static_cast<uint8_t>(static_cast<uint32_t>(value23));
     return self;
 }
 

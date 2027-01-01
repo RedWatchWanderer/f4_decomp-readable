@@ -394,17 +394,19 @@ extern float fMapLocalHeight_G_uValue_str;
 
 void LocalMapCamera_SetExtents(LocalMapCamera* self, uint64_t arMaxExtent, uint64_t arMinExtent)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arMaxExtent);
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arMaxExtent);
+    NiPoint3* pNiPoint32 = reinterpret_cast<NiPoint3*>(arMinExtent);
+    const uint32_t value1 = reinterpret_cast<const uint32_t&>(pNiPoint3->x);
     *reinterpret_cast<uint32_t*>(&self->MaxExtent.x) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arMaxExtent + 0x4);
+    const uint32_t value3 = reinterpret_cast<const uint32_t&>(pNiPoint3->y);
     *reinterpret_cast<uint32_t*>(&self->MaxExtent.y) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arMaxExtent + 0x8);
+    const uint32_t value5 = reinterpret_cast<const uint32_t&>(pNiPoint3->z);
     *reinterpret_cast<uint32_t*>(&self->MaxExtent.z) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arMinExtent);
+    const uint32_t value7 = reinterpret_cast<const uint32_t&>(pNiPoint32->x);
     *reinterpret_cast<uint32_t*>(&self->MinExtent.x) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arMinExtent + 0x4);
+    const uint32_t value9 = reinterpret_cast<const uint32_t&>(pNiPoint32->y);
     *reinterpret_cast<uint32_t*>(&self->MinExtent.y) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arMinExtent + 0x8);
+    const uint32_t value11 = reinterpret_cast<const uint32_t&>(pNiPoint32->z);
     *reinterpret_cast<uint32_t*>(&self->MinExtent.z) = value11;
     const float value13 = fMapLocalHeight_G_uValue_str;
     const float value14 = self->MaxExtent.z;

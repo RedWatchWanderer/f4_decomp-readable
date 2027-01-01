@@ -34,6 +34,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "types/BGSProcessContext.h"
+#include "types/BGSProcessParams.h"
 
 // @f4 0x1406e8250  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -211,11 +213,11 @@ uint64_t BGSProcedureBase_ParameterArray_GetParam_2(uint64_t, uint32_t, uint64_t
 
 void BGSProcedureLock_InitExecState(uint64_t self, uint64_t arContext)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSProcessContext*>(arContext)->rExecState);
     BGSProcedureBase_AllocateLocation(self, arContext, 0, value1 + 0x8);
     *reinterpret_cast<uint8_t*>(value1 + 0x10) = 1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arContext);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x10);
+    const uint64_t value4 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSProcessContext*>(arContext)->rParams);
+    const uint64_t value5 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSProcessParams*>(value4)->PackageData);
     const uint64_t callResult2 = BGSProcedureBase_ParameterArray_GetParam_2(self + 0x8, 1, value5);
     if (callResult2 != 0) {
         const uint8_t value7 = *reinterpret_cast<const uint8_t*>(callResult2 + 0x8);
@@ -496,7 +498,7 @@ uint64_t BGSProcedureBase_AllocateLocation(uint64_t, uint64_t, uint32_t, uint64_
 
 void BGSProcedureUnlock_InitExecState(uint64_t self, uint64_t arContext)
 {
-    const uint64_t rexecState = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
+    const uint64_t rexecState = reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSProcessContext*>(arContext)->rExecState);
     BGSProcedureBase_AllocateLocation(self, arContext, 0, rexecState + 0x8);
     *reinterpret_cast<uint8_t*>(rexecState + 0x10) = 0;
     *reinterpret_cast<uint8_t*>(rexecState + 0x12) = 0;
@@ -2519,9 +2521,9 @@ const char* BGSProcedureTyped_BGSProcedureBase_kProcedureUnlockParamTypes_QTypeS
 // @f4 0x1406ea0f0  shared/ai/BGSProcessContext.h:105
 // Stores a byte into the object at offset 0x1c.
 // src: reasoned name from the stored field offset
-void BGSVisitProceduresInitActorLocation_SetRandomizeLocation(unsigned char* object, unsigned char abRandomize)
+void BGSVisitProceduresInitActorLocation_SetRandomizeLocation(BGSVisitProceduresInitActorLocation* object, unsigned char abRandomize)
 {
-    object[0x1c] = abRandomize;
+    reinterpret_cast<unsigned char&>(object->bRandomizeLocationInInterior) = abRandomize;
 }
 
 // @f4 0x142a5d420  bsmain/bspointerhandlemanager.h:615

@@ -68,7 +68,7 @@ extern void* TESSpellList_vftable[];
 
 void** TESSpellList_ctor(void** apThis)
 {
-	apThis[1] = 0;
+	reinterpret_cast<void*&>(reinterpret_cast<TESSpellList*>(apThis)->pSpellData) = 0;
 	*apThis = TESSpellList_vftable;
 	return apThis;
 }

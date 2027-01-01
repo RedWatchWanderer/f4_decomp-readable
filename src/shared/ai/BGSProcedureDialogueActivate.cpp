@@ -528,14 +528,15 @@ void BGSTopicSubtypeUnion_ctor(uint64_t);
 uint64_t * BGSProcedureDialogueActivateExecState_ctor(uint64_t *self)
 
 {
+  fields::BGSProcedureDialogueActivateExecState* pThis = reinterpret_cast<fields::BGSProcedureDialogueActivateExecState*>(self);
   *self = (uint64_t)BGSProcedureDialogueActivateExecState_vftable;
-  self[1] = 0;
-  self[2] = 0;
+  reinterpret_cast<uint64_t&>(pThis->pWaitLocation) = 0;
+  reinterpret_cast<uint64_t&>(pThis->pTargetTriggerLocation) = 0;
   self[3] = 0;
   *(uint32_t *)(self + 4) = 0;
   *(uint32_t *)&((fields::BGSProcedureDialogueActivateExecState *)self)->fEventWaitTimer = 0xbf800000;
   BGSTopicSubtypeUnion_ctor((uint64_t)(self + 5));
-  self[6] = 0;
+  reinterpret_cast<uint64_t&>(pThis->pDialogueExecState) = 0;
   *(uint16_t *)(self + 7) = 0;
   *(uint8_t *)&((fields::BGSProcedureDialogueActivateExecState *)self)->bScenePlaying = 0;
   return self;
@@ -544,6 +545,12 @@ uint64_t * BGSProcedureDialogueActivateExecState_ctor(uint64_t *self)
 
 // @f4 0x1406c9c60  shared/ai/BGSProcedureDialogueActivate.cpp:678
 namespace ns_BGSProcedureDialogueActivateExecState_dtor {
+struct BGSProcedureDialogueActivateExecState
+{
+    char pad0[0x18];
+    uint64_t spPathRequest; // +0x18
+};
+
 uint64_t BGSProcedureDialogueActivateExecState_RecycleChildren();
 uint64_t BGSTopicSubtypeUnion_dtor(uint64_t);
 class BSPathingRequest {
@@ -560,7 +567,7 @@ uint64_t BGSProcedureDialogueActivateExecState_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSProcedureDialogueActivateExecState_vftable);
     BGSProcedureDialogueActivateExecState_RecycleChildren();
     BGSTopicSubtypeUnion_dtor(self + 0x28);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t value4 = reinterpret_cast<BGSProcedureDialogueActivateExecState*>(self)->spPathRequest;
     if (value4 == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
         return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);

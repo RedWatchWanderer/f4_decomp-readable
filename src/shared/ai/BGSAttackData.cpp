@@ -283,8 +283,8 @@ bool BGSAttackData_GetAttackClipData_char(const char* apProjectName,uint8_t *arC
                 v2 = (uint32_t *)BSTInterpolatorData_NiPoint3_GetZeroItem(clipData.f1 + 8);
             }
             *(uint32_t *)arClipTranslation = *v2;
-            *(uint32_t *)(arClipTranslation + 4) = v2[1];
-            *(uint32_t *)(arClipTranslation + 8) = v2[2];
+            reinterpret_cast<uint32_t&>(reinterpret_cast<NiPoint3*>(arClipTranslation)->y) = v2[1];
+            reinterpret_cast<uint32_t&>(reinterpret_cast<NiPoint3*>(arClipTranslation)->z) = v2[2];
             ((BoundAnimationData *)(clipData.f1))->GetTranslationAtTime(fhitFrameEventTime[0], *(NiPoint3 *)(arHitFrameTranslation));
             return true;
         }

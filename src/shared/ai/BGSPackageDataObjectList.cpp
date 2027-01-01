@@ -2181,6 +2181,12 @@ void BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor(BSTArray_ObjectListItem*
 
 // @f4 0x1406b0630  shared/ai/BGSPackageDataObjectList.h:168
 namespace ns_BGSPackageDataObjectList_dtor {
+struct BGSPackageDataObjectList
+{
+    char pad0[0x10];
+    unsigned __int64 NameAndFlags; // +0x10
+};
+
 uint64_t BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor(uint64_t);
 uint64_t BSFixedString_dtor(uint64_t);
 
@@ -2196,7 +2202,7 @@ uint64_t BGSPackageDataObjectList_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>((self + 0x20) - 0x20) = reinterpret_cast<uintptr_t>(BGSPackageDataObjectList_vftable_IAIWorldLocationHandle);
     *reinterpret_cast<uint64_t*>((self + 0x20) - 0x18) = reinterpret_cast<uintptr_t>(BGSPackageDataObjectList_vftable_IPackageData);
     BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor((self + 0x20));
-    *reinterpret_cast<uint64_t*>(self + 0x10) = (*reinterpret_cast<const uint64_t*>(self + 0x10) & 0xfffffffffffffffcULL);
+    reinterpret_cast<BGSPackageDataObjectList*>(self)->NameAndFlags = (reinterpret_cast<BGSPackageDataObjectList*>(self)->NameAndFlags & 0xfffffffffffffffcULL);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IAITarget_vftable_IPackageData);
     BSFixedString_dtor(self + 0x10);

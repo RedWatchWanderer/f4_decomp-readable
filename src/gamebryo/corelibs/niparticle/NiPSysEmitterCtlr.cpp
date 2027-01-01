@@ -36,6 +36,7 @@
 #include "types/NiBoolKey.h"
 #include "types/NiFloatKey.h"
 #include "layout/NiBlendInterpolator.h"
+#include "types/NiPSysEmitterCtlr.h"
 
 // @f4 0x141c5d0f0  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:914
 // NiPSysEmitterCtlr::LoadBinary (vtable slot 27): loads the base modifier-controller data, then reads
@@ -444,14 +445,14 @@ uint16_t NiPSysEmitterCtlr_GetInterpolatorIndex(NiPSysEmitterCtlr* resolver, con
 }
 
 // @f4 0x141c5e020  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:796
-uint64_t NiPSysEmitterCtlr_GetInterpolator(uint64_t self, uint64_t usIndex)
+uint64_t NiPSysEmitterCtlr_GetInterpolator(NiPSysEmitterCtlr* self, uint64_t usIndex)
 {
     if (static_cast<uint16_t>(usIndex) == 0) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x48);
+        const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->m_spInterpolator);
         return value1;
     }
     if (static_cast<uint16_t>(usIndex) == 1) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+        const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->m_spEmitterActiveInterpolator);
         return value1;
     }
     return static_cast<uint64_t>(0);
@@ -617,10 +618,10 @@ public:
     virtual uint64_t ProcessClone(uint64_t) = 0;
 };
 
-void NiPSysEmitterCtlr_ProcessClone(uint64_t self, uint64_t kCloning)
+void NiPSysEmitterCtlr_ProcessClone(NiPSysEmitterCtlr* self, uint64_t kCloning)
 {
     NiPSysModifierCtlr_ProcessClone();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(self->m_spEmitterActiveInterpolator);
     if (value2 == 0) {
         return;
     }

@@ -89,6 +89,7 @@ extern unsigned char MagicItem_vftable_IKeywordFormBase[];
 
 uint64_t MagicItem_ctor(uint64_t self)
 {
+    fields::MagicItem* pThis = reinterpret_cast<fields::MagicItem*>(self);
     TESBoundObject_ctor();
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
     BGSLocalizedString_ctor(self + 0x70);
@@ -99,9 +100,9 @@ uint64_t MagicItem_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(MagicItem_vftable_IKeywordFormBase);
     BSTArrayHeapAllocator_ctor(self + 0x98);
     BSTArrayBase_ctor(self + 0xa8);
-    *reinterpret_cast<uint32_t*>(self + 0xb0) = 0;
-    *reinterpret_cast<uint64_t*>(self + 0xb8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0xc0) = 0;
+    pThis->iHostileCount = 0;
+    reinterpret_cast<uint64_t&>(pThis->pAVEffectSetting) = static_cast<uint64_t>(0);
+    pThis->uiPreloadCount = 0;
     *reinterpret_cast<uint64_t*>(self + 0xc8) = static_cast<uint64_t>(0);
     return self;
 }

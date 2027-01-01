@@ -135,12 +135,12 @@ void PackageEventAction_InitItem(uint64_t self, uint64_t apOwner)
     const uint64_t callResult501 = TESForm_GetFormByNumericID(value461);
     const uint64_t callResult821 = RTDynamicCast(callResult501, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESIdleForm_RTTI_Type_Descriptor), 0);
     if (callResult821 != 0) {
-        *reinterpret_cast<uint64_t*>(self) = callResult821;
+        reinterpret_cast<uint64_t&>(reinterpret_cast<PackageEventAction*>(self)->pIdle) = callResult821;
     } else {
         const uint32_t value971 = tempint;
         if (value971 != 0) {
             reinterpret_cast<TESForm*>(apOwner)->GetFormEditorIDLength();
-            *reinterpret_cast<uint64_t*>(self) = 0;
+            reinterpret_cast<uint64_t&>(reinterpret_cast<PackageEventAction*>(self)->pIdle) = 0;
         }
     }
     BGSTopicSubtypeUnion_InitItem(self + 0xc, apOwner);

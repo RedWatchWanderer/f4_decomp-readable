@@ -128,6 +128,13 @@ NiObject* NiMeshPSysData::CreateClone(NiCloningProcess& kCloning)
 
 // @f4 0x141c66250  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:187
 namespace ns_NiMeshPSysData_CopyMembers {
+struct NiMeshPSysData
+{
+    char pad0[0xB0];
+    uint64_t m_spParticleMeshes; // +0xB0
+    uint8_t m_bFillPoolsOnLoad; // +0xB8
+};
+
 uint64_t NiPSysData_CopyMembers();
 class NiNode {
 public:
@@ -171,15 +178,16 @@ public:
 
 void NiMeshPSysData_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
 {
+    NiMeshPSysData* pNiMeshPSysData = reinterpret_cast<NiMeshPSysData*>(pkDest);
     NiPSysData_CopyMembers();
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0xb0);
+    const uint64_t value291 = reinterpret_cast<NiMeshPSysData*>(self)->m_spParticleMeshes;
     const uint64_t callResult421 = reinterpret_cast<NiNode*>(value291)->CreateClone(kCloning);
-    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(pkDest + 0xb0);
+    const uint64_t value481 = pNiMeshPSysData->m_spParticleMeshes;
     if (value481 != callResult421) {
         if (callResult421 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult421)->value);
         }
-        *reinterpret_cast<uint64_t*>(pkDest + 0xb0) = callResult421;
+        pNiMeshPSysData->m_spParticleMeshes = callResult421;
         if (value481 != 0) {
             const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value481)->value));
             if (atomicValue811 == 0) {
@@ -188,8 +196,8 @@ void NiMeshPSysData_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kClonin
             }
         }
     }
-    const uint8_t value931 = *reinterpret_cast<const uint8_t*>(self + 0xb8);
-    *reinterpret_cast<uint8_t*>(pkDest + 0xb8) = static_cast<uint8_t>(static_cast<uint32_t>(value931));
+    const uint8_t value931 = reinterpret_cast<NiMeshPSysData*>(self)->m_bFillPoolsOnLoad;
+    pNiMeshPSysData->m_bFillPoolsOnLoad = static_cast<uint8_t>(static_cast<uint32_t>(value931));
 }
 }   // namespace ns_NiMeshPSysData_CopyMembers
 

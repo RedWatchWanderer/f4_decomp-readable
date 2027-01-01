@@ -27,6 +27,8 @@
 #include "types/BSFaceGenModelExtraData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
+#include "fields/BSFaceGenModel.h"
+#include "types/BSFaceGenModelMeshData.h"
 
 // @f4 0x14067e7f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenModel_lambda_3917b636_operator_call {
@@ -75,11 +77,12 @@ bool BSFaceGenModel_lambda_4b841932_operator_call(void* unused, Record** aHandle
 // @f4 0x14067e890  shared/facegen/BSFaceGenModel.cpp:66
 // src: REASONED initializes the selected object fields to their observed default values.
 uint8_t* InitializeFields0And8And10And18And20(uint8_t* fields) {
-    *reinterpret_cast<uint32_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
+    BSFaceGenModelMeshData* pThis = reinterpret_cast<BSFaceGenModelMeshData*>(fields);
+    pThis->uiRefCount = 0;
+    reinterpret_cast<uint64_t&>(pThis->spModelRoot) = 0;
+    reinterpret_cast<uint64_t&>(pThis->spModel) = 0;
+    reinterpret_cast<uint64_t&>(pThis->hTri) = 0;
+    reinterpret_cast<uint64_t&>(pThis->spCharGenMorphs) = 0;
     return fields;
 }
 
@@ -92,8 +95,9 @@ extern uint32_t NiRefObject_ms_uiObjects;
 uint64_t * BSFaceGenModel_ctor(uint64_t *self)
 
 {
+  fields::BSFaceGenModel* pThis = reinterpret_cast<fields::BSFaceGenModel*>(self);
   *self = (uint64_t)NiRefObject_vftable;
-  *(uint32_t *)(self + 1) = 0;
+  pThis->m_uiRefCount = 0;
   _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
   *self = (uint64_t)BSFaceGenModel_vftable;
   self[2] = 0;

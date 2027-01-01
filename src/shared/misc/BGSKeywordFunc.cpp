@@ -1135,6 +1135,17 @@ extern "C" void BSTSmartPointer_dtor_BSConnectPoint(BSTSmartPointer_dtor_BSConne
 
 // @f4 0x1401b2290  bshavok/BSConnectPoint.h:303
 namespace ns_BSConnectPoint_ChildOrigin_dtor {
+namespace BSConnectPoint
+{
+struct ChildOrigin
+{
+    char pad0[0x18];
+    uint8_t WeakOrigin; // +0x18
+    char pad19[0x7];
+    uint64_t pOrigin; // +0x20
+};
+}
+
 uint64_t NiExtraData_dtor(uint64_t);
 class NiRefObject {
 public:
@@ -1146,9 +1157,9 @@ extern unsigned char BSConnectPoint_ChildOrigin_vftable[];
 
 uint64_t BSConnectPoint_ChildOrigin_dtor(uint64_t self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    const uint8_t value1 = reinterpret_cast<BSConnectPoint::ChildOrigin*>(self)->WeakOrigin;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSConnectPoint_ChildOrigin_vftable);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint64_t value3 = reinterpret_cast<BSConnectPoint::ChildOrigin*>(self)->pOrigin;
     if (value1 != 0) {
         return NiExtraData_dtor(self);
     }
@@ -1771,6 +1782,17 @@ void BSTScatterTableBase_SetAtImpl_BGSKeywordFunc_2(HashMap* map, void** aKey, v
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSKeywordFunc_2
 
 // @f4 0x1401b2c50  bshavok/BSConnectPoint.h:316
+namespace BSConnectPoint
+{
+struct ChildOrigin
+{
+    char pad0[0x18];
+    uint8_t WeakOrigin; // +0x18
+    char pad19[0x7];
+    uint64_t pOrigin; // +0x20
+};
+}
+
 struct InterlockedWord4At8 {
     uint8_t precedingFields[8];
     volatile long value;
@@ -1783,13 +1805,14 @@ public:
 
 void BSConnectPoint_ChildOrigin_SetOrigin(uint64_t self, uint64_t apOrigin, uint8_t aWeak)
 {
+    BSConnectPoint::ChildOrigin* pThis = reinterpret_cast<BSConnectPoint::ChildOrigin*>(self);
     if (aWeak == 0) {
         if (apOrigin != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apOrigin)->value);
         }
     }
-    const uint8_t value391 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    const uint8_t value391 = pThis->WeakOrigin;
+    const uint64_t value431 = pThis->pOrigin;
     if (value391 == 0) {
         if (value431 != 0) {
             const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value431)->value));
@@ -1799,8 +1822,8 @@ void BSConnectPoint_ChildOrigin_SetOrigin(uint64_t self, uint64_t apOrigin, uint
             }
         }
     }
-    *reinterpret_cast<uint64_t*>(self + 0x20) = apOrigin;
-    *reinterpret_cast<uint8_t*>(self + 0x18) = static_cast<uint8_t>(static_cast<uint32_t>(aWeak));
+    pThis->pOrigin = apOrigin;
+    pThis->WeakOrigin = static_cast<uint8_t>(static_cast<uint32_t>(aWeak));
 }
 
 // @f4 0x1429af290  shared/misc/BGSKeywordFunc.cpp:130

@@ -329,7 +329,7 @@ uint64_t * BGSQueuedTerrainDowngrade_ctor(uint64_t *self, int64_t apNode)
   *self = (uint64_t)BGSQueuedTerrainDowngrade_vftable;
   self[3] = 0;
   *(uint32_t *)(self + 2) = 1;
-  self[1] = apNode;
+  reinterpret_cast<uint64_t&>(reinterpret_cast<fields::BGSQueuedTerrainDowngrade*>(self)->pNode) = apNode;
   BGSBtrDB_Request((uint64_t)(self + 3), (uint64_t)(apNode), ((fields::BGSTerrainNode *)apNode)->uiNodeState >> 0x15 & 0x3fc, (uint64_t)(*(uint16_t *)&((fields::BGSTerrainNode *)apNode)->sBaseCellX), (uint64_t)(*(uint16_t *)&((fields::BGSTerrainNode *)apNode)->sBaseCellY));
   return self;
 }
@@ -471,21 +471,31 @@ char BGSQueuedTerrainInitialLoad_QReady(QueuedTerrainInitialLoad* self)
 
 // @f4 0x1407c8a30  shared/distantterrain/BGSTerrainUpdateManager.cpp:355
 namespace ns_BGSQueuedTerrainInitialLoad_Perform {
+struct BGSQueuedTerrainInitialLoad
+{
+    char pad0[0x8];
+    uint64_t pNode; // +0x8
+    char pad10[0x8];
+    uint64_t NewChunk; // +0x18
+};
+
 uint64_t BGSTerrainChunk_Attach(uint64_t);
 uint64_t BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager(uint64_t, uint64_t);
 
 void BGSQueuedTerrainInitialLoad_Perform(uint64_t self)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    BGSQueuedTerrainInitialLoad* pThis = reinterpret_cast<BGSQueuedTerrainInitialLoad*>(self);
+    const uint64_t value131 = pThis->NewChunk;
     const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value131 + 0x20);
     BGSTerrainChunk_Attach(value171);
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value261 = pThis->pNode;
     BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager((value261 + 8), self + 0x18);
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint32_t*>(value431 + 0x40) = (*reinterpret_cast<const uint32_t*>(value431 + 0x40) & 0xffffffe5u);
-    *reinterpret_cast<uint32_t*>(value431 + 0x40) = (*reinterpret_cast<const uint32_t*>(value431 + 0x40) | 4);
-    const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value551 + 0x38);
+    const uint64_t value431 = pThis->pNode;
+    BGSTerrainNode* pBGSTerrainNode = reinterpret_cast<BGSTerrainNode*>(value431);
+    pBGSTerrainNode->uiNodeState = (pBGSTerrainNode->uiNodeState & 0xffffffe5u);
+    pBGSTerrainNode->uiNodeState = (pBGSTerrainNode->uiNodeState | 4);
+    const uint64_t value551 = pThis->pNode;
+    const uint64_t value591 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSTerrainNode*>(value551)->pParent);
     if (value591 == 0) {
         return;
     } else {
@@ -1034,25 +1044,33 @@ char BGSQueuedObjectInitialLoad_QReady(QueuedObjectInitialLoad* self)
 
 // @f4 0x1407c90b0  shared/distantterrain/BGSTerrainUpdateManager.cpp:546
 namespace ns_BGSQueuedObjectInitialLoad_Perform {
+struct BGSQueuedObjectInitialLoad
+{
+    char pad0[0x8];
+    uint64_t pNode; // +0x8
+};
+
 uint64_t BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager(uint64_t, uint64_t);
 uint64_t BGSDistantObjectBlock_Attach(uint64_t);
 uint64_t BGSTerrainNode_StartFade(uint64_t, uint32_t);
 
 void BGSQueuedObjectInitialLoad_Perform(uint64_t self)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    BGSQueuedObjectInitialLoad* pThis = reinterpret_cast<BGSQueuedObjectInitialLoad*>(self);
+    const uint64_t value131 = pThis->pNode;
     BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager((value131 + 16), self + 0x18);
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint32_t*>(value261 + 0x40) = (*reinterpret_cast<const uint32_t*>(value261 + 0x40) & 0xfffffe9fu);
-    *reinterpret_cast<uint32_t*>(value261 + 0x40) = (*reinterpret_cast<const uint32_t*>(value261 + 0x40) | 0x80);
-    const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value441 + 0x10);
+    const uint64_t value261 = pThis->pNode;
+    BGSTerrainNode* pBGSTerrainNode = reinterpret_cast<BGSTerrainNode*>(value261);
+    pBGSTerrainNode->uiNodeState = (pBGSTerrainNode->uiNodeState & 0xfffffe9fu);
+    pBGSTerrainNode->uiNodeState = (pBGSTerrainNode->uiNodeState | 0x80);
+    const uint64_t value441 = pThis->pNode;
+    const uint64_t value481 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSTerrainNode*>(value441)->BlockHandle);
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value481 + 0x20);
     BGSDistantObjectBlock_Attach(value521);
-    const uint64_t value611 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value611 = pThis->pNode;
     BGSTerrainNode_StartFade(value611, BGSTerrainNode::FADE_IN);
-    const uint64_t value751 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value751 + 0x38);
+    const uint64_t value751 = pThis->pNode;
+    const uint64_t value791 = reinterpret_cast<const uint64_t&>(reinterpret_cast<BGSTerrainNode*>(value751)->pParent);
     if (value791 == 0) {
         return;
     } else {
