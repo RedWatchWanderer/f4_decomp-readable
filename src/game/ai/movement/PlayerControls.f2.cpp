@@ -623,7 +623,7 @@ void PlayerControls::CalculateScreenSpaceMovement(const Actor& arActor, PlayerCo
     if (fLength >= real_3c23d70a)
     {
         arNormalizedOutputData.TargetAngle_WS.z = BSTSingletonSDMBase_pinstanceS_PlayerCamera->Yaw();
-        NiPoint3 moveInputVec3;
+        NiPoint3A moveInputVec3;
         moveInputVec3.x = moveInputVec.x;
         moveInputVec3.y = moveInputVec.y;
         moveInputVec3.z = 0.0f;

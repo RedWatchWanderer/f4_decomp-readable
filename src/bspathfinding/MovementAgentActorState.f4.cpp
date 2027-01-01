@@ -240,7 +240,7 @@ void MovementAgentActorState::UpdateSmallDelta(const MovementPlannerUpdateDataSm
     BSAutoReadLock kLock(&Lock);
     if (!pMovementState->DoCanRotate())
     {
-        NiPoint3 lastFrameOrientation_WS = NiPoint3::ZERO;
+        NiPoint3A lastFrameOrientation_WS = NiPoint3::ZERO;
         pMovementState->DoGetEulerAngles(lastFrameOrientation_WS);
         arRetData.Angle = WeightedModifier<NiPoint3>(1.0f, lastFrameOrientation_WS);
     }

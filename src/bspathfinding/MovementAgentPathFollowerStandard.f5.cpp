@@ -477,7 +477,7 @@ void MovementAgentPathFollowerStandard::SetNewPath(
         }
 
         IMovementFormIDObject* prealMovementState = BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS->GetObjectFromFormID(MyID);
-        NiPoint3 location;
+        NiPoint3A location;
         if (prealMovementState)
         {
             prealMovementState->GetLocation(location);

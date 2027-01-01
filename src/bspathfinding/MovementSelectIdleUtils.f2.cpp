@@ -735,7 +735,7 @@ SelectClosestIdleToPath::operator()(const IdleArena &arPotentialIdleA) {
   const float fullSpeed = 1.0f;
   NiTransform actorXForm;
   rState.GetTransform(actorXForm);
-  NiPoint3 actorEuler;
+  NiPoint3A actorEuler;
   rState.DoGetEulerAngles(actorEuler);
   IdleArena::const_iterator it = arPotentialIdleA.begin(),
                             end = arPotentialIdleA.end();

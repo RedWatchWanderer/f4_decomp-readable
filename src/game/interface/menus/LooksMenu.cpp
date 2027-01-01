@@ -49,6 +49,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "NiPoint3A.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct ChargenCharacterUpdateEvent;
@@ -741,7 +742,7 @@ static_assert(sizeof(BSTArray<unsigned char>) == 0x18, "Indexed facial region ar
 
 class NiCamera {
 public:
-    bool WindowPointToRay(long x, long y, NiPoint3& origin, NiPoint3& direction, float width, float height) const;
+    bool WindowPointToRay(long x, long y, NiPoint3A& origin, NiPoint3& direction, float width, float height) const;
 };
 
 class PlayerCamera {
@@ -777,7 +778,7 @@ inline Actor* TESObjectREFR::AsActor()
 
 namespace BSFaceGenUtils {
 enum PickFaceGeomType { kNoFace, kFace, kBoneRegion };
-PickFaceGeomType PickFaceRegion(TESObjectREFR* reference, const NiPoint3& origin, const NiPoint3& direction,
+PickFaceGeomType PickFaceRegion(TESObjectREFR* reference, const NiPoint3A& origin, const NiPoint3& direction,
     unsigned int& regionIndex, const BSTArray<unsigned char>& mask, unsigned int maskWidth, bool pickSkin);
 }
 
@@ -809,8 +810,8 @@ const unsigned int kNoRegion = UINT32_MAX;
 // src: PC_PDB_2019 0x140b41210
 void LooksMenu::ThrowPick()
 {
-    NiPoint3 origin;
-    NiPoint3 dir;
+    NiPoint3A origin;
+    NiPoint3A dir;
     Main_spWorldRoot->camera->WindowPointToRay(static_cast<long>(LooksMenu_CursorLocation), static_cast<long>(LooksMenu_CursorLocation_y),
         origin, dir, static_cast<float>(BSGraphics_gState_uiBackBufferWidth), static_cast<float>(BSGraphics_gState_uiBackBufferHeight));
 

@@ -12,6 +12,7 @@
 #include <float.h>
 #include "NiMatrix3.h"
 #include "enums/Movement_SPEED_DIRECTION.h"
+#include "NiPoint3A.h"
 
 // @f4 0x1424e9a20  bspathfinding/MovementUtils.cpp:37
 namespace ns_MovementUtils_ComputeRotationFromDelta {
@@ -989,7 +990,7 @@ void DampenMovementVector(const MovementVector &arCurrentVel, const MovementVect
     NiPoint3 startDir = direction(yaw);
     NiPoint3A currentVelXY(NiPoint3(startDir.x * planar, startDir.y * planar, 0));
     float goalPlanar = targetVel.XYLength();
-    NiPoint3 targetVelXY = direction(arTargetVel.EulerAngles.z);
+    NiPoint3A targetVelXY = direction(arTargetVel.EulerAngles.z);
     targetVelXY.x *= goalPlanar;
     targetVelXY.y *= goalPlanar;
     // Bound horizontal turning over this time step.

@@ -1702,10 +1702,10 @@ float MovementAgentPathFollowerStandard::ComputePointOnGoalRadiusParameter() con
   if (spPath && spRequest) {
     float flastParameter = (float)(spPath->GetNumNodes() - 1);
     float fdistFromLastNodeToPointOnRadius = 10.0f;
-    NiPoint3 goalLocation;
+    NiPoint3A goalLocation;
     if (GetGoalLocation(goalLocation, fdistFromLastNodeToPointOnRadius) &&
         fdistFromLastNodeToPointOnRadius > 0.0f) {
-      NiPoint3 ignorePoint3(NiPoint3_ZERO);
+      NiPoint3A ignorePoint3(NiPoint3_ZERO);
       fdistFromLastNodeToPointOnRadius -= 1.0f;
       float fzdelta = 0.0f;
       if (!(spPath->GetLastNode()->ucFlags & 0x10))

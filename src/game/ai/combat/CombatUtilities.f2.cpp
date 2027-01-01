@@ -2143,8 +2143,8 @@ float CombatUtilities::CalculateVelocityAngle(TESObjectREFR* apRef, NiPoint3 con
 {
     float fangle = -FLT_MAX;
     if (apRef != 0) {
-        NiPoint3 velocity;
-        NiPoint3 locationVec;
+        NiPoint3A velocity;
+        NiPoint3A locationVec;
         apRef->GetLinearVelocity(velocity);
         if (velocity.y * velocity.y + velocity.x * velocity.x > 9.99999905104687e-9f) {
             locationVec.x = arLocation.x - apRef->position.x;
