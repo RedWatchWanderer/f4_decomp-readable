@@ -2142,7 +2142,7 @@ int BSVisit_TraverseScenegraphAVObjects_CullChildMarkersFunctor_GlobalFunc(Trave
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
+            TraversalChildren* group = apAVObject->IsNode();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -2172,7 +2172,7 @@ int BSVisit_TraverseScenegraphAVObjects_EditorMarkerRemover(TraversalNode* apAVO
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {

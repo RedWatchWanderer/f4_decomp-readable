@@ -18691,7 +18691,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_1c3e61f1(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
+            TraversalChildren* group = apAVObject->IsNode();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -18721,7 +18721,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_4ae5afbd(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
@@ -18943,7 +18943,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_6436565b(TraversalNode* node, Tra
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = node->GetChildren();
+            TraversalChildren* pnode = node->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
@@ -19209,7 +19209,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_d7f8d49d(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
@@ -19239,7 +19239,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_d871e172(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
                 for (; i < icount && result != 1; ++i) {
