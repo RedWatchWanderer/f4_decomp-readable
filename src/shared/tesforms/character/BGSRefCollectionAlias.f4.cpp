@@ -7,6 +7,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1402abd90  shared/tesforms/character/BGSRefCollectionAlias.cpp:95
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -67,8 +68,6 @@ public:
     virtual ~TESForm();
     char pad08[0x20 - 0x08];
 };
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle {

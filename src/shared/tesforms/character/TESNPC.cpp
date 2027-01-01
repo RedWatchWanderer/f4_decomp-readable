@@ -115,6 +115,7 @@
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "layout/BSTArray_BGSHeadPart.h"
 #include "layout/TESNPC.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1405ae4c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESNPC_lambda_3917b636_operator_call {
@@ -5074,7 +5075,6 @@ namespace ns_TESNPC_CalculateDoFavor {
 class Actor;
 class BGSDialogueBranch;
 class TESFaction;
-class TESObjectREFR;
 
 enum COMMAND_REFUSAL_TYPE { COMMAND_REFUSAL_NONE = 0, COMMAND_REFUSAL_ANY = 1, COMMAND_REFUSAL_MORAL = 3 };
 enum FIGHT_REACTION { kAlly = 2, kFriend = 3 };
@@ -5086,19 +5086,6 @@ public:
     bool ProcessGreet(Actor* actor, DIALOGUE_TYPE type, DIALOGUE_SUBTYPE subtype, TESObjectREFR* target,
                       BGSDialogueBranch* branch, bool force, bool allowCombat, bool command, bool forceSubtitle);
     void SetPCapLineFired(bool fired);
-};
-
-class TESObjectREFR {
-public:
-    bool IsDead(bool includeDying) const { return vtable->isDead(this, includeDying); }
-
-private:
-    struct VTable {
-        const void* precedingEntries[0x600 / sizeof(void*)];
-        bool (*isDead)(const TESObjectREFR*, bool);
-    };
-    const VTable* vtable;
-    unsigned char referenceData[0x110 - sizeof(void*)];
 };
 
 class Actor : public TESObjectREFR {

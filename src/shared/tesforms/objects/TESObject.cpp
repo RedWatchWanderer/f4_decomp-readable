@@ -1772,27 +1772,6 @@ class LOADED_REF_DATA;
 class BGSInventoryList;
 
 
-class TESObjectREFR : public TESForm,
-                      public BSHandleRefObject,
-                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-                      public BSTEventSink<BSAnimationGraphEvent>,
-                      public BSTEventSink<BGSInventoryListEvent::Event>,
-                      public IAnimationGraphManagerHolder,
-                      public IKeywordFormBase,
-                      public ActorValueOwner,
-                      public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
-{
-public:
-    bool IsCrimeToActivate();
-    const char* GetDisplayFullName();
-
-    TESObjectCELL* pParentCell;                  // +B8
-    OBJ_REFR data;                               // +C0
-    LOADED_REF_DATA* pLoadedData;                // +F0
-    BGSInventoryList* pInventoryList;            // +F8
-    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;  // +100
-};
-
 class TESObject : public TESForm
 {
 };

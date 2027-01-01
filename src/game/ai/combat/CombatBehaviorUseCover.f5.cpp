@@ -1290,40 +1290,6 @@ public:
     uint64_t unk018;
 };
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t pSinksA_pBuffer;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t pPendingRegistersA_pBuffer;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t pPendingUnregistersA_pBuffer;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t pParentCell;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
-    uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t data_pObjectReference;
-    uint64_t unk0e8;
-    uint64_t pLoadedData;
-    uint64_t pInventoryList;
-    uint64_t spExtraList_pPtr;
-    uint64_t unk108;
-};
-
-
 class IMovementState
 {
 public:
@@ -1947,40 +1913,6 @@ public:
     uint64_t unk010;
     uint64_t unk018;
 };
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint64_t unk030;
-    uint64_t unk038;
-    uint64_t unk040;
-    uint64_t unk048;
-    uint64_t unk050;
-    uint64_t unk058;
-    uint64_t unk060;
-    uint64_t pSinksA_pBuffer;
-    uint64_t unk070;
-    uint64_t unk078;
-    uint64_t pPendingRegistersA_pBuffer;
-    uint64_t unk088;
-    uint64_t unk090;
-    uint64_t pPendingUnregistersA_pBuffer;
-    uint64_t unk0a0;
-    uint64_t unk0a8;
-    uint64_t unk0b0;
-    uint64_t pParentCell;
-    uint64_t unk0c0;
-    uint64_t unk0c8;
-    uint64_t unk0d0;
-    uint64_t unk0d8;
-    uint64_t data_pObjectReference;
-    uint64_t unk0e8;
-    uint64_t pLoadedData;
-    uint64_t pInventoryList;
-    uint64_t spExtraList_pPtr;
-    uint64_t unk108;
-};
-
 
 class IMovementState
 {

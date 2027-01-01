@@ -5632,11 +5632,6 @@ struct ExtraDataList {
     BSReadWriteLock ExtraRWLock;
 };
 
-struct TESObjectREFR {
-    unsigned char pad00[0x14];
-    unsigned int iFormID;
-};
-
 struct TESObjectCELL {
     unsigned char pad00[0x48];
     ExtraDataList* spExtraList;
@@ -7805,12 +7800,6 @@ public:
     char unk08[0x20 - 0x08];
 };
 
-// src: PC_PDB_2019 (TESObjectREFR, reduced: BSHandleRefObject base at +0x20)
-class TESObjectREFR : public LocalTESForm, public LocalBSHandleRefObject
-{
-public:
-    virtual bool TryChangeSkyCellActorsProcessLevel();   // slot 186 (Actor overrides it)
-};
 
 // src: PC_PDB_2019 (BSUntypedPointerHandle<INDEX_BITS, AGE_BITS>)
 template <int INDEX_BITS, int AGE_BITS>

@@ -47,6 +47,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiTFlags_unsigned_int64.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x14063b7c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TEShavokUtilities_lambda_3917b636_operator_call {
@@ -306,7 +307,6 @@ void* TESObjectREFR_FindReferenceFor3D(void* obj);
 
 struct hknpBodyId { uint32_t m_value; };
 struct bhkNPCollisionObject { uint8_t pad[0x10]; void* m_pkSceneObject; };
-struct TESObjectREFR { uint32_t pad; };
 
 TESObjectREFR* TESHavokUtilities_FindBodyIdRef(void* arWorld, hknpBodyId aBodyId)
 {
@@ -609,134 +609,6 @@ public:
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
     uint8_t cFormType;
-};
-
-class TESObjectREFR : public TESForm
-{
-public:
-    struct RemoveItemData;
-
-    virtual void Predestroy();
-    virtual void UnknownVirtual258();
-    virtual BGSLocation* GetEditorLocation() const;
-    virtual bool GetEditorLocation(NiPoint3& position, NiPoint3& rotation, TESForm*& location, TESForm* defaultLocation);
-    virtual void UnknownVirtual270();
-    virtual void UnknownVirtual278();
-    virtual void Update3DPosition(bool warp);
-    virtual void UpdateSoundCallBack(bool endSound);
-    virtual void UnknownVirtual290();
-    virtual void UnknownVirtual298();
-    virtual void UnknownVirtual2A0();
-    virtual void UnknownVirtual2A8();
-    virtual void UnknownVirtual2B0();
-    virtual void UnknownVirtual2B8();
-    virtual void UnknownVirtual2C0();
-    virtual void UnknownVirtual2C8();
-    virtual void UnknownVirtual2D0();
-    virtual void UnknownVirtual2D8();
-    virtual void UnknownVirtual2E0();
-    virtual void UnknownVirtual2E8();
-    virtual bool UpdateInDialogue(DialogueResponse* response, bool unused);
-    virtual void UnknownVirtual2F8();
-    virtual void UnknownVirtual300();
-    virtual void StopCurrentDialogue(bool force);
-    virtual void FadeCurrentDialogue();
-    virtual void UnknownVirtual318();
-    virtual void UnknownVirtual320();
-    virtual void SetActorCause(ActorCause* cause);
-    virtual void UnknownVirtual330();
-    virtual void UnknownVirtual338();
-    virtual float GetActorHeightOrRefBound() const;
-    virtual void UnknownVirtual348();
-    virtual void UnknownVirtual350();
-    virtual void SetStartingPosition(const NiPoint3& position);
-    virtual void UpdateRefLight(float delta);
-    virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RemoveItem(RemoveItemData& data);
-    virtual void UnknownVirtual370();
-    virtual void UnknownVirtual378();
-    virtual void UnknownVirtual380();
-    virtual void UnknownVirtual388();
-    virtual void UnknownVirtual390();
-    virtual void UnknownVirtual398();
-    virtual void UnknownVirtual3A0();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject(const BGSObjectInstance& object, const BGSEquipSlot* slot);
-    virtual void UnknownVirtual3B8();
-    virtual void UnknownVirtual3C0();
-    virtual void UnknownVirtual3C8();
-    virtual void AddObjecttoContainer(TESBoundObject* object, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> extra, int count, TESObjectREFR* oldContainer, ITEM_REMOVE_REASON reason);
-    virtual NiPoint3 GetLookingAtLocation() const;
-    virtual MagicCaster* GetMagicCaster(MagicSystem::CastingSource source);
-    virtual MagicTarget* GetMagicTarget();
-    virtual void UnknownVirtual3F0();
-    virtual void UnknownVirtual3F8();
-    virtual void UnknownVirtual400();
-    virtual void UnknownVirtual408();
-    virtual void UnknownVirtual410();
-    virtual void UnknownVirtual418();
-    virtual bool DetachHavok(NiAVObject* object3D);
-    virtual void InitHavok();
-    virtual NiAVObject* Load3D(bool backgroundLoading);
-    virtual void Release3DRelatedData();
-    virtual void Set3D(NiAVObject* object3D, bool queue3DTasks);
-    virtual void UnknownVirtual448();
-    virtual void UnknownVirtual450();
-    virtual NiAVObject* Get3D(bool firstPerson) const;
-    virtual NiAVObject* Get3D() const;
-    virtual void UnknownVirtual468();
-    virtual void UnknownVirtual470();
-    virtual void UnknownVirtual478();
-    virtual TESModel* GetTESModel() const;
-    virtual void UnknownVirtual488();
-    virtual void GetPhysicsTransform(NiTransform& transform) const;
-    virtual NiPoint3 GetBoundMin() const;
-    virtual NiPoint3 GetBoundMax() const;
-    virtual void UnknownVirtual4A8();
-    virtual void UnknownVirtual4B0();
-    virtual bool GetBehaviorRootData(bool firstPerson, BSScrapArray<BGSBehaviorRootData>& data) const;
-    virtual void UnknownVirtual4C0();
-protected:
-    virtual bool InitNonNPCAnimation(NiNode& node);
-    virtual bool CheckAndFixSkinAndBoneOrder(NiNode& node);
-public:
-    virtual void UnknownVirtual4D8();
-    virtual void UnknownVirtual4E0();
-    virtual void UnknownVirtual4E8();
-    virtual void UnknownVirtual4F0();
-    virtual void UpdateAnimation(float delta);
-    virtual void UnknownVirtual500();
-    virtual void UnknownVirtual508();
-    virtual void UnknownVirtual510();
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetCurrentBiped() const;
-    virtual void UnknownVirtual520();
-    virtual void AttachWeapon(const BGSObjectInstanceT<TESObjectWEAP>& weapon, BGSEquipIndex index);
-    virtual void UnknownVirtual530();
-    virtual void CreateInventoryList(const TESContainer* container);
-    virtual void UnknownVirtual540();
-    virtual void UnknownVirtual548();
-    virtual void SetObjectReference(TESBoundObject* object);
-    virtual void UnknownVirtual558();
-    virtual void GetLinearVelocity(NiPoint3& velocity) const;
-    virtual void ApplyMovementDelta(float delta, const NiPoint3A& translation, const NiPoint3& rotation);
-    virtual void UnknownVirtual570();
-    virtual void UnknownVirtual578();
-    virtual void Disable();
-    virtual void ResetInventory(bool leveledOnly);
-    virtual NiAVObject* GetCurrent3D() const;
-    virtual void UnknownVirtual598();
-    virtual void UnknownVirtual5A0();
-    virtual void UnknownVirtual5A8();
-    virtual void UnknownVirtual5B0();
-    virtual void UnknownVirtual5B8();
-    virtual void UnknownVirtual5C0();
-    virtual void UnknownVirtual5C8();
-    virtual void UnknownVirtual5D0();
-    virtual void UnknownVirtual5D8();
-    virtual void UnknownVirtual5E0();
-    virtual void SaveGameTest();
-    virtual void UnknownVirtual5F0();
-    virtual void SetParentCell(TESObjectCELL* cell);
-    virtual bool IsDead(bool notEssential) const;
 };
 
 class Actor : public TESObjectREFR

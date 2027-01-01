@@ -148898,12 +148898,12 @@
 "functions":[
 {
 "address":"0x1424d75d0",
-"symbol":"?UpdateNavmeshTransformsForObject@DynamicNavmesh@ns_DynamicNavmesh_UpdateNavmeshTransformsForObject@@QEAAXQEBVTESObjectREFR@2@AEBVNiTransform@2@E@Z",
+"symbol":"?UpdateNavmeshTransformsForObject@DynamicNavmesh@ns_DynamicNavmesh_UpdateNavmeshTransformsForObject@@QEAAXQEBVTESObjectREFR@@AEBVNiTransform@2@E@Z",
 "size":1199
 },
 {
 "address":"0x1424d7a90",
-"symbol":"?RemoveNavmeshesForObject@DynamicNavmesh@ns_DynamicNavmesh_RemoveNavmeshesForObject@@QEAAXQEBVTESObjectREFR@2@@Z",
+"symbol":"?RemoveNavmeshesForObject@DynamicNavmesh@ns_DynamicNavmesh_RemoveNavmeshesForObject@@QEAAXQEBVTESObjectREFR@@@Z",
 "size":415
 },
 {

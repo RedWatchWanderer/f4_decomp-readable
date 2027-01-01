@@ -29,6 +29,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "BSTEventSource.h"
 #include "NiPointer.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140afb3f0  game/interface/menus/BarterMenu.cpp:496
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -44,7 +45,6 @@ class HandleManager;
 class InventoryUserUIInterfaceEntry;
 class NiAVObject;
 class TESBoundObject;
-class TESObjectREFR;
 class UIMessage;
 struct BSActiveGraphIfInactiveEvent;
 struct InvInterfaceStateChangeEvent;
@@ -249,15 +249,6 @@ public:
 template <class T> struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, template <class> class RefCountPolicy> class BSTSmartPointer { public: T* pPtr; };
 class TESBoundObject : public TESForm { public: uint8_t unknown020[0x48]; };
-class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-    public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
-    public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner
-{
-public:
-    uint8_t unknown060[0x60];
-    OBJ_REFR data;
-    uint8_t unknown0f0[0x20];
-};
 
 class BGSInventoryItem
 {

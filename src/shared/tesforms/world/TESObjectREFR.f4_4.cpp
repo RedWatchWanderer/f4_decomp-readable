@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "hknpCollisionTypes.h"
 #include "types/BGSObjectInstanceExtra.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140402d50  shared/tesforms/world/TESObjectREFR.cpp:12522
 
@@ -190,11 +191,6 @@ static inline void UnlockWorld(bhkNPWorld* world, WorldLockMode mode)
         }
     }
 }
-
-class TESObjectREFR {
-public:
-    static void InitModHavok(bhkWorld* world, NiAVObject* scene, const BGSObjectInstanceExtra* mods, bool isActor);
-};
 
 // src: PC_PDB_2019 0x140402d50
 void TESObjectREFR::InitModHavok(bhkWorld* apWorld, NiAVObject* apRoot, const BGSObjectInstanceExtra* apExtra, bool)

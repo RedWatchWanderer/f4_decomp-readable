@@ -5256,12 +5256,6 @@ extern float DEG_5_CombatPath;
 float GetAngleDelta_BGSProcedureActivate(float a, float b);
 float Actor_GetAimHeading(void* form);
 
-struct TESObjectREFR
-{
-    char pad00[0x1a];
-    uint8_t cFormType;               // 0x1a
-};
-
 class CombatPathDestinationFollowActor
 {
 public:

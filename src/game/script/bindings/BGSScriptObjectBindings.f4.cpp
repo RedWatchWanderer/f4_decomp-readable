@@ -584,15 +584,6 @@ public:
     Unknown_Object* pPtr;
 };
 
-// A form; only its identifier is used here.
-class TESObjectREFR
-{
-public:
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-};
 
 // Lookup key: a form identifier and a name.
 struct AnimEvent
@@ -1228,18 +1219,6 @@ struct CachedErrorMessageString : CachedErrorMessageBase
     BSFixedString cachedText;
 };
 
-// A form; only its type code is used here.
-class TESObjectREFR
-{
-public:
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint16_t unk10;
-    uint16_t unk12;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class Unknown_Handle;
 class Unknown_Param;
@@ -1450,15 +1429,6 @@ struct CachedErrorMessageString : CachedErrorMessageBase
 class Unknown_Info;
 class Unknown_Extra;
 
-// A game form; only the type byte is used here.
-struct TESObjectREFR
-{
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint64_t unk10;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class IObjectHandlePolicy
 {
@@ -4486,15 +4456,6 @@ public:
     Unknown_Object* pPtr;
 };
 
-// A form; only its identifier is used here.
-class TESObjectREFR
-{
-public:
-    uint64_t unk00;
-    uint64_t SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-};
 
 // Lookup key: a form identifier and a name.
 struct AnimEvent

@@ -631,12 +631,6 @@ bool BGSLoadGameBuffer::BGSLoadGameBuffer_LoadFormID_TESObjectREFR(TESObjectREFR
 namespace ns_BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5 {
 struct TESForm;
 
-// The reference the cast produces; only the flag word at +0x28 is looked at.
-struct TESObjectREFR
-{
-    char unk00[0x28];
-    unsigned int m_uiRefCount;
-};
 
 // The game's own type descriptors: TESForm (the source type) and the target type.
 extern "C" const unsigned char TESForm_RTTI_Type_Descriptor[];

@@ -5093,10 +5093,6 @@ struct AIProcess {
 };
 
 class TESBoundObject;
-struct TESObjectREFR {
-    uint8_t unk00[0xe0];
-    TESBoundObject* data_pObjectReference;
-};
 
 extern "C" bool AIProcess_ShouldDisableCharController(const AIProcess* self, TESObjectREFR* apFurnitureRef, uint32_t aiFurnitureNum)
 {
@@ -5106,7 +5102,7 @@ extern "C" bool AIProcess_ShouldDisableCharController(const AIProcess* self, TES
     bool bisPerch = TESObjectREFR_IsPerch(apFurnitureRef);
     void* rcx;
     if (TESObjectREFR_IsFurniture(apFurnitureRef)) {
-        rcx = apFurnitureRef->data_pObjectReference;
+        rcx = apFurnitureRef->data.pObjectReference;
     } else {
         rcx = nullptr;
     }

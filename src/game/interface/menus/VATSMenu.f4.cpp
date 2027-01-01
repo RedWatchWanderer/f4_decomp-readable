@@ -1014,78 +1014,6 @@ class VatsEffectTarget;
 
 
 
-// src: PC_PDB_2019 TESObjectREFR (TESForm at +0x0, BSHandleRefObject at +0x20; slot 140 at +0x460 is Get3D)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    virtual void unresolved_vfunc_74();
-    virtual void unresolved_vfunc_75();
-    virtual void unresolved_vfunc_76();
-    virtual void unresolved_vfunc_77();
-    virtual void unresolved_vfunc_78();
-    virtual void unresolved_vfunc_79();
-    virtual void unresolved_vfunc_80();
-    virtual void unresolved_vfunc_81();
-    virtual void unresolved_vfunc_82();
-    virtual void unresolved_vfunc_83();
-    virtual void unresolved_vfunc_84();
-    virtual void unresolved_vfunc_85();
-    virtual void unresolved_vfunc_86();
-    virtual void unresolved_vfunc_87();
-    virtual void unresolved_vfunc_88();
-    virtual void unresolved_vfunc_89();
-    virtual void unresolved_vfunc_90();
-    virtual void unresolved_vfunc_91();
-    virtual void unresolved_vfunc_92();
-    virtual void unresolved_vfunc_93();
-    virtual void unresolved_vfunc_94();
-    virtual void unresolved_vfunc_95();
-    virtual void unresolved_vfunc_96();
-    virtual void unresolved_vfunc_97();
-    virtual void unresolved_vfunc_98();
-    virtual void unresolved_vfunc_99();
-    virtual void unresolved_vfunc_100();
-    virtual void unresolved_vfunc_101();
-    virtual void unresolved_vfunc_102();
-    virtual void unresolved_vfunc_103();
-    virtual void unresolved_vfunc_104();
-    virtual void unresolved_vfunc_105();
-    virtual void unresolved_vfunc_106();
-    virtual void unresolved_vfunc_107();
-    virtual void unresolved_vfunc_108();
-    virtual void unresolved_vfunc_109();
-    virtual void unresolved_vfunc_110();
-    virtual void unresolved_vfunc_111();
-    virtual void unresolved_vfunc_112();
-    virtual void unresolved_vfunc_113();
-    virtual void unresolved_vfunc_114();
-    virtual void unresolved_vfunc_115();
-    virtual void unresolved_vfunc_116();
-    virtual void unresolved_vfunc_117();
-    virtual void unresolved_vfunc_118();
-    virtual void unresolved_vfunc_119();
-    virtual void unresolved_vfunc_120();
-    virtual void unresolved_vfunc_121();
-    virtual void unresolved_vfunc_122();
-    virtual void unresolved_vfunc_123();
-    virtual void unresolved_vfunc_124();
-    virtual void unresolved_vfunc_125();
-    virtual void unresolved_vfunc_126();
-    virtual void unresolved_vfunc_127();
-    virtual void unresolved_vfunc_128();
-    virtual void unresolved_vfunc_129();
-    virtual void unresolved_vfunc_130();
-    virtual void unresolved_vfunc_131();
-    virtual void unresolved_vfunc_132();
-    virtual void unresolved_vfunc_133();
-    virtual void unresolved_vfunc_134();
-    virtual void unresolved_vfunc_135();
-    virtual void unresolved_vfunc_136();
-    virtual void unresolved_vfunc_137();
-    virtual void unresolved_vfunc_138();
-    virtual void unresolved_vfunc_139();
-    virtual NiAVObject* Get3D() const;   // slot 140 (+0x460); src: PC_PDB_2019 0x140405e50
-};
 
 // src: PC_PDB_2019 BSTSmartPointerIntrusiveRefCount
 template <class T>
@@ -1731,33 +1659,6 @@ class BSPointerHandle : public Handle
 
 
 
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    // Placeholders for the TESObjectREFR virtual slots before IsDead (keep the slot offsets).
-    virtual void Unused250(), Unused258(), Unused260(), Unused268(), Unused270(), Unused278();
-    virtual void Unused280(), Unused288(), Unused290(), Unused298(), Unused2A0(), Unused2A8();
-    virtual void Unused2B0(), Unused2B8(), Unused2C0(), Unused2C8(), Unused2D0(), Unused2D8();
-    virtual void Unused2E0(), Unused2E8(), Unused2F0(), Unused2F8(), Unused300(), Unused308();
-    virtual void Unused310(), Unused318(), Unused320(), Unused328(), Unused330(), Unused338();
-    virtual void Unused340(), Unused348(), Unused350(), Unused358(), Unused360(), Unused368();
-    virtual void Unused370(), Unused378(), Unused380(), Unused388(), Unused390(), Unused398();
-    virtual void Unused3A0(), Unused3A8(), Unused3B0(), Unused3B8(), Unused3C0(), Unused3C8();
-    virtual void Unused3D0(), Unused3D8(), Unused3E0(), Unused3E8(), Unused3F0(), Unused3F8();
-    virtual void Unused400(), Unused408(), Unused410(), Unused418(), Unused420(), Unused428();
-    virtual void Unused430(), Unused438(), Unused440(), Unused448(), Unused450(), Unused458();
-    virtual void Unused460(), Unused468(), Unused470(), Unused478(), Unused480(), Unused488();
-    virtual void Unused490(), Unused498(), Unused4A0(), Unused4A8(), Unused4B0(), Unused4B8();
-    virtual void Unused4C0(), Unused4C8(), Unused4D0(), Unused4D8(), Unused4E0(), Unused4E8();
-    virtual void Unused4F0(), Unused4F8(), Unused500(), Unused508(), Unused510(), Unused518();
-    virtual void Unused520(), Unused528(), Unused530(), Unused538(), Unused540(), Unused548();
-    virtual void Unused550(), Unused558(), Unused560(), Unused568(), Unused570(), Unused578();
-    virtual void Unused580(), Unused588(), Unused590(), Unused598(), Unused5A0(), Unused5A8();
-    virtual void Unused5B0(), Unused5B8(), Unused5C0(), Unused5C8(), Unused5D0(), Unused5D8();
-    virtual void Unused5E0(), Unused5E8(), Unused5F0(), Unused5F8();
-    virtual bool IsDead(bool abNotEssential) const;   // +0x600
-};
 
 // One slot of the global reference handle table (names are guesses).
 struct HandleEntry

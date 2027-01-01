@@ -700,11 +700,6 @@ uint32_t AIProcess_GetPackageEvaluateHour_Slot::AIProcess_GetPackageEvaluateHour
 // @f4 0x140e29280  game/ai/AIProcess.cpp:634
 namespace ns_AIProcess_SetLocationForPackage {
 class Actor;
-struct TESObjectREFR
-{
-    uint8_t unk00[0x28];
-    uint32_t m_uiRefCount;
-};
 
 class TESPackage;
 struct AIProcess
@@ -2958,11 +2953,6 @@ struct Handle {
     uint32_t iBits;
 };
 
-// An object with flag bits at +0x28.  src: reasoned name
-struct TESObjectREFR {
-    char unknown000[0x28];
-    uint32_t m_uiRefCount;
-};
 
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
@@ -3043,11 +3033,6 @@ struct Handle {
     uint32_t iBits;
 };
 
-// An object with flag bits at +0x28.  src: reasoned name
-struct TESObjectREFR {
-    char unknown000[0x28];
-    uint32_t m_uiRefCount;
-};
 
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);

@@ -7800,14 +7800,12 @@ void AIProcess::AIProcess_SetProcedureEvalTimer(float afTime)
 namespace ns_AIProcess_FinishDying {
 // src: PC_PDB_2019 0x140e3c000
 class TESForm;
-class TESObjectREFR;
 class ExtraDataList;
 class Actor;
 class Calendar;
 class bhkWorld;
 extern "C" float Calendar_GetHour(void* p);
 extern "C" Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
-class TESObjectREFR { public: virtual NiAVObject* Get3D() const; };
 class TESForm { public: void SetHavokDeath(bool b); };
 class ExtraDataList { public: void SetRagDollData(TESObjectREFR* p); };
 class Calendar { public: float GetTimeScale() const; };

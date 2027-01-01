@@ -10536,11 +10536,6 @@ extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
 class BGSInventoryList;
-struct TESObjectREFR
-{
-    uint8_t unk00[0xf8];
-    BGSInventoryList* pInventoryList;
-};
 
 extern "C" void TESObjectREFR_ForEachEquippedItem_DispelWornItemEnchantsVisitor(TESObjectREFR* self, void* arFunctor)
 {
@@ -10566,11 +10561,6 @@ extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
 class BGSInventoryList;
-struct TESObjectREFR
-{
-    uint8_t unk00[0xf8];
-    BGSInventoryList* pInventoryList;
-};
 
 extern "C" void TESObjectREFR_ForEachEquippedItem_FindEquippedWeaponMagicItemFunctor(TESObjectREFR* self, void* arFunctor)
 {

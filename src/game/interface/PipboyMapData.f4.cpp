@@ -3187,11 +3187,6 @@ public:
 // The kit's TESObjectREFR.h and Actor.h are flag-only under Q5 and include BSPointerHandle.h, so private layouts
 // carry the PDB base sizes here.
 // src: PDB 1.10.155 (classes TESObjectREFR, Actor and PlayerCharacter: bases and sizes)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint8_t unknown030[0xe0];
-};
 
 
 // src: PDB 1.10.155 (class PlayerCharacter: primary base, QPlayerMapMarker and QLastUsedPowerArmor (the handles by value),
@@ -3651,11 +3646,6 @@ public:
 // The kit's TESObjectREFR.h and Actor.h are flag-only under Q5 and include BSPointerHandle.h, so private layouts
 // carry the PDB base sizes here.
 // src: PDB 1.10.155 (classes TESObjectREFR, Actor and PlayerCharacter: bases and sizes)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    uint8_t unknown030[0xe0];
-};
 
 
 // src: PDB 1.10.155 (class PlayerCharacter: primary base, QLastUsedPowerArmor (the handle by value) and

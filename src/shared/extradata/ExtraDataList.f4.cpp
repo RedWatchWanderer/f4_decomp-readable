@@ -4722,14 +4722,6 @@ public:
 };
 
 class TESFileArray;
-class TESObjectREFR
-{
-public:
-    void* pVTable;
-    TESFileArray* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-};
 
 
 class ExtraPowerLinks : public BSExtraData

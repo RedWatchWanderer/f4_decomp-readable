@@ -1516,28 +1516,6 @@ struct OBJ_REFR
 class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
-class TESObjectREFR : public TESForm,
-                      public BSHandleRefObject,
-                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-                      public BSTEventSink<BSAnimationGraphEvent>,
-                      public BSTEventSink<BGSInventoryListEvent::Event>,
-                      public IAnimationGraphManagerHolder,
-                      public IKeywordFormBase,
-                      public ActorValueOwner,
-                      public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
-{
-public:
-    void SetLocationOnReference(const NiPoint3& akPos);
-
-    TESObjectCELL* pParentCell;   // +B8
-    OBJ_REFR data;                // +C0
-    LOADED_REF_DATA* pLoadedData;            // +F0 (LOADED_REF_DATA*)
-    BGSInventoryList* pInventoryList;         // +F8 (BGSInventoryList*)
-    ExtraDataList* spExtraList;            // +100 (BSTSmartPointer<ExtraDataList>)
-    unsigned short usRefScale;    // +108
-    unsigned char eModelState;    // +10A
-    bool bPredestroyed;           // +10B
-};
 
 
 class ActorState

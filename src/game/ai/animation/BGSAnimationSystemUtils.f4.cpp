@@ -53,6 +53,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/NiCamera.h"
 #include "types/BGSAction.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x140f90350  game/ai/animation/BGSAnimationSystemUtils.cpp:192
 namespace ns_BGSAnimationSystemUtils_InitSDM {
@@ -3820,12 +3821,6 @@ public:
     virtual ~TESObjectREFRInterveningBases();
 
     uint8_t unknown028[0x28];
-};
-
-class TESObjectREFR : public TESForm, public TESObjectREFRInterveningBases, public IKeywordFormBase
-{
-public:
-    uint8_t unknown058[0x110 - 0x58];
 };
 
 class Actor : public TESObjectREFR

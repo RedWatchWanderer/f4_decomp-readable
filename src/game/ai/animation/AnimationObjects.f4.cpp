@@ -916,77 +916,6 @@ public:
 class TESObjectANIO;
 class QueuedAnimationObject;
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    virtual void Predestroy();
-    virtual void GetEditorLocation();
-    virtual void GetEditorLocation1();
-    virtual void ForceEditorLocation();
-    virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack();
-    virtual void SetDialogueWithPlayer();
-    virtual void GetFullLODRef();
-    virtual void GetFullLODRefConst();
-    virtual void GetSequencer();
-    virtual void QCanUpdateSync();
-    virtual void GetAllowPromoteToPersistent();
-    virtual void HasKeywordHelper();
-    virtual void CheckForCurrentAliasPackage();
-    virtual void GetCurrentScene();
-    virtual void SetCurrentScene();
-    virtual void UpdateInDialogue();
-    virtual void GetExclusiveBranch();
-    virtual void SetExclusiveBranch();
-    virtual void PauseCurrentDialogue();
-    virtual void SetActorCause();
-    virtual void GetActorCause();
-    virtual void GetStartingAngle();
-    virtual void GetStartingLocation();
-    virtual void SetStartingPosition();
-    virtual void UpdateRefLight();
-    virtual void RemoveItem();
-    virtual void RemoveByType();
-    virtual void EquipItem();
-    virtual void UnequipItem();
-    virtual void AddObjectToContainer();
-    virtual void GetWornItem();
-    virtual void GetInventoryItemCount();
-    virtual void RemoveAllItems();
-    virtual void MoveHavok();
-    virtual void GetLinearVelocity();
-    virtual void SetActionComplete();
-    virtual void SetMovementComplete();
-    virtual void Disable();
-    virtual void ResetInventory();
-    virtual void GetWorldSpace();
-    virtual void GetCurrentLocation();
-    virtual void GetActorValueOwner();
-    virtual void GetKeywordFormBase();
-    virtual void IsCrimeToActivate();
-    virtual void GetBoundMin();
-    virtual void GetBoundMax();
-    virtual void GetScale();
-    virtual void SetScale();
-    virtual void IsRefInWater();
-    virtual void IsRefUnderwater();
-    virtual void GetWaterLevel();
-    virtual void GetSubmergedLevel();
-    virtual void GetRef3DLoaded();
-    virtual void SetRef3DLoaded();
-    virtual void Load3D();
-    virtual void Release3D();
-    virtual void Set3D();
-    virtual void Set3DUpdateFlag();
-    virtual void Clear3DUpdateFlag();
-    virtual void ClearAll3DUpdateFlags();
-    virtual void Get3DUpdateFlag();
-    virtual void Set3DPosition();
-    virtual void Set3DRotation();
-    virtual void Update3D();
-    virtual void GetCurrent3D();
-    virtual NiAVObject* Get3D() const;
-};
-
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -1489,12 +1418,6 @@ public:
     virtual ~TESForm();
 
     static TESForm* GetFormByNumericID(unsigned int auiFormID);
-};
-
-class TESObjectREFR : public TESForm {
-public:
-    char pad08[0x28 - 8];
-    uint32_t m_uiRefCount;   // 28
 };
 
 class TESObjectANIO : public TESForm {

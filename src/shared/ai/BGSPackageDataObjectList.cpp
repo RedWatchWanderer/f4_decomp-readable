@@ -338,13 +338,6 @@ Handle ObjectListItem::ObjectListItem_GetRefOrContainer()
 namespace ns_ObjectListItem_GetObjectA {
 
 
-// src: modding community (TESObjectREFR::baseForm at +0xE0)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    char unk030[0xE0 - 0x30];
-    TESForm* baseForm;  // E0
-};
 
 // src: modding community (ObjectRefHandle, a 32-bit handle into the reference table)
 class BSPointerHandle_TESObjectREFR
@@ -385,7 +378,7 @@ TESForm* ObjectListItem::GetTargetBaseObject(void* arContext)
         NiPointer<TESObjectREFR> spref;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(target, spref);
         if (spref) {
-            base = spref->baseForm;
+            base = spref->data.pObjectReference;
         }
     }
     return base;

@@ -61,6 +61,7 @@
 #include "types/BSNavmeshWaypoint.h"
 #include "types/BSNavmeshGrid.h"
 #include "types/BSPathingCell.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1424d75d0  bspathfinding/BSDynamicNavmesh.cpp:877
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -75,7 +76,6 @@ namespace ns_DynamicNavmesh_UpdateNavmeshTransformsForObject {
 
 class BSNavmeshObstacleData;
 class NavMesh;
-class TESObjectREFR;
 
 // src: PDB 1.10.155 (enumeration MEM_CONTEXT, the enumerator the code sets)
 enum MEM_CONTEXT
@@ -228,16 +228,6 @@ public:
 
 // src: PDB 1.10.155 (class, members at their offsets, the size, 0x10; the flag-only kit TESObjectREFR header
 // carries no member list, so the form id accessor is written here with the PDB's member)
-class TESObjectREFR
-{
-public:
-    unsigned int GetFormID() const { return iFormID; }
-
-private:
-    uint8_t unknown000[0x14]; // 00
-    unsigned int iFormID;     // 14
-    uint8_t unknown018[0x110 - 0x18]; // 18
-};
 
 // src: PDB 1.10.155 (class, members at their offsets and QTimeMS, the size, 0x40)
 class BSTimer
@@ -384,9 +374,6 @@ public:
     uint32_t iFormID;
 };
 
-// src: PC_PDB_2019 (class name)
-class TESObjectREFR : public TESForm {
-};
 
 // src: PC_PDB_2019 (class name)
 template <class T, class Allocator = BSTArrayHeapAllocator>

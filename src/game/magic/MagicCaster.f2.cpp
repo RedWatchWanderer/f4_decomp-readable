@@ -541,12 +541,6 @@ float MagicCaster::GetCurrentSpellCost()
 
 // @f4 0x140c684e0  game/magic/MagicCaster.cpp:1165
 namespace ns_MagicCaster_CheckPotentialTouchTarget {
-class TESObjectREFR
-{
-public:
-    float GetDistanceFromReference(const TESObjectREFR* apRef, bool abDisabled, bool abSameSpace) const;
-    float GetScale() const;
-};
 
 class Actor : public TESObjectREFR
 {

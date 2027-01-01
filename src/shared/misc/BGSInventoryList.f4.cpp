@@ -326,13 +326,6 @@ public:
 
 
 
-// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    // src: PC_PDB_2019 0x1403fe4f0
-    const BGSEquipSlot* GetEquipSlot(BGSEquipIndex aEquipIndex) const;
-};
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 // Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
@@ -1632,12 +1625,6 @@ class BSPointerHandle : public Handle
 
 
 
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    const BGSEquipSlot* GetEquipSlot(BGSEquipIndex aiEquipIndex) const;   // src: PC_PDB_2019 0x1403fe4f0
-};
 
 class BGSInventoryItem
 {
