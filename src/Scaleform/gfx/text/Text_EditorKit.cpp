@@ -2211,9 +2211,9 @@ struct CompositionString
 
 unsigned __int64 Scaleform_Render_Text_Paragraph_GetLength(void*);
 
-void Scaleform_GFx_Text_CompositionString_GetLength(CompositionString* apArg1)
+unsigned __int64 Scaleform_GFx_Text_CompositionString_GetLength(CompositionString* apArg1)
 {
-    Scaleform_Render_Text_Paragraph_GetLength(apArg1->String);
+    return Scaleform_Render_Text_Paragraph_GetLength(apArg1->String);
 }
 }   // namespace ns_Scaleform_GFx_Text_CompositionString_GetLength
 

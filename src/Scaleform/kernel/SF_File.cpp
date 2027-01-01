@@ -269,10 +269,10 @@ public:
 
 void Scaleform_BufferedFile_FlushBuffer();
 
-void Scaleform_BufferedFile_ChangeSize(BufferedFile* apThis, int newSize)
+bool Scaleform_BufferedFile_ChangeSize(BufferedFile* apThis, int newSize)
 {
 	Scaleform_BufferedFile_FlushBuffer();
-	apThis->pFile->ChangeSize((unsigned int)newSize);
+	return apThis->pFile->ChangeSize((unsigned int)newSize);
 }
 }   // namespace ns_Scaleform_BufferedFile_ChangeSize
 
@@ -312,7 +312,7 @@ struct BufferedFile
     uint32_t BufferMode;
 };
 
-void Scaleform_BufferedFile_Close(BufferedFile* object)
+bool Scaleform_BufferedFile_Close(BufferedFile* object)
 {
     switch (object->BufferMode)
     {
@@ -321,10 +321,9 @@ void Scaleform_BufferedFile_Close(BufferedFile* object)
         break;
     case 2:
         Scaleform_BufferedFile_FlushBuffer(object);
-        object->pFile->Close();
-        return;
+        return object->pFile->Close();
     }
-    object->pFile->Close();
+    return object->pFile->Close();
 }
 }   // namespace ns_Scaleform_BufferedFile_Close
 
@@ -361,10 +360,10 @@ public:
 
 void Scaleform_BufferedFile_FlushBuffer();
 
-void Scaleform_BufferedFile_Flush(BufferedFile* apThis)
+bool Scaleform_BufferedFile_Flush(BufferedFile* apThis)
 {
 	Scaleform_BufferedFile_FlushBuffer();
-	apThis->pFile->Flush();
+	return apThis->pFile->Flush();
 }
 }   // namespace ns_Scaleform_BufferedFile_Flush
 

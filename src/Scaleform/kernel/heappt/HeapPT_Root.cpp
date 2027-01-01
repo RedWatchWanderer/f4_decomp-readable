@@ -665,9 +665,9 @@ struct SysAllocPaged
 };
 
 
-void Scaleform_HeapPT_SysAllocWrapper_GetFootprint(SysAllocWrapper* apArg1)
+unsigned __int64 Scaleform_HeapPT_SysAllocWrapper_GetFootprint(SysAllocWrapper* apArg1)
 {
-    apArg1->pSysAlloc->GetFootprint();
+    return apArg1->pSysAlloc->GetFootprint();
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_GetFootprint
 
@@ -815,9 +815,9 @@ struct SysAllocPaged
 };
 
 
-void Scaleform_HeapPT_SysAllocGranulator_GetSize(SysAllocGranulator* apArg1)
+unsigned __int64 Scaleform_HeapPT_SysAllocGranulator_GetSize(SysAllocGranulator* apArg1)
 {
-    apArg1->pGranulator->pSysAlloc->GetSize();
+    return apArg1->pGranulator->pSysAlloc->GetSize();
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetSize
 

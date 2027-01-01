@@ -802,11 +802,10 @@ struct vc0 {
 };
 
 
-void MovementAgentPathFollowerVirtual_IsMoving(__int64 self)
+bool MovementAgentPathFollowerVirtual_IsMoving(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->IsPathing();
-    return;
+    return ((vc0*)((__int64)(self)))->IsPathing();
 }
 
 // @f4 0x142542e60  bspathfinding/MovementAgentPathFollowerVirtual.cpp:609

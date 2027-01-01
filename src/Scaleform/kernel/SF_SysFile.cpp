@@ -184,12 +184,12 @@ struct DelegatedFile {
     uint64_t unk08;  // 08
     File* pFile;  // 10
 
-    void Scaleform_DelegatedFile_BytesAvailable();
+    int Scaleform_DelegatedFile_BytesAvailable();
 };
 
-void DelegatedFile::Scaleform_DelegatedFile_BytesAvailable()
+int DelegatedFile::Scaleform_DelegatedFile_BytesAvailable()
 {
-    pFile->BytesAvailable();
+    return pFile->BytesAvailable();
 }
 }   // namespace ns_Scaleform_DelegatedFile_BytesAvailable
 
@@ -266,9 +266,9 @@ struct ForwardHolder {
     ForwardTarget* target;
 };
 
-void Scaleform_DelegatedFile_Close(ForwardHolder* holder)
+bool Scaleform_DelegatedFile_Close(ForwardHolder* holder)
 {
-    holder->target->Close();
+    return holder->target->Close();
 }
 
 // @f4 0x14235ea30  Scaleform/kernel/SF_SysFile.cpp:142

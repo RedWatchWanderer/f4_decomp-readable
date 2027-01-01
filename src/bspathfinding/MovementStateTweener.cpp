@@ -549,10 +549,10 @@ struct ContainerAllocatorFunctor {
 
 struct BSTArrayHeapAllocator;
 
-void MovementStateTweener_DoGetAnimationSpeed(BSTArrayHeapAllocator* allocator)
+float MovementStateTweener_DoGetAnimationSpeed(BSTArrayHeapAllocator* allocator)
 {
     ContainerAllocatorFunctor* functor = *(ContainerAllocatorFunctor**)((uint8_t*)allocator - 8);
-    functor->DoGetAnimationSpeed();
+    return functor->DoGetAnimationSpeed();
 }
 
 // @f4 0x14254dfb0  bspathfinding/MovementStateTweener.cpp:214
@@ -569,10 +569,10 @@ struct VirtualOwner {
 };
 
 // MovementStateTweener_DoGetCurrentSpeed: forwards to the object whose pointer sits just before this sub-object.  src: reasoned name (placeholder kept)
-void MovementStateTweener_DoGetCurrentSpeed(char* self)
+float MovementStateTweener_DoGetCurrentSpeed(char* self)
 {
     VirtualOwner* owner = *(VirtualOwner**)(self - 8);
-    owner->DoGetCurrentSpeed();
+    return owner->DoGetCurrentSpeed();
 }
 
 // @f4 0x14254dfd0  bspathfinding/MovementStateTweener.cpp:221

@@ -147773,7 +147773,7 @@
 },
 {
 "address":"0x1424e5aa0",
-"symbol":"?BSTArray_InitialReserve_BSNavmeshObstacleData@ns_BSTArray_InitialReserve_BSNavmeshObstacleData@@YAXPEAUBSTArrayWithHeapAllocator@1@I@Z",
+"symbol":"?BSTArray_InitialReserve_BSNavmeshObstacleData@ns_BSTArray_InitialReserve_BSNavmeshObstacleData@@YA_NPEAUBSTArrayWithHeapAllocator@1@I@Z",
 "size":49
 },
 {
@@ -161753,7 +161753,7 @@
 },
 {
 "address":"0x142534280",
-"symbol":"?BSTHashMapBase_Remove_BSPathingRequest_BSTArray@ns_BSTHashMapBase_Remove_BSPathingRequest_BSTArray@@YAXPEAUPathingRequestHashMap@1@PEAPEBUPathingRequest@1@@Z",
+"symbol":"?BSTHashMapBase_Remove_BSPathingRequest_BSTArray@ns_BSTHashMapBase_Remove_BSPathingRequest_BSTArray@@YA_NPEAUPathingRequestHashMap@1@PEAPEBUPathingRequest@1@@Z",
 "size":74
 },
 {

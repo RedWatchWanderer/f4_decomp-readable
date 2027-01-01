@@ -4260,9 +4260,9 @@ struct ShapeDataInterface
 };
 
 
-void Scaleform_Render_MorphInterpolator_GetStrokeStyleCount(MorphInterpolator* apArg1)
+unsigned int Scaleform_Render_MorphInterpolator_GetStrokeStyleCount(MorphInterpolator* apArg1)
 {
-    apArg1->pShapeData->GetStrokeStyleCount();
+    return apArg1->pShapeData->GetStrokeStyleCount();
 }
 }   // namespace ns_Scaleform_Render_MorphInterpolator_GetStrokeStyleCount
 
@@ -4275,7 +4275,7 @@ struct ShapeMeshProvider
 {
     uint8_t pad0[0x58];
     ShapeDataInterface* pShapeData; // +0x58
-    void GetStrokeStyleCount();
+    unsigned int GetStrokeStyleCount();
 };
 
 struct ShapeDataInterface
@@ -4287,9 +4287,9 @@ struct ShapeDataInterface
 };
 
 
-void ShapeMeshProvider::GetStrokeStyleCount()
+unsigned int ShapeMeshProvider::GetStrokeStyleCount()
 {
-    pShapeData->GetStrokeStyleCount();
+    return pShapeData->GetStrokeStyleCount();
 }
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetStrokeStyleCount
 

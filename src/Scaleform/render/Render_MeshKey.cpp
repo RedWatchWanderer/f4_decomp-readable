@@ -1312,13 +1312,13 @@ struct MeshKeySet
 	void* pManager;                  // 18
 	MeshProvider_KeySupport* pDelegate;  // 20
 
-	void Scaleform_Render_MeshKeySet_GetLayerCount();
+	unsigned int Scaleform_Render_MeshKeySet_GetLayerCount();
 };
 
 // Forwards to slot 9 of the shared part's interface.
-void MeshKeySet::Scaleform_Render_MeshKeySet_GetLayerCount()
+unsigned int MeshKeySet::Scaleform_Render_MeshKeySet_GetLayerCount()
 {
-	pDelegate->m_interface.GetLayerCount();
+	return pDelegate->m_interface.GetLayerCount();
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetLayerCount
 

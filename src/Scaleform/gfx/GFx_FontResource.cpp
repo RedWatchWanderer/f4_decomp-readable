@@ -9777,7 +9777,7 @@ struct FontDataBound {
     Font* pFont;
 };
 
-void Scaleform_GFx_FontDataBound_GetGlyphShapeCount(FontDataBound* self) { self->pFont->GetGlyphShapeCount(); }
+unsigned int Scaleform_GFx_FontDataBound_GetGlyphShapeCount(FontDataBound* self) { return self->pFont->GetGlyphShapeCount(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetGlyphShapeCount
 
 // @f4 0x14230b420  Scaleform/gfx/GFx_FontResource.cpp:1527
@@ -10517,7 +10517,7 @@ struct FontDataBound {
     Font* pFont;
 };
 
-void Scaleform_GFx_FontDataBound_GetNominalGlyphHeight(FontDataBound* self) { self->pFont->GetNominalGlyphHeight(); }
+float Scaleform_GFx_FontDataBound_GetNominalGlyphHeight(FontDataBound* self) { return self->pFont->GetNominalGlyphHeight(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetNominalGlyphHeight
 
 // @f4 0x14230bd50  Scaleform/render/Render_Font.h:291
@@ -10557,7 +10557,7 @@ struct FontDataBound {
     Font* pFont;
 };
 
-void Scaleform_GFx_FontDataBound_GetNominalGlyphWidth(FontDataBound* self) { self->pFont->GetNominalGlyphWidth(); }
+float Scaleform_GFx_FontDataBound_GetNominalGlyphWidth(FontDataBound* self) { return self->pFont->GetNominalGlyphWidth(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetNominalGlyphWidth
 
 // @f4 0x14230bd70  Scaleform/gfx/GFx_FontCompactor.h:268
@@ -11337,12 +11337,12 @@ struct FontDataBound {
     uint64_t hRef_pFontHandle;  // 30
     Font* pFont;  // 38
 
-    void Scaleform_GFx_FontDataBound_GetTextureGlyphHeight();
+    float Scaleform_GFx_FontDataBound_GetTextureGlyphHeight();
 };
 
-void FontDataBound::Scaleform_GFx_FontDataBound_GetTextureGlyphHeight()
+float FontDataBound::Scaleform_GFx_FontDataBound_GetTextureGlyphHeight()
 {
-    pFont->GetTextureGlyphHeight();
+    return pFont->GetTextureGlyphHeight();
 }
 }   // namespace ns_Scaleform_GFx_FontDataBound_GetTextureGlyphHeight
 
@@ -11506,7 +11506,7 @@ struct FontDataBound {
     Font* pFont;
 };
 
-void Scaleform_GFx_FontDataBound_HasVectorOrRasterGlyphs(FontDataBound* self) { self->pFont->HasVectorOrRasterGlyphs(); }
+bool Scaleform_GFx_FontDataBound_HasVectorOrRasterGlyphs(FontDataBound* self) { return self->pFont->HasVectorOrRasterGlyphs(); }
 }   // namespace ns_Scaleform_GFx_FontDataBound_HasVectorOrRasterGlyphs
 
 // @f4 0x14230c160  Scaleform/gfx/GFx_FontResource.cpp:1561

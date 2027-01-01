@@ -499,12 +499,12 @@ struct MovementStateFollowPath_DoGetAnimationSpeed_Outer
 
 struct MovementStateFollowPath_DoGetAnimationSpeed_Inner
 {
-    void MovementStateFollowPath_DoGetAnimationSpeed();
+    float MovementStateFollowPath_DoGetAnimationSpeed();
 };
 
-void MovementStateFollowPath_DoGetAnimationSpeed_Inner::MovementStateFollowPath_DoGetAnimationSpeed()
+float MovementStateFollowPath_DoGetAnimationSpeed_Inner::MovementStateFollowPath_DoGetAnimationSpeed()
 {
-    reinterpret_cast<MovementStateFollowPath_DoGetAnimationSpeed_Outer*>(reinterpret_cast<char*>(this) - 8)->target->DoGetAnimationSpeed();
+    return reinterpret_cast<MovementStateFollowPath_DoGetAnimationSpeed_Outer*>(reinterpret_cast<char*>(this) - 8)->target->DoGetAnimationSpeed();
 }
 
 // @f4 0x14254ee30  bspathfinding/MovementStateFollowPath.cpp:200
@@ -528,12 +528,12 @@ struct MovementStateFollowPath_DoGetCurrentSpeed_Outer
 
 struct MovementStateFollowPath_DoGetCurrentSpeed_Inner
 {
-    void MovementStateFollowPath_DoGetCurrentSpeed();
+    float MovementStateFollowPath_DoGetCurrentSpeed();
 };
 
-void MovementStateFollowPath_DoGetCurrentSpeed_Inner::MovementStateFollowPath_DoGetCurrentSpeed()
+float MovementStateFollowPath_DoGetCurrentSpeed_Inner::MovementStateFollowPath_DoGetCurrentSpeed()
 {
-    reinterpret_cast<MovementStateFollowPath_DoGetCurrentSpeed_Outer*>(reinterpret_cast<char*>(this) - 8)->target->DoGetCurrentSpeed();
+    return reinterpret_cast<MovementStateFollowPath_DoGetCurrentSpeed_Outer*>(reinterpret_cast<char*>(this) - 8)->target->DoGetCurrentSpeed();
 }
 
 // @f4 0x14254ee50  bspathfinding/MovementStateFollowPath.cpp:208

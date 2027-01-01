@@ -3632,9 +3632,9 @@ struct BSTArrayWithHeapAllocator : BSTArrayHeapAllocator {
     BSTArrayBase base;
 };
 
-void BSTArray_InitialReserve_BSNavmeshObstacleData(BSTArrayWithHeapAllocator* array, uint32_t aiReserveSize) {
+bool BSTArray_InitialReserve_BSNavmeshObstacleData(BSTArrayWithHeapAllocator* array, uint32_t aiReserveSize) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    BSTArrayBase_InitialReserve(&array->base, allocator, aiReserveSize, 8);
+    return BSTArrayBase_InitialReserve(&array->base, allocator, aiReserveSize, 8);
 }
 }   // namespace ns_BSTArray_InitialReserve_BSNavmeshObstacleData
 

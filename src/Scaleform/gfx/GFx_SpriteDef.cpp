@@ -3735,7 +3735,7 @@ struct SpriteDef {
     MovieDataDef* pMovieDef;
 };
 
-void Scaleform_GFx_SpriteDef_GetSWFFlags(SpriteDef* self) { self->pMovieDef->GetSWFFlags(); }
+unsigned int Scaleform_GFx_SpriteDef_GetSWFFlags(SpriteDef* self) { return self->pMovieDef->GetSWFFlags(); }
 }   // namespace ns_Scaleform_GFx_SpriteDef_GetSWFFlags
 
 // @f4 0x142316830  Scaleform/kernel/sf_array.h:451

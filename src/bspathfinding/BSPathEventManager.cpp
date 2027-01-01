@@ -1288,14 +1288,14 @@ void BSCRC32_GenerateCRC_uint64(unsigned int* apCRC, unsigned __int64 aData, uns
 bool BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(BSTDefaultScatterTable* apKernel, void* apEntries, unsigned int aCRC,
                    const PathingRequest** apKey, const AlwaysMatchFunctor& aFunctor);
 
-void BSTHashMapBase_Remove_BSPathingRequest_BSTArray(PathingRequestHashMap* apThis, const PathingRequest** aKey)
+bool BSTHashMapBase_Remove_BSPathingRequest_BSTArray(PathingRequestHashMap* apThis, const PathingRequest** aKey)
 {
     AlwaysMatchFunctor functor;
     unsigned int aiCRC;
     BSTDefaultScatterTable* kernel = &apThis->ScatterTable;
 
     BSCRC32_GenerateCRC_uint64(&aiCRC, (unsigned __int64)*aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(kernel, kernel->pTable, aiCRC, aKey, functor);
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSPathingRequest_BSTArray(kernel, kernel->pTable, aiCRC, aKey, functor);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BSPathingRequest_BSTArray
 

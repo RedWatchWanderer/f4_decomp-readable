@@ -15489,9 +15489,9 @@ struct MovieDataDef
 };
 
 
-void Scaleform_GFx_MovieDefImpl_GetFrameCount(MovieDefImpl* apArg1)
+unsigned int Scaleform_GFx_MovieDefImpl_GetFrameCount(MovieDefImpl* apArg1)
 {
-    apArg1->pBindData->pDataDef->GetFrameCount();
+    return apArg1->pBindData->pDataDef->GetFrameCount();
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_GetFrameCount
 
