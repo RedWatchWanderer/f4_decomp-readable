@@ -8791,7 +8791,8 @@ struct Object
 
 void Scaleform_ArrayDataBase_Reserve_XMLParser(Scaleform_ArrayDataBase* array, void* arg, uint64_t newCapacity);
 
-void Scaleform_GFx_AS3_XMLParser_StartDoctypeDeclExpatCallback(Object* userData)
+void Scaleform_GFx_AS3_XMLParser_StartDoctypeDeclExpatCallback(Object* userData, const char* doctypeName, const char* sysid, const char* pubid,
+    int has_internal_subset)
 {
     uint64_t count = userData->entries.Size;
     void* arg = userData->arg;

@@ -101,7 +101,7 @@ void hkbLuaBase::closeLuaDebugger(void* vL)
 }
 
 // @f4 0x141a02b80  Havok/behavior/script/hkbscriptinit.cxx:106
-bool hkbLuaBase_isLuaDebuggerConnected()
+bool hkbLuaBase_isLuaDebuggerConnected(void* vL)
 {
     return false;
 }

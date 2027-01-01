@@ -56,6 +56,8 @@
 #include "layout/hkRefPtr_hkbBehaviorGraph.h"
 #include "layout/hkRefPtr_hknpPhysicsSystem.h"
 
+namespace BShkbUtils { struct SavedLookAtModifierData; }
+
 // @f4 0x141636e10  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_SavedDirectAtModifierData {
 struct ValueHandle;
@@ -12025,7 +12027,7 @@ void BSTScatterTableKernel_NoOpFunctor_SavedLayerGeneratorData()
 
 // @f4 0x1416428c0  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_SavedLookAtModifierData()
+void BSTScatterTableKernel_NoOpFunctor_SavedLookAtModifierData(const BSFixedString&, const BShkbUtils::SavedLookAtModifierData&)
 {
 }
 

@@ -8698,12 +8698,12 @@ struct VM
     uint64_t unk00;
     uint64_t unk08;
     StringManager* inner;
-    void GetStackTraceASString(Scaleform_GFx_ASStringNode** slot);
+    void GetStackTraceASString(Scaleform_GFx_ASStringNode** slot, const char* line_pref);
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode* target);
 
-void VM::GetStackTraceASString(Scaleform_GFx_ASStringNode** result)
+void VM::GetStackTraceASString(Scaleform_GFx_ASStringNode** result, const char* line_pref)
 {
     Scaleform_GFx_ASStringNode* incoming = inner->target;
     ++incoming->RefCount;

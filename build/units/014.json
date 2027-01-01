@@ -29484,7 +29484,7 @@
 },
 {
 "address":"0x1420ad310",
-"symbol":"?GetStackTraceASString@VM@ns_Scaleform_GFx_AS3_VM_GetStackTraceASString@@QEAAXPEAPEAUScaleform_GFx_ASStringNode@2@@Z",
+"symbol":"?GetStackTraceASString@VM@ns_Scaleform_GFx_AS3_VM_GetStackTraceASString@@QEAAXPEAPEAUScaleform_GFx_ASStringNode@2@PEBD@Z",
 "size":65
 },
 {
@@ -52607,12 +52607,12 @@
 },
 {
 "address":"0x14217f510",
-"symbol":"?Scaleform_GFx_AS3_InstanceTraits_fl_int_AS3valueOf@ns_Scaleform_GFx_AS3_InstanceTraits_fl_int_AS3valueOf@@YAXPEAX0PEAUSourceValue@1@PEAUValue@1@@Z",
+"symbol":"?Scaleform_GFx_AS3_InstanceTraits_fl_int_AS3valueOf@ns_Scaleform_GFx_AS3_InstanceTraits_fl_int_AS3valueOf@@YAXPEAX0PEAUSourceValue@1@PEAUValue@1@IPEBV3AS3@GFx@Scaleform@@@Z",
 "size":163
 },
 {
 "address":"0x14217f5c0",
-"symbol":"?Scaleform_GFx_AS3_InstanceTraits_fl_uint_AS3valueOf@ns_Scaleform_GFx_AS3_InstanceTraits_fl_uint_AS3valueOf@@YAXPEAX0PEAUValue@1@PEAUVariant@1@@Z",
+"symbol":"?Scaleform_GFx_AS3_InstanceTraits_fl_uint_AS3valueOf@ns_Scaleform_GFx_AS3_InstanceTraits_fl_uint_AS3valueOf@@YAXPEAX0PEAUValue@1@PEAUVariant@1@IPEBV2AS3@GFx@Scaleform@@@Z",
 "size":163
 },
 {
@@ -57274,7 +57274,7 @@
 },
 {
 "address":"0x1421a0880",
-"symbol":"?Scaleform_GFx_AS3_XMLParser_StartDoctypeDeclExpatCallback@ns_Scaleform_GFx_AS3_XMLParser_StartDoctypeDeclExpatCallback@@YAXPEAUObject@1@@Z",
+"symbol":"?Scaleform_GFx_AS3_XMLParser_StartDoctypeDeclExpatCallback@ns_Scaleform_GFx_AS3_XMLParser_StartDoctypeDeclExpatCallback@@YAXPEAUObject@1@PEBD11H@Z",
 "size":98
 },
 {
@@ -83931,12 +83931,12 @@
 },
 {
 "address":"0x142228f20",
-"symbol":"?stopImmediatePropagation@Event@ns_Scaleform_GFx_AS3_Instances_fl_events_Event_stopImmediatePropagation@@QEAAXXZ",
+"symbol":"?stopImmediatePropagation@Event@ns_Scaleform_GFx_AS3_Instances_fl_events_Event_stopImmediatePropagation@@QEAAXAEBVValue@AS3@GFx@Scaleform@@@Z",
 "size":5
 },
 {
 "address":"0x142228f30",
-"symbol":"?stopPropagation@Event@ns_Scaleform_GFx_AS3_Instances_fl_events_Event_stopPropagation@@QEAAXXZ",
+"symbol":"?stopPropagation@Event@ns_Scaleform_GFx_AS3_Instances_fl_events_Event_stopPropagation@@QEAAXAEBVValue@AS3@GFx@Scaleform@@@Z",
 "size":5
 },
 {
@@ -92740,7 +92740,7 @@
 },
 {
 "address":"0x1423d31f0",
-"symbol":"?project@Vector3D@ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_project@@QEAANXZ",
+"symbol":"?project@Vector3D@ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_project@@QEAANAEBVValue@AS3@GFx@Scaleform@@@Z",
 "size":48
 },
 {

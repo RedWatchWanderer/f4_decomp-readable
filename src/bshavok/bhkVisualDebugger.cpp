@@ -24,13 +24,13 @@ void bhkVisualDebugger_KillSDM()
 
 // @f4 0x141dc92c0  bshavok/bhkVisualDebugger.cpp:732
 // Does nothing (an empty override or callback).
-void bhkVisualDebugger_AddWorld()
+void bhkVisualDebugger_AddWorld(bhkWorld& arWorld)
 {
 }
 
 // @f4 0x141dc92d0  bshavok/bhkVisualDebugger.cpp:748
 // Does nothing (an empty override or callback).
-void bhkVisualDebugger_RemoveWorld()
+void bhkVisualDebugger_RemoveWorld(bhkWorld& arWorld)
 {
 }
 

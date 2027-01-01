@@ -64750,12 +64750,12 @@
 "functions":[
 {
 "address":"0x1418f9610",
-"symbol":"?checkConsistencyOfCacheStream@hknpSimulation@@SAXPEAVhknpWorld@@HAEAV?$hkBlockStream@UhknpCollisionCache@@@@AEAVhknpCollisionCacheStream@@_N@Z",
+"symbol":"?checkConsistencyOfCacheStream@hknpSimulation@@SAXPEAVhknpWorld@@HAEAV?$hkBlockStream@UhknpCollisionCache@@@@AEAVhknpCollisionCacheStream@@_NPEAV?$hknpGrid@VRange@hkBlockStreamBase@@@@3@Z",
 "size":3
 },
 {
 "address":"0x1418f9620",
-"symbol":"?hknpSimulation_checkConsistencyOfCacheStream@@YAXXZ",
+"symbol":"?hknpSimulation_checkConsistencyOfCacheStream@@YAXPEAVhknpWorld@@HAEAV?$hkBlockStream@UhknpCollisionCache@@@@AEAVhknpCollisionCacheStream@@_N@Z",
 "size":3
 }
 ],
@@ -77987,7 +77987,7 @@
 },
 {
 "address":"0x141a8c1a0",
-"symbol":"?fireShapeChanged@hknpCharacterProxyInternals@ns_hknpCharacterProxyInternals_fireShapeChanged@@QEAAXXZ",
+"symbol":"?fireShapeChanged@hknpCharacterProxyInternals@ns_hknpCharacterProxyInternals_fireShapeChanged@@QEAAXPEBVhknpShape@@@Z",
 "size":68
 },
 {

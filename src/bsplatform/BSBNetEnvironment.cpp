@@ -50,7 +50,7 @@ void BSPlatform_BSBNetEnvironment_SetToCertification(ServiceConfiguration *, boo
 void BSPlatform_BSBNetEnvironment_ApplyINIOverrides(ServiceConfiguration *);
 
 void BSPlatform_BSBNetEnvironment_SetEnvironment(ServiceConfiguration *configuration, const char *apEnvironment,
-                   bool abAllowINIOverrides, bool abEditor) {
+                   bool abAllowINIOverrides, bool abEditor, int aiIssuerId) {
   if (_stricmp(apEnvironment, "Auto") == 0)
     BSPlatform_BSBNetEnvironment_SetToProduction(configuration, abEditor);
   else if (_stricmp(apEnvironment, "Dev") == 0 || _stricmp(apEnvironment, "Development") == 0 ||

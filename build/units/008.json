@@ -104529,12 +104529,12 @@
 },
 {
 "address":"0x141fbfdb0",
-"symbol":"?hkaSignedQuaternion_handleEndianSignedQuaternion24@@YAXXZ",
+"symbol":"?hkaSignedQuaternion_handleEndianSignedQuaternion24@@YAXPEAE@Z",
 "size":3
 },
 {
 "address":"0x141fbfdc0",
-"symbol":"?hkaSignedQuaternion_handleEndianSignedQuaternion16@@YAXXZ",
+"symbol":"?hkaSignedQuaternion_handleEndianSignedQuaternion16@@YAXPEAE@Z",
 "size":3
 },
 {
@@ -104544,7 +104544,7 @@
 },
 {
 "address":"0x141fbfe00",
-"symbol":"?hkaSignedQuaternion_handleEndianSignedQuaternion40@@YAXXZ",
+"symbol":"?hkaSignedQuaternion_handleEndianSignedQuaternion40@@YAXPEAE@Z",
 "size":3
 },
 {

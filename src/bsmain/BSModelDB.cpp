@@ -28,6 +28,8 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_NiNode.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x141c8d6b0  bsmain/BSModelDB.cpp:41
 namespace ns_BSModelDB_NameContext_ctor {
 extern "C" {
@@ -1001,7 +1003,7 @@ bool BSModelDB_QueuedHandles_TryCompleteTask(ModelAnimationHandles* handles)
 
 // @f4 0x141c8eb60  bsmain/BSModelDB.cpp:100
 // Always false (a trivial override).
-bool BSModelDB_RegisterErrorStream()
+bool BSModelDB_RegisterErrorStream(const BSResource::ID& arID)
 {
     return false;
 }

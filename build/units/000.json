@@ -157567,7 +157567,7 @@
 },
 {
 "address":"0x1416f1200",
-"symbol":"?Find_AnimationSpeedInformationTypes_RequestedSpeed@FloatArray@@QEAAIPEBMI@Z",
+"symbol":"?Find_AnimationSpeedInformationTypes_RequestedSpeed@FloatArray@@QEAAIPEBMIAEBU?$ArrayEqualFunctor@URequestedSpeed@AnimationSpeedInformationTypes@@U12@@@@Z",
 "size":206
 }
 ],
@@ -169445,7 +169445,7 @@
 },
 {
 "address":"0x14161d350",
-"symbol":"?BShkbAnimationGraph_OutputToGamebryo@ns_BShkbAnimationGraph_OutputToGamebryo@@YAF_JG@Z",
+"symbol":"?BShkbAnimationGraph_OutputToGamebryo@ns_BShkbAnimationGraph_OutputToGamebryo@@YAF_JGPEBVhkQsTransformf@@@Z",
 "size":64
 },
 {
@@ -175111,7 +175111,7 @@
 },
 {
 "address":"0x1416428c0",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_SavedLookAtModifierData@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_SavedLookAtModifierData@@YAXAEBVBSFixedString@@AEBUSavedLookAtModifierData@BShkbUtils@@@Z",
 "size":3
 },
 {
@@ -183777,7 +183777,7 @@
 },
 {
 "address":"0x14170e370",
-"symbol":"?BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage@@YAXXZ",
+"symbol":"?BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_BSFixedString_BSTScatterTableDefaultKVStorage@@YAXAEBVBSFixedString@@0@Z",
 "size":3
 },
 {
@@ -201492,7 +201492,7 @@
 },
 {
 "address":"0x141aeefa0",
-"symbol":"?BSGameSound_CalcEnvFastSeekSample@@YAHHHHH_J@Z",
+"symbol":"?BSGameSound_CalcEnvFastSeekSample@@YAHHHHH_JPEBD@Z",
 "size":132
 },
 {

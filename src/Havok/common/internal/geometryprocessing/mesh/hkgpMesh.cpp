@@ -2934,11 +2934,11 @@ struct hkgpMesh
 {
     uint8_t pad0[0x88];
     unsigned char m_hasErrors; // +0x88
-    void reportDuplicatedEdge();
+    void reportDuplicatedEdge(const hkVector4f& a, const hkVector4f& b);
 };
 
 
-void hkgpMesh::reportDuplicatedEdge()
+void hkgpMesh::reportDuplicatedEdge(const hkVector4f& a, const hkVector4f& b)
 {
     m_hasErrors = 1;
 }
@@ -2952,11 +2952,11 @@ struct hkgpMesh
 {
     uint8_t pad0[0x88];
     unsigned char m_hasErrors; // +0x88
-    void reportInvalidEdgeWinding();
+    void reportInvalidEdgeWinding(const hkVector4f& a, const hkVector4f& b);
 };
 
 
-void hkgpMesh::reportInvalidEdgeWinding()
+void hkgpMesh::reportInvalidEdgeWinding(const hkVector4f& a, const hkVector4f& b)
 {
     m_hasErrors = 1;
 }

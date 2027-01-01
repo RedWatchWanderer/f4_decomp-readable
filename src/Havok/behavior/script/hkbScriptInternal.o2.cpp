@@ -51,6 +51,8 @@
 #include "layout/hks_Serializer.h"
 #include "layout/hks_StructProto.h"
 
+namespace hkbInternal { struct lua_State; }
+
 // @f4 0x141a23ec0  Havok/script/vm/virtualmachine/compiler/compilersdcodegenerator.cpp:1114
 namespace ns_hkbInternal_hks_CodeGenerator_onBreak {
 namespace hkbInternal
@@ -13309,7 +13311,7 @@ int hkbInternal::vm_intern_next(hkbInternal::lua_State* s) {
 
 // @f4 0x141a2ddb0  Havok/script/vm/virtualmachine/vm-core.cpp:164
 // Same code as 0x1416dcfd0 (matched). Original name unknown.
-int hkbInternal_hks_next_placeholder()
+int hkbInternal_hks_next_placeholder(hkbInternal::lua_State*)
 {
     return 0;
 }

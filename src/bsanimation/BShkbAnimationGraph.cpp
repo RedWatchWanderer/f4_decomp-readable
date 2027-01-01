@@ -1100,7 +1100,7 @@ void BShkbAnimationGraph::KillNonTransControllers()
 namespace ns_BShkbAnimationGraph_OutputToGamebryo {
 extern void BShkbUtils_SyncSceneGraphs(uint64_t, uint64_t, uint64_t, uint64_t);
 
-short BShkbAnimationGraph_OutputToGamebryo(int64_t self, uint16_t auiNumBones)
+short BShkbAnimationGraph_OutputToGamebryo(int64_t self, uint16_t auiNumBones, const hkQsTransformf* apWorldFromModel)
 {
   if (auiNumBones != 0) {
     BShkbUtils_SyncSceneGraphs((uint64_t)((int64_t)*(short *)(**(int64_t * *)&((fields::BShkbAnimationGraph *)self)->CharacterInstance_m_generatorOutput + 0x34) +

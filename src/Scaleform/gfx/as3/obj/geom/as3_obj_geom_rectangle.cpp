@@ -16762,11 +16762,11 @@ struct Vector3D
     double m48; // +0x48
     double m50; // +0x50
     double m58; // +0x58
-    double project();
+    double project(const Scaleform::GFx::AS3::Value& result);
 };
 
 
-double Vector3D::project()
+double Vector3D::project(const Scaleform::GFx::AS3::Value& result)
 {
     double value = m58;
     double value2 = m48 / m58;

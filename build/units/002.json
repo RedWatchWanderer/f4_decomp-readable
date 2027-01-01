@@ -84109,7 +84109,7 @@
 },
 {
 "address":"0x1425b1d40",
-"symbol":"?BSPlatform_BSBNetEnvironment_SetEnvironment@@YAXPEAUServiceConfiguration@@PEBD_N2@Z",
+"symbol":"?BSPlatform_BSBNetEnvironment_SetEnvironment@@YAXPEAUServiceConfiguration@@PEBD_N2H@Z",
 "size":571
 },
 {
@@ -121515,7 +121515,7 @@
 },
 {
 "address":"0x141b880c0",
-"symbol":"?BSResource_Private_RegisterDefaultLocations@ns_BSResource_Private_RegisterDefaultLocations@@YAXXZ",
+"symbol":"?BSResource_Private_RegisterDefaultLocations@ns_BSResource_Private_RegisterDefaultLocations@@YAX_N@Z",
 "size":74
 },
 {
@@ -121762,7 +121762,7 @@
 },
 {
 "address":"0x141b8f6a0",
-"symbol":"?BSResource_CacheDrive_SetupDrive@@YA_NXZ",
+"symbol":"?BSResource_CacheDrive_SetupDrive@@YA_N_N@Z",
 "size":3
 },
 {

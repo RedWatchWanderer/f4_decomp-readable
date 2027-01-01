@@ -632,7 +632,7 @@ void ScrapHeap::ScrapHeap_Clean()
 
 // @f4 0x141b14810  bscore/ScrapHeap.cpp:690
 // Does nothing (an empty override or callback).
-void ScrapHeap_SetMaxMemory()
+void ScrapHeap_SetMaxMemory(unsigned int auiMaxMemory)
 {
 }
 

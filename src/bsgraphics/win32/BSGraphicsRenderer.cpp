@@ -15721,12 +15721,12 @@ struct Renderer
 {
     uint8_t bindingState[0xa68];
     RenderTarget slots[1];
-    void CopyRenderTargetToTexture(uint32_t slot, ResourceProvider* const* provider, bool immediate);
+    void CopyRenderTargetToTexture(uint32_t slot, ResourceProvider* const* provider, bool immediate, bool acceptSrgbConversion);
 };
 
 extern __declspec(thread) RenderContext* BSGraphics_pContext;
 
-void Renderer::CopyRenderTargetToTexture(uint32_t auiTarget, ResourceProvider* const* provider, bool abMipMaps)
+void Renderer::CopyRenderTargetToTexture(uint32_t auiTarget, ResourceProvider* const* provider, bool abMipMaps, bool acceptSrgbConversion)
 {
     RenderResource* presource;
     ResourceProvider* source = *provider;

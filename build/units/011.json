@@ -1179,12 +1179,12 @@
 },
 {
 "address":"0x141951440",
-"symbol":"?reportDuplicatedEdge@hkgpMesh@ns_hkgpMesh_reportDuplicatedEdge@@QEAAXXZ",
+"symbol":"?reportDuplicatedEdge@hkgpMesh@ns_hkgpMesh_reportDuplicatedEdge@@QEAAXAEBVhkVector4f@@0@Z",
 "size":8
 },
 {
 "address":"0x141951450",
-"symbol":"?reportInvalidEdgeWinding@hkgpMesh@ns_hkgpMesh_reportInvalidEdgeWinding@@QEAAXXZ",
+"symbol":"?reportInvalidEdgeWinding@hkgpMesh@ns_hkgpMesh_reportInvalidEdgeWinding@@QEAAXAEBVhkVector4f@@0@Z",
 "size":8
 },
 {

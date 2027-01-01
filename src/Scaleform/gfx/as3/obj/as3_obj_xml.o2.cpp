@@ -21236,7 +21236,8 @@ void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(uint32_t*);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(uint32_t*);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_int_AS3valueOf(void* ti, void* vm, SourceValue* _this, Value* destination)
+void Scaleform_GFx_AS3_InstanceTraits_fl_int_AS3valueOf(void* ti, void* vm, SourceValue* _this, Value* destination, unsigned int argc,
+    const Scaleform::GFx::AS3::Value* argv)
 {
     VU scratch;
     uint32_t kind = (uint32_t)_this->bits & 0x1f;
@@ -21318,7 +21319,8 @@ static inline void Release(Variant* variant, int32_t bits)
     }
 }
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_uint_AS3valueOf(void* ti, void* vm, Value* _this, Variant* variant)
+void Scaleform_GFx_AS3_InstanceTraits_fl_uint_AS3valueOf(void* ti, void* vm, Value* _this, Variant* variant, unsigned int argc,
+    const Scaleform::GFx::AS3::Value* argv)
 {
     VU local;
     uint32_t type = _this->bits & 0x1f;
