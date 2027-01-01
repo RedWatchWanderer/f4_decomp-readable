@@ -6423,7 +6423,8 @@ public:
 
 typedef struct {
     bool operator()(const BSFastNavmeshEdgeHandle& a, const BSFastNavmeshEdgeHandle& b) const {
-        return a == b;
+        // only the triangles are compared, not the edges
+        return a.BSFastNavmeshTriHandle::operator==(b);
     }
 } Functor;
 

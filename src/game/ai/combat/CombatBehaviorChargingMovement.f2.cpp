@@ -1916,7 +1916,7 @@ SearchNode* CombatNavmeshSearchT<CombatPathingGoalPolicyCharge, CombatPathingSea
                                                        arNode.Location.Distance(goalPosition));
     if (pnode) {
         pnode->pParentAStarNode = apParentNode;
-        pnode->ParentLink.pNavmesh = arLink.pNavmesh;
+        pnode->ParentLink.pNavMesh = arLink.pNavMesh;
         pnode->ParentLink.usTriangle = arLink.usTriangle;
         pnode->ParentLink.iEdgeIndex = arLink.iEdgeIndex;
     }
@@ -5241,7 +5241,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavMesh;
+        h.pNavMesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }
@@ -5503,7 +5503,7 @@ struct BSFastNavmeshTriLocation {
     uint32_t unk0c;
     BSFastNavmeshTriHandle GetHandle() const {
         BSFastNavmeshTriHandle h;
-        h.pNavmesh = pNavMesh;
+        h.pNavMesh = pNavMesh;
         h.usTriangle = usTriangle;
         return h;
     }

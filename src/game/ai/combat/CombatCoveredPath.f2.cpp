@@ -3002,6 +3002,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
 
 // @f4 0x1408b9630  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -3337,6 +3338,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x1408b9c20  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingSearchPolicyCovered {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -3688,6 +3690,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyCovered,
 
 // @f4 0x1408ba200  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyStandard {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -4016,6 +4019,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyCovered,
 
 // @f4 0x1408ba7e0  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -4353,6 +4357,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x1408badd0  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
