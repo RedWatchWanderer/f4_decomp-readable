@@ -10105,6 +10105,7 @@ public:
     void Fail();
 };
 struct CombatState {
+    void ClearAborted() { flags &= ~8u; }
     char behaviorData[0x148];
     unsigned state;
     unsigned previousState;
@@ -10118,7 +10119,7 @@ template<> void CombatBehaviorContext<CombatBehaviorContextAvoidThreat>::Abort()
     if (current->state == 2 && (static_cast<unsigned char>(current->flags >> 3) & 1) &&
         (!current->parent || current->parent->state != 2)) {
         current->state = 0;
-        current->flags &= ~8u;
+        current->ClearAborted();
     }
     Fail();
 }

@@ -1880,6 +1880,7 @@ CombatSearchLockData* DeleteCombatSearchLockData(CombatSearchLockData* object,
 namespace ns_CombatBehaviorContext_CombatBehaviorContextSearch_Abort {
 // Per-thread state with a pending mode and its parent's state.  src: reasoned name
 struct CombatBehaviorThread {
+    void ClearAborted() { Flags &= ~8u; }
     char unknown000[0x148];
     int32_t eStatus;
     char unknown14c[4];
@@ -1910,7 +1911,7 @@ void Worker::CombatBehaviorContext_CombatBehaviorContextSearch_Abort()
     CombatBehaviorThread* pthread = CombatBehaviorAccessors::GetThread();
     if (pthread->eStatus == 2 && pthread->IsPending() && (!pthread->pParentThread || pthread->pParentThread->eStatus != 2)) {
         pthread->eStatus = 0;
-        pthread->Flags &= ~8u;
+        pthread->ClearAborted();
     }
     CombatBehaviorContext_CombatBehaviorContextSearch_Fail();
 }

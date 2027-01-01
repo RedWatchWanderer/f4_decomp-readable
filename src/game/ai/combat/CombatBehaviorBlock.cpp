@@ -2787,6 +2787,7 @@ void* CombatBehaviorContextBlock_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1410f5dc0  game/ai/combat/CombatBehaviorContext.inl:23
 namespace ns_CombatBehaviorContext_CombatBehaviorContextMelee_Abort {
 struct CombatBehaviorThread {
+    void ClearAborted() { Flags &= ~8u; }
     uint8_t pad000[0x148];
     int32_t eStatus;
     uint32_t pad14c;
@@ -2819,7 +2820,7 @@ void CombatBehaviorContext_CombatBehaviorContextMelee_Abort(CombatBehaviorContex
         CombatBehaviorThread* parent = pthread->pParentThread;
         if (!parent || parent->eStatus != 2) {
             pthread->eStatus = 0;
-            pthread->Flags &= ~8u;
+            pthread->ClearAborted();
         }
     }
     context->Fail();
