@@ -8,7 +8,7 @@
 void hkQuaterniond::setSlerp(hkQuaterniondParameter q0, hkQuaterniondParameter q1, hkSimdDouble64Parameter t)
 {
 	const hkSimdDouble64 unitValue = hkSimdDouble64::getConstant<HK_QUADREAL_1>();
-	hkSimdDouble64 cutoffValue; cutoffValue.setFromFloat(hkDouble64(1.0f - 1e-3f));
+	hkSimdDouble64 cutoffValue; cutoffValue.setFromFloat(hkDouble64(1.0 - 1e-3f));
 	hkSimdDouble64 cosineValue = q0.m_vec.dot<4>(q1.m_vec);
 	const hkVector4dComparison cosineIsNegative = cosineValue.lessZero();
 	cosineValue.setFlipSign(cosineValue, cosineIsNegative);
