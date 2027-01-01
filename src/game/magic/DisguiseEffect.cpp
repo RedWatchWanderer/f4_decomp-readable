@@ -356,7 +356,7 @@ namespace ns_DisguiseEffect_DetectionChecker_ctor {
 struct DisguiseEffect
 {
     char pad0[0x58];
-    void* pTarget; // +0x58
+    MagicTarget* pTarget; // +0x58
 };
 
 class DisguiseEffect;

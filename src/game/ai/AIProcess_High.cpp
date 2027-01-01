@@ -17987,7 +17987,7 @@ void AIProcess::SetSkippedLastUpdate(bool abVal) { if (pHigh) pHigh[0x56e] = abV
 struct AIProcess
 {
     char pad0[0x10];
-    void* pHigh; // +0x10
+    HighProcessData* pHigh; // +0x10
 };
 
 void SetFlagAndCopyValue(void* pThis, unsigned char flag, void* pSrc)

@@ -1464,7 +1464,7 @@ struct BSGeometry
     uint64_t pRendererData; // +0x148
     uint64_t uiVertexDesc; // +0x150
     char pad158[0x1];
-    uint8_t Registered; // +0x159
+    bool Registered; // +0x159
 };
 
 

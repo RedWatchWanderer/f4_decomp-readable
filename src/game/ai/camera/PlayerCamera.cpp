@@ -5097,7 +5097,7 @@ namespace ns_BSTArray_Add_PlayerCamera {
 struct TESCameraState
 {
     char pad0[0x10];
-    long uiRefCount; // +0x10
+    unsigned int uiRefCount; // +0x10
 };
 
 extern void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_104_vftable;

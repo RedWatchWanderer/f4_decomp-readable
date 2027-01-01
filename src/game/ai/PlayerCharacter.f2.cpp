@@ -116,7 +116,7 @@ void PlayerCharacter::UpdateISM(unsigned short aIndex, float afValue)
 struct ActorValue
 {
     char pad0[0xD0];
-    void* pEXPERIENCE; // +0xD0
+    ActorValueInfo* pEXPERIENCE; // +0xD0
 };
 
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();

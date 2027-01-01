@@ -2322,19 +2322,19 @@ namespace ns_InitSpecialActorValuePointers_UIUtils {
 struct ActorValue
 {
     char pad0[0x18];
-    void* pAGILITY; // +0x18
+    ActorValueInfo* pAGILITY; // +0x18
     char pad20[0x68];
-    void* pCHARISMA; // +0x88
+    ActorValueInfo* pCHARISMA; // +0x88
     char pad90[0x30];
-    void* pENDURANCE; // +0xC0
+    ActorValueInfo* pENDURANCE; // +0xC0
     char padC8[0x38];
-    void* pINTELLIGENCE; // +0x100
+    ActorValueInfo* pINTELLIGENCE; // +0x100
     char pad108[0x38];
-    void* pLUCK; // +0x140
+    ActorValueInfo* pLUCK; // +0x140
     char pad148[0x28];
-    void* pPERCEPTION; // +0x170
+    ActorValueInfo* pPERCEPTION; // +0x170
     char pad178[0xD0];
-    void* pSTRENGTH; // +0x248
+    ActorValueInfo* pSTRENGTH; // +0x248
 };
 
 extern void* pSPECIAL_ActorValues;

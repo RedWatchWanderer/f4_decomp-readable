@@ -350,7 +350,7 @@ NiAlphaProperty* NiAlphaProperty_CreateObject()
 struct NiAlphaProperty
 {
     char pad0[0x8];
-    long m_uiRefCount; // +0x8
+    unsigned int m_uiRefCount; // +0x8
 };
 
 extern uint64_t NiAlphaProperty_ms_spDefault;

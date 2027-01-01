@@ -3673,13 +3673,13 @@ namespace Scaleform
             char pad0[0x20];
             bool HasEpsilon; // +0x20
             char pad21[0x393];
-            uint32_t IntersectionEpsilon; // +0x3B4
+            float IntersectionEpsilon; // +0x3B4
         };
 
         struct ToleranceParams
         {
             char pad0[0xC];
-            uint32_t IntersectionEpsilon; // +0xC
+            float IntersectionEpsilon; // +0xC
         };
     }
 }
