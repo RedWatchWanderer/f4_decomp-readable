@@ -1787,12 +1787,12 @@ public:
     virtual MagicCaster_GetMagicCasterByNumericID_Target* IsReference(); // 0x198
 };
 
-MagicCaster_GetMagicCasterByNumericID_Holder* TESForm_GetFormByNumericID(); // the current holder
+MagicCaster_GetMagicCasterByNumericID_Holder* TESForm_GetFormByNumericID(unsigned int); // the current holder
 
 // Reasoned: value 4 of the current holder's target, or NULL.
-void* MagicCaster_GetMagicCasterByNumericID()
+void* MagicCaster_GetMagicCasterByNumericID(unsigned int aiFormID)
 {
-    MagicCaster_GetMagicCasterByNumericID_Holder* pform = TESForm_GetFormByNumericID();
+    MagicCaster_GetMagicCasterByNumericID_Holder* pform = TESForm_GetFormByNumericID(aiFormID);
     if (pform)
     {
         MagicCaster_GetMagicCasterByNumericID_Target* pref = pform->IsReference();

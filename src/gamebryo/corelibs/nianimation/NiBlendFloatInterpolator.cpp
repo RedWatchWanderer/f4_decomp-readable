@@ -12,7 +12,7 @@
 
 // @f4 0x141c251b0  gamebryo/corelibs/nianimation/NiBlendFloatInterpolator.cpp:145
 // The helper initializes the destination object before its slot is copied.  src: reasoned name from call graph
-extern "C" void NiBlendInterpolator_CopyMembers(void* destination, void* source);
+extern "C" void NiBlendInterpolator_CopyMembers(void* destination, void* source, NiCloningProcess&);
 
 // Both arguments point at objects carrying a 32-bit slot at offset 0x48.
 struct SlotHolder {
@@ -21,8 +21,8 @@ struct SlotHolder {
 };
 
 // Copies the slot from the source object into the destination object.
-void NiBlendFloatInterpolator_CopyMembers(SlotHolder* source, SlotHolder* pkDest) {
-    NiBlendInterpolator_CopyMembers(source, pkDest);
+void NiBlendFloatInterpolator_CopyMembers(SlotHolder* source, SlotHolder* pkDest, NiCloningProcess& kCloning) {
+    NiBlendInterpolator_CopyMembers(source, pkDest, kCloning);
     int value = source->slot;
     pkDest->slot = value;
 }

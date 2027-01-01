@@ -2842,11 +2842,11 @@ void* BSScrapArray_BSFurnitureMarkerSaveStruct_ctor(void* apThis)
 }   // namespace ns_BSScrapArray_BSFurnitureMarkerSaveStruct_ctor
 
 // @f4 0x1403186c0  bscore/BSScrapArray.inl:48
-void BSTArray_ctor_BSFurnitureMarkerSaveStruct_BeforeVersion125(void* apThis);
+void BSTArray_ctor_BSFurnitureMarkerSaveStruct_BeforeVersion125(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_BSFurnitureMarkerSaveStruct_BeforeVersion125_ctor(void* apThis)
+void* BSScrapArray_BSFurnitureMarkerSaveStruct_BeforeVersion125_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_ctor_BSFurnitureMarkerSaveStruct_BeforeVersion125(apThis);
+	BSTArray_ctor_BSFurnitureMarkerSaveStruct_BeforeVersion125(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 

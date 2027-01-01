@@ -836,14 +836,14 @@ bool SoulTrapEffect_lambda_6d1ff493_helper_func_cdecl(EventSink* aHandle)
 
 // @f4 0x140c83fd0  game/magic/SoulTrapEffect.h:37
 // Base constructor of the object.
-void ActiveEffect_ctor(ConstructedObject* object);
+void ActiveEffect_ctor(ConstructedObject* object, Actor*, MagicItem*, EffectItem*);
 
 extern const char SoulTrapEffect_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* SoulTrapEffect_ctor(ConstructedObject* object)
+ConstructedObject* SoulTrapEffect_ctor(ConstructedObject* object, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ActiveEffect_ctor(object);
+    ActiveEffect_ctor(object, apCaster, apSpell, apEffect);
     object->vtable = &SoulTrapEffect_vftable;
     return object;
 }

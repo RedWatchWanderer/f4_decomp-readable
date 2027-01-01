@@ -7648,11 +7648,11 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_93b8699e(NiAVObject* apAVObject, 
 
 // @f4 0x140d64be0  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_NiNodeSetHashPolicy {
-void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void* apThis);
+void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_NiNodeSetHashPolicy(void* apThis)
+void* BSTScatterTable_ctor_NiNodeSetHashPolicy(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_NiNodeSetHashPolicy(apThis);
+	BSTScatterTableBase_ctor_NiNodeSetHashPolicy(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_NiNodeSetHashPolicy
@@ -7721,24 +7721,24 @@ HashTable* BSTScatterTableBase_ctor_NiNodeSetHashPolicy(HashTable* table, uint32
 
 // @f4 0x140d64d60  bscore/bstset.h:192
 namespace ns_BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_ctor {
-void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void*);
+void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void*, unsigned int);
 
-void* BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_ctor(void* apArg1)
+void* BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_ctor(void* apArg1, unsigned int auiSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_NiNodeSetHashPolicy(ptr);
+    BSTScatterTableBase_ctor_NiNodeSetHashPolicy(ptr, auiSize);
     return apArg1;
 }
 }   // namespace ns_BSTSet_NiPointer_NiNode_NiNodeSetHashPolicy_ctor
 
 // @f4 0x140d64d80  bscore/bstset.h:60
 namespace ns_BSTSetBase_ctor_NiPointer {
-void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void*);
+void BSTScatterTableBase_ctor_NiNodeSetHashPolicy(void*, unsigned int);
 
-void* BSTSetBase_ctor_NiPointer(void* apArg1)
+void* BSTSetBase_ctor_NiPointer(void* apArg1, unsigned int auiSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_NiNodeSetHashPolicy(ptr);
+    BSTScatterTableBase_ctor_NiNodeSetHashPolicy(ptr, auiSize);
     return apArg1;
 }
 }   // namespace ns_BSTSetBase_ctor_NiPointer

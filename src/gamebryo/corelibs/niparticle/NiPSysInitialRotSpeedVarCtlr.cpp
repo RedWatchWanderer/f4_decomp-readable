@@ -108,15 +108,15 @@ extern const void* const NiPSysInitialRotSpeedVarCtlr_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysInitialRotSpeedVarCtlr_ctor_char();
+    CombatInventoryItem* NiPSysInitialRotSpeedVarCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysInitialRotSpeedVarCtlr_ctor_char()
+CombatInventoryItem* CombatInventoryItem::NiPSysInitialRotSpeedVarCtlr_ctor_char(const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(this);
+    NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysInitialRotSpeedVarCtlr_vftable;
     return this;
 }

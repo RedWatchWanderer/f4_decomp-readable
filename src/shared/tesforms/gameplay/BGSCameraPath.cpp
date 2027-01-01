@@ -1157,7 +1157,7 @@ void SetSecondAndClearFirstFlag(Record* record)
 // @f4 0x1404a06e0  shared/tesforms/gameplay/BGSCameraPath.cpp:878
 namespace ns_BGSCameraPath_GetChildByIndex {
 
-TESForm* NiFormArray_GetFormAt(void* p);
+TESForm* NiFormArray_GetFormAt(void* p, unsigned int);
 
 class NiFormArray;
 struct BGSCameraPath
@@ -1165,13 +1165,13 @@ struct BGSCameraPath
     char pad[0x40];
     NiFormArray* pChildPaths;
 
-    BGSCameraPath* BGSCameraPath_GetChildByIndex();
+    BGSCameraPath* BGSCameraPath_GetChildByIndex(unsigned int aiIndex);
 };
 
-BGSCameraPath* BGSCameraPath::BGSCameraPath_GetChildByIndex()
+BGSCameraPath* BGSCameraPath::BGSCameraPath_GetChildByIndex(unsigned int aiIndex)
 {
     if (pChildPaths)
-        return dynamic_cast<BGSCameraPath*>(NiFormArray_GetFormAt(pChildPaths));
+        return dynamic_cast<BGSCameraPath*>(NiFormArray_GetFormAt(pChildPaths, aiIndex));
     return 0;
 }
 }   // namespace ns_BGSCameraPath_GetChildByIndex

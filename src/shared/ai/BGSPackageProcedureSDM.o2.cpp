@@ -279,11 +279,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_IProcedureTreeExecState(void*);
+void BSTScatterTableBase_GetAtImpl_IProcedureTreeExecState(void*, const BSFixedString&, const IBSTCreator<IProcedureTreeExecState>*&);
 
-void BSTHashMapBase_GetAt_IProcedureTreeExecState(Object* apArg1)
+void BSTHashMapBase_GetAt_IProcedureTreeExecState(Object* apArg1, const BSFixedString& aKey, const IBSTCreator<IProcedureTreeExecState>*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_IProcedureTreeExecState(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_IProcedureTreeExecState(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_IProcedureTreeExecState
 

@@ -1038,13 +1038,13 @@ struct I {
     virtual bool IsMagicItem();
 };
 
-extern void* TESForm_GetFormByNumericID();
+extern void* TESForm_GetFormByNumericID(unsigned int);
 extern char MagicItem_RTTI_Type_Descriptor;
 extern char TESForm_RTTI_Type_Descriptor;
 
-void* MagicItem_GetMagicItemByNumericID()
+void* MagicItem_GetMagicItemByNumericID(unsigned int aiFormID)
 {
-    void* pform = TESForm_GetFormByNumericID();
+    void* pform = TESForm_GetFormByNumericID(aiFormID);
     if (pform) {
         I* p = (I*)pform;
         if (p->IsMagicItem()) {

@@ -7671,11 +7671,11 @@ struct NiRefObject
 
 void* TESObjectCELL_AttachReference3D(void*, TESObjectREFR*, int, int);
 unsigned char TESObjectREFR_IsHavokStillActive(void*);
-TESObjectREFR* TESObjectREFR_FindReferenceFor3D();
+TESObjectREFR* TESObjectREFR_FindReferenceFor3D(NiAVObject*);
 
-void TESObjectREFR_HavokDeactivateCallback()
+void TESObjectREFR_HavokDeactivateCallback(NiAVObject* ap3D)
 {
-    TESObjectREFR* result = TESObjectREFR_FindReferenceFor3D();
+    TESObjectREFR* result = TESObjectREFR_FindReferenceFor3D(ap3D);
     if (result != 0)
     {
         _InterlockedIncrement((long*)&result->m_uiRefCount);
@@ -9455,11 +9455,11 @@ void TESObjectREFR::TESObjectREFR_RemoveQuestAlias(void* apRefAlias)
 void TESObjectREFR_InitLeveledItems(void*);
 void TESObjectREFR_InitScripts(void*);
 void TESObjectREFR_InitFromContainerExtra(void*);
-void TESObjectREFR_AddAliasContainerToInventory(void*);
+void TESObjectREFR_AddAliasContainerToInventory(void*, TESContainer*, TESQuest*, unsigned int);
 
-void TESObjectREFR_AddAliasInventory(void* apArg1)
+void TESObjectREFR_AddAliasInventory(void* apArg1, TESContainer* apContainer, TESQuest* apQuest, unsigned int auiAliasID)
 {
-    TESObjectREFR_AddAliasContainerToInventory(apArg1);
+    TESObjectREFR_AddAliasContainerToInventory(apArg1, apContainer, apQuest, auiAliasID);
     TESObjectREFR_InitLeveledItems(apArg1);
     TESObjectREFR_InitFromContainerExtra(apArg1);
     TESObjectREFR_InitScripts(apArg1);
@@ -12862,7 +12862,7 @@ namespace ns_TESObjectREFR_GetInventoryDisplayFullName {
 struct BGSInventoryList {
     uint64_t mLock;  // 00
 
-    void BGSInventoryList_GetDisplayFullName();
+    void BGSInventoryList_GetDisplayFullName(TESBoundObject*, unsigned int);
 };
 
 struct TESObjectREFR {
@@ -12899,12 +12899,12 @@ struct TESObjectREFR {
     uint64_t pLoadedData;  // F0
     BGSInventoryList* inner;  // F8
 
-    void TESObjectREFR_GetInventoryDisplayFullName();
+    void TESObjectREFR_GetInventoryDisplayFullName(TESBoundObject* apObject, unsigned int auiStackID);
 };
 
-void TESObjectREFR::TESObjectREFR_GetInventoryDisplayFullName()
+void TESObjectREFR::TESObjectREFR_GetInventoryDisplayFullName(TESBoundObject* apObject, unsigned int auiStackID)
 {
-    inner->BGSInventoryList_GetDisplayFullName();
+    inner->BGSInventoryList_GetDisplayFullName(apObject, auiStackID);
 }
 }   // namespace ns_TESObjectREFR_GetInventoryDisplayFullName
 

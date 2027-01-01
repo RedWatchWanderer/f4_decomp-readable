@@ -13,6 +13,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x1412c64a0  game/script/BGSGameScriptInventoryObj.cpp:20
 namespace ns_GameScript_FormOrInventoryObj_ctor_BGSGameScriptInventoryObj {
 struct FormOrInventoryObj
@@ -559,20 +561,21 @@ bool BGSGameScriptInventoryObj_lambda_e1a4e420_helper_func_cdecl(void* aHandle)
 }   // namespace ns_BGSGameScriptInventoryObj_lambda_e1a4e420_helper_func_cdecl
 
 // @f4 0x1412c75f0  bsscript/bsscripttypetraitsobject.inl:433
-void BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(void* apThis);
+void BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(void* apThis, const TESForm*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_TESForm_CreateVarFromValue_BGSGameScriptInventoryObj(void* apThis)
+void* BSScript_TypeTraits_TESForm_CreateVarFromValue_BGSGameScriptInventoryObj(void* apThis, const TESForm* akValue, BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(apThis);
+	BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptInventoryObj(apThis, akValue, arVM);
 	return apThis;
 }
 
 // @f4 0x1412c7610  bsscript/bsscripttypetraitsobject.inl:433
-void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(void* apThis);
+void BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(void* apThis, const TESObjectREFR*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptInventoryObj(void* apThis)
+void* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptInventoryObj(void* apThis, const TESObjectREFR* akValue,
+    BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(apThis);
+	BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptInventoryObj(apThis, akValue, arVM);
 	return apThis;
 }
 

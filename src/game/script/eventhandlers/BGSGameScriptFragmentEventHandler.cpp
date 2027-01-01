@@ -5650,11 +5650,12 @@ void* BSScript_TypeTraits_BGSRefAlias_CreateVarFromValue(void* apThis)
 }   // namespace ns_BSScript_TypeTraits_BGSRefAlias_CreateVarFromValue
 
 // @f4 0x141310170  bsscript/bsscripttypetraitsobject.inl:433
-void BSScript_Internal_CreateVarFromValue_TESPackage_BGSGameScriptFragmentEventHandler(void* apThis);
+void BSScript_Internal_CreateVarFromValue_TESPackage_BGSGameScriptFragmentEventHandler(void* apThis, const TESPackage*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_TESPackage_CreateVarFromValue_BGSGameScriptFragmentEventHandler(void* apThis)
+void* BSScript_TypeTraits_TESPackage_CreateVarFromValue_BGSGameScriptFragmentEventHandler(void* apThis, const TESPackage* akValue,
+    BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_TESPackage_BGSGameScriptFragmentEventHandler(apThis);
+	BSScript_Internal_CreateVarFromValue_TESPackage_BGSGameScriptFragmentEventHandler(apThis, akValue, arVM);
 	return apThis;
 }
 

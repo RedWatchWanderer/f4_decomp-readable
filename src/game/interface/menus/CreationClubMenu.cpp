@@ -11564,12 +11564,12 @@ bool BSLegalDocumentArray::SetSize(uint32_t aiNewSize)
 
 // @f4 0x140b5ded0  game/interface/menus/CreationClubMenu.cpp:430
 namespace ns_CreationClub_DownloadedTextureData_SetTexture {
-void BSScaleformExternalTexture_SetTexture(void*);
+void BSScaleformExternalTexture_SetTexture(void*, NiTexture*);
 void BSScaleformExternalTexture_QGamebryoTexture(void*);
 
-void CreationClub_DownloadedTextureData_SetTexture(void* apArg1)
+void CreationClub_DownloadedTextureData_SetTexture(void* apArg1, NiTexture* apNewTexture)
 {
-    BSScaleformExternalTexture_SetTexture(apArg1);
+    BSScaleformExternalTexture_SetTexture(apArg1, apNewTexture);
     BSScaleformExternalTexture_QGamebryoTexture(apArg1);
 }
 }   // namespace ns_CreationClub_DownloadedTextureData_SetTexture

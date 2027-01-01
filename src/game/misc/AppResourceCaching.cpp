@@ -29,6 +29,9 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTScatterTableBase_ID_unsigned_int.h"
 
+class BSFixedString;
+namespace BSResource { class Location; }
+
 // @f4 0x140d0cbb0  game/misc/AppResourceCaching.cpp:478
 // Does nothing (an empty override or callback).
 void AppResourceCaching_CacheESMOp_NotifyCached()
@@ -772,14 +775,14 @@ void* BSTSmallArray_BSTTuple_BSFixedString_BSResource_LooseFileLocation_4_ctor(v
 // @f4 0x140d0de40  game/misc/AppResourceCaching.cpp:104
 namespace ns_AppResourceCaching_CacheESMOp_ctor {
 // Base constructor of the object.
-void BSResource_CacheDrive_Op_ctor(ConstructedObject* object);
+void BSResource_CacheDrive_Op_ctor(ConstructedObject* object, const BSFixedString&, BSResource::Location&);
 
 extern const char AppResourceCaching_CacheESMOp_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* AppResourceCaching_CacheESMOp_ctor(ConstructedObject* object)
+ConstructedObject* AppResourceCaching_CacheESMOp_ctor(ConstructedObject* object, const BSFixedString& arPath, BSResource::Location& arSource)
 {
-    BSResource_CacheDrive_Op_ctor(object);
+    BSResource_CacheDrive_Op_ctor(object, arPath, arSource);
     object->vtable = &AppResourceCaching_CacheESMOp_vftable;
     return object;
 }

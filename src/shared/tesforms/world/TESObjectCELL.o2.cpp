@@ -4140,11 +4140,11 @@ Object* BSTBTreePolicy_ctor_CollectedObjectData(Object* object)
 
 // @f4 0x1403d2b30  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_NiNode_TESObjectREFR_ctor {
-void BSTScatterTableBase_ctor_NiNode_TESObjectREFR(void* apThis);
+void BSTScatterTableBase_ctor_NiNode_TESObjectREFR(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_NiNode_TESObjectREFR_ctor(void* apThis)
+void* BSTDefaultScrapScatterTable_NiNode_TESObjectREFR_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_NiNode_TESObjectREFR(apThis);
+	BSTScatterTableBase_ctor_NiNode_TESObjectREFR(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_NiNode_TESObjectREFR_ctor
@@ -4287,12 +4287,12 @@ PagePool* BSTHashMapBase_ctor_CollectedObjectData(PagePool* pool)
 
 // @f4 0x1403d2d10  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_NiNode_TESObjectREFR {
-void BSTScatterTableBase_ctor_NiNode_TESObjectREFR(void*);
+void BSTScatterTableBase_ctor_NiNode_TESObjectREFR(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_NiNode_TESObjectREFR(void* apArg1)
+void* BSTHashMapBase_ctor_NiNode_TESObjectREFR(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_NiNode_TESObjectREFR(ptr);
+    BSTScatterTableBase_ctor_NiNode_TESObjectREFR(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_NiNode_TESObjectREFR
@@ -4728,12 +4728,12 @@ void* BSTScatterTableScrapAllocator_ctor_bhkPhysicsSystem(BSTScatterTableScrapAl
 
 // @f4 0x1403d3540  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_NiNode_TESObjectREFR_ctor {
-void BSTScatterTableBase_ctor_NiNode_TESObjectREFR(void*);
+void BSTScatterTableBase_ctor_NiNode_TESObjectREFR(void*, unsigned int);
 
-void* BSTScrapHashMap_NiNode_TESObjectREFR_ctor(void* apArg1)
+void* BSTScrapHashMap_NiNode_TESObjectREFR_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_NiNode_TESObjectREFR(ptr);
+    BSTScatterTableBase_ctor_NiNode_TESObjectREFR(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_NiNode_TESObjectREFR_ctor

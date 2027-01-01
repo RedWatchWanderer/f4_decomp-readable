@@ -13550,11 +13550,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_float_int(void*);
+void BSTScatterTableBase_GetAtImpl_float_int(void*, const float&, int&);
 
-void BSTHashMapBase_GetAt_float_int(Object* apArg1)
+void BSTHashMapBase_GetAt_float_int(Object* apArg1, const float& aKey, int& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_float_int(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_float_int(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_float_int
 

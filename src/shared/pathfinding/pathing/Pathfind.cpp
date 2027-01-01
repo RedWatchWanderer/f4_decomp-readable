@@ -5502,12 +5502,13 @@ uint32_t SortedFind_BSNavmeshInfo_BSScrapArrayAllocator(BSTArray_BSNavmeshInfo_p
 namespace ns_SortedInsert_BSNavmeshInfo {
 class SortedArray;
 
-extern int32_t FindFirstGreaterEqualSorted_BSNavmeshInfo(const SortedArray* entries, const uint64_t& entry);
+extern int32_t FindFirstGreaterEqualSorted_BSNavmeshInfo(const SortedArray* entries, const uint64_t& entry,
+    const ArrayQuickSortFunctor<BSNavmeshInfo const*>&);
 extern void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert(SortedArray* entries, uint32_t index, const uint64_t& entry);
 
-int32_t SortedInsert_BSNavmeshInfo(SortedArray* arArray, const uint64_t& arValue)
+int32_t SortedInsert_BSNavmeshInfo(SortedArray* arArray, const uint64_t& arValue, const ArrayQuickSortFunctor<BSNavmeshInfo const*>& arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_BSNavmeshInfo(arArray, arValue);
+    const int32_t index = FindFirstGreaterEqualSorted_BSNavmeshInfo(arArray, arValue, arFunctor);
     if (index != -1)
         BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_Insert(arArray, index, arValue);
     return index;
@@ -5637,11 +5638,11 @@ BSPathfindingTemporary_PathingRequestSafeStraightLine* BSPathfindingTemporary_Pa
 }   // namespace ns_BSPathfindingTemporary_PathingRequestSafeStraightLine_ctor
 
 // @f4 0x140772240  bscore/BSScrapArray.inl:48
-void BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind(void* apThis);
+void BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_float_ctor_Pathfind(void* apThis)
+void* BSScrapArray_float_ctor_Pathfind(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind(apThis);
+	BSTArray_float_BSScrapArrayAllocator_ctor_Pathfind(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
@@ -5709,11 +5710,11 @@ BSScrapArray_BSFastNavmeshEdgeHandle* BSScrapArray_BSFastNavmeshEdgeHandle::BSSc
 }   // namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_Pathfind
 
 // @f4 0x1407722e0  bscore/BSScrapArray.inl:48
-void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_uint(void* apThis);
+void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_uint(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_BSFastNavmeshTriLocation_ctor_uint(void* apThis)
+void* BSScrapArray_BSFastNavmeshTriLocation_ctor_uint(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_uint(apThis);
+	BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_uint(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
@@ -5912,45 +5913,45 @@ BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator* __fastcall BSTArray_BSF
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_Pathfind
 
 // @f4 0x140772590  bscore/BSTScatterTable.h:1679
-void BSTScatterTableBase_ctor_PathingCellInfo(void* apThis);
+void BSTScatterTableBase_ctor_PathingCellInfo(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_ctor_PathingCellInfo(void* apThis)
+void* BSTDefaultScatterTable_ctor_PathingCellInfo(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_PathingCellInfo(apThis);
+	BSTScatterTableBase_ctor_PathingCellInfo(apThis, auiSize);
 	return apThis;
 }
 
 // @f4 0x1407725c0  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_ctor_PathingCellInfo {
-void BSTScatterTableBase_ctor_PathingCellInfo(void*);
+void BSTScatterTableBase_ctor_PathingCellInfo(void*, unsigned int);
 
-void* BSTHashMap_ctor_PathingCellInfo(void* apArg1)
+void* BSTHashMap_ctor_PathingCellInfo(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_PathingCellInfo(ptr);
+    BSTScatterTableBase_ctor_PathingCellInfo(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMap_ctor_PathingCellInfo
 
 // @f4 0x1407725e0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_PathingCellInfo {
-void BSTScatterTableBase_ctor_PathingCellInfo(void*);
+void BSTScatterTableBase_ctor_PathingCellInfo(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_PathingCellInfo(void* apArg1)
+void* BSTHashMapBase_ctor_PathingCellInfo(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_PathingCellInfo(ptr);
+    BSTScatterTableBase_ctor_PathingCellInfo(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_PathingCellInfo
 
 // @f4 0x140772600  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_PathingCellInfo {
-void BSTScatterTableBase_ctor_PathingCellInfo(void* apThis);
+void BSTScatterTableBase_ctor_PathingCellInfo(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_PathingCellInfo(void* apThis)
+void* BSTScatterTable_ctor_PathingCellInfo(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_PathingCellInfo(apThis);
+	BSTScatterTableBase_ctor_PathingCellInfo(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_PathingCellInfo

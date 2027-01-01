@@ -155,14 +155,14 @@ void* Create_NiColorExtraDataController()
 
 // @f4 0x141c39f50  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:30
 // Base constructor of the object.
-void NiExtraDataController_ctor_BSFixedString(ConstructedObject* object);
+void NiExtraDataController_ctor_BSFixedString(ConstructedObject* object, const BSFixedString&);
 
 extern const char NiColorExtraDataController_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* NiColorExtraDataController_ctor_BSFixedString(ConstructedObject* object)
+ConstructedObject* NiColorExtraDataController_ctor_BSFixedString(ConstructedObject* object, const BSFixedString& kColorExtraDataName)
 {
-    NiExtraDataController_ctor_BSFixedString(object);
+    NiExtraDataController_ctor_BSFixedString(object, kColorExtraDataName);
     object->vtable = &NiColorExtraDataController_vftable;
     return object;
 }

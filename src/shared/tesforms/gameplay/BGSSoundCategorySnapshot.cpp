@@ -870,33 +870,33 @@ void BSTScatterTableBase_SetAtImpl_BGSSoundCategory_float_BSTScatterTableKernel(
 
 // @f4 0x1402d9d10  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_BGSSoundCategory_float_ctor {
-void BSTScatterTableBase_ctor_BGSSoundCategory(void* apThis);
+void BSTScatterTableBase_ctor_BGSSoundCategory(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_BGSSoundCategory_float_ctor(void* apThis)
+void* BSTDefaultScatterTable_BGSSoundCategory_float_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BGSSoundCategory(apThis);
+	BSTScatterTableBase_ctor_BGSSoundCategory(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_BGSSoundCategory_float_ctor
 
 // @f4 0x1402d9d50  bscore/bsthashmap.h:455
-void BSTScatterTableBase_ctor_BGSSoundCategory(void*);
+void BSTScatterTableBase_ctor_BGSSoundCategory(void*, unsigned int);
 
-void* BSTHashMap_BGSSoundCategory_float_BSTDefaultScatterTable_ctor(void* apArg1)
+void* BSTHashMap_BGSSoundCategory_float_BSTDefaultScatterTable_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BGSSoundCategory(ptr);
+    BSTScatterTableBase_ctor_BGSSoundCategory(ptr, auiBaseSize);
     return apArg1;
 }
 
 // @f4 0x1402d9d90  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BGSSoundCategory {
-void BSTScatterTableBase_ctor_BGSSoundCategory(void*);
+void BSTScatterTableBase_ctor_BGSSoundCategory(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BGSSoundCategory(void* apArg1)
+void* BSTHashMapBase_ctor_BGSSoundCategory(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BGSSoundCategory(ptr);
+    BSTScatterTableBase_ctor_BGSSoundCategory(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BGSSoundCategory

@@ -83,6 +83,8 @@
 #include "layout/BSTArray_BSTArray_Entry.h"
 #include "layout/BSTArray_Group.h"
 
+namespace BSResource { struct ID; }
+
 template <class L, class R> struct ArrayEqualFunctor;
 namespace BGSCharacterTint { namespace Template { class Group; } }
 
@@ -10902,7 +10904,7 @@ void* BSTObjectArena_ctor_NiTexture(void* apArg1)
 
 // @f4 0x140cb69f0  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_NiPointer_NiTexture_BSTextureDB {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -10912,9 +10914,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_NiPointer_NiTexture_BSTextureDB(void* apArg1)
+void* BSResource_Entry_ctor_NiPointer_NiTexture_BSTextureDB(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;

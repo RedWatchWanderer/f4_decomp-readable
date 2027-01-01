@@ -1153,11 +1153,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_BGSFormChanges(void*);
+void BSTScatterTableBase_QContainsKeyImpl_BGSFormChanges(void*, const unsigned int&);
 
-void BSTHashMapBase_QContainsKey_BGSFormChanges(Object* apArg1)
+void BSTHashMapBase_QContainsKey_BGSFormChanges(Object* apArg1, const unsigned int& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_BGSFormChanges(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_BGSFormChanges(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_BGSFormChanges
 

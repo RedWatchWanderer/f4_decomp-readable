@@ -8493,11 +8493,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_SyncData(void*);
+void BSTScatterTableBase_QContainsKeyImpl_SyncData(void*, const SubgraphIdentifier&);
 
-void BSTHashMapBase_QContainsKey_SyncData(Object* apArg1)
+void BSTHashMapBase_QContainsKey_SyncData(Object* apArg1, const SubgraphIdentifier& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_SyncData(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_SyncData(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_SyncData
 

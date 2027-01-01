@@ -34,6 +34,8 @@
 #include "layout/BSTArray_BSFixedString_BSScrapArrayAllocator.h"
 #include "layout/BSTScatterTableBase_unsigned_int_unsigned_int.h"
 
+template <class T0, class T1, unsigned int T2> class BSTObjectArena;
+
 // @f4 0x1400301a0  shared/animation/BGSAnimationSubGraphDataSingleton.cpp:108
 namespace ns_BGSAnimationSubGraphDataSingleton_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAnimationSubGraphDataSingleton;
@@ -1951,22 +1953,24 @@ Unknown_Array* Unknown_Array::BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_c
 
 // @f4 0x140032ca0  bscore/BSTSmallArray.inl:183
 namespace ns_BSTSmallArray_BSFixedString_1_ctor_BSTObjectArenaScrapAlloc {
-void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArenaScrapAlloc(void* apThis);
+void BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArenaScrapAlloc(void* apThis,
+    const BSTObjectArena<BSFixedString,BSTObjectArenaScrapAlloc,32>&);
 
-void* BSTSmallArray_BSFixedString_1_ctor_BSTObjectArenaScrapAlloc(void* apThis)
+void* BSTSmallArray_BSFixedString_1_ctor_BSTObjectArenaScrapAlloc(void* apThis, const BSTObjectArena<BSFixedString,BSTObjectArenaScrapAlloc,32>& aCopy)
 {
-	BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArenaScrapAlloc(apThis);
+	BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_8_ctor_BSTObjectArenaScrapAlloc(apThis, aCopy);
 	return apThis;
 }
 }   // namespace ns_BSTSmallArray_BSFixedString_1_ctor_BSTObjectArenaScrapAlloc
 
 // @f4 0x140032e50  bscore/BSTSmallArray.inl:176
 namespace ns_BSTSmallArray_BGSKeyword_1_ctor_BSScrapArrayAllocator {
-void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BSScrapArrayAllocator(void* apThis);
+void BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BSScrapArrayAllocator(void* apThis,
+    const BSTArray<BGSKeyword const*,BSScrapArrayAllocator>&);
 
-void* BSTSmallArray_BGSKeyword_1_ctor_BSScrapArrayAllocator(void* apThis)
+void* BSTSmallArray_BGSKeyword_1_ctor_BSScrapArrayAllocator(void* apThis, const BSTArray<BGSKeyword const*,BSScrapArrayAllocator>& aCopy)
 {
-	BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BSScrapArrayAllocator(apThis);
+	BSTArray_BGSKeyword_BSTSmallArrayHeapAllocator_8_ctor_BSScrapArrayAllocator(apThis, aCopy);
 	return apThis;
 }
 }   // namespace ns_BSTSmallArray_BGSKeyword_1_ctor_BSScrapArrayAllocator

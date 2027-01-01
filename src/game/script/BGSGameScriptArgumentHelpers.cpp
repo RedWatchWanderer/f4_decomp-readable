@@ -13,6 +13,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/NiPointer_TESObjectREFR.h"
 
+namespace BSScript { class IVirtualMachine; }
+
 // @f4 0x1412c57a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptArgumentHelpers_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -941,11 +943,11 @@ void* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_BGSGameScriptArgument
 
 // @f4 0x1412c6320  bsscript/bsscripttypetraitsobject.inl:433
 namespace ns_BSScript_TypeTraits_Actor_CreateVarFromValue_BGSGameScriptArgumentHelpers {
-void BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptArgumentHelpers(void* apThis);
+void BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptArgumentHelpers(void* apThis, const Actor*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_Actor_CreateVarFromValue_BGSGameScriptArgumentHelpers(void* apThis)
+void* BSScript_TypeTraits_Actor_CreateVarFromValue_BGSGameScriptArgumentHelpers(void* apThis, const Actor* akValue, BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptArgumentHelpers(apThis);
+	BSScript_Internal_CreateVarFromValue_Actor_BGSGameScriptArgumentHelpers(apThis, akValue, arVM);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_Actor_CreateVarFromValue_BGSGameScriptArgumentHelpers

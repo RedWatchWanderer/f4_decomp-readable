@@ -149,11 +149,12 @@ struct BGSRefCollectionAlias
 	unsigned char ucMaxInitialCount;
 };
 extern void* BGSRefCollectionAlias_vftable[];
-void BGSRefAlias_ctor_BSFixedString(BGSRefCollectionAlias* apThis);
+void BGSRefAlias_ctor_BSFixedString(BGSRefCollectionAlias* apThis, TESQuest*, unsigned int, const BSFixedString&);
 
-BGSRefCollectionAlias* BGSRefCollectionAlias_ctor_BSFixedString(BGSRefCollectionAlias* apThis)
+BGSRefCollectionAlias* BGSRefCollectionAlias_ctor_BSFixedString(BGSRefCollectionAlias* apThis, TESQuest* apQuest, unsigned int aiID,
+    const BSFixedString& aName)
 {
-	BGSRefAlias_ctor_BSFixedString(apThis);
+	BGSRefAlias_ctor_BSFixedString(apThis, apQuest, aiID, aName);
 	apThis->pVtable = BGSRefCollectionAlias_vftable;
 	apThis->ucMaxInitialCount = 1;
 	return apThis;

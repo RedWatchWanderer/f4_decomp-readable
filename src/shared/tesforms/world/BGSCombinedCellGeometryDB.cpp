@@ -71,6 +71,8 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_NiNode.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x14035bf00  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -955,17 +957,17 @@ struct Data
 };
 
 extern uint32_t BSTScatterTableKernel_deadbeef_BSFadeNode;
-void BSTScatterTableBase_ctor_NiPointer_NiNode(InnerBlock* block);
+void BSTScatterTableBase_ctor_NiPointer_NiNode(InnerBlock* block, unsigned int);
 
 // Clears the counters and the links and sets up the embedded block.
-Data* BGSCombinedCellGeometryDB_Data_ctor(Data* self)
+Data* BGSCombinedCellGeometryDB_Data_ctor(Data* self, unsigned int aKeyCount)
 {
     self->CloneMap_pTerminator = &BSTScatterTableKernel_deadbeef_BSFadeNode;
     self->CloneMap_uiSize = 0;
     self->CloneMap_uiFree = 0;
     self->CloneMap_uiLastFree = 0;
     self->CloneMap_pTable = 0;
-    BSTScatterTableBase_ctor_NiPointer_NiNode(&self->unk38);
+    BSTScatterTableBase_ctor_NiPointer_NiNode(&self->unk38, aKeyCount);
     self->PhysicsNode = 0;
     return self;
 }
@@ -4806,33 +4808,33 @@ uint64_t BSTCommonStaticMessageQueue_ctor_ModelDB(uint64_t self)
 
 // @f4 0x1403624b0  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_unsigned_int_NiPointer_NiNode_ctor {
-void BSTScatterTableBase_ctor_NiPointer_NiNode(void* apThis);
+void BSTScatterTableBase_ctor_NiPointer_NiNode(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_unsigned_int_NiPointer_NiNode_ctor(void* apThis)
+void* BSTDefaultScatterTable_unsigned_int_NiPointer_NiNode_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_NiPointer_NiNode(apThis);
+	BSTScatterTableBase_ctor_NiPointer_NiNode(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_unsigned_int_NiPointer_NiNode_ctor
 
 // @f4 0x1403624f0  bscore/bsthashmap.h:455
-void BSTScatterTableBase_ctor_NiPointer_NiNode(void*);
+void BSTScatterTableBase_ctor_NiPointer_NiNode(void*, unsigned int);
 
-void* BSTHashMap_unsigned_int_NiPointer_NiNode_BSTDefaultScatterTable_ctor(void* apArg1)
+void* BSTHashMap_unsigned_int_NiPointer_NiNode_BSTDefaultScatterTable_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_NiPointer_NiNode(ptr);
+    BSTScatterTableBase_ctor_NiPointer_NiNode(ptr, auiBaseSize);
     return apArg1;
 }
 
 // @f4 0x140362530  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_NiPointer_NiNode_BSTDefaultScatterTable {
-void BSTScatterTableBase_ctor_NiPointer_NiNode(void*);
+void BSTScatterTableBase_ctor_NiPointer_NiNode(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_NiPointer_NiNode_BSTDefaultScatterTable(void* apArg1)
+void* BSTHashMapBase_ctor_NiPointer_NiNode_BSTDefaultScatterTable(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_NiPointer_NiNode(ptr);
+    BSTScatterTableBase_ctor_NiPointer_NiNode(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_NiPointer_NiNode_BSTDefaultScatterTable
@@ -4953,11 +4955,11 @@ void* BSTObjectArena_ctor_CDXInfoKey(void* apArg1)
 
 // @f4 0x1403626a0  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_NiPointer_NiNode {
-void BSTScatterTableBase_ctor_NiPointer_NiNode(void* apThis);
+void BSTScatterTableBase_ctor_NiPointer_NiNode(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_NiPointer_NiNode(void* apThis)
+void* BSTScatterTable_ctor_NiPointer_NiNode(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_NiPointer_NiNode(apThis);
+	BSTScatterTableBase_ctor_NiPointer_NiNode(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_NiPointer_NiNode
@@ -5068,7 +5070,7 @@ void* BSTSmallArray_ctor_BGSCombinedCellGeometryDB(Object* obj)
 
 // @f4 0x140362b90  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_Data {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -5078,9 +5080,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_Data(void* apArg1)
+void* BSResource_Entry_ctor_Data(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -5099,11 +5101,11 @@ struct Object
 	unsigned __int64 Data_spOwner;
 	unsigned int UserFlags;
 };
-void BSResource_EntryBase_ctor_BSResourceEntryDB(Object* apThis);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(Object* apThis, const BSResource::ID&);
 
-Object* BSResource_Entry_ctor_ModelDB(Object* apThis)
+Object* BSResource_Entry_ctor_ModelDB(Object* apThis, const BSResource::ID& arNameID)
 {
-	BSResource_EntryBase_ctor_BSResourceEntryDB(apThis);
+	BSResource_EntryBase_ctor_BSResourceEntryDB(apThis, arNameID);
 	apThis->pNext = 0;
 	apThis->Data_spNode = 0;
 	apThis->Data_spOwner = 0;
@@ -15055,14 +15057,14 @@ void* BSTBTreePolicy_NewNode_TESBoundObject(layout::BSTBTreePolicy_TESBoundObjec
 
 // @f4 0x14036bca0  bssystem/BSTBTreeFile.h:1619
 namespace ns_BSBTreeFile_BPTree_NewPage_BGSCombinedCellGeometryDB {
-uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
+uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t, unsigned __int64&);
 
-uint64_t BSBTreeFile_BPTree_NewPage_BGSCombinedCellGeometryDB(uint64_t arg1, uint64_t arResult)
+uint64_t BSBTreeFile_BPTree_NewPage_BGSCombinedCellGeometryDB(uint64_t arg1, uint64_t arResult, unsigned __int64& aruiPageIndex)
 {
     uint64_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
     outputValue1 = 0;
-    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
     const uint64_t value4 = outputValue1;
     *reinterpret_cast<uint64_t*>(arResult) = value4;
     return callResult1;

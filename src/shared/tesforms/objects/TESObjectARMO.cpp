@@ -3932,13 +3932,13 @@ void BGSMod_Property_Mod_Apply_int(unsigned __int64 auiArg0, Arg1* arData, Arg2*
 
 // @f4 0x140333dd0  shared/tesforms/objects/BGSMod_Property.h:176
 namespace ns_BGSMod_Property_Mod_Apply_float {
-float BGSMod_Property_Mod_StepValue_float(uint64_t, float, float);
+float BGSMod_Property_Mod_StepValue_float(uint64_t, float, float, unsigned char);
 
-float BGSMod_Property_Mod_Apply_float(uint64_t self, uint64_t arData, uint64_t arBaseData)
+float BGSMod_Property_Mod_Apply_float(uint64_t self, uint64_t arData, uint64_t arBaseData, unsigned char acRank)
 {
     const float value1 = *reinterpret_cast<const float*>(arBaseData);
     const float value2 = *reinterpret_cast<const float*>(arData);
-    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, value2, value1);
+    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, value2, value1, acRank);
     *reinterpret_cast<float*>(arData) = callResult1;
     return callResult1;
 }

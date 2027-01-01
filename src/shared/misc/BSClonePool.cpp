@@ -1319,33 +1319,33 @@ PointerEntryArray* BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x1401cb3c0  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_ctor_uint64 {
-void BSTScatterTableBase_ctor_BSClonePools(void* apThis);
+void BSTScatterTableBase_ctor_BSClonePools(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_ctor_uint64(void* apThis)
+void* BSTDefaultScatterTable_ctor_uint64(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSClonePools(apThis);
+	BSTScatterTableBase_ctor_BSClonePools(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_ctor_uint64
 
 // @f4 0x1401cb3e0  bscore/bsthashmap.h:455
-void BSTScatterTableBase_ctor_BSClonePools(void*);
+void BSTScatterTableBase_ctor_BSClonePools(void*, unsigned int);
 
-void* BSTHashMap_ctor_uint64(void* apArg1)
+void* BSTHashMap_ctor_uint64(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSClonePools(ptr);
+    BSTScatterTableBase_ctor_BSClonePools(ptr, auiBaseSize);
     return apArg1;
 }
 
 // @f4 0x1401cb400  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSClonePools {
-void BSTScatterTableBase_ctor_BSClonePools(void*);
+void BSTScatterTableBase_ctor_BSClonePools(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSClonePools(void* apArg1)
+void* BSTHashMapBase_ctor_BSClonePools(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSClonePools(ptr);
+    BSTScatterTableBase_ctor_BSClonePools(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSClonePools

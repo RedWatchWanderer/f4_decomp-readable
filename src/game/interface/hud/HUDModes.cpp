@@ -1488,11 +1488,11 @@ void* HUDModeType_ctor_HUDModes(void* apThis)
 
 // @f4 0x140a50aa0  game/interface/hud/HUDModes.h:32
 namespace ns_HUDModeType_ctor_char {
-void BSFixedString_ctor_char(void*);
+void BSFixedString_ctor_char(void*, const char*);
 
-void* HUDModeType_ctor_char(void* apArg1)
+void* HUDModeType_ctor_char(void* apArg1, const char* apMode)
 {
-    BSFixedString_ctor_char(apArg1);
+    BSFixedString_ctor_char(apArg1, apMode);
     return apArg1;
 }
 }   // namespace ns_HUDModeType_ctor_char

@@ -39,6 +39,8 @@
 #include "types/DestructibleObjectData.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 
+class NiControllerSequence;
+
 // @f4 0x140139240  shared/formcomponents/BGSDestructibleObjectForm.cpp:161
 namespace ns_DestructibleObjectStage_dtor {
 uint64_t BSFixedString_dtor(uint64_t);
@@ -2977,11 +2979,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(void*);
+void BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(void*, const BSFixedString&, NiControllerSequence*&);
 
-void BSTHashMapBase_GetAt_BSFixedString_NiControllerSequence(Object* apArg1)
+void BSTHashMapBase_GetAt_BSFixedString_NiControllerSequence(Object* apArg1, const BSFixedString& aKey, NiControllerSequence*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSFixedString_NiControllerSequence
 

@@ -5385,11 +5385,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_TESBoundObject(void*);
+void BSTScatterTableBase_QContainsKeyImpl_TESBoundObject(void*, TESBoundObject* const&);
 
-void BSTHashMapBase_QContainsKey_TESBoundObject(Object* apArg1)
+void BSTHashMapBase_QContainsKey_TESBoundObject(Object* apArg1, TESBoundObject* const& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_TESBoundObject(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_TESBoundObject(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_TESBoundObject
 

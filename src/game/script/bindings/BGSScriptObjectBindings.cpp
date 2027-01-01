@@ -6370,11 +6370,11 @@ Variable* BSScript_TypeTraits_CreateVarFromValue_BSTSmartPointer(Variable* out, 
 
 // @f4 0x1413e3160  bsscript/bsscripttypetraitsarray.inl:36
 namespace ns_BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper {
-void BSScript_ArrayWrapper_BSScript_Variable_ctor_IVirtualMachine(void* apThis);
+void BSScript_ArrayWrapper_BSScript_Variable_ctor_IVirtualMachine(void* apThis, const BSScript::Variable&, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper(void* apThis)
+void* BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper(void* apThis, const BSScript::Variable& akVar, BSScript::IVirtualMachine& arVM)
 {
-	BSScript_ArrayWrapper_BSScript_Variable_ctor_IVirtualMachine(apThis);
+	BSScript_ArrayWrapper_BSScript_Variable_ctor_IVirtualMachine(apThis, akVar, arVM);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_ExtractFromVariable_ArrayWrapper

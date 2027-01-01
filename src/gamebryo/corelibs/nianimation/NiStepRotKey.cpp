@@ -130,11 +130,11 @@ void NiStepRotKey_DeleteArray(NiAnimationKey* pkKeyArray)
 
 // @f4 0x141c520f0  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:37
 // Same code as 0x14019c020 (matched). Original name unknown.
-void NiRotKey_FillDerivedVals();
+void NiRotKey_FillDerivedVals(NiAnimationKey*, unsigned int, unsigned char);
 
-void NiStepRotKey_FillDerivedVals(void)
+void NiStepRotKey_FillDerivedVals(NiAnimationKey* pkKeys, unsigned int uiNumKeys, unsigned char ucSize)
 {
-    NiRotKey_FillDerivedVals();
+    NiRotKey_FillDerivedVals(pkKeys, uiNumKeys, ucSize);
     return;
 }
 

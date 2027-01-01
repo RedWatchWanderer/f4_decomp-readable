@@ -1352,12 +1352,12 @@ struct EnhanceWeaponEffect
 	unsigned __int64 pSecondaryActorValue;
 };
 extern void* EnhanceWeaponEffect_vftable_DualValueModifierEffect[];
-void DualValueModifierEffect_ctor(EnhanceWeaponEffect* apThis);
+void DualValueModifierEffect_ctor(EnhanceWeaponEffect* apThis, Actor*, MagicItem*, EffectItem*);
 extern void* EnhanceWeaponEffect_vftable_BSTEventSink[];
 
-EnhanceWeaponEffect* EnhanceWeaponEffect_ctor(EnhanceWeaponEffect* apThis)
+EnhanceWeaponEffect* EnhanceWeaponEffect_ctor(EnhanceWeaponEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-	DualValueModifierEffect_ctor(apThis);
+	DualValueModifierEffect_ctor(apThis, apCaster, apSpell, apEffect);
 	apThis->pVtable = EnhanceWeaponEffect_vftable_DualValueModifierEffect;
 	apThis->pSecondaryActorValue = 0;
 	apThis->pVtableb8 = EnhanceWeaponEffect_vftable_BSTEventSink;

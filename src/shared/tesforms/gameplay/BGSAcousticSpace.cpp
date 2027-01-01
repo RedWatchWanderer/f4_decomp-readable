@@ -512,11 +512,11 @@ void TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace(void* a, void* apDat
 }   // namespace ns_TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace
 
 // @f4 0x14049ee50  shared/formcomponents/TESForm.h:1195
-void TESForm_InitItemTT_BGSReverbParameters();
+void TESForm_InitItemTT_BGSReverbParameters(BGSReverbParameters*&, unsigned int&, TESForm*);
 
-void TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace_2(void)
+void TESForm_InitItemT_BGSReverbParameters_BGSAcousticSpace_2(BGSReverbParameters*& apData, unsigned int& auiID, TESForm* apOwner)
 {
-    TESForm_InitItemTT_BGSReverbParameters();
+    TESForm_InitItemTT_BGSReverbParameters(apData, auiID, apOwner);
     return;
 }
 
@@ -534,11 +534,11 @@ void TESForm_InitItemT_TESRegion_BGSAcousticSpace(void* rcx, void* apData, void*
 }
 
 // @f4 0x14049ee80  shared/formcomponents/TESForm.h:1195
-void TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion();
+void TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion(TESRegion*&, unsigned int&, TESForm*);
 
-void TESForm_InitItemT_TESRegion_BGSAcousticSpace_2(void)
+void TESForm_InitItemT_TESRegion_BGSAcousticSpace_2(TESRegion*& apData, unsigned int& auiID, TESForm* apOwner)
 {
-    TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion();
+    TESForm_InitItemTT_TESRegion_TESForm_DefaultFormIDResolver_TESRegion(apData, auiID, apOwner);
     return;
 }
 

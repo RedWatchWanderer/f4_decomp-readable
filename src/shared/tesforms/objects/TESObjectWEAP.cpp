@@ -14790,11 +14790,11 @@ uint32_t BSTArray_Add_Projectile_BSPointerHandleSmartPointer(BSTArray_NiPointer_
 
 // @f4 0x140354da0  shared/tesforms/objects/BGSMod_Property.h:176
 namespace ns_BGSMod_Property_Mod_Apply_unsigned_char {
-uint8_t BGSMod_Property_Mod_StepValue_int(void* context, uint8_t a, uint8_t b);
+uint8_t BGSMod_Property_Mod_StepValue_int(void* context, uint8_t a, uint8_t b, unsigned char);
 
-void BGSMod_Property_Mod_Apply_unsigned_char(void* context, uint8_t* arData, const uint8_t* arBaseData)
+void BGSMod_Property_Mod_Apply_unsigned_char(void* context, uint8_t* arData, const uint8_t* arBaseData, unsigned char acRank)
 {
-    *arData = BGSMod_Property_Mod_StepValue_int(context, *arData, *arBaseData);
+    *arData = BGSMod_Property_Mod_StepValue_int(context, *arData, *arBaseData, acRank);
 }
 }   // namespace ns_BGSMod_Property_Mod_Apply_unsigned_char
 

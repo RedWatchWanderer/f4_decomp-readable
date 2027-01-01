@@ -1647,22 +1647,22 @@ template BSVisitControl TraverseScenegraphGeometries<DoClearMorphingData>(NiAVOb
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_DoClearMorphingData
 
 // @f4 0x140686a90  bscore/bstscraphashmap.h:63
-void BSTScatterTableBase_ctor_BSFixedString_NiAVObject(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_NiAVObject(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_BSFixedString_NiAVObject_ctor(void* apThis)
+void* BSTDefaultScrapScatterTable_BSFixedString_NiAVObject_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_NiAVObject(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_NiAVObject(apThis, auiSize);
 	return apThis;
 }
 
 // @f4 0x140686ab0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_NiAVObject {
-void BSTScatterTableBase_ctor_BSFixedString_NiAVObject(void*);
+void BSTScatterTableBase_ctor_BSFixedString_NiAVObject(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_NiAVObject(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_NiAVObject(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_NiAVObject(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_NiAVObject(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_NiAVObject

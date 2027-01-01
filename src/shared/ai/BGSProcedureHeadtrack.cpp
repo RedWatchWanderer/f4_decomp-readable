@@ -2459,11 +2459,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_IProcedure(void*);
+void BSTScatterTableBase_GetAtImpl_IProcedure(void*, const BSFixedString&, const IBSTCreator<IProcedure>*&);
 
-void BSTHashMapBase_GetAt_IProcedure(Object* apArg1)
+void BSTHashMapBase_GetAt_IProcedure(Object* apArg1, const BSFixedString& aKey, const IBSTCreator<IProcedure>*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_IProcedure(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_IProcedure(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_IProcedure
 
@@ -3808,11 +3808,12 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void*);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(void*, const BSFixedString&,
+    const IBSTCreator<IProcedure>* const&);
 
-void BSTHashMapBase_SetAt_IProcedure(Object* apArg1)
+void BSTHashMapBase_SetAt_IProcedure(Object* apArg1, const BSFixedString& aKey, const IBSTCreator<IProcedure>* const& aValue)
 {
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&apArg1->m8);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSProcedureHeadtrack_2(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_SetAt_IProcedure
 

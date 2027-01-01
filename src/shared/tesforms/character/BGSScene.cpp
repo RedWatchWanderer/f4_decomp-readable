@@ -2602,11 +2602,11 @@ float BGSScene_GetSceneActionPercent(void* object)
 
 // @f4 0x14058e530  shared/tesforms/character/BGSScene.cpp:2852
 namespace ns_BGSScene_ScriptCallback {
-uint64_t TESForm_GetFormByNumericID();
+uint64_t TESForm_GetFormByNumericID(unsigned int);
 
-void BGSScene_ScriptCallback()
+void BGSScene_ScriptCallback(unsigned int auiSceneId)
 {
-    const uint64_t callResult1 = TESForm_GetFormByNumericID();
+    const uint64_t callResult1 = TESForm_GetFormByNumericID(auiSceneId);
     if (callResult1 == 0) {
         return;
     }

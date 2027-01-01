@@ -1005,13 +1005,13 @@ namespace ns_BSLoadGameAVObject_BSTriShape_BSTempEffectGeometryDecal {
 
 
 
-bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(void* source, NiAVObject** object);
+bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(void* source, NiAVObject** object, bool, bool);
 
 // Looks up an object and returns it as a BSTriShape when it is one.
-bool BSLoadGameAVObject_BSTriShape(void* apLoadGameBuffer, BSTriShape** arObject)
+bool BSLoadGameAVObject_BSTriShape(void* apLoadGameBuffer, BSTriShape** arObject, bool aIgnoreDecal, bool aIgnoreSkinnedDecal)
 {
     NiAVObject* pobject = 0;
-    bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &pobject);
+    bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &pobject, aIgnoreDecal, aIgnoreSkinnedDecal);
     *arObject = dynamic_cast<BSTriShape*>(pobject);
     return result;
 }
@@ -1121,13 +1121,13 @@ class NiNode : public NiAVObject
 
 struct ModelSource;
 
-bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(ModelSource* source, NiAVObject** object);
+bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(ModelSource* source, NiAVObject** object, bool, bool);
 
 // Loads the source's 3D and keeps it when it is a node; returns whether loading worked.
-bool BSLoadGameAVObject_NiNode_NiPointer(ModelSource* apLoadGameBuffer, NiPointer<NiNode>* arObject)
+bool BSLoadGameAVObject_NiNode_NiPointer(ModelSource* apLoadGameBuffer, NiPointer<NiNode>* arObject, bool aIgnoreDecal, bool aIgnoreSkinnedDecal)
 {
     NiAVObject* object = 0;
-    bool loaded = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &object);
+    bool loaded = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &object, aIgnoreDecal, aIgnoreSkinnedDecal);
     *arObject = dynamic_cast<NiNode*>(object);
     return loaded;
 }

@@ -37,6 +37,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 
+struct BSPathingFaceTarget;
+
 // @f4 0x1406e5060  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -1864,14 +1866,14 @@ struct BSPathingRequest
 {
     uint8_t pad0[0x48];
     unsigned char m48; // +0x48
-    void SetFaceTarget();
+    void SetFaceTarget(const BSPathingFaceTarget& arNewFaceTarget);
 };
 
-void BSPathingGoal_SetFaceTarget(void*);
+void BSPathingGoal_SetFaceTarget(void*, const BSPathingFaceTarget&);
 
-void BSPathingRequest::SetFaceTarget()
+void BSPathingRequest::SetFaceTarget(const BSPathingFaceTarget& arNewFaceTarget)
 {
-    BSPathingGoal_SetFaceTarget(&m48);
+    BSPathingGoal_SetFaceTarget(&m48, arNewFaceTarget);
 }
 }   // namespace ns_BSPathingRequest_SetFaceTarget
 

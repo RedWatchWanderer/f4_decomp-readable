@@ -9036,16 +9036,16 @@ extern "C" PipboyPrimitiveValue_bool* PipboyPrimitiveValue_bool_ctor(PipboyPrimi
 }   // namespace ns_PipboyPrimitiveValue_bool_ctor
 
 // @f4 0x140c18770  game/interface/PipboyInventoryData.h:380
-void InventoryInterface_Handle_ctor_TESBoundObject(char*, uint32_t*);
+void InventoryInterface_Handle_ctor_TESBoundObject(char*, uint32_t*, TESBoundObject*);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* PipboyInventoryData_StackEntry_ctor(char* self, char* ahItemOwner)
+char* PipboyInventoryData_StackEntry_ctor(char* self, char* ahItemOwner, TESBoundObject* apObject)
 {
     uint32_t out1;
     *reinterpret_cast<char**>(self) = 0;
     uint32_t value1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
     out1 = value1;
-    InventoryInterface_Handle_ctor_TESBoundObject((self + 0x8), &out1);
+    InventoryInterface_Handle_ctor_TESBoundObject((self + 0x8), &out1, apObject);
     return self;
 }
 

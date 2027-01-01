@@ -285,11 +285,11 @@ struct Result0
 	float fBuoyancy;
 };
 
-Result0* BGSMaterialType_GetMaterialFromID();
+Result0* BGSMaterialType_GetMaterialFromID(unsigned int);
 
-float TESHavokUtilities_GetMaterialBuoyancy()
+float TESHavokUtilities_GetMaterialBuoyancy(unsigned int aeMaterial)
 {
-	Result0* pmat = BGSMaterialType_GetMaterialFromID();
+	Result0* pmat = BGSMaterialType_GetMaterialFromID(aeMaterial);
 	Result0* v0 = pmat;
 	if (v0)
 	{

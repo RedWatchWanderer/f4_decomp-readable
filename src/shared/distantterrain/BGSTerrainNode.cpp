@@ -1653,11 +1653,11 @@ char BGSTerrainNode::ShouldSplitObjects(const NiPoint3& aViewPosition)
 // @f4 0x1407c73f0  shared/distantterrain/BGSTerrainNode.cpp:842
 namespace ns_BGSTerrainNode_ShouldLoadBlock {
 extern float BGSTerrainNode_Settings_fBlockMaximumDistanceSq;
-float BGSTerrainNode_GetRangeSq(void* a);
+float BGSTerrainNode_GetRangeSq(void* a, const NiPoint3&);
 
-bool BGSTerrainNode_ShouldLoadBlock(void* a)
+bool BGSTerrainNode_ShouldLoadBlock(void* a, const NiPoint3& aViewPosition)
 {
-    return BGSTerrainNode_Settings_fBlockMaximumDistanceSq > BGSTerrainNode_GetRangeSq(a);
+    return BGSTerrainNode_Settings_fBlockMaximumDistanceSq > BGSTerrainNode_GetRangeSq(a, aViewPosition);
 }
 }   // namespace ns_BGSTerrainNode_ShouldLoadBlock
 

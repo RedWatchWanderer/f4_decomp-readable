@@ -30,6 +30,9 @@
 #include "enums/BSContainer.h"
 #include "enums/BS_TASK_STATE.h"
 
+template <class T, class Allocator> class BSTArray;
+template <class T> class NiPointer;
+
 // @f4 0x14018b5e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSDynamicPersistenceManager_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -924,11 +927,13 @@ int BGSDynamicPersistenceManager_lambda_9bd1df53_operator_call(TypeMatcher* matc
 
 // @f4 0x14018d200  bscore/BSScrapArray.inl:84
 namespace ns_BSScrapArray_NiPointer_QueuedPromoteReferencesTask_ctor_BSTArray {
-void BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(void* apThis);
+void BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(void* apThis,
+    const BSTArray<NiPointer<QueuedPromoteReferencesTask>,BSTArrayHeapAllocator>&);
 
-void* BSScrapArray_NiPointer_QueuedPromoteReferencesTask_ctor_BSTArray(void* apThis)
+void* BSScrapArray_NiPointer_QueuedPromoteReferencesTask_ctor_BSTArray(void* apThis,
+    const BSTArray<NiPointer<QueuedPromoteReferencesTask>,BSTArrayHeapAllocator>& aCopy)
 {
-	BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(apThis);
+	BSTArray_ctor_NiPointer_QueuedPromoteReferencesTask_BSScrapArrayAllocator(apThis, aCopy);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_NiPointer_QueuedPromoteReferencesTask_ctor_BSTArray

@@ -75,6 +75,8 @@
 #include "layout/BackgroundProcessThread.h"
 #include "layout/NiPointer_NiNode.h"
 
+namespace Scaleform { class SysAllocBase; }
+
 // @f4 0x1400e0d10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ModelLoader_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -6725,10 +6727,10 @@ unsigned __int64 Scaleform_System_ctor(unsigned __int64 auiArg0, unsigned __int6
 
 // @f4 0x1400e9ff0  Scaleform/src/kernel/SF_System.h:44
 namespace ns_Scaleform_System_ctor_ModelLoader {
-extern "C" void Scaleform_System_Init_MemoryHeap(void* parameters);
+extern "C" void Scaleform_System_Init_MemoryHeap(void* parameters, Scaleform::SysAllocBase*);
 
 // src: reasoned name
-void* ConfigureMemoryDefaults(void* self)
+void* ConfigureMemoryDefaults(void* self, Scaleform::SysAllocBase* psysAlloc)
 {
     uint64_t parameters[8];
     memset(parameters, 0, sizeof(uint32_t));
@@ -6739,7 +6741,7 @@ void* ConfigureMemoryDefaults(void* self)
     parameters[5] = 0;
     parameters[6] = 1;
     parameters[7] = 0;
-    Scaleform_System_Init_MemoryHeap(parameters);
+    Scaleform_System_Init_MemoryHeap(parameters, psysAlloc);
     return self;
 }
 }   // namespace ns_Scaleform_System_ctor_ModelLoader

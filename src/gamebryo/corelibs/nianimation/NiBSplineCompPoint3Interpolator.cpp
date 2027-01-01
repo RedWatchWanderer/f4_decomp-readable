@@ -262,12 +262,13 @@ struct NiBSplineCompPoint3Interpolator
 	char pad08[0x38];
 	unsigned __int64 m_afCompScalars;
 };
-void NiBSplinePoint3Interpolator_ctor_NiBSplineData(NiBSplineCompPoint3Interpolator* apThis);
+void NiBSplinePoint3Interpolator_ctor_NiBSplineData(NiBSplineCompPoint3Interpolator* apThis, NiBSplineData*, unsigned int, NiBSplineBasisData*);
 extern void* NiBSplineCompPoint3Interpolator_vftable[];
 
-NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator_ctor_NiBSplineData(NiBSplineCompPoint3Interpolator* apThis)
+NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator_ctor_NiBSplineData(NiBSplineCompPoint3Interpolator* apThis, NiBSplineData* pkData,
+    unsigned int kPoint3CPHandle, NiBSplineBasisData* pkBasisData)
 {
-	NiBSplinePoint3Interpolator_ctor_NiBSplineData(apThis);
+	NiBSplinePoint3Interpolator_ctor_NiBSplineData(apThis, pkData, kPoint3CPHandle, pkBasisData);
 	apThis->pVtable = NiBSplineCompPoint3Interpolator_vftable;
 	apThis->m_afCompScalars = 0x7f7fffff7f7fffff;
 	return apThis;
@@ -282,12 +283,12 @@ struct NiBSplineCompPoint3Interpolator
 	char pad08[0x38];
 	unsigned __int64 m_afCompScalars;
 };
-void NiBSplinePoint3Interpolator_ctor_NiPoint3(NiBSplineCompPoint3Interpolator* apThis);
+void NiBSplinePoint3Interpolator_ctor_NiPoint3(NiBSplineCompPoint3Interpolator* apThis, const NiPoint3&);
 extern void* NiBSplineCompPoint3Interpolator_vftable[];
 
-NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator_ctor_NiPoint3(NiBSplineCompPoint3Interpolator* apThis)
+NiBSplineCompPoint3Interpolator* NiBSplineCompPoint3Interpolator_ctor_NiPoint3(NiBSplineCompPoint3Interpolator* apThis, const NiPoint3& kPoseValue)
 {
-	NiBSplinePoint3Interpolator_ctor_NiPoint3(apThis);
+	NiBSplinePoint3Interpolator_ctor_NiPoint3(apThis, kPoseValue);
 	apThis->pVtable = NiBSplineCompPoint3Interpolator_vftable;
 	apThis->m_afCompScalars = 0x7f7fffff7f7fffff;
 	return apThis;

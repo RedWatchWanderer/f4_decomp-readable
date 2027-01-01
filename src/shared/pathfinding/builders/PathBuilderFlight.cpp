@@ -1012,11 +1012,11 @@ NiPoint3ScrapArray* NiPoint3ScrapArray::BSScrapArray(uint32_t auiReserveSize)
 }   // namespace ns_BSScrapArray_NiPoint3_ctor_uint_PathBuilderFlight
 
 // @f4 0x1407a2d90  bscore/BSScrapArray.inl:48
-void BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint(void* apThis);
+void BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_NiPoint3_ctor_uint(void* apThis)
+void* BSScrapArray_NiPoint3_ctor_uint(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint(apThis);
+	BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 

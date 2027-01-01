@@ -74,15 +74,15 @@ extern const void* const InvisibilityEffect_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* InvisibilityEffect_ctor();
+    CombatInventoryItem* InvisibilityEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ValueModifierEffect_ctor(CombatInventoryItem* item);
+void ValueModifierEffect_ctor(CombatInventoryItem* item, Actor*, MagicItem*, EffectItem*);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::InvisibilityEffect_ctor()
+CombatInventoryItem* CombatInventoryItem::InvisibilityEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(this);
+    ValueModifierEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = InvisibilityEffect_vftable;
     return this;
 }

@@ -2729,33 +2729,33 @@ void BSTScatterTableBase_SetAtImpl_uint_NiPointer_CellLoaderTask_BSTScatterTable
 
 // @f4 0x140394510  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_unsigned_int_NiPointer_CellLoaderTask_ctor {
-void BSTScatterTableBase_ctor_CellLoaderTask(void* apThis);
+void BSTScatterTableBase_ctor_CellLoaderTask(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_unsigned_int_NiPointer_CellLoaderTask_ctor(void* apThis)
+void* BSTDefaultScatterTable_unsigned_int_NiPointer_CellLoaderTask_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_CellLoaderTask(apThis);
+	BSTScatterTableBase_ctor_CellLoaderTask(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_unsigned_int_NiPointer_CellLoaderTask_ctor
 
 // @f4 0x140394550  bscore/bsthashmap.h:455
-void BSTScatterTableBase_ctor_CellLoaderTask(void*);
+void BSTScatterTableBase_ctor_CellLoaderTask(void*, unsigned int);
 
-void* BSTHashMap_ctor_NiPointer(void* apArg1)
+void* BSTHashMap_ctor_NiPointer(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_CellLoaderTask(ptr);
+    BSTScatterTableBase_ctor_CellLoaderTask(ptr, auiBaseSize);
     return apArg1;
 }
 
 // @f4 0x140394590  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_CellLoaderTask {
-void BSTScatterTableBase_ctor_CellLoaderTask(void*);
+void BSTScatterTableBase_ctor_CellLoaderTask(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_CellLoaderTask(void* apArg1)
+void* BSTHashMapBase_ctor_CellLoaderTask(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_CellLoaderTask(ptr);
+    BSTScatterTableBase_ctor_CellLoaderTask(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_CellLoaderTask
@@ -2793,11 +2793,11 @@ void* BSTObjectArena_NiPointer_CellLoaderTask_BSTObjectArenaScrapAlloc_64_ctor(v
 
 // @f4 0x140394610  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_CellLoaderTask {
-void BSTScatterTableBase_ctor_CellLoaderTask(void* apThis);
+void BSTScatterTableBase_ctor_CellLoaderTask(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_CellLoaderTask(void* apThis)
+void* BSTScatterTable_ctor_CellLoaderTask(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_CellLoaderTask(apThis);
+	BSTScatterTableBase_ctor_CellLoaderTask(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_CellLoaderTask
@@ -3746,11 +3746,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_CellLoaderTask(void*);
+void BSTScatterTableBase_QContainsKeyImpl_CellLoaderTask(void*, const unsigned int&);
 
-void BSTHashMapBase_QContainsKey_CellLoaderTask(Object* apArg1)
+void BSTHashMapBase_QContainsKey_CellLoaderTask(Object* apArg1, const unsigned int& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_CellLoaderTask(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_CellLoaderTask(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_CellLoaderTask
 

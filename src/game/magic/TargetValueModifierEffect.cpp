@@ -1425,15 +1425,15 @@ extern const void* const BanishEffect_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* BanishEffect_ctor();
+    CombatInventoryItem* BanishEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ValueModifierEffect_ctor(CombatInventoryItem* item);
+void ValueModifierEffect_ctor(CombatInventoryItem* item, Actor*, MagicItem*, EffectItem*);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BanishEffect_ctor()
+CombatInventoryItem* CombatInventoryItem::BanishEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(this);
+    ValueModifierEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = BanishEffect_vftable;
     return this;
 }
@@ -1442,11 +1442,11 @@ CombatInventoryItem* CombatInventoryItem::BanishEffect_ctor()
 // @f4 0x140c88ab0  game/magic/TargetValueModifierEffect.h:137
 namespace ns_CalmEffect_ctor {
 extern const char CalmEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* CalmEffect_ctor(DispatchObject* self)
+DispatchObject* CalmEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = CalmEffect_vftable;
     return self;
 }
@@ -1455,11 +1455,11 @@ DispatchObject* CalmEffect_ctor(DispatchObject* self)
 // @f4 0x140c88ae0  game/magic/TargetValueModifierEffect.h:96
 namespace ns_DemoralizeEffect_ctor {
 extern const char DemoralizeEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* DemoralizeEffect_ctor(DispatchObject* self)
+DispatchObject* DemoralizeEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = DemoralizeEffect_vftable;
     return self;
 }
@@ -1468,11 +1468,11 @@ DispatchObject* DemoralizeEffect_ctor(DispatchObject* self)
 // @f4 0x140c88b30  game/magic/TargetValueModifierEffect.h:155
 namespace ns_FrenzyEffect_ctor {
 extern const char FrenzyEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* FrenzyEffect_ctor(DispatchObject* self)
+DispatchObject* FrenzyEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = FrenzyEffect_vftable;
     return self;
 }
@@ -1481,11 +1481,11 @@ DispatchObject* FrenzyEffect_ctor(DispatchObject* self)
 // @f4 0x140c88b60  game/magic/TargetValueModifierEffect.h:81
 namespace ns_RallyEffect_ctor {
 extern const char RallyEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* RallyEffect_ctor(DispatchObject* self)
+DispatchObject* RallyEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = RallyEffect_vftable;
     return self;
 }
@@ -1494,11 +1494,11 @@ DispatchObject* RallyEffect_ctor(DispatchObject* self)
 // @f4 0x140c88b90  game/magic/TargetValueModifierEffect.h:59
 namespace ns_TargetValueModifierEffect_ctor {
 extern const char TargetValueModifierEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* TargetValueModifierEffect_ctor(DispatchObject* self)
+DispatchObject* TargetValueModifierEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = TargetValueModifierEffect_vftable;
     return self;
 }
@@ -1507,11 +1507,11 @@ DispatchObject* TargetValueModifierEffect_ctor(DispatchObject* self)
 // @f4 0x140c88bc0  game/magic/TargetValueModifierEffect.h:109
 namespace ns_TurnUndeadEffect_ctor {
 extern const char TurnUndeadEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* TurnUndeadEffect_ctor(DispatchObject* self)
+DispatchObject* TurnUndeadEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = TurnUndeadEffect_vftable;
     return self;
 }

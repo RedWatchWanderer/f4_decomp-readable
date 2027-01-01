@@ -5537,14 +5537,14 @@ struct TESClimate
 {
     uint8_t pad0[0x50];
     unsigned char m50; // +0x50
-    void GetWeatherOfType();
+    void GetWeatherOfType(unsigned int auiFlagNum);
 };
 
-void TESWeatherList_GetWeatherOfType(void*);
+void TESWeatherList_GetWeatherOfType(void*, unsigned int);
 
-void TESClimate::GetWeatherOfType()
+void TESClimate::GetWeatherOfType(unsigned int auiFlagNum)
 {
-    TESWeatherList_GetWeatherOfType(&m50);
+    TESWeatherList_GetWeatherOfType(&m50, auiFlagNum);
 }
 }   // namespace ns_TESClimate_GetWeatherOfType
 

@@ -9507,11 +9507,11 @@ void* BSScript_TypeTraits_TESForm_CreateVarFromValue_BGSGameBindings(void* apThi
 
 // @f4 0x1413cc030  bsscript/bsscripttypetraitsobject.inl:433
 namespace ns_BSScript_TypeTraits_ActorValueInfo_CreateVarFromValue {
-void BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameBindings(void* apThis);
+void BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameBindings(void* apThis, const ActorValueInfo*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_ActorValueInfo_CreateVarFromValue(void* apThis)
+void* BSScript_TypeTraits_ActorValueInfo_CreateVarFromValue(void* apThis, const ActorValueInfo* akValue, BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameBindings(apThis);
+	BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameBindings(apThis, akValue, arVM);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_ActorValueInfo_CreateVarFromValue

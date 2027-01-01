@@ -107,6 +107,8 @@
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "layout/BSTSmartPointer_Stack.h"
 
+namespace BSScript { class Variable; }
+
 template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x14052d6b0  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:12472
@@ -12807,21 +12809,21 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
-    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell);
 };
 
 extern "C" TES* tes;
-extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(void* apGrid, ForEachReferenceFunc& arFunc);
+extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(void* apGrid, ForEachReferenceFunc& arFunc, TESObjectCELL*);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_0b13e2fc(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell) {
     int result;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         result = TESObjectCELL_ForEachReference_lambda_0b13e2fc(pInterior, arFunc);
     } else {
-        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(pGridCellA, arFunc);
+        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(pGridCellA, arFunc, apStartCell);
         if (result == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -12845,21 +12847,21 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
-    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell);
 };
 
 extern "C" TES* tes;
-extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(void* apGrid, ForEachReferenceFunc& arFunc);
+extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(void* apGrid, ForEachReferenceFunc& arFunc, TESObjectCELL*);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_573b1479(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell) {
     int result;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         result = TESObjectCELL_ForEachReference_lambda_573b1479(pInterior, arFunc);
     } else {
-        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(pGridCellA, arFunc);
+        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479(pGridCellA, arFunc, apStartCell);
         if (result == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -12883,21 +12885,21 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
-    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell);
 };
 
 extern "C" TES* tes;
-extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2(void* apGrid, ForEachReferenceFunc& arFunc);
+extern "C" int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2(void* apGrid, ForEachReferenceFunc& arFunc, TESObjectCELL*);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_lambda_a5f6bec2(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell) {
     int result;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         result = TESObjectCELL_ForEachReference_lambda_a5f6bec2(pInterior, arFunc);
     } else {
-        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2(pGridCellA, arFunc);
+        result = GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_a5f6bec2(pGridCellA, arFunc, apStartCell);
         if (result == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -16956,11 +16958,11 @@ void* BSTObjectArena_ctor_BSInputEnableManager(void* apArg1)
 
 // @f4 0x140548590  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_BSFixedString_BSTSetKeyValuePolicy {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_BSFixedString_BSTSetKeyValuePolicy(void* apThis)
+void* BSTScatterTable_ctor_BSFixedString_BSTSetKeyValuePolicy(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_BSFixedString_BSTSetKeyValuePolicy
@@ -17047,35 +17049,35 @@ NamedPointerRecord::NamedPointerRecord(void *apNext,
 
 // @f4 0x140548720  bscore/bstset.h:192
 namespace ns_BSTSet_BSFixedString_BSTScatterTableDefaultHashPolicy_ctor {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* BSTSet_BSFixedString_BSTScatterTableDefaultHashPolicy_ctor(void* apArg1)
+void* BSTSet_BSFixedString_BSTScatterTableDefaultHashPolicy_ctor(void* apArg1, unsigned int auiSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(ptr, auiSize);
     return apArg1;
 }
 }   // namespace ns_BSTSet_BSFixedString_BSTScatterTableDefaultHashPolicy_ctor
 
 // @f4 0x140548740  bscore/bstset.h:60
 namespace ns_BSTSetBase_ctor_BSFixedString {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* BSTSetBase_ctor_BSFixedString(void* apArg1)
+void* BSTSetBase_ctor_BSFixedString(void* apArg1, unsigned int auiSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(ptr, auiSize);
     return apArg1;
 }
 }   // namespace ns_BSTSetBase_ctor_BSFixedString
 
 // @f4 0x140548760  bscore/bstset.h:29
 namespace ns_BSTSetKeyValuePolicy_BSFixedString_BSFixedString_ctor {
-void BSFixedString_ctor_2(void* apThis);
+void BSFixedString_ctor_2(void* apThis, const BSFixedString&);
 
-void* BSTSetKeyValuePolicy_BSFixedString_BSFixedString_ctor(void* apThis)
+void* BSTSetKeyValuePolicy_BSFixedString_BSFixedString_ctor(void* apThis, const BSFixedString& arKey, const BSFixedString&)
 {
-	BSFixedString_ctor_2(apThis);
+	BSFixedString_ctor_2(apThis, arKey);
 	return apThis;
 }
 }   // namespace ns_BSTSetKeyValuePolicy_BSFixedString_BSFixedString_ctor
@@ -17373,14 +17375,14 @@ extern "C" SetPapyrusVarFunctor* SetPapyrusVarFunctor_ctor(SetPapyrusVarFunctor*
 
 // @f4 0x140549a60  bsscript/BSScriptVariable.h:59
 namespace ns_BSScript_Variable_ctor {
-void BSScript_Variable_Assign(void*);
+void BSScript_Variable_Assign(void*, const BSScript::Variable&);
 
-void* BSScript_Variable_ctor(void* apArg1)
+void* BSScript_Variable_ctor(void* apArg1, const BSScript::Variable& arOther)
 {
     *(uintptr_t*)apArg1 = 0;
     *(int*)apArg1 = 0;
     *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
-    BSScript_Variable_Assign(apArg1);
+    BSScript_Variable_Assign(apArg1, arOther);
     return apArg1;
 }
 }   // namespace ns_BSScript_Variable_ctor

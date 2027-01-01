@@ -10863,11 +10863,11 @@ void LocationStoryEventArgConverter::GameScript_LocationStoryEventArgConverter_C
 }   // namespace ns_GameScript_LocationStoryEventArgConverter_ConvertVariable
 
 // @f4 0x14136c0a0  bsscript/bsscripttypetraitsobject.inl:433
-void BSScript_Internal_CreateVarFromValue_BGSKeyword(void* apThis);
+void BSScript_Internal_CreateVarFromValue_BGSKeyword(void* apThis, const BGSKeyword*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_BGSKeyword_CreateVarFromValue(void* apThis)
+void* BSScript_TypeTraits_BGSKeyword_CreateVarFromValue(void* apThis, const BGSKeyword* akValue, BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_BGSKeyword(apThis);
+	BSScript_Internal_CreateVarFromValue_BGSKeyword(apThis, akValue, arVM);
 	return apThis;
 }
 

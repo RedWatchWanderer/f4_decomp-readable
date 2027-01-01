@@ -555,14 +555,14 @@ struct Object
 	char* _Mylast;
 	char* _Myend;
 };
-void std_vector_char_std_allocator_char_resize(Object* apThis);
+void std_vector_char_std_allocator_char_resize(Object* apThis, unsigned __int64);
 
-Object* std_vector_char_std_allocator_char_ctor_uint64(Object* apThis)
+Object* std_vector_char_std_allocator_char_ctor_uint64(Object* apThis, unsigned __int64 _Count)
 {
 	apThis->_Myfirst = 0;
 	apThis->_Mylast = 0;
 	apThis->_Myend = 0;
-	std_vector_char_std_allocator_char_resize(apThis);
+	std_vector_char_std_allocator_char_resize(apThis, _Count);
 	return apThis;
 }
 }   // namespace ns_std_vector_char_std_allocator_char_ctor_uint64

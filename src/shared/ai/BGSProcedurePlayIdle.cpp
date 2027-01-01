@@ -875,11 +875,11 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedurePlayIdleParamTypes>::BGSP
 
 // @f4 0x140013ad0  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_unsigned_int_ctor_BGSProcedurePlayIdle {
-void BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BGSProcedurePlayIdle(void* object);
+void BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BGSProcedurePlayIdle(void* object, unsigned int, unsigned int);
 
-void* BSScrapArray_unsigned_int_ctor_BGSProcedurePlayIdle(void* object)
+void* BSScrapArray_unsigned_int_ctor_BGSProcedurePlayIdle(void* object, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-    BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BGSProcedurePlayIdle(object);
+    BSTArray_unsigned_int_BSScrapArrayAllocator_ctor_BGSProcedurePlayIdle(object, auiReserveSize, auiInitialSize);
     return object;
 }
 }   // namespace ns_BSScrapArray_unsigned_int_ctor_BGSProcedurePlayIdle

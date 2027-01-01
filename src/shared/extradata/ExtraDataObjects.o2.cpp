@@ -45,6 +45,10 @@
 #include "layout/BSTSmartPointer_SoundData.h"
 #include "layout/ExtraAttachedArrows3D_DataItem.h"
 
+template <class T0, int V1> class BSTSmallArray;
+class BGSMaterialType;
+class BSMagicShaderParticles;
+
 // @f4 0x1400d8a70  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Begin {
 struct BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_Page
@@ -1253,11 +1257,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BSMagicShaderParticles(void*);
+void BSTScatterTableBase_GetAtImpl_BSMagicShaderParticles(void*, const BGSMaterialType* const&, BSTSmallArray<BSMagicShaderParticles*,5>*&);
 
-void BSTHashMapBase_GetAt_BGSMaterialType(Object* apArg1)
+void BSTHashMapBase_GetAt_BGSMaterialType(Object* apArg1, const BGSMaterialType* const& aKey, BSTSmallArray<BSMagicShaderParticles*,5>*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BSMagicShaderParticles(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSMagicShaderParticles(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BGSMaterialType
 
@@ -2947,11 +2951,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_BGSMaterialType(void*);
+void BSTScatterTableBase_QContainsKeyImpl_BGSMaterialType(void*, const BGSMaterialType* const&);
 
-void BSTHashMapBase_QContainsKey_BGSMaterialType(Object* apArg1)
+void BSTHashMapBase_QContainsKey_BGSMaterialType(Object* apArg1, const BGSMaterialType* const& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_BGSMaterialType(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_BGSMaterialType(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_BGSMaterialType
 

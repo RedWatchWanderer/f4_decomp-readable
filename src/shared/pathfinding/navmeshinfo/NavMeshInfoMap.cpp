@@ -1682,31 +1682,31 @@ void BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTable
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTArray_BSNavmeshInfo_BSTScatterTableKernel
 
 // @f4 0x140752160  bscore/BSScrapArray.inl:48
-void BSTArray_ctor_BSNavmeshInfo_uint(void*);
+void BSTArray_ctor_BSNavmeshInfo_uint(void*, unsigned int, unsigned int);
 
-void* BSScrapArray_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_ctor(void* apArg1)
+void* BSScrapArray_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_ctor(void* apArg1, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-    BSTArray_ctor_BSNavmeshInfo_uint(apArg1);
+    BSTArray_ctor_BSNavmeshInfo_uint(apArg1, auiReserveSize, auiInitialSize);
     return apArg1;
 }
 
 // @f4 0x140752180  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_BSNavmeshInfo_ctor_NavMeshInfoMap {
-void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_uint(void* apThis);
+void BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_uint(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_BSNavmeshInfo_ctor_uint(void* apThis)
+void* BSScrapArray_BSNavmeshInfo_ctor_uint(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_uint(apThis);
+	BSTArray_BSNavmeshInfo_BSScrapArrayAllocator_ctor_uint(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_BSNavmeshInfo_ctor_NavMeshInfoMap
 
 // @f4 0x1407521a0  bscore/BSScrapArray.inl:48
-void BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_uint(void* apThis);
+void BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_uint(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_NavMeshInfo_ctor_uint(void* apThis)
+void* BSScrapArray_NavMeshInfo_ctor_uint(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_uint(apThis);
+	BSTArray_NavMeshInfo_BSScrapArrayAllocator_ctor_uint(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
@@ -1738,11 +1738,11 @@ BSScrapArray_NavMeshInfo_ptr* BSScrapArray_NavMeshInfo_ptr::BSScrapArray_NavMesh
 
 // @f4 0x1407521f0  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_unsigned_int64_ctor {
-void BSTArray_unsigned_int64_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_unsigned_int64_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_unsigned_int64_ctor(void* apThis)
+void* BSScrapArray_unsigned_int64_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_unsigned_int64_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_unsigned_int64_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_unsigned_int64_ctor

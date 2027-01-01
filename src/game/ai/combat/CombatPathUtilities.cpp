@@ -2140,7 +2140,7 @@ struct BSPathingSolution;
 struct CombatPathingSolution
 {
 	BSPathingSolution* spPath;
-    unsigned char CalculateLocation();
+    unsigned char CalculateLocation(float afPosition, NiPoint3A& arLocation);
 };
 
 struct BSPathingSolution
@@ -2149,16 +2149,16 @@ struct BSPathingSolution
 	unsigned int CurrentPathingNodes_iSize;
 };
 
-unsigned char BSPathingSolution_ComputeLocationFromParameter(BSPathingSolution*);
+unsigned char BSPathingSolution_ComputeLocationFromParameter(BSPathingSolution*, float, NiPoint3A&);
 
-unsigned char CombatPathingSolution::CalculateLocation()
+unsigned char CombatPathingSolution::CalculateLocation(float afPosition, NiPoint3A& arLocation)
 {
 	BSPathingSolution* v0 = spPath;
 	if (v0)
 	{
 	if (v0->CurrentPathingNodes_iSize >= 2)
 	{
-	unsigned char computeLocationFromParameter = BSPathingSolution_ComputeLocationFromParameter(v0);
+	unsigned char computeLocationFromParameter = BSPathingSolution_ComputeLocationFromParameter(v0, afPosition, arLocation);
 	unsigned __int64 v1 = computeLocationFromParameter;
 	if ((unsigned char)v1)
 	{
@@ -21501,25 +21501,30 @@ CombatNavmeshSearchT<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicySta
 
 // @f4 0x141209190  game/ai/combat/CombatTunnelPath.inl:96
 // Base constructor of the object.
-void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(ConstructedObject* object);
+void CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(ConstructedObject* object, CombatPathBuilder*,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&);
 
 extern const char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFollow;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFollow(ConstructedObject* object)
+ConstructedObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyFollow(ConstructedObject* object, CombatPathBuilder* apBuilder,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest)
 {
-    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(object);
+    CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel(object, apBuilder, arspRequest);
     object->vtable = &CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFollow;
     return object;
 }
 
 // @f4 0x1412091c0  game/ai/combat/CombatPathBuilder.h:175
 extern const char CombatPathBuilderT_vftable_CombatPathingGoalPolicyFollow[];
-void CombatPathBuilderStandard_ctor(DispatchObject* self);
+void CombatPathBuilderStandard_ctor(DispatchObject* self, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
-DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFollow(DispatchObject* self)
+DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyFollow(DispatchObject* self,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderStandard_ctor(self);
+    CombatPathBuilderStandard_ctor(self, arspRequest, arspSolution);
     self->dispatch = CombatPathBuilderT_vftable_CombatPathingGoalPolicyFollow;
     return self;
 }

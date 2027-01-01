@@ -6602,11 +6602,12 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void*);
+void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(void*, const BSFixedString&,
+    const IBSTCreator<IPackageData>* const&);
 
-void BSTHashMapBase_SetAt_IPackageData(Object* apArg1)
+void BSTHashMapBase_SetAt_IPackageData(Object* apArg1, const BSFixedString& aKey, const IBSTCreator<IPackageData>* const& aValue)
 {
-    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(&apArg1->m8);
+    BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGSPackageData_2(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_SetAt_IPackageData
 

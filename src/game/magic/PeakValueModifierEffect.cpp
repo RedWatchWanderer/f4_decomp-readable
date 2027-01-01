@@ -34,11 +34,11 @@ struct PeakValueModifierEffect
 	volatile unsigned __int64 uiValue;
 };
 extern void* PeakValueModifierEffect_vftable[];
-void ValueModifierEffect_ctor(PeakValueModifierEffect* apThis);
+void ValueModifierEffect_ctor(PeakValueModifierEffect* apThis, Actor*, MagicItem*, EffectItem*);
 
-PeakValueModifierEffect* PeakValueModifierEffect_ctor(PeakValueModifierEffect* apThis)
+PeakValueModifierEffect* PeakValueModifierEffect_ctor(PeakValueModifierEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-	ValueModifierEffect_ctor(apThis);
+	ValueModifierEffect_ctor(apThis, apCaster, apSpell, apEffect);
 	apThis->pVtable = PeakValueModifierEffect_vftable;
 	apThis->uiValue = 0;
 	return apThis;

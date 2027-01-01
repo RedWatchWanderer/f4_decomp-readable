@@ -4804,9 +4804,9 @@ float HeightFieldCaster::HeightFieldCaster_QCastLen()
 
 // @f4 0x140066de0  bscore/bsthashmap.h:216
 namespace ns_BSTHashMapBase_QContainsKey_TESObjectREFR_BSTScrapSet_Entry {
-extern "C" void BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(void* self);
+extern "C" void BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(void* self, TESObjectREFR* const&);
 // src: PC_PDB_2019 0x140066de0
-void BSTHashMapBase_QContainsKey_BSTBTreePolicy_BSTScrapSet(void* self) { BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(self); }
+void BSTHashMapBase_QContainsKey_BSTBTreePolicy_BSTScrapSet(void* self, TESObjectREFR* const& aKey) { BSTBTreePolicy_QContainsKeyImpl_TESObjectREFR(self, aKey); }
 }   // namespace ns_BSTHashMapBase_QContainsKey_TESObjectREFR_BSTScrapSet_Entry
 
 // @f4 0x140066df0  bscore/bstbtree.h:347

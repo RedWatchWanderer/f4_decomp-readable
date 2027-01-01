@@ -71,6 +71,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/Interface3D_Renderer.h"
 
+namespace Scaleform { namespace GFx { class Value; } }
+
 template <class L, class R> struct ArrayEqualFunctor;
 namespace ExitPowerArmor { struct Event; }
 namespace PreloadPowerArmor { struct Event; }
@@ -2600,12 +2602,12 @@ struct HUDStealthMeter
 	unsigned int LastTextCRC;
 };
 extern void* HUDStealthMeter_vftable_BSGFxDisplayObject[];
-void FlashStealth_ctor(HUDStealthMeter* apThis);
+void FlashStealth_ctor(HUDStealthMeter* apThis, const Scaleform::GFx::Value&, const char*);
 extern void* HUDStealthMeter_vftable_BSTEventSink[];
 
-HUDStealthMeter* HUDStealthMeter_ctor(HUDStealthMeter* apThis)
+HUDStealthMeter* HUDStealthMeter_ctor(HUDStealthMeter* apThis, const Scaleform::GFx::Value& arFlashObject, const char* apMemberName)
 {
-	FlashStealth_ctor(apThis);
+	FlashStealth_ctor(apThis, arFlashObject, apMemberName);
 	apThis->pVtable = HUDStealthMeter_vftable_BSGFxDisplayObject;
 	apThis->LastTextCRC = 0;
 	apThis->pVtable50 = HUDStealthMeter_vftable_BSTEventSink;
@@ -2853,14 +2855,15 @@ struct DirectionalHitIndicators
 	char pad58[0xb8];
 	Member110 CurrentDirectionalHitIndicatorResultEvent;
 };
-void FlashDirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis);
+void FlashDirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis, const Scaleform::GFx::Value&, const char*);
 extern void* DirectionalHitIndicators_vftable_BSGFxDisplayObject[];
 extern void* DirectionalHitIndicators_vftable_BSTEventSink[];
 void BSTValueEventSink_DirectionalHitIndicatorResultEvent_ctor(void* apThis);
 
-DirectionalHitIndicators* DirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis)
+DirectionalHitIndicators* DirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis, const Scaleform::GFx::Value& arFlashObject,
+    const char* apMemberName)
 {
-	FlashDirectionalHitIndicators_ctor(apThis);
+	FlashDirectionalHitIndicators_ctor(apThis, arFlashObject, apMemberName);
 	apThis->pVtable = DirectionalHitIndicators_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = DirectionalHitIndicators_vftable_BSTEventSink;
 	BSTValueEventSink_DirectionalHitIndicatorResultEvent_ctor(&apThis->CurrentDirectionalHitIndicatorResultEvent);

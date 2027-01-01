@@ -2769,9 +2769,9 @@ void NiCollisionTraversals_Test_TRIvsTRI(float fDeltaTime, NiAVObject* pkObj1, A
 
 // @f4 0x141bde6f0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1791
 namespace ns_NiCollisionTraversals_Test_TRIvsABV {
-uint8_t NiCollisionUtils_TriToBndVolTestIntersect();
+uint8_t NiCollisionUtils_TriToBndVolTestIntersect(float, NiAVObject*, NiAVObject*, bool&);
 
-int NiCollisionTraversals_Test_TRIvsABV() { return NiCollisionUtils_TriToBndVolTestIntersect(); }
+int NiCollisionTraversals_Test_TRIvsABV(float fDeltaTime, NiAVObject* pkObj1, NiAVObject* pkObj2, bool& bCollision) { return NiCollisionUtils_TriToBndVolTestIntersect(fDeltaTime, pkObj1, pkObj2, bCollision); }
 }   // namespace ns_NiCollisionTraversals_Test_TRIvsABV
 
 // @f4 0x141bde710  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:1798

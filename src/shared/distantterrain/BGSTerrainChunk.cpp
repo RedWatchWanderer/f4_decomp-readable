@@ -55,6 +55,8 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "NiPoint3.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x1407b86b0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
 struct PairB220 {
@@ -4150,7 +4152,7 @@ void* BSTObjectArena_ctor_BGSTerrainChunk(void* apArg1)
 
 // @f4 0x1407bc1a0  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BGSTerrainChunk {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -4160,9 +4162,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BGSTerrainChunk(void* apArg1)
+void* BSResource_Entry_ctor_BGSTerrainChunk(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;

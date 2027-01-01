@@ -10,6 +10,10 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+class Actor;
+class MagicItem;
+class EffectItem;
+
 // @f4 0x140c58970  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CommandSummonedEffect_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -48,14 +52,14 @@ bool CommandSummonedEffect_lambda_4b841932_operator_call(void* context, ManagedO
 // @f4 0x140c58a10  game/magic/CommandSummonedEffect.cpp:69
 namespace ns_CommandSummonedEffect_ctor {
 // Base constructor of the object.
-void ActiveEffect_ctor(ConstructedObject* object);
+void ActiveEffect_ctor(ConstructedObject* object, Actor*, MagicItem*, EffectItem*);
 
 extern const char CommandSummonedEffect_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* CommandSummonedEffect_ctor(ConstructedObject* object)
+ConstructedObject* CommandSummonedEffect_ctor(ConstructedObject* object, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ActiveEffect_ctor(object);
+    ActiveEffect_ctor(object, apCaster, apSpell, apEffect);
     object->vtable = &CommandSummonedEffect_vftable;
     return object;
 }

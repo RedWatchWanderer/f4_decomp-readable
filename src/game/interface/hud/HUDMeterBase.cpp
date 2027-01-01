@@ -486,14 +486,14 @@ struct OptionalPlacedF8 {
     bool present;       // 8
 };
 
-void BSFixedStringCS_ctor_2(OptionalPlacedF8* optional);  // constructs the value in place
+void BSFixedStringCS_ctor_2(OptionalPlacedF8* optional, const BSFixedStringCS&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional emplace template, written out). Constructs the value in place
 // (the placement new skips a null target) and marks it held.
-void BSTOptional_BSFixedStringCS_Create_HUDMeterBase(OptionalPlacedF8* optional)
+void BSTOptional_BSFixedStringCS_Create_HUDMeterBase(OptionalPlacedF8* optional, const BSFixedStringCS& arValue)
 {
     if (optional) {
-        BSFixedStringCS_ctor_2(optional);
+        BSFixedStringCS_ctor_2(optional, arValue);
     }
     optional->present = true;
 }

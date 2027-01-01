@@ -51,6 +51,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "NiPoint3.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x1407af6e0  shared/distantterrain/BGSDistantTreeBlock.cpp:712
 namespace ns_BGSBttDB_DBTraits_Destroy {
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -2735,7 +2737,7 @@ void* BSTObjectArena_ctor_BGSDistantTreeBlock(void* apArg1)
 
 // @f4 0x1407b3140  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BGSDistantTreeBlock {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -2745,9 +2747,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BGSDistantTreeBlock(void* apArg1)
+void* BSResource_Entry_ctor_BGSDistantTreeBlock(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;

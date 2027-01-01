@@ -10334,11 +10334,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_ObstacleTaskData(void*);
+void BSTScatterTableBase_QContainsKeyImpl_ObstacleTaskData(void*, const unsigned int&);
 
-void BSTHashMapBase_QContainsKey_ObstacleTaskData(Object* apArg1)
+void BSTHashMapBase_QContainsKey_ObstacleTaskData(Object* apArg1, const unsigned int& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_ObstacleTaskData(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_ObstacleTaskData(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_ObstacleTaskData
 
@@ -10352,11 +10352,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_BSNavmeshReferenceObstacleArray(void*);
+void BSTScatterTableBase_QContainsKeyImpl_BSNavmeshReferenceObstacleArray(void*, const unsigned int&);
 
-void BSTHashMapBase_QContainsKey_BSNavmeshReferenceObstacleArray(Object* apArg1)
+void BSTHashMapBase_QContainsKey_BSNavmeshReferenceObstacleArray(Object* apArg1, const unsigned int& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_BSNavmeshReferenceObstacleArray(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_BSNavmeshReferenceObstacleArray(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_BSNavmeshReferenceObstacleArray
 

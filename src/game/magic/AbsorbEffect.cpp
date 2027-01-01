@@ -107,14 +107,14 @@ bool AbsorbEffect_lambda_4b841932_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140c4c890  game/magic/AbsorbEffect.cpp:47
 // Base constructor of the object.
-void ValueModifierEffect_ctor(ConstructedObject* object);
+void ValueModifierEffect_ctor(ConstructedObject* object, Actor*, MagicItem*, EffectItem*);
 
 extern const char AbsorbEffect_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* AbsorbEffect_ctor(ConstructedObject* object)
+ConstructedObject* AbsorbEffect_ctor(ConstructedObject* object, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(object);
+    ValueModifierEffect_ctor(object, apCaster, apSpell, apEffect);
     object->vtable = &AbsorbEffect_vftable;
     return object;
 }

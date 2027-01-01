@@ -733,13 +733,13 @@ void* BGSMaterialType_GetMaterialFromID(unsigned int auiID)
 
 // @f4 0x1404b3600  shared/tesforms/gameplay/BGSMaterialType.cpp:247
 namespace ns_BGSMaterialType_GetColorByMaterial {
-uint64_t BGSMaterialType_GetMaterialFromID();
+uint64_t BGSMaterialType_GetMaterialFromID(unsigned int);
 
 extern unsigned char NiColor_WHITE[];
 
-uint64_t BGSMaterialType_GetColorByMaterial()
+uint64_t BGSMaterialType_GetColorByMaterial(unsigned int auiMaterialCRC)
 {
-    const uint64_t callResult1 = BGSMaterialType_GetMaterialFromID();
+    const uint64_t callResult1 = BGSMaterialType_GetMaterialFromID(auiMaterialCRC);
     if (!(callResult1 == 0)) {
         return (callResult1 + 0x6c);
     }

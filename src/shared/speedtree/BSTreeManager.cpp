@@ -33,6 +33,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 
+class NiVisibleArray;
+
 // @f4 0x140694e90  shared/speedtree/BSTreeManager.cpp:98
 namespace ns_BSTreeManager_ctor {
 // addr: 0x140694e90
@@ -874,12 +876,12 @@ Obj* BSTArray_NiMatrix3_BSTArrayHeapAllocator_ctor(Obj* self)
 namespace ns_BSFadeNodeCuller_ctor {
 extern char BSFadeNodeCuller_vftable;
 
-void NiCullingProcess_ctor(VtableObject* object);
+void NiCullingProcess_ctor(VtableObject* object, NiVisibleArray*);
 
 // Initializes the base part, then stores this type's vtable.
-VtableObject* BSFadeNodeCuller_ctor(VtableObject* object)
+VtableObject* BSFadeNodeCuller_ctor(VtableObject* object, NiVisibleArray* apVisSet)
 {
-    NiCullingProcess_ctor(object);
+    NiCullingProcess_ctor(object, apVisSet);
     object->vtable = &BSFadeNodeCuller_vftable;
     return object;
 }

@@ -1394,11 +1394,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BGSAttractionRule(void*);
+void BSTScatterTableBase_GetAtImpl_BGSAttractionRule(void*, const BGSKeyword* const&, BGSAttractionRule*&);
 
-void BSTHashMapBase_GetAt_BGSAttractionRule(Object* apArg1)
+void BSTHashMapBase_GetAt_BGSAttractionRule(Object* apArg1, const BGSKeyword* const& aKey, BGSAttractionRule*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BGSAttractionRule(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BGSAttractionRule(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BGSAttractionRule
 

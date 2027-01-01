@@ -2111,13 +2111,13 @@ struct PreparedObject
 };
 
 // Fills in the object's tracked state.
-void PlayerActiveEffectIcons_ctor(PreparedObject* object);
+void PlayerActiveEffectIcons_ctor(PreparedObject* object, const PlayerActiveEffectIcons&);
 
 // Prepares the object when it is there and marks it prepared.
-void BSTOptional_PlayerActiveEffectIcons_Create(PreparedObject* object)
+void BSTOptional_PlayerActiveEffectIcons_Create(PreparedObject* object, const PlayerActiveEffectIcons& arValue)
 {
     if (object != NULL)
-        PlayerActiveEffectIcons_ctor(object);
+        PlayerActiveEffectIcons_ctor(object, arValue);
     object->prepared = true;
 }
 }   // namespace ns_BSTOptional_PlayerActiveEffectIcons_Create

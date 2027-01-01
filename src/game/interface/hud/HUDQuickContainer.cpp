@@ -3530,14 +3530,14 @@ struct OptionalPlacedFb8 {
     bool present;       // b8
 };
 
-void QuickContainerStateData_ctor(OptionalPlacedFb8* optional);  // constructs the value in place
+void QuickContainerStateData_ctor(OptionalPlacedFb8* optional, const QuickContainerStateData&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional emplace template, written out). Constructs the value in place
 // (the placement new skips a null target) and marks it held.
-void BSTOptional_QuickContainerStateData_Create(OptionalPlacedFb8* optional)
+void BSTOptional_QuickContainerStateData_Create(OptionalPlacedFb8* optional, const QuickContainerStateData& arValue)
 {
     if (optional) {
-        QuickContainerStateData_ctor(optional);
+        QuickContainerStateData_ctor(optional, arValue);
     }
     optional->present = true;
 }

@@ -4356,11 +4356,11 @@ BSTEventSource_FavoriteMgr_Events_ComponentFavoriteEvent::BSTEventSource_Favorit
 
 // @f4 0x141274360  bscore/BSTSmallArray.inl:154
 namespace ns_BSTSmallArray_int_12_ctor {
-void BSTArray_int_BSTSmallArrayHeapAllocator_48_ctor(void* apThis);
+void BSTArray_int_BSTSmallArrayHeapAllocator_48_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSTSmallArray_int_12_ctor(void* apThis)
+void* BSTSmallArray_int_12_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_int_BSTSmallArrayHeapAllocator_48_ctor(apThis);
+	BSTArray_int_BSTSmallArrayHeapAllocator_48_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSTSmallArray_int_12_ctor

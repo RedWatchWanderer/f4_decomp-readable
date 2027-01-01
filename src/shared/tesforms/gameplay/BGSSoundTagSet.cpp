@@ -1194,44 +1194,44 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSSoundDescriptorForm_BSTScatt
 
 // @f4 0x1402df900  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_BSFixedString_BGSSoundDescriptorForm_ctor {
-void BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_BSFixedString_BGSSoundDescriptorForm_ctor(void* apThis)
+void* BSTDefaultScatterTable_BSFixedString_BGSSoundDescriptorForm_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_BSFixedString_BGSSoundDescriptorForm_ctor
 
 // @f4 0x1402df940  bscore/bsthashmap.h:455
-void BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* BSTHashMap_ctor_BSFixedString_BGSSoundDescriptorForm(void* apArg1)
+void* BSTHashMap_ctor_BSFixedString_BGSSoundDescriptorForm(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(ptr, auiBaseSize);
     return apArg1;
 }
 
 // @f4 0x1402df980  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTDefaultScatterTable {
-void BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTDefaultScatterTable(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTDefaultScatterTable(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTDefaultScatterTable
 
 // @f4 0x1402df9c0  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_BSFixedString_BGSSoundDescriptorForm {
-void BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_BSFixedString_BGSSoundDescriptorForm(void* apThis)
+void* BSTScatterTable_ctor_BSFixedString_BGSSoundDescriptorForm(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BGSSoundDescriptorForm_BSTScatterTableHeapAllocator(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_BSFixedString_BGSSoundDescriptorForm

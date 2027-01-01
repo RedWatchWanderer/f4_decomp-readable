@@ -1825,12 +1825,13 @@ template unsigned int SortedFind<const BGSPerk*, BSTArrayHeapAllocator>(const BS
 namespace ns_SortedInsert_BGSPerk_ArrayQuickSortFunctor_BGSPerk_BSTArrayHeapAllocator {
 class SortedArray;
 
-extern int32_t FindFirstGreaterEqualSorted_BGSPerk(const SortedArray* entries, const uint64_t& entry);
+extern int32_t FindFirstGreaterEqualSorted_BGSPerk(const SortedArray* entries, const uint64_t& entry, const ArrayQuickSortFunctor<BGSPerk const*>&);
 extern void BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const uint64_t& entry);
 
-int32_t SortedInsert_BGSPerk_ArrayQuickSortFunctor_BGSPerk_BSTArrayHeapAllocator(SortedArray* arArray, const uint64_t& arValue)
+int32_t SortedInsert_BGSPerk_ArrayQuickSortFunctor_BGSPerk_BSTArrayHeapAllocator(SortedArray* arArray, const uint64_t& arValue,
+    const ArrayQuickSortFunctor<BGSPerk const*>& arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_BGSPerk(arArray, arValue);
+    const int32_t index = FindFirstGreaterEqualSorted_BGSPerk(arArray, arValue, arFunctor);
     if (index != -1)
         BSTArray_BGSPerk_BSTArrayHeapAllocator_Insert(arArray, index, arValue);
     return index;

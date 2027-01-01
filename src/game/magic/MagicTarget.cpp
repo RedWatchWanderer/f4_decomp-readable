@@ -67,6 +67,8 @@
 #include "layout/EffectSetting.h"
 #include "layout/EffectSetting_EffectSettingData.h"
 
+namespace StartSpellHelpers { class SpellEffectGatherFunctor; }
+
 template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x140c6ab60  bsmain/BSQueuedResourceCollection.h:216
@@ -9925,20 +9927,20 @@ int BSTArray_ForEach_SpellEffectGatherFunctor(ScanEntryArray* entries, SpellEffe
 namespace ns_ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor {
 class TESObjectREFR;
 
-void BSTArray_ForEach_SpellEffectGatherFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_SpellEffectGatherFunctor(TESObjectREFR* refr, StartSpellHelpers::SpellEffectGatherFunctor&);
 
 class TESObjectREFR {
 public:
-    void ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor();
+    void ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor(StartSpellHelpers::SpellEffectGatherFunctor& arFunctor);
 
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor()
+void TESObjectREFR::ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor(StartSpellHelpers::SpellEffectGatherFunctor& arFunctor)
 {
     unk18++;
-    BSTArray_ForEach_SpellEffectGatherFunctor(this);
+    BSTArray_ForEach_SpellEffectGatherFunctor(this, arFunctor);
     unk18--;
 }
 }   // namespace ns_ActiveEffectList_ForEach_StartSpellHelpers_SpellEffectGatherFunctor

@@ -1599,11 +1599,11 @@ Obj* BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_BGSAttachTechnique
 }   // namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_ctor_BGSAttachTechniques
 
 // @f4 0x140173760  shared/misc/BGSAttachTechniques.cpp:110
-void BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(void* apThis);
+void BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(void* apThis, const char*);
 
-void* BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_ctor(void* apThis)
+void* BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_ctor(void* apThis, const char* apName)
 {
-	BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(apThis);
+	BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(apThis, apName);
 	return apThis;
 }
 
@@ -4116,11 +4116,13 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_SetAtImpl_NiPointer_NiAVObject_BSTArray_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_SetAtImpl_NiPointer_NiAVObject_BSTArray_BSTScatterTableHeapAllocator(void*, const NiPointer<NiAVObject>&,
+    BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>* const&);
 
-void BSTHashMapBase_SetAt_NiPointer(Object* apArg1)
+void BSTHashMapBase_SetAt_NiPointer(Object* apArg1, const NiPointer<NiAVObject>& aKey,
+    BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>* const& aValue)
 {
-    BSTScatterTableBase_SetAtImpl_NiPointer_NiAVObject_BSTArray_BSTScatterTableHeapAllocator(&apArg1->m8);
+    BSTScatterTableBase_SetAtImpl_NiPointer_NiAVObject_BSTArray_BSTScatterTableHeapAllocator(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_SetAt_NiPointer
 

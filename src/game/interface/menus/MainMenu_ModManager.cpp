@@ -10475,12 +10475,12 @@ template bool BSTArray<BSPlatform::BSUserContent, BSTArrayHeapAllocator>::SetSiz
 
 // @f4 0x140b79f80  game/interface/menus/MainMenu_ModManager.cpp:442
 namespace ns_ModManager_DownloadedTextureData_SetTexture {
-void BSScaleformExternalTexture_SetTexture(void*);
+void BSScaleformExternalTexture_SetTexture(void*, NiTexture*);
 void BSScaleformExternalTexture_QGamebryoTexture(void*);
 
-void ModManager_DownloadedTextureData_SetTexture(void* apArg1)
+void ModManager_DownloadedTextureData_SetTexture(void* apArg1, NiTexture* apNewTexture)
 {
-    BSScaleformExternalTexture_SetTexture(apArg1);
+    BSScaleformExternalTexture_SetTexture(apArg1, apNewTexture);
     BSScaleformExternalTexture_QGamebryoTexture(apArg1);
 }
 }   // namespace ns_ModManager_DownloadedTextureData_SetTexture

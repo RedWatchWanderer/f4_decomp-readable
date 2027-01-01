@@ -56,6 +56,8 @@
 #include "types/BSSafeSleep.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x14018f7d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGrassManager_lambda_3917b636_operator_call {
 extern void* BSTSingletonSDMBase_pinstanceS_BSModelDB;
@@ -1678,11 +1680,11 @@ void BSTScatterTableBase_SetAtImpl_uint64_GrassType_BSTScatterTableKernel(Scatte
 
 // @f4 0x1401946c0  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_unsigned_int64_GrassType_ctor {
-void BSTScatterTableBase_ctor_GrassType(void* apThis);
+void BSTScatterTableBase_ctor_GrassType(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_unsigned_int64_GrassType_ctor(void* apThis)
+void* BSTDefaultScatterTable_unsigned_int64_GrassType_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_GrassType(apThis);
+	BSTScatterTableBase_ctor_GrassType(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_unsigned_int64_GrassType_ctor
@@ -1700,12 +1702,12 @@ void* BSTHashMap_unsigned_int64_GrassType_BSTDefaultScatterTable_ctor(void* apAr
 }   // namespace ns_BSTHashMap_unsigned_int64_GrassType_BSTDefaultScatterTable_ctor
 
 // @f4 0x140194780  bscore/bsthashmap.h:153
-void BSTScatterTableBase_ctor_GrassType(void*);
+void BSTScatterTableBase_ctor_GrassType(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_GrassType(void* apArg1)
+void* BSTHashMapBase_ctor_GrassType(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_GrassType(ptr);
+    BSTScatterTableBase_ctor_GrassType(ptr, auiBaseSize);
     return apArg1;
 }
 
@@ -1742,11 +1744,11 @@ void* BSTObjectArena_ctor_NiNode(void* apArg1)
 
 // @f4 0x140194820  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_GrassType {
-void BSTScatterTableBase_ctor_GrassType(void* apThis);
+void BSTScatterTableBase_ctor_GrassType(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_GrassType(void* apThis)
+void* BSTScatterTable_ctor_GrassType(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_GrassType(apThis);
+	BSTScatterTableBase_ctor_GrassType(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_GrassType
@@ -1828,11 +1830,11 @@ struct Object
     uint32_t unknown028;
 };
 
-void BSResource_EntryBase_ctor_BSResourceEntryDB(Object* object);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(Object* object, const BSResource::ID&);
 
-Object* BSResource_Entry_ctor_NiPointer_NiNode_BSModelDB(Object* object)
+Object* BSResource_Entry_ctor_NiPointer_NiNode_BSModelDB(Object* object, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(object);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(object, arNameID);
     object->unknown018 = 0;
     object->unknown020 = 0;
     object->unknown028 = 0;

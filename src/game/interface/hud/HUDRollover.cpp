@@ -2826,14 +2826,14 @@ struct OptionalPlacedF28 {
     bool present;       // 28
 };
 
-void ShowRolloverParameters_ctor_HUDRollover(OptionalPlacedF28* optional);  // constructs the value in place
+void ShowRolloverParameters_ctor_HUDRollover(OptionalPlacedF28* optional, const ShowRolloverParameters&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional emplace template, written out). Constructs the value in place
 // (the placement new skips a null target) and marks it held.
-void BSTOptional_ShowRolloverParameters_Create(OptionalPlacedF28* optional)
+void BSTOptional_ShowRolloverParameters_Create(OptionalPlacedF28* optional, const ShowRolloverParameters& arValue)
 {
     if (optional) {
-        ShowRolloverParameters_ctor_HUDRollover(optional);
+        ShowRolloverParameters_ctor_HUDRollover(optional, arValue);
     }
     optional->present = true;
 }

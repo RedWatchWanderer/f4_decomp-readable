@@ -8038,11 +8038,11 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_bool_BSScrapArrayAllocator_ctor_Ex
 
 // @f4 0x1400d1ae0  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_ctor_BGSMaterialType {
-void BSTScatterTableBase_ctor_BGSMaterialType(void* apThis);
+void BSTScatterTableBase_ctor_BGSMaterialType(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_ctor_BGSMaterialType(void* apThis)
+void* BSTDefaultScatterTable_ctor_BGSMaterialType(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BGSMaterialType(apThis);
+	BSTScatterTableBase_ctor_BGSMaterialType(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_ctor_BGSMaterialType
@@ -8062,23 +8062,23 @@ S* BSTHashMap_ctor_BGSMaterialType(S* self, unsigned int auiBaseSize)
 
 // @f4 0x1400d1b60  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BGSMaterialType {
-void BSTScatterTableBase_ctor_BGSMaterialType(void*);
+void BSTScatterTableBase_ctor_BGSMaterialType(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BGSMaterialType(void* apArg1)
+void* BSTHashMapBase_ctor_BGSMaterialType(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BGSMaterialType(ptr);
+    BSTScatterTableBase_ctor_BGSMaterialType(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BGSMaterialType
 
 // @f4 0x1400d1bc0  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_BGSMaterialType {
-void BSTScatterTableBase_ctor_BGSMaterialType(void* apThis);
+void BSTScatterTableBase_ctor_BGSMaterialType(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_BGSMaterialType(void* apThis)
+void* BSTScatterTable_ctor_BGSMaterialType(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BGSMaterialType(apThis);
+	BSTScatterTableBase_ctor_BGSMaterialType(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_BGSMaterialType
@@ -8192,11 +8192,11 @@ void* InitializeWithSharedReference(void** destination, void* apNext,
 
 // @f4 0x1400d1e70  bscore/BSTSmallArray.inl:154
 namespace ns_BSTSmallArray_BSMagicShaderParticles_5_ctor {
-void BSTArray_BSMagicShaderParticles_BSTSmallArrayHeapAllocator_40_ctor(void* apThis);
+void BSTArray_BSMagicShaderParticles_BSTSmallArrayHeapAllocator_40_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSTSmallArray_BSMagicShaderParticles_5_ctor(void* apThis)
+void* BSTSmallArray_BSMagicShaderParticles_5_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_BSMagicShaderParticles_BSTSmallArrayHeapAllocator_40_ctor(apThis);
+	BSTArray_BSMagicShaderParticles_BSTSmallArrayHeapAllocator_40_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSTSmallArray_BSMagicShaderParticles_5_ctor

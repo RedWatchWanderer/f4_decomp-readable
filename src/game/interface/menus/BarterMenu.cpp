@@ -5749,11 +5749,13 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_InventoryInterface_Handle
 // IsInSortedArray_TESBoundObject: 20 bytes.
 // Nullary predicate: reports whether the callee returns a value other than -1.
 
-int SortedFind_TESBoundObject();
+int SortedFind_TESBoundObject(const BSTArray<TESBoundObject const*,BSTArrayHeapAllocator>&, const TESBoundObject* const&,
+    const ArrayQuickSortFunctor<TESBoundObject const*>&);
 
-bool IsInSortedArray_TESBoundObject()
+bool IsInSortedArray_TESBoundObject(const BSTArray<TESBoundObject const*,BSTArrayHeapAllocator>& arArray, const TESBoundObject* const& arValue,
+    const ArrayQuickSortFunctor<TESBoundObject const*>& arFunctor)
 {
-    return SortedFind_TESBoundObject() != -1;
+    return SortedFind_TESBoundObject(arArray, arValue, arFunctor) != -1;
 }
 
 // @f4 0x140b01750  bscore/bstarrayalg.inl:394
@@ -6298,12 +6300,13 @@ template unsigned int SortedFind<const TESBoundObject*, ArrayQuickSortFunctor<co
 namespace ns_SortedInsert_TESBoundObject {
 class SortedArray;
 
-extern int32_t FindFirstGreaterEqualSorted_TESBoundObject(const SortedArray* entries, const uint64_t& entry);
+extern int32_t FindFirstGreaterEqualSorted_TESBoundObject(const SortedArray* entries, const uint64_t& entry,
+    const ArrayQuickSortFunctor<TESBoundObject const*>&);
 extern void BSTArray_TESBoundObject_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const uint64_t& entry);
 
-int32_t SortedInsert_TESBoundObject(SortedArray* arArray, const uint64_t& arValue)
+int32_t SortedInsert_TESBoundObject(SortedArray* arArray, const uint64_t& arValue, const ArrayQuickSortFunctor<TESBoundObject const*>& arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_TESBoundObject(arArray, arValue);
+    const int32_t index = FindFirstGreaterEqualSorted_TESBoundObject(arArray, arValue, arFunctor);
     if (index != -1)
         BSTArray_TESBoundObject_BSTArrayHeapAllocator_Insert(arArray, index, arValue);
     return index;
@@ -7731,12 +7734,12 @@ unsigned int Scaleform_GFx_Value_GetBool(UnkObject* self) {
 // @f4 0x140b039a0  shared/misc/BGSInventoryItem.h:234
 namespace ns_BGSInventoryItem_GetInventoryValue_ushort {
 // BGSInventoryItem_GetInventoryValue_uint: receives the forwarded first argument and the zero-extended second.
-int BGSInventoryItem_GetInventoryValue_uint(int a, unsigned int b);
+int BGSInventoryItem_GetInventoryValue_uint(int a, unsigned int b, bool);
 
 // BGSInventoryItem_GetInventoryValue_ushort: forwards its first argument unchanged, truncates its second
 // argument to an unsigned short, and tails into BGSInventoryItem_GetInventoryValue_uint.
-int BGSInventoryItem_GetInventoryValue_ushort(int a, int ausStackID) {
-    return BGSInventoryItem_GetInventoryValue_uint(a, (unsigned short)ausStackID);
+int BGSInventoryItem_GetInventoryValue_ushort(int a, int ausStackID, bool abScale) {
+    return BGSInventoryItem_GetInventoryValue_uint(a, (unsigned short)ausStackID, abScale);
 }
 }   // namespace ns_BGSInventoryItem_GetInventoryValue_ushort
 

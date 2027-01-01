@@ -153,12 +153,13 @@ struct NiBSplineCompFloatInterpolator
 	char pad08[0x30];
 	unsigned __int64 m_afCompScalars;
 };
-void NiBSplineFloatInterpolator_ctor_NiBSplineData(NiBSplineCompFloatInterpolator* apThis);
+void NiBSplineFloatInterpolator_ctor_NiBSplineData(NiBSplineCompFloatInterpolator* apThis, NiBSplineData*, unsigned int, NiBSplineBasisData*);
 extern void* NiBSplineCompFloatInterpolator_vftable[];
 
-NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator_ctor_NiBSplineData(NiBSplineCompFloatInterpolator* apThis)
+NiBSplineCompFloatInterpolator* NiBSplineCompFloatInterpolator_ctor_NiBSplineData(NiBSplineCompFloatInterpolator* apThis, NiBSplineData* pkData,
+    unsigned int kFloatCPHandle, NiBSplineBasisData* pkBasisData)
 {
-	NiBSplineFloatInterpolator_ctor_NiBSplineData(apThis);
+	NiBSplineFloatInterpolator_ctor_NiBSplineData(apThis, pkData, kFloatCPHandle, pkBasisData);
 	apThis->pVtable = NiBSplineCompFloatInterpolator_vftable;
 	apThis->m_afCompScalars = 0x7f7fffff7f7fffff;
 	return apThis;

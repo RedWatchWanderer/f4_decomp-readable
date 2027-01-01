@@ -12,6 +12,10 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+class Actor;
+class MagicItem;
+class EffectItem;
+
 // @f4 0x140c5a5d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DetectLifeEffect_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -144,15 +148,15 @@ extern const void* const DetectLifeEffect_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* DetectLifeEffect_ctor();
+    CombatInventoryItem* DetectLifeEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ActiveEffect_ctor(CombatInventoryItem* item);
+void ActiveEffect_ctor(CombatInventoryItem* item, Actor*, MagicItem*, EffectItem*);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::DetectLifeEffect_ctor()
+CombatInventoryItem* CombatInventoryItem::DetectLifeEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ActiveEffect_ctor(this);
+    ActiveEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = DetectLifeEffect_vftable;
     return this;
 }

@@ -4505,15 +4505,15 @@ size_t std_basic_string_find_first_of(const StringSearchView* text, char charact
 
 // @f4 0x1412c5700  VC/xstring:2111
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_substr {
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(char*, void*);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(char*, void*, unsigned __int64, unsigned __int64);
 
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
-char* std_basic_string_char_std_char_traits_char_std_allocator_char_substr(void* p0, char* p1)
+char* std_basic_string_char_std_char_traits_char_std_allocator_char_substr(void* p0, char* p1, unsigned __int64 _Off, unsigned __int64 _Count)
 {
     *reinterpret_cast<char**>((p1 + 0x18)) = reinterpret_cast<char*>(0xF);
     *reinterpret_cast<char**>((p1 + 0x10)) = 0;
     *p1 = 0x0;
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(p1, p0);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(p1, p0, _Off, _Count);
     return p1;
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_substr

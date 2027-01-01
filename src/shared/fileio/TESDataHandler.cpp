@@ -10291,11 +10291,11 @@ PointerEntryArray* BSTArray_BSFixedString_BSTArrayHeapAllocator_ctor_TESDataHand
 
 // @f4 0x140123510  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_unsigned_int_bool_ctor {
-void BSTScatterTableBase_ctor_bool_BSTScatterTableHeapAllocator(void* apThis);
+void BSTScatterTableBase_ctor_bool_BSTScatterTableHeapAllocator(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_unsigned_int_bool_ctor(void* apThis)
+void* BSTDefaultScatterTable_unsigned_int_bool_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_bool_BSTScatterTableHeapAllocator(apThis);
+	BSTScatterTableBase_ctor_bool_BSTScatterTableHeapAllocator(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_unsigned_int_bool_ctor
@@ -10399,24 +10399,24 @@ BSTEventSource_BGSHotloadCompletedEvent* BSTEventSource_BGSHotloadCompletedEvent
 
 // @f4 0x140123650  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_unsigned_int_bool_BSTDefaultScatterTable_ctor {
-void BSTScatterTableBase_ctor_bool_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_bool_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* BSTHashMap_unsigned_int_bool_BSTDefaultScatterTable_ctor(void* apArg1)
+void* BSTHashMap_unsigned_int_bool_BSTDefaultScatterTable_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_bool_BSTScatterTableHeapAllocator(ptr);
+    BSTScatterTableBase_ctor_bool_BSTScatterTableHeapAllocator(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMap_unsigned_int_bool_BSTDefaultScatterTable_ctor
 
 // @f4 0x140123690  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_bool_BSTDefaultScatterTable {
-void BSTScatterTableBase_ctor_bool_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_bool_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_bool_BSTDefaultScatterTable(void* apArg1)
+void* BSTHashMapBase_ctor_bool_BSTDefaultScatterTable(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_bool_BSTScatterTableHeapAllocator(ptr);
+    BSTScatterTableBase_ctor_bool_BSTScatterTableHeapAllocator(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_bool_BSTDefaultScatterTable
@@ -10460,11 +10460,11 @@ ScatterTable* BSTHashMapBase_ctor_BSPointerHandle_char(ScatterTable* table)
 
 // @f4 0x140123730  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_bool_BSTScatterTableDefaultKVStorage {
-void BSTScatterTableBase_ctor_bool_BSTScatterTableHeapAllocator(void* apThis);
+void BSTScatterTableBase_ctor_bool_BSTScatterTableHeapAllocator(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_bool_BSTScatterTableDefaultKVStorage(void* apThis)
+void* BSTScatterTable_ctor_bool_BSTScatterTableDefaultKVStorage(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_bool_BSTScatterTableHeapAllocator(apThis);
+	BSTScatterTableBase_ctor_bool_BSTScatterTableHeapAllocator(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_bool_BSTScatterTableDefaultKVStorage

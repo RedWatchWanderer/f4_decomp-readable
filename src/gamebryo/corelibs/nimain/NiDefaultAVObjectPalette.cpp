@@ -878,46 +878,46 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_char_BSTScatterTableKernel(Scat
 
 // @f4 0x141bc1050  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_BSFixedString_NiAVObject_ctor {
-void BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(void* apThis);
+void BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_BSFixedString_NiAVObject_ctor(void* apThis)
+void* BSTDefaultScatterTable_BSFixedString_NiAVObject_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(apThis);
+	BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_BSFixedString_NiAVObject_ctor
 
 // @f4 0x141bc1090  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_BSFixedString_NiAVObject_BSTDefaultScatterTable_ctor {
-void BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* BSTHashMap_BSFixedString_NiAVObject_BSTDefaultScatterTable_ctor(void* apArg1)
+void* BSTHashMap_BSFixedString_NiAVObject_BSTDefaultScatterTable_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(ptr);
+    BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMap_BSFixedString_NiAVObject_BSTDefaultScatterTable_ctor
 
 // @f4 0x141bc10d0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_NiAVObject_BSTDefaultScatterTable {
-void BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_NiAVObject_BSTDefaultScatterTable(void* apArg1)
+void* BSTHashMapBase_ctor_NiAVObject_BSTDefaultScatterTable(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(ptr);
+    BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_NiAVObject_BSTDefaultScatterTable
 
 // @f4 0x141bc1110  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_BSFixedString_NiAVObject {
-void BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(void* apThis);
+void BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_BSFixedString_NiAVObject(void* apThis)
+void* BSTScatterTable_ctor_BSFixedString_NiAVObject(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(apThis);
+	BSTScatterTableBase_ctor_NiAVObject_BSTScatterTableHeapAllocator(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_BSFixedString_NiAVObject

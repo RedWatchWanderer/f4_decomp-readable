@@ -1385,11 +1385,11 @@ void BSTArray_FollowerDist_BSScrapArrayAllocator::QuickSort_FollowerDist_BSScrap
 
 // @f4 0x14065e900  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_FollowerDist_ctor {
-void BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_FollowerDist_ctor(void* apThis)
+void* BSScrapArray_FollowerDist_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_FollowerDist_ctor

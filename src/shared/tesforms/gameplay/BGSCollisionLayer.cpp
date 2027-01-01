@@ -19,6 +19,9 @@
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSTScatterTableKernel_unsigned_int_BGSCollisionLayer.h"
 
+template <class T, class Allocator> class BSTArray;
+class BGSCollisionLayer;
+
 // @f4 0x1404a6c00  shared/tesforms/gameplay/BGSCollisionLayer.cpp:35
 namespace ns_BGSCollisionLayer_ctor {
 extern "C" void* BGSCollisionLayer_vftable_TESForm;
@@ -618,11 +621,11 @@ const BGSCollisionLayer* BGSCollisionLayer::GetCollisionLayerFromIndex(unsigned 
 }   // namespace ns_BGSCollisionLayer_GetCollisionLayerFromIndex
 
 // @f4 0x1404a7390  bscore/BSScrapArray.inl:84
-void BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(void* apThis, const BSTArray<BGSCollisionLayer*,BSTArrayHeapAllocator>&);
 
-void* BSScrapArray_BGSCollisionLayer_ctor(void* apThis)
+void* BSScrapArray_BGSCollisionLayer_ctor(void* apThis, const BSTArray<BGSCollisionLayer*,BSTArrayHeapAllocator>& aCopy)
 {
-	BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_BGSCollisionLayer_BSScrapArrayAllocator_ctor(apThis, aCopy);
 	return apThis;
 }
 

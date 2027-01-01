@@ -61,6 +61,8 @@
 #include "layout/BSTSmartPointer_HitRegistrationList.h"
 #include "layout/BSTSmartPointer_Object.h"
 
+class BGSProjectile;
+
 // @f4 0x1412ea370  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGameScriptCombatEventHandler_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -18914,22 +18916,23 @@ void BSTScatterTableKernel_ConstructEntry_MagicEffectApplyFilterSet(ResourceCall
 
 // @f4 0x141301f70  bsscript/bsscripttypetraitsobject.inl:433
 namespace ns_BSScript_TypeTraits_BGSProjectile_CreateVarFromValue {
-void BSScript_Internal_CreateVarFromValue_BGSProjectile(void* apThis);
+void BSScript_Internal_CreateVarFromValue_BGSProjectile(void* apThis, const BGSProjectile*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_BGSProjectile_CreateVarFromValue(void* apThis)
+void* BSScript_TypeTraits_BGSProjectile_CreateVarFromValue(void* apThis, const BGSProjectile* akValue, BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_BGSProjectile(apThis);
+	BSScript_Internal_CreateVarFromValue_BGSProjectile(apThis, akValue, arVM);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_BGSProjectile_CreateVarFromValue
 
 // @f4 0x141301f90  bsscript/bsscripttypetraitsobject.inl:433
 namespace ns_BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler {
-void BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler(void* apThis);
+void BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler(void* apThis, const EffectSetting*, BSScript::IVirtualMachine&);
 
-void* BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler(void* apThis)
+void* BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler(void* apThis, const EffectSetting* akValue,
+    BSScript::IVirtualMachine& arVM)
 {
-	BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler(apThis);
+	BSScript_Internal_CreateVarFromValue_EffectSetting_BGSGameScriptCombatEventHandler(apThis, akValue, arVM);
 	return apThis;
 }
 }   // namespace ns_BSScript_TypeTraits_EffectSetting_CreateVarFromValue_BGSGameScriptCombatEventHandler

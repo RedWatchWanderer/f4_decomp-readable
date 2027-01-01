@@ -2830,13 +2830,13 @@ struct RawHolder {
     NiRefObject* object;
     uint64_t extra;
 };
-bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(Source* source, RawHolder* result);
+bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(Source* source, RawHolder* result, bool, bool);
 
 // Fetches the object into result.
-bool BSLoadGameAVObject_NiAVObject(Source* apLoadGameBuffer, NiPointer<NiRefObject>& arObject) {
+bool BSLoadGameAVObject_NiAVObject(Source* apLoadGameBuffer, NiPointer<NiRefObject>& arObject, bool aIgnoreDecal, bool aIgnoreSkinnedDecal) {
     RawHolder pobject;
     pobject.object = 0;
-    bool found = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &pobject);
+    bool found = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &pobject, aIgnoreDecal, aIgnoreSkinnedDecal);
     arObject = pobject.object;
     return found;
 }

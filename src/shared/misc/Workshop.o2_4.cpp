@@ -5261,11 +5261,11 @@ public:
 	unsigned __int64 spExtraList;
 };
 
-void ExtraDataList_AddPowerLink(unsigned __int64);
+void ExtraDataList_AddPowerLink(unsigned __int64, TESObjectREFR&, unsigned int);
 
-void SplineUtils_AddPowerLink(TESObjectREFR* arParent)
+void SplineUtils_AddPowerLink(TESObjectREFR* arParent, TESObjectREFR& arChild, unsigned int aLinkType)
 {
-	ExtraDataList_AddPowerLink(arParent->spExtraList);
+	ExtraDataList_AddPowerLink(arParent->spExtraList, arChild, aLinkType);
 	arParent->AddChange(0x200);
 }
 }   // namespace ns_SplineUtils_AddPowerLink

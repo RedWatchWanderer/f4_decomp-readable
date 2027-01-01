@@ -2400,11 +2400,11 @@ bool Cmd_SameSex_Eval(ConditionCheckParams& arData, void* apParam1, void* apPara
 namespace ns_Script_SameFactionAsPCConditionFunction {
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
-void Script_SameFactionConditionFunction(void*, void*, int);
+void Script_SameFactionConditionFunction(void*, void*, int, float&);
 
-void Script_SameFactionAsPCConditionFunction(void* arData)
+void Script_SameFactionAsPCConditionFunction(void* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Script_SameFactionConditionFunction(arData, pPlayer, 0);
+    Script_SameFactionConditionFunction(arData, pPlayer, 0, afReturnValue);
 }
 }   // namespace ns_Script_SameFactionAsPCConditionFunction
 
@@ -2412,11 +2412,11 @@ void Script_SameFactionAsPCConditionFunction(void* arData)
 namespace ns_Script_SameRaceAsPCConditionFunction {
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
-void Script_SameRaceConditionFunction(void*, void*, int);
+void Script_SameRaceConditionFunction(void*, void*, int, float&);
 
-void Script_SameRaceAsPCConditionFunction(void* arData)
+void Script_SameRaceAsPCConditionFunction(void* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Script_SameRaceConditionFunction(arData, pPlayer, 0);
+    Script_SameRaceConditionFunction(arData, pPlayer, 0, afReturnValue);
 }
 }   // namespace ns_Script_SameRaceAsPCConditionFunction
 
@@ -2424,11 +2424,11 @@ void Script_SameRaceAsPCConditionFunction(void* arData)
 namespace ns_Script_SameSexAsPCConditionFunction {
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
-void Script_SameSexConditionFunction(void*, void*, int);
+void Script_SameSexConditionFunction(void*, void*, int, float&);
 
-void Script_SameSexAsPCConditionFunction(void* arData)
+void Script_SameSexAsPCConditionFunction(void* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
-    Script_SameSexConditionFunction(arData, pPlayer, 0);
+    Script_SameSexConditionFunction(arData, pPlayer, 0, afReturnValue);
 }
 }   // namespace ns_Script_SameSexAsPCConditionFunction
 

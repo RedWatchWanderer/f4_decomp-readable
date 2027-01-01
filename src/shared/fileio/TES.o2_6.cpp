@@ -186,13 +186,13 @@ float QueryPrimaryValueOrDefault(ValueProviderOwner* owner, const NiPoint3& aCoo
 // @f4 0x1400fa450  shared/fileio/TES.cpp:7370
 struct ValueProvider;
 struct ValueProviderOwner;
-extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner);
+extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner, const NiPoint3&);
 extern float TESLandTexture_GetHavokRestitutionValue(ValueProvider* provider);
 
 // src: reasoned name; reads the available provider or returns the shared default value.
-float QuerySecondaryValueOrDefault(ValueProviderOwner* owner)
+float QuerySecondaryValueOrDefault(ValueProviderOwner* owner, const NiPoint3& aCoord)
 {
-    ValueProvider* ptex = TES_GetLandTexture(owner);
+    ValueProvider* ptex = TES_GetLandTexture(owner, aCoord);
     if (ptex)
         return TESLandTexture_GetHavokRestitutionValue(ptex);
     return 0.3f;

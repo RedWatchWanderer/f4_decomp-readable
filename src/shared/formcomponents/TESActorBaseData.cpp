@@ -2911,23 +2911,23 @@ ArrayStorage<BSScrapArrayAllocator>* BSTArray_CALCED_OBJECT_BSScrapArrayAllocato
 
 // @f4 0x14014b140  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_TESLevCharacter_TESForm_ctor {
-void BSTScatterTableBase_ctor_TESLevCharacter(void* apThis);
+void BSTScatterTableBase_ctor_TESLevCharacter(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_TESLevCharacter_TESForm_ctor(void* apThis)
+void* BSTDefaultScrapScatterTable_TESLevCharacter_TESForm_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_TESLevCharacter(apThis);
+	BSTScatterTableBase_ctor_TESLevCharacter(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_TESLevCharacter_TESForm_ctor
 
 // @f4 0x14014b160  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_TESLevCharacter {
-void BSTScatterTableBase_ctor_TESLevCharacter(void*);
+void BSTScatterTableBase_ctor_TESLevCharacter(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_TESLevCharacter(void* apArg1)
+void* BSTHashMapBase_ctor_TESLevCharacter(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_TESLevCharacter(ptr);
+    BSTScatterTableBase_ctor_TESLevCharacter(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_TESLevCharacter
@@ -3023,12 +3023,12 @@ void* BSTScatterTableScrapAllocator_ctor_TESLevCharacter(BSTScatterTableScrapAll
 
 // @f4 0x14014b350  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_TESLevCharacter_TESForm_ctor {
-void BSTScatterTableBase_ctor_TESLevCharacter(void*);
+void BSTScatterTableBase_ctor_TESLevCharacter(void*, unsigned int);
 
-void* BSTScrapHashMap_TESLevCharacter_TESForm_ctor(void* apArg1)
+void* BSTScrapHashMap_TESLevCharacter_TESForm_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_TESLevCharacter(ptr);
+    BSTScatterTableBase_ctor_TESLevCharacter(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_TESLevCharacter_TESForm_ctor

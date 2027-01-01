@@ -71,6 +71,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 
+template <class T> struct ArrayQuickSortFunctor;
+
 template <class L, class R> struct ArrayEqualFunctor;
 struct InvInterfaceStateChangeEvent;
 struct OpenContainerMenuEventData;
@@ -8188,12 +8190,12 @@ unsigned int SortedFind<unsigned short, BSTSmallArrayHeapAllocator<8> >(
 namespace ns_SortedInsert_ushort {
 class SortedArray;
 
-extern int32_t FindFirstGreaterEqualSorted_ushort(const SortedArray* entries, const uint16_t& entry);
+extern int32_t FindFirstGreaterEqualSorted_ushort(const SortedArray* entries, const uint16_t& entry, const ArrayQuickSortFunctor<unsigned short>&);
 extern void BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Insert(SortedArray* entries, uint32_t index, const uint16_t& entry);
 
-int32_t SortedInsert_ushort(SortedArray* arArray, const uint16_t& arValue)
+int32_t SortedInsert_ushort(SortedArray* arArray, const uint16_t& arValue, const ArrayQuickSortFunctor<unsigned short>& arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_ushort(arArray, arValue);
+    const int32_t index = FindFirstGreaterEqualSorted_ushort(arArray, arValue, arFunctor);
     if (index != -1)
         BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Insert(arArray, index, arValue);
     return index;
@@ -9112,13 +9114,14 @@ struct OptionalInPlaceFb8 {
     bool present;       // b8
 };
 
-void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional);  // constructs the value in place
+void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional, const QuickContainerStateData&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceFb8* BSTOptional_QuickContainerStateData_ctor_HUDQuickContainerDataModel(OptionalInPlaceFb8* optional)
+OptionalInPlaceFb8* BSTOptional_QuickContainerStateData_ctor_HUDQuickContainerDataModel(OptionalInPlaceFb8* optional,
+    const QuickContainerStateData& arValue)
 {
     optional->present = false;
-    QuickContainerStateData_ctor(optional);
+    QuickContainerStateData_ctor(optional, arValue);
     optional->present = true;
     return optional;
 }
@@ -9257,13 +9260,13 @@ struct OptionalInPlaceFb8 {
     bool present;       // b8
 };
 
-void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional);  // constructs the value in place
+void QuickContainerStateData_ctor(OptionalInPlaceFb8* optional, const QuickContainerStateData&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceFb8* BSTValueEvent_QuickContainerStateData_ctor(OptionalInPlaceFb8* optional)
+OptionalInPlaceFb8* BSTValueEvent_QuickContainerStateData_ctor(OptionalInPlaceFb8* optional, const QuickContainerStateData& arEventValue)
 {
     optional->present = false;
-    QuickContainerStateData_ctor(optional);
+    QuickContainerStateData_ctor(optional, arEventValue);
     optional->present = true;
     return optional;
 }
@@ -9732,13 +9735,13 @@ struct QuickContainerStateEvent {
     bool OptionalValue_hasValue;       // b8
 };
 
-void QuickContainerStateData_ctor(QuickContainerStateEvent* optional);  // constructs the value in place
+void QuickContainerStateData_ctor(QuickContainerStateEvent* optional, const QuickContainerStateData&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-QuickContainerStateEvent* QuickContainerStateEvent_ctor(QuickContainerStateEvent* optional)
+QuickContainerStateEvent* QuickContainerStateEvent_ctor(QuickContainerStateEvent* optional, const QuickContainerStateData& arValue)
 {
     optional->OptionalValue_hasValue = false;
-    QuickContainerStateData_ctor(optional);
+    QuickContainerStateData_ctor(optional, arValue);
     optional->OptionalValue_hasValue = true;
     return optional;
 }

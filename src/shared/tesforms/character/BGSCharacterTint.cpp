@@ -6464,11 +6464,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BGSCharacterTint_Entry(void*);
+void BSTScatterTableBase_GetAtImpl_BGSCharacterTint_Entry(void*, BGSCharacterTint::Entry* const&, unsigned int&);
 
-void BSTHashMapBase_GetAt_BGSCharacterTint(Object* apArg1)
+void BSTHashMapBase_GetAt_BGSCharacterTint(Object* apArg1, BGSCharacterTint::Entry* const& aKey, unsigned int& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BGSCharacterTint_Entry(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BGSCharacterTint_Entry(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BGSCharacterTint
 

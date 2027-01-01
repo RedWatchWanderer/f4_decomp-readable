@@ -75,11 +75,11 @@ struct CloakEffect
 	unsigned __int64 uiNextTargetCheck;
 };
 extern void* CloakEffect_vftable[];
-void ActiveEffect_ctor(CloakEffect* apThis);
+void ActiveEffect_ctor(CloakEffect* apThis, Actor*, MagicItem*, EffectItem*);
 
-CloakEffect* CloakEffect_ctor(CloakEffect* apThis)
+CloakEffect* CloakEffect_ctor(CloakEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-	ActiveEffect_ctor(apThis);
+	ActiveEffect_ctor(apThis, apCaster, apSpell, apEffect);
 	apThis->pVtable = CloakEffect_vftable;
 	apThis->uiNextTargetCheck = 0;
 	return apThis;

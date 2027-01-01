@@ -103,11 +103,11 @@ void NiPSysEmitterInitialRadiusCtlr_IsEqual(void)
 
 // @f4 0x141c70bc0  gamebryo/corelibs/niparticle/NiPSysEmitterInitialRadiusCtlr.cpp:25
 extern const char NiPSysEmitterInitialRadiusCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self, const char*);
 
-DispatchObject* NiPSysEmitterInitialRadiusCtlr_ctor_char(DispatchObject* self)
+DispatchObject* NiPSysEmitterInitialRadiusCtlr_ctor_char(DispatchObject* self, const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(self);
+    NiPSysModifierFloatCtlr_ctor_char(self, pcModifierName);
     self->dispatch = NiPSysEmitterInitialRadiusCtlr_vftable;
     return self;
 }

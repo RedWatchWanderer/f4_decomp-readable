@@ -260,12 +260,13 @@ struct NiBSplineCompColorInterpolator
 	char pad08[0x40];
 	unsigned __int64 m_afCompScalars;
 };
-void NiBSplineColorInterpolator_ctor_NiBSplineData(NiBSplineCompColorInterpolator* apThis);
+void NiBSplineColorInterpolator_ctor_NiBSplineData(NiBSplineCompColorInterpolator* apThis, NiBSplineData*, unsigned int, NiBSplineBasisData*);
 extern void* NiBSplineCompColorInterpolator_vftable[];
 
-NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator_ctor_NiBSplineData(NiBSplineCompColorInterpolator* apThis)
+NiBSplineCompColorInterpolator* NiBSplineCompColorInterpolator_ctor_NiBSplineData(NiBSplineCompColorInterpolator* apThis, NiBSplineData* pkData,
+    unsigned int kColorCPHandle, NiBSplineBasisData* pkBasisData)
 {
-	NiBSplineColorInterpolator_ctor_NiBSplineData(apThis);
+	NiBSplineColorInterpolator_ctor_NiBSplineData(apThis, pkData, kColorCPHandle, pkBasisData);
 	apThis->pVtable = NiBSplineCompColorInterpolator_vftable;
 	apThis->m_afCompScalars = 0x7f7fffff7f7fffff;
 	return apThis;

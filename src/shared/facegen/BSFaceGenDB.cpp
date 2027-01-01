@@ -50,6 +50,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x14066b440  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSFaceGenDB_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
@@ -3929,7 +3931,7 @@ Obj* CSArray_FR2Vect3TC_float_ctor(Obj* self)
 
 // @f4 0x14066ed80  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_CoordData {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -3939,9 +3941,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_CoordData(void* apArg1)
+void* BSResource_Entry_ctor_CoordData(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -3952,7 +3954,7 @@ void* BSResource_Entry_ctor_CoordData(void* apArg1)
 
 // @f4 0x14066edb0  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_TRI {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -3962,9 +3964,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_TRI(void* apArg1)
+void* BSResource_Entry_ctor_TRI(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;

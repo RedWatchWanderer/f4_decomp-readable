@@ -1908,14 +1908,14 @@ struct TESRegionDataWeather
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
-    void GetWeatherOfType();
+    void GetWeatherOfType(unsigned int auiFlagNum);
 };
 
-void TESWeatherList_GetWeatherOfType(void*);
+void TESWeatherList_GetWeatherOfType(void*, unsigned int);
 
-void TESRegionDataWeather::GetWeatherOfType()
+void TESRegionDataWeather::GetWeatherOfType(unsigned int auiFlagNum)
 {
-    TESWeatherList_GetWeatherOfType(&m10);
+    TESWeatherList_GetWeatherOfType(&m10, auiFlagNum);
 }
 }   // namespace ns_TESRegionDataWeather_GetWeatherOfType
 

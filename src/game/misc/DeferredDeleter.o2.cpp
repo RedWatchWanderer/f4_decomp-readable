@@ -23,6 +23,10 @@
 #include "layout/NiPointer_BSCloneReserver.h"
 #include "layout/NiPointer_NiAVObject.h"
 
+template <class T0, class T1> class BSPointerHandle;
+template <int V0, int V1> class BSUntypedPointerHandle;
+class BSTempEffect;
+
 // @f4 0x140d307b0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_DeferredDeleter {
 struct BSTEventSinkDeferredDeleter_QueueStatusEvent;  // BSTEventSink<DeferredDeleter::QueueStatusEvent>
@@ -1353,22 +1357,22 @@ uint8_t CleanupQueue_PumpQueue_ReferenceQueuePolicy(Queue* queue)
 
 struct Subobject;
 
-void QueueWithOverflow_Push_BSPointerHandle_2048(Subobject* object);
+void QueueWithOverflow_Push_BSPointerHandle_2048(Subobject* object, const BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >&);
 
-bool ProcessQueuePolicyBase_ReferenceQueuePolicy_Push(Subobject* object)
+bool ProcessQueuePolicyBase_ReferenceQueuePolicy_Push(Subobject* object, const BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >& aItem)
 {
-    QueueWithOverflow_Push_BSPointerHandle_2048(reinterpret_cast<Subobject*>(reinterpret_cast<char*>(object) + 0x80));
+    QueueWithOverflow_Push_BSPointerHandle_2048(reinterpret_cast<Subobject*>(reinterpret_cast<char*>(object) + 0x80), aItem);
     return true;
 }
 
 // @f4 0x140d33860  game/misc/DeferredDeleter.cpp:51
 namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_Push {
-void QueueWithOverflow_NiPointer_BSTempEffect_2048_Push(char*);
+void QueueWithOverflow_NiPointer_BSTempEffect_2048_Push(char*, const NiPointer<BSTempEffect>&);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-uint8_t ProcessQueuePolicyBase_TempEffectQueuePolicy_Push(char* self)
+uint8_t ProcessQueuePolicyBase_TempEffectQueuePolicy_Push(char* self, const NiPointer<BSTempEffect>& aItem)
 {
-    QueueWithOverflow_NiPointer_BSTempEffect_2048_Push((self + 0x80));
+    QueueWithOverflow_NiPointer_BSTempEffect_2048_Push((self + 0x80), aItem);
     return 1;
 }
 }   // namespace ns_ProcessQueuePolicyBase_TempEffectQueuePolicy_Push

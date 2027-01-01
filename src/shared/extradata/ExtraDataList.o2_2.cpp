@@ -9974,14 +9974,14 @@ void BGSSaveGameBuffer::SaveData(const uint16_t& apData, uint32_t auiSize, uint3
 // @f4 0x1400b5880  shared/extradata/ExtraDataCell.h:121
 namespace ns_ExtraEditorID_Set {
 extern "C" {
-    void* BSFixedString_ctor_char(void* p);
+    void* BSFixedString_ctor_char(void* p, const char*);
     void BSFixedString_operator_assign_2(void* self, void* v);
     void BSFixedString_dtor(void* p);
 }
-void ExtraEditorID_Set(char* self)
+void ExtraEditorID_Set(char* self, const char* apEditorID)
 {
     void* local;
-    void* v = BSFixedString_ctor_char(&local);
+    void* v = BSFixedString_ctor_char(&local, apEditorID);
     BSFixedString_operator_assign_2(self + 0x18, v);
     BSFixedString_dtor(&local);
 }

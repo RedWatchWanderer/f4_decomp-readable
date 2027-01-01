@@ -1829,11 +1829,11 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureUseIdleMarkerParamTypes>:
 }   // namespace ns_BGSProcedureTyped_ctor_kProcedureUseIdleMarkerParamTypes
 
 // @f4 0x14070b030  bscore/BSScrapArray.inl:48
-void BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_BGSProcedureUseIdleMarker(void* apThis);
+void BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_BGSProcedureUseIdleMarker(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_TESIdleForm_ctor_BGSProcedureUseIdleMarker(void* apThis)
+void* BSScrapArray_TESIdleForm_ctor_BGSProcedureUseIdleMarker(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_BGSProcedureUseIdleMarker(apThis);
+	BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_BGSProcedureUseIdleMarker(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 

@@ -63,14 +63,14 @@ struct NiBlendQuaternionInterpolator {
     float m_kQuaternionValue_m_fX;
     float m_kQuaternionValue_m_fY;
     float m_kQuaternionValue_m_fZ;
-    void CopyMembers(NiBlendQuaternionInterpolator* destination) const;
+    void CopyMembers(NiBlendQuaternionInterpolator* destination, NiCloningProcess& kCloning) const;
 };
 
-extern "C" void NiBlendInterpolator_CopyMembers(const NiBlendQuaternionInterpolator*, NiBlendQuaternionInterpolator*);
+extern "C" void NiBlendInterpolator_CopyMembers(const NiBlendQuaternionInterpolator*, NiBlendQuaternionInterpolator*, NiCloningProcess&);
 
-void NiBlendQuaternionInterpolator::CopyMembers(NiBlendQuaternionInterpolator* pkDest) const
+void NiBlendQuaternionInterpolator::CopyMembers(NiBlendQuaternionInterpolator* pkDest, NiCloningProcess& kCloning) const
 {
-    NiBlendInterpolator_CopyMembers(this, pkDest);
+    NiBlendInterpolator_CopyMembers(this, pkDest, kCloning);
     pkDest->m_kQuaternionValue_m_fW = m_kQuaternionValue_m_fW;
     pkDest->m_kQuaternionValue_m_fX = m_kQuaternionValue_m_fX;
     pkDest->m_kQuaternionValue_m_fY = m_kQuaternionValue_m_fY;

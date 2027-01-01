@@ -3818,18 +3818,19 @@ int PathVisitor::CombatPathBuilder_lambda_f0cb45f3_operator_call(const Edge& arE
 namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray {
 struct PathData;
 
-void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_CombatPathBuilder(PathData* data);
+void BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_CombatPathBuilder(PathData* data,
+    const BSTArray<BSFastNavmeshEdgeHandle,BSTArrayHeapAllocator>&);
 
 // Path data that is set up by one helper.
 struct PathData
 {
-    PathData* BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray();
+    PathData* BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray(const BSTArray<BSFastNavmeshEdgeHandle,BSTArrayHeapAllocator>& aCopy);
 };
 
 // Initialises the object and returns it.
-PathData* PathData::BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray()
+PathData* PathData::BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray(const BSTArray<BSFastNavmeshEdgeHandle,BSTArrayHeapAllocator>& aCopy)
 {
-    BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_CombatPathBuilder(this);
+    BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_CombatPathBuilder(this, aCopy);
     return this;
 }
 }   // namespace ns_BSScrapArray_BSFastNavmeshEdgeHandle_ctor_BSTArray
@@ -3942,11 +3943,13 @@ Unknown* Unknown::BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_ctor_Co
 
 // @f4 0x1411e80a0  bscore/BSScrapArray.inl:84
 namespace ns_BSScrapArray_BSFastNavmeshTriLocation_ctor_CombatNavmeshSearchNode {
-void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_CombatNavmeshSearchNode(void* apThis);
+void BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_CombatNavmeshSearchNode(void* apThis,
+    const BSTArray<CombatNavmeshSearchNode,BSTArrayHeapAllocator>&);
 
-void* BSScrapArray_BSFastNavmeshTriLocation_ctor_CombatNavmeshSearchNode(void* apThis)
+void* BSScrapArray_BSFastNavmeshTriLocation_ctor_CombatNavmeshSearchNode(void* apThis,
+    const BSTArray<CombatNavmeshSearchNode,BSTArrayHeapAllocator>& aCopy)
 {
-	BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_CombatNavmeshSearchNode(apThis);
+	BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_ctor_CombatNavmeshSearchNode(apThis, aCopy);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_BSFastNavmeshTriLocation_ctor_CombatNavmeshSearchNode
@@ -6436,22 +6439,22 @@ struct CombatPathingSearchPolicyStandard
     uint8_t  bCanFloat; // 0x1c
 };
 
-void CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(CombatPathingSearchPolicyStandard* settings);
+void CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(CombatPathingSearchPolicyStandard* settings, CombatPathingRequest*);
 
 // src: RTTI (CheckNavmeshPathFilter, in an anonymous namespace)
 struct CheckNavmeshPathFilter
 {
-    CheckNavmeshPathFilter* CheckNavmeshPathFilter_ctor(); // constructor
+    CheckNavmeshPathFilter* CheckNavmeshPathFilter_ctor(CombatPathingRequest* apRequest); // constructor
 
     void**             vtable;   // 0x00
     CombatPathingSearchPolicyStandard settings; // 0x08
 };
 
-CheckNavmeshPathFilter* CheckNavmeshPathFilter::CheckNavmeshPathFilter_ctor()
+CheckNavmeshPathFilter* CheckNavmeshPathFilter::CheckNavmeshPathFilter_ctor(CombatPathingRequest* apRequest)
 {
     vtable = CheckNavmeshPathFilter_vftable;
     settings.Clear();
-    CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(&settings);
+    CombatPathingSearchPolicyStandard_Setup_CombatPathingRequest(&settings, apRequest);
     return this;
 }
 }   // namespace ns_CheckNavmeshPathFilter_ctor

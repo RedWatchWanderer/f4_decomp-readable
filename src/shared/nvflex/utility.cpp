@@ -887,11 +887,11 @@ extern "C" BSTArray_NiPoint3* BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_uint(
 }   // namespace ns_BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_uint
 
 // @f4 0x14027e230  Havok/common/base/math/quaternion/hkQuaternionf.inl:44
-void hkQuaternionf_set(void* apThis);
+void hkQuaternionf_set(void* apThis, const hkRotationf&);
 
-void* hkQuaternionf_ctor_hkRotationf(void* apThis)
+void* hkQuaternionf_ctor_hkRotationf(void* apThis, const hkRotationf& r)
 {
-	hkQuaternionf_set(apThis);
+	hkQuaternionf_set(apThis, r);
 	return apThis;
 }
 

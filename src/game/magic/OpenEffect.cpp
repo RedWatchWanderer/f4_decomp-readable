@@ -14,6 +14,10 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+class Actor;
+class MagicItem;
+class EffectItem;
+
 // @f4 0x140c78850  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_OpenEffect_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -52,11 +56,11 @@ bool OpenEffect_lambda_4b841932_operator_call(void* context, ManagedObject* cons
 // @f4 0x140c788f0  game/magic/OpenEffect.cpp:52
 namespace ns_OpenEffect_ctor {
 extern const char OpenEffect_vftable[];
-void ActiveEffect_ctor(DispatchObject* self);
+void ActiveEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* OpenEffect_ctor(DispatchObject* self)
+DispatchObject* OpenEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ActiveEffect_ctor(self);
+    ActiveEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = OpenEffect_vftable;
     return self;
 }

@@ -981,14 +981,14 @@ struct Object
 	volatile unsigned __int64 _Mysize;
 	volatile unsigned __int64 _Myres;
 };
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2(Object* apThis);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2(Object* apThis, unsigned __int64, char);
 
-Object* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_uint64_Debris(Object* apThis)
+Object* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_uint64_Debris(Object* apThis, unsigned __int64 _Count, char _Ch)
 {
 	apThis->_Myres = 0xf;
 	apThis->_Mysize = 0;
 	apThis->u0 = 0;
-	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2(apThis);
+	std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2(apThis, _Count, _Ch);
 	return apThis;
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_uint64_Debris

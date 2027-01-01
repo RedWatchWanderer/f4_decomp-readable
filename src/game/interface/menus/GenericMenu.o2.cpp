@@ -195,11 +195,11 @@ struct PipboyOpeningSequenceMenu
 
 extern const char PipboyOpeningSequenceMenu_vftable_SWFToCodeFunctionHandler;
 extern const char PipboyOpeningSequenceMenu_vftable_BSInputEventUser;
-PipboyOpeningSequenceMenu* GenericMenu_ctor(PipboyOpeningSequenceMenu* menu);
+PipboyOpeningSequenceMenu* GenericMenu_ctor(PipboyOpeningSequenceMenu* menu, const UIMessage&);
 
-PipboyOpeningSequenceMenu* PipboyOpeningSequenceMenu_ctor(PipboyOpeningSequenceMenu* menu)
+PipboyOpeningSequenceMenu* PipboyOpeningSequenceMenu_ctor(PipboyOpeningSequenceMenu* menu, const UIMessage& arMessage)
 {
-    GenericMenu_ctor(menu);
+    GenericMenu_ctor(menu, arMessage);
     menu->menuDispatch = &PipboyOpeningSequenceMenu_vftable_SWFToCodeFunctionHandler;
     menu->eventDispatch = &PipboyOpeningSequenceMenu_vftable_BSInputEventUser;
     return menu;

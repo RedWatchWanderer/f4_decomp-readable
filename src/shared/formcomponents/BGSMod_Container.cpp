@@ -3136,13 +3136,13 @@ BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator* BSTArray_BGSMod_Attac
 
 // @f4 0x14004db00  bsmain/bsdatabuffer.h:97
 namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_ctor {
-extern "C" void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(void*);
+extern "C" void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(void*, unsigned int);
 struct S { char* pBuffer; uint32_t uiSize; };
-S* BSTDataBuffer_2_BSDataBufferHeapAllocator_ctor(S* self)
+S* BSTDataBuffer_2_BSDataBufferHeapAllocator_ctor(S* self, unsigned int auiSize)
 {
     self->pBuffer = 0;
     self->uiSize = 0;
-    BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(self);
+    BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(self, auiSize);
     return self;
 }
 }   // namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_ctor
@@ -4058,13 +4058,13 @@ void* PoolAlloc(BSTObjectArena* pool)
 }   // namespace ns_BSTObjectArena_Reserve_Instance
 
 // @f4 0x14004ea50  bsmain/bsdatabuffer.h:128
-extern "C" void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(void* a);
+extern "C" void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(void* a, unsigned int);
 
-bool BSTDataBuffer_2_BSDataBufferHeapAllocator_SetSize(uint32_t* self)
+bool BSTDataBuffer_2_BSDataBufferHeapAllocator_SetSize(uint32_t* self, unsigned int auiSize)
 {
     bool bret = (*(uint32_t*)((char*)self + 8) == 0);
     if (bret)
-        BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(self);
+        BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(self, auiSize);
     return bret;
 }
 

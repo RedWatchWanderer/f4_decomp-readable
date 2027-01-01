@@ -1374,44 +1374,44 @@ Obj* BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ctor(Obj* self)
 
 // @f4 0x140809020  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_ctor_hkbCharacter {
-void BSTScatterTableBase_ctor_hkbCharacter(void* apThis);
+void BSTScatterTableBase_ctor_hkbCharacter(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_ctor_hkbCharacter(void* apThis)
+void* BSTDefaultScatterTable_ctor_hkbCharacter(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_hkbCharacter(apThis);
+	BSTScatterTableBase_ctor_hkbCharacter(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_ctor_hkbCharacter
 
 // @f4 0x140809040  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_ctor_hkbCharacter {
-void BSTScatterTableBase_ctor_hkbCharacter(void*);
+void BSTScatterTableBase_ctor_hkbCharacter(void*, unsigned int);
 
-void* BSTHashMap_ctor_hkbCharacter(void* apArg1)
+void* BSTHashMap_ctor_hkbCharacter(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_hkbCharacter(ptr);
+    BSTScatterTableBase_ctor_hkbCharacter(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMap_ctor_hkbCharacter
 
 // @f4 0x140809060  bscore/bsthashmap.h:153
-void BSTScatterTableBase_ctor_hkbCharacter(void*);
+void BSTScatterTableBase_ctor_hkbCharacter(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_hkbCharacter(void* apArg1)
+void* BSTHashMapBase_ctor_hkbCharacter(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_hkbCharacter(ptr);
+    BSTScatterTableBase_ctor_hkbCharacter(ptr, auiBaseSize);
     return apArg1;
 }
 
 // @f4 0x140809080  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_hkbCharacter {
-void BSTScatterTableBase_ctor_hkbCharacter(void* apThis);
+void BSTScatterTableBase_ctor_hkbCharacter(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_hkbCharacter(void* apThis)
+void* BSTScatterTable_ctor_hkbCharacter(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_hkbCharacter(apThis);
+	BSTScatterTableBase_ctor_hkbCharacter(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_hkbCharacter

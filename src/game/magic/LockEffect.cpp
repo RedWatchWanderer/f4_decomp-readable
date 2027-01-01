@@ -22,15 +22,15 @@ extern const void* const LockEffect_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* LockEffect_ctor();
+    CombatInventoryItem* LockEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ActiveEffect_ctor(CombatInventoryItem* item);
+void ActiveEffect_ctor(CombatInventoryItem* item, Actor*, MagicItem*, EffectItem*);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::LockEffect_ctor()
+CombatInventoryItem* CombatInventoryItem::LockEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ActiveEffect_ctor(this);
+    ActiveEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = LockEffect_vftable;
     return this;
 }

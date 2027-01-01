@@ -1409,11 +1409,12 @@ bool BGSInteractionUtils_lambda_279274ac_helper_func_cdecl(ManagedObject* const&
 
 // @f4 0x14019df60  bscore/BSScrapArray.inl:84
 namespace ns_BSScrapArray_BGSKeyword_ctor_BSTSmallArrayHeapAllocator {
-void BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(void* apThis);
+void BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(void* apThis,
+    const BSTArray<BGSKeyword const*,BSTSmallArrayHeapAllocator<8> >&);
 
-void* BSScrapArray_BGSKeyword_ctor_BSTSmallArrayHeapAllocator(void* apThis)
+void* BSScrapArray_BGSKeyword_ctor_BSTSmallArrayHeapAllocator(void* apThis, const BSTArray<BGSKeyword const*,BSTSmallArrayHeapAllocator<8> >& aCopy)
 {
-	BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(apThis);
+	BSTArray_BGSKeyword_BSScrapArrayAllocator_ctor_BSTSmallArrayHeapAllocator(apThis, aCopy);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_BGSKeyword_ctor_BSTSmallArrayHeapAllocator

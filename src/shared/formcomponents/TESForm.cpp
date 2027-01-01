@@ -5608,23 +5608,23 @@ void* BSTDefaultScatterTable_unsigned_int_TESForm_ctor(void* apThis, unsigned in
 
 // @f4 0x140156e70  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_BSFixedString_TESForm_ctor {
-void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_BSFixedString_TESForm_ctor(void* apThis)
+void* BSTDefaultScatterTable_BSFixedString_TESForm_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_BSFixedString_TESForm_ctor
 
 // @f4 0x140156e90  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_unsigned_int_TESForm_BSTDefaultScatterTable_ctor {
-void BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* BSTHashMap_unsigned_int_TESForm_BSTDefaultScatterTable_ctor(void* apArg1)
+void* BSTHashMap_unsigned_int_TESForm_BSTDefaultScatterTable_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(ptr);
+    BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMap_unsigned_int_TESForm_BSTDefaultScatterTable_ctor
@@ -5643,24 +5643,24 @@ void* BSTHashMap_BSFixedString_TESForm_BSTDefaultScatterTable_ctor(void* apArg1,
 
 // @f4 0x140156ed0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_uint_TESForm_BSTDefaultScatterTable {
-void BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_uint_TESForm_BSTDefaultScatterTable(void* apArg1)
+void* BSTHashMapBase_ctor_uint_TESForm_BSTDefaultScatterTable(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(ptr);
+    BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_uint_TESForm_BSTDefaultScatterTable
 
 // @f4 0x140156ef0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_TESForm_BSTDefaultScatterTable {
-void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_TESForm_BSTDefaultScatterTable(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_TESForm_BSTDefaultScatterTable(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_TESForm_BSTDefaultScatterTable
@@ -5678,11 +5678,11 @@ void* BSTScatterTable_ctor_TESForm_BSTScatterTableDefaultKVStorage(void* apThis,
 
 // @f4 0x140156f50  bscore/BSTScatterTable.h:1593
 namespace ns_BSTScatterTable_ctor_BSFixedString_TESForm {
-void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_BSFixedString_TESForm(void* apThis)
+void* BSTScatterTable_ctor_BSFixedString_TESForm(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTScatterTable_ctor_BSFixedString_TESForm
@@ -5823,12 +5823,12 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTa
 
 // @f4 0x140157340  shared/formcomponents/TESForm.h:1000
 namespace ns_TESForm_AllFormsByEditorID_ctor {
-void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void*);
+void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void*, unsigned int);
 
-void* TESForm_AllFormsByEditorID_ctor(void* apArg1)
+void* TESForm_AllFormsByEditorID_ctor(void* apArg1, unsigned int auiSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(ptr, auiSize);
     return apArg1;
 }
 }   // namespace ns_TESForm_AllFormsByEditorID_ctor
@@ -6792,11 +6792,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BSFixedString_TESForm(void*);
+void BSTScatterTableBase_GetAtImpl_BSFixedString_TESForm(void*, const BSFixedString&, TESForm*&);
 
-void BSTHashMapBase_GetAt_BSFixedString_TESForm(Object* apArg1)
+void BSTHashMapBase_GetAt_BSFixedString_TESForm(Object* apArg1, const BSFixedString& aKey, TESForm*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BSFixedString_TESForm(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSFixedString_TESForm(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSFixedString_TESForm
 

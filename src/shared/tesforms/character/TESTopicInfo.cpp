@@ -12247,11 +12247,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_TESTopicInfo(void*);
+void BSTScatterTableBase_QContainsKeyImpl_TESTopicInfo(void*, const TESTopicInfo* const&);
 
-void BSTHashMapBase_QContainsKey_TESTopicInfo(Object* apArg1)
+void BSTHashMapBase_QContainsKey_TESTopicInfo(Object* apArg1, const TESTopicInfo* const& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_TESTopicInfo(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_TESTopicInfo(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_TESTopicInfo
 

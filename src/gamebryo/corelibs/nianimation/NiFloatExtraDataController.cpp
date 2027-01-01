@@ -154,15 +154,15 @@ extern const void* const NiFloatExtraDataController_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiFloatExtraDataController_ctor_BSFixedString();
+    CombatInventoryItem* NiFloatExtraDataController_ctor_BSFixedString(const BSFixedString& kFloatExtraDataName);
 };
 // Base class constructor.
-void NiExtraDataController_ctor_BSFixedString(CombatInventoryItem* item);
+void NiExtraDataController_ctor_BSFixedString(CombatInventoryItem* item, const BSFixedString&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiFloatExtraDataController_ctor_BSFixedString()
+CombatInventoryItem* CombatInventoryItem::NiFloatExtraDataController_ctor_BSFixedString(const BSFixedString& kFloatExtraDataName)
 {
-    NiExtraDataController_ctor_BSFixedString(this);
+    NiExtraDataController_ctor_BSFixedString(this, kFloatExtraDataName);
     vftable = NiFloatExtraDataController_vftable;
     return this;
 }

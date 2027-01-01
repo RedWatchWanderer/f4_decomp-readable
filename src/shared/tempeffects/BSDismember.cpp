@@ -13798,11 +13798,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_QContainsKeyImpl_FinalizeDismembermentData(void*);
+void BSTScatterTableBase_QContainsKeyImpl_FinalizeDismembermentData(void*, const BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >&);
 
-void BSTHashMapBase_QContainsKey_FinalizeDismembermentData(Object* apArg1)
+void BSTHashMapBase_QContainsKey_FinalizeDismembermentData(Object* apArg1, const BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >& aKey)
 {
-    BSTScatterTableBase_QContainsKeyImpl_FinalizeDismembermentData(&apArg1->m8);
+    BSTScatterTableBase_QContainsKeyImpl_FinalizeDismembermentData(&apArg1->m8, aKey);
 }
 }   // namespace ns_BSTHashMapBase_QContainsKey_FinalizeDismembermentData
 

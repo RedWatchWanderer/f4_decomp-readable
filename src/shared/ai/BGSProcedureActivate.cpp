@@ -3135,14 +3135,14 @@ struct BSPathingRequest
 {
     uint8_t pad0[0x48];
     unsigned char m48; // +0x48
-    void SetGoalPointToFace();
+    void SetGoalPointToFace(const NiPoint3& arPoint, float afTolerance);
 };
 
-void BSPathingGoal_SetPointToFace(void*);
+void BSPathingGoal_SetPointToFace(void*, const NiPoint3&, float);
 
-void BSPathingRequest::SetGoalPointToFace()
+void BSPathingRequest::SetGoalPointToFace(const NiPoint3& arPoint, float afTolerance)
 {
-    BSPathingGoal_SetPointToFace(&m48);
+    BSPathingGoal_SetPointToFace(&m48, arPoint, afTolerance);
 }
 }   // namespace ns_BSPathingRequest_SetGoalPointToFace
 

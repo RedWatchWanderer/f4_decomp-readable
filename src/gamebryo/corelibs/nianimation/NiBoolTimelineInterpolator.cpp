@@ -131,11 +131,11 @@ struct NiBoolTimelineInterpolator
 	unsigned char m_bPreviousValue;
 };
 extern void* NiBoolTimelineInterpolator_vftable[];
-void NiBoolInterpolator_ctor_bool(NiBoolTimelineInterpolator* apThis);
+void NiBoolInterpolator_ctor_bool(NiBoolTimelineInterpolator* apThis, bool);
 
-NiBoolTimelineInterpolator* NiBoolTimelineInterpolator_ctor_bool(NiBoolTimelineInterpolator* apThis)
+NiBoolTimelineInterpolator* NiBoolTimelineInterpolator_ctor_bool(NiBoolTimelineInterpolator* apThis, bool bPoseValue)
 {
-	NiBoolInterpolator_ctor_bool(apThis);
+	NiBoolInterpolator_ctor_bool(apThis, bPoseValue);
 	apThis->pVtable = NiBoolTimelineInterpolator_vftable;
 	apThis->m_uiPreviousIdx = 0;
 	apThis->m_bPreviousValue = 0;

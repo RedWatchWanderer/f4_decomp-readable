@@ -60,11 +60,11 @@ bool ParalysisEffect_lambda_4b841932_operator_call(void* context, ManagedObject*
 // @f4 0x140c78fe0  game/magic/ParalysisEffect.cpp:62
 namespace ns_ParalysisEffect_ctor {
 extern const char ParalysisEffect_vftable[];
-void ValueModifierEffect_ctor(DispatchObject* self);
+void ValueModifierEffect_ctor(DispatchObject* self, Actor*, MagicItem*, EffectItem*);
 
-DispatchObject* ParalysisEffect_ctor(DispatchObject* self)
+DispatchObject* ParalysisEffect_ctor(DispatchObject* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(self);
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     self->dispatch = ParalysisEffect_vftable;
     return self;
 }

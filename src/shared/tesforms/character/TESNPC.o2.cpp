@@ -37,6 +37,11 @@
 #include "layout/BSTArray_BGSHeadPart.h"
 #include "layout/BSTBTreePolicy_Group.h"
 
+namespace BGSCharacterMorph { struct Transform; }
+template <class T, class Allocator> class BSTArray;
+class BGSHeadPart;
+namespace BGSCharacterMorph { struct BoneBaseScales; }
+
 // @f4 0x1405cdfb0
 namespace ns_TESNPC_HeadRelatedData_scalar_deleting_dtor {
 extern int MemoryManager_Instance_uiinitFence;
@@ -1373,11 +1378,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_uint_float(void*);
+void BSTScatterTableBase_GetAtImpl_uint_float(void*, const unsigned int&, float&);
 
-void BSTHashMapBase_GetAt_uint_float(Object* apArg1)
+void BSTHashMapBase_GetAt_uint_float(Object* apArg1, const unsigned int& aKey, float& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_uint_float(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_uint_float(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_uint_float
 
@@ -1391,11 +1396,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_Transform(void*);
+void BSTScatterTableBase_GetAtImpl_Transform(void*, const unsigned int&, BGSCharacterMorph::Transform&);
 
-void BSTHashMapBase_GetAt_Transform(Object* apArg1)
+void BSTHashMapBase_GetAt_Transform(Object* apArg1, const unsigned int& aKey, BGSCharacterMorph::Transform& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_Transform(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_Transform(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_Transform
 
@@ -1409,11 +1414,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_TESNPC_float(void*);
+void BSTScatterTableBase_GetAtImpl_TESNPC_float(void*, const TESNPC* const&, float&);
 
-void BSTHashMapBase_GetAt_TESNPC_float(Object* apArg1)
+void BSTHashMapBase_GetAt_TESNPC_float(Object* apArg1, const TESNPC* const& aKey, float& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_TESNPC_float(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_TESNPC_float(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_TESNPC_float
 
@@ -1427,11 +1432,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_TESNPC_BGSHeadPart(void*);
+void BSTScatterTableBase_GetAtImpl_TESNPC_BGSHeadPart(void*, const TESNPC* const&, BSTArray<BGSHeadPart*,BSTArrayHeapAllocator>*&);
 
-void BSTHashMapBase_GetAt_BGSHeadPart(Object* apArg1)
+void BSTHashMapBase_GetAt_BGSHeadPart(Object* apArg1, const TESNPC* const& aKey, BSTArray<BGSHeadPart*,BSTArrayHeapAllocator>*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_TESNPC_BGSHeadPart(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_TESNPC_BGSHeadPart(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BGSHeadPart
 
@@ -1445,11 +1450,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_TESNPC_Actor(void*);
+void BSTScatterTableBase_GetAtImpl_TESNPC_Actor(void*, const TESNPC* const&, Actor*&);
 
-void BSTHashMapBase_GetAt_TESNPC_Actor(Object* apArg1)
+void BSTHashMapBase_GetAt_TESNPC_Actor(Object* apArg1, const TESNPC* const& aKey, Actor*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_TESNPC_Actor(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_TESNPC_Actor(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_TESNPC_Actor
 
@@ -1463,11 +1468,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BoneBaseScales(void*);
+void BSTScatterTableBase_GetAtImpl_BoneBaseScales(void*, const BSFixedString&, BGSCharacterMorph::BoneBaseScales*&);
 
-void BSTHashMapBase_GetAt_BoneBaseScales(Object* apArg1)
+void BSTHashMapBase_GetAt_BoneBaseScales(Object* apArg1, const BSFixedString& aKey, BGSCharacterMorph::BoneBaseScales*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BoneBaseScales(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BoneBaseScales(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BoneBaseScales
 
@@ -1481,11 +1486,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BSFixedString_NiPoint3(void*);
+void BSTScatterTableBase_GetAtImpl_BSFixedString_NiPoint3(void*, const BSFixedString&, NiPoint3&);
 
-void BSTHashMapBase_GetAt_BSFixedString_NiPoint3(Object* apArg1)
+void BSTHashMapBase_GetAt_BSFixedString_NiPoint3(Object* apArg1, const BSFixedString& aKey, NiPoint3& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BSFixedString_NiPoint3(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BSFixedString_NiPoint3(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSFixedString_NiPoint3
 
