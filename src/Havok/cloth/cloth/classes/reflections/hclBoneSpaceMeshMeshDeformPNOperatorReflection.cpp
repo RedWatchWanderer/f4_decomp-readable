@@ -5,6 +5,7 @@
 #include "shared/Part.h"
 #include "havok_base.h"
 #include "types/hkBool.h"
+#include "shared/hkArray.h"
 
 // @f4 0x141df5e80  Havok/cloth/cloth/classes/reflections/hclBoneSpaceMeshMeshDeformPNOperatorReflection.cpp:78
 namespace ns_cleanupLoadedObjecthclBoneSpaceMeshMeshDeformPNOperator {
@@ -477,17 +478,6 @@ public:
 };
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
-template <class T>
-class hkArrayBase {
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
-
-    void _clearAndDeallocate(hkMemoryAllocator& allocator);
-
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
 
 // Empties the array and frees its heap block (unless it does not own it).  src: modding community (Buffout 4 PDB)
 template <>
