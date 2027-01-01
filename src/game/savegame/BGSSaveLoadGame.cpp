@@ -4757,15 +4757,12 @@ void* ExpiredCellMapEntry_scalar_deleting_dtor(void* apArg1, unsigned char apArg
 }   // namespace ns_ExpiredCellMapEntry_scalar_deleting_dtor
 
 // @f4 0x140ce2be0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<BGSLoadFormData*, BSTArrayHeapAllocator>::Add(BGSLoadFormData*&&);
 
 // @f4 0x140ce2c40  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BGSLoadFormData*, BSTArrayHeapAllocator>::Add(BGSLoadFormData* const&);
 
 // @f4 0x140ce2de0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 template unsigned int BSTArray<BGSLoadFormData*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140ce2e20  bscore/BSTArray.inl:731

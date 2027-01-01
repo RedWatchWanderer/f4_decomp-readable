@@ -2696,7 +2696,6 @@ struct REF_CELL_DATA {
     uint64_t f[1];   // size 0x8
 };
 }   // namespace ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_Add
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_Add::REF_CELL_DATA, BSTArrayHeapAllocator>::Add(const ns_BSTArray_BGSLargeRefData_REF_CELL_DATA_BSTArrayHeapAllocator_Add::REF_CELL_DATA&);
 
 // @f4 0x140377890  bscore/BSTArray.inl:731

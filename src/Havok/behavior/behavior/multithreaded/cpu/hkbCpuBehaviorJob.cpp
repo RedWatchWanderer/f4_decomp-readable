@@ -503,7 +503,6 @@ hkLocalArray<hkbModifier*>::hkLocalArray(int capacity)
 }   // namespace ns_hkLocalArray_hkbModifier_ctor
 
 // @f4 0x141fb0230  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 class hkbGenerateNodesJob;
 template void hkArrayBase<hkbGenerateNodesJob*>::_pushBack(hkMemoryAllocator&, hkbGenerateNodesJob* const&);
 

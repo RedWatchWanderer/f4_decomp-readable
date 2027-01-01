@@ -629,8 +629,6 @@ struct LocalBlockPN {
     uint64_t f[32];   // size 0x100
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPN
-// Storage of a dynamic array: element pointer, element count, and capacity with flag bits in the top two bits.
-// src: reasoned from the layout
 template void hkArray<ns_hkArray_clearAndDeallocate_hclObjectSpaceDeformer_LocalBlockPN::LocalBlockPN, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141dfd9b0  Havok/common/base/container/array/hkarray.h:343

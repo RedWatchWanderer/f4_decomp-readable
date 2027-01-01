@@ -1893,7 +1893,6 @@ void* TESObjectARMA_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESObjectARMA_scalar_deleting_dtor
 
 // @f4 0x1403303d0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<TESRace*, BSTArrayHeapAllocator>::Add(TESRace*&&);
 
 // @f4 0x140330430  bscore/BSTArray.inl:731

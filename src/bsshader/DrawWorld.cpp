@@ -4680,7 +4680,6 @@ namespace BSDeferredDecal { class BSDFDecal; }
 template BSTArray<BSDeferredDecal::BSDFDecal*, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x142858c20  bscore/BSTArray.inl:155
-// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 template BSTArray<NiBound const*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x142858c60  bscore/BSTArray.inl:155

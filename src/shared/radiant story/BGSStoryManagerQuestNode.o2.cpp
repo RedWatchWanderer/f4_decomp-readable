@@ -61,12 +61,10 @@ void BGSStoryManagerQuestNode::BGSStoryManagerQuestNode_AddChild(Entry* apChild,
 }   // namespace ns_BGSStoryManagerQuestNode_AddChild
 
 // @f4 0x1407f7690  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 class TESQuest;
 template unsigned int BSTArray<TESQuest*, BSTArrayHeapAllocator>::Add(TESQuest*&&);
 
 // @f4 0x1407f76f0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class TESQuest;
 template unsigned int BSTArray<TESQuest*, BSTArrayHeapAllocator>::Add(TESQuest* const&);
 

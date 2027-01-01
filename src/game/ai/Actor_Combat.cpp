@@ -10843,12 +10843,10 @@ namespace ContractedDisease { struct Event; }
 template BSTArray<BSTEventSink<ContractedDisease::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140e0cbc0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace Bleedout { struct Event; }
 template BSTEventSource<Bleedout::Event>::BSTEventSource();
 
 // @f4 0x140e0cc30  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace ContractedDisease { struct Event; }
 template BSTEventSource<ContractedDisease::Event>::BSTEventSource();
 
@@ -11418,7 +11416,6 @@ template uint32_t BSTArray<BSTEventSink<ContractedDisease::Event>*, BSTArrayHeap
 }   // namespace ns_BSTArray_BSTEventSink_ContractedDisease_Event_BSTArrayHeapAllocator_Add
 
 // @f4 0x140e0d550  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 namespace Bleedout { struct Event; }
 template unsigned int BSTArray<BSTEventSink<Bleedout::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
@@ -11712,7 +11709,6 @@ namespace Bleedout { struct Event; }
 template void BSTArray<BSTEventSink<Bleedout::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140e0d810  bscore/BSTArray.inl:1478
-// src: PC_PDB_2019 0x140e0d810
 namespace ContractedDisease { struct Event; }
 template void BSTArray<BSTEventSink<ContractedDisease::Event>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 

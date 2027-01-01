@@ -3976,7 +3976,6 @@ void* BSTArray_IOManager_DBEntry_BSTArrayHeapAllocator_ctor(void* array)
 }
 
 // @f4 0x141ca5cb0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 template BSTEventSource<BSTaskManagerTaskCycleComleteEvent>::BSTEventSource();
 
 // @f4 0x141ca5d20  bscore/bstevent.h:126
@@ -4955,7 +4954,6 @@ void UnlinkTaggedRBNode(IOTask* node) {
 }   // namespace ns_BSTIntrusiveRBTree_IOTask_unsigned_int64_IOManagerScheduleAccess_Remove
 
 // @f4 0x141ca7280  bscore/BSTArray.inl:1146
-// Element type for this array of task-cycle event sinks.
 template void BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141ca72e0  bscore/BSTArray.inl:1146

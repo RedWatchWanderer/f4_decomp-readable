@@ -436,11 +436,11 @@ public:
 };
 
 // how an argument arrives in C++
-inline void UnboxValue(VM&, const Value& v, double& arg) { v.Convert2Number(arg); }
-inline void UnboxValue(VM&, const Value& v, long& arg) { v.Convert2Int32(arg); }
-inline void UnboxValue(VM&, const Value& v, unsigned long& arg) { v.Convert2UInt32(arg); }
-inline void UnboxValue(VM&, const Value& v, bool& arg) { arg = v.Convert2Boolean(); }
-inline void UnboxValue(VM&, const Value& v, ASString& arg)
+inline void UnboxValue(const Value& v, double& arg) { v.Convert2Number(arg); }
+inline void UnboxValue(const Value& v, long& arg) { v.Convert2Int32(arg); }
+inline void UnboxValue(const Value& v, unsigned long& arg) { v.Convert2UInt32(arg); }
+inline void UnboxValue(const Value& v, bool& arg) { arg = v.Convert2Boolean(); }
+inline void UnboxValue(const Value& v, ASString& arg)
 {
     if (v.IsNull())
         arg.SetNull();
@@ -448,7 +448,7 @@ inline void UnboxValue(VM&, const Value& v, ASString& arg)
         v.Convert2String(arg);
 }
 
-// an object argument is first converted to its script class
+// the type records of the script classes that occur as arguments
 struct TypeInfo;
 namespace Impl { void CoerceInternal(VM& vm, const TypeInfo& target_type, Value& result, const Value& value); }
 namespace fl { extern const TypeInfo ClassTI, ArrayTI; }
@@ -491,13 +491,6 @@ template<> struct ScriptType<Instances::fl_utils::ByteArray> { static const Type
 template<> struct ScriptType<Instances::fl_vec::Vector_double> { static const TypeInfo& Get() { return fl_vec::Vector_doubleTI; } };
 template<> struct ScriptType<Instances::fl_vec::Vector_object> { static const TypeInfo& Get() { return fl_vec::Vector_objectTI; } };
 
-template<class C> inline void UnboxValue(VM& vm, const Value& v, C*& arg)
-{
-    Value result;
-    Impl::CoerceInternal(vm, ScriptType<C>::Get(), result, v);
-    arg = reinterpret_cast<C*>(result.GetObjectA());
-}
-
 template<class T> struct ArgumentStorage { typedef T Type; };
 template<class T> struct ArgumentStorage<const T&> { typedef T Type; };
 
@@ -517,12 +510,28 @@ public:
     UnboxArgV1(VM& vm, Value& result, unsigned int argc, const Value* argv, const DefArgs1<A0>& da) : UnboxArgV0<R>(vm, result), a0(da._0)
     {
         if (argc > 0)
-            UnboxValue(vm, argv[0], a0);
+            UnboxValue(argv[0], a0);
     }
 
     typename ArgumentStorage<A0>::Type a0;
 };
 
+// an object argument is first converted to its script class
+template<class R, class C> class UnboxArgV1<R, C*> : public UnboxArgV0<R>
+{
+public:
+    UnboxArgV1(VM& vm, Value& result, unsigned int argc, const Value* argv, const DefArgs1<C*>& da) : UnboxArgV0<R>(vm, result), a0(da._0)
+    {
+        if (argc > 0)
+        {
+            Value v;
+            Impl::CoerceInternal(vm, ScriptType<C>::Get(), v, argv[0]);
+            a0 = reinterpret_cast<C*>(v.GetObjectA());
+        }
+    }
+
+    C* a0;
+};
 // an argument that is a script value itself is not copied
 template<class R> class UnboxArgV1<R, const Value&> : public UnboxArgV0<R>
 {

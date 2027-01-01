@@ -2005,19 +2005,15 @@ void* HUDDirectionalHitIndicatorDataModel_scalar_deleting_dtor(void* apArg1, int
 }   // namespace ns_HUDDirectionalHitIndicatorDataModel_scalar_deleting_dtor
 
 // @f4 0x140a29bc0  bscore/BSTArray.inl:584
-// BSTEventSink<HUDModeEvent>  // src: PDB 1.10.155
 template unsigned int BSTArray<BSTEventSink<HUDModeEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDModeEvent>* const&);
 
 // @f4 0x140a29c20  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<DirectionalHitIndicatorResultEvent>>* const&);
 
 // @f4 0x140a29c80  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<DirectionalHitIndicatorResultEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<DirectionalHitIndicatorResultEvent>* const&);
 
 // @f4 0x140a29ce0  bscore/BSTArray.inl:584
-// BSTTuple<unsigned___int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>
 template unsigned int BSTArray<BSTTuple<unsigned __int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>, BSTArrayHeapAllocator>::Add(const BSTTuple<unsigned __int64,BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>>&);
 
 // @f4 0x140a29d40  bscore/BSTArray.inl:584

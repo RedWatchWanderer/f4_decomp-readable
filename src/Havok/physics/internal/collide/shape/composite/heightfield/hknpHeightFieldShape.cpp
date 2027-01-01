@@ -3148,13 +3148,9 @@ struct Triangle {
     float w;
 };
 }   // namespace ns_hkArrayBase_hkGeometry_Triangle_expandOne
-// addr: 0x1414f8f70
-// src: reasoned name -- Havok array expand-by-one for a 16-byte element type
 template ns_hkArrayBase_hkGeometry_Triangle_expandOne::Triangle& hkArrayBase<ns_hkArrayBase_hkGeometry_Triangle_expandOne::Triangle>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1414f8f70  Havok/common/base/container/array/hkarray.inl:361
-// addr: 0x1414f8f70
-// src: reasoned name -- Havok array expand-by-one for a 16-byte element type
 template hkVector4f& hkArrayBase<hkVector4f>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1414f8fc0  Havok/common/base/container/array/hkarray.inl:274

@@ -2627,7 +2627,6 @@ TESLeveledList_scalar_deleting_dtor::TESLeveledList_scalar_deleting_dtor(int fla
 template unsigned int BSTArray<unsigned char, BSScrapArrayAllocator>::Add(const unsigned char&);
 
 // @f4 0x14015f120  bscore/BSTArray.inl:584
-// BSTTuple<BGSKeyword*,uint>
 template unsigned int BSTArray<BSTTuple<BGSKeyword*,unsigned int>, BSScrapArrayAllocator>::Add(const BSTTuple<BGSKeyword*,unsigned int>&);
 
 // @f4 0x14015f190  bscore/BSTArray.inl:584

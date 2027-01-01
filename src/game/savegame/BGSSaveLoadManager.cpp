@@ -7999,7 +7999,6 @@ int BSprintf(const char* apFormat, ...)
 template void BSTArray<BGSSaveLoadFileEntry*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140cf92d0  bscore/BSTArray.inl:1188
-// The first base of bhkCharProxyController; it is not identified yet.
 template void BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140cf9350  bscore/BSTArray.inl:1188

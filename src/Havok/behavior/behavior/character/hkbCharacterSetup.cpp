@@ -713,8 +713,6 @@ class hkaSkeletonMapper : public hkReferencedObject
 {
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkaSkeletonMapper
-// Havok array of reference-counted pointers: releases every element, newest first, then frees the
-// buffer unless the array does not own it.
 template void hkArray<hkRefPtr<ns_hkArray_clearAndDeallocate_hkaSkeletonMapper::hkaSkeletonMapper const >, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141879f50  Havok/common/base/types/hkrefptr.inl:139

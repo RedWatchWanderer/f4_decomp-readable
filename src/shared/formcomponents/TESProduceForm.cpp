@@ -1630,7 +1630,6 @@ void* TESProduceForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 }   // namespace ns_TESProduceForm_scalar_deleting_dtor
 
 // @f4 0x140163c50  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace TESHarvestEvent { struct ItemHarvested; }
 template unsigned int BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested>*, BSTArrayHeapAllocator>::Add(BSTEventSink<TESHarvestEvent::ItemHarvested>* const&);
 

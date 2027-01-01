@@ -228,7 +228,6 @@ struct InternalExpressionData {
     uint16_t f[1];   // size 0x2
 };
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkbEvaluateExpressionModifier
-// src: PC_PDB_2019 0x141de2580
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hkbEvaluateExpressionModifier::InternalExpressionData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141de25f0  Havok/common/base/container/array/hkarray.h:343
@@ -237,7 +236,6 @@ struct InternalExpressionData {
     uint16_t f[1];   // size 0x2
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkbEvaluateExpressionModifier
-// src: PC_PDB_2019 0x141de25f0
 template void hkArray<ns_hkArray_clearAndDeallocate_hkbEvaluateExpressionModifier::InternalExpressionData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142afb910  Havok/behavior/behavior/classes/reflections/hkbEvaluateExpressionModifierInternalStateReflection.cpp:59

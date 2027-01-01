@@ -319,7 +319,6 @@ void* hkaAnnotationTrack_Annotation_ctor_hkaAnimation(hkaAnnotationTrack_Annotat
 }   // namespace ns_hkaAnnotationTrack_Annotation_ctor_hkaAnimation
 
 // @f4 0x141a61bc0  Havok/common/base/types/hkrefptr.inl:73
-// src: PC_PDB_2019 0x14165cd30 (twin 0x141a61bc0)
 template void hkRefPtr<hkaAnimatedReferenceFrame const>::operator=(const hkRefPtr<hkaAnimatedReferenceFrame const>&);
 
 // @f4 0x141a61c60

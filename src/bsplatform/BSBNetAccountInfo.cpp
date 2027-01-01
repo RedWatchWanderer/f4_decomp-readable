@@ -293,7 +293,6 @@ bool Array::BSTArray_int_BSTArrayHeapAllocator_SetAllocSize(uint32_t aiAllocSize
 }   // namespace ns_BSTArray_int_BSTArrayHeapAllocator_SetAllocSize
 
 // @f4 0x14256c1d0  bscore/BSTArray.inl:276
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 template BSTArrayConstIterator<int> BSTArray<int, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x14256c1f0  bscore/BSTArray.inl:297

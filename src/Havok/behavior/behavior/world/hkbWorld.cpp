@@ -3444,7 +3444,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkbSceneCharacters
 
 // @f4 0x1418c6330  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x1418c6330)
 template void hkArray<hkbWorldListener*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418c6390  Havok/common/base/container/array/hkarray.h:343
@@ -3453,12 +3452,9 @@ struct QueueEntry {
     uint64_t f[5];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkbSharedEventQueue
-// src: PC_PDB_2019 0x1400653a0 (twin 0x1418c6390)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkbSharedEventQueue::QueueEntry, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418c63f0  Havok/common/base/container/array/hkarray.h:343
-// Havok array of reference-counted pointers: releases every element, newest first, then frees the
-// buffer unless the array does not own it.
 template void hkArray<hkRefPtr<hkbSceneModifier>, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418c6620  Havok/common/base/container/array/hkarray.h:345

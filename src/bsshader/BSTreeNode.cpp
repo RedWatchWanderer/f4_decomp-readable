@@ -1127,7 +1127,6 @@ void BSFadeNode::SetMeshLODUseBoundScale(bool abTF)
 }
 
 // @f4 0x1427d4d80  bscore/BSTArray.inl:276
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 template BSTArrayConstIterator<NiAVObject*> BSTArray<NiAVObject*, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x1427d4da0  bscore/BSTArray.inl:297

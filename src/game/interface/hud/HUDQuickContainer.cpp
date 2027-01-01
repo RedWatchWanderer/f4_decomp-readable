@@ -2986,21 +2986,17 @@ extern "C" void* QuickContainerStateData_scalar_deleting_dtor(QuickContainerStat
 }   // namespace ns_QuickContainerStateData_scalar_deleting_dtor
 
 // @f4 0x140a8d690  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template<class T0> class BSTValueRequestEvent;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ControlsRemappedEvent>>* const&);
 
 // @f4 0x140a8d6f0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template<class T0> class BSTValueRequestEvent;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent>>* const&);
 
 // @f4 0x140a8d750  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<ControlsRemappedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ControlsRemappedEvent>* const&);
 
 // @f4 0x140a8d7b0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<QuickContainerStateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<QuickContainerStateEvent>* const&);
 
 // @f4 0x140a8d810  bscore/BSTArray.inl:731

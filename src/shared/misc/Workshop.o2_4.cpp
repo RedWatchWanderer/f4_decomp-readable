@@ -15978,7 +15978,6 @@ uint32_t Workshop_lambda_aabeb3da_operator_call(uint64_t self, uint64_t arMod)
 }
 
 // @f4 0x140248d00  bscore/bstevent.h:131
-// A list of pointers held in the engine's growable array.
 namespace Workshop { struct BuildableAreaEvent; }
 template void BSTEventSource<Workshop::BuildableAreaEvent>::RegisterSink(BSTEventSink<Workshop::BuildableAreaEvent>*);
 

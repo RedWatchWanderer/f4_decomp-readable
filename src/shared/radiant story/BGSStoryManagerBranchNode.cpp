@@ -331,7 +331,6 @@ void* DeleteConcreteFormFactoryOfBGSStoryManagerBranchNode(void* object, uint32_
 }   // namespace ns_ConcreteFormFactory_BGSStoryManagerBranchNode_116_scalar_deleting_dtor
 
 // @f4 0x1407f1620  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BGSStoryManagerNodeBase*, BSTArrayHeapAllocator>::Add(BGSStoryManagerNodeBase* const&);
 
 // @f4 0x1407f1680  bscore/BSTArray.inl:731

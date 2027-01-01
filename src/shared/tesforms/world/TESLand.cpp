@@ -4790,7 +4790,6 @@ template void BSTArray<BGSTextureSet*, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<TESGrass*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1403aa540  bscore/BSTArray.inl:1188
-// An array of counted Havok pointers.
 template void BSTArray<hkRefPtr<hknpShape const>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1403aa5f0  shared/formcomponents/TESForm.h:210

@@ -7203,11 +7203,9 @@ void* PathingCoverLocation_scalar_deleting_dtor(void** self, uint32_t flags) {
 template unsigned int BSTArray<TESObjectCELL*, BSScrapArrayAllocator>::Add(TESObjectCELL*&&);
 
 // @f4 0x1407743c0  bscore/BSTArray.inl:602
-// src: modding community (Buffout 4 PDB)
 template unsigned int BSTArray<BSNavmeshInfo const*, BSScrapArrayAllocator>::Add(const BSNavmeshInfo*&&);
 
 // @f4 0x140774420  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<BSNavmeshInfo const*, BSTArrayHeapAllocator>::Add(const BSNavmeshInfo*&&);
 
 // @f4 0x140774480  bscore/BSTArray.inl:584
@@ -7362,7 +7360,6 @@ uint32_t BSTObjectArena_Add_Pathfind(BSTObjectArena* object, RefCounted** arElem
 }   // namespace ns_BSTObjectArena_Add_Pathfind
 
 // @f4 0x1407746a0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 template unsigned int BSTArray<BSNavmeshInfo const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1407746e0  bscore/BSTArray.inl:731

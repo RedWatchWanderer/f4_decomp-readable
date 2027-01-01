@@ -3373,5 +3373,4 @@ struct hkSurfaceConstraintInfo {
 template void hkArray<ns_hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_setSize::hkSurfaceConstraintInfo, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x141a70f70  Havok/common/base/container/array/hkarray.h:348
-// src: PDB 1.10.155
 template void hkArray<hkSurfaceConstraintInteraction, hkContainerHeapAllocator>::setSize(int);

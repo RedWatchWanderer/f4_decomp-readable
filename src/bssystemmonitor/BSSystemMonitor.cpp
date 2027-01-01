@@ -1230,7 +1230,6 @@ struct BSSysMonFrameCaptured;
 template BSTArray<BSTEventSink<BSSysMonFrameCaptured>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1429284b0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct BSSysMonFrameCaptured;
 template BSTEventSource<BSSysMonFrameCaptured>::BSTEventSource();
 

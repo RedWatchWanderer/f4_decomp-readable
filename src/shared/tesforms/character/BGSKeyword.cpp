@@ -1175,12 +1175,10 @@ void* BGSKeyword_scalar_deleting_dtor(BGSKeyword* apArg1, int apArg2)
 }   // namespace ns_BGSKeyword_scalar_deleting_dtor
 
 // @f4 0x140569d90  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class BGSKeyword;
 template unsigned int BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::Add(BGSKeyword* const&);
 
 // @f4 0x140569df0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 class BGSKeyword;
 template unsigned int BSTArray<BGSKeyword*, BSTArrayHeapAllocator>::AddUninitialized();
 

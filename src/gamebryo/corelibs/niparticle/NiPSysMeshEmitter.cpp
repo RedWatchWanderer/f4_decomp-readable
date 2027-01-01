@@ -878,7 +878,6 @@ void NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType(NiStream* kStream, void
 }   // namespace ns_NiStreamSaveEnum_NiPSysMeshEmitter_MeshEmissionType
 
 // @f4 0x141c5b000  bscore/BSTArray.inl:43
-// Constructor helper calls.  src: PDB 1.10.155
 template BSTArray<BSTArray<float,BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141c5b050  gamebryo/corelibs/nimain/NiTArray.inl:19
@@ -999,7 +998,6 @@ NiTObjectArray_NiPointer_NiGeometry* ConstructNiTObjectArray_NiPointer_NiGeometr
 }   // namespace ns_NiTObjectArray_NiPointer_NiGeometry_ctor
 
 // @f4 0x141c5b1b0  bscore/BSTArray.inl:155
-// One BSTArray as laid out in memory: the heap block, then the element count.
 template BSTArray<BSTArray<float,BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x141c5b2f0
@@ -1577,7 +1575,6 @@ unsigned int NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometr
 }   // namespace ns_NiTArray_AddFirstEmpty_NiGeometry
 
 // @f4 0x141c5bca0  bscore/BSTArray.inl:1188
-// A BSTArray laid out as its heap block followed by the array base.
 template void BSTArray<BSTArray<float,BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141c5bd30  bscore/BSTArray.inl:1313

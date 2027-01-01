@@ -12072,11 +12072,9 @@ VMInitThread* VMInitThread_scalar_deleting_dtor(VMInitThread* worker, uint32_t d
 }   // namespace ns_VMInitThread_scalar_deleting_dtor
 
 // @f4 0x140d4ace0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BGSFootstepEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BGSFootstepEvent>* const&);
 
 // @f4 0x140d4ad40  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace MainStatus { struct StageEvent; }
 template unsigned int BSTArray<BSTEventSink<MainStatus::StageEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MainStatus::StageEvent>* const&);
 

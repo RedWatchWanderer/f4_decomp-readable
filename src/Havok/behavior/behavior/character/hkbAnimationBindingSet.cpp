@@ -380,5 +380,4 @@ struct Trigger
 	}
 };
 }   // namespace ns_hkArray_clearAndDeallocate_Trigger
-// src: PC_PDB_2019 0x141878dc0
 template void hkArray<ns_hkArray_clearAndDeallocate_Trigger::Trigger, hkContainerHeapAllocator>::clearAndDeallocate();

@@ -917,8 +917,6 @@ void BSGeometryConstructor_FillColorArray(uint64_t self,int64_t arColorArray,uin
 template BSScrapArray<NiColorA>::BSScrapArray();
 
 // @f4 0x141ce4630  bscore/BSTArray.inl:43
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
 template BSTArray<NiColorA, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x141ce4850

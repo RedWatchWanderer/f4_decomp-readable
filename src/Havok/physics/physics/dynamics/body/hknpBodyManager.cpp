@@ -2382,7 +2382,6 @@ struct ScheduledBodyChange {
     uint32_t f[3];   // size 0xc
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hknpBodyManager
-// src: reasoned name unknown; kept as the placeholder.
 template void hkArray<ns_hkArray_clearAndDeallocate_hknpBodyManager::ScheduledBodyChange, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1416e5bf0  Havok/common/base/container/array/hkarray.h:343

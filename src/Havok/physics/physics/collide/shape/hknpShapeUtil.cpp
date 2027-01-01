@@ -2236,7 +2236,6 @@ struct hkcdVertex {
 template void hkArrayBase<ns_hkArrayBase_hkcdVertex_setSize::hkcdVertex>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1417beba0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x1417beba0)
 template void hkArray<hkVector4f, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x1417bec00  Havok/common/base/container/array/hkarray.h:343
@@ -2245,7 +2244,6 @@ struct hkcdVertex {
     uint64_t f[2];
 };
 }   // namespace ns_hkArray_hkcdVertex_hkContainerTempAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x140060630 (twin 0x1417bec00)
 template void hkArray<ns_hkArray_hkcdVertex_hkContainerTempAllocator_clearAndDeallocate::hkcdVertex, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x1417becc0  Havok/common/base/container/array/hkarray.h:352

@@ -1808,11 +1808,9 @@ void* BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_scalar_deleting_dtor(B
 }   // namespace ns_BSTArray_ReferenceCountedPerk_BSTArrayHeapAllocator_scalar_deleting_dtor
 
 // @f4 0x1409ca800  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<PerkRankData*, BSTArrayHeapAllocator>::Add(PerkRankData* const&);
 
 // @f4 0x1409ca860  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BGSPerk*, BSTArrayHeapAllocator>::Add(BGSPerk* const&);
 
 // @f4 0x1409ca8c0  bscore/BSTArray.inl:731

@@ -11467,7 +11467,6 @@ struct hknpMaterial {
     uint64_t f[10];   // size 0x50
 };
 }   // namespace ns_hkArrayBase_hknpMaterial_getSize
-// src: PC_PDB_2019 0x140254370
 template int hkArrayBase<ns_hkArrayBase_hknpMaterial_getSize::hknpMaterial>::getSize() const;
 
 // @f4 0x140254380  Havok/common/base/container/relarray/hkrelarray.inl:42

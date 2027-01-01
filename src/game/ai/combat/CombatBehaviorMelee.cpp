@@ -4630,7 +4630,6 @@ CombatMeleeAimController* NiPointer_CombatMeleeAimController_Acquire(void* conte
 }   // namespace ns_NiPointer_CombatMeleeAimController_Acquire
 
 // @f4 0x14116b770  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 class CombatStaticBlackboardMemberBase;
 template unsigned int BSTArray<CombatStaticBlackboardMemberBase const*, BSTArrayHeapAllocator>::AddUninitialized();
 
@@ -6007,7 +6006,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpecialAttack_Validate(Comba
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorSpecialAttack_Validate
 
 // @f4 0x14116cc20  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 template BSTArrayIterator<CombatAttackData> BSTArray<CombatAttackData, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x14116cc40  bscore/BSTArray.inl:308

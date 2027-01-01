@@ -3349,8 +3349,6 @@ class hkbModifier : public hkReferencedObject
 {
 };
 }   // namespace ns_hkArray_hkRefPtr_hkbModifier_hkContainerHeapAllocator_clearAndDeallocate
-// Havok array of reference-counted pointers: releases every element, newest first, then frees the
-// buffer unless the array does not own it.
 template void hkArray<hkRefPtr<ns_hkArray_hkRefPtr_hkbModifier_hkContainerHeapAllocator_clearAndDeallocate::hkbModifier>, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f4ffd0  Havok/common/base/container/array/hkarray.inl:99
@@ -3502,7 +3500,6 @@ void target(hkRefPtr* dst, const hkRefPtr* src, int32_t n) {
 }   // namespace ns_hkArrayBase_hkRefPtr_hkbModifier_copy
 
 // @f4 0x141f50200  Havok/common/base/container/array/hkarray.inl:119
-// src: PDB 1.10.155
 template hkArrayBase<signed char>& hkArrayBase<signed char>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<signed char>&, hkTrait::TraitBool<1>);
 
 // @f4 0x141f502a0  Havok/common/base/container/array/hkarray.inl:119

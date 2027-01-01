@@ -51699,7 +51699,6 @@ template bool NativeFunction5<TESObjectREFR, bool, BSFixedString const &, BSFixe
 
 // @f4 0x1414381c0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings {
-// src: PC_PDB_2019 0x1414381c0
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -58868,7 +58867,6 @@ template bool NativeFunction3<GameScript::RefrOrInventoryObj, bool, TESObjectREF
 
 // @f4 0x1414397d0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction3_StubHandler_CallStub_TESObjectREFR_bool_BSFixedString_BGSTESObjectREFRBindings_2 {
-// src: PC_PDB_2019 0x1414397d0
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

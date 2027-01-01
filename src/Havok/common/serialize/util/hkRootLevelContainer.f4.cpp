@@ -289,5 +289,4 @@ struct NamedVariant
 	RefHolder m_ref;
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkRootLevelContainer
-// src: PC_PDB_2019 0x141749660
 template void hkArray<ns_hkArray_clearAndDeallocate_hkRootLevelContainer::NamedVariant, hkContainerHeapAllocator>::clearAndDeallocate();

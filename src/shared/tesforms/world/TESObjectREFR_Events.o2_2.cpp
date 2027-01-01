@@ -28,7 +28,6 @@
 #include "BSTEventSource.inl"
 
 // @f4 0x140446e00  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESExitFurnitureEvent;
 template BSTEventSource<TESExitFurnitureEvent>::BSTEventSource();
 
@@ -37,7 +36,6 @@ struct TESFormDeleteEvent;
 template BSTEventSource<TESFormDeleteEvent>::BSTEventSource();
 
 // @f4 0x140446ee0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESFormIDRemapEvent;
 template BSTEventSource<TESFormIDRemapEvent>::BSTEventSource();
 
@@ -50,12 +48,10 @@ struct TESGrabReleaseEvent;
 template BSTEventSource<TESGrabReleaseEvent>::BSTEventSource();
 
 // @f4 0x140447030  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESInitScriptEvent;
 template BSTEventSource<TESInitScriptEvent>::BSTEventSource();
 
 // @f4 0x1404470a0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESLimbCrippleEvent;
 template BSTEventSource<TESLimbCrippleEvent>::BSTEventSource();
 
@@ -68,7 +64,6 @@ struct TESLocationClearedEvent;
 template BSTEventSource<TESLocationClearedEvent>::BSTEventSource();
 
 // @f4 0x1404471f0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESLockChangedEvent;
 template BSTEventSource<TESLockChangedEvent>::BSTEventSource();
 
@@ -77,12 +72,10 @@ struct TESMagicEffectApplyEvent;
 template BSTEventSource<TESMagicEffectApplyEvent>::BSTEventSource();
 
 // @f4 0x1404472d0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESMagicWardHitEvent;
 template BSTEventSource<TESMagicWardHitEvent>::BSTEventSource();
 
 // @f4 0x140447340  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESObjectLoadedEvent;
 template BSTEventSource<TESObjectLoadedEvent>::BSTEventSource();
 
@@ -95,7 +88,6 @@ struct TESOnPCDialogueTargetEvent;
 template BSTEventSource<TESOnPCDialogueTargetEvent>::BSTEventSource();
 
 // @f4 0x140447490  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESOpenCloseEvent;
 template BSTEventSource<TESOpenCloseEvent>::BSTEventSource();
 
@@ -104,7 +96,6 @@ struct TESPackageEvent;
 template BSTEventSource<TESPackageEvent>::BSTEventSource();
 
 // @f4 0x140447570  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESPerkEntryRunEvent;
 template BSTEventSource<TESPerkEntryRunEvent>::BSTEventSource();
 
@@ -117,7 +108,6 @@ struct TESPickpocketFailedEvent;
 template BSTEventSource<TESPickpocketFailedEvent>::BSTEventSource();
 
 // @f4 0x1404476c0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESQuestInitEvent;
 template BSTEventSource<TESQuestInitEvent>::BSTEventSource();
 
@@ -134,7 +124,6 @@ struct TESQuestStartStopEvent;
 template BSTEventSource<TESQuestStartStopEvent>::BSTEventSource();
 
 // @f4 0x140447880  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESResetEvent;
 template BSTEventSource<TESResetEvent>::BSTEventSource();
 
@@ -143,7 +132,6 @@ struct TESResolveNPCTemplatesEvent;
 template BSTEventSource<TESResolveNPCTemplatesEvent>::BSTEventSource();
 
 // @f4 0x140447960  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESSceneActionEvent;
 template BSTEventSource<TESSceneActionEvent>::BSTEventSource();
 
@@ -156,67 +144,54 @@ struct TESScenePhaseEvent;
 template BSTEventSource<TESScenePhaseEvent>::BSTEventSource();
 
 // @f4 0x140447ab0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESSellEvent;
 template BSTEventSource<TESSellEvent>::BSTEventSource();
 
 // @f4 0x140447b20  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESSleepStartEvent;
 template BSTEventSource<TESSleepStartEvent>::BSTEventSource();
 
 // @f4 0x140447b90  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESSleepStopEvent;
 template BSTEventSource<TESSleepStopEvent>::BSTEventSource();
 
 // @f4 0x140447c00  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESSpellCastEvent;
 template BSTEventSource<TESSpellCastEvent>::BSTEventSource();
 
 // @f4 0x140447c70  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESSwitchRaceCompleteEvent;
 template BSTEventSource<TESSwitchRaceCompleteEvent>::BSTEventSource();
 
 // @f4 0x140447ce0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESTopicInfoEvent;
 template BSTEventSource<TESTopicInfoEvent>::BSTEventSource();
 
 // @f4 0x140447d50  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESTrackedStatsEvent;
 template BSTEventSource<TESTrackedStatsEvent>::BSTEventSource();
 
 // @f4 0x140447dc0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESTrapHitEvent;
 template BSTEventSource<TESTrapHitEvent>::BSTEventSource();
 
 // @f4 0x140447e30  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESTriggerEnterEvent;
 template BSTEventSource<TESTriggerEnterEvent>::BSTEventSource();
 
 // @f4 0x140447ea0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESTriggerEvent;
 template BSTEventSource<TESTriggerEvent>::BSTEventSource();
 
 // @f4 0x140447f10  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESTriggerLeaveEvent;
 template BSTEventSource<TESTriggerLeaveEvent>::BSTEventSource();
 
 // @f4 0x140447f80  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESUniqueIDChangeEvent;
 template BSTEventSource<TESUniqueIDChangeEvent>::BSTEventSource();
 
 // @f4 0x140447ff0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TESWaitStartEvent;
 template BSTEventSource<TESWaitStartEvent>::BSTEventSource();
 
@@ -225,17 +200,14 @@ struct TESWaitStopEvent;
 template BSTEventSource<TESWaitStopEvent>::BSTEventSource();
 
 // @f4 0x1404480d0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct TerminalMenuItemRunEvent;
 template BSTEventSource<TerminalMenuItemRunEvent>::BSTEventSource();
 
 // @f4 0x140448140  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct WorkshopNPCTransferEvent;
 template BSTEventSource<WorkshopNPCTransferEvent>::BSTEventSource();
 
 // @f4 0x1404481b0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 class TESHitEvent;
 template BSTEventSource<TESHitEvent>::BSTEventSource();
 

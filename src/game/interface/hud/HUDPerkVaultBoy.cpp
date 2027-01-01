@@ -2142,19 +2142,15 @@ void* HUDPerkVaultBoyData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDPerkVaultBoyData_scalar_deleting_dtor
 
 // @f4 0x140a78e70  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<HUDPerkVaultBoySwfDisplayEvent>>* const&);
 
 // @f4 0x140a78ed0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ShowingPerkVaultBoyState>>* const&);
 
 // @f4 0x140a78f30  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<HUDPerkVaultBoySwfDisplayEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDPerkVaultBoySwfDisplayEvent>* const&);
 
 // @f4 0x140a78f90  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<ShowingPerkVaultBoyState>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ShowingPerkVaultBoyState>* const&);
 
 // @f4 0x140a78ff0  bscore/BSTArray.inl:731

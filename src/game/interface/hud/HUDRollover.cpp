@@ -1103,19 +1103,15 @@ template BSTArray<BSTEventSink<HUDRolloverStateEvent>*, BSTArrayHeapAllocator>::
 template BSTArray<BSTEventSink<MultiActivateUseRolloverEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ab2ce0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 template BSTEventSource<BSTValueRequestEvent<HUDRolloverStateEvent> >::BSTEventSource();
 
 // @f4 0x140ab2d50  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 template BSTEventSource<BSTValueRequestEvent<MultiActivateUseRolloverEvent> >::BSTEventSource();
 
 // @f4 0x140ab2dc0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 template BSTEventSource<HUDRolloverStateEvent>::BSTEventSource();
 
 // @f4 0x140ab2e30  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 template BSTEventSource<MultiActivateUseRolloverEvent>::BSTEventSource();
 
 // @f4 0x140ab2ea0  bscore/BSTOptional.h:142
@@ -2074,19 +2070,15 @@ void* ShowRolloverParameters_scalar_deleting_dtor(ShowRolloverParameters* apArg1
 }   // namespace ns_ShowRolloverParameters_scalar_deleting_dtor
 
 // @f4 0x140ab4460  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>>* const&);
 
 // @f4 0x140ab44c0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>* const&);
 
 // @f4 0x140ab4520  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<HUDRolloverStateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDRolloverStateEvent>* const&);
 
 // @f4 0x140ab4580  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<MultiActivateUseRolloverEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MultiActivateUseRolloverEvent>* const&);
 
 // @f4 0x140ab45e0  bscore/BSTArray.inl:731

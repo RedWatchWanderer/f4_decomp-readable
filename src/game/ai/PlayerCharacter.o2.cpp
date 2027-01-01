@@ -2834,8 +2834,6 @@ struct BGSBehaviorRootData {
     uint64_t f[4];   // size 0x20
 };
 }   // namespace ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_ctor_PlayerCharacter
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
 template BSTArray<ns_BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_ctor_PlayerCharacter::BGSBehaviorRootData, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140ed60d0  bscore/BSTArray.inl:43
@@ -2867,211 +2865,166 @@ void* BSTDefaultScrapScatterTable_ctor_VatsEffectTarget(void* apThis)
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_VatsEffectTarget
 
 // @f4 0x140ed68b0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct BGSActorCellEvent;
 template BSTEventSource<BGSActorCellEvent>::BSTEventSource();
 
 // @f4 0x140ed6920  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct BGSActorDeathEvent;
 template BSTEventSource<BGSActorDeathEvent>::BSTEventSource();
 
 // @f4 0x140ed6990  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace BobbleheadCollected { struct Event; }
 template BSTEventSource<BobbleheadCollected::Event>::BSTEventSource();
 
 // @f4 0x140ed6a00  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace Bounty { struct Event; }
 template BSTEventSource<Bounty::Event>::BSTEventSource();
 
 // @f4 0x140ed6a70  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace ChestLooted { struct Event; }
 template BSTEventSource<ChestLooted::Event>::BSTEventSource();
 
 // @f4 0x140ed6ae0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace CorpseEaten { struct Event; }
 template BSTEventSource<CorpseEaten::Event>::BSTEventSource();
 
 // @f4 0x140ed6b50  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace CriticalHitEvent { struct Event; }
 template BSTEventSource<CriticalHitEvent::Event>::BSTEventSource();
 
 // @f4 0x140ed6bc0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace CustomMarkerUpdate { struct Event; }
 template BSTEventSource<CustomMarkerUpdate::Event>::BSTEventSource();
 
 // @f4 0x140ed6c30  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace DaysJailed { struct Event; }
 template BSTEventSource<DaysJailed::Event>::BSTEventSource();
 
 // @f4 0x140ed6ca0  bscore/bstevent.h:126
-// BSTEventSource_FatmanDeaths_Event_ctor: a constructor: a free spin lock, three empty arrays and a cleared flag; returns the object.
-// src: reasoned (name unknown; BSTArray and BSSpinLock from the shared headers)
 namespace FatmanDeaths { struct Event; }
 template BSTEventSource<FatmanDeaths::Event>::BSTEventSource();
 
 // @f4 0x140ed6d10  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace FinePaid { struct Event; }
 template BSTEventSource<FinePaid::Event>::BSTEventSource();
 
 // @f4 0x140ed6d80  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace FirstThirdPersonSwitch { struct Event; }
 template BSTEventSource<FirstThirdPersonSwitch::Event>::BSTEventSource();
 
 // @f4 0x140ed6df0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace FusionCoreConsumed { struct Event; }
 template BSTEventSource<FusionCoreConsumed::Event>::BSTEventSource();
 
 // @f4 0x140ed6e60  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace FusionCoreEjected { struct Event; }
 template BSTEventSource<FusionCoreEjected::Event>::BSTEventSource();
 
 // @f4 0x140ed6ed0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace HolotapeStateChanged { struct Event; }
 template BSTEventSource<HolotapeStateChanged::Event>::BSTEventSource();
 
 // @f4 0x140ed6f40  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace InvestmentMade { struct Event; }
 template BSTEventSource<InvestmentMade::Event>::BSTEventSource();
 
 // @f4 0x140ed6fb0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace ItemCrafted { struct Event; }
 template BSTEventSource<ItemCrafted::Event>::BSTEventSource();
 
 // @f4 0x140ed7020  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace ItemPickpocketed { struct Event; }
 template BSTEventSource<ItemPickpocketed::Event>::BSTEventSource();
 
 // @f4 0x140ed7090  bscore/bstevent.h:126
-// BSTEventSource_ItemSteal_Event_ctor: a constructor: a free spin lock, three empty arrays and a cleared flag; returns the object.
-// src: reasoned (name unknown; BSTArray and BSSpinLock from the shared headers)
 namespace ItemSteal { struct Event; }
 template BSTEventSource<ItemSteal::Event>::BSTEventSource();
 
 // @f4 0x140ed7100  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace JailEscape { struct Event; }
 template BSTEventSource<JailEscape::Event>::BSTEventSource();
 
 // @f4 0x140ed7170  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace Jailing { struct Event; }
 template BSTEventSource<Jailing::Event>::BSTEventSource();
 
 // @f4 0x140ed71e0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace JunkItemFound { struct Event; }
 template BSTEventSource<JunkItemFound::Event>::BSTEventSource();
 
 // @f4 0x140ed7250  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace LevelIncrease { struct Event; }
 template BSTEventSource<LevelIncrease::Event>::BSTEventSource();
 
 // @f4 0x140ed72c0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace LocationMarkerArrayUpdate { struct Event; }
 template BSTEventSource<LocationMarkerArrayUpdate::Event>::BSTEventSource();
 
 // @f4 0x140ed7330  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace MineDisarmed { struct Event; }
 template BSTEventSource<MineDisarmed::Event>::BSTEventSource();
 
 // @f4 0x140ed73a0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace MysteriousStrangerVisits { struct Event; }
 template BSTEventSource<MysteriousStrangerVisits::Event>::BSTEventSource();
 
 // @f4 0x140ed7410  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace PlayerActiveEffectChanged { struct Event; }
 template BSTEventSource<PlayerActiveEffectChanged::Event>::BSTEventSource();
 
 // @f4 0x140ed7480  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace PlayerAddicted { struct Event; }
 template BSTEventSource<PlayerAddicted::Event>::BSTEventSource();
 
 // @f4 0x140ed74f0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace PlayerCharacterQuestEvent { struct Event; }
 template BSTEventSource<PlayerCharacterQuestEvent::Event>::BSTEventSource();
 
 // @f4 0x140ed7560  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace PlayerDifficultySettingChanged { struct Event; }
 template BSTEventSource<PlayerDifficultySettingChanged::Event>::BSTEventSource();
 
 // @f4 0x140ed75d0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace PlayerInDialogueChanged { struct Event; }
 template BSTEventSource<PlayerInDialogueChanged::Event>::BSTEventSource();
 
 // @f4 0x140ed7640  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace PlayerLifeStateChanged { struct Event; }
 template BSTEventSource<PlayerLifeStateChanged::Event>::BSTEventSource();
 
 // @f4 0x140ed76b0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace PoisonedWeapon { struct Event; }
 template BSTEventSource<PoisonedWeapon::Event>::BSTEventSource();
 
 // @f4 0x140ed7720  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace RelationshipChange { struct Event; }
 template BSTEventSource<RelationshipChange::Event>::BSTEventSource();
 
 // @f4 0x140ed7790  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace RicochetHit { struct Event; }
 template BSTEventSource<RicochetHit::Event>::BSTEventSource();
 
 // @f4 0x140ed7800  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace SandmanKill { struct Event; }
 template BSTEventSource<SandmanKill::Event>::BSTEventSource();
 
 // @f4 0x140ed7870  bscore/bstevent.h:126
-// BSTEventSource_SpeechChallengeSucceeded_Event_ctor: a constructor: a free spin lock, three empty arrays and a cleared flag; returns the object.
-// src: reasoned (name unknown; BSTArray and BSSpinLock from the shared headers)
 namespace SpeechChallengeSucceeded { struct Event; }
 template BSTEventSource<SpeechChallengeSucceeded::Event>::BSTEventSource();
 
 // @f4 0x140ed78e0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace TerminalHacked { struct Event; }
 template BSTEventSource<TerminalHacked::Event>::BSTEventSource();
 
 // @f4 0x140ed7950  bscore/bstevent.h:126
-// BSTEventSource_TravelMarkerStateChange_Event_ctor: a constructor: a free spin lock, three empty arrays and a cleared flag; returns the object.
-// src: reasoned (name unknown; BSTArray and BSSpinLock from the shared headers)
 namespace TravelMarkerStateChange { struct Event; }
 template BSTEventSource<TravelMarkerStateChange::Event>::BSTEventSource();
 
 // @f4 0x140ed79c0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace WeaponAttack { struct Event; }
 template BSTEventSource<WeaponAttack::Event>::BSTEventSource();
 
 // @f4 0x140ed7a30  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 struct PositionPlayerEvent;
 template BSTEventSource<PositionPlayerEvent>::BSTEventSource();
 
@@ -6445,17 +6398,14 @@ void* ViewCaster_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x140edf130  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace BobbleheadCollected { struct Event; }
 template unsigned int BSTArray<BSTEventSink<BobbleheadCollected::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BobbleheadCollected::Event>* const&);
 
 // @f4 0x140edf190  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace Bounty { struct Event; }
 template unsigned int BSTArray<BSTEventSink<Bounty::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<Bounty::Event>* const&);
 
 // @f4 0x140edf1f0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace ChestLooted { struct Event; }
 template unsigned int BSTArray<BSTEventSink<ChestLooted::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ChestLooted::Event>* const&);
 
@@ -6642,7 +6592,6 @@ uint32_t BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Add(SmallPointerArray*
 }   // namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_Add
 
 // @f4 0x140edfff0  bscore/BSTArray.inl:602
-// BSTTuple<int,int>
 template unsigned int BSTArray<BSTTuple<int,int>, BSTArrayHeapAllocator>::Add(BSTTuple<int,int>&&);
 
 // @f4 0x140ee0050  bscore/BSTArray.inl:584
@@ -6714,7 +6663,6 @@ namespace Bounty { struct Event; }
 template unsigned int BSTArray<BSTEventSink<Bounty::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140ee01b0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 namespace ChestLooted { struct Event; }
 template unsigned int BSTArray<BSTEventSink<ChestLooted::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 

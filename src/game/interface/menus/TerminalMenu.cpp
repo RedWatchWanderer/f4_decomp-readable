@@ -5880,7 +5880,6 @@ void* HackingGame_WordMapping_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HackingGame_WordMapping_scalar_deleting_dtor
 
 // @f4 0x140bd1d30  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BGSTerminal*, BSTArrayHeapAllocator>::Add(BGSTerminal* const&);
 
 // @f4 0x140bd1d90  bscore/BSTArray.inl:602

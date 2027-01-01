@@ -312,7 +312,6 @@ namespace hkbHandIkDriverInfo
 	};
 }
 }   // namespace ns_hkArrayBase_hkbHandIkDriverInfo_Hand_clearAndDeallocate
-// src: PC_PDB_2019 0x1419b5bf0
 template void hkArrayBase<ns_hkArrayBase_hkbHandIkDriverInfo_Hand_clearAndDeallocate::hkbHandIkDriverInfo::Hand>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419b5c80  Havok/common/base/container/array/hkarray.inl:90
@@ -326,7 +325,6 @@ namespace hkbHandIkDriverInfo
     };
 }
 }   // namespace ns_hkArrayBase_hkbHandIkDriverInfo_Hand_clear
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 template void hkArrayBase<ns_hkArrayBase_hkbHandIkDriverInfo_Hand_clear::hkbHandIkDriverInfo::Hand>::clear();
 
 // @f4 0x1419b5ce0  Havok/common/base/container/array/hkarray.h:343

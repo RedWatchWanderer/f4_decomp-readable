@@ -1814,7 +1814,6 @@ template<class T0> class BSScrapArray;
 template bool BSTArray<BSScrapArray<BSFastNavmeshVertHandle>*, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x142567300  bscore/BSTArray.inl:1486
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 template bool BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x142567340  bscore/BSTArray.inl:1486
@@ -1869,12 +1868,10 @@ template<class T0> class BSScrapArray;
 template void BSTArray<BSScrapArray<BSFastNavmeshVertHandle>*, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x1425674e0  bscore/BSTArray.inl:1146
-// src: modding community (BSTArray of 8-byte elements)
 template<class T0> class BSScrapArray;
 template void BSTArray<BSScrapArray<BSFastNavmeshVertHandle>*, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x142567540  bscore/BSTArray.inl:451
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 template bool BSTArray<BSFastNavmeshVertHandle, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142567580  bscore/BSTArray.inl:451
@@ -1963,7 +1960,6 @@ struct ObstaclePolygon {
     uint64_t f[21];   // size 0xa8
 };
 }   // namespace ns_BSTArray_SetAllocSize_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 template bool BSTArray<ns_BSTArray_SetAllocSize_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator::ObstaclePolygon, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x142567640  bscore/BSTArray.inl:451

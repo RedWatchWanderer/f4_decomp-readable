@@ -6263,7 +6263,6 @@ unsigned int BSTArray<EdgeCost,BSScrapArrayAllocator>::Add<BSFastNavmeshEdgeHand
 
 // @f4 0x1410bb5f0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_LineSegment {
-// src: PC_PDB_2019 0x1410bb5f0
 
 class LineSegment
 {

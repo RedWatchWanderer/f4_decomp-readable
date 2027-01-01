@@ -722,7 +722,6 @@ GuideEffect* GuideEffect::GuideEffect_scalar_deleting_dtor(uint32_t flags)
 }   // namespace ns_GuideEffect_scalar_deleting_dtor
 
 // @f4 0x140c5e7e0  bscore/BSTArray.inl:602
-// BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>
 template unsigned int BSTArray<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Add(BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5>>&&);
 
 // @f4 0x140c5e840  bscore/BSTArray.inl:731

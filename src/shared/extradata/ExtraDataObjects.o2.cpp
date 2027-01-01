@@ -1041,7 +1041,6 @@ struct AITimeStamp {
     uint32_t f[1];   // size 0x4
 };
 }   // namespace ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_GetAt
-// src: reasoned name (cursor to the value at an index).
 template const ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_GetAt::AITimeStamp& BSTArray<ns_BSTArray_AITimeStamp_BSTArrayHeapAllocator_GetAt::AITimeStamp, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x1400d9860  bscore/bsthashmap.h:211
@@ -1969,7 +1968,6 @@ bool BSTArray_BSTSmallArray_SubgraphHandle_2::InitialSetup(uint32_t aiReserveSiz
 template bool BSTArray<BSTTuple<BGSKeyword const*,bool>, BSTArrayHeapAllocator>::Insert(unsigned int, const BSTTuple<BGSKeyword const*,bool>&);
 
 // @f4 0x1400da770  bscore/BSTArray.inl:745
-// A BSTArray of 24-byte items laid out as the engine's arrays are.
 template bool BSTArray<BGSRefAliasInstanceData, BSTArrayHeapAllocator>::Insert(unsigned int, const BGSRefAliasInstanceData&);
 
 // @f4 0x1400da800  bscore/BSTArray.inl:1024
@@ -4543,7 +4541,6 @@ void BSTArrayInternal_SwapItems_ExtraLinkedRef_LinkedRef_16_Swap(void* apItem1, 
 }   // namespace ns_BSTArrayInternal_SwapItems_ExtraLinkedRef_LinkedRef_16_Swap
 
 // @f4 0x1400ddd10  Havok/common/base/container/array/hkarray.inl:169
-// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
 template void hkArrayBase<hknpBodyId>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1400ddd70  Havok/common/base/container/array/hkarray.inl:274

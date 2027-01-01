@@ -4197,8 +4197,6 @@ struct ScheduledBodyChange
     float v[3];
 };
 }   // namespace ns_hkArray_expandOne_hknpBodyManager
-// addr: 0x1414b88f0
-// src: reasoned
 template ns_hkArray_expandOne_hknpBodyManager::ScheduledBodyChange& hkArray<ns_hkArray_expandOne_hknpBodyManager::ScheduledBodyChange, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x1414b8940  Havok/common/base/types/hkSignalSlots.hxx:120
@@ -4980,7 +4978,6 @@ void hknpDeactivationManager::markIslandForActivation(hknpIslandId islandId)
 }   // namespace ns_hknpDeactivationManager_markIslandForActivation
 
 // @f4 0x1414b9320  Havok/common/base/container/array/hkarray.h:345
-// src: PC_PDB_2019 0x1414b9320
 template void hkArray<hkHandle<unsigned short,65535,hknpIslandIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned short,65535,hknpIslandIdDiscriminant>&);
 
 // @f4 0x1414b93a0  Havok/common/base/container/array/hkarray.h:346

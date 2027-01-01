@@ -1103,7 +1103,6 @@ namespace BGSSoundCategoryUtils { struct MenuCategoryVolumeChangedEvent; }
 template BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1404bdb20  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace BGSSoundCategoryUtils { struct MenuCategoryVolumeChangedEvent; }
 template BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>::BSTEventSource();
 
@@ -1306,7 +1305,6 @@ void* BSISoundCategory_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 }   // namespace ns_BSISoundCategory_scalar_deleting_dtor
 
 // @f4 0x1404bdfc0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template<class T0> class BSTEventSink;
 namespace BGSSoundCategoryUtils { struct MenuCategoryVolumeChangedEvent; }
 template unsigned int BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>* const&);

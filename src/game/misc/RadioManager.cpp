@@ -12780,17 +12780,14 @@ uint32_t BSTArray_ReceiverData_BSScrapArrayAllocator_Add(ScrapArray* array, void
 }
 
 // @f4 0x140cd0850  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace RadioManager { struct PipboyFrequencyDetectionEvent; }
 template unsigned int BSTArray<BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<RadioManager::PipboyFrequencyDetectionEvent>* const&);
 
 // @f4 0x140cd08b0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace RadioManager { struct PipboyRadioTuningEvent; }
 template unsigned int BSTArray<BSTEventSink<RadioManager::PipboyRadioTuningEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<RadioManager::PipboyRadioTuningEvent>* const&);
 
 // @f4 0x140cd0910  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace RadioManager { struct PipboyTransmitterDetectionEvent; }
 template unsigned int BSTArray<BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<RadioManager::PipboyTransmitterDetectionEvent>* const&);
 

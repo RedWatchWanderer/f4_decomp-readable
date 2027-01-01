@@ -681,12 +681,10 @@ class hkbModifier;
 template void hkArrayBase<hkbModifier*>::_pushBack(hkMemoryAllocator&, hkbModifier* const&);
 
 // @f4 0x141ef0db0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x141ef0db0
 class hkbModifier;
 template void hkArray<hkbModifier*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ef0e40  Havok/common/base/container/array/hkarray.inl:119
-// src: PC_PDB_2019 0x141ef0e40
 class hkbModifier;
 template hkArrayBase<hkbModifier*>& hkArrayBase<hkbModifier*>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<hkbModifier*>&, hkTrait::TraitBool<1>);
 

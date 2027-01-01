@@ -2672,7 +2672,6 @@ namespace hkcdPlanarCsgOperand
 	};
 }
 }   // namespace ns_hkArrayBase_hkcdPlanarCsgOperand_GeomSource_clearAndDeallocate
-// src: PC_PDB_2019 0x141f02aa0
 template void hkArrayBase<ns_hkArrayBase_hkcdPlanarCsgOperand_GeomSource_clearAndDeallocate::hkcdPlanarCsgOperand::GeomSource>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f02b30  Havok/common/base/container/array/hkarray.inl:169
@@ -3476,7 +3475,6 @@ struct SrcPoly {
     uint64_t f;
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkcdOperandImpl
-// src: PC_PDB_2019 0x140060630 (twin 0x141f03dd0)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkcdOperandImpl::SrcPoly, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f03e30  Havok/common/base/container/array/hkarray.h:343
@@ -3527,8 +3525,6 @@ hkArray::~hkArray() {
 }   // namespace ns_hkArray_clearAndDeallocate_hkHandle_uint_0_hkcdPlanarCsgOperand_2
 
 // @f4 0x141f03ef0  Havok/common/base/container/array/hkarray.h:343
-// Havok array of reference-counted pointers: releases every element, newest first, then frees the
-// buffer unless the array does not own it.
 template void hkArray<hkRefPtr<hkcdPlanarSolid>, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f04080  Havok/common/base/container/array/hkarray.h:351
@@ -3923,7 +3919,6 @@ bool hkcdOperandImpl_SrcPoly_less(const SrcPoly* pa, const SrcPoly* pb)
 namespace ns_hkArray_pushBack_hkcdPlanarGeometryPolygonCollection {
 class hkcdPlanarGeometryPolygonCollection { public: struct PolygonIdDiscriminant; };
 }   // namespace ns_hkArray_pushBack_hkcdPlanarGeometryPolygonCollection
-// src: PC_PDB_2019 0x141f04e00
 template void hkArray<hkHandle<unsigned int,0,ns_hkArray_pushBack_hkcdPlanarGeometryPolygonCollection::hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int,0,ns_hkArray_pushBack_hkcdPlanarGeometryPolygonCollection::hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>&);
 
 // @f4 0x141f04e50  Havok/common/base/container/array/hkarray.h:345

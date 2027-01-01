@@ -276,7 +276,6 @@ bool IsInArray(BSTEventSinkPipboyValueChangedEventPtrArray& arArray, BSTEventSin
 template BSTArray<BSTEventSink<PipboyValueChangedEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140c05350  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 template BSTEventSource<PipboyValueChangedEvent>::BSTEventSource();
 
 // @f4 0x140c053c0  bscore/BSTArray.inl:155
@@ -335,7 +334,6 @@ void* PipboyDataGroup_scalar_deleting_dtor(PipboyDataGroup* apArg1, int apArg2)
 }   // namespace ns_PipboyDataGroup_scalar_deleting_dtor
 
 // @f4 0x140c055b0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<PipboyValueChangedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PipboyValueChangedEvent>* const&);
 
 // @f4 0x140c05610  bscore/BSTArray.inl:731

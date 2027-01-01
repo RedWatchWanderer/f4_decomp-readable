@@ -1852,7 +1852,6 @@ struct BundleBindingInfo
 	hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> m_map;
 };
 }   // namespace ns_hkArrayBase_hkbBehaviorLinkingUtils_BundleBindingInfo_clearAndDeallocate
-// src: PC_PDB_2019 0x1418b6450
 template void hkArrayBase<ns_hkArrayBase_hkbBehaviorLinkingUtils_BundleBindingInfo_clearAndDeallocate::BundleBindingInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418b64e0  Havok/common/base/container/array/hkarray.inl:351
@@ -2141,7 +2140,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbBehaviorGraph_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x1418b6a60  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x1418b6a60)
 class hkbNode;
 template void hkArray<hkbNode*, hkContainerTempAllocator>::clearAndDeallocate();
 

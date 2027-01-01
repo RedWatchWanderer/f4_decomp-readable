@@ -2048,15 +2048,12 @@ void* WorkbenchMenuBase_ModChoiceData_scalar_deleting_dtor(void* apArg1, int apA
 }   // namespace ns_WorkbenchMenuBase_ModChoiceData_scalar_deleting_dtor
 
 // @f4 0x140b13fd0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<TutorialEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<TutorialEvent>* const&);
 
 // @f4 0x140b14030  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BGSConstructibleObject*, BSTArrayHeapAllocator>::Add(BGSConstructibleObject* const&);
 
 // @f4 0x140b14090  bscore/BSTArray.inl:584
-// BSTTuple<NiAVObject*,BGSKeyword*>
 template unsigned int BSTArray<BSTTuple<NiAVObject*,BGSKeyword const*>, BSTArrayHeapAllocator>::Add(const BSTTuple<NiAVObject*,BGSKeyword const*>&);
 
 // @f4 0x140b14100  bscore/BSTArray.inl:584

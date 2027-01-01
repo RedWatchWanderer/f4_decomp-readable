@@ -209,7 +209,6 @@ struct LocalFixup {
     uint64_t f;
 };
 }   // namespace ns_hkArray_clearAndDeallocate_LocalFixup
-// src: PC_PDB_2019 0x140060630 (twin 0x141a9cd80)
 template void hkArray<ns_hkArray_clearAndDeallocate_LocalFixup::LocalFixup, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141a9cde0  Havok/common/base/container/array/hkarray.h:351

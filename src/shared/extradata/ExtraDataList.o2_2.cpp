@@ -9302,7 +9302,6 @@ void ExtraEditorID_Set(char* self)
 }   // namespace ns_ExtraEditorID_Set
 
 // @f4 0x1400b58e0  bscore/BSTArray.inl:451
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
 template bool BSTArray<float, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1400b5920  bscore/BSTArray.inl:451
@@ -9351,5 +9350,4 @@ void SubgraphHandleArraySmall16::SetAllocSize(uint32_t aiAllocSize)
 }   // namespace ns_BSTArray_SubgraphHandle_BSTSmallArrayHeapAllocator_16_SetAllocSize
 
 // @f4 0x1400b59e0  bscore/BSTArray.inl:451
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
 template bool BSTArray<bool, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);

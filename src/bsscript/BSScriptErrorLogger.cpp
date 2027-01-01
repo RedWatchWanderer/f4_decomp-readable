@@ -1725,8 +1725,6 @@ namespace BSScript { struct LogEvent; }
 template BSTArray<BSTEventSink<BSScript::LogEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14270bea0  bscore/bstevent.h:126
-// BSTEventSource_BSScript_LogEvent_ctor: a constructor: a free spin lock, three empty arrays and a cleared flag; returns the object.
-// src: reasoned (name unknown; BSTArray and BSSpinLock from the shared headers)
 namespace BSScript { struct LogEvent; }
 template BSTEventSource<BSScript::LogEvent>::BSTEventSource();
 

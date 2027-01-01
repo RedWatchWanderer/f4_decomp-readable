@@ -1751,7 +1751,6 @@ template void hkArrayBase<ns_hkArrayBase_hkGeometry_Triangle_setSize::Triangle>:
 template void hkArrayBase<hkSimdFloat32>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141769490  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x141769490)
 template void hkArray<hkSimdFloat32, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141769560  Havok/common/base/container/array/hkarray.h:345

@@ -930,7 +930,6 @@ ConstraintInstanceData& Array::hkArrayBase_hclSimClothInstance_ConstraintInstanc
 }   // namespace ns_hkArrayBase_hclSimClothInstance_ConstraintInstanceData_expandOne
 
 // @f4 0x141ddbcc0  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 template void hkArrayBase<hclCollidable*>::_pushBack(hkMemoryAllocator&, hclCollidable* const&);
 
 // @f4 0x141ddbd50  Havok/common/base/container/array/hkarray.h:343

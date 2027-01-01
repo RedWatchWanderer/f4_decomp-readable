@@ -10704,9 +10704,6 @@ struct MarkerData {
 template bool BSTArray<ns_BSTArray_InitialReserve_MarkerData::MarkerData, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 
 // @f4 0x140e6cba0  bscore/BSTArray.inl:745
-// addr: 0x140e6cba0
-// src: PC_PDB_2019 0x140e6cba0
-// src: public symbol name BSTArray<BSTTuple<unsigned int,NiPointer<ActorKnowledge> > >::Insert
 template bool BSTArray<BSTTuple<unsigned int,NiPointer<ActorKnowledge>>, BSTArrayHeapAllocator>::Insert(unsigned int, const BSTTuple<unsigned int,NiPointer<ActorKnowledge>>&);
 
 // @f4 0x140e6cc30  bscore/BSTArray.inl:1024

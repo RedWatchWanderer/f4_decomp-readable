@@ -3534,11 +3534,9 @@ bool hkVertexFormat_operator_ne()
 }
 
 // @f4 0x142005180  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x142005180
 template void hkArrayBase<hkMeshVertexBuffer::LockedVertices::Buffer>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x142005240  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x1400653a0 (twin 0x142005240)
 template void hkArray<hkMeshVertexBuffer::LockedVertices::Buffer, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1420052b0  Havok/common/geometryutilities/mesh/utils/vertexbufferutil/hkMeshVertexBufferUtil.cpp:1799

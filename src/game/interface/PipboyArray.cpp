@@ -966,7 +966,6 @@ void* ScalarDeletingDestructor(PipboyArray* object, unsigned int flags)
 }
 
 // @f4 0x140c04db0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<PipboyValue*, BSTArrayHeapAllocator>::Add(PipboyValue* const&);
 
 // @f4 0x140c04e10  bscore/BSTArray.inl:731

@@ -5203,7 +5203,6 @@ template bool NativeFunction1<BSScript::StaticFunctionTag, float, BSFixedString 
 
 // @f4 0x1413cb100  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_StaticFunctionTag_BSFixedString_BGSGameBindings {
-// src: PC_PDB_2019 0x1413cb100
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

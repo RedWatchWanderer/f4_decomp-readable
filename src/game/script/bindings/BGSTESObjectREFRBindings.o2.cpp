@@ -41,8 +41,6 @@ namespace BSScript { class IVirtualMachine; }
 template BSTArray<BGSLocationRefType*, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x141421980  bscore/BSTArray.inl:43
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
 template BSTArray<BGSComponent const*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x1414219b0  bscore/BSTArray.inl:43

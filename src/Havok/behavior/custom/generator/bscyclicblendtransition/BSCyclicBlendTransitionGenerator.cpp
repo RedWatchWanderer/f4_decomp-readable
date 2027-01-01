@@ -760,6 +760,5 @@ class hkbBlenderGenerator;
 template void hkArrayBase<hkbBlenderGenerator*>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f64f30  Havok/common/base/container/array/hkarray.h:343
-// Forward declarations // src: PDB 1.10.155
 class hkbBlenderGenerator;
 template void hkArray<hkbBlenderGenerator*, hkContainerHeapAllocator>::clearAndDeallocate();

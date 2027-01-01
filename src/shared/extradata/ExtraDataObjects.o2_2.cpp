@@ -14089,7 +14089,6 @@ template unsigned int BSTArray<bhkNPCollisionObject*, BSScrapArrayAllocator>::Ad
 template unsigned int BSTArray<IKeywordFormBase const*, BSScrapArrayAllocator>::Add(const IKeywordFormBase*&&);
 
 // @f4 0x1400d7ed0  bscore/BSTArray.inl:584
-// BSTTuple<BGSKeyword*,bool>
 template unsigned int BSTArray<BSTTuple<BGSKeyword const*,bool>, BSTArrayHeapAllocator>::Add(const BSTTuple<BGSKeyword const*,bool>&);
 
 // @f4 0x1400d7fe0  bscore/BSTArray.inl:602
@@ -14140,7 +14139,6 @@ struct FACTION_RANK {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add
-// One element of the array: two words.  src: reasoned name
 template unsigned int BSTArray<ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add::FACTION_RANK, BSTArrayHeapAllocator>::Add(const ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add::FACTION_RANK&);
 
 // @f4 0x1400d8140  bscore/BSTArray.inl:616

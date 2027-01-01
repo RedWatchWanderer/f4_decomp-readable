@@ -331,7 +331,6 @@ struct Assignment {
     uint64_t f[1];   // size 0x8
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkbAttributeModifier
-// The heap every array's block comes from: an object with a virtual free entry.
 template void hkArray<ns_hkArray_clearAndDeallocate_hkbAttributeModifier::Assignment, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ecc3f0  Havok/common/base/container/array/hkarray.inl:137

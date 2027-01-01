@@ -3771,7 +3771,6 @@ uint64_t BSTBTreePolicy_ctor_BSSHA1(layout::BSTBTreePolicy_Value_DataList* self)
 }   // namespace ns_BSTBTreePolicy_ctor_BSSHA1
 
 // @f4 0x141c86390  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
 template BSTEventSource<BSStaticTriShapeDB::PSGRegisteredEvent>::BSTEventSource();
 
@@ -10630,7 +10629,6 @@ int BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_UserFlush()
 }
 
 // @f4 0x141c8d5b0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 template<class T0> class BSTEventSink;
 namespace BSStaticTriShapeDB { struct PSGRegisteredEvent; }
 template BSTArrayIterator<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*> BSTArray<BSTEventSink<BSStaticTriShapeDB::PSGRegisteredEvent>*, BSTArrayHeapAllocator>::begin();

@@ -2689,5 +2689,4 @@ template void hkRefPtr<hkbCharacterSetup>::setAndDontIncrementRefCount(hkbCharac
 template void hkRefPtr<hkbRagdollInterface>::setAndDontIncrementRefCount(hkbRagdollInterface*);
 
 // @f4 0x141994670  Havok/common/base/types/hkrefptr.inl:139
-// src: PC_PDB_2019 0x141994670
 template void hkRefPtr<hkbScriptAssetLoader>::setAndDontIncrementRefCount(hkbScriptAssetLoader*);

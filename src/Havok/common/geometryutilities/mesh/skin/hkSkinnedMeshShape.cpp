@@ -1277,7 +1277,6 @@ struct BoneSet {
     uint32_t f;
 };
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141f59180)
 template void hkArrayBase<ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_clearAndDeallocate::BoneSet>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f591e0  Havok/common/base/container/array/hkarray.inl:169
@@ -1286,7 +1285,6 @@ struct Part {
     uint64_t f[6];   // size 0x30
 };
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_Part_clearAndDeallocate
-// src: PC_PDB_2019 0x141f591e0
 template void hkArrayBase<ns_hkArrayBase_hkSkinnedMeshShape_Part_clearAndDeallocate::Part>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f59290  Havok/common/base/container/array/hkarray.inl:361
@@ -1333,7 +1331,6 @@ LocalHashSlot* hkArrayBase_hkMeshShape_reserve(LocalHashTable* table, LocalHashS
 }
 
 // @f4 0x141f593a0  Havok/common/base/container/array/hkarray.inl:310
-// src: PC_PDB_2019 0x141f593a0
 template void hkArrayBase<hkMeshShape const*>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141f59400  Havok/common/geometryutilities/mesh/skin/hkSkinnedMeshShape.h:140
@@ -1414,7 +1411,6 @@ struct BoneSection
 	}
 };
 }   // namespace ns_hkArray_clearAndDeallocate_BoneSection
-// src: PC_PDB_2019 0x141f59580
 template void hkArray<ns_hkArray_clearAndDeallocate_BoneSection::BoneSection, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f59650  Havok/common/base/container/array/hkarray.h:343
@@ -1438,7 +1434,6 @@ struct Part {
     uint64_t f[6];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_Part
-// src: PC_PDB_2019 0x1400653a0 (twin 0x141f596b0)
 template void hkArray<ns_hkArray_clearAndDeallocate_Part::Part, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f59770  Havok/common/base/container/array/hkarray.h:351

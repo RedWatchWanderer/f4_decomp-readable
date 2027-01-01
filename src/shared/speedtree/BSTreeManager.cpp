@@ -1036,7 +1036,6 @@ NiCullingProcess* BSFadeNodeCuller_scalar_deleting_dtor(NiCullingProcess* proces
 }
 
 // @f4 0x140698230  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTreeNode*, BSTArrayHeapAllocator>::Add(BSTreeNode* const&);
 
 // @f4 0x140698290  bscore/BSTArray.inl:584

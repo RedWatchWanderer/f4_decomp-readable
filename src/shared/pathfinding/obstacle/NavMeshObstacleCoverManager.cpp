@@ -1126,7 +1126,6 @@ PathingStreamMasterFileRead* PathingStreamMasterFileRead::PathingStreamMasterFil
 }   // namespace ns_PathingStreamMasterFileRead_scalar_deleting_dtor
 
 // @f4 0x140288060  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 template unsigned int BSTArray<NiPointer<BSNavmeshObstacleCoverData>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402880a0  bscore/BSTScatterTable.h:1665

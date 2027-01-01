@@ -2429,7 +2429,6 @@ struct AabbInt {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_hk1AxisSweep_AabbInt_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141836be0)
 template void hkArrayBase<ns_hkArrayBase_hk1AxisSweep_AabbInt_clearAndDeallocate::AabbInt>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141836d40  Havok/common/base/container/array/hkarray.inl:169
@@ -2445,7 +2444,6 @@ namespace hkGeometryUtils
 	};
 }
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_clearAndDeallocate
-// src: PC_PDB_2019 0x141836d40
 template void hkArrayBase<ns_hkArrayBase_hkGeometryUtils_Node_clearAndDeallocate::hkGeometryUtils::Node>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141836dd0  Havok/common/base/container/array/hkarray.inl:169
@@ -2454,7 +2452,6 @@ struct Triangle {
     uint64_t f[3];   // size 0x18
 };
 }   // namespace ns_hkArrayBase_hkGeometryUtils_Node_Triangle_clearAndDeallocate
-// src: PC_PDB_2019 0x141836dd0
 template void hkArrayBase<ns_hkArrayBase_hkGeometryUtils_Node_Triangle_clearAndDeallocate::Triangle>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141836e20  Havok/common/base/container/array/hkarray.inl:169
@@ -2463,11 +2460,9 @@ struct VertexRef {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_weldVerticesVirtualNs_VertexRef_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141836e20)
 template void hkArrayBase<ns_hkArrayBase_weldVerticesVirtualNs_VertexRef_clearAndDeallocate::VertexRef>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141836e80  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x141836e80
 template void hkArrayBase<triInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141836ee0  Havok/common/base/container/array/hkarray.inl:274
@@ -2671,7 +2666,6 @@ struct AabbInt {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x140060630 (twin 0x141837410)
 template void hkArray<ns_hkArray_hk1AxisSweep_AabbInt_hkContainerHeapAllocator_clearAndDeallocate::AabbInt, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141837470  Havok/common/base/container/array/hkarray.h:343
@@ -2747,7 +2741,6 @@ struct Triangle {
     uint64_t f[3];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkGeometryUtils_Triangle
-// src: PC_PDB_2019 0x1400653a0 (twin 0x1418375f0)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkGeometryUtils_Triangle::Triangle, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141837650  Havok/common/base/container/array/hkarray.h:343
@@ -2756,11 +2749,9 @@ struct VertexRef {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_weldVerticesVirtualNs
-// src: PC_PDB_2019 0x140060630 (twin 0x141837650)
 template void hkArray<ns_hkArray_clearAndDeallocate_weldVerticesVirtualNs::VertexRef, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418376b0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x1418376b0)
 template void hkArray<triInfo, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x141837710  Havok/common/base/container/array/hkarray.inl:99

@@ -1260,12 +1260,10 @@ void* HUDEnemyHealthMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDEnemyHealthMeter_scalar_deleting_dtor
 
 // @f4 0x140a2cfc0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template<class T0> class BSTValueRequestEvent;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<HUDEnemyHealthDisplayEvent>>* const&);
 
 // @f4 0x140a2d020  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<HUDEnemyHealthDisplayEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDEnemyHealthDisplayEvent>* const&);
 
 // @f4 0x140a2d080  bscore/BSTArray.inl:731

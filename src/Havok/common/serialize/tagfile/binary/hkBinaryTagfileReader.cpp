@@ -1179,7 +1179,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkBinaryTagfileReader_scalar_deleting_dtor
 
 // @f4 0x1417e4470  Havok/common/base/container/array/hkarray.inl:406
-// src: PDB 1.10.155
 template void hkArrayBase<char*>::_append(hkMemoryAllocator&, char* const*, int);
 
 // @f4 0x1417e4510  Havok/common/base/container/array/hkarray.inl:169
@@ -1211,11 +1210,9 @@ void hkArrayBase_hkDataObject_MemberHandle_clearAndDeallocate(ValueBuffer* buffe
 }   // namespace ns_hkArrayBase_hkDataObject_MemberHandle_clearAndDeallocate
 
 // @f4 0x1417e4570  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1417e4570)
 template void hkArrayBase<hkDataArray_Value>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1417e45d0  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1417e45d0)
 template void hkArrayBase<hkDataObject_Value>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1417e4630  Havok/common/serialize/tagfile/binary/hkBinaryTagfileReader.cpp:63
@@ -1246,13 +1243,9 @@ uint8_t IntReader_fillBuffer(IntReader* reader)
 }   // namespace ns_IntReader_fillBuffer
 
 // @f4 0x1417e4680  Havok/common/base/container/array/hkarray.inl:274
-// addr: 0x1417e4680
-// src: reasoned
 template void hkArrayBase<hkDataArray_Value>::_pushBack(hkMemoryAllocator&, const hkDataArray_Value&);
 
 // @f4 0x1417e46e0  Havok/common/base/container/array/hkarray.inl:274
-// addr: 0x1417e46e0
-// src: reasoned from disassembly
 template void hkArrayBase<hkDataObject_Value>::_pushBack(hkMemoryAllocator&, const hkDataObject_Value&);
 
 // @f4 0x1417e5490  Havok/common/base/container/array/hkarray.inl:310
@@ -1410,31 +1403,24 @@ void hkArray_unsigned_char_hkContainerTempAllocator_clearAndDeallocate(ByteBuffe
 }   // namespace ns_hkArray_unsigned_char_hkContainerTempAllocator_clearAndDeallocate
 
 // @f4 0x1417e5690  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x1417e5690)
 template void hkArray<float, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x1417e56f0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x1417e56f0)
 template void hkArray<hkDataClassImpl*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417e5750  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x1417e5750)
 template void hkArray<hkDataObjectImpl*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417e57b0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x1417e57b0)
 template void hkArray<_hkDataObject_MemberHandle const*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417e5810  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x1417e5810)
 template void hkArray<hkDataClass_MemberInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417e5870  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x1417e5870)
 template void hkArray<hkDataArray_Value, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417e58d0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x1417e58d0)
 template void hkArray<hkDataObject_Value, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417e59c0  Havok/common/serialize/data/hkDataObject.inl:377

@@ -312,5 +312,4 @@ struct ComponentTransformTrackers
 	hclTransformSetUsage::TransformTracker m_trackers[2];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hclTransformSetUsageTracker
-// src: PC_PDB_2019 0x141fb2300
 template void hkArray<ns_hkArray_clearAndDeallocate_hclTransformSetUsageTracker::ComponentTransformTrackers, hkContainerHeapAllocator>::clearAndDeallocate();

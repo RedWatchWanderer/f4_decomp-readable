@@ -950,7 +950,6 @@ struct Node {
     uint64_t f[3];   // size 0x18
 };
 }   // namespace ns_hkArrayBase_hkStackTracer_CallTree_Node_clearAndDeallocate
-// src: PC_PDB_2019 0x1418e5060
 template void hkArrayBase<ns_hkArrayBase_hkStackTracer_CallTree_Node_clearAndDeallocate::Node>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418e50b0  Havok/common/base/container/array/hkarray.inl:361

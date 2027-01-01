@@ -2957,7 +2957,6 @@ namespace BSResource { struct NameFoundEvent; }
 template BSTArray<BSTEventSink<BSResource::NameFoundEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141b7fe60  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace BSResource { struct NameFoundEvent; }
 template BSTEventSource<BSResource::NameFoundEvent>::BSTEventSource();
 
@@ -3997,7 +3996,6 @@ void BSResource_GlobalPaths_AddPath(int64_t self,uint64_t apPath)
 }
 
 // @f4 0x141b814c0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 namespace BSResource { struct NameFoundEvent; }
 template unsigned int BSTArray<BSTEventSink<BSResource::NameFoundEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 

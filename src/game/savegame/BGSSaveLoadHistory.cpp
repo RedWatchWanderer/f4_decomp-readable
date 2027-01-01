@@ -491,7 +491,6 @@ int BSContainer_ArrayDeleteArrayElements_char_operator_call(void* apArg1, void* 
 }
 
 // @f4 0x140cea3b0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<char*, BSTArrayHeapAllocator>::Add(char* const&);
 
 // @f4 0x140cea410  bscore/BSTArray.inl:731

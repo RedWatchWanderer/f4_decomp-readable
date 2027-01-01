@@ -5456,7 +5456,6 @@ extern "C" float SetBaseActorValueFunctor_operator_call(SetBaseActorValueFunctor
 }   // namespace ns_SetBaseActorValueFunctor_operator_call
 
 // @f4 0x140dfbe40  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace DragonSoulGained { struct Event; }
 template unsigned int BSTArray<BSTEventSink<DragonSoulGained::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<DragonSoulGained::Event>* const&);
 

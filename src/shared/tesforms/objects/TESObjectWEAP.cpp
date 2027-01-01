@@ -18418,7 +18418,6 @@ void* TESObjectWEAP_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESObjectWEAP_scalar_deleting_dtor
 
 // @f4 0x140358f70  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class WeaponFiredEvent;
 template unsigned int BSTArray<BSTEventSink<WeaponFiredEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<WeaponFiredEvent>* const&);
 

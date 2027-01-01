@@ -5801,7 +5801,6 @@ void hkDataArrayImpl_setString()
 }
 
 // @f4 0x1417d8060  Havok/common/base/container/pointermap/hkpointermap.h:263
-// src: reasoned; a 16-byte entry (pointer, then a 64-bit value)
 class hkDataClassDict;
 template void hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>::setValue(Dummy*, int);
 

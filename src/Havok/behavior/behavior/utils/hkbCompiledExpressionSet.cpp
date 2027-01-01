@@ -1674,7 +1674,6 @@ struct Token {
     uint64_t f[1];   // size 0x8
 };
 }   // namespace ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack
-// src: RTTI
 template void hkArray<ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack::Token, hkContainerHeapAllocator>::pushBack(const ns_hkArray_hkbCompiledExpressionSet_Token_hkContainerHeapAllocator_pushBack::Token&);
 
 // @f4 0x141a66090  Havok/common/base/container/array/hkarray.h:345

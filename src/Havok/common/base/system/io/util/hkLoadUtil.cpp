@@ -268,7 +268,6 @@ bool hkLoadUtil::toString(hkStringPtr& buf)
 }
 
 // @f4 0x141a82990  Havok/common/base/types/hkrefptr.inl:73
-// src: PC_PDB_2019 0x14165cd30 (twin 0x141a82990)
 template void hkRefPtr<hkStreamReader>::operator=(const hkRefPtr<hkStreamReader>&);
 
 // @f4 0x141a82a30  Havok/common/base/container/array/hkarray.inl:328

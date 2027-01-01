@@ -186,7 +186,6 @@ struct BlockHeader {
     uint64_t f;
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkcdStaticPvs
-// src: PC_PDB_2019 0x140060630 (twin 0x141def370)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkcdStaticPvs::BlockHeader, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b05040  Havok/geometry/internal/classes/reflections/InternalhkcdPvsReflection.cpp:76

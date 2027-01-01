@@ -4275,66 +4275,53 @@ void* HUDRolloverModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDRolloverModel_scalar_deleting_dtor
 
 // @f4 0x140aca580  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 struct HUDCommmandModeEvent;
 template unsigned int BSTArray<BSTEventSink<HUDCommmandModeEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDCommmandModeEvent>* const&);
 
 // @f4 0x140aca5e0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 struct HUDReinitializedEvent;
 template unsigned int BSTArray<BSTEventSink<HUDReinitializedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDReinitializedEvent>* const&);
 
 // @f4 0x140aca640  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 struct AutoLoadDoorRolloverEvent;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<AutoLoadDoorRolloverEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<AutoLoadDoorRolloverEvent>>* const&);
 
 // @f4 0x140aca6a0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 struct HUDCommmandModeEvent;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<HUDCommmandModeEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<HUDCommmandModeEvent>>* const&);
 
 // @f4 0x140aca700  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 struct HUDReinitializedEvent;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<HUDReinitializedEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<HUDReinitializedEvent>>* const&);
 
 // @f4 0x140aca760  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 struct PickRefStateChangedEvent;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<PickRefStateChangedEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<PickRefStateChangedEvent>>* const&);
 
 // @f4 0x140aca7c0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<CompanionMenuEnabled>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<CompanionMenuEnabled>>* const&);
 
 // @f4 0x140aca820  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class InventoryUpdateEvent;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<InventoryUpdateEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<InventoryUpdateEvent>>* const&);
 
 // @f4 0x140aca880  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class PlayerCommandTypeEvent;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerCommandTypeEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<PlayerCommandTypeEvent>>* const&);
 
 // @f4 0x140aca8e0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class QuickContainerStateRequiresUpdate;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<QuickContainerStateRequiresUpdate>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<QuickContainerStateRequiresUpdate>>* const&);
 
 // @f4 0x140aca940  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class InventoryUpdateEvent;
 template unsigned int BSTArray<BSTEventSink<InventoryUpdateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<InventoryUpdateEvent>* const&);
 
 // @f4 0x140aca9a0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class PipboyLightEvent;
 template unsigned int BSTArray<BSTEventSink<PipboyLightEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PipboyLightEvent>* const&);
 
 // @f4 0x140acaa00  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class PlayerCommandTypeEvent;
 template unsigned int BSTArray<BSTEventSink<PlayerCommandTypeEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerCommandTypeEvent>* const&);
 
@@ -10418,7 +10405,6 @@ class HUDRolloverStateEvent;
 template void BSTEventSource<BSTValueRequestEvent<HUDRolloverStateEvent> >::RegisterSink(BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>>*);
 
 // @f4 0x140ad1e00  bscore/bstevent.h:131
-// A list of pointers held in the engine's growable array.
 class PlayerActivatePickRefEvent;
 template void BSTEventSource<BSTValueRequestEvent<PlayerActivatePickRefEvent> >::RegisterSink(BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent>>*);
 

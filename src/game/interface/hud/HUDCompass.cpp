@@ -2404,12 +2404,10 @@ Node* PowerArmorHUDCompass_scalar_deleting_dtor(Node* node, uint32_t deletionFla
 }
 
 // @f4 0x140a1f500  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template<class T0> class BSTValueRequestEvent;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>>* const&);
 
 // @f4 0x140a1f560  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<ShowingLongSubtitleEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ShowingLongSubtitleEvent>* const&);
 
 // @f4 0x140a1f5c0  bscore/BSTArray.inl:602
@@ -3392,7 +3390,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent >::Pro
 template void BSTEventSource<ShowingLongSubtitleEvent>::RegisterSink(BSTEventSink<ShowingLongSubtitleEvent>*);
 
 // @f4 0x140a20860  bscore/BSTArray.inl:1040
-// A dynamic array of pointers: the heap block followed by the element count.
 class HUDCompassMarker;
 template void BSTArray<HUDCompassMarker*, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);
 

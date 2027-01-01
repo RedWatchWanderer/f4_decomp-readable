@@ -1316,7 +1316,6 @@ void* ScalarDeletingDestructor(ConeProjectile* object, unsigned int flags)
 }   // namespace ns_ConeProjectile_scalar_deleting_dtor
 
 // @f4 0x140fa99d0  bscore/BSTArray.inl:602
-// hknpBodyId
 template unsigned int BSTArray<hknpBodyId, BSTArrayHeapAllocator>::Add(hknpBodyId&&);
 
 // @f4 0x142ab4a90  bsmain/bspointerhandlemanager.h:615

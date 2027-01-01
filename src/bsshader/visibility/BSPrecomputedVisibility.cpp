@@ -3795,7 +3795,6 @@ struct ObjectRecord {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_Add
-// One element of the array: two words.  src: reasoned name
 template unsigned int BSTArray<ns_BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_Add::ObjectRecord, BSTArrayHeapAllocator>::Add(const ns_BSTArray_BSPreCulledObjects_ObjectRecord_BSTArrayHeapAllocator_Add::ObjectRecord&);
 
 // @f4 0x1427b4c90  bscore/BSTArray.inl:584

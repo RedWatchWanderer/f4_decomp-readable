@@ -2253,7 +2253,6 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BS
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_BSTSmartPointerHavokRefCount
 
 // @f4 0x141719940  bscore/BSTArray.inl:731
-// An array of 8-byte items grown on demand; the element count lives in its base.
 template unsigned int BSTArray<LoadedBehavior, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141719980  bscore/bstlocklessqueue.h:358

@@ -2426,7 +2426,6 @@ void* hkTypeInfoRegistry_cleanupLoadedObject(hkTypeInfoRegistry* apArg1, void* o
 }   // namespace ns_hkTypeInfoRegistry_cleanupLoadedObject
 
 // @f4 0x141504470  Havok/common/base/container/array/hkarray.h:343
-// The heap every array's block comes from: an object with a virtual free entry.
 template void hkArray<hkDataClassImpl*, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x1415044d0  Havok/common/base/container/array/hkarray.h:352

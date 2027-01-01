@@ -474,7 +474,6 @@ uint64_t * hkcdGsk_Vector4ShapeInterface_scalar_deleting_dtor(uint64_t *argument
 }   // namespace ns_hkcdGsk_Vector4ShapeInterface_scalar_deleting_dtor
 
 // @f4 0x141516550  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141516550)
 template void hkArrayBase<hkcdVertex>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1415170e0  Havok/geometry/internal/algorithms/gsk/hkcdGsk.cpp:58

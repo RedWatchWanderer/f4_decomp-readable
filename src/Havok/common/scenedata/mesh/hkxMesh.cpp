@@ -735,8 +735,6 @@ class hkxMesh::UserChannelInfo : public hkReferencedObject
 {
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkxMesh
-// Havok array of reference-counted pointers: releases every element, newest first, then frees the
-// buffer unless the array does not own it.
 template void hkArray<hkRefPtr<ns_hkArray_clearAndDeallocate_hkxMesh::hkxMesh::UserChannelInfo>, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141a891e0  Havok/common/base/container/array/hkarray.h:343

@@ -365,5 +365,4 @@ struct hknpCollisionCacheRange {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_reserveExactly
-// src: PDB 1.10.155
 template hkResult hkArray<ns_hkArray_hknpCollisionCacheRange_hkContainerHeapAllocator_reserveExactly::hknpCollisionCacheRange, hkContainerHeapAllocator>::reserveExactly(int);

@@ -1062,12 +1062,10 @@ void* HUDFatigueWarning_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDFatigueWarning_scalar_deleting_dtor
 
 // @f4 0x140a35ec0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template<class T0> class BSTValueRequestEvent;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<DisplayFatigueWarningEvent>>* const&);
 
 // @f4 0x140a35f20  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<DisplayFatigueWarningEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<DisplayFatigueWarningEvent>* const&);
 
 // @f4 0x140a35f80  bscore/BSTArray.inl:731

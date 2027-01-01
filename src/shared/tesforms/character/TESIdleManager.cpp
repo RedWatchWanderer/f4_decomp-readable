@@ -3204,7 +3204,6 @@ void* IDLE_ANIM_ROOT_scalar_deleting_dtor(IDLE_ANIM_ROOT* apArg1, int apArg2)
 template unsigned int BSTArray<IDLE_ANIM_ROOT*, BSScrapArrayAllocator>::Add(IDLE_ANIM_ROOT* const&);
 
 // @f4 0x1405ad960  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<TESIdleForm*, BSTArrayHeapAllocator>::Add(TESIdleForm* const&);
 
 // @f4 0x1405ad9c0  bscore/BSTArray.inl:731

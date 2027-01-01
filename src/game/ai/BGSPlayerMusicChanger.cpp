@@ -439,7 +439,6 @@ bool IsInArray(BSTEventSinkBGSActorDeathEventPtrArray& arArray, BSTEventSinkBGSA
 }   // namespace ns_IsInArray_BSTEventSink_BGSActorDeathEvent
 
 // @f4 0x140e90690  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BGSActorDeathEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BGSActorDeathEvent>* const&);
 
 // @f4 0x140e906f0  bscore/BSTArray.inl:731

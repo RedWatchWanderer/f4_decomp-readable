@@ -1349,7 +1349,6 @@ struct TrackCompressionParams
 	char m_pad[28];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkaSplineCompressedAnimation
-// src: PC_PDB_2019 0x141eca610
 template void hkArray<ns_hkArray_clearAndDeallocate_hkaSplineCompressedAnimation::TrackCompressionParams, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141eca680  Havok/common/base/container/array/hkarray.h:345

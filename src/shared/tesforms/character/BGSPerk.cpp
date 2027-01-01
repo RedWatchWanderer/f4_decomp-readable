@@ -3994,7 +3994,6 @@ struct ExtraInstanceData {
 template BSTArray<ns_BSTArray_ExtraInstanceData_BSScrapArrayAllocator_ctor::ExtraInstanceData, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140572940  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace PerkAdded { struct Event; }
 template BSTEventSource<PerkAdded::Event>::BSTEventSource();
 
@@ -4615,12 +4614,10 @@ void* MainStatusHandler_scalar_deleting_dtor_BGSPerk(PolymorphicObject* object, 
 }
 
 // @f4 0x140573380  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace PerkAdded { struct Event; }
 template unsigned int BSTArray<BSTEventSink<PerkAdded::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PerkAdded::Event>* const&);
 
 // @f4 0x1405733e0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace PerkValueEvents { struct PerkEntryUpdatedEvent; }
 template unsigned int BSTArray<BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>* const&);
 

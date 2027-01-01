@@ -12637,12 +12637,10 @@ void* MagicItemTraversalFunctor::StopStartEquipabilityFunctor_scalar_deleting_dt
 }   // namespace ns_StopStartEquipabilityFunctor_scalar_deleting_dtor
 
 // @f4 0x140e1a1c0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace SoulsTrapped { struct Event; }
 template unsigned int BSTArray<BSTEventSink<SoulsTrapped::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SoulsTrapped::Event>* const&);
 
 // @f4 0x140e1a220  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace SpellsLearned { struct Event; }
 template unsigned int BSTArray<BSTEventSink<SpellsLearned::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SpellsLearned::Event>* const&);
 

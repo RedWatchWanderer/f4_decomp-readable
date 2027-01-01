@@ -429,7 +429,6 @@ struct hkbEventRangeData
 	}
 };
 }   // namespace ns_hkArray_hkbEventRangeData_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x141de3140
 template void hkArray<ns_hkArray_hkbEventRangeData_hkContainerHeapAllocator_clearAndDeallocate::hkbEventRangeData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142afbd40  Havok/behavior/behavior/classes/reflections/hkbEventsFromRangeModifierReflection.cpp:195

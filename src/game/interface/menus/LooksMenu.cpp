@@ -2673,11 +2673,9 @@ void *ObjectStub::LooksMenu_scalar_deleting_dtor(unsigned int flag)
 }
 
 // @f4 0x140b448a0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<ChargenCharacterUpdateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ChargenCharacterUpdateEvent>* const&);
 
 // @f4 0x140b44900  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<LooksMenuEvent>* const&);
 
 // @f4 0x140b44960  bscore/BSTArray.inl:731

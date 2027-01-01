@@ -1594,7 +1594,6 @@ void* hkInplaceBitField_256_operator_assign(void* apArg1)
 }
 
 // @f4 0x141888750  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x141888750
 template void hkArrayBase<hkBool>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418887b0  Havok/common/base/container/array/hkarray.inl:76

@@ -2730,7 +2730,6 @@ void* BSTArray_ctor_CacheDrive(void* array)
 }
 
 // @f4 0x141b8b0d0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace BSResource { class CacheEvent; }
 template BSTEventSource<BSResource::CacheEvent>::BSTEventSource();
 

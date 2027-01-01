@@ -1316,7 +1316,6 @@ void* BGSMusicPaletteTrack_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BGSMusicPaletteTrack_scalar_deleting_dtor
 
 // @f4 0x1404b7e70  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<BSIMusicTrack*, BSTArrayHeapAllocator>::Add(BSIMusicTrack*&&);
 
 // @f4 0x1404b7ed0  bscore/BSTArray.inl:731

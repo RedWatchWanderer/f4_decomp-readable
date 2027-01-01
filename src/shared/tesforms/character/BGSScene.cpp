@@ -8375,7 +8375,6 @@ void* SceneResultsCallBack_scalar_deleting_dtor(void* object, uint32_t flags)
 template unsigned int BSTArray<BGSSceneAction*, BSTArrayHeapAllocator>::Add(BGSSceneAction* const&);
 
 // @f4 0x140594de0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BGSScenePhase*, BSTArrayHeapAllocator>::Add(BGSScenePhase* const&);
 
 // @f4 0x140594e40  bscore/BSTArray.inl:731

@@ -53927,7 +53927,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpCompressedMeshShapeData_scalar_deleting_dtor
 
 // @f4 0x1415d9a40  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x1415d9a40
 template void hkArrayBase<short>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1415d9aa0  Havok/common/base/container/array/hkarray.inl:169
@@ -54048,7 +54047,6 @@ struct Codec3Axis4 {
     uint32_t f;
 };
 }   // namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis4_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1415d9c00)
 template void hkArrayBase<ns_hkArrayBase_hkcdStaticTree_Codec3Axis4_clearAndDeallocate::Codec3Axis4>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1415d9c60  Havok/common/base/container/array/hkarray.inl:169
@@ -54121,7 +54119,6 @@ struct Links {
     uint32_t f[3];   // size 0xc
 };
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Links_clearAndDeallocate
-// src: PC_PDB_2019 0x1415d9d60
 template void hkArrayBase<ns_hkArrayBase_hkcdStaticMeshTreeBase_Links_clearAndDeallocate::Links>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1415d9db0  Havok/common/base/container/array/hkarray.inl:169
@@ -54144,7 +54141,6 @@ struct Primitive {
     uint32_t f;
 };
 }   // namespace ns_hkArrayBase_hkcdStaticMeshTreeBase_Primitive_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1415d9e60)
 template void hkArrayBase<ns_hkArrayBase_hkcdStaticMeshTreeBase_Primitive_clearAndDeallocate::Primitive>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1415d9ec0  Havok/common/base/container/array/hkarray.inl:169
@@ -54533,7 +54529,6 @@ struct hknpCompressedMeshShapeTreeDataRun {
     uint32_t f;
 };
 }   // namespace ns_hkArrayBase_hknpCompressedMeshShapeTreeDataRun_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1415da1a0)
 template void hkArrayBase<ns_hkArrayBase_hknpCompressedMeshShapeTreeDataRun_clearAndDeallocate::hknpCompressedMeshShapeTreeDataRun>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1415da200  Havok/common/base/container/array/hkarray.inl:169
@@ -54907,12 +54902,9 @@ struct hknpCompressedMeshShapeTreeDataRun {
     uint32_t f[1];   // size 0x4
 };
 }   // namespace ns_hkArrayBase_hknpCompressedMeshShapeTreeDataRun_expandOne
-// addr: 0x1415da7e0
-// src: FUN
 template ns_hkArrayBase_hknpCompressedMeshShapeTreeDataRun_expandOne::hknpCompressedMeshShapeTreeDataRun& hkArrayBase<ns_hkArrayBase_hknpCompressedMeshShapeTreeDataRun_expandOne::hknpCompressedMeshShapeTreeDataRun>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1415da830  Havok/common/base/container/array/hkarray.inl:361
-// src: PC_PDB_2019 0x1415da830
 template unsigned __int64& hkArrayBase<unsigned __int64>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1415da880  Havok/common/base/container/array/hkarray.inl:192

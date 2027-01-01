@@ -1175,7 +1175,6 @@ template hkResult hkArrayBase<float*>::_reserve(hkMemoryAllocator&, int);
 template void hkArrayBase<float*>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1418cae80  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x1418cae80
 template void hkArray<float*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418cafa0  Havok/common/base/container/array/hkarray.h:348

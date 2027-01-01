@@ -1898,7 +1898,6 @@ struct ConstraintState {
     uint64_t f;
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerTempAllocator
-// src: PC_PDB_2019 0x140060630 (twin 0x1418f91d0)
 template void hkArray<ns_hkArray_clearAndDeallocate_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerTempAllocator::ConstraintState, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x1418f9380  Havok/common/base/container/array/hkarray.h:346

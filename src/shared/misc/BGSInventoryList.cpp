@@ -4672,7 +4672,6 @@ namespace ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Add { class S
 template unsigned int BSTArray<ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Add::Stack*, BSScrapArrayAllocator>::Add(ns_BSTArray_BGSInventoryItem_Stack_BSScrapArrayAllocator_Add::Stack* const&);
 
 // @f4 0x1401b06e0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 namespace BGSInventoryListEvent { struct Event; }
 template unsigned int BSTArray<BSTEventSink<BGSInventoryListEvent::Event>*, BSTArrayHeapAllocator>::AddUninitialized();
 

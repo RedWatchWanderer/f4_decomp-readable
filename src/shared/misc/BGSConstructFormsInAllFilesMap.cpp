@@ -5119,7 +5119,6 @@ void* BGSConstructWorldSpacesMap_scalar_deleting_dtor(BGSConstructWorldSpacesMap
 }   // namespace ns_BGSConstructWorldSpacesMap_scalar_deleting_dtor
 
 // @f4 0x14017d7b0  bscore/BSTArray.inl:584
-// One element of the array: two words.  src: reasoned name
 template unsigned int BSTArray<ConstructFormData, BSTArrayHeapAllocator>::Add(const ConstructFormData&);
 
 // @f4 0x14017d820  bscore/BSTArray.inl:584

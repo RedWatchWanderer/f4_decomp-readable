@@ -760,8 +760,6 @@ template void hkArrayBase<hkRefPtr<hkMeshTexture> >::_setSize(hkMemoryAllocator&
 template void hkArrayBase<hkRefPtr<hkMeshTexture> >::clear();
 
 // @f4 0x141f5af40  Havok/common/base/container/array/hkarray.h:343
-// Havok array of reference-counted pointers: releases every element, newest first, then frees the
-// buffer unless the array does not own it.
 template void hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f5b020  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshMaterial.h:40

@@ -75,7 +75,6 @@ template unsigned int BSTArray<BSTEventSink<LoadingStatusChanged::Event>*, BSTAr
 template unsigned int BSTArray<TESObjectCELL*, BSScrapArrayAllocator>::Add(TESObjectCELL* const&);
 
 // @f4 0x140109190  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<TESObjectREFR*, BSTArrayHeapAllocator>::Add(TESObjectREFR* const&);
 
 // @f4 0x1401091f0  bscore/BSTArray.inl:584

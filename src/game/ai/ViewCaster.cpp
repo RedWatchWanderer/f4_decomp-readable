@@ -2823,13 +2823,9 @@ bool NiObject::BSTArrayConstIterator_BSTEventSink_ViewCasterUpdateEvent_operator
 }
 
 // @f4 0x1409e3ac0  bscore/BSTArray.inl:471
-// BSTArray_operator_index_BSTValueRequestEvent: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
 template BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>* const& BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>*, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 
 // @f4 0x1409e3ad0  bscore/BSTArray.inl:471
-// BSTArray_operator_index_BSTEventSink_ViewCasterUpdateEvent: returns the address of entry a_index of the 8-byte array whose data is at +0x00.
-// src: reasoned (name unknown)
 template BSTEventSink<ViewCasterUpdateEvent>* const& BSTArray<BSTEventSink<ViewCasterUpdateEvent>*, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 
 // @f4 0x1409e3ae0  bscore/BSTArray.inl:1707
@@ -3056,7 +3052,6 @@ ViewCasterUpdateData* ViewCasterUpdateData_scalar_deleting_dtor(ViewCasterUpdate
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ViewCasterUpdateEvent>>* const&);
 
 // @f4 0x1409e3da0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<ViewCasterUpdateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ViewCasterUpdateEvent>* const&);
 
 // @f4 0x1409e3e00  bscore/BSTArray.inl:731

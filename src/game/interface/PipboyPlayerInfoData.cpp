@@ -3304,7 +3304,6 @@ void* ScalarDeletingDestructor(PipboyPlayerInfoData* object, unsigned int flags)
 }   // namespace ns_PipboyPlayerInfoData_scalar_deleting_dtor
 
 // @f4 0x140c3eb30  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PerkPointIncreaseEvent>* const&);
 
 // @f4 0x140c3eb90  bscore/BSTArray.inl:731

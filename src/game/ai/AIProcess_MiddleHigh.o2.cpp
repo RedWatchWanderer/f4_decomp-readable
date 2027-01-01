@@ -1986,12 +1986,10 @@ void* SubGraphIdleRootData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_SubGraphIdleRootData_scalar_deleting_dtor
 
 // @f4 0x140e8cd80  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 struct ActorInventoryEvent;
 template unsigned int BSTArray<BSTEventSink<ActorInventoryEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ActorInventoryEvent>* const&);
 
 // @f4 0x140e8cde0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSClothExtraData*, BSTArrayHeapAllocator>::Add(BSClothExtraData* const&);
 
 // @f4 0x140e8ce40  bscore/BSTArray.inl:584
@@ -2071,7 +2069,6 @@ uint32_t BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Add(Point
 }   // namespace ns_BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x140e8cf80  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 struct ActorInventoryEvent;
 template unsigned int BSTArray<BSTEventSink<ActorInventoryEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 

@@ -1095,7 +1095,6 @@ struct StackEntry {
     uint64_t f[3];   // size 0x18
 };
 }   // namespace ns_hkArrayBase_hkcdBspBooleanImpl_StackEntry_clearAndDeallocate
-// src: PC_PDB_2019 0x141fee120
 template void hkArrayBase<ns_hkArrayBase_hkcdBspBooleanImpl_StackEntry_clearAndDeallocate::StackEntry>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141fee170  Havok/common/base/container/array/hkarray.inl:351

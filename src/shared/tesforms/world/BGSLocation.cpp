@@ -9258,7 +9258,6 @@ struct KEYWORD_DATA {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_BSTArray_BGSLocation_KEYWORD_DATA_BSTArrayHeapAllocator_Add
-// One element of the array: two words.  src: reasoned name
 template unsigned int BSTArray<ns_BSTArray_BGSLocation_KEYWORD_DATA_BSTArrayHeapAllocator_Add::KEYWORD_DATA, BSTArrayHeapAllocator>::Add(const ns_BSTArray_BGSLocation_KEYWORD_DATA_BSTArrayHeapAllocator_Add::KEYWORD_DATA&);
 
 // @f4 0x140389230  bscore/BSTArray.inl:584
@@ -9267,7 +9266,6 @@ struct SpecialRefData {
     uint64_t f[3];   // size 0x18
 };
 }   // namespace ns_BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add
-// SpecialRefData
 template unsigned int BSTArray<ns_BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add::SpecialRefData, BSTArrayHeapAllocator>::Add(const ns_BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add::SpecialRefData&);
 
 // @f4 0x1403892b0  bscore/BSTArray.inl:584
@@ -9276,7 +9274,6 @@ struct UniqueNPCData {
     uint64_t f[3];   // size 0x18
 };
 }   // namespace ns_BSTArray_UniqueNPCData_BSTArrayHeapAllocator_Add
-// UniqueNPCData
 template unsigned int BSTArray<ns_BSTArray_UniqueNPCData_BSTArrayHeapAllocator_Add::UniqueNPCData, BSTArrayHeapAllocator>::Add(const ns_BSTArray_UniqueNPCData_BSTArrayHeapAllocator_Add::UniqueNPCData&);
 
 // @f4 0x140389340  bscore/BSTArray.inl:731

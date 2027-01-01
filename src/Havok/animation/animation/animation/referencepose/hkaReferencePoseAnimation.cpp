@@ -966,7 +966,6 @@ namespace hkaAnnotationTrack
 		};
 }
 }   // namespace ns_hkArrayBase_hkaAnnotationTrack_Annotation_clearAndDeallocate
-// src: PC_PDB_2019 0x1419af1c0
 template void hkArrayBase<ns_hkArrayBase_hkaAnnotationTrack_Annotation_clearAndDeallocate::hkaAnnotationTrack::Annotation>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419af250  Havok/common/base/container/array/hkarray.inl:169
@@ -979,7 +978,6 @@ public:
 	char m_pad[24];
 };
 }   // namespace ns_hkArrayBase_hkaAnnotationTrack_clearAndDeallocate
-// src: PC_PDB_2019 0x1419af250
 template void hkArrayBase<ns_hkArrayBase_hkaAnnotationTrack_clearAndDeallocate::hkaAnnotationTrack>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419af2e0  Havok/common/base/container/array/hkarray.inl:90
@@ -1021,7 +1019,6 @@ namespace hkaAnnotationTrack
 	};
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkaAnnotationTrack
-// src: PC_PDB_2019 0x1419af390
 template void hkArray<ns_hkArray_clearAndDeallocate_hkaAnnotationTrack::hkaAnnotationTrack::Annotation, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419af420  Havok/common/base/container/array/hkarray.h:343

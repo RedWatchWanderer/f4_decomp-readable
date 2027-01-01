@@ -9561,79 +9561,60 @@ void* SaveLoadMessageStringData::SaveLoadMessageStringData_scalar_deleting_dtor(
 }   // namespace ns_SaveLoadMessageStringData_scalar_deleting_dtor
 
 // @f4 0x140a5b5a0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<ColorUpdateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ColorUpdateEvent>* const&);
 
 // @f4 0x140a5b600  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<DoBeforeNewOrLoadCompletedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<DoBeforeNewOrLoadCompletedEvent>* const&);
 
 // @f4 0x140a5b660  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<QueueSurvivalBumpDownMessage>*, BSTArrayHeapAllocator>::Add(BSTEventSink<QueueSurvivalBumpDownMessage>* const&);
 
 // @f4 0x140a5b6c0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<RevertPlayerCharacterEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<RevertPlayerCharacterEvent>* const&);
 
 // @f4 0x140a5b720  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ConditionBoyEvent>>* const&);
 
 // @f4 0x140a5b780  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<FaderMenuDisplayState>>* const&);
 
 // @f4 0x140a5b7e0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<PlayerActivatePickRefEvent>>* const&);
 
 // @f4 0x140a5b840  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<PlayerAutoAimActorEvent>>* const&);
 
 // @f4 0x140a5b8a0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<SaveLoadMessageStringEvent>>* const&);
 
 // @f4 0x140a5b900  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<VATSCommandTargetEvent>>* const&);
 
 // @f4 0x140a5b960  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<VATSForcedEnemyHealthPercentEvent>>* const&);
 
 // @f4 0x140a5b9c0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<ConditionBoyEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ConditionBoyEvent>* const&);
 
 // @f4 0x140a5ba20  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<FaderMenuDisplayState>*, BSTArrayHeapAllocator>::Add(BSTEventSink<FaderMenuDisplayState>* const&);
 
 // @f4 0x140a5ba80  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<PlayerActivatePickRefEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerActivatePickRefEvent>* const&);
 
 // @f4 0x140a5bae0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<PlayerAutoAimActorEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerAutoAimActorEvent>* const&);
 
 // @f4 0x140a5bb40  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<SaveLoadMessageStringEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SaveLoadMessageStringEvent>* const&);
 
 // @f4 0x140a5bba0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<SaveLoadMessageTypeEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SaveLoadMessageTypeEvent>* const&);
 
 // @f4 0x140a5bc00  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<VATSCommandTargetEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<VATSCommandTargetEvent>* const&);
 
 // @f4 0x140a5bc60  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<VATSForcedEnemyHealthPercentEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<VATSForcedEnemyHealthPercentEvent>* const&);
 
 // @f4 0x140a5bcc0  bscore/BSTArray.inl:731

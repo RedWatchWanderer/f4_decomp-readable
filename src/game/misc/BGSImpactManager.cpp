@@ -1454,7 +1454,6 @@ template void TESDataHandler::ForEachFormOfType<FindImpactEffectFunctor>(ENUM_FO
 template BSScrapArray<BGSFootstepSet*>::BSScrapArray();
 
 // @f4 0x140d1c5a0  bscore/BSTArray.inl:43
-// Object whose fields are anonymous in the game's type information.
 template BSTArray<BGSFootstepSet*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140d1c5d0  bscore/BSTArray.inl:56

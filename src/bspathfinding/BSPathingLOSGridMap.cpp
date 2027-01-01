@@ -2239,7 +2239,6 @@ BSPathingLOSGridMap* BSPathingLOSGridMap_scalar_deleting_dtor(BSPathingLOSGridMa
 template unsigned int BSTArray<char, BSTArrayHeapAllocator>::Add(const char&);
 
 // @f4 0x14251e420  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<BSPathingLOSGridCell*, BSTArrayHeapAllocator>::Add(BSPathingLOSGridCell*&&);
 
 // @f4 0x14251e480  bscore/BSTArray.inl:584

@@ -10304,7 +10304,6 @@ uint32_t SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_64_Add(const uint
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_64_Add
 
 // @f4 0x140be5840  bscore/BSTArray.inl:584
-// BSTTuple<TESObjectREFR*,BGSBodyPart*>
 template unsigned int BSTArray<BSTTuple<TESObjectREFR*,BGSBodyPart const*>, BSScrapArrayAllocator>::Add(const BSTTuple<TESObjectREFR*,BGSBodyPart const*>&);
 
 // @f4 0x140be58b0  bscore/BSTArray.inl:602

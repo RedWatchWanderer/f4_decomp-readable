@@ -13808,7 +13808,6 @@ void* ScalarDeletingDestructor(ScrapItemCallback* object, unsigned int flags)
 template unsigned int BSTArray<BSTTuple<TESBoundObject*,unsigned int>, BSScrapArrayAllocator>::Add(const BSTTuple<TESBoundObject*,unsigned int>&);
 
 // @f4 0x140b30460  bscore/BSTArray.inl:602
-// BSTTuple<TESForm*,uint>
 template unsigned int BSTArray<BSTTuple<TESForm*,unsigned int>, BSTArrayHeapAllocator>::Add(BSTTuple<TESForm*,unsigned int>&&);
 
 // @f4 0x140b30580  shared/misc/VatsEffectControl.h:125

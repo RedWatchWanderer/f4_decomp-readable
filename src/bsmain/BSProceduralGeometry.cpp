@@ -1007,7 +1007,6 @@ struct BranchInfo {
     uint32_t f[3];   // size 0xc
 };
 }   // namespace ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry
-// BSProceduralGeometry::Lightning::Instance::BranchInfo
 template unsigned int BSTArray<ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry::BranchInfo, BSTArrayHeapAllocator>::Add(const ns_BSTArray_Add_BSProceduralGeometry_Lightning_Instance_BSProceduralGeometry::BranchInfo&);
 
 // @f4 0x141cdcfa0  bscore/BSTArray.inl:616

@@ -3368,17 +3368,14 @@ uint32_t BSTArray_SharedConditionCache_BSTArrayHeapAllocator_Add(PointerArray* a
 }   // namespace ns_BSTArray_SharedConditionCache_BSTArrayHeapAllocator_Add
 
 // @f4 0x1405f1470  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace QuestStatus { struct Event; }
 template unsigned int BSTArray<BSTEventSink<QuestStatus::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<QuestStatus::Event>* const&);
 
 // @f4 0x1405f14d0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace TESQuestEvent { struct Event; }
 template unsigned int BSTArray<BSTEventSink<TESQuestEvent::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<TESQuestEvent::Event>* const&);
 
 // @f4 0x1405f1530  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class BGSBaseAlias;
 template unsigned int BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>::Add(BGSBaseAlias* const&);
 
@@ -3386,29 +3383,23 @@ template unsigned int BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>::Add(BGSBas
 template unsigned int BSTArray<BGSLocation*, BSScrapArrayAllocator>::Add(BGSLocation* const&);
 
 // @f4 0x1405f15f0  bscore/BSTArray.inl:584
-// BGSQuestInstanceText  // src: PDB 1.10.155
 class BGSQuestInstanceText;
 template unsigned int BSTArray<BGSQuestInstanceText*, BSTArrayHeapAllocator>::Add(BGSQuestInstanceText* const&);
 
 // @f4 0x1405f1650  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BGSScene*, BSTArrayHeapAllocator>::Add(BGSScene* const&);
 
 // @f4 0x1405f16b0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<TESGlobal*, BSTArrayHeapAllocator>::Add(TESGlobal*&&);
 
 // @f4 0x1405f1710  bscore/BSTArray.inl:584
-// A scrap-heap array of pointers, laid out as the engine's dynamic array.
 template unsigned int BSTArray<TESQuest*, BSScrapArrayAllocator>::Add(TESQuest* const&);
 
 // @f4 0x1405f1770  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class TESQuestStage;
 template unsigned int BSTArray<TESQuestStage*, BSTArrayHeapAllocator>::Add(TESQuestStage* const&);
 
 // @f4 0x1405f17d0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<TESTopic*, BSTArrayHeapAllocator>::Add(TESTopic* const&);
 
 // @f4 0x1405f1830  bscore/BSTArray.inl:584

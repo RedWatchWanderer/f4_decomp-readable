@@ -759,7 +759,6 @@ struct ObjectPair {
     uint64_t f[2];
 };
 }   // namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141a8ea70)
 template void hkArrayBase<ns_hkArrayBase_hkInspectProcess_ObjectPair_clearAndDeallocate::ObjectPair>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141a8ead0  Havok/common/base/container/array/hkarray.inl:361
@@ -768,8 +767,6 @@ struct ObjectPair {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_expandOne
-// addr: 0x1414f8f70
-// src: reasoned name -- Havok array expand-by-one for a 16-byte element type
 template ns_hkArrayBase_hkInspectProcess_ObjectPair_expandOne::ObjectPair& hkArrayBase<ns_hkArrayBase_hkInspectProcess_ObjectPair_expandOne::ObjectPair>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141a8eb50  Havok/common/base/container/array/hkarray.h:343
@@ -778,7 +775,6 @@ struct ObjectPair {
     uint64_t f[2];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkInspectProcess
-// src: PC_PDB_2019 0x140060630 (twin 0x141a8eb50)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkInspectProcess::ObjectPair, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141a8ebb0  Havok/common/base/container/array/hkarray.h:351

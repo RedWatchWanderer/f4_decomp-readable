@@ -1153,7 +1153,6 @@ bool StringScrapTree::InsertEntry(
 
 // @f4 0x142700560  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_BSFixedString_BSTScrapSet {
-// Inserts a key into a B-tree; when the root splits, a new root holding the promoted entry is made.
 
 template <class Key>
 struct BSTScrapSet

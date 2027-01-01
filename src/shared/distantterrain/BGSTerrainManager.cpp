@@ -2130,7 +2130,6 @@ void* BSDistantObjectInstanceRenderer_scalar_deleting_dtor(void* apArg1, int apA
 }   // namespace ns_BSDistantObjectInstanceRenderer_scalar_deleting_dtor
 
 // @f4 0x1407c4850  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BGSTerrainNode*, BSTArrayHeapAllocator>::Add(BGSTerrainNode* const&);
 
 // @f4 0x1407c48b0  bscore/BSTArray.inl:731

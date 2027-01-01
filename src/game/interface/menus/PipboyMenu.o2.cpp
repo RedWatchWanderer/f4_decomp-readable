@@ -947,7 +947,6 @@ void* UserEvents_QSelect()
 }   // namespace ns_UserEvents_QSelect
 
 // @f4 0x140b97fe0  bscore/bstevent.h:131
-// A list of pointers held in the engine's growable array.
 struct IdleInputEvent;
 template void BSTEventSource<IdleInputEvent>::RegisterSink(BSTEventSink<IdleInputEvent>*);
 

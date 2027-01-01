@@ -1640,11 +1640,9 @@ struct ClassVersion {
     uint64_t f[2];
 };
 }   // namespace ns_hkArrayBase_ClassVersion_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1417f8a30)
 template void hkArrayBase<ns_hkArrayBase_ClassVersion_clearAndDeallocate::ClassVersion>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1417f8a90  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1417f8a90)
 template void hkArrayBase<UidItem>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1417f8af0  Havok/common/base/container/array/hkarray.inl:169
@@ -2050,7 +2048,6 @@ hkResult* hkArrayBase_ClassVersion_reserveExactly(LocalHashTable* table, hkResul
 namespace ns_hkArrayBase_hkVersionPatchManager_PatchInfo_setSize {
 namespace hkVersionPatchManager { struct PatchInfo; }
 }   // namespace ns_hkArrayBase_hkVersionPatchManager_PatchInfo_setSize
-// src: PC_PDB_2019 0x1417f8ee0
 template void hkArrayBase<ns_hkArrayBase_hkVersionPatchManager_PatchInfo_setSize::hkVersionPatchManager::PatchInfo const*>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1417f8f40  Havok/common/base/container/array/hkarray.inl:382
@@ -2100,11 +2097,9 @@ struct ClassVersion {
     uint64_t f[2];
 };
 }   // namespace ns_hkArray_ClassVersion_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x140060630 (twin 0x1417f90f0)
 template void hkArray<ns_hkArray_ClassVersion_hkContainerHeapAllocator_clearAndDeallocate::ClassVersion, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417f9150  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x1417f9150)
 template void hkArray<UidItem, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417f91b0  Havok/common/base/container/array/hkarray.h:343

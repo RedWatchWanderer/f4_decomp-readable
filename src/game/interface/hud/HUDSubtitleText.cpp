@@ -1715,11 +1715,9 @@ void* HUDSubtitleText_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDSubtitleText_scalar_deleting_dtor
 
 // @f4 0x140ad7830  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<HUDSubtitleDisplayEvent>>* const&);
 
 // @f4 0x140ad7890  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<HUDSubtitleDisplayEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDSubtitleDisplayEvent>* const&);
 
 // @f4 0x140ad78f0  bscore/BSTArray.inl:731

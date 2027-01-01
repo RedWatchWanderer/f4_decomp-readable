@@ -5784,7 +5784,6 @@ void* BGSInventoryItem_Stack_scalar_deleting_dtor(void* thisPtr, unsigned int fl
 }
 
 // @f4 0x1401aa330  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace BGSInventoryItemEvent { struct Event; }
 template unsigned int BSTArray<BSTEventSink<BGSInventoryItemEvent::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BGSInventoryItemEvent::Event>* const&);
 

@@ -1356,11 +1356,9 @@ void* HUDCrosshair_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDCrosshair_scalar_deleting_dtor
 
 // @f4 0x140a25e10  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<HUDRolloverIsCrime>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDRolloverIsCrime>* const&);
 
 // @f4 0x140a25e70  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>>* const&);
 
 // @f4 0x140a25ed0  bscore/BSTArray.inl:731
@@ -1901,7 +1899,6 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDRollove
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDRolloverIsCrime
 
 // @f4 0x140a26740  bscore/bstevent.h:131
-// A list of pointers held in the engine's growable array.
 template void BSTEventSource<HUDRolloverIsCrime>::RegisterSink(BSTEventSink<HUDRolloverIsCrime>*);
 
 // @f4 0x140a268f0  bscore/BSTArray.inl:1146

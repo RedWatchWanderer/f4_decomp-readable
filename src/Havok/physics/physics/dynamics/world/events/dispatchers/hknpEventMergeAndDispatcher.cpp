@@ -373,7 +373,6 @@ struct TriggerEventWithCount {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpEventMergeAndDispatcher
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141774d40)
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hknpEventMergeAndDispatcher::TriggerEventWithCount>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141774da0  Havok/common/base/container/array/hkarray.inl:274
@@ -398,7 +397,6 @@ struct TriggerEventWithCount {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hknpEventMergeAndDispatcher
-// src: PC_PDB_2019 0x140060630 (twin 0x141774e30)
 template void hkArray<ns_hkArray_clearAndDeallocate_hknpEventMergeAndDispatcher::TriggerEventWithCount, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141774eb0  Havok/common/base/container/array/hkarray.h:345

@@ -2267,11 +2267,9 @@ void* HUDQuestVaultBoy_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDQuestVaultBoy_scalar_deleting_dtor
 
 // @f4 0x140a86e00  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ObjectivesInWayOfXP>>* const&);
 
 // @f4 0x140a86e60  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<ObjectivesInWayOfXP>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ObjectivesInWayOfXP>* const&);
 
 // @f4 0x140a86ec0  bscore/BSTArray.inl:731

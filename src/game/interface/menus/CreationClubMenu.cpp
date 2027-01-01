@@ -10294,7 +10294,6 @@ namespace ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Add { s
 template unsigned int BSTArray<ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Add::AsyncModRequest*, BSTArrayHeapAllocator>::Add(ns_BSTArray_CreationClub_AsyncModRequest_BSTArrayHeapAllocator_Add::AsyncModRequest* const&);
 
 // @f4 0x140b5c990  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 namespace CreationClub { struct DownloadCreationData; }
 template unsigned int BSTArray<CreationClub::DownloadCreationData*, BSTArrayHeapAllocator>::Add(CreationClub::DownloadCreationData*&&);
 

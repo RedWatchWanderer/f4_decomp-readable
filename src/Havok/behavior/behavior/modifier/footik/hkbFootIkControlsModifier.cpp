@@ -610,5 +610,4 @@ struct Leg
 	}
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkbFootIkControlsModifier
-// src: PC_PDB_2019 0x141ed8440
 template void hkArray<ns_hkArray_clearAndDeallocate_hkbFootIkControlsModifier::Leg, hkContainerHeapAllocator>::clearAndDeallocate();

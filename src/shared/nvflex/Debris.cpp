@@ -1763,7 +1763,6 @@ void* std_error_category_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 }   // namespace ns_std_error_category_scalar_deleting_dtor
 
 // @f4 0x140261650  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace NVFlex { struct CreatureTemplate; }
 template unsigned int BSTArray<NVFlex::CreatureTemplate*, BSTArrayHeapAllocator>::Add(NVFlex::CreatureTemplate* const&);
 

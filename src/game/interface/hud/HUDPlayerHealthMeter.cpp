@@ -1556,11 +1556,9 @@ void* HUDPlayerHealthMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDPlayerHealthMeter_scalar_deleting_dtor
 
 // @f4 0x140a82dd0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<CurrentRadsPercentOfLethal>*, BSTArrayHeapAllocator>::Add(BSTEventSink<CurrentRadsPercentOfLethal>* const&);
 
 // @f4 0x140a82e30  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<CurrentRadsPercentOfLethal>>* const&);
 
 // @f4 0x140a82e90  bscore/BSTArray.inl:731

@@ -10276,7 +10276,6 @@ void hkArrayBase_hknpDeactivatedIsland_clearAndDeallocate(ValueBuffer* buffer, h
 }   // namespace ns_hkArrayBase_hknpDeactivatedIsland_clearAndDeallocate
 
 // @f4 0x141759dd0  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x141759dd0
 template void hkArrayBase<hkHandle<unsigned short,65535,hknpIslandIdDiscriminant> >::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141759e30  Havok/common/base/container/array/hkarray.inl:169
@@ -10285,11 +10284,9 @@ struct ActivationInfo {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArrayBase_hknpDeactivatedIsland_ActivationInfo_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141759e30)
 template void hkArrayBase<ns_hkArrayBase_hknpDeactivatedIsland_ActivationInfo_clearAndDeallocate::ActivationInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141759e90  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141759e90)
 template void hkArrayBase<hknpDeactivationState>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141759ef0  Havok/common/base/container/array/hkarray.inl:169
@@ -10298,11 +10295,9 @@ struct hknpCollisionCacheRange {
     uint64_t f[2];
 };
 }   // namespace ns_hkArrayBase_hknpCollisionCacheRange_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141759ef0)
 template void hkArrayBase<ns_hkArrayBase_hknpCollisionCacheRange_clearAndDeallocate::hknpCollisionCacheRange>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141759f50  Havok/common/base/container/array/hkarray.inl:361
-// src: PC_PDB_2019 0x141759f50
 template hknpBodyIdPair& hkArrayBase<hknpBodyIdPair>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141759fa0  Havok/common/base/container/array/hkarray.inl:361
@@ -10460,7 +10455,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpDeactivatedIsland_hkContainerHeapAllocator
 
 // @f4 0x14175a2c0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x14175a2c0
 template void hkArray<hkHandle<unsigned short,65535,hknpIslandIdDiscriminant>, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14175a320  Havok/common/base/container/array/hkarray.h:343
@@ -10472,7 +10466,6 @@ struct ActivationInfo {
 template void hkArray<ns_hkArray_clearAndDeallocate_ActivationInfo::ActivationInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14175a380  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x14175a380)
 template void hkArray<hknpDeactivationState, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14175a3e0  Havok/common/base/container/array/hkarray.h:343
@@ -10481,7 +10474,6 @@ struct hknpCollisionCacheRange {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hknpCollisionCacheRange
-// src: PC_PDB_2019 0x140060630 (twin 0x14175a3e0)
 template void hkArray<ns_hkArray_clearAndDeallocate_hknpCollisionCacheRange::hknpCollisionCacheRange, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14175a440  Havok/physics/physics/collide/narrowphase/detector/hknpCollisionCache.inl:36

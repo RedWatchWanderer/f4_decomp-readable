@@ -670,7 +670,6 @@ int BGSActionData::hkMeshShape_getName() {
 namespace ns_hkArrayBase_hkMemoryMeshShape_Section_getSize {
 namespace hkMemoryMeshShape { struct Section; }
 }   // namespace ns_hkArrayBase_hkMemoryMeshShape_Section_getSize
-// src: PC_PDB_2019 0x141f5ccf0
 template int hkArrayBase<ns_hkArrayBase_hkMemoryMeshShape_Section_getSize::hkMemoryMeshShape::Section>::getSize() const;
 
 // @f4 0x141f5cd00  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshShape.h:99

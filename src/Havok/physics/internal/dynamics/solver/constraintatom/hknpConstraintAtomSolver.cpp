@@ -3676,12 +3676,10 @@ void ExportAccumulators::use(const hknpSolverInfo& npInfo, const hkSimdFloat32& 
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1417a90f0  Havok/common/base/types/hkBaseTypes.h:868
-// src: PC_PDB_2019 0x1417a90f0  hkPadSpu<hknpSolverSumVelocity const*>::val
 class hknpSolverVelocity;
 template hknpSolverVelocity*hkPadSpu<hknpSolverVelocity *>::val() const;
 
 // @f4 0x1417a9100  Havok/common/base/types/hkBaseTypes.h:868
-// src: PC_PDB_2019 0x1417a9100  hkPadSpu<hknpSolverSumVelocity const*>::val
 class hknpSolverSumVelocity;
 template const hknpSolverSumVelocity*hkPadSpu<hknpSolverSumVelocity const *>::val() const;
 

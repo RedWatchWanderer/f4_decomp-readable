@@ -3312,9 +3312,6 @@ template CombatPathT<CombatCoveredPath, CombatPathRequestFlight, CombatPathDesti
 
 // @f4 0x14120bb10  game/ai/combat/CombatPath.h:252
 namespace ns_CombatPathT_ctor_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation {
-// src: RTTI (CombatPathT<CombatCoveredPath, CombatPathRequestFlight, CombatPathDestinationLocation>). Constructor:
-// covered-path base, flight request, destination location (default point, no reference, default radius), then the
-// final vtable.
 
 extern const NiPoint3 NiPoint3_ZERO;   // default point
 extern const float CombatPath_DEFAULT_RADIUS;      // default destination radius

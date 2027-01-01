@@ -2162,7 +2162,6 @@ namespace hkgpIndexedMeshDefinitions
 	};
 }
 }   // namespace ns_hkArrayBase_hkgpIndexedMeshDefinitions_Edge_clearAndDeallocate
-// src: PC_PDB_2019 0x14197bca0
 template void hkArrayBase<ns_hkArrayBase_hkgpIndexedMeshDefinitions_Edge_clearAndDeallocate::hkgpIndexedMeshDefinitions::Edge>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14197bd00  Havok/common/base/container/array/hkarray.inl:361
@@ -2171,8 +2170,6 @@ struct EdgeMatch {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArrayBase_hkgpIndexedMesh_EdgeMatch_expandOne
-// addr: 0x1414f8f70
-// src: reasoned name -- Havok array expand-by-one for a 16-byte element type
 template ns_hkArrayBase_hkgpIndexedMesh_EdgeMatch_expandOne::EdgeMatch& hkArrayBase<ns_hkArrayBase_hkgpIndexedMesh_EdgeMatch_expandOne::EdgeMatch>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x14197bd50  Havok/common/base/container/array/hkarray.inl:361
@@ -3098,7 +3095,6 @@ namespace hkgpIndexedMesh
 	};
 }
 }   // namespace ns_hkArray_hkgpIndexedMesh_EdgeMatch_hkContainerHeapAllocator_expandOne
-// src: PC_PDB_2019 0x14197c750
 template ns_hkArray_hkgpIndexedMesh_EdgeMatch_hkContainerHeapAllocator_expandOne::hkgpIndexedMesh::EdgeMatch& hkArray<ns_hkArray_hkgpIndexedMesh_EdgeMatch_hkContainerHeapAllocator_expandOne::hkgpIndexedMesh::EdgeMatch, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x14197c7a0  Havok/common/base/container/array/hkarray.h:351

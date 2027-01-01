@@ -2452,7 +2452,6 @@ void* BGSProcedureEscortExecState_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BGSProcedureEscortExecState_scalar_deleting_dtor
 
 // @f4 0x1406d16c0  bscore/BSTArray.inl:602
-// BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>
 template unsigned int BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Add(BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>&&);
 
 // @f4 0x1406d17e0  bssystem/bstcreatefactory.h:111

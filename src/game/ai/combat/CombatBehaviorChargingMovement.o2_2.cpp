@@ -4567,7 +4567,6 @@ bool CombatBehaviorAccessors::GetFailed()
 
 
 // @f4 0x140872610  bscore/BSTArray.inl:510
-// src: reasoned name. An object with a void* field at +0x0.
 template const BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>& BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::GetFirst() const;
 
 // @f4 0x140872620  bscore/BSTArray.inl:519
@@ -4576,7 +4575,6 @@ struct CombatNavmeshSearchNode {
     uint64_t f[5];   // size 0x28
 };
 }   // namespace ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst
-// src: reasoned name. An object with a void* field at +0x0.
 template ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst::CombatNavmeshSearchNode& BSTArray<ns_BSTArray_CombatNavmeshSearchNode_BSTArrayHeapAllocator_GetFirst::CombatNavmeshSearchNode, BSTArrayHeapAllocator>::GetFirst();
 
 // @f4 0x140872630  game/ai/combat/CombatPathingPolicy.h:38
@@ -4765,7 +4763,6 @@ int64_t BSTArray_CombatProblematicTargets_Target_BSTArrayHeapAllocator_GetIndex(
 }
 
 // @f4 0x140872900  bscore/BSTArray.inl:546
-// src: reasoned name. A 0x28-byte item.
 template CombatNavmeshSearchNode& BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator>::GetLast();
 
 // @f4 0x140872920  game/ai/combat/CombatDefs.h:41
@@ -12006,7 +12003,6 @@ void BSTArray_RemoveFast_CombatProblematicTargets_Target_uint(void* storage, uin
 }
 
 // @f4 0x14087ada0  bscore/BSTArray.h:588
-// Removes the first element of an array of 32-bit values (clearing it when that was the only one).
 template void BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::RemoveFirst();
 
 // @f4 0x14087adf0  bscore/BSTObjectArena.h:105

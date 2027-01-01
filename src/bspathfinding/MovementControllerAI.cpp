@@ -3415,7 +3415,6 @@ void* VelocityObstacle_ObstaclePolygon_scalar_deleting_dtor(void* thisPtr, int a
 }   // namespace ns_VelocityObstacle_ObstaclePolygon_scalar_deleting_dtor
 
 // @f4 0x1424f1ea0  bscore/BSTArray.inl:584
-// BSTTuple<uint,uint>
 template unsigned int BSTArray<BSTTuple<unsigned int,unsigned int>, BSScrapArrayAllocator>::Add(const BSTTuple<unsigned int,unsigned int>&);
 
 // @f4 0x1424f1f10  bscore/BSTArray.inl:584

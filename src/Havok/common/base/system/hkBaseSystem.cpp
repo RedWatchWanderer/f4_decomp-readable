@@ -486,11 +486,9 @@ void hkArrayBase_hkSingletonInitNode_clearAndDeallocate(ValueBuffer* buffer, hkM
 template void hkArrayBase<hkSingletonInitNode*>::_pushBack(hkMemoryAllocator&, hkSingletonInitNode* const&);
 
 // @f4 0x1418942f0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x1418942f0)
 template void hkArray<hkSingletonInitNode*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141894350  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x141894350)
 template void hkArray<hkSingletonInitNode*, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x1418943b0  Havok/common/base/system/hkBaseSystem.cpp:83

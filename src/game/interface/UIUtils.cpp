@@ -3955,8 +3955,6 @@ RobotSelectionCallback* RobotSelectionCallback_scalar_deleting_dtor(RobotSelecti
 }   // namespace ns_RobotSelectionCallback_scalar_deleting_dtor
 
 // @f4 0x1412c49b0  bscore/BSTArray.inl:584
-// A reference-counted engine object stored by pointer.  Only the reference
-// count is touched here; it sits at 0x28 in the engine's layout.
 template unsigned int BSTArray<NiPointer<Actor>, BSTArrayHeapAllocator>::Add(const NiPointer<Actor>&);
 
 // @f4 0x1412c4a20  bscore/BSTArray.inl:731

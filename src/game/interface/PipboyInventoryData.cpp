@@ -9538,17 +9538,14 @@ namespace ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Add {
 template unsigned int BSTArray<ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Add::StackEntry*, BSScrapArrayAllocator>::Add(ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Add::StackEntry* const&);
 
 // @f4 0x140c19610  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace FavoriteMgr_Events { struct ComponentFavoriteEvent; }
 template unsigned int BSTArray<BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<FavoriteMgr_Events::ComponentFavoriteEvent>* const&);
 
 // @f4 0x140c19670  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace ActorEquipManagerEvent { struct Event; }
 template unsigned int BSTArray<BSTEventSink<ActorEquipManagerEvent::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ActorEquipManagerEvent::Event>* const&);
 
 // @f4 0x140c196d0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace PerkValueEvents { struct PerkValueChangedEvent; }
 template unsigned int BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PerkValueEvents::PerkValueChangedEvent>* const&);
 

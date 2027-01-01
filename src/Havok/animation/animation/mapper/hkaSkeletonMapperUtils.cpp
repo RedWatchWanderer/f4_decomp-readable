@@ -1294,7 +1294,6 @@ struct UserChain {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArrayBase_hkaSkeletonMapperUtils_UserChain_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1419aa930)
 template void hkArrayBase<ns_hkArrayBase_hkaSkeletonMapperUtils_UserChain_clearAndDeallocate::UserChain>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419aa990  Havok/common/base/container/array/hkarray.inl:169
@@ -1303,7 +1302,6 @@ struct UserMapping {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArrayBase_hkaSkeletonMapperUtils_UserMapping_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1419aa990)
 template void hkArrayBase<ns_hkArrayBase_hkaSkeletonMapperUtils_UserMapping_clearAndDeallocate::UserMapping>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419aa9f0  Havok/common/base/container/array/hkarray.inl:361
@@ -1986,7 +1984,6 @@ struct UserChain {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArray_clearAndDeallocate_UserChain
-// src: PC_PDB_2019 0x140060630 (twin 0x1419ab080)
 template void hkArray<ns_hkArray_clearAndDeallocate_UserChain::UserChain, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419ab0e0  Havok/common/base/container/array/hkarray.h:343
@@ -1995,7 +1992,6 @@ struct UserMapping {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArray_clearAndDeallocate_UserMapping
-// src: PC_PDB_2019 0x140060630 (twin 0x1419ab0e0)
 template void hkArray<ns_hkArray_clearAndDeallocate_UserMapping::UserMapping, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419ab380  Havok/common/base/container/array/hkarray.h:351

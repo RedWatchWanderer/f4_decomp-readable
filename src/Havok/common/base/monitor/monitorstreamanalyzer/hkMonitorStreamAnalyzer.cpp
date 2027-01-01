@@ -3846,7 +3846,6 @@ struct TimerCommand {
     uint64_t f[2];
 };
 }   // namespace ns_hkArrayBase_hkMonitorStream_TimerCommand_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141aa7510)
 template void hkArrayBase<ns_hkArrayBase_hkMonitorStream_TimerCommand_clearAndDeallocate::TimerCommand>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141aa7600  Havok/common/base/container/array/hkarray.inl:169
@@ -3859,7 +3858,6 @@ struct hkMonitorStreamFrameInfo
 	~hkMonitorStreamFrameInfo() {}
 };
 }   // namespace ns_hkArrayBase_hkMonitorStreamFrameInfo_clearAndDeallocate
-// src: PC_PDB_2019 0x141aa7600
 template void hkArrayBase<ns_hkArrayBase_hkMonitorStreamFrameInfo_clearAndDeallocate::hkMonitorStreamFrameInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141aa7690  Havok/common/base/container/array/hkarray.inl:169

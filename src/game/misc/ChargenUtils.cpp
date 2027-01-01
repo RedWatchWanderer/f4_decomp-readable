@@ -12096,17 +12096,14 @@ void BSResource_REntryCache_AcquireReadCtrl_NiPointer(Ctrl* apCtrl, BSSafeSleep&
 }   // namespace ns_BSResource_REntryCache_AcquireReadCtrl_NiTexture
 
 // @f4 0x140cb8010  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace BGSCharacterTint { namespace Template { class Entry; } }
 template unsigned int BSTArray<BSTArray<BGSCharacterTint::Template::Entry const*,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>::Add(BSTArray<BGSCharacterTint::Template::Entry const*,BSTArrayHeapAllocator>* const&);
 
 // @f4 0x140cb8070  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace BGSCharacterMorph { struct Group; }
 template unsigned int BSTArray<BGSCharacterMorph::Group const*, BSTArrayHeapAllocator>::Add(const BGSCharacterMorph::Group* const&);
 
 // @f4 0x140cb80d0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace BGSCharacterTint { namespace Template { class Group; } }
 template unsigned int BSTArray<BGSCharacterTint::Template::Group const*, BSTArrayHeapAllocator>::Add(const BGSCharacterTint::Template::Group* const&);
 
@@ -12129,17 +12126,14 @@ namespace BGSCharacterTint { namespace Template { class Entry; } }
 template unsigned int BSTArray<BSTArray<BGSCharacterTint::Template::Entry const*,BSTArrayHeapAllocator>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140cb81e0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 namespace BGSCharacterMorph { struct Group; }
 template unsigned int BSTArray<BGSCharacterMorph::Group const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140cb8220  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 namespace BGSCharacterTint { namespace Template { class Entry; } }
 template unsigned int BSTArray<BGSCharacterTint::Template::Entry const*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140cb8260  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 namespace BGSCharacterTint { namespace Template { class Group; } }
 template unsigned int BSTArray<BGSCharacterTint::Template::Group const*, BSTArrayHeapAllocator>::AddUninitialized();
 

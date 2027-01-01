@@ -367,7 +367,6 @@ namespace OnCompanionDisconnected { struct Event; }
 template BSTArray<BSTEventSink<OnCompanionDisconnected::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141b0d3b0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace OnCompanionDisconnected { struct Event; }
 template BSTEventSource<OnCompanionDisconnected::Event>::BSTEventSource();
 

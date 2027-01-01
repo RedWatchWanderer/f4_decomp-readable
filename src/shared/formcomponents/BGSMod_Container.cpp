@@ -3001,7 +3001,6 @@ BSScrapArray_BGSMod_Attachment_Instance* BSScrapArray_BGSMod_Attachment_Instance
 }   // namespace ns_BSScrapArray_BGSMod_Attachment_Instance_ctor
 
 // @f4 0x14004da30  bscore/BSTArray.inl:56
-// The scrap heap a scratch array takes its blocks from.
 template BSTArray<unsigned int, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x14004daa0  bscore/BSTArray.inl:43
@@ -3249,7 +3248,6 @@ struct Instance {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add
-// BGSMod::Attachment::Instance
 template unsigned int BSTArray<ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add::Instance, BSScrapArrayAllocator>::Add(const ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add::Instance&);
 
 // @f4 0x14004e1b0  bscore/BSTObjectArena.h:176

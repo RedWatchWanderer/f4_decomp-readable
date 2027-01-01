@@ -136,7 +136,6 @@ void* TESNPC_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESNPC_scalar_deleting_dtor
 
 // @f4 0x1405ce120  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class MenuOpenCloseEvent;
 template unsigned int BSTArray<BSTEventSink<MenuOpenCloseEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MenuOpenCloseEvent>* const&);
 
@@ -150,12 +149,10 @@ class BGSHeadPart;
 template unsigned int BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::Add(BGSHeadPart* const&);
 
 // @f4 0x1405ce240  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class BGSRelationship;
 template unsigned int BSTArray<BGSRelationship*, BSTArrayHeapAllocator>::Add(BGSRelationship* const&);
 
 // @f4 0x1405ce2a0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<TESBoundObject*, BSTArrayHeapAllocator>::Add(TESBoundObject* const&);
 
 // @f4 0x1405ce300  bscore/BSTArray.inl:584
@@ -1111,7 +1108,6 @@ TESActorBase* TESActorBase_GetAsForm(TESActorBase* self)
 }   // namespace ns_TESActorBase_GetAsForm
 
 // @f4 0x1405cf4f0  bscore/BSTArray.inl:481
-// Returns the address of the element at an index in an array of 32-bit values.
 template const float& BSTArray<float, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x1405cf500  bscore/BSTArray.inl:481

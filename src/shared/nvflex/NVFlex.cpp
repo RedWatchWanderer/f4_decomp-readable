@@ -524,9 +524,6 @@ bool NVFlex_lambda_e9da738e_helper_func_cdecl(void** aHandle)
 
 // @f4 0x140269810  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_SpawnCreatureEvent {
-// src: PC_PDB_2019 0x140269810
-// BSTArray<NVFlex::SpawnCreatureEvent,BSTArrayHeapAllocator>::ConstructItems<NVFlex::SpawnCreatureEvent const&>
-// (Shared/NVFlex/NVFlex.cpp)
 
 namespace NVFlex {
 struct SpawnCreatureEvent {
@@ -600,9 +597,6 @@ void BSTArray<NVFlex::SpawnDebrisEvent, BSTArrayHeapAllocator>::ConstructItems<c
 
 // @f4 0x140269a70  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_SpawnExplosionEvent {
-// src: PC_PDB_2019 0x140269a70
-// BSTArray<NVFlex::SpawnExplosionEvent,BSTArrayHeapAllocator>::ConstructItems<NVFlex::SpawnExplosionEvent const&>
-// (Shared/NVFlex/NVFlex.cpp)
 
 namespace NVFlex {
 struct SpawnExplosionEvent {
@@ -1116,7 +1110,6 @@ void* NVFlex_SpawnDebrisEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_NVFlex_SpawnDebrisEvent_scalar_deleting_dtor
 
 // @f4 0x14026a3e0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 namespace NVFlex { class Simulation; }
 template unsigned int BSTArray<NVFlex::Simulation*, BSTArrayHeapAllocator>::Add(NVFlex::Simulation*&&);
 

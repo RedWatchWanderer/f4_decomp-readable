@@ -6588,7 +6588,6 @@ int BSTObjectArena_Add_VATS(layout::BSTObjectArena_BSPointerHandle_TESObjectREFR
 }
 
 // @f4 0x140feba30  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 namespace VATSEvents { struct ModeChange; }
 template unsigned int BSTArray<BSTEventSink<VATSEvents::ModeChange>*, BSTArrayHeapAllocator>::AddUninitialized();
 
@@ -7473,7 +7472,6 @@ BSTArrayIterator Array::BSTArray_RRemoveAt(BSTArrayIterator aWhere)
 }   // namespace ns_BSTArray_RRemoveAt_BSTSmartPointer
 
 // @f4 0x140fed110  bscore/bstevent.h:131
-// A list of pointers held in the engine's growable array.
 namespace VATSEvents { struct ModeChange; }
 template void BSTEventSource<VATSEvents::ModeChange>::RegisterSink(BSTEventSink<VATSEvents::ModeChange>*);
 

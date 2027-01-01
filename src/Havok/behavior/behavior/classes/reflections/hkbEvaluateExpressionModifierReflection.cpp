@@ -395,7 +395,6 @@ public:
 	char m_pad[16];
 };
 }   // namespace ns_hkArrayBase_hkbExpressionData_clearAndDeallocate
-// src: PC_PDB_2019 0x141de21b0
 template void hkArrayBase<ns_hkArrayBase_hkbExpressionData_clearAndDeallocate::hkbExpressionData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141de2240  Havok/common/base/container/array/hkarray.inl:90
@@ -420,7 +419,6 @@ public:
 	~hkbExpressionData() {}
 };
 }   // namespace ns_hkArray_hkbExpressionData_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x141de2290
 template void hkArray<ns_hkArray_hkbExpressionData_hkContainerHeapAllocator_clearAndDeallocate::hkbExpressionData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142afb690  Havok/behavior/behavior/classes/reflections/hkbEvaluateExpressionModifierReflection.cpp:130

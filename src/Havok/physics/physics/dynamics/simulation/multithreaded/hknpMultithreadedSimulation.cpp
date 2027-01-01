@@ -1957,7 +1957,6 @@ struct ConstraintGroup {
     uint32_t f[3];   // size 0xc
 };
 }   // namespace ns_hkArrayBase_clearAndDeallocate_ConstraintGroup
-// src: PC_PDB_2019 0x14177d890
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_ConstraintGroup::ConstraintGroup>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14177d8e0  Havok/common/base/container/array/hkarray.inl:169
@@ -1994,7 +1993,6 @@ struct ExistingPairsSubTask {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x14177d940)
 template void hkArrayBase<ns_hkArrayBase_hknpNarrowPhaseTask_ExistingPairsSubTask_clearAndDeallocate::ExistingPairsSubTask>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14177d9a0  Havok/common/base/container/array/hkarray.inl:169
@@ -2003,7 +2001,6 @@ struct NewPairSubTask {
     uint64_t f[16];
 };
 }   // namespace ns_hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x14177d9a0)
 template void hkArrayBase<ns_hkArrayBase_hknpNarrowPhaseTask_NewPairSubTask_clearAndDeallocate::NewPairSubTask>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14177da00  Havok/common/base/container/array/hkarray.inl:169
@@ -2019,7 +2016,6 @@ namespace hknpNarrowPhaseTask
 	};
 }
 }   // namespace ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_clearAndDeallocate
-// src: PC_PDB_2019 0x14177da00
 template void hkArrayBase<ns_hkArrayBase_hknpNarrowPhaseTask_ThreadOutput_clearAndDeallocate::hknpNarrowPhaseTask::ThreadOutput>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14177da90  Havok/common/base/container/array/hkarray.inl:361
@@ -2434,7 +2430,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkBlockStreamBase_hknpMultithreadedSimulation
 
 // @f4 0x14177dd60  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x14177dd60)
 class hknpCsContactJacRange;
 template void hkArray<hknpCsContactJacRange const*, hkContainerHeapAllocator>::clearAndDeallocate();
 
@@ -2444,7 +2439,6 @@ struct ConstraintGroup {
     uint32_t f[3];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_ConstraintGroup
-// src: PC_PDB_2019 0x1400653a0 (twin 0x14177ddc0)
 template void hkArray<ns_hkArray_clearAndDeallocate_ConstraintGroup::ConstraintGroup, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14177de20  Havok/common/base/container/array/hkarray.h:343
@@ -2453,7 +2447,6 @@ struct ConstraintState {
     uint64_t f;
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerHeapAllocator
-// src: PC_PDB_2019 0x140060630 (twin 0x14177de20)
 template void hkArray<ns_hkArray_clearAndDeallocate_hknpConstraintAtomSolverSetup_ConstraintState_hkContainerHeapAllocator::ConstraintState, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14177de80  Havok/common/base/container/array/hkarray.h:343
@@ -2462,7 +2455,6 @@ struct ExistingPairsSubTask {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_ExistingPairsSubTask
-// src: PC_PDB_2019 0x140060630 (twin 0x14177de80)
 template void hkArray<ns_hkArray_clearAndDeallocate_ExistingPairsSubTask::ExistingPairsSubTask, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14177dee0  Havok/common/base/container/array/hkarray.h:343
@@ -2471,7 +2463,6 @@ struct NewPairSubTask {
     uint64_t f[16];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_NewPairSubTask
-// src: PC_PDB_2019 0x140060630 (twin 0x14177dee0)
 template void hkArray<ns_hkArray_clearAndDeallocate_NewPairSubTask::NewPairSubTask, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14177df40  Havok/common/base/container/array/hkarray.h:343

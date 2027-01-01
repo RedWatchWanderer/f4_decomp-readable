@@ -1065,7 +1065,6 @@ void* TESModelTri_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESModelTri_scalar_deleting_dtor
 
 // @f4 0x140567480  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>::Add(BGSHeadPart* const&);
 
 // @f4 0x1405674e0  bscore/BSTArray.inl:731

@@ -6962,8 +6962,6 @@ struct ObjectstoAcquire {
     uint64_t f[5];   // size 0x28
 };
 }   // namespace ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_ctor
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
 template BSTArray<ns_BSTArray_ObjectstoAcquire_BSScrapArrayAllocator_ctor::ObjectstoAcquire, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x140e335a0  game/ai/AIProcess.h:289

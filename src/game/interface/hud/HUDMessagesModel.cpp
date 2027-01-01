@@ -2239,11 +2239,9 @@ void* ThrottleMessageData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_ThrottleMessageData_scalar_deleting_dtor
 
 // @f4 0x140a4b540  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<HUDInventoryChangeMessageEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDInventoryChangeMessageEvent>* const&);
 
 // @f4 0x140a4b5a0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<ShowHUDMessageEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ShowHUDMessageEvent>* const&);
 
 // @f4 0x140a4b600  bscore/BSTObjectArena.h:176

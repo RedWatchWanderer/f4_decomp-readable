@@ -225,7 +225,6 @@ void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyReturnT
 }   // namespace ns_CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyReturnToCombatArea
 
 // @f4 0x14117c4d0  bscore/BSTArray.inl:481
-// src: reasoned layout from this function: an array (its data first)
 template const CombatUnreachableTarget& BSTArray<CombatUnreachableTarget, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x14117c4e0  bscore/bsthashmap.h:211

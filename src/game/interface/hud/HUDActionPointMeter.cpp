@@ -1858,18 +1858,15 @@ void* HUDModeType_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x140a05580  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<MeleeAttackJustReleasedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MeleeAttackJustReleasedEvent>* const&);
 
 // @f4 0x140a055e0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ShowingWideSubtitleEvent>>* const&);
 
 // @f4 0x140a05640  bscore/BSTArray.inl:584
 template unsigned int BSTArray<BSTEventSink<ShowingWideSubtitleEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ShowingWideSubtitleEvent>* const&);
 
 // @f4 0x140a056a0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 class BSGFxShaderFXTarget;
 template unsigned int BSTArray<BSGFxShaderFXTarget*, BSTArrayHeapAllocator>::Add(BSGFxShaderFXTarget*&&);
 

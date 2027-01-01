@@ -276,8 +276,6 @@ void hknpTyremarksWheel_operator_new(unsigned long long nbytes)
 }   // namespace ns_hknpTyremarksWheel_operator_new
 
 // @f4 0x141f94ec0  Havok/common/base/container/array/hkarray.inl:274
-// addr: 0x1418a6030
-// src: reasoned from the exported symbol name and instruction flow
 template void hkArrayBase<hknpTyremarkPoint>::_pushBack(hkMemoryAllocator&, const hknpTyremarkPoint&);
 
 // @f4 0x141f94f20  Havok/common/base/container/array/hkarray.inl:76

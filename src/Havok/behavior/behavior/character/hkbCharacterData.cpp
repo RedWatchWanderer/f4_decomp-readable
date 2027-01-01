@@ -620,7 +620,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbCharacterData_scalar_deleting_dtor
 
 // @f4 0x14198e450  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x14198e450)
 template void hkArrayBase<hkMatrix4f>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14198e4b0  Havok/common/base/container/array/hkarray.inl:169
@@ -636,7 +635,6 @@ public:
 template void hkArrayBase<ns_hkArrayBase_hkbVariableInfo_clearAndDeallocate::hkbVariableInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14198e520  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x14198e520)
 template void hkArray<hkMatrix4f, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14198e580  Havok/common/base/container/array/hkarray.h:343
@@ -646,5 +644,4 @@ struct hkbVariableInfo
 	char m_pad[6];
 };
 }   // namespace ns_hkArray_hkbVariableInfo_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x14198e580
 template void hkArray<ns_hkArray_hkbVariableInfo_hkContainerHeapAllocator_clearAndDeallocate::hkbVariableInfo, hkContainerHeapAllocator>::clearAndDeallocate();

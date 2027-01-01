@@ -5546,7 +5546,6 @@ struct hknpCollisionResult {
     uint64_t f[12];
 };
 }   // namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x1400653a0 (twin 0x140067da0)
 template void hkArray<ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_clearAndDeallocate::hknpCollisionResult, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x140067ee0  Havok/physics/physics/dynamics/world/hknpWorld.inl:107

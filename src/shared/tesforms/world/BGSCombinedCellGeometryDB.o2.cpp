@@ -1320,7 +1320,6 @@ int BSResource_EntryDB_BGSCombinedCellGeometryDB_ModelDB_DBTraits_UserFlush()
 }
 
 // @f4 0x1403724f0  bscore/BSTArray.inl:276
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 template BSTArrayConstIterator<unsigned int> BSTArray<unsigned int, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x140372510  bscore/BSTArray.inl:286

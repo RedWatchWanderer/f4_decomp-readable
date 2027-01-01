@@ -386,7 +386,6 @@ namespace hkbCharacterStringData
 	};
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkbCharacterStringData
-// src: PC_PDB_2019 0x1419b5000
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hkbCharacterStringData::hkbCharacterStringData::FileNameMeshNamePair>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419b5090  Havok/common/base/container/array/hkarray.inl:169
@@ -634,7 +633,6 @@ namespace hkbCharacterStringData
 	};
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkbCharacterStringData
-// src: PC_PDB_2019 0x1419b52e0
 template void hkArray<ns_hkArray_clearAndDeallocate_hkbCharacterStringData::hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419b5370  Havok/common/base/container/array/hkarray.h:343

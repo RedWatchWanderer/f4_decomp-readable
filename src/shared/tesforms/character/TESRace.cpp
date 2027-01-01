@@ -11329,36 +11329,29 @@ void* TESRace_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESRace_scalar_deleting_dtor
 
 // @f4 0x14060e140  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace BGSCharacterMorph { struct Group; }
 template unsigned int BSTArray<BGSCharacterMorph::Group*, BSTArrayHeapAllocator>::Add(BGSCharacterMorph::Group* const&);
 
 // @f4 0x14060e1a0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BGSColorForm*, BSTArrayHeapAllocator>::Add(BGSColorForm* const&);
 
 // @f4 0x14060e200  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>::Add(BGSHeadPart*&&);
 
 // @f4 0x14060e260  bscore/BSTArray.inl:602
 template unsigned int BSTArray<BGSKeyword*, BSScrapArrayAllocator>::Add(BGSKeyword*&&);
 
 // @f4 0x14060e2c0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>::Add(BGSTextureSet*&&);
 
 // @f4 0x14060e320  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BGSTextureSet*, BSTArrayHeapAllocator>::Add(BGSTextureSet* const&);
 
 // @f4 0x14060e380  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace BGSCharacterMorph { class FacialBoneRegion; }
 template unsigned int BSTArray<BGSCharacterMorph::FacialBoneRegion*, BSTArrayHeapAllocator>::Add(BGSCharacterMorph::FacialBoneRegion* const&);
 
 // @f4 0x14060e3e0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class TESNPC;
 template unsigned int BSTArray<TESNPC*, BSTArrayHeapAllocator>::Add(TESNPC* const&);
 

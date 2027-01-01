@@ -3078,15 +3078,12 @@ public:
 template void hkArrayBase<ns_hkArrayBase_hknpBSCustomCollisionFilter_clear::hknpBSCustomCollisionFilter>::clear();
 
 // @f4 0x141dc1800  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x141dc1800
 template void hkArray<hknpShape const*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141dc1860  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x141dc1860
 template void hkArray<hknpClosestPointsQuery, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141dc18c0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x0x
 template void hkArray<hknpRayCastQuery, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141dc1920  Havok/common/base/container/array/hkarray.h:343

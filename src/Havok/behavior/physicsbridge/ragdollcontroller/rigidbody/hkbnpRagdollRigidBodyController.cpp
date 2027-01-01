@@ -376,7 +376,6 @@ struct ControlData {
     uint64_t f[6];   // size 0x30
 };
 }   // namespace ns_hkArrayBase_clearAndDeallocate_ControlData
-// src: PC_PDB_2019 0x1419c1bf0
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_ControlData::ControlData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419c1c40  Havok/common/base/container/array/hkarray.inl:169
@@ -385,7 +384,6 @@ struct Output {
     uint32_t f;
 };
 }   // namespace ns_hkArrayBase_clearAndDeallocate_Output
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1419c1c40)
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_Output::Output>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419c1ca0  Havok/common/base/container/array/hkarray.inl:169
@@ -394,7 +392,6 @@ struct WorkElem {
     uint64_t f[8];
 };
 }   // namespace ns_hkArrayBase_clearAndDeallocate_WorkElem
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1419c1ca0)
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_WorkElem::WorkElem>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419c1d00  Havok/common/base/container/array/hkarray.inl:351

@@ -744,5 +744,4 @@ struct IdToNamePair
 	~IdToNamePair() {}
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkbBehaviorInfo
-// src: PC_PDB_2019 0x141ded830
 template void hkArray<ns_hkArray_clearAndDeallocate_hkbBehaviorInfo::IdToNamePair, hkContainerHeapAllocator>::clearAndDeallocate();

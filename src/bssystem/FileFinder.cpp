@@ -621,8 +621,6 @@ void BSSimpleList_char_RemoveAll_FileFinder(BSSimpleList_char_ptr* list, NodeCal
 }   // namespace ns_BSSimpleList_char_RemoveAll_FileFinder
 
 // @f4 0x141b50090  bscore/BSTArray.inl:1146
-// Removes count items from index on in an array of pointers without keeping the order: the gap is filled from
-// the end of the array.
 template void BSTArray<char const*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x141b500f0  bscore/BSSimpleList.inl:190

@@ -6783,8 +6783,6 @@ void* SubgraphClipData::SubgraphClipData_scalar_deleting_dtor(uint32_t flags)
 template unsigned int BSTArray<BSTTuple<float,NiPoint3>, BSScrapArrayAllocator>::Add(BSTTuple<float,NiPoint3>&&);
 
 // @f4 0x141617bf0  bscore/BSTArray.inl:602
-// One 0x14-byte element.
-// src: reasoned name
 template unsigned int BSTArray<BSTTuple<float,NiQuaternion>, BSScrapArrayAllocator>::Add(BSTTuple<float,NiQuaternion>&&);
 
 // @f4 0x141617c70  bscore/BSTArray.inl:584

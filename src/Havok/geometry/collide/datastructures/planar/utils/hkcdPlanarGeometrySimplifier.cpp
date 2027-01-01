@@ -813,7 +813,6 @@ namespace hkndPlanarSimplificationImpl
 	};
 }
 }   // namespace ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_expandOne
-// src: PC_PDB_2019 0x141ff0aa0
 template ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_expandOne::hkndPlanarSimplificationImpl::EdgePolyPair& hkArrayBase<ns_hkArrayBase_hkndPlanarSimplificationImpl_EdgePolyPair_expandOne::hkndPlanarSimplificationImpl::EdgePolyPair>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141ff0af0  Havok/common/base/container/array/hkarray.inl:361
@@ -826,7 +825,6 @@ namespace hkndPlanarSimplificationImpl
 	};
 }
 }   // namespace ns_hkArrayBase_hkndPlanarSimplificationImpl_PolyMtlPair_expandOne
-// src: PC_PDB_2019 0x141ff0af0
 template ns_hkArrayBase_hkndPlanarSimplificationImpl_PolyMtlPair_expandOne::hkndPlanarSimplificationImpl::PolyMtlPair& hkArrayBase<ns_hkArrayBase_hkndPlanarSimplificationImpl_PolyMtlPair_expandOne::hkndPlanarSimplificationImpl::PolyMtlPair>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141ff0b40  Havok/common/base/container/array/hkarray.inl:274
@@ -904,7 +902,6 @@ struct EdgePolyPair {
     uint64_t f;
 };
 }   // namespace ns_hkArray_clearAndDeallocate_EdgePolyPair
-// src: PC_PDB_2019 0x140060630 (twin 0x141ff0d40)
 template void hkArray<ns_hkArray_clearAndDeallocate_EdgePolyPair::EdgePolyPair, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ff0da0  Havok/common/base/container/array/hkarray.h:343
@@ -913,7 +910,6 @@ struct PolyMtlPair {
     uint64_t f;
 };
 }   // namespace ns_hkArray_clearAndDeallocate_PolyMtlPair
-// src: PC_PDB_2019 0x140060630 (twin 0x141ff0da0)
 template void hkArray<ns_hkArray_clearAndDeallocate_PolyMtlPair::PolyMtlPair, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ff0e10  Havok/geometry/collide/datastructures/planar/utils/hkcdPlanarGeometrySimplifier.cpp:81

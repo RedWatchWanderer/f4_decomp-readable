@@ -1677,7 +1677,6 @@ void* TESWeather_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESWeather_scalar_deleting_dtor
 
 // @f4 0x14048ee80  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 class TESObjectSTAT;
 template unsigned int BSTArray<TESObjectSTAT*, BSTArrayHeapAllocator>::Add(TESObjectSTAT*&&);
 
@@ -1736,7 +1735,6 @@ void BSSimpleList_TESWeather_WeatherSound_ptr::BSSimpleList_TESWeather_WeatherSo
 }   // namespace ns_BSSimpleList_TESWeather_WeatherSound_AddTail
 
 // @f4 0x14048efb0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 class TESObjectSTAT;
 template unsigned int BSTArray<TESObjectSTAT*, BSTArrayHeapAllocator>::AddUninitialized();
 

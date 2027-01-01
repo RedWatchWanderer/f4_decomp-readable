@@ -483,7 +483,6 @@ void BSTGlobalEvent_RegisterSink_BinkMovieStoppedPlayingEvent(void* apSink)
 template BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140ba1fe0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 template BSTEventSource<BinkMovieStoppedPlayingEvent>::BSTEventSource();
 
 // @f4 0x140ba2170  bsmenu/tmenufactory.h:39
@@ -765,7 +764,6 @@ PlayBinkMenu* PlayBinkMenu_Destroy(PlayBinkMenu* self, uint32_t flag)
 }   // namespace ns_PlayBinkMenu_scalar_deleting_dtor
 
 // @f4 0x140ba2640  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BinkMovieStoppedPlayingEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BinkMovieStoppedPlayingEvent>* const&);
 
 // @f4 0x140ba26a0  bscore/BSTArray.inl:731

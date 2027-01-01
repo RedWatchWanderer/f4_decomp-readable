@@ -66,7 +66,6 @@ namespace ns_BSTArray_ctor_BSTGlobalEvent { struct KillSDMEvent; }   // BSTGloba
 template BSTArray<BSTEventSink<ns_BSTArray_ctor_BSTGlobalEvent::KillSDMEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141b1b080  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace ns_BSTEventSource_BSTGlobalEvent_KillSDMEvent_ctor { struct KillSDMEvent; }   // BSTGlobalEvent::KillSDMEvent
 template BSTEventSource<ns_BSTEventSource_BSTGlobalEvent_KillSDMEvent_ctor::KillSDMEvent>::BSTEventSource();
 

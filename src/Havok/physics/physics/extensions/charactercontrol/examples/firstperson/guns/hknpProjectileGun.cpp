@@ -1262,7 +1262,6 @@ class hknpGunProjectile;
 template void hkArrayBase<hknpGunProjectile*>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f8d550  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 class hknpGunProjectile;
 template void hkArrayBase<hknpGunProjectile*>::_pushBack(hkMemoryAllocator&, hknpGunProjectile* const&);
 

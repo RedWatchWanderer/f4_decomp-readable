@@ -9449,7 +9449,6 @@ struct CombatTargetArc {
     uint64_t f[3];   // size 0x18
 };
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap_2
-// CombatTargetArc
 template unsigned int BSTArray<ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap_2::CombatTargetArc, BSTArrayHeapAllocator>::Add(const ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Add_CombatTargetMap_2::CombatTargetArc&);
 
 // @f4 0x14109cd70  game/ai/combat/CombatPathBuilder.inl:229
@@ -11814,7 +11813,6 @@ struct CombatTargetArc {
     uint64_t f[3];   // size 0x18
 };
 }   // namespace ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Insert
-// A BSTArray of 24-byte items laid out as the engine's arrays are.
 template bool BSTArray<ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Insert::CombatTargetArc, BSTArrayHeapAllocator>::Insert(unsigned int, ns_BSTArray_CombatTargetArc_BSTArrayHeapAllocator_Insert::CombatTargetArc&&);
 
 // @f4 0x1410a01b0  bscore/BSTArray.inl:1024

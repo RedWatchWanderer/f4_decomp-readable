@@ -1306,7 +1306,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiNode_BSSoundHandle(OwnedObject
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiNode_BSSoundHandle
 
 // @f4 0x1407d5730  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSSoundHandle, BSTArrayHeapAllocator>::Add(const BSSoundHandle&);
 
 // @f4 0x1407d5790  bscore/BSTArray.inl:584

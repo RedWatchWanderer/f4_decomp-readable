@@ -308,7 +308,6 @@ struct ExplodedLimb {
     uint64_t f[3];   // size 0x18
 };
 }   // namespace ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert
-// A BSTArray of 24-byte items laid out as the engine's arrays are.
 template bool BSTArray<ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert::ExplodedLimb, BSTArrayHeapAllocator>::Insert(unsigned int, const ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert::ExplodedLimb&);
 
 // @f4 0x140fb61e0  bscore/BSTArray.inl:1024

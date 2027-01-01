@@ -791,7 +791,6 @@ void* IExplosionFactory_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_IExplosionFactory_scalar_deleting_dtor
 
 // @f4 0x140d21ad0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BeamProjectileImpactEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BeamProjectileImpactEvent>* const&);
 
 // @f4 0x140d21b30  bscore/BSTArray.inl:731

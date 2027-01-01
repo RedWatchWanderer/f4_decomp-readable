@@ -1263,8 +1263,6 @@ struct Alloc {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArrayBase_hkDataObjectToNative_Alloc_expandOne
-// addr: 0x1414f8f70
-// src: reasoned name -- Havok array expand-by-one for a 16-byte element type
 template ns_hkArrayBase_hkDataObjectToNative_Alloc_expandOne::Alloc& hkArrayBase<ns_hkArrayBase_hkDataObjectToNative_Alloc_expandOne::Alloc>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x14193c860  Havok/common/base/container/array/hkarray.inl:361

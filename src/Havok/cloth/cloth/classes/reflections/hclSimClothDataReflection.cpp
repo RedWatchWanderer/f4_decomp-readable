@@ -477,7 +477,6 @@ struct CollidablePinchingData {
     uint64_t f[1];   // size 0x8
 };
 }   // namespace ns_hkArray_clearAndDeallocate_CollidablePinchingData
-// The engine's memory manager virtual table; Deallocate is its fifth slot.  src: reasoned name
 template void hkArray<ns_hkArray_clearAndDeallocate_CollidablePinchingData::CollidablePinchingData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141e00a00  Havok/common/base/container/array/hkarray.h:343

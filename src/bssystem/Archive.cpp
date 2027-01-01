@@ -3513,7 +3513,6 @@ void* ScalarDeletingDestructor(CompressedArchiveFile* object, unsigned int flags
 }
 
 // @f4 0x141b60000  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<BSHash*, BSTArrayHeapAllocator>::Add(BSHash*&&);
 
 // @f4 0x141b60060  bscore/BSTArray.inl:731
@@ -3984,7 +3983,6 @@ int BSHash::BSHash_WildCardCompare(const BSHash* arHash) const
 }   // namespace ns_BSHash_WildCardCompare
 
 // @f4 0x141b60ac0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 template BSTArrayIterator<NiPointer<Archive>> BSTArray<NiPointer<Archive>, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x141b60ae0  bscore/BSTArray.inl:308

@@ -551,7 +551,6 @@ struct CodecRaw {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_hkcdStaticTree_CodecRaw_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141a60400)
 template void hkArrayBase<ns_hkArrayBase_hkcdStaticTree_CodecRaw_clearAndDeallocate::CodecRaw>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141a60470  Havok/common/base/container/array/hkarray.h:343

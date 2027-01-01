@@ -2087,7 +2087,6 @@ struct Point {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArrayBase_hkaNURBS_Point_reserve
-// Havok's result code; its constructor makes functions return it through a hidden pointer.
 template hkResult hkArrayBase<ns_hkArrayBase_hkaNURBS_Point_reserve::Point>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141fc8480  Havok/common/base/container/array/hkarray.inl:310

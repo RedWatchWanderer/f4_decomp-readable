@@ -903,6 +903,5 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkbTransitionEffect_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x141eef2a0  Havok/common/base/container/array/hkarray.inl:119
-// src: PC_PDB_2019 0x141eef2a0
 class hkbTransitionEffect;
 template hkArrayBase<hkbTransitionEffect*>& hkArrayBase<hkbTransitionEffect*>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<hkbTransitionEffect*>&, hkTrait::TraitBool<1>);

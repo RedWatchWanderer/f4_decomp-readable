@@ -1813,7 +1813,6 @@ struct TaskInfo {
     uint64_t f[3];   // size 0x18
 };
 }   // namespace ns_hkArrayBase_hkTaskScheduler_TaskInfo_clearAndDeallocate
-// src: PC_PDB_2019 0x141763d10
 template void hkArrayBase<ns_hkArrayBase_hkTaskScheduler_TaskInfo_clearAndDeallocate::TaskInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141763d60  Havok/common/base/container/minheap/hkminheap.inl:39

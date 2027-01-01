@@ -416,7 +416,6 @@ int hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int
 }   // namespace ns_hkMapBase_getMemSize
 
 // @f4 0x1416dc950  Havok/common/base/container/pointermap/hkMap.h:149
-// src: PC_PDB_2019 0x1416dc950  hkMapBase::operator new
 template void*hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >::getMemStart() const;
 
 // @f4 0x1416dc960  Havok/common/base/container/pointermap/hkMap.h:140

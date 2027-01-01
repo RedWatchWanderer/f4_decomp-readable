@@ -1221,7 +1221,6 @@ struct DynamicRotation {
     uint32_t f;
 };
 }   // namespace ns_hkArrayBase_clearAndDeallocate_DynamicRotation
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141faaf80)
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_DynamicRotation::DynamicRotation>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141faafe0  Havok/common/base/container/array/hkarray.inl:169
@@ -1230,7 +1229,6 @@ struct DynamicScalar {
     uint64_t f[6];   // size 0x30
 };
 }   // namespace ns_hkArrayBase_clearAndDeallocate_DynamicScalar
-// src: PC_PDB_2019 0x141faafe0
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_DynamicScalar::DynamicScalar>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141fab030  Havok/common/base/container/array/hkarray.inl:169
@@ -1239,7 +1237,6 @@ struct Range {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_Range_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141fab030)
 template void hkArrayBase<ns_hkArrayBase_hkaQuantizedAnimationBuilder_Range_clearAndDeallocate::Range>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141fab090  Havok/common/base/container/array/hkarray.inl:169
@@ -1263,7 +1260,6 @@ struct StaticScalar {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141fab0f0)
 template void hkArrayBase<ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_clearAndDeallocate::StaticScalar>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141fab150  Havok/common/base/container/array/hkarray.inl:169
@@ -1272,7 +1268,6 @@ struct TrackCompressionParams {
     uint64_t f[2];
 };
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkaQuantizedAnimation
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141fab150)
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hkaQuantizedAnimation::TrackCompressionParams>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141fab1b0  Havok/common/base/container/array/hkarray.inl:274
@@ -1306,8 +1301,6 @@ struct StaticRotation
     __m128 unk10;
 };
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack
-// addr: 0x1418a6030
-// src: reasoned from the exported symbol name and instruction flow
 template void hkArrayBase<ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack::StaticRotation>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticRotation_pushBack::StaticRotation&);
 
 // @f4 0x141fab2e0  Havok/common/base/container/array/hkarray.inl:274
@@ -1318,8 +1311,6 @@ struct StaticScalar
     __m128 unk10;
 };
 }   // namespace ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack
-// addr: 0x1418a6030
-// src: reasoned from the exported symbol name and instruction flow
 template void hkArrayBase<ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack::StaticScalar>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkaQuantizedAnimationBuilder_StaticScalar_pushBack::StaticScalar&);
 
 // @f4 0x141fab3d0  Havok/common/base/container/array/hkarray.h:343
@@ -1328,7 +1319,6 @@ struct DynamicRotation {
     uint32_t f;
 };
 }   // namespace ns_hkArray_clearAndDeallocate_DynamicRotation
-// src: PC_PDB_2019 0x140060630 (twin 0x141fab3d0)
 template void hkArray<ns_hkArray_clearAndDeallocate_DynamicRotation::DynamicRotation, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141fab430  Havok/common/base/container/array/hkarray.h:343
@@ -1337,7 +1327,6 @@ struct DynamicScalar {
     uint64_t f[6];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_DynamicScalar
-// src: PC_PDB_2019 0x1400653a0 (twin 0x141fab430)
 template void hkArray<ns_hkArray_clearAndDeallocate_DynamicScalar::DynamicScalar, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141fab490  Havok/common/base/container/array/hkarray.h:343
@@ -1346,7 +1335,6 @@ struct Range {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkaQuantizedAnimationBuilder_Range
-// src: PC_PDB_2019 0x140060630 (twin 0x141fab490)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkaQuantizedAnimationBuilder_Range::Range, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141fab4f0  Havok/common/base/container/array/hkarray.h:343
@@ -1355,7 +1343,6 @@ struct StaticRotation {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_StaticRotation
-// src: PC_PDB_2019 0x140060630 (twin 0x141fab4f0)
 template void hkArray<ns_hkArray_clearAndDeallocate_StaticRotation::StaticRotation, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141fab550  Havok/common/base/container/array/hkarray.h:343
@@ -1364,7 +1351,6 @@ struct StaticScalar {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_StaticScalar
-// src: PC_PDB_2019 0x140060630 (twin 0x141fab550)
 template void hkArray<ns_hkArray_clearAndDeallocate_StaticScalar::StaticScalar, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141fab5b0  Havok/common/base/container/array/hkarray.h:343
@@ -1373,7 +1359,6 @@ struct TrackCompressionParams {
     uint64_t f[2];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkaQuantizedAnimation
-// src: PC_PDB_2019 0x140060630 (twin 0x141fab5b0)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkaQuantizedAnimation::TrackCompressionParams, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141fab6e0  Havok/common/base/container/array/hkarray.h:345

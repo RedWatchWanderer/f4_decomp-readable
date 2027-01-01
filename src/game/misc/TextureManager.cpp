@@ -2347,7 +2347,6 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
 }   // namespace ns_ProcessObjectsLocal_scalar_deleting_dtor
 
 // @f4 0x140d6bc50  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace BSResource { class CacheEvent; }
 template unsigned int BSTArray<BSTEventSink<BSResource::CacheEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSResource::CacheEvent>* const&);
 

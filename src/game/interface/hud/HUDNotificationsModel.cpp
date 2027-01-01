@@ -8916,50 +8916,39 @@ void* nsHUDTypes_ObjectiveData_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_nsHUDTypes_ObjectiveData_scalar_deleting_dtor
 
 // @f4 0x140a6efe0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<HUDNotificationEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDNotificationEvent>* const&);
 
 // @f4 0x140a6f040  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDObjective>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<CanDisplayNextHUDObjective>>* const&);
 
 // @f4 0x140a6f0a0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<HUDNotificationDisplayEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<HUDNotificationDisplayEvent>>* const&);
 
 // @f4 0x140a6f100  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<HUDObjectiveDisplayEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<HUDObjectiveDisplayEvent>>* const&);
 
 // @f4 0x140a6f160  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<HUDTutorialTextEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<HUDTutorialTextEvent>>* const&);
 
 // @f4 0x140a6f1c0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingExperienceEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ShowingExperienceEvent>>* const&);
 
 // @f4 0x140a6f220  bscore/BSTArray.inl:584
 template unsigned int BSTArray<BSTEventSink<CanDisplayNextHUDObjective>*, BSTArrayHeapAllocator>::Add(BSTEventSink<CanDisplayNextHUDObjective>* const&);
 
 // @f4 0x140a6f280  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<HUDExperienceUpdateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDExperienceUpdateEvent>* const&);
 
 // @f4 0x140a6f2e0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<HUDNotificationDisplayEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDNotificationDisplayEvent>* const&);
 
 // @f4 0x140a6f340  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<HUDObjectiveDisplayEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDObjectiveDisplayEvent>* const&);
 
 // @f4 0x140a6f3a0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<HUDTutorialTextEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDTutorialTextEvent>* const&);
 
 // @f4 0x140a6f400  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<ShowingExperienceEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ShowingExperienceEvent>* const&);
 
 // @f4 0x140a6f460  bscore/BSTArray.inl:731

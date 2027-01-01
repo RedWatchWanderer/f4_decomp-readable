@@ -4912,7 +4912,6 @@ void* BGSProcedureTreeProcedure_scalar_deleting_dtor(BGSProcedureTreeProcedure* 
 }   // namespace ns_BGSProcedureTreeProcedure_scalar_deleting_dtor
 
 // @f4 0x140708d50  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>::Add(IProcedureTreeItem*&&);
 
 // @f4 0x140708db0  shared/ai/BGSProcedureTree.h:117

@@ -1729,7 +1729,6 @@ template void hkArrayBase<hkHandle<unsigned int,268435455,ns_hkArrayBase_append_
 namespace ns_hkArrayBase_hkcdPlanarSolid_Node_append {
 struct hkcdPlanarSolid { struct Node { uint32_t m[7]; }; };
 }   // namespace ns_hkArrayBase_hkcdPlanarSolid_Node_append
-// src: PDB 1.10.155
 template void hkArrayBase<ns_hkArrayBase_hkcdPlanarSolid_Node_append::hkcdPlanarSolid::Node>::_append(hkMemoryAllocator&, const ns_hkArrayBase_hkcdPlanarSolid_Node_append::hkcdPlanarSolid::Node*, int);
 
 // @f4 0x141f32a20  Havok/common/base/container/array/hkarray.inl:169
@@ -1773,7 +1772,6 @@ struct Job {
     uint32_t f[5];   // size 0x14
 };
 }   // namespace ns_hkArrayBase_hkcdBspImpl_Job_clearAndDeallocate
-// src: PC_PDB_2019 0x141f32a80
 template void hkArrayBase<ns_hkArrayBase_hkcdBspImpl_Job_clearAndDeallocate::Job>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f32ad0  Havok/common/base/container/array/hkarray.inl:169
@@ -2557,7 +2555,6 @@ struct Job {
     uint32_t f[5];
 };
 }   // namespace ns_hkArray_hkcdBspImpl_Job_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x1400653a0 (twin 0x141f33710)
 template void hkArray<ns_hkArray_hkcdBspImpl_Job_hkContainerHeapAllocator_clearAndDeallocate::Job, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f33770  Havok/common/base/container/array/hkarray.h:343
@@ -2566,7 +2563,6 @@ struct MatPoly {
     uint64_t f;
 };
 }   // namespace ns_hkArray_hkcdBspImpl_MatPoly_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x140060630 (twin 0x141f33770)
 template void hkArray<ns_hkArray_hkcdBspImpl_MatPoly_hkContainerHeapAllocator_clearAndDeallocate::MatPoly, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f337d0  Havok/common/base/container/array/hkarray.h:343
@@ -3263,7 +3259,6 @@ void Stack::push(const StackEntry& entryIn)
 namespace ns_hkArray_pushBack_hkHandle_uint_268435455_hkcdPlanarSolid {
 class hkcdPlanarGeometryPrimitives { public: struct PlaneIdDiscriminant; };
 }   // namespace ns_hkArray_pushBack_hkHandle_uint_268435455_hkcdPlanarSolid
-// src: PC_PDB_2019 0x141f34100
 template void hkArray<hkHandle<unsigned int,268435455,ns_hkArray_pushBack_hkHandle_uint_268435455_hkcdPlanarSolid::hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int,268435455,ns_hkArray_pushBack_hkHandle_uint_268435455_hkcdPlanarSolid::hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>&);
 
 // @f4 0x141f34150  Havok/common/base/container/array/hkarray.h:345

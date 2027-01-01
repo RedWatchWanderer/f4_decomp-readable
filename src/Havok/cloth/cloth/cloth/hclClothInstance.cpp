@@ -978,12 +978,10 @@ class hclTransformSet;
 template void hkArrayBase<hclTransformSet*>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ddd9f0  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 class hclSimClothInstance;
 template void hkArrayBase<hclSimClothInstance*>::_pushBack(hkMemoryAllocator&, hclSimClothInstance* const&);
 
 // @f4 0x141ddda40  Havok/common/base/container/array/hkarray.inl:76
-// The array-like object whose size field lives at offset 0xC.
 class hclBuffer;
 template hkResult hkArrayBase<hclBuffer*>::_reserve(hkMemoryAllocator&, int);
 

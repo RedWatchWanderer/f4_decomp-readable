@@ -774,5 +774,4 @@ namespace hkMemoryResourceHandle
 	};
 }
 }   // namespace ns_hkArray_clearAndDeallocate_ExternalLink
-// src: PC_PDB_2019 0x141efac00
 template void hkArray<ns_hkArray_clearAndDeallocate_ExternalLink::hkMemoryResourceHandle::ExternalLink, hkContainerHeapAllocator>::clearAndDeallocate();

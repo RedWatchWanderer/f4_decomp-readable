@@ -504,7 +504,6 @@ namespace hkxEnum
 		};
 }
 }   // namespace ns_hkArrayBase_hkxEnum_Item_clearAndDeallocate
-// src: PC_PDB_2019 0x141ab8fb0
 template void hkArrayBase<ns_hkArrayBase_hkxEnum_Item_clearAndDeallocate::hkxEnum::Item>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ab9040  Havok/common/base/container/array/hkarray.inl:90
@@ -532,7 +531,6 @@ namespace hkxEnum
 	};
 }
 }   // namespace ns_hkArray_hkxEnum_Item_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x141ab90a0
 template void hkArray<ns_hkArray_hkxEnum_Item_hkContainerHeapAllocator_clearAndDeallocate::hkxEnum::Item, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142aea820  Havok/common/scenedata/classes/reflections/hkxSparselyAnimatedEnumReflection.cpp:112

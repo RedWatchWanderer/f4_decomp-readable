@@ -507,7 +507,6 @@ namespace DefaultObjectsReadyEvent { struct Event; }
 template BSTArray<BSTEventSink<DefaultObjectsReadyEvent::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1404a9510  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace DefaultObjectsReadyEvent { struct Event; }
 template BSTEventSource<DefaultObjectsReadyEvent::Event>::BSTEventSource();
 

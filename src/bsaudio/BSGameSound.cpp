@@ -1693,7 +1693,6 @@ unsigned short BSISoundOutputModel::GetStaticAttenuation() const
 }   // namespace ns_BSISoundOutputModel_GetHasSpeakerBias
 
 // @f4 0x141aefd10  bscore/BSTArray.inl:537
-// Reasoned: a BSTArray of 32-bit values; its last entry.
 template const unsigned int& BSTArray<unsigned int, BSTArrayHeapAllocator>::GetLast() const;
 
 // @f4 0x141aefd20  bsaudio/BSISoundOutputModel.h:72

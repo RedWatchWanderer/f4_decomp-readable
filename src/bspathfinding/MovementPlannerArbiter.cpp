@@ -3234,7 +3234,6 @@ void MovementAgentNullTracker_TrackAgentData_IMovementPlannerAgent(MovementAgent
 }   // namespace ns_MovementAgentNullTracker_TrackAgentData_IMovementPlannerAgent
 
 // @f4 0x14253ef50  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 template BSTArrayIterator<IMovementPlannerAgent*> BSTArray<IMovementPlannerAgent*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x14253ef70  bscore/BSTObjectArena.h:555

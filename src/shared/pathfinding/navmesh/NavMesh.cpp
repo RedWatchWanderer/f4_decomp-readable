@@ -5284,7 +5284,6 @@ struct DisabledLink {
     uint32_t f[3];   // size 0xc
 };
 }   // namespace ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Add
-// BSNavmesh::DisabledLink
 template unsigned int BSTArray<ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Add::DisabledLink, BSTArrayHeapAllocator>::Add(const ns_BSTArray_BSNavmesh_DisabledLink_BSTArrayHeapAllocator_Add::DisabledLink&);
 
 // @f4 0x140746450  bscore/BSTArray.inl:584
@@ -5337,7 +5336,6 @@ struct BSNavmeshCoverEdge {
     uint64_t f[1];   // size 0x8
 };
 }   // namespace ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_Add
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_Add::BSNavmeshCoverEdge, BSTArrayHeapAllocator>::Add(const ns_BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_Add::BSNavmeshCoverEdge&);
 
 // @f4 0x1407465a0  bscore/BSTObjectArena.h:176

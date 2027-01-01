@@ -6311,11 +6311,9 @@ void* SynchronizedAnimationSingleton::SynchronizedAnimationSingleton_scalar_dele
 }   // namespace ns_SynchronizedAnimationSingleton_scalar_deleting_dtor
 
 // @f4 0x140818740  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTransformDeltaEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTransformDeltaEvent>* const&);
 
 // @f4 0x1408187a0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSource<BSTransformDeltaEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSource<BSTransformDeltaEvent>* const&);
 
 // @f4 0x140818800  bscore/BSTArray.inl:584

@@ -6601,11 +6601,9 @@ void HavokPointerArray::hkArrayBase_clearAndDeallocate_hkbnpRefCountedId(HavokAl
 template void hkArrayBase<hkbnpRefCountedId<hknpBodyId>*>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418da670  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 template void hkArrayBase<hkbnpRefCountedId<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>>*>::_pushBack(hkMemoryAllocator&, hkbnpRefCountedId<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>>* const&);
 
 // @f4 0x1418da6c0  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 template void hkArrayBase<hkbnpRefCountedId<hknpBodyId>*>::_pushBack(hkMemoryAllocator&, hkbnpRefCountedId<hknpBodyId>* const&);
 
 // @f4 0x1418da730  Havok/physics/physics/dynamics/world/hknpStepInput.inl:19

@@ -6964,7 +6964,6 @@ public:
 template void hkArrayBase<ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_clearAndDeallocate::hkbBehaviorGraph::StateMachineInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1416fc350  Havok/common/base/container/array/hkarray.inl:76
-// Moves the elements of the container into a new block.  src: reasoned name
 template hkResult hkArrayBase<short>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1416fc3a0  Havok/common/base/container/array/hkarray.inl:65

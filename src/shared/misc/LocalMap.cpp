@@ -2109,7 +2109,6 @@ void* TESCameraState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 }   // namespace ns_TESCameraState_scalar_deleting_dtor
 
 // @f4 0x1401e0280  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::Add(TESObjectCELL* const&);
 
 // @f4 0x1401e02e0  bscore/BSTArray.inl:731

@@ -132,7 +132,6 @@ struct ChannelInfo {
     uint32_t f[3];   // size 0xc
 };
 }   // namespace ns_hkArrayBase_hkImage_ChannelInfo_clearAndDeallocate
-// src: PC_PDB_2019 0x1420384d0
 template void hkArrayBase<ns_hkArrayBase_hkImage_ChannelInfo_clearAndDeallocate::ChannelInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x142038520  Havok/common/base/container/array/hkarray.inl:361
@@ -165,6 +164,4 @@ struct ChannelInfo
     float v[3];
 };
 }   // namespace ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne
-// addr: 0x1414b88f0
-// src: reasoned
 template ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne::ChannelInfo& hkArray<ns_hkArray_hkImage_ChannelInfo_hkContainerHeapAllocator_expandOne::ChannelInfo, hkContainerHeapAllocator>::expandOne();

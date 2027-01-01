@@ -79,7 +79,6 @@ hkLocalPointerMap* hkLocalPointerMap::hkLocalPointerMap_int_int_hkContainerHeapA
 }   // namespace ns_hkLocalPointerMap_int_int_hkContainerHeapAllocator_ctor
 
 // @f4 0x1419bbce0  Havok/common/base/container/array/hkarray.inl:406
-// src: PDB 1.10.155
 template void hkArrayBase<float>::_append(hkMemoryAllocator&, const float*, int);
 
 // @f4 0x1419bbdd0  Havok/common/base/container/array/hkarray.inl:406

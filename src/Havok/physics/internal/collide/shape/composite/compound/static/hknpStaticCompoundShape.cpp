@@ -51831,7 +51831,6 @@ Entry* hkArrayBase_expandOne_DynamicStorage6_Slot(hkArrayBase* array, void* allo
 }   // namespace ns_hkArrayBase_expandOne_DynamicStorage6_Slot
 
 // @f4 0x141571700  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 template void hkArrayBase<unsigned __int64>::_pushBack(hkMemoryAllocator&, const unsigned __int64&);
 
 // @f4 0x141571750  Havok/common/base/container/array/hkarray.inl:76
@@ -51843,7 +51842,6 @@ struct Codec3Axis6 {
     uint16_t f[3];   // size 0x6
 };
 }   // namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis6_reserve
-// The table whose live-entry count sits at 0x0C.
 template hkResult hkArrayBase<ns_hkArrayBase_hkcdStaticTree_Codec3Axis6_reserve::Codec3Axis6>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1415717f0  Havok/common/base/container/array/hkarray.inl:76
@@ -52742,7 +52740,6 @@ template void hkArrayBase<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorageP
 }   // namespace ns_hkArrayBase_clear_DynamicStoragePtr_SAHTask
 
 // @f4 0x1415721c0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x1415721c0)
 template void hkArray<hknpShapeKeyMask*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141572220  Havok/common/base/container/array/hkarray.h:343
@@ -52757,7 +52754,6 @@ struct CodecRawUlong {
     uint64_t f[8];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_CodecRawUlong
-// src: PC_PDB_2019 0x140060630 (twin 0x141572280)
 template void hkArray<ns_hkArray_clearAndDeallocate_CodecRawUlong::CodecRawUlong, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1415722e0  Havok/common/base/container/array/hkarray.h:343
@@ -52939,7 +52935,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_DynamicStorage6_Slot
 
 // @f4 0x141572520  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x141572520)
 template void hkArray<unsigned __int64, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141572580  Havok/geometry/internal/datastructures/statictree/hkcdStaticTree.inl:192
@@ -56446,8 +56441,6 @@ struct CodecRawUlong {
     uint64_t f[8];   // size 0x40
 };
 }   // namespace ns_hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap
-// src: PC_PDB_2019 0x141577f50
-// Base layout of the container: data pointer, size, capacity (16 bytes).
 template void hkArray<ns_hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap::CodecRawUlong, hkContainerHeapAllocator>::swap(hkArray<ns_hkArray_hkcdDynamicTree_CodecRawUlong_hkContainerHeapAllocator_swap::CodecRawUlong,hkContainerHeapAllocator>&);
 
 // @f4 0x141577f80  Havok/common/base/container/array/hkarray.inl:590

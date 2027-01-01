@@ -8040,11 +8040,9 @@ void* BSVirtualPathingNode::GetActionAtNode() {
 template const BSFastNavmeshEdgeHandle& BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x1411ebaf0  bscore/BSTArray.inl:481
-// src: reasoned layout from this function: an array (its data first)
 template const BSPathingAvoidNode& BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x1411ebb00  bscore/BSTArray.inl:481
-// src: reasoned layout from this function: a 72-byte array element
 template const BSPathingNode& BSTArray<BSPathingNode, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x1411ebb10  bscore/BSTArray.inl:510

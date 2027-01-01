@@ -1295,7 +1295,6 @@ namespace hkbHandIkDriver
 	};
 }
 }   // namespace ns_hkArrayBase_hkbHandIkDriver_InternalHandData_clearAndDeallocate
-// src: PC_PDB_2019 0x0x
 template void hkArrayBase<ns_hkArrayBase_hkbHandIkDriver_InternalHandData_clearAndDeallocate::hkbHandIkDriver::InternalHandData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14187d2d0  Havok/common/base/container/array/hkarray.inl:76
@@ -1409,7 +1408,6 @@ public:
     };
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkbHandIkDriver
-// src: PC_PDB_2019 0x14187d500
 template void hkArray<ns_hkArray_clearAndDeallocate_hkbHandIkDriver::hkbHandIkDriver::InternalHandData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14187d5d0  Havok/common/base/math/vector/hkVector4f.inl:902

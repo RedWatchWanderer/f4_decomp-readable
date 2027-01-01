@@ -1200,7 +1200,6 @@ void hkArrayBase_hkbAttachmentInstance_clearAndDeallocate(ValueBuffer* buffer, A
 template void hkArrayBase<hkbAttachmentInstance*>::_pushBack(hkMemoryAllocator&, hkbAttachmentInstance* const&);
 
 // @f4 0x1418c8ce0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x1418c8ce0)
 template void hkArray<hkbAttachmentInstance*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418c8dc0  Havok/common/base/container/array/hkarray.h:345

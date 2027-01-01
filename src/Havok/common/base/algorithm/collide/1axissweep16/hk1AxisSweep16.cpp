@@ -1848,7 +1848,6 @@ struct SortData16 {
     uint32_t f;
 };
 }   // namespace ns_hkArrayBase_hkRadixSort_SortData16_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1419e4630)
 template void hkArrayBase<ns_hkArrayBase_hkRadixSort_SortData16_clearAndDeallocate::SortData16>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419e4690  Havok/common/base/container/array/hkarray.inl:169
@@ -1857,7 +1856,6 @@ struct hkAabb24_16_24_WithKey {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_hkAabb24_16_24_WithKey_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1419e4690)
 template void hkArrayBase<ns_hkArrayBase_hkAabb24_16_24_WithKey_clearAndDeallocate::hkAabb24_16_24_WithKey>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419e4750  Havok/common/base/container/array/hkarray.h:343
@@ -1881,7 +1879,6 @@ struct hkAabb24_16_24_WithKey {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkAabb24_16_24_WithKey
-// src: PC_PDB_2019 0x140060630 (twin 0x1419e47b0)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkAabb24_16_24_WithKey::hkAabb24_16_24_WithKey, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419e4b40  Havok/common/base/algorithm/collide/1axissweep16/hk1AxisSweep16.cpp:209

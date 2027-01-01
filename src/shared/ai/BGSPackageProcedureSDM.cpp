@@ -10272,7 +10272,6 @@ void* IProcedureTreeItem_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 }   // namespace ns_IProcedureTreeItem_scalar_deleting_dtor
 
 // @f4 0x1406bd0b0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<IProcedureTreeItem*, BSTArrayHeapAllocator>::Add(IProcedureTreeItem* const&);
 
 // @f4 0x1406bd110  shared/ai/BGSProcedureTree.h:164

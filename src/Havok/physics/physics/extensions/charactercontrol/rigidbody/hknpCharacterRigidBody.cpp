@@ -3368,7 +3368,6 @@ struct ContactPointInfo {
     uint64_t f[8];   // size 0x40
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hknpCharacterRigidBody
-// src: reasoned name unknown; kept as the placeholder.
 template void hkArray<ns_hkArray_clearAndDeallocate_hknpCharacterRigidBody::ContactPointInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141a74240  Havok/common/base/container/array/hkarray.h:351

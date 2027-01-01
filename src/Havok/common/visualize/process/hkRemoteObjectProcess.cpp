@@ -411,7 +411,6 @@ class hkRemoteObjectServerSideListener;
 template void hkArrayBase<hkRemoteObjectServerSideListener*>::_pushBack(hkMemoryAllocator&, hkRemoteObjectServerSideListener* const&);
 
 // @f4 0x141a8f740  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x141a8f740)
 class hkRemoteObjectServerSideListener;
 template void hkArray<hkRemoteObjectServerSideListener*, hkContainerHeapAllocator>::clearAndDeallocate();
 

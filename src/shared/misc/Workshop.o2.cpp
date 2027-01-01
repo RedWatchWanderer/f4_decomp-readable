@@ -9078,7 +9078,6 @@ uint32_t SmallArray::BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add(con
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add
 
 // @f4 0x14023e690  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 namespace Workshop { struct DeletedItemInfo; }
 template unsigned int BSTArray<Workshop::DeletedItemInfo*, BSTArrayHeapAllocator>::Add(Workshop::DeletedItemInfo*&&);
 
@@ -9142,7 +9141,6 @@ template unsigned int BSTArray<PowerUtils::PowerGrid*, BSTArrayHeapAllocator>::A
 template unsigned int BSTArray<TESObjectREFR*, BSScrapArrayAllocator>::Add(TESObjectREFR* const&);
 
 // @f4 0x14023ec90  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace Workshop { class WorkshopMenuNode; }
 template unsigned int BSTArray<Workshop::WorkshopMenuNode*, BSTArrayHeapAllocator>::Add(Workshop::WorkshopMenuNode* const&);
 
@@ -9150,7 +9148,6 @@ template unsigned int BSTArray<Workshop::WorkshopMenuNode*, BSTArrayHeapAllocato
 template unsigned int BSTArray<bhkNPCollisionObject*, BSTArrayHeapAllocator>::Add(bhkNPCollisionObject* const&);
 
 // @f4 0x14023ed50  bscore/BSTArray.inl:584
-// BSTTuple<TESBoundObject*,uint>
 template unsigned int BSTArray<BSTTuple<TESBoundObject*,unsigned int>, BSTArrayHeapAllocator>::Add(const BSTTuple<TESBoundObject*,unsigned int>&);
 
 // @f4 0x14023edb0  bscore/BSTArray.inl:584
@@ -9216,7 +9213,6 @@ uint32_t TransformItemArray::BSTArray_Workshop_MovingStackedItem_BSTArrayHeapAll
 }   // namespace ns_BSTArray_Workshop_MovingStackedItem_BSTArrayHeapAllocator_Add
 
 // @f4 0x14023eec0  bscore/BSTArray.inl:584
-// BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
 template unsigned int BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSScrapArrayAllocator>::Add(const BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>&);
 
 // @f4 0x14023ef20  bscore/BSTArray.inl:584
@@ -12646,7 +12642,6 @@ namespace Workshop { class WorkshopMenuNode; }
 template bool BSTArray<Workshop::WorkshopMenuNode*, BSTArrayHeapAllocator>::Insert(unsigned int, Workshop::WorkshopMenuNode* const&);
 
 // @f4 0x140244750  bscore/BSTArray.inl:763
-// Inserts one 4-byte element into a heap-allocated BSTArray at the given index.
 template bool BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Insert(unsigned int, BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>&&);
 
 // @f4 0x1402447c0  bscore/BSTArray.inl:1024

@@ -11691,7 +11691,6 @@ uint64_t * hknpBackfaceCollisionModifier_scalar_deleting_dtor(uint64_t *argument
 }   // namespace ns_hknpBackfaceCollisionModifier_scalar_deleting_dtor
 
 // @f4 0x141d7a280  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<bhkIWorldStepListener*, BSTArrayHeapAllocator>::Add(bhkIWorldStepListener*&&);
 
 // @f4 0x141d7a360  bscore/BSTArray.inl:602

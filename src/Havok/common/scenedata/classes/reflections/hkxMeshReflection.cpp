@@ -508,7 +508,6 @@ public:
 	char m_pad[24];
 };
 }   // namespace ns_hkArrayBase_hkxAttributeGroup_clearAndDeallocate
-// src: PC_PDB_2019 0x141a69770
 template void hkArrayBase<ns_hkArrayBase_hkxAttributeGroup_clearAndDeallocate::hkxAttributeGroup>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141a698d0  Havok/common/base/container/array/hkarray.inl:90

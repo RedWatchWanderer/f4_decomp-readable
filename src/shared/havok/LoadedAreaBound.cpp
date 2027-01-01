@@ -2177,7 +2177,6 @@ void BSTScatterTableBase_SetAtImpl_hknpBodyId_BSTSetKeyValuePolicy_BSTScatterTab
 }
 
 // @f4 0x14063aa90  Havok/common/base/container/array/hkarray.inl:406
-// src: PDB 1.10.155
 template void hkArrayBase<hknpBodyId>::_append(hkMemoryAllocator&, const hknpBodyId*, int);
 
 // @f4 0x14063ab30  Havok/common/base/container/array/hkarray.inl:76

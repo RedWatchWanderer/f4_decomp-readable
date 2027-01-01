@@ -1486,7 +1486,6 @@ struct CacheInfo {
     uint64_t f[3];
 };
 }   // namespace ns_hkArray_CacheInfo_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x1400653a0 (twin 0x1418eeb70)
 template void hkArray<ns_hkArray_CacheInfo_hkContainerHeapAllocator_clearAndDeallocate::CacheInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418eec40  Havok/common/base/container/blockstream/hkBlockStreamBaseRange.inl:70

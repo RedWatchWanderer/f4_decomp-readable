@@ -665,7 +665,6 @@ namespace Trespass { struct Event; }
 template BSTArray<BSTEventSink<Trespass::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140f5c640  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace Trespass { struct Event; }
 template BSTEventSource<Trespass::Event>::BSTEventSource();
 

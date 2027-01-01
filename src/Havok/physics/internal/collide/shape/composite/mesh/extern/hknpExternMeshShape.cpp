@@ -18119,7 +18119,6 @@ template void hkArrayBase<unsigned int>::_append(hkMemoryAllocator&, const unsig
 namespace ns_hkArrayBase_hkcdSimdTree_Node_append {
 struct hkcdSimdTree { struct __declspec(align(16)) Node { float m[28]; }; };
 }   // namespace ns_hkArrayBase_hkcdSimdTree_Node_append
-// src: PDB 1.10.155
 template void hkArrayBase<ns_hkArrayBase_hkcdSimdTree_Node_append::hkcdSimdTree::Node>::_append(hkMemoryAllocator&, const ns_hkArrayBase_hkcdSimdTree_Node_append::hkcdSimdTree::Node*, int);
 
 // @f4 0x14168e520  Havok/common/base/container/array/hkarray.inl:169
@@ -19091,7 +19090,6 @@ template void hkArrOut<Elem, hkContainerHeapAllocator>::clearAndDeallocate();
 }   // namespace ns_hkArray_clearAndDeallocate_DynamicStorage32_SAHTask
 
 // @f4 0x14168ef10  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x14168ef10)
 template void hkArray<hkAabb, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x14168ef70  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:495

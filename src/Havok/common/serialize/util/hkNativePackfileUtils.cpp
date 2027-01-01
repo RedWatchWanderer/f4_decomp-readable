@@ -1312,15 +1312,12 @@ struct TrackedObjectsArray_Element {
     uint64_t f[2];
 };
 }   // namespace ns_hkArrayBase_clearAndDeallocate_LOCALNAMESPACE
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x14174be30)
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_LOCALNAMESPACE::TrackedObjectsArray_Element>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14174be90  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x14174be90)
 template void hkArrayBase<hkVariant>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14174bef0  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x14174bef0)
 template void hkArrayBase<hkPackfileSectionHeader>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14174bf50  Havok/common/base/container/array/hkarray.inl:274
@@ -1337,8 +1334,6 @@ struct TrackedObjectsArray_Element
 template void hkArrayBase<ns_hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element_pushBack::TrackedObjectsArray_Element>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_LOCALNAMESPACE_TrackedObjectsArray_Element_pushBack::TrackedObjectsArray_Element&);
 
 // @f4 0x14174c000  Havok/common/base/container/array/hkarray.inl:274
-// addr: 0x14174c000
-// src: reasoned name -- Havok array push-back for a 16-byte element type
 template void hkArrayBase<hkVariant>::_pushBack(hkMemoryAllocator&, const hkVariant&);
 
 // @f4 0x14174c070  Havok/common/serialize/util/hkNativePackfileUtils.cpp:72
@@ -1394,7 +1389,6 @@ template void hkArrayBase<hkVariant>::clear();
 template void hkArrayBase<hkPackfileSectionHeader>::clear();
 
 // @f4 0x14174c0f0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x14174c0f0)
 template void hkArray<hkPackfileSectionHeader*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14174c150  Havok/common/base/container/array/hkarray.h:343
@@ -1403,15 +1397,12 @@ struct TrackedObjectsArray_Element {
     uint64_t f[2];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_LOCALNAMESPACE
-// src: PC_PDB_2019 0x140060630 (twin 0x14174c150)
 template void hkArray<ns_hkArray_clearAndDeallocate_LOCALNAMESPACE::TrackedObjectsArray_Element, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14174c1b0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x14174c1b0)
 template void hkArray<hkVariant, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14174c210  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x14174c210)
 template void hkArray<hkPackfileSectionHeader, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14174c2c0  Havok/common/serialize/util/hkNativePackfileUtils.cpp:91

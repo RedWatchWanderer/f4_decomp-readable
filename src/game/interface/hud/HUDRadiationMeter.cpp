@@ -1260,11 +1260,9 @@ void* HUDRadiationMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDRadiationMeter_scalar_deleting_dtor
 
 // @f4 0x140aa8cd0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<CurrentRadsDisplayMagnitude>*, BSTArrayHeapAllocator>::Add(BSTEventSink<CurrentRadsDisplayMagnitude>* const&);
 
 // @f4 0x140aa8d30  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<CurrentRadsDisplayMagnitude>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<CurrentRadsDisplayMagnitude>>* const&);
 
 // @f4 0x140aa8d90  bscore/BSTArray.inl:731

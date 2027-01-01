@@ -188,7 +188,6 @@ template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hclMeshBoneDeformOpe
 
 // @f4 0x141dfc650  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hclMeshBoneDeformOperator {
-// An 80-byte array element whose type is not identified yet.
 struct TriangleBonePair {
     char data[0x50];
 };

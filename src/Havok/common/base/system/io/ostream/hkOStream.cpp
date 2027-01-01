@@ -1781,7 +1781,6 @@ int hkMemoryTrackStreamWriter_tell(const hkMemoryTrackStreamWriter* object)
 }
 
 // @f4 0x14174e160  Havok/common/base/types/hkrefptr.inl:127
-// src: PC_PDB_2019 0x14174e160  hkRefPtr<hkStreamWriter>::val
 template hkStreamWriter*hkRefPtr<hkStreamWriter>::val() const;
 
 // @f4 0x142ae19c0  Havok/common/base/system/io/ostream/hkOstream.cpp:24

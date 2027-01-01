@@ -346,7 +346,6 @@ namespace hkcdPlanarSolid
 	};
 }
 }   // namespace ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x141de9ed0
 template void hkArray<ns_hkArray_hkcdPlanarSolid_Node_hkContainerHeapAllocator_clearAndDeallocate::hkcdPlanarSolid::Node, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b01a90  Havok/geometry/collide/classes/reflections/hkcdPlanarSolidReflection.cpp:216

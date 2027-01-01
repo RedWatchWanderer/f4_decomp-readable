@@ -7115,39 +7115,30 @@ void* HUDExplosiveAmmoCounter_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDExplosiveAmmoCounter_scalar_deleting_dtor
 
 // @f4 0x140a15660  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<HUDExplosiveAmmoCounterData>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDExplosiveAmmoCounterData>* const&);
 
 // @f4 0x140a156c0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent>>* const&);
 
 // @f4 0x140a15720  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>>* const&);
 
 // @f4 0x140a15780  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent>>* const&);
 
 // @f4 0x140a157e0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent>>* const&);
 
 // @f4 0x140a15840  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<PlayerAmmoCountEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerAmmoCountEvent>* const&);
 
 // @f4 0x140a158a0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<PlayerCrosshairModeEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerCrosshairModeEvent>* const&);
 
 // @f4 0x140a15900  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<PlayerSetWeaponStateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerSetWeaponStateEvent>* const&);
 
 // @f4 0x140a15960  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<PlayerWeaponReloadEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerWeaponReloadEvent>* const&);
 
 // @f4 0x140a159c0  bscore/BSTArray.inl:731

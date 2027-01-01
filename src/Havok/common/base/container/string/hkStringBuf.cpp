@@ -1387,7 +1387,6 @@ template void hkArrayBase<char const*>::_pushBack(hkMemoryAllocator&, const char
 template void hkArrayBase<char>::_spliceInto(hkMemoryAllocator&, int, int, const char*, int);
 
 // @f4 0x14175d800  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x14175d800)
 template void hkArray<char const*, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x14175d890  Havok/common/base/container/array/hkarray.inl:119

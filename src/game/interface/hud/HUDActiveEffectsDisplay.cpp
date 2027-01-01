@@ -1911,11 +1911,9 @@ void* Scaleform_GFx_MemberValue_scalar_deleting_dtor(void* pthis, unsigned int f
 }   // namespace ns_Scaleform_GFx_MemberValue_scalar_deleting_dtor
 
 // @f4 0x140a08b00  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<PlayerActiveEffectIconsEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerActiveEffectIconsEvent>* const&);
 
 // @f4 0x140a08b60  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>>* const&);
 
 // @f4 0x140a08bc0  bscore/BSTArray.inl:731

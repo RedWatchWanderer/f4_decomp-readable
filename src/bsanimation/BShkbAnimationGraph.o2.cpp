@@ -3280,7 +3280,6 @@ template hkbNodeInfo* const& hkArrayBase<hkbNodeInfo*>::operator[](int) const;
 
 // @f4 0x14163a3c0  Havok/common/base/container/array/hkarray.inl:13
 namespace ns_hkArrayBase_hkbFootIkDriverInfo_Leg_operator_index {
-// src: reasoned; an 80-byte element
 struct Leg {
     char data[0x50];
 };
@@ -3289,7 +3288,6 @@ template ns_hkArrayBase_hkbFootIkDriverInfo_Leg_operator_index::Leg& hkArrayBase
 
 // @f4 0x14163a3d0  Havok/common/base/container/array/hkarray.inl:20
 namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_operator_index {
-// One 0x40-byte entry of the run below (its contents are not known here).
 struct SimpleMapping
 {
 	void* unk00;
@@ -3308,7 +3306,6 @@ template const ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_operator_index
 template hkRefPtr<hkReferencedObject const>& hkArrayBase<hkRefPtr<hkReferencedObject const> >::operator[](int);
 
 // @f4 0x14163a3f0  Havok/common/base/container/array/hkarray.inl:20
-// src: reasoned; a 48-byte element
 template const hkQsTransformf& hkArrayBase<hkQsTransformf>::operator[](int) const;
 
 // @f4 0x14163a400  Havok/common/base/container/array/hkarray.inl:20
@@ -3316,7 +3313,6 @@ template const hkStringPtr& hkArrayBase<hkStringPtr>::operator[](int) const;
 
 // @f4 0x14163a410  Havok/common/base/container/array/hkarray.inl:13
 namespace ns_hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph {
-// One 0x10-byte item of the run below (its contents are not known here).
 struct hkaBone
 {
 	void* m_name;
@@ -3327,7 +3323,6 @@ template ns_hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph::hkaBone& hkA
 
 // @f4 0x14163a420  Havok/common/base/container/array/hkarray.inl:20
 namespace ns_hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph_2 {
-// One 0x10-byte item of the run below (its contents are not known here).
 struct hkaBone
 {
 	void* m_name;

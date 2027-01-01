@@ -2158,7 +2158,6 @@ struct UnbuiltGeometryInfo {
 template int hkArrayBase<ns_hkArrayBase_hkServerDebugDisplayHandler_UnbuiltGeometryInfo_getSize::UnbuiltGeometryInfo>::getSize() const;
 
 // @f4 0x141a94d40  Havok/common/base/container/pointermap/hkpointermap.h:257
-// src: PC_PDB_2019 0x141a94d40
 template int hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::getValue(Dummy*) const;
 
 // @f4 0x141a94d50  Havok/common/base/container/pointermap/hkpointermap.h:203
@@ -2188,5 +2187,4 @@ Object* hkServerDebugDisplayHandler_setGeometryVisibility(void* apArg1, Object* 
 }   // namespace ns_hkServerDebugDisplayHandler_setGeometryVisibility
 
 // @f4 0x141a94e20  Havok/common/base/container/pointermap/hkpointermap.h:263
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 template void hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::setValue(Dummy*, int);

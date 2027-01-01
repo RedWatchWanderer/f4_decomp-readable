@@ -1255,7 +1255,6 @@ void hkDeallocateStack_hknpShapeScalingUtil_ShapePair(ShapePair* ptr, int n)
 template BSScrapArray<hknpMaterialId>::BSScrapArray(unsigned int);
 
 // @f4 0x141d87710  bscore/BSScrapArray.inl:35
-// The scrap heap a scratch array takes its blocks from.
 template BSScrapArray<hknpMotionId>::BSScrapArray(unsigned int);
 
 // @f4 0x141d87780  bscore/BSScrapArray.inl:35

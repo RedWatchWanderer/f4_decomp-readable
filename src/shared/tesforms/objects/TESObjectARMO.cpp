@@ -4931,7 +4931,6 @@ struct ArmorAddon {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add
-// TESObjectARMO::ArmorAddon
 template unsigned int BSTArray<ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add::ArmorAddon, BSTArrayHeapAllocator>::Add(ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add::ArmorAddon&&);
 
 // @f4 0x1403352a0  bscore/BSTArray.inl:584
@@ -4940,7 +4939,6 @@ struct ArmorAddon {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_2
-// One element of the array: two words.  src: reasoned name
 template unsigned int BSTArray<ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_2::ArmorAddon, BSTArrayHeapAllocator>::Add(const ns_BSTArray_TESObjectARMO_ArmorAddon_BSTArrayHeapAllocator_Add_2::ArmorAddon&);
 
 // @f4 0x140335310  bscore/BSTArray.inl:731

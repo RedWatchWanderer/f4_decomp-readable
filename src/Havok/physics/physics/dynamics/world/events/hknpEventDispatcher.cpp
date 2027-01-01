@@ -2353,7 +2353,6 @@ namespace hknpEventDispatcher
 	};
 }
 }   // namespace ns_hkArrayBase_hknpEventDispatcher_Entry_clearAndDeallocate
-// src: PC_PDB_2019 0x141773e60
 template void hkArrayBase<ns_hkArrayBase_hknpEventDispatcher_Entry_clearAndDeallocate::hknpEventDispatcher::Entry>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141773ef0  Havok/common/base/container/array/hkarray.inl:351
@@ -2434,7 +2433,6 @@ public:
 	~Entry() { m_member.destroy(); }
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hknpEventDispatcher
-// src: PC_PDB_2019 0x141774140
 template void hkArray<ns_hkArray_clearAndDeallocate_hknpEventDispatcher::Entry, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417741d0  Havok/physics/physics/dynamics/world/events/hknpEventDispatcher.inl:11

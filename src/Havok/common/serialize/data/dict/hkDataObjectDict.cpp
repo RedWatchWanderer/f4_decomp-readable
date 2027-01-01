@@ -5413,7 +5413,6 @@ void hkArrayBase_hkDataClassDict_Enum_ptr::hkArrayBase_hkDataClassDict_Enum_clea
 }   // namespace ns_hkArrayBase_hkDataClassDict_Enum_clearAndDeallocate
 
 // @f4 0x1417d0320  Havok/common/base/container/array/hkarray.inl:169
-// A Havok array of pointer-sized elements.
 template void hkArrayBase<hkDataArrayImpl*>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1417d0380  Havok/common/base/container/array/hkarray.inl:169
@@ -6143,12 +6142,9 @@ void hkArrayBase_int::hkArrayBase_int_setSize(void* alloc, int32_t newSize, cons
 }   // namespace ns_hkArrayBase_int_setSize_hkDataObjectDict
 
 // @f4 0x1417d1470  Havok/common/base/container/array/hkarray.inl:310
-// The container the count belongs to: the count is packed with flags at +0xC,
-// the live count at +0x8.  src: reasoned name
 template void hkArrayBase<float>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1417d14d0  Havok/common/base/container/array/hkarray.inl:319
-// Grows an array's storage to hold at least the given number of elements of the given size.
 template void hkArrayBase<float>::_setSize(hkMemoryAllocator&, int, const float&);
 
 // @f4 0x1417d15a0  Havok/common/base/container/array/hkarray.inl:319
@@ -12053,7 +12049,6 @@ void hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getIterator(void)
 }
 
 // @f4 0x1417d4350  Havok/common/base/container/pointermap/hkpointermap.h:251
-// src: reasoned; a 16-byte entry (pointer, then a 32-bit value)
 template hkDataArrayImpl*hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator>::getKey(Dummy*) const;
 
 // @f4 0x1417d4360  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:516

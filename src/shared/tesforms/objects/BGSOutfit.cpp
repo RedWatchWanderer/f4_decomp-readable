@@ -233,7 +233,6 @@ void* BGSOutfit_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 
 // @f4 0x1402f8c20  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<TESForm*, BSTArrayHeapAllocator>::Add(TESForm*&&);
 
 // @f4 0x1402f8c80  shared/formcomponents/TESForm.h:210

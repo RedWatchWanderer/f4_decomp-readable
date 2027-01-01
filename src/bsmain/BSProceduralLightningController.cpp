@@ -1654,7 +1654,6 @@ struct BranchInfo {
 template BSTArray<ns_BSTArray_ctor_BSProceduralGeometry::BranchInfo, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141cf67c0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 class BSProceduralGeomEvent;
 template BSTEventSource<BSProceduralGeomEvent>::BSTEventSource();
 

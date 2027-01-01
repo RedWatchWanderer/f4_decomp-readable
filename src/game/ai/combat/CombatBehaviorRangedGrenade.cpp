@@ -7534,7 +7534,6 @@ void CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorGrenadeThrowAtGroup
 template BSTArrayIterator<BSTTuple<NiPointer<Actor>,NiPoint3>> BSTArray<BSTTuple<NiPointer<Actor>,NiPoint3>, BSScrapArrayAllocator>::begin();
 
 // @f4 0x14088e2b0  bscore/BSTArray.inl:308
-// src: reasoned name. A 0x18-byte item.
 template BSTArrayIterator<BSTTuple<NiPointer<Actor>,NiPoint3>> BSTArray<BSTTuple<NiPointer<Actor>,NiPoint3>, BSScrapArrayAllocator>::end();
 
 // @f4 0x142a715b0  bsmain/bspointerhandlemanager.h:615

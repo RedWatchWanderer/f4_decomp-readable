@@ -5089,16 +5089,13 @@ void* BGSRefAlias_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BGSRefAlias_scalar_deleting_dtor
 
 // @f4 0x140583a00  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 class SpellItem;
 template unsigned int BSTArray<SpellItem*, BSTArrayHeapAllocator>::Add(SpellItem*&&);
 
 // @f4 0x140583a60  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<TESFaction*, BSTArrayHeapAllocator>::Add(TESFaction*&&);
 
 // @f4 0x140583ac0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<TESPackage*, BSTArrayHeapAllocator>::Add(TESPackage*&&);
 
 // @f4 0x140583b20  bscore/BSTArray.inl:731

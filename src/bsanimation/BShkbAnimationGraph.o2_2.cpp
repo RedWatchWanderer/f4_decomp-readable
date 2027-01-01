@@ -4702,7 +4702,6 @@ void hkArray_clearAndDeallocate_hkbAssetBundle(hkArray_hkRefPtr_hkbAssetBundle* 
 
 // @f4 0x1416490a0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_hkQsTransformf_hkContainerHeapAllocator_clearAndDeallocate {
-// A 48-byte array element; its fields are not used here.
 struct hkQsTransformf {
     void* unk00;
     void* unk08;
@@ -5046,7 +5045,6 @@ hkArrayBase<hkaSkeleton::LocalFrameOnBone>::copyFromArray(
 }   // namespace ns_hkArrayBase_hkaSkeleton_LocalFrameOnBone_copyFromArray
 
 // @f4 0x141649a10  Havok/common/base/container/array/hkarray.inl:119
-// src: PDB 1.10.155
 template hkArrayBase<hkQsTransformf>& hkArrayBase<hkQsTransformf>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<hkQsTransformf>&, hkTrait::TraitBool<1>);
 
 // @f4 0x14164a090  Havok/common/base/container/queue/hkqueue.inl:154

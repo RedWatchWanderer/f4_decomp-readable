@@ -2188,12 +2188,10 @@ void *WorkbenchMenuBase::WorkbenchMenuBase_scalar_deleting_dtor(unsigned int fla
 }   // namespace ns_WorkbenchMenuBase_scalar_deleting_dtor
 
 // @f4 0x140beda10  bscore/BSTArray.inl:602
-// BSTTuple<BGSPerk*,uint>
 class BGSPerk;
 template unsigned int BSTArray<BSTTuple<BGSPerk*,unsigned int>, BSTArrayHeapAllocator>::Add(BSTTuple<BGSPerk*,unsigned int>&&);
 
 // @f4 0x140beda70  bscore/BSTArray.inl:584
-// BSTTuple<BGSPerk*,uint>
 class BGSPerk;
 template unsigned int BSTArray<BSTTuple<BGSPerk*,unsigned int>, BSTArrayHeapAllocator>::Add(const BSTTuple<BGSPerk*,unsigned int>&);
 

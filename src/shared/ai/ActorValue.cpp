@@ -3479,7 +3479,6 @@ void* ActorValueInfo_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_ActorValueInfo_scalar_deleting_dtor
 
 // @f4 0x1406a16e0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<ActorValueInfo*, BSTArrayHeapAllocator>::Add(ActorValueInfo* const&);
 
 // @f4 0x1406a1740  bscore/BSTArray.inl:731

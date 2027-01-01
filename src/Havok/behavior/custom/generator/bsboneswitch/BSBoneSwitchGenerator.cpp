@@ -566,7 +566,6 @@ class BSBoneSwitchGeneratorBoneData;
 template void hkArrayBase<BSBoneSwitchGeneratorBoneData*>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f5f250  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 class BSBoneSwitchGeneratorBoneData;
 template void hkArrayBase<BSBoneSwitchGeneratorBoneData*>::_pushBack(hkMemoryAllocator&, BSBoneSwitchGeneratorBoneData* const&);
 
@@ -590,5 +589,4 @@ class BSBoneSwitchGeneratorBoneData;
 template hkResult hkArray<BSBoneSwitchGeneratorBoneData*, hkContainerHeapAllocator>::reserveExactly(int);
 
 // @f4 0x141f5f480  Havok/common/base/container/array/hkarray.h:348
-// src: PDB 1.10.155
 template void hkArray<bool, hkContainerHeapAllocator>::setSize(int);

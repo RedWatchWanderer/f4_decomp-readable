@@ -5228,7 +5228,6 @@ void BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator>::Destru
 }   // namespace ns_BSTArray_DestructItems_Interface3D
 
 // @f4 0x140aec120  bscore/BSTArray.inl:1452
-// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
 template void BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140aec1f0  bscore/BSTArray.inl:1478

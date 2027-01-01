@@ -9580,7 +9580,6 @@ uint64_t* BSTArray_float_BSScrapArrayAllocator_begin(BSTArray_float_BSScrapArray
 }   // namespace ns_BSTArray_float_BSScrapArrayAllocator_begin
 
 // @f4 0x1411e27b0  bscore/BSTArray.inl:276
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 template BSTArrayConstIterator<BSTTuple<BGSWorldLocation,float>> BSTArray<BSTTuple<BGSWorldLocation,float>, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x1411e27d0  bscore/BSTArray.inl:276

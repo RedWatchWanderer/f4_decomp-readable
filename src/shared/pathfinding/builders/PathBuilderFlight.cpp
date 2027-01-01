@@ -553,9 +553,6 @@ template unsigned int BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::Add<N
 
 // @f4 0x1407a2450  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_PathBuilderFlight {
-// src: PC_PDB_2019 0x1407a2450
-// BSTArray<PathBuilderFlight::ActionInfo,BSScrapArrayAllocator>::ConstructItems<PathBuilderFlight::ActionInfo const&>
-// (Shared/Pathfinding/Builders/PathBuilderFlight.cpp)
 
 class TESIdleForm;
 

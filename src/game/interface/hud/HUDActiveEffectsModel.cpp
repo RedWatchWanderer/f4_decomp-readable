@@ -2018,7 +2018,6 @@ PlayerActiveEffectData* PlayerActiveEffectData_scalar_deleting_dtor(PlayerActive
 }   // namespace ns_PlayerActiveEffectData_scalar_deleting_dtor
 
 // @f4 0x140a0c230  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<EndLoadGameEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<EndLoadGameEvent>* const&);
 
 // @f4 0x140a0c290  bscore/BSTArray.inl:584

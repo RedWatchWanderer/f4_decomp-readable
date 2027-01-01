@@ -1499,7 +1499,6 @@ struct QueuedAttach {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add
-// The stored pair.
 template unsigned int BSTArray<ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add::QueuedAttach, BSTArrayHeapAllocator>::Add(const ns_BSTArray_GridCellArray_QueuedAttach_BSTArrayHeapAllocator_Add::QueuedAttach&);
 
 // @f4 0x1401d4870  bscore/BSTArray.inl:584
@@ -1508,7 +1507,6 @@ struct QueuedDetach {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add
-// One element of the array: two words.  src: reasoned name
 template unsigned int BSTArray<ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add::QueuedDetach, BSTArrayHeapAllocator>::Add(const ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_Add::QueuedDetach&);
 
 // @f4 0x1401d48e0  bscore/BSTArray.inl:731

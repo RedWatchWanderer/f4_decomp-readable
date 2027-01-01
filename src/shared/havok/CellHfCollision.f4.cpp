@@ -1151,13 +1151,9 @@ struct hknpBodyCinfo
 	}
 };
 }   // namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x1400602c0
 template void hkArray<ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_clearAndDeallocate::hknpBodyCinfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1400606f0  Havok/common/base/container/array/hkarray.h:351
-// src: PC_PDB_2019 0x1400606f0
-// Grows a Havok array of physics materials by one default-constructed element
-// and returns a reference to the new element.
 template hknpMaterial& hkArray<hknpMaterial, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x140060b00  Havok/common/base/container/array/hkarray.h:345
@@ -1186,7 +1182,4 @@ struct hknpBodyCinfo
     hknpBodyCinfo(const hknpBodyCinfo& other);
 };
 }   // namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_pushBack
-// src: PC_PDB_2019 0x140060b00
-// Appends a body descriptor to a Havok array, growing the storage first when
-// the array is full, and copy-constructs the new element in place.
 template void hkArray<ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_pushBack::hknpBodyCinfo, hkContainerHeapAllocator>::pushBack(const ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_pushBack::hknpBodyCinfo&);

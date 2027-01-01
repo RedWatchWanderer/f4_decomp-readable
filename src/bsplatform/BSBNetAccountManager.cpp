@@ -14452,7 +14452,6 @@ struct BSEntitlement {
     uint64_t f[6];   // size 0x30
 };
 }   // namespace ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_begin
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 template BSTArrayConstIterator<ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_begin::BSEntitlement> BSTArray<ns_BSTArray_BSPlatform_BSEntitlement_BSTArrayHeapAllocator_begin::BSEntitlement, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x1425c25c0  VC/vector:986

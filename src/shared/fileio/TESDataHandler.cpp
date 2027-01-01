@@ -13350,7 +13350,6 @@ template unsigned int BSTArray<NavMesh*, BSScrapArrayAllocator>::Add(NavMesh* co
 template unsigned int BSTArray<TESFile*, BSScrapArrayAllocator>::Add(TESFile* const&);
 
 // @f4 0x140126760  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<TESFile*, BSTArrayHeapAllocator>::Add(TESFile* const&);
 
 // @f4 0x1401267c0  bscore/BSTArray.inl:584
@@ -13753,7 +13752,6 @@ void BSSimpleList_TESFile_ptr::BSSimpleList_TESFile_AddTail(void* const& item, B
 }   // namespace ns_BSSimpleList_TESFile_AddTail
 
 // @f4 0x140126e70  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 struct BGSHotloadCompletedEvent;
 template unsigned int BSTArray<BSTEventSink<BGSHotloadCompletedEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 

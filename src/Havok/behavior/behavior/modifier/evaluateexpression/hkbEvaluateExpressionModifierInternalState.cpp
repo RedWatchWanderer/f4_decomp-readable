@@ -187,5 +187,4 @@ struct hkbEvaluateExpressionModifier {
     };
 };
 }   // namespace ns_hkArrayBase_copyFromArray
-// src: PDB 1.10.155
 template hkArrayBase<ns_hkArrayBase_copyFromArray::hkbEvaluateExpressionModifier::InternalExpressionData>& hkArrayBase<ns_hkArrayBase_copyFromArray::hkbEvaluateExpressionModifier::InternalExpressionData>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_copyFromArray::hkbEvaluateExpressionModifier::InternalExpressionData>&, hkTrait::TraitBool<0>);

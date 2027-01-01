@@ -919,7 +919,6 @@ struct Property {
     uint64_t f[1];   // size 0x8
 };
 }   // namespace ns_hkArray_hkxMaterial_Property_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x140060630 (twin 0x141a98710)
 template void hkArray<ns_hkArray_hkxMaterial_Property_hkContainerHeapAllocator_clearAndDeallocate::Property, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141a98770  Havok/common/base/container/array/hkarray.h:343

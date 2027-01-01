@@ -1980,14 +1980,12 @@ void hkcdConvexCellsCollection::freeCell(CellId cellId)
 namespace ns_hkArray_pushBack_hkcdConvexCellsCollection {
 class hkcdConvexCellsCollection { public: struct CellIdDiscriminant; };
 }   // namespace ns_hkArray_pushBack_hkcdConvexCellsCollection
-// src: PC_PDB_2019 0x141fdce20
 template void hkArray<hkHandle<unsigned int,0,ns_hkArray_pushBack_hkcdConvexCellsCollection::hkcdConvexCellsCollection::CellIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int,0,ns_hkArray_pushBack_hkcdConvexCellsCollection::hkcdConvexCellsCollection::CellIdDiscriminant>&);
 
 // @f4 0x141fdce70  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_hkcdPlanarSolid {
 class hkcdPlanarSolid { public: struct NodeIdDiscriminant; };
 }   // namespace ns_hkArray_pushBack_hkcdPlanarSolid
-// src: PC_PDB_2019 0x141fdce70
 template void hkArray<hkHandle<unsigned int,4294967295,ns_hkArray_pushBack_hkcdPlanarSolid::hkcdPlanarSolid::NodeIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned int,4294967295,ns_hkArray_pushBack_hkcdPlanarSolid::hkcdPlanarSolid::NodeIdDiscriminant>&);
 
 // @f4 0x141fdcf00  Havok/common/base/container/array/hkarray.h:346

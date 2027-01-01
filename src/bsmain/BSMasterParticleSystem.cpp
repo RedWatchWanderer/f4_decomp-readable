@@ -1400,7 +1400,6 @@ void* BSMasterParticleSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x141cfb260  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<NiParticles*, BSTArrayHeapAllocator>::Add(NiParticles*&&);
 
 // @f4 0x141cfb2c0  bscore/BSTArray.inl:731

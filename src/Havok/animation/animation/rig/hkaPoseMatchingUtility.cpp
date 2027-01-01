@@ -117,8 +117,6 @@ struct CandidatePoseInfo
     __m128 unk10;
 };
 }   // namespace ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack
-// addr: 0x1418a6030
-// src: reasoned from the exported symbol name and instruction flow
 template void hkArrayBase<ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack::CandidatePoseInfo>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkaPoseMatchingUtility_CandidatePoseInfo_pushBack::CandidatePoseInfo&);
 
 // @f4 0x1418a60a0  Havok/common/base/container/array/hkarray.h:345

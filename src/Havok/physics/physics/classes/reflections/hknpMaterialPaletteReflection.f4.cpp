@@ -279,5 +279,4 @@ struct hknpMaterialDescriptor
 	char m_tail[8];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hknpMaterialDescriptor
-// src: PC_PDB_2019 0x141e06c50
 template void hkArray<ns_hkArray_clearAndDeallocate_hknpMaterialDescriptor::hknpMaterialDescriptor, hkContainerHeapAllocator>::clearAndDeallocate();

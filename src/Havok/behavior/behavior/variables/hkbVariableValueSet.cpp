@@ -219,7 +219,6 @@ void hkRefVariant::operator=(void* o)
 }   // namespace ns_hkRefVariant_operator_assign_hkReferencedObject
 
 // @f4 0x1418df1a0  Havok/common/base/container/array/hkarray.inl:274
-// src: PC_PDB_2019 0x1418df1a0
 template void hkArrayBase<hkRefVariant>::_pushBack(hkMemoryAllocator&, const hkRefVariant&);
 
 // @f4 0x1418df230  Havok/common/base/container/array/hkarray.inl:76

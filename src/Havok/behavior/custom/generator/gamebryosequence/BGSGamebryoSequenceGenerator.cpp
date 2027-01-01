@@ -838,7 +838,6 @@ public:
 	}
 };
 }   // namespace ns_hkArrayBase_BGSGamebryoSequenceTrigger_clearAndDeallocate
-// src: PC_PDB_2019 0x14171e6b0
 template void hkArrayBase<ns_hkArrayBase_BGSGamebryoSequenceTrigger_clearAndDeallocate::BGSGamebryoSequenceTrigger>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14171e790  Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator.h:115
@@ -875,7 +874,6 @@ struct BGSGamebryoSequenceTrigger
 	}
 };
 }   // namespace ns_hkArray_clearAndDeallocate_BGSGamebryoSequenceTrigger
-// src: PC_PDB_2019 0x14171e850
 template void hkArray<ns_hkArray_clearAndDeallocate_BGSGamebryoSequenceTrigger::BGSGamebryoSequenceTrigger, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14171e920  Havok/behavior/behavior/generator/hkbGeneratorOutput.inl:440

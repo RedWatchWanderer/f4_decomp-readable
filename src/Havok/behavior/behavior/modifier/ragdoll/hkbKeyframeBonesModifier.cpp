@@ -334,7 +334,6 @@ struct KeyframeInfo {
     uint64_t f[6];   // size 0x30
 };
 }   // namespace ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_clearAndDeallocate
-// src: PC_PDB_2019 0x141ee9950
 template void hkArrayBase<ns_hkArrayBase_hkbKeyframeBonesModifier_KeyframeInfo_clearAndDeallocate::KeyframeInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ee99a0  Havok/common/base/container/array/hkarray.inl:76

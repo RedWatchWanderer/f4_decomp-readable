@@ -1297,7 +1297,6 @@ struct GlobalValueData {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add
-// One element of the array: two words.  src: reasoned name
 template unsigned int BSTArray<ns_BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add::GlobalValueData, BSTArrayHeapAllocator>::Add(const ns_BSTArray_BGSQuestInstanceText_GlobalValueData_BSTArrayHeapAllocator_Add::GlobalValueData&);
 
 // @f4 0x1405765d0  bscore/BSTArray.inl:584

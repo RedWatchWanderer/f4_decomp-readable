@@ -1504,7 +1504,6 @@ struct Link {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_hkResourceHandle_Link_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141efa540)
 template void hkArrayBase<ns_hkArrayBase_hkResourceHandle_Link_clearAndDeallocate::Link>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141efa5a0  Havok/common/base/container/array/hkarray.inl:169
@@ -1759,7 +1758,6 @@ class hkMemoryResourceHandle : public hkReferencedObject {};
 template void hkArrayBase<ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_clear::hkRefPtr<ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_clear::hkMemoryResourceHandle> >::clear();
 
 // @f4 0x141efaba0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x141efaba0)
 template void hkArray<hkResourceHandle*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141efac90  Havok/common/base/container/array/hkarray.h:343
@@ -1768,7 +1766,6 @@ struct Link {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkResourceHandle
-// src: PC_PDB_2019 0x140060630 (twin 0x141efac90)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkResourceHandle::Link, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141efacf0  Havok/common/base/container/array/hkarray.h:343
@@ -2045,7 +2042,6 @@ void hkStringMap_hkResourceHandle_hkContainerHeapAllocator_getWithDefault(void)
 }
 
 // @f4 0x141efb020  Havok/common/base/container/array/hkarray.inl:236
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
 template int hkArrayBase<hkRefPtr<hkMemoryResourceContainer> >::indexOf(const hkRefPtr<hkMemoryResourceContainer>&, int, int) const;
 
 // @f4 0x141efb060  Havok/common/base/container/array/hkarray.inl:236

@@ -1181,9 +1181,6 @@ uint32_t BGSProcedureStayAway_lambda_fb5cd639_operator_call(Functor* self, Form*
 
 // @f4 0x140028bd0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BGSProcedureStayAway {
-// src: PC_PDB_2019 0x140028bd0
-// BSTArray<BSPathingAvoidNode,BSTArrayHeapAllocator>::ConstructItems<BSPathingAvoidNode const&>
-// (Shared/AI/BGSProcedureStayAway.cpp)
 
 class BSPathingAvoidNode {
 public:
@@ -1841,7 +1838,6 @@ void* BGSProcedureStayAwayExecState::BGSProcedureStayAwayExecState_scalar_deleti
 }   // namespace ns_BGSProcedureStayAwayExecState_scalar_deleting_dtor
 
 // @f4 0x1400296c0  bscore/BSTArray.inl:584
-// A growable array of 32-bit values: the heap block plus the element count.
 template unsigned int BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>::Add(const BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>&);
 
 // @f4 0x140029720  bscore/BSTArray.inl:584

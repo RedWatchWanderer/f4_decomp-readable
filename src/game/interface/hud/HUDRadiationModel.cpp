@@ -3714,11 +3714,9 @@ uint32_t SmallArray::BSTArray_float_BSTSmallArrayHeapAllocator_104_Add(const uin
 }   // namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_104_Add
 
 // @f4 0x140aae670  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<CurrentRadiationSourceCount>*, BSTArrayHeapAllocator>::Add(BSTEventSink<CurrentRadiationSourceCount>* const&);
 
 // @f4 0x140aae6d0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<CurrentRadiationSourceCount>>* const&);
 
 // @f4 0x140aae730  bscore/BSTArray.inl:584

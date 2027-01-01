@@ -2705,7 +2705,6 @@ void* BGSAttachTechniquesUtil_ProcessTechniquesFunctor_scalar_deleting_dtor(Poly
 }   // namespace ns_BGSAttachTechniquesUtil_ProcessTechniquesFunctor_scalar_deleting_dtor
 
 // @f4 0x1401749b0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSPSysArrayEmitter*, BSTArrayHeapAllocator>::Add(BSPSysArrayEmitter* const&);
 
 // @f4 0x140174a10  bscore/BSTArray.inl:584

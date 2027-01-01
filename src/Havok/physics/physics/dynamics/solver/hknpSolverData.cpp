@@ -1880,7 +1880,6 @@ namespace hknpSolverData
 	};
 }
 }   // namespace ns_hkArrayBase_hknpSolverData_ThreadData_clearAndDeallocate
-// src: PC_PDB_2019 0x1418f6180
 template void hkArrayBase<ns_hkArrayBase_hknpSolverData_ThreadData_clearAndDeallocate::hknpSolverData::ThreadData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418f6210  Havok/common/base/container/array/hkarray.inl:169
@@ -1897,7 +1896,6 @@ struct hknpCsContactJacRange {
     uint64_t f[10];   // size 0x50
 };
 }   // namespace ns_hkArrayBase_hknpCsContactJacRange_clearAndDeallocate_hknpSolverData
-// src: PC_PDB_2019 0x1418f6270
 template void hkArrayBase<ns_hkArrayBase_hknpCsContactJacRange_clearAndDeallocate_hknpSolverData::hknpCsContactJacRange>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418f62c0  Havok/common/base/types/hkSignalSlots.hxx:124

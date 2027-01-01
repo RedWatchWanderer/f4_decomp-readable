@@ -1517,8 +1517,6 @@ class hkbGenerator : public hkReferencedObject
 {
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkbGenerator
-// Havok array of reference-counted pointers: releases every element, newest first, then frees the
-// buffer unless the array does not own it.
 template void hkArray<hkRefPtr<ns_hkArray_clearAndDeallocate_hkbGenerator::hkbGenerator>, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419b2ed0  Havok/common/base/container/array/hkarray.inl:99

@@ -1275,7 +1275,6 @@ struct Hand
 	~Hand() {}
 };
 }   // namespace ns_hkArrayBase_hkbHandIkModifier_Hand_clearAndDeallocate
-// src: PC_PDB_2019 0x141ee4b90
 template void hkArrayBase<ns_hkArrayBase_hkbHandIkModifier_Hand_clearAndDeallocate::Hand>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ee4d00  Havok/common/base/container/array/hkarray.inl:76
@@ -1335,7 +1334,6 @@ struct Hand
 	~Hand() {}
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkbHandIkModifier_Hand
-// src: PC_PDB_2019 0x141ee5020
 template void hkArray<ns_hkArray_clearAndDeallocate_hkbHandIkModifier_Hand::Hand, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ee51a0  Havok/common/base/container/array/hkarray.inl:99

@@ -1021,8 +1021,6 @@ struct Import {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArrayBase_hkRelocationInfo_Import_expandOne
-// addr: 0x1414f8f70
-// src: reasoned name -- Havok array expand-by-one for a 16-byte element type
 template ns_hkArrayBase_hkRelocationInfo_Import_expandOne::Import& hkArrayBase<ns_hkArrayBase_hkRelocationInfo_Import_expandOne::Import>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1417e1c70  Havok/common/base/container/array/hkarray.inl:274
@@ -1499,7 +1497,6 @@ private:
     void* m_nameMap;
 };
 }   // namespace ns_hkArray_hkRelocationInfo_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x1417e2220
 template void hkArray<ns_hkArray_hkRelocationInfo_hkContainerHeapAllocator_clearAndDeallocate::hkRelocationInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417e22a0  Havok/common/base/container/array/hkarray.h:351

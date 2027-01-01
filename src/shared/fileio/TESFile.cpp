@@ -6187,7 +6187,6 @@ struct InteriorCellOffsetDataStruct {
     uint32_t f[3];   // size 0xc
 };
 }   // namespace ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_Add
-// TESFile::InteriorCellOffsetDataStruct
 template unsigned int BSTArray<ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_Add::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator>::Add(const ns_BSTArray_TESFile_InteriorCellOffsetDataStruct_BSTArrayHeapAllocator_Add::InteriorCellOffsetDataStruct&);
 
 // @f4 0x140135120  bscore/BSSimpleList.inl:93

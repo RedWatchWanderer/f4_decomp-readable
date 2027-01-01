@@ -358,5 +358,4 @@ void hkArrayBase_hkVector2f_clearAndDeallocate(ValueBuffer* buffer, Allocator* a
 }
 
 // @f4 0x141a68320  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x141a68320)
 template void hkArray<hkVector2f, hkContainerHeapAllocator>::clearAndDeallocate();

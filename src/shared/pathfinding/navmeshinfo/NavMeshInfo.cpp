@@ -414,7 +414,6 @@ uint32_t BSTSmartPointerBSPathingDoorBSTSmartPointerIntrusiveRefCountArrayScrap:
 }   // namespace ns_BSTArray_AddUninitialized_BSTSmartPointer_BSPathingDoor
 
 // @f4 0x14074d860  bscore/BSTArray.inl:745
-// src: RTTI (class name)
 template bool BSTArray<unsigned int, BSScrapArrayAllocator>::Insert(unsigned int, const unsigned int&);
 
 // @f4 0x14074d8d0  bscore/BSTArray.inl:1024

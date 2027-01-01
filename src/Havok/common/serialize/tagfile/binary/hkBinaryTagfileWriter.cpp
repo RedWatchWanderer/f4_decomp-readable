@@ -553,7 +553,6 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }   // namespace ns_hkArrayBase_Writer_TodoItem_clearAndDeallocate
 
 // @f4 0x1417e92d0  Havok/common/base/container/array/hkarray.inl:361
-// src: PC_PDB_2019 0x1417e92d0
 template hkDataObject*& hkArrayBase<hkDataObject*>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1417e9320  Havok/common/base/container/array/hkarray.inl:361

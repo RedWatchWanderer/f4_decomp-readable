@@ -1023,7 +1023,6 @@ struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* (*Allocate)(Heap*
 }   // namespace ns_MinBoundingSphereFinder_SimplexBoundingSphere_operator_assign
 
 // @f4 0x1416a2720  Havok/common/base/container/array/hkarray.inl:351
-// src: reasoned name
 template hkVector4f* hkArrayBase<hkVector4f>::_expandBy(hkMemoryAllocator&, int);
 
 // @f4 0x1416a27c0  Havok/common/base/container/array/hkarray.inl:119

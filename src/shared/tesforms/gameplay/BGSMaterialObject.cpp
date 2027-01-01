@@ -919,11 +919,9 @@ struct FILE_DATA {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add
-// One element of the array: two words.  src: reasoned name
 template unsigned int BSTArray<ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add::FILE_DATA, BSTArrayHeapAllocator>::Add(const ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_Add::FILE_DATA&);
 
 // @f4 0x1404b2a90  bscore/BSTArray.inl:584
-// NiProperty base class  // src: PDB 1.10.155
 template unsigned int BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::Add(const NiPointer<NiProperty>&);
 
 // @f4 0x1404b2b00  bscore/BSTArray.inl:731

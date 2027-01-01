@@ -746,7 +746,6 @@ ButtonHintDataWithClone* ButtonHintDataWithClone_scalar_deleting_dtor(ButtonHint
 }   // namespace ns_ButtonHintDataWithClone_scalar_deleting_dtor
 
 // @f4 0x140b07f70  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class ButtonBarMenuUpdateEvent;
 template unsigned int BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ButtonBarMenuUpdateEvent>* const&);
 

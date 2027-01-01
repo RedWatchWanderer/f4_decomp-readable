@@ -11062,7 +11062,6 @@ template bool NativeFunction2<BSScript::Object, bool, BSFixedString const &, BSS
 
 // @f4 0x1413e2f00  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_BSFixedString_BGSScriptObjectBindings_2 {
-// src: PC_PDB_2019 0x1413e2f00
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -11498,7 +11497,6 @@ template bool NativeFunction2<BSScript::Object, bool, BSScript::Object *, BSFixe
 
 // @f4 0x1413e2fe0  bsscript/bsscriptnativefunctionimpl.inl:83
 namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_Object_bool_TESObjectREFR_BSFixedString {
-// src: PC_PDB_2019 0x1413e2fe0
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {

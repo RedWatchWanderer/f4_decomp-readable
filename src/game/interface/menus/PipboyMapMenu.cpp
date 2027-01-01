@@ -3392,17 +3392,14 @@ namespace LocalMapRendered { struct Event; }
 template BSTArray<BSTEventSink<LocalMapRendered::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140b8b240  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace LocalMapCameraUpdate { struct Event; }
 template BSTEventSource<LocalMapCameraUpdate::Event>::BSTEventSource();
 
 // @f4 0x140b8b2b0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace LocalMapPostRendered { struct Event; }
 template BSTEventSource<LocalMapPostRendered::Event>::BSTEventSource();
 
 // @f4 0x140b8b320  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace LocalMapRendered { struct Event; }
 template BSTEventSource<LocalMapRendered::Event>::BSTEventSource();
 
@@ -3541,17 +3538,14 @@ void* ScalarDeletingDestructor(PipboyMapMenu* object, unsigned int flags)
 }   // namespace ns_PipboyMapMenu_scalar_deleting_dtor
 
 // @f4 0x140b8ba40  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace LocalMapCameraUpdate { struct Event; }
 template unsigned int BSTArray<BSTEventSink<LocalMapCameraUpdate::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<LocalMapCameraUpdate::Event>* const&);
 
 // @f4 0x140b8baa0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace LocalMapPostRendered { struct Event; }
 template unsigned int BSTArray<BSTEventSink<LocalMapPostRendered::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<LocalMapPostRendered::Event>* const&);
 
 // @f4 0x140b8bb00  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace LocalMapRendered { struct Event; }
 template unsigned int BSTArray<BSTEventSink<LocalMapRendered::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<LocalMapRendered::Event>* const&);
 

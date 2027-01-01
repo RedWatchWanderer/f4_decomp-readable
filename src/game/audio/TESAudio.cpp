@@ -12573,7 +12573,6 @@ void* ScalarDeletingDestructor(TESAudioInitialLoadListener* object, unsigned int
 }   // namespace ns_TESAudioInitialLoadListener_scalar_deleting_dtor
 
 // @f4 0x140c9a060  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<MenuModeCounterChangedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MenuModeCounterChangedEvent>* const&);
 
 // @f4 0x140c9a0c0  bscore/BSTArray.inl:584

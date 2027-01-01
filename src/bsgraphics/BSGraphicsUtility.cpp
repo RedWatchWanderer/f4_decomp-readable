@@ -5937,7 +5937,6 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
 }
 
 // @f4 0x141d2f720  bscore/BSTArray.inl:584
-// src: PDB 1.10.155
 template unsigned int BSTArray<BSTriShape*, BSScrapArrayAllocator>::Add(BSTriShape* const&);
 
 // @f4 0x141d2f790  bscore/BSTObjectArena.h:176

@@ -724,7 +724,6 @@ void BSTGlobalEvent_Notify_CompanionMenuEnabled(void* arEvent) {
 template BSTArray<BSTEventSink<CompanionMenuEnabled>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140a00730  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 template BSTEventSource<CompanionMenuEnabled>::BSTEventSource();
 
 // @f4 0x140a00940  bscore/BSTArray.inl:155
@@ -803,7 +802,6 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_CompanionMenuEnab
 }   // namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_scalar_deleting_dtor
 
 // @f4 0x140a00b70  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<CompanionMenuEnabled>*, BSTArrayHeapAllocator>::Add(BSTEventSink<CompanionMenuEnabled>* const&);
 
 // @f4 0x140a00bd0  bscore/BSTArray.inl:731

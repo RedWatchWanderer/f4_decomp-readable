@@ -307,8 +307,6 @@ struct Hand {
     uint64_t f[14];   // size 0x70
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkbHandIkControlsModifier
-// addr: 0x1400603a0
-// src: reasoned name
 template void hkArray<ns_hkArray_clearAndDeallocate_hkbHandIkControlsModifier::Hand, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ee0b30  Havok/common/base/container/array/hkarray.inl:99

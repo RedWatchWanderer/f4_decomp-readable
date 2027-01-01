@@ -1202,14 +1202,12 @@ StaticAvoidNodeManager* StaticAvoidNodeManager_ScalarDeletingDestructor(StaticAv
 }   // namespace ns_StaticAvoidNodeManager_scalar_deleting_dtor
 
 // @f4 0x140f4f1c0  bscore/BSTArray.inl:584
-// StaticAvoidNode
 template unsigned int BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::Add(const StaticAvoidNode&);
 
 // @f4 0x140f4f250  bscore/BSTArray.inl:584
 template unsigned int BSTArray<StaticAvoidNode, BSTArrayHeapAllocator>::Add(const StaticAvoidNode&);
 
 // @f4 0x140f4f2d0  bscore/BSTArray.inl:731
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 template unsigned int BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x140f4f310  bscore/BSTArray.inl:731
@@ -1621,7 +1619,6 @@ void BSTScatterTableBase_RemoveAtImpl_StaticAvoidNodeArray(LookupOwner* self, co
 }   // namespace ns_BSTScatterTableBase_RemoveAtImpl_StaticAvoidNodeArray
 
 // @f4 0x140f4faf0  bscore/BSTArray.inl:451
-// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
 template bool BSTArray<StaticAvoidNode, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140f4fb40  bscore/BSTScatterTable.h:370

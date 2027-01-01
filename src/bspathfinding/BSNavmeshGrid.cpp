@@ -679,7 +679,6 @@ void* BSTArray_unsigned_short_BSTArrayHeapAllocator_vector_deleting_dtor(Element
 }   // namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_vector_deleting_dtor
 
 // @f4 0x14250e010  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<BSTArray<unsigned short,BSTArrayHeapAllocator> const*, BSTArrayHeapAllocator>::Add(const BSTArray<unsigned short,BSTArrayHeapAllocator>*&&);
 
 // @f4 0x14250e070  bspathfinding/BSNavmeshGrid.cpp:191

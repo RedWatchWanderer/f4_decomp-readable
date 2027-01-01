@@ -471,7 +471,6 @@ struct UsageMap {
     uint32_t f;
 };
 }   // namespace ns_hkArrayBase_hkxVertexAnimation_UsageMap_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141a98f10)
 template void hkArrayBase<ns_hkArrayBase_hkxVertexAnimation_UsageMap_clearAndDeallocate::UsageMap>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141a98f70  Havok/common/base/container/array/hkarray.inl:90
@@ -496,7 +495,6 @@ struct ElementDecl
 	~ElementDecl() {}
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkxVertexDescription
-// src: PC_PDB_2019 0x141a98fe0
 template void hkArray<ns_hkArray_clearAndDeallocate_hkxVertexDescription::ElementDecl, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141a99070  Havok/common/base/container/array/hkarray.h:343

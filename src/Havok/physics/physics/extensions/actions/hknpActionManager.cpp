@@ -1684,7 +1684,6 @@ hknpActionManager* hknpActionManager_scalar_deleting_dtor(hknpActionManager* obj
 }   // namespace ns_hknpActionManager_scalar_deleting_dtor
 
 // @f4 0x1414d6920  Havok/common/base/container/array/hkarray.inl:169
-// Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
 template void hkArrayBase<hkRefPtr<hknpAction> >::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1414d69f0  Havok/common/base/types/hkSignalSlots.hxx:124
@@ -1846,11 +1845,9 @@ template void hkSignal2<hknpWorld*, hknpBodyId>::MemberSlot<hknpActionManagerEx,
 }   // namespace ns_hkSignal2_MemberSlot_call_hknpBodyId_hknpActionManagerEx
 
 // @f4 0x1414d6ba0  Havok/common/base/container/array/hkarray.inl:90
-// Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
 template void hkArrayBase<hkRefPtr<hknpAction> >::clear();
 
 // @f4 0x1414d6c80  Havok/common/base/container/array/hkarray.h:343
-// Reference-counted object: 16-bit count next to a 16-bit size word (zero means not heap-counted).
 template void hkArray<hkRefPtr<hknpAction>, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1414d6d50  Havok/common/base/types/hkSignalSlots.hxx:120

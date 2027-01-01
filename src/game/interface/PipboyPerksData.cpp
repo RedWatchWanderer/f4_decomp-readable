@@ -1257,7 +1257,6 @@ void* ScalarDeletingDestructor(PipboyPerksData* object, unsigned int flags)
 }   // namespace ns_PipboyPerksData_scalar_deleting_dtor
 
 // @f4 0x140c34a30  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class BGSPerk;
 template unsigned int BSTArray<BGSPerk const*, BSTArrayHeapAllocator>::Add(const BGSPerk* const&);
 

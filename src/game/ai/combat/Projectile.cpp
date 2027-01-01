@@ -12218,7 +12218,6 @@ struct WobbleControl {
     uint64_t f[8];   // size 0x40
 };
 }   // namespace ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Remove
-// A dynamic array of 64-byte elements: the heap block followed by the element count.
 template void BSTArray<ns_BSTArray_Projectile_WobbleControl_BSTArrayHeapAllocator_Remove::WobbleControl, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140fdec40  bscore/BSTArray.inl:1076

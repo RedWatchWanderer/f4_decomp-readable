@@ -687,7 +687,6 @@ bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Validate(Comba
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorResetResource_Validate
 
 // @f4 0x1410f1700  bscore/BSTArray.inl:276
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 template BSTArrayConstIterator<NiPointer<CombatThreat>> BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x1410f1720  bscore/BSTArray.inl:297

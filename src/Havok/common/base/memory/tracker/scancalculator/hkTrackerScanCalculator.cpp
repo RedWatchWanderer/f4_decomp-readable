@@ -269,7 +269,6 @@ void hkArrayBase_void_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator*
 template void hkArrayBase<hkTrackerLayoutBlock const*>::_pushBack(hkMemoryAllocator&, const hkTrackerLayoutBlock* const&);
 
 // @f4 0x141ac1780  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x141ac1780)
 template void hkArray<void const*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ac1830  Havok/common/base/container/array/hkarray.h:345

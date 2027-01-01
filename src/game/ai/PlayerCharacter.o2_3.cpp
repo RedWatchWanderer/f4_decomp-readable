@@ -4096,82 +4096,66 @@ uint64_t* BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_begin(BSTArray_uns
 }   // namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_begin
 
 // @f4 0x140ef9f70  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 struct BGSActorCellEvent;
 template BSTArrayIterator<BSTEventSink<BGSActorCellEvent>*> BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140ef9f90  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 struct BGSActorDeathEvent;
 template BSTArrayIterator<BSTEventSink<BGSActorDeathEvent>*> BSTArray<BSTEventSink<BGSActorDeathEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140ef9fb0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace BobbleheadCollected { struct Event; }
 template BSTArrayIterator<BSTEventSink<BobbleheadCollected::Event>*> BSTArray<BSTEventSink<BobbleheadCollected::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140ef9fd0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace Bounty { struct Event; }
 template BSTArrayIterator<BSTEventSink<Bounty::Event>*> BSTArray<BSTEventSink<Bounty::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140ef9ff0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace ChestLooted { struct Event; }
 template BSTArrayIterator<BSTEventSink<ChestLooted::Event>*> BSTArray<BSTEventSink<ChestLooted::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa010  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace CorpseEaten { struct Event; }
 template BSTArrayIterator<BSTEventSink<CorpseEaten::Event>*> BSTArray<BSTEventSink<CorpseEaten::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa030  bscore/BSTArray.inl:286
-// A value that is only valid while its guard is nonzero.
 namespace CriticalHitEvent { struct Event; }
 template BSTArrayIterator<BSTEventSink<CriticalHitEvent::Event>*> BSTArray<BSTEventSink<CriticalHitEvent::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa050  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace CustomMarkerUpdate { struct Event; }
 template BSTArrayIterator<BSTEventSink<CustomMarkerUpdate::Event>*> BSTArray<BSTEventSink<CustomMarkerUpdate::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa070  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace DaysJailed { struct Event; }
 template BSTArrayIterator<BSTEventSink<DaysJailed::Event>*> BSTArray<BSTEventSink<DaysJailed::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa090  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace FatmanDeaths { struct Event; }
 template BSTArrayIterator<BSTEventSink<FatmanDeaths::Event>*> BSTArray<BSTEventSink<FatmanDeaths::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa0b0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace FinePaid { struct Event; }
 template BSTArrayIterator<BSTEventSink<FinePaid::Event>*> BSTArray<BSTEventSink<FinePaid::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa0d0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace FirstThirdPersonSwitch { struct Event; }
 template BSTArrayIterator<BSTEventSink<FirstThirdPersonSwitch::Event>*> BSTArray<BSTEventSink<FirstThirdPersonSwitch::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa0f0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace FusionCoreConsumed { struct Event; }
 template BSTArrayIterator<BSTEventSink<FusionCoreConsumed::Event>*> BSTArray<BSTEventSink<FusionCoreConsumed::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa110  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace FusionCoreEjected { struct Event; }
 template BSTArrayIterator<BSTEventSink<FusionCoreEjected::Event>*> BSTArray<BSTEventSink<FusionCoreEjected::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa130  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace HolotapeStateChanged { struct Event; }
 template BSTArrayIterator<BSTEventSink<HolotapeStateChanged::Event>*> BSTArray<BSTEventSink<HolotapeStateChanged::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa150  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace InvestmentMade { struct Event; }
 template BSTArrayIterator<BSTEventSink<InvestmentMade::Event>*> BSTArray<BSTEventSink<InvestmentMade::Event>*, BSTArrayHeapAllocator>::begin();
 
@@ -4180,57 +4164,46 @@ namespace ItemCrafted { struct Event; }
 template BSTArrayIterator<BSTEventSink<ItemCrafted::Event>*> BSTArray<BSTEventSink<ItemCrafted::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa190  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace ItemPickpocketed { struct Event; }
 template BSTArrayIterator<BSTEventSink<ItemPickpocketed::Event>*> BSTArray<BSTEventSink<ItemPickpocketed::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa1b0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace ItemSteal { struct Event; }
 template BSTArrayIterator<BSTEventSink<ItemSteal::Event>*> BSTArray<BSTEventSink<ItemSteal::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa1d0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace JailEscape { struct Event; }
 template BSTArrayIterator<BSTEventSink<JailEscape::Event>*> BSTArray<BSTEventSink<JailEscape::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa1f0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace Jailing { struct Event; }
 template BSTArrayIterator<BSTEventSink<Jailing::Event>*> BSTArray<BSTEventSink<Jailing::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa210  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace JunkItemFound { struct Event; }
 template BSTArrayIterator<BSTEventSink<JunkItemFound::Event>*> BSTArray<BSTEventSink<JunkItemFound::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa230  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace LevelIncrease { struct Event; }
 template BSTArrayIterator<BSTEventSink<LevelIncrease::Event>*> BSTArray<BSTEventSink<LevelIncrease::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa250  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace LocationMarkerArrayUpdate { struct Event; }
 template BSTArrayIterator<BSTEventSink<LocationMarkerArrayUpdate::Event>*> BSTArray<BSTEventSink<LocationMarkerArrayUpdate::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa270  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace MineDisarmed { struct Event; }
 template BSTArrayIterator<BSTEventSink<MineDisarmed::Event>*> BSTArray<BSTEventSink<MineDisarmed::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa290  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace MysteriousStrangerVisits { struct Event; }
 template BSTArrayIterator<BSTEventSink<MysteriousStrangerVisits::Event>*> BSTArray<BSTEventSink<MysteriousStrangerVisits::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa2b0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace PlayerActiveEffectChanged { struct Event; }
 template BSTArrayIterator<BSTEventSink<PlayerActiveEffectChanged::Event>*> BSTArray<BSTEventSink<PlayerActiveEffectChanged::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa2d0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace PlayerAddicted { struct Event; }
 template BSTArrayIterator<BSTEventSink<PlayerAddicted::Event>*> BSTArray<BSTEventSink<PlayerAddicted::Event>*, BSTArrayHeapAllocator>::begin();
 
@@ -4239,47 +4212,38 @@ namespace PlayerCharacterQuestEvent { struct Event; }
 template BSTArrayIterator<BSTEventSink<PlayerCharacterQuestEvent::Event>*> BSTArray<BSTEventSink<PlayerCharacterQuestEvent::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa310  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace PlayerDifficultySettingChanged { struct Event; }
 template BSTArrayIterator<BSTEventSink<PlayerDifficultySettingChanged::Event>*> BSTArray<BSTEventSink<PlayerDifficultySettingChanged::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa330  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace PlayerInDialogueChanged { struct Event; }
 template BSTArrayIterator<BSTEventSink<PlayerInDialogueChanged::Event>*> BSTArray<BSTEventSink<PlayerInDialogueChanged::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa350  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace PlayerLifeStateChanged { struct Event; }
 template BSTArrayIterator<BSTEventSink<PlayerLifeStateChanged::Event>*> BSTArray<BSTEventSink<PlayerLifeStateChanged::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa370  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace PoisonedWeapon { struct Event; }
 template BSTArrayIterator<BSTEventSink<PoisonedWeapon::Event>*> BSTArray<BSTEventSink<PoisonedWeapon::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa390  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace RelationshipChange { struct Event; }
 template BSTArrayIterator<BSTEventSink<RelationshipChange::Event>*> BSTArray<BSTEventSink<RelationshipChange::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa3b0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace RicochetHit { struct Event; }
 template BSTArrayIterator<BSTEventSink<RicochetHit::Event>*> BSTArray<BSTEventSink<RicochetHit::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa3d0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace SandmanKill { struct Event; }
 template BSTArrayIterator<BSTEventSink<SandmanKill::Event>*> BSTArray<BSTEventSink<SandmanKill::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa3f0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace SpeechChallengeSucceeded { struct Event; }
 template BSTArrayIterator<BSTEventSink<SpeechChallengeSucceeded::Event>*> BSTArray<BSTEventSink<SpeechChallengeSucceeded::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa410  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace TerminalHacked { struct Event; }
 template BSTArrayIterator<BSTEventSink<TerminalHacked::Event>*> BSTArray<BSTEventSink<TerminalHacked::Event>*, BSTArrayHeapAllocator>::begin();
 
@@ -4288,37 +4252,30 @@ namespace TravelMarkerStateChange { struct Event; }
 template BSTArrayIterator<BSTEventSink<TravelMarkerStateChange::Event>*> BSTArray<BSTEventSink<TravelMarkerStateChange::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa450  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 namespace WeaponAttack { struct Event; }
 template BSTArrayIterator<BSTEventSink<WeaponAttack::Event>*> BSTArray<BSTEventSink<WeaponAttack::Event>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa470  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 struct PerkPointIncreaseEvent;
 template BSTArrayIterator<BSTEventSink<PerkPointIncreaseEvent>*> BSTArray<BSTEventSink<PerkPointIncreaseEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa490  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 struct PositionPlayerEvent;
 template BSTArrayIterator<BSTEventSink<PositionPlayerEvent>*> BSTArray<BSTEventSink<PositionPlayerEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa4b0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 struct QueueSurvivalBumpDownMessage;
 template BSTArrayIterator<BSTEventSink<QueueSurvivalBumpDownMessage>*> BSTArray<BSTEventSink<QueueSurvivalBumpDownMessage>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa4d0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 struct RevertPlayerCharacterEvent;
 template BSTArrayIterator<BSTEventSink<RevertPlayerCharacterEvent>*> BSTArray<BSTEventSink<RevertPlayerCharacterEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa4f0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 class HUDExperienceUpdateEvent;
 template BSTArrayIterator<BSTEventSink<HUDExperienceUpdateEvent>*> BSTArray<BSTEventSink<HUDExperienceUpdateEvent>*, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa510  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 class PlayerAutoAimActorEvent;
 template BSTArrayIterator<BSTEventSink<PlayerAutoAimActorEvent>*> BSTArray<BSTEventSink<PlayerAutoAimActorEvent>*, BSTArrayHeapAllocator>::begin();
 
@@ -4350,15 +4307,12 @@ uint64_t* BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_begin(TaggedPointer* 
 }
 
 // @f4 0x140efa580  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 template BSTArrayIterator<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>> BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>,float>, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa5a0  bscore/BSTArray.inl:286
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 template BSTArrayIterator<BSTTuple<NiPointer<NiLight>,bool>> BSTArray<BSTTuple<NiPointer<NiLight>,bool>, BSTArrayHeapAllocator>::begin();
 
 // @f4 0x140efa5c0  bscore/BSTArray.inl:276
-// Copies a value or zero into the output slot depending on a flag. // src: reasoned name
 template BSTArrayConstIterator<BGSInstancedQuestObjective> BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::begin() const;
 
 // @f4 0x140efa5e0  bscore/BSTArray.inl:297

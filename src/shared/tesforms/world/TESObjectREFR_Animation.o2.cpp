@@ -189,7 +189,6 @@ struct BSActiveGraphIfInactiveEvent;
 template unsigned int BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSActiveGraphIfInactiveEvent>* const&);
 
 // @f4 0x1404335f0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 struct BSActiveGraphIfInactiveEvent;
 template unsigned int BSTArray<BSTEventSink<BSActiveGraphIfInactiveEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 

@@ -477,7 +477,6 @@ void* BGSLensFlare_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 
 // @f4 0x1402f0070  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 template unsigned int BSTArray<NiPointer<BSLensFlareSpriteRenderData>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1402f00b0  bscore/BSTArray.inl:1188
@@ -565,8 +564,6 @@ TESForm* ConcreteFormFactory_BGSLensFlare_155_Create(void*)
 }   // namespace ns_ConcreteFormFactory_BGSLensFlare_155_Create
 
 // @f4 0x1402f01d0  bscore/BSTArray.inl:1452
-// A reference-counted object: vtable at offset 0, refcount at offset 8.
-// Destroy is the second virtual function (vtable slot 1).
 template void BSTArray<NiPointer<BSLensFlareSpriteRenderData>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1402f0220  shared/formcomponents/TESForm.h:219

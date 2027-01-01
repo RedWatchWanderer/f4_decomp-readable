@@ -7309,7 +7309,6 @@ void* MuzzleFlash_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_MuzzleFlash_scalar_deleting_dtor
 
 // @f4 0x140d2b690  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace DeferredDeleter { class QueueStatusEvent; }
 template unsigned int BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<DeferredDeleter::QueueStatusEvent>* const&);
 
@@ -8857,7 +8856,6 @@ void BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0::BSTLocklessQu
 }   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_QueuedFile_128_0_Add
 
 // @f4 0x140d2c580  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 namespace DeferredDeleter { class QueueStatusEvent; }
 template unsigned int BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 

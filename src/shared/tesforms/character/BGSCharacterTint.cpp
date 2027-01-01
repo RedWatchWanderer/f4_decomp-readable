@@ -6075,7 +6075,6 @@ void* BGSCharacterTint_TextureSetEntry_scalar_deleting_dtor(PolymorphicObject* o
 }   // namespace ns_BGSCharacterTint_TextureSetEntry_scalar_deleting_dtor
 
 // @f4 0x1402aa5e0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 namespace BGSCharacterTint { class Entry; }
 template unsigned int BSTArray<BGSCharacterTint::Entry*, BSTArrayHeapAllocator>::Add(BGSCharacterTint::Entry*&&);
 
@@ -6097,7 +6096,6 @@ struct ColorValue {
     uint64_t f[3];   // size 0x18
 };
 }   // namespace ns_BSTArray_Add_Palette
-// BGSCharacterTint::Template::Palette::ColorValue
 template unsigned int BSTArray<ns_BSTArray_Add_Palette::ColorValue, BSTArrayHeapAllocator>::Add(const ns_BSTArray_Add_Palette::ColorValue&);
 
 // @f4 0x1402aa7e0  bscore/BSTArray.inl:731

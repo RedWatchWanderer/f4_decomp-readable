@@ -430,7 +430,6 @@ BSIdleInputWatcher* BSIdleInputWatcher_ScalarDeletingDestructor(BSIdleInputWatch
 }   // namespace ns_BSIdleInputWatcher_scalar_deleting_dtor
 
 // @f4 0x1409e67e0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<IdleInputEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<IdleInputEvent>* const&);
 
 // @f4 0x1409e6840  bscore/BSTArray.inl:731

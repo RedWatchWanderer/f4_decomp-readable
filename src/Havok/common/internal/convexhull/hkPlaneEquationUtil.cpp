@@ -474,7 +474,6 @@ struct IntersectionPoint {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141893450)
 template void hkArrayBase<ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_clearAndDeallocate::IntersectionPoint>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418934b0  Havok/common/base/container/array/hkarray.inl:169
@@ -513,8 +512,6 @@ struct IntersectionPoint
     __m128 unk10;
 };
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack
-// addr: 0x1418a6030
-// src: reasoned from the exported symbol name and instruction flow
 template void hkArrayBase<ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack::IntersectionPoint>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkPlaneEquationUtil_IntersectionPoint_pushBack::IntersectionPoint&);
 
 // @f4 0x141893570  Havok/common/base/container/array/hkarray.inl:274
@@ -525,8 +522,6 @@ struct VisitedEdge
     __m128 unk10;
 };
 }   // namespace ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack
-// addr: 0x1418a6030
-// src: reasoned from the exported symbol name and instruction flow
 template void hkArrayBase<ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack::VisitedEdge>::_pushBack(hkMemoryAllocator&, const ns_hkArrayBase_hkPlaneEquationUtil_VisitedEdge_pushBack::VisitedEdge&);
 
 // @f4 0x1418935d0  Havok/common/base/container/array/hkarray.inl:274
@@ -543,7 +538,6 @@ struct IntersectionPoint {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_IntersectionPoint
-// src: PC_PDB_2019 0x140060630 (twin 0x141893650)
 template void hkArray<ns_hkArray_clearAndDeallocate_IntersectionPoint::IntersectionPoint, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418936b0  Havok/common/base/container/array/hkarray.h:343
@@ -552,7 +546,6 @@ struct hkpPlaneEqnIndexPair {
     uint64_t f;
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkpPlaneEqnIndexPair
-// src: PC_PDB_2019 0x140060630 (twin 0x1418936b0)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkpPlaneEqnIndexPair::hkpPlaneEqnIndexPair, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141893750  Havok/common/base/container/array/hkarray.inl:236

@@ -304,15 +304,12 @@ bool IsInArray(BSTEventSinkBlurEventPtrArray& arArray, BSTEventSinkBlurEvent*& a
 template BSTArray<BSTEventSink<BlurEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1412b8740  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 template BSTEventSource<BlurEvent>::BSTEventSource();
 
 // @f4 0x1412b8940  bscore/BSTArray.inl:155
 template BSTArray<BSTEventSink<BlurEvent>*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1412b89a0
-// BSTEventSource_BlurEvent_dtor: destructor body of a record holding three simple arrays; destroys them from
-// last to first.
 template BSTEventSource<BlurEvent>::~BSTEventSource();
 
 // @f4 0x1412b8aa0

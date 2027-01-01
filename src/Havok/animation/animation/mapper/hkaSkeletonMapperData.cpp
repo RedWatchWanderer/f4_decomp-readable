@@ -222,7 +222,6 @@ struct SimpleMapping {
     uint64_t f[8];
 };
 }   // namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141988e60)
 template void hkArrayBase<ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_clearAndDeallocate::SimpleMapping>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141988ef0  Havok/common/base/container/array/hkarray.h:343
@@ -231,8 +230,6 @@ struct ChainMapping {
     uint64_t f[14];   // size 0x70
 };
 }   // namespace ns_hkArray_clearAndDeallocate_ChainMapping
-// addr: 0x1400603a0
-// src: reasoned name
 template void hkArray<ns_hkArray_clearAndDeallocate_ChainMapping::ChainMapping, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141988f50  Havok/common/base/container/array/hkarray.h:343
@@ -241,7 +238,6 @@ struct PartitionMappingRange {
     uint64_t f;
 };
 }   // namespace ns_hkArray_clearAndDeallocate_PartitionMappingRange
-// src: PC_PDB_2019 0x140060630 (twin 0x141988f50)
 template void hkArray<ns_hkArray_clearAndDeallocate_PartitionMappingRange::PartitionMappingRange, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141988fb0  Havok/common/base/container/array/hkarray.h:343
@@ -250,5 +246,4 @@ struct SimpleMapping {
     uint64_t f[8];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_SimpleMapping
-// src: PC_PDB_2019 0x140060630 (twin 0x141988fb0)
 template void hkArray<ns_hkArray_clearAndDeallocate_SimpleMapping::SimpleMapping, hkContainerHeapAllocator>::clearAndDeallocate();

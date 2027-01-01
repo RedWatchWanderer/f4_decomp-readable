@@ -2910,7 +2910,6 @@ struct VirtualNodeSegment {
     uint32_t f[3];   // size 0xc
 };
 }   // namespace ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Add
-// BSPathBuilder::VirtualNodeSegment
 template unsigned int BSTArray<ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Add::VirtualNodeSegment, BSScrapArrayAllocator>::Add(const ns_BSTArray_BSPathBuilder_VirtualNodeSegment_BSScrapArrayAllocator_Add::VirtualNodeSegment&);
 
 // @f4 0x142529120  bscore/BSTArray.inl:584

@@ -312,7 +312,6 @@ struct BonePenetrationStatus {
     uint32_t f;
 };
 }   // namespace ns_hkArrayBase_clearAndDeallocate_BonePenetrationStatus
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141e1a4d0)
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_BonePenetrationStatus::BonePenetrationStatus>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141e1a530  Havok/common/base/container/array/hkarray.inl:274

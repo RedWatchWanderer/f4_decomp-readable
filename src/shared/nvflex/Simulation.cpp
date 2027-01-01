@@ -968,9 +968,6 @@ bool Simulation_lambda_b50b026b_helper_func_cdecl(void** aHandle)
 
 // @f4 0x14026e490  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_Simulation_Explosion {
-// src: PC_PDB_2019 0x14026e490
-// BSTArray<NVFlex::Simulation::Explosion,BSTArrayHeapAllocator>::ConstructItems<NVFlex::Simulation::Explosion const&>
-// (Shared/NVFlex/Simulation.cpp)
 
 namespace NVFlex {
 namespace Simulation {

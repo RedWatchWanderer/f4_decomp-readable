@@ -1370,7 +1370,6 @@ int BSVisit_TraverseScenegraphNodes_RegisterProceduralGeomFunctor(Node* ap3D, Co
 template BSTArray<BSTEventSink<BeamProjectileImpactEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140fa63d0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 template BSTEventSource<BeamProjectileImpactEvent>::BSTEventSource();
 
 // @f4 0x140fa6440  bsmain/Setting.h:1022

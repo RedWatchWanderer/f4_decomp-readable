@@ -8290,8 +8290,6 @@ namespace BGSMod { class Container; }
 template void BSTArray<BGSMod::Container const*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140043270  bscore/BSTArray.inl:1188
-// A container that owns a contiguous block: begin pointer, end pointer, capacity, an unused word and a cached count.
-// src: reasoned name
 namespace BGSMod { namespace Attachment { class Mod; } }
 template void BSTArray<BGSMod::Attachment::Mod const*, BSScrapArrayAllocator>::Clear(bool);
 

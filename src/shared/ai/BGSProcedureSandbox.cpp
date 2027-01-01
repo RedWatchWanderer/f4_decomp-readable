@@ -3072,7 +3072,6 @@ SandboxFurnitureInfo* SandboxFurnitureInfo::SandboxFurnitureInfo_scalar_deleting
 template unsigned int BSTArray<int, BSScrapArrayAllocator>::Add(int&&);
 
 // @f4 0x1406fcae0  bscore/BSTArray.inl:584
-// BSTTuple<uint,float>
 template unsigned int BSTArray<BSTTuple<unsigned int,float>, BSTArrayHeapAllocator>::Add(const BSTTuple<unsigned int,float>&);
 
 // @f4 0x1406fcb50  bscore/BSTArray.inl:584

@@ -4106,7 +4106,6 @@ TESModelDB_TESQueuedHandles* TESModelDB_TESQueuedHandles_ScalarDeletingDestructo
 }   // namespace ns_TESModelDB_TESQueuedHandles_scalar_deleting_dtor
 
 // @f4 0x14007aea0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<EffectItem*, BSTArrayHeapAllocator>::Add(EffectItem* const&);
 
 // @f4 0x14007af00  bscore/BSTArray.inl:731

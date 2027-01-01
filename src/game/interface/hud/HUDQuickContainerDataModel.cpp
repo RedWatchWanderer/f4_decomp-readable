@@ -15327,43 +15327,33 @@ uint32_t BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Add(SmallArray* pT
 }   // namespace ns_BSTArray_unsigned_short_BSTSmallArrayHeapAllocator_8_Add
 
 // @f4 0x140aa0300  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<InvInterfaceStateChangeEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<InvInterfaceStateChangeEvent>* const&);
 
 // @f4 0x140aa0360  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<OpenContainerMenuEventData>*, BSTArrayHeapAllocator>::Add(BSTEventSink<OpenContainerMenuEventData>* const&);
 
 // @f4 0x140aa03c0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>>* const&);
 
 // @f4 0x140aa0420  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<IsPipboyActiveEvent>>* const&);
 
 // @f4 0x140aa0480  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<RolloverSuppressedEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<RolloverSuppressedEvent>>* const&);
 
 // @f4 0x140aa04e0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BlockPipboyOpeningEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BlockPipboyOpeningEvent>* const&);
 
 // @f4 0x140aa0540  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<IsPipboyActiveEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<IsPipboyActiveEvent>* const&);
 
 // @f4 0x140aa05a0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<MenuModeChangeEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MenuModeChangeEvent>* const&);
 
 // @f4 0x140aa0600  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<QuickContainerStateRequiresUpdate>*, BSTArrayHeapAllocator>::Add(BSTEventSink<QuickContainerStateRequiresUpdate>* const&);
 
 // @f4 0x140aa0660  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<RolloverSuppressedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<RolloverSuppressedEvent>* const&);
 
 // @f4 0x140aa06c0  bscore/BSTArray.inl:602

@@ -3720,11 +3720,9 @@ uint32_t BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_Add(SmallPoint
 }   // namespace ns_BSTArray_TBO_InstanceData_BSTSmallArrayHeapAllocator_512_Add
 
 // @f4 0x1404295b0  bscore/BSTArray.inl:602
-// src: RTTI (class key)
 template unsigned int BSTArray<TESBoundObject*, BSScrapArrayAllocator>::Add(TESBoundObject*&&);
 
 // @f4 0x140429610  bscore/BSTArray.inl:602
-// BSTTuple<bhkNPCollisionObject*,bhkNPCollisionObject*>
 template unsigned int BSTArray<BSTTuple<bhkNPCollisionObject*,bhkNPCollisionObject*>, BSScrapArrayAllocator>::Add(BSTTuple<bhkNPCollisionObject*,bhkNPCollisionObject*>&&);
 
 // @f4 0x140429670  bscore/BSTArray.inl:602
@@ -11200,7 +11198,6 @@ hknpEvent* computeEnd_14042f980(hknpEventHandlerInput* source, hknpEvent* out)
 }   // namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpEventHandlerInput_hknpEvent_call
 
 // @f4 0x14042f990  bscore/BSTArray.inl:308
-// Returns an iterator one past the last element of a pointer array, or a null iterator when the array is empty. Name unknown.
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
 template BSTArrayIterator<BSTEventSink<ActorValueEvents::ActorValueChangedEvent>*> BSTArray<BSTEventSink<ActorValueEvents::ActorValueChangedEvent>*, BSTArrayHeapAllocator>::end();
 

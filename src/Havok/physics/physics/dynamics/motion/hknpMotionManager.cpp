@@ -1484,7 +1484,6 @@ struct hknpMotion {
     uint64_t f[16];
 };
 }   // namespace ns_hkArrayBase_hknpMotion_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1417606e0)
 template void hkArrayBase<ns_hkArrayBase_hknpMotion_clearAndDeallocate::hknpMotion>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141760740  Havok/common/base/container/array/hkarray.inl:76
@@ -1630,7 +1629,6 @@ struct hknpMotion {
     uint64_t f[16];
 };
 }   // namespace ns_hkArray_hknpMotion_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x140060630 (twin 0x141760a90)
 template void hkArray<ns_hkArray_hknpMotion_hkContainerHeapAllocator_clearAndDeallocate::hknpMotion, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141760ba0  Havok/common/base/container/array/hkarray.h:345
@@ -1653,5 +1651,4 @@ struct CellData {
 template void hkArray<ns_hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap::CellData, hkContainerHeapAllocator>::swap(hkArray<ns_hkArray_hknpMotionManager_CellData_hkContainerHeapAllocator_swap::CellData,hkContainerHeapAllocator>&);
 
 // @f4 0x141760df0  Havok/common/base/types/hkBaseTypes.h:868
-// src: PC_PDB_2019 0x141760df0  hkPadSpu<hknpMotionId*>::val
 template hknpMotionId*hkPadSpu<hknpMotionId *>::val() const;

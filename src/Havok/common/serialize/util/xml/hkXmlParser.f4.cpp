@@ -377,7 +377,6 @@ namespace hkXmlParser
 	};
 }
 }   // namespace ns_hkArrayBase_hkXmlParser_Attribute_clearAndDeallocate
-// src: PC_PDB_2019 0x141945e80
 template void hkArrayBase<ns_hkArrayBase_hkXmlParser_Attribute_clearAndDeallocate::hkXmlParser::Attribute>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141946120  Havok/common/base/container/array/hkarray.inl:90
@@ -405,7 +404,6 @@ namespace hkXmlParser
 	};
 }
 }   // namespace ns_hkArray_clearAndDeallocate_hkXmlParser
-// src: PC_PDB_2019 0x141946210
 template void hkArray<ns_hkArray_clearAndDeallocate_hkXmlParser::hkXmlParser::Attribute, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141946390  Havok/common/base/container/array/hkarray.h:345

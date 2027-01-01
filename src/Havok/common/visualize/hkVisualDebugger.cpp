@@ -1025,7 +1025,6 @@ void hkArrayBase_hkProcessContext_clearAndDeallocate(ValueBuffer* buffer, hkMemo
 }   // namespace ns_hkArrayBase_hkProcessContext_clearAndDeallocate
 
 // @f4 0x1419c7440  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1419c7440)
 template void hkArrayBase<hkVisualDebuggerClient>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419c74a0  Havok/common/base/container/array/hkarray.inl:169
@@ -1034,7 +1033,6 @@ struct hkVisualDebuggerTrackedObject {
     uint64_t f[3];   // size 0x18
 };
 }   // namespace ns_hkArrayBase_hkVisualDebuggerTrackedObject_clearAndDeallocate
-// src: PC_PDB_2019 0x1419c74a0
 template void hkArrayBase<ns_hkArrayBase_hkVisualDebuggerTrackedObject_clearAndDeallocate::hkVisualDebuggerTrackedObject>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419c74f0  Havok/common/base/container/array/hkarray.inl:351
@@ -1047,7 +1045,6 @@ struct hkVisualDebuggerTrackedObject
 	char m_pad[24];
 };
 }   // namespace ns_hkArrayBase_hkVisualDebuggerTrackedObject_expandOne
-// src: PC_PDB_2019 0x1419c7560
 template ns_hkArrayBase_hkVisualDebuggerTrackedObject_expandOne::hkVisualDebuggerTrackedObject& hkArrayBase<ns_hkArrayBase_hkVisualDebuggerTrackedObject_expandOne::hkVisualDebuggerTrackedObject>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x1419c75b0  Havok/common/base/container/array/hkarray.inl:361

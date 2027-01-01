@@ -2719,7 +2719,6 @@ void* TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESTopic_scalar_deleting_dtor
 
 // @f4 0x14061dad0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<TESTopicInfo*, BSTArrayHeapAllocator>::Add(TESTopicInfo* const&);
 
 // @f4 0x14061db30  bscore/BSTObjectArena.h:176
@@ -2827,7 +2826,6 @@ void BSSimpleList_TESTopic_ptr::BSSimpleList_TESTopic_AddTail(void* const& item,
 }   // namespace ns_BSSimpleList_TESTopic_AddTail
 
 // @f4 0x14061dcd0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 template unsigned int BSTArray<TESTopicInfo*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14061dd10  bscore/BSTScatterTable.h:1665

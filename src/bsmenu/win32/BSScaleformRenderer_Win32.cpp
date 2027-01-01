@@ -726,7 +726,6 @@ bool IsInArray(BSTEventSinkSFRendererInitializedEventPtrArray& arArray, BSTEvent
 template BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x14204de80  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 template BSTEventSource<SFRendererInitializedEvent>::BSTEventSource();
 
 // @f4 0x14204df30  Scaleform/src/kernel/SF_RefCount.h:397
@@ -1840,11 +1839,9 @@ void* Scaleform_Render_RenderBuffer_RenderTargetData_scalar_deleting_dtor(Render
 }   // namespace ns_Scaleform_Render_RenderBuffer_RenderTargetData_scalar_deleting_dtor
 
 // @f4 0x14204ebf0  bscore/BSTArray.inl:584
-// src: PC_PDB_2019 0x14204ebf0
 template unsigned int BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SFRendererInitializedEvent>* const&);
 
 // @f4 0x14204ec50  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 template unsigned int BSTArray<BSTEventSink<SFRendererInitializedEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14204ecb0  Scaleform/src/render/Render_Image.h:1157

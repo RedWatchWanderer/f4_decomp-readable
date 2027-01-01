@@ -258,7 +258,6 @@ namespace BSThreadEvent { struct ThreadEvent; }
 template BSTArray<BSTEventSink<BSThreadEvent::ThreadEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x141b1d2a0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace BSThreadEvent { struct ThreadEvent; }
 template BSTEventSource<BSThreadEvent::ThreadEvent>::BSTEventSource();
 

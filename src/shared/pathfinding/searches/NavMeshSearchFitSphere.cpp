@@ -1747,7 +1747,6 @@ uint32_t BSTArray_Add_BSFastNavmeshTriLocation_24(SmallArray* pThis, uint64_t* a
 }   // namespace ns_BSTArray_Add_AStarNode_BSFastNavmeshTriLocation_24
 
 // @f4 0x140787bf0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<void*, BSTArrayHeapAllocator>::Add(void* const&);
 
 // @f4 0x140787c50  bscore/BSTArray.inl:584

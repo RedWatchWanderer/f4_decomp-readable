@@ -5338,7 +5338,6 @@ void* ActorValue_QLOCKPICKING()
 }
 
 // @f4 0x140343b60  bscore/bstevent.h:131
-// A list of pointers held in the engine's growable array.
 namespace DoorLockpick { struct Event; }
 template void BSTEventSource<DoorLockpick::Event>::RegisterSink(BSTEventSink<DoorLockpick::Event>*);
 

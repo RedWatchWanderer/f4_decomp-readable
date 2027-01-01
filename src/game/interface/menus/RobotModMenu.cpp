@@ -7017,11 +7017,9 @@ void *ObjectStub::RobotModMenu_scalar_deleting_dtor(unsigned int flag)
 }
 
 // @f4 0x140bb51e0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<ActorCPMEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ActorCPMEvent>* const&);
 
 // @f4 0x140bb5240  bscore/BSTArray.inl:602
-// BSTTuple<uint,float>
 template unsigned int BSTArray<BSTTuple<unsigned int,float>, BSScrapArrayAllocator>::Add(BSTTuple<unsigned int,float>&&);
 
 // @f4 0x140bb52a0  bscore/BSTArray.inl:602
@@ -7042,7 +7040,6 @@ uint32_t BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Add(Po
 }   // namespace ns_BSTObjectArena_BuildABot_ModTreeNode_BSTObjectArenaScrapAlloc_32_Add
 
 // @f4 0x140bb5330  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 template unsigned int BSTArray<BSTEventSink<ActorCPMEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140bb5370  bscore/BSTArray.inl:731

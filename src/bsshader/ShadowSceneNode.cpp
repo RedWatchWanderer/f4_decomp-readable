@@ -3675,19 +3675,15 @@ bool ShadowSceneNode_UpdateQueuedObjectLightingListT_0(BSFadeNode* apFadeNode, L
 }   // namespace ns_ShadowSceneNode_UpdateQueuedObjectLightingListT_0
 
 // @f4 0x142816830  bscore/BSScrapArray.inl:23
-// Two pointers and a count, then a member at +0x18.  src: reasoned name
 template BSScrapArray<BSMultiBoundRoom*>::BSScrapArray();
 
 // @f4 0x142816860  bscore/BSScrapArray.inl:23
-// Two pointers and a count, then a member at +0x18.  src: reasoned name
 template BSScrapArray<BSPortal*>::BSScrapArray();
 
 // @f4 0x142816890  bscore/BSTArray.inl:43
-// Two pointers and a count, then a member at +0x18.  src: reasoned name
 template BSTArray<BSMultiBoundRoom*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x1428168c0  bscore/BSTArray.inl:43
-// Two pointers and a count, then a member at +0x18.  src: reasoned name
 template BSTArray<BSPortal*, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x1428168f0  bscore/BSTArray.inl:43

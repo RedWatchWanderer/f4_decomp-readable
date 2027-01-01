@@ -1093,7 +1093,6 @@ void* DialogueResponse_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
 }
 
 // @f4 0x140ca1890  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<DialogueResponse*, BSTArrayHeapAllocator>::Add(DialogueResponse* const&);
 
 // @f4 0x140ca18f0  bscore/BSTArray.inl:731

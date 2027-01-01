@@ -3551,11 +3551,9 @@ void hkVector4f_setW(float* dst, const float* src)
 }
 
 // @f4 0x1407db430  Havok/common/base/types/hkrefptr.inl:127
-// Holds the pointer this accessor returns.
 template hknpMotionPropertiesLibrary*hkRefPtr<hknpMotionPropertiesLibrary>::val() const;
 
 // @f4 0x1407db440  Havok/common/base/types/hkhandle.h:67
-// Holds the word this accessor returns.
 template unsigned short hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>::value() const;
 
 // @f4 0x142a68260  bscore/bscoremath.h:47

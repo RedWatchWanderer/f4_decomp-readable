@@ -2077,7 +2077,6 @@ template unsigned int BSTArray<BSTArray<BSNavmeshInfo*,BSTArrayHeapAllocator>*, 
 template unsigned int BSTArray<BSNavmeshInfo*, BSScrapArrayAllocator>::Add(BSNavmeshInfo* const&);
 
 // @f4 0x140753190  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSNavmeshInfo*, BSTArrayHeapAllocator>::Add(BSNavmeshInfo* const&);
 
 // @f4 0x1407531f0  bscore/BSTArray.inl:584

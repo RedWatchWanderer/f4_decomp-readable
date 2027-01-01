@@ -4792,7 +4792,6 @@ void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(unsigned char*
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x1400364e0  bscore/BSTArray.inl:1040
-// A dynamic array of pointers: the heap block followed by the element count.
 template void BSTArray<BGSKeyword const*, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140036550  bscore/BSTArray.inl:1040
@@ -5079,7 +5078,6 @@ void** BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32::BSTObjectArena_
 }   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve
 
 // @f4 0x140036a90  bscore/BSTArray.inl:451
-// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
 template bool BSTArray<unsigned int, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140036ad0  bscore/BSTArray.inl:451

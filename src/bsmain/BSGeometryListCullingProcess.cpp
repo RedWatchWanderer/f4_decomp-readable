@@ -485,7 +485,6 @@ uint32_t BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometry(PointerArray* 
 }   // namespace ns_BSTArray_NiAVObject_BSTArrayHeapAllocator_Add_BSGeometry
 
 // @f4 0x1429781a0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<NiAVObject*, BSTArrayHeapAllocator>::Add(NiAVObject*&&);
 
 // @f4 0x142978200  bscore/BSTArray.inl:584

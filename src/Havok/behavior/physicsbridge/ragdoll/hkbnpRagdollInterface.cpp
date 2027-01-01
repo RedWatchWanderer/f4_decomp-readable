@@ -1558,7 +1558,6 @@ void hkbnpRagdollInterface_operator_delete(GameObject* object, uint64_t index)
 template hkArray<hkReferencedObject*,hkContainerHeapAllocator>& hkArray<hkReferencedObject*, hkContainerHeapAllocator>::operator=(const hkArray<hkReferencedObject*,hkContainerHeapAllocator>&);
 
 // @f4 0x141738ac0  Havok/common/base/types/hkrefptr.inl:73
-// src: PC_PDB_2019 0x14165cd30 (twin 0x141738ac0)
 template void hkRefPtr<hkbnpPhysicsInterface>::operator=(const hkRefPtr<hkbnpPhysicsInterface>&);
 
 // @f4 0x141738bc0
@@ -1654,7 +1653,6 @@ template hkRefPtr<hkReferencedObject>& hkArrayBase<hkRefPtr<hkReferencedObject> 
 template void hkArrayBase<hkLocalFrame*>::_pushBack(hkMemoryAllocator&, hkLocalFrame* const&);
 
 // @f4 0x141738f00  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 template void hkArrayBase<hkReferencedObject*>::_pushBack(hkMemoryAllocator&, hkReferencedObject* const&);
 
 // @f4 0x141738f50  Havok/common/base/container/array/hkarray.inl:76
@@ -1673,7 +1671,6 @@ template void hkArray<hkLocalFrame*, hkContainerHeapAllocator>::clearAndDealloca
 template void hkArray<hkReferencedObject*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417391a0  Havok/common/base/container/array/hkarray.h:343
-// An object whose reference count lives in the low half of the word at +8.
 template void hkArray<hkRefPtr<hkReferencedObject>, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417392a0  Havok/common/base/container/array/hkarray.inl:119

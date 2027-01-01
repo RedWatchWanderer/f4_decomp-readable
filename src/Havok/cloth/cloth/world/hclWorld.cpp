@@ -1797,20 +1797,16 @@ template void hkArrayBase<hclAction const*>::_clearAndDeallocate(hkMemoryAllocat
 template void hkArrayBase<hclCollidable const*>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141dd1520  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 template void hkArrayBase<hclClothInstance*>::_pushBack(hkMemoryAllocator&, hclClothInstance* const&);
 
 // @f4 0x141dd1570  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 class hclWorldListener;
 template void hkArrayBase<hclWorldListener*>::_pushBack(hkMemoryAllocator&, hclWorldListener* const&);
 
 // @f4 0x141dd15c0  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 template void hkArrayBase<hclAction const*>::_pushBack(hkMemoryAllocator&, const hclAction* const&);
 
 // @f4 0x141dd1610  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 template void hkArrayBase<hclCollidable const*>::_pushBack(hkMemoryAllocator&, const hclCollidable* const&);
 
 // @f4 0x141dd1660  Havok/common/base/container/array/hkarray.inl:274

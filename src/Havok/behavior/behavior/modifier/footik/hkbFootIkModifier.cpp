@@ -1351,7 +1351,6 @@ struct InternalLegData {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_hkbFootIkModifier_InternalLegData_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141edd130)
 template void hkArrayBase<ns_hkArrayBase_hkbFootIkModifier_InternalLegData_clearAndDeallocate::InternalLegData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141edd190  Havok/common/base/container/array/hkarray.inl:169
@@ -1481,7 +1480,6 @@ struct InternalLegData {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkbFootIkModifier_InternalLegData
-// src: PC_PDB_2019 0x140060630 (twin 0x141edd460)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkbFootIkModifier_InternalLegData::InternalLegData, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141edd4c0  Havok/common/base/container/array/hkarray.h:343
@@ -1500,7 +1498,6 @@ struct Leg
 	}
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkbFootIkModifier_Leg
-// src: PC_PDB_2019 0x141edd4c0
 template void hkArray<ns_hkArray_clearAndDeallocate_hkbFootIkModifier_Leg::Leg, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141edd590  Havok/common/base/container/array/hkarray.inl:99

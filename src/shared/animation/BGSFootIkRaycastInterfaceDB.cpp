@@ -3926,7 +3926,6 @@ void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hk
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2
 
 // @f4 0x14080ac10  bscore/BSTArray.inl:380
-// src: PC_PDB_2019 0x14080ac10
 template bool BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x14080ad50  shared/animation/BGSFootIkRaycastInterfaceDB.cpp:292

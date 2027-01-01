@@ -631,7 +631,6 @@ QuestMarker* BSGFxDisplayObject_AddChild_HUDFloatingQuestMarkers(void* parent, B
 template BSScrapArray<HUDMarkerData*>::BSScrapArray(unsigned int);
 
 // @f4 0x140a37a90  bscore/BSScrapArray.inl:35
-// Scrap-heap block of a BSScrapArray.
 namespace ns_BSScrapArray_HUDFloatingQuestMarkers_QuestMarker_ctor { class QuestMarker; }   // HUDFloatingQuestMarkers::QuestMarker
 template BSScrapArray<ns_BSScrapArray_HUDFloatingQuestMarkers_QuestMarker_ctor::QuestMarker*>::BSScrapArray(unsigned int);
 
@@ -639,7 +638,6 @@ template BSScrapArray<ns_BSScrapArray_HUDFloatingQuestMarkers_QuestMarker_ctor::
 template BSTArray<HUDMarkerData*, BSScrapArrayAllocator>::BSTArray(unsigned int);
 
 // @f4 0x140a37b70  bscore/BSTArray.inl:56
-// Constructors and array helpers that are not declared in the shared headers yet.
 namespace ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_ctor { class QuestMarker; }   // HUDFloatingQuestMarkers::QuestMarker
 template BSTArray<ns_BSTArray_HUDFloatingQuestMarkers_QuestMarker_BSScrapArrayAllocator_ctor::QuestMarker*, BSScrapArrayAllocator>::BSTArray(unsigned int);
 

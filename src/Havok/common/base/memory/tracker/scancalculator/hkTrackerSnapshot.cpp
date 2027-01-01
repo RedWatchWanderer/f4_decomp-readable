@@ -429,7 +429,6 @@ struct ClassAlloc {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141abc2d0)
 template void hkArrayBase<ns_hkArrayBase_hkDefaultMemoryTracker_ClassAlloc_clearAndDeallocate::ClassAlloc>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141abc330  Havok/common/base/container/array/hkarray.inl:361

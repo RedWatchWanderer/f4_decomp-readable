@@ -663,7 +663,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkPackfileData_scalar_deleting_dtor
 
 // @f4 0x141940380  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141940380)
 template void hkArrayBase<hkPackfileData::Chunk>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419403e0  Havok/common/base/container/array/hkarray.inl:169
@@ -672,7 +671,6 @@ struct Export {
     uint64_t f[2];
 };
 }   // namespace ns_hkArrayBase_hkResource_Export_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1419403e0)
 template void hkArrayBase<ns_hkArrayBase_hkResource_Export_clearAndDeallocate::Export>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141940440  Havok/common/base/container/array/hkarray.inl:169
@@ -681,7 +679,6 @@ struct Import {
     uint64_t f[2];
 };
 }   // namespace ns_hkArrayBase_hkResource_Import_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141940440)
 template void hkArrayBase<ns_hkArrayBase_hkResource_Import_clearAndDeallocate::Import>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419404a0  Havok/common/base/container/array/hkarray.inl:76
@@ -701,7 +698,6 @@ struct Import {
 template hkResult hkArrayBase<ns_hkArrayBase_hkResource_Import_reserve::Import>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141940590  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x141940590)
 template void hkArray<hkPackfileData::Chunk, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419405f0  Havok/common/base/container/array/hkarray.h:343
@@ -710,7 +706,6 @@ struct Export {
     uint64_t f[2];
 };
 }   // namespace ns_hkArray_hkResource_Export_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x140060630 (twin 0x1419405f0)
 template void hkArray<ns_hkArray_hkResource_Export_hkContainerHeapAllocator_clearAndDeallocate::Export, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141940650  Havok/common/base/container/array/hkarray.h:343
@@ -719,7 +714,6 @@ struct Import {
     uint64_t f[2];
 };
 }   // namespace ns_hkArray_hkResource_Import_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x140060630 (twin 0x141940650)
 template void hkArray<ns_hkArray_hkResource_Import_hkContainerHeapAllocator_clearAndDeallocate::Import, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141940710  Havok/common/base/container/array/hkarray.inl:137

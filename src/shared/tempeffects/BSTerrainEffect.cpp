@@ -1721,7 +1721,6 @@ PhysicsWorldHandler* PhysicsWorldHandler_scalar_deleting_dtor(PhysicsWorldHandle
 }   // namespace ns_PhysicsWorldHandler_scalar_deleting_dtor
 
 // @f4 0x14073d0e0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<PositionPlayerEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PositionPlayerEvent>* const&);
 
 // @f4 0x14073d2c0  bscore/BSTArray.inl:731

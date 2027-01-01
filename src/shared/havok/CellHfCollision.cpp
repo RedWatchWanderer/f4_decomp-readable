@@ -3075,7 +3075,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hknpPhysicsSystemData_scalar_deleting_dtor
 
 // @f4 0x14005f300  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 template unsigned int BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14005f340  bscore/BSTArray.inl:731
@@ -3085,7 +3084,6 @@ template unsigned int BSTArray<hkRefPtr<hknpShape const>, BSTArrayHeapAllocator>
 template void BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14005f400  bscore/BSTArray.inl:1452
-// src: PC_PDB_2019 0x14005f400
 template void BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14005f450  gamebryo/corelibs/nimain/NiQuaternion.inl:184
@@ -3311,7 +3309,6 @@ struct hknpMotionCinfo {
     uint64_t f[14];   // size 0x70
 };
 }   // namespace ns_hkArrayBase_hknpMotionCinfo_clearAndDeallocate
-// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 template void hkArrayBase<ns_hkArrayBase_hknpMotionCinfo_clearAndDeallocate::hknpMotionCinfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14005f940  Havok/common/base/container/array/hkarray.inl:169
@@ -3436,7 +3433,6 @@ template class hkArrayBase<hknpConstraintCinfo>;
 }   // namespace ns_hkArrayBase_hknpConstraintCinfo_clearAndDeallocate
 
 // @f4 0x14005fae0  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x14005fae0
 template void hkArrayBase<hknpMaterial>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14005fb70  Havok/common/base/container/array/hkarray.inl:169
@@ -3445,7 +3441,6 @@ struct hknpMotionProperties {
     uint64_t f[8];
 };
 }   // namespace ns_hkArrayBase_hknpMotionProperties_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x14005fb70)
 template void hkArrayBase<ns_hkArrayBase_hknpMotionProperties_clearAndDeallocate::hknpMotionProperties>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14005fbd0  Havok/common/base/container/array/hkarray.inl:361
@@ -3768,7 +3763,6 @@ void hkArrayBase<hknpConstraintCinfo>::clear() {
 template void hkArrayBase<hknpMaterial>::clear();
 
 // @f4 0x140060140  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060140
 template void hkArray<unsigned short, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1400601a0  Havok/common/base/container/array/hkarray.h:343
@@ -3916,8 +3910,6 @@ void hkArray_hknpMotionCinfo_hkContainerHeapAllocator_clearAndDeallocate(hkArray
 }   // namespace ns_hkArray_hknpMotionCinfo_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x140060400  Havok/common/base/container/array/hkarray.h:343
-// Havok array of reference-counted pointers: releases every element, newest first, then frees the
-// buffer unless the array does not own it.
 template void hkArray<hkRefPtr<hkReferencedObject const >, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1400604d0  Havok/common/base/container/array/hkarray.h:343
@@ -4042,7 +4034,6 @@ struct hknpMaterial
 	~hknpMaterial() {}
 };
 }   // namespace ns_hkArray_hknpMaterial_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x1400605a0
 template void hkArray<ns_hkArray_hknpMaterial_hkContainerHeapAllocator_clearAndDeallocate::hknpMaterial, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x140060630  Havok/common/base/container/array/hkarray.h:343

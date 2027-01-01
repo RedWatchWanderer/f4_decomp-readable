@@ -9217,7 +9217,6 @@ struct ProspectiveTransitionInfo { void* agent; void* collidable; };
 template void hkArrayBase<ns_hkArrayBase_hkbStateMachine_ProspectiveTransitionInfo_clearAndDeallocate::ProspectiveTransitionInfo>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14170fa80  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 class hkbAnimationBindingWithTriggers;
 template void hkArrayBase<hkbAnimationBindingWithTriggers*>::_pushBack(hkMemoryAllocator&, hkbAnimationBindingWithTriggers* const&);
 

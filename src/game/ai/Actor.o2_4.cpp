@@ -5588,7 +5588,6 @@ uint64_t ReadSharedQwordSlot298() {
 }   // namespace ns_ActorValue_QWEAP_RELOAD_SPEED_MULT
 
 // @f4 0x140df0630  bscore/bstevent.h:131
-// A list of pointers held in the engine's growable array.
 template void BSTEventSource<BSMovementDataChangedEvent>::RegisterSink(BSTEventSink<BSMovementDataChangedEvent>*);
 
 // @f4 0x140df07e0  bscore/bstevent.h:131

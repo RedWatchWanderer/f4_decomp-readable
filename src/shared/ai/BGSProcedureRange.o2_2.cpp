@@ -357,7 +357,6 @@ BSContainer::ForEachResult BSContainer::HashMapDeleter<BSPointerHandle<Actor>, R
 }   // namespace ns_BSContainer_HashMapDeleter_operator_call_RangeLeaderInfo
 
 // @f4 0x140021c40  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate>*, BSTArrayHeapAllocator>::Add(BSTEventSink<MovementMessageUpdateRequestImmediate>* const&);
 
 // @f4 0x140021ca0  bscore/BSTArray.inl:584

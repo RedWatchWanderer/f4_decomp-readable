@@ -6368,8 +6368,6 @@ struct StringEntry {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_BSTArray_ctor_ReadableStringTable
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
 template BSTArray<ns_BSTArray_ctor_ReadableStringTable::StringEntry, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x142714520  bscore/bstscraphashmap.h:61

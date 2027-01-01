@@ -1035,7 +1035,6 @@ struct EdgeInfo
 	char m_pad[48];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkgpCgoInternal_EdgeInfo_hkContainerHeapAllocator_hkgpCgo_2
-// src: PC_PDB_2019 0x14197f110
 template void hkArray<ns_hkArray_clearAndDeallocate_hkgpCgoInternal_EdgeInfo_hkContainerHeapAllocator_hkgpCgo_2::EdgeInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14197f170  Havok/common/base/container/array/hkarray.h:343
@@ -1044,7 +1043,6 @@ struct HTriangle {
     uint64_t f[1];   // size 0x8
 };
 }   // namespace ns_hkArray_clearAndDeallocate_HTriangle
-// The heap every array's block comes from: an object with a virtual free entry.
 template void hkArray<ns_hkArray_clearAndDeallocate_HTriangle::HTriangle, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14197f1d0  Havok/common/base/container/array/hkarray.h:343
@@ -1101,7 +1099,6 @@ struct Set {
     uint64_t f[1];   // size 0x8
 };
 }   // namespace ns_hkArray_hkgpCgoInternal_Set_hkContainerHeapAllocator_clearAndDeallocate
-// The heap every array's block comes from: an object with a virtual free entry.
 template void hkArray<ns_hkArray_hkgpCgoInternal_Set_hkContainerHeapAllocator_clearAndDeallocate::Set, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14197f290  Havok/common/base/container/array/hkarray.h:343
@@ -1111,7 +1108,6 @@ struct TriangleInfo
 	char m_pad[64];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_TriangleInfo
-// src: PC_PDB_2019 0x14197f290
 template void hkArray<ns_hkArray_clearAndDeallocate_TriangleInfo::TriangleInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14197f2f0  Havok/common/base/container/array/hkarray.h:343
@@ -1123,7 +1119,6 @@ struct VertexInfo {
 };
 }
 }   // namespace ns_hkArray_clearAndDeallocate_VertexInfo
-// src: PC_PDB_2019 0x14197f2f0
 template void hkArray<ns_hkArray_clearAndDeallocate_VertexInfo::hkgpCgoInternal::VertexInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14197f370  Havok/common/base/container/array/hkarray.h:352

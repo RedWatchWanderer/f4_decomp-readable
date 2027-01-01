@@ -564,7 +564,6 @@ struct NonLifoFree {
     uint64_t f[3];   // size 0x18
 };
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkLifoAllocator
-// src: PC_PDB_2019 0x1415075b0
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hkLifoAllocator::NonLifoFree>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141507600  Havok/common/base/container/array/hkarray.inl:418

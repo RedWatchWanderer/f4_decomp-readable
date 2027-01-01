@@ -974,12 +974,10 @@ void* PooledObject_DeletingDestructor(void* object, unsigned int flags)
 }   // namespace ns_HUDExperienceMeter_scalar_deleting_dtor
 
 // @f4 0x140a2fa90  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template<class T0> class BSTValueRequestEvent;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ExperienceMeterDisplayEvent>>* const&);
 
 // @f4 0x140a2faf0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<ExperienceMeterDisplayEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ExperienceMeterDisplayEvent>* const&);
 
 // @f4 0x140a2fb50  bscore/BSTArray.inl:731

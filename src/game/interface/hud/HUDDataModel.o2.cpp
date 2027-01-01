@@ -2672,7 +2672,6 @@ class VATSCommandTargetEvent;
 template void BSTEventSource<VATSCommandTargetEvent>::RegisterSink(BSTEventSink<VATSCommandTargetEvent>*);
 
 // @f4 0x140a61d90  bscore/bstevent.h:131
-// A list of pointers held in the engine's growable array.
 class VATSForcedEnemyHealthPercentEvent;
 template void BSTEventSource<VATSForcedEnemyHealthPercentEvent>::RegisterSink(BSTEventSink<VATSForcedEnemyHealthPercentEvent>*);
 

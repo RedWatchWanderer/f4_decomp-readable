@@ -1790,11 +1790,9 @@ void* HUDExplosivesDataModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_HUDExplosivesDataModel_scalar_deleting_dtor
 
 // @f4 0x140a33430  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ExplosiveIndicatorResultEvent>>* const&);
 
 // @f4 0x140a33490  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<ExplosiveIndicatorResultEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ExplosiveIndicatorResultEvent>* const&);
 
 // @f4 0x140a334f0  bscore/BSTArray.inl:584

@@ -2451,7 +2451,6 @@ struct Member {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_hkTrackerTypeLayout_Member_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141ac0620)
 template void hkArrayBase<ns_hkArrayBase_hkTrackerTypeLayout_Member_clearAndDeallocate::Member>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ac0680  Havok/common/base/container/array/hkarray.inl:361
@@ -2616,7 +2615,6 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hkMemoryTracker
 
 // @f4 0x141ac09b0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x141ac09b0)
 struct hkTrackerLayoutBlock;
 template void hkArray<hkTrackerLayoutBlock const*, hkContainerTempAllocator>::clearAndDeallocate();
 
@@ -2626,7 +2624,6 @@ struct Member {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkTrackerTypeLayout
-// src: PC_PDB_2019 0x140060630 (twin 0x141ac0a10)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkTrackerTypeLayout::Member, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ac0a70  Havok/common/base/container/array/hkarray.h:351

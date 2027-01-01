@@ -526,7 +526,6 @@ LocalHashSlot* hkArrayBase_hkMeshVertexBuffer_reserve(LocalHashTable* table, Loc
 template void hkArrayBase<hkMeshVertexBuffer*>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x141ac2f00  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x141ac2f00)
 template void hkArray<hkMeshVertexBuffer*, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141ac2f60  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshBody.h:73
@@ -878,7 +877,6 @@ hkMeshVertexBuffer* hkMemoryMeshBody::getVertexBuffer(int sectionIndex)
 }   // namespace ns_hkMemoryMeshBody_getVertexBuffer
 
 // @f4 0x141ac30c0  Havok/common/base/container/array/hkarray.inl:236
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
 template int hkArrayBase<hkMeshVertexBuffer*>::indexOf(hkMeshVertexBuffer* const&, int, int) const;
 
 // @f4 0x141ac3100  Havok/common/base/container/array/hkarray.h:345

@@ -1262,7 +1262,6 @@ void* ActorCause_scalar_deleting_dtor(void* self, unsigned int flags)
 }   // namespace ns_ActorCause_scalar_deleting_dtor
 
 // @f4 0x14069ab20  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<ActorCause*, BSTArrayHeapAllocator>::Add(ActorCause* const&);
 
 // @f4 0x14069ab80  bscore/BSTArray.inl:731

@@ -8625,9 +8625,6 @@ void BSTArray<MovementEntry, BSScrapArrayAllocator>::ConstructItems<const Moveme
 
 // @f4 0x140856ae0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_CombatNavmeshSearchNode {
-// src: PC_PDB_2019 0x140856ae0
-// BSTArray<CombatNavmeshSearchNode,BSTArrayHeapAllocator>::ConstructItems<CombatNavmeshSearchNode const&>
-// (Game/AI/Combat/CombatBehaviorChargingMovement.cpp)
 
 struct BSFastNavmeshTriHandle {
     BSNavmesh* pNavMesh;

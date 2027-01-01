@@ -864,8 +864,6 @@ struct XAUDIO2_SEND_DESCRIPTOR {
     uint32_t f[3];   // size 0xc
 };
 }   // namespace ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor
-// Zeroes the three plain fields and constructs the embedded array.
-// src: reasoned name (list constructor)
 template BSTArray<ns_BSTArray_XAUDIO2_SEND_DESCRIPTOR_BSScrapArrayAllocator_ctor::XAUDIO2_SEND_DESCRIPTOR, BSScrapArrayAllocator>::BSTArray();
 
 // @f4 0x141af24f0  bscore/BSTArray.inl:43

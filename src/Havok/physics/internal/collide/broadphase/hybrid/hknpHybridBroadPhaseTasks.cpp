@@ -1284,7 +1284,6 @@ struct TreePairState {
     uint64_t f[2];
 };
 }   // namespace ns_hkArrayBase_TreePairState_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x14191c6f0)
 template void hkArrayBase<ns_hkArrayBase_TreePairState_clearAndDeallocate::TreePairState>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14191c750  Havok/common/base/container/array/hkarray.inl:169

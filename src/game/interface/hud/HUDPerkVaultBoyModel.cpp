@@ -2947,7 +2947,6 @@ void* HUDPerkVaultBoyModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x140a7e1b0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<HUDPerkVaultBoyData>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HUDPerkVaultBoyData>* const&);
 
 // @f4 0x140a7e210  bscore/BSTArray.inl:584
@@ -2955,16 +2954,13 @@ template<class T0> class BSTValueRequestEvent;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim>>* const&);
 
 // @f4 0x140a7e270  bscore/BSTArray.inl:584
-// The array object: the heap block first, then the element count.
 template<class T0> class BSTValueRequestEvent;
 template unsigned int BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>* const&);
 
 // @f4 0x140a7e2d0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ShowingDialogueSpeechChallengeAnim>* const&);
 
 // @f4 0x140a7e330  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<ShowingVATSCritAnim>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ShowingVATSCritAnim>* const&);
 
 // @f4 0x140a7e390  bscore/BSTObjectArena.h:176
@@ -4908,7 +4904,6 @@ void BSTEventSource_RegisterSink_HUDPerkVaultBoySwfDisplayEvent(BSTEventSource* 
 }   // namespace ns_BSTEventSource_RegisterSink_HUDPerkVaultBoySwfDisplayEvent
 
 // @f4 0x140a80450  bscore/bstevent.h:131
-// A list of pointers held in the engine's growable array.
 template void BSTEventSource<ShowingDialogueSpeechChallengeAnim>::RegisterSink(BSTEventSink<ShowingDialogueSpeechChallengeAnim>*);
 
 // @f4 0x140a80600  bscore/bstevent.h:131

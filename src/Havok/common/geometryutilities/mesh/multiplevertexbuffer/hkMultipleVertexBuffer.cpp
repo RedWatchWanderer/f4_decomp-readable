@@ -1657,7 +1657,6 @@ struct ElementInfo {
     uint16_t f[1];   // size 0x2
 };
 }   // namespace ns_hkArray_clearAndDeallocate_ElementInfo
-// src: PC_PDB_2019 0x141f61a20
 template void hkArray<ns_hkArray_clearAndDeallocate_ElementInfo::ElementInfo, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f61a80  Havok/common/base/container/array/hkarray.h:343
@@ -1666,7 +1665,6 @@ struct LockedElement {
     uint8_t f[7];   // size 0x7
 };
 }   // namespace ns_hkArray_clearAndDeallocate_LockedElement
-// src: PC_PDB_2019 0x141f61a80
 template void hkArray<ns_hkArray_clearAndDeallocate_LockedElement::LockedElement, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f61ae0  Havok/common/base/container/array/hkarray.h:343
@@ -1788,7 +1786,6 @@ struct ElementInfo {
     uint16_t f[1];   // size 0x2
 };
 }   // namespace ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_copyFromArray
-// Havok: copies another array into this one (element type without trivial copy).
 template hkArrayBase<ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_copyFromArray::ElementInfo>& hkArrayBase<ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_copyFromArray::ElementInfo>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkMultipleVertexBuffer_ElementInfo_copyFromArray::ElementInfo>&, hkTrait::TraitBool<0>);
 
 // @f4 0x141f61d90  Havok/common/base/container/array/hkarray.inl:137

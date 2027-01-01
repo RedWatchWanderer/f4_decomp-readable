@@ -4228,7 +4228,6 @@ namespace SpellAttack { struct Event; }
 template unsigned int BSTArray<BSTEventSink<SpellAttack::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SpellAttack::Event>* const&);
 
 // @f4 0x140f486e0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<HeldStateHandler*, BSTArrayHeapAllocator>::Add(HeldStateHandler*&&);
 
 // @f4 0x140f48740  bscore/BSTArray.inl:584

@@ -1179,7 +1179,6 @@ void* ActorKnowledge_scalar_deleting_dtor(ActorKnowledge* apArg1, int apArg2)
 }   // namespace ns_ActorKnowledge_scalar_deleting_dtor
 
 // @f4 0x140f5eea0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 template unsigned int BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x140f5eee0  bscore/BSTArray.inl:731
@@ -1192,7 +1191,6 @@ template void BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::Clear(
 template void BSTArray<NiPointer<DetectionListener>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140f5f020  bscore/BSTArray.inl:1452
-// Object with an intrusive reference count at 0x08.
 template void BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x140f5f070  bscore/BSTArray.inl:1452

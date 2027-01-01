@@ -977,7 +977,6 @@ void* hkServerProcessHandler_scalar_deleting_dtor(hkServerProcessHandler* self, 
 template void hkArrayBase<hkProcess*>::_pushBack(hkMemoryAllocator&, hkProcess* const&);
 
 // @f4 0x141a78240  Havok/common/base/container/array/hkarray.inl:119
-// src: PC_PDB_2019 0x141a78240
 template hkArrayBase<hkProcessContext*>& hkArrayBase<hkProcessContext*>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<hkProcessContext*>&, hkTrait::TraitBool<1>);
 
 // @f4 0x141a78300  Havok/common/visualize/hkServerProcessHandler.h:50

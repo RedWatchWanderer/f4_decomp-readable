@@ -580,7 +580,6 @@ void CollectionAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream& arStream, u
 
 // @f4 0x1416f0c90  bscore/BSTObjectArena.h:207
 namespace ns_BSTObjectArena_Add_AnimationSpeedInformationTypes_AnimationStateAdjustment_float {
-// src: PC_PDB_2019 0x1416f0c90
 
 class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
@@ -2454,7 +2453,6 @@ struct RequestedSpeed {
     uint32_t f[1];   // size 0x4
 };
 }   // namespace ns_BSTArray_Add_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator
-// AnimationSpeedInformationTypes::RequestedSpeed
 template unsigned int BSTArray<ns_BSTArray_Add_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator::RequestedSpeed, BSScrapArrayAllocator>::Add(const ns_BSTArray_Add_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator::RequestedSpeed&);
 
 // @f4 0x1416f25d0  bscore/BSTArray.inl:731
@@ -2859,7 +2857,6 @@ uint64_t BSTArray_GetLast_BSTSmartPointer(uint64_t self)
 }
 
 // @f4 0x1416f2af0  bscore/BSTArray.inl:537
-// src: reasoned (an array of pointers: data at 0x00, size at 0x10)
 template const NiPoint2& BSTArray<NiPoint2, BSTArrayHeapAllocator>::GetLast() const;
 
 // @f4 0x1416f2b00  bscore/BSTScatterTable.h:236

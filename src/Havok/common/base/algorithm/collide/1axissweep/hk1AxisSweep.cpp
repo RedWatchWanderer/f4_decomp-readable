@@ -837,7 +837,6 @@ struct AabbInt {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x140060630 (twin 0x141985ef0)
 template void hkArray<ns_hkArray_hk1AxisSweep_AabbInt_hkContainerTempAllocator_clearAndDeallocate::AabbInt, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x141985f50  Havok/common/base/container/array/hkarray.h:343
@@ -846,7 +845,6 @@ struct SortData32 {
     uint64_t f;
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkRadixSort_SortData32_hkContainerTempAllocator
-// src: PC_PDB_2019 0x140060630 (twin 0x141985f50)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkRadixSort_SortData32_hkContainerTempAllocator::SortData32, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x141985fb0  Havok/common/base/container/array/hkarray.h:351

@@ -534,7 +534,6 @@ uint32_t KeywordEntryArray::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEac
 }   // namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEach_lambda_4031924e
 
 // @f4 0x1405a2170  bscore/BSTArray.inl:584
-// One element of the array: two words.  src: reasoned name
 template unsigned int BSTArray<CREATURE_SOUND, BSTArrayHeapAllocator>::Add(const CREATURE_SOUND&);
 
 // @f4 0x1405a21e0  bscore/BSTArray.inl:731

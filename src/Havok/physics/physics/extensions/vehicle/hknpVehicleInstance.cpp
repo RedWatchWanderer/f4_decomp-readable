@@ -5641,7 +5641,6 @@ struct CollisionDetectionWheelOutput {
     uint64_t f[8];
 };
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hknpVehicleWheelCollide
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141f9b8e0)
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hknpVehicleWheelCollide::CollisionDetectionWheelOutput>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f9b940  Havok/common/base/container/array/hkarray.inl:76
@@ -5720,7 +5719,6 @@ struct CollisionDetectionWheelOutput {
     uint64_t f[8];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hknpVehicleWheelCollide
-// src: PC_PDB_2019 0x140060630 (twin 0x141f9baa0)
 template void hkArray<ns_hkArray_clearAndDeallocate_hknpVehicleWheelCollide::CollisionDetectionWheelOutput, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f9bc30  Havok/common/base/container/array/hkarray.h:348

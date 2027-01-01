@@ -5216,7 +5216,6 @@ void* BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor(PendingSkinnedDec
 }   // namespace ns_BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor
 
 // @f4 0x140186eb0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class BGSDecalEmitter;
 template unsigned int BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>::Add(BGSDecalEmitter* const&);
 
@@ -7211,11 +7210,9 @@ class BGSDecalEmitter;
 template void BSTArray<BGSDecalEmitter*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140188470  bscore/BSTArray.inl:1040
-// src: RTTI (class key)
 template void BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140188550  bscore/BSTArray.inl:1040
-// src: RTTI (class key)
 template void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140188630  shared/misc/BGSDecalManager.h:364

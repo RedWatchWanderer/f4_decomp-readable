@@ -5994,7 +5994,6 @@ int BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Add(int64_t self,uint64_
 }
 
 // @f4 0x141d949a0  bscore/BSTArray.inl:731
-// An array of 8-byte items grown on demand; the element count lives in its base.
 template unsigned int BSTArray<bhkPhysicsSystem*, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141d94a40  bscore/BSTArray.inl:1188
@@ -7054,7 +7053,6 @@ struct Triangle {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArrayBase_hkGeometry_Triangle_isEmpty
-// A one-byte yes/no result returned by value.
 template hkBool hkArrayBase<ns_hkArrayBase_hkGeometry_Triangle_isEmpty::Triangle>::isEmpty() const;
 
 // @f4 0x141d957f0  Havok/geometry/internal/types/hkcdRay.h:136

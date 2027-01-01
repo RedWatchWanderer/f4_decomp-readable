@@ -2348,15 +2348,12 @@ void hkArrayBase_hkFindUniquePositionsUtil_Entry_clearAndDeallocate(ValueBuffer*
 }   // namespace ns_hkArrayBase_hkFindUniquePositionsUtil_Entry_clearAndDeallocate
 
 // @f4 0x141f17c10  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141f17c10)
 template void hkArrayBase<hkIntVector>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f17c70  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141f17c70)
 template void hkArrayBase<hkVector4d>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f17cd0  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141f17cd0)
 template void hkArrayBase<hkcdPlanarGeometryPredicates::Orientation>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f17d30  Havok/common/base/container/array/hkarray.inl:351
@@ -2754,15 +2751,12 @@ struct hkFindUniquePositionsUtil {
 template void hkArray<ns_hkArray_clearAndDeallocate_hkFindUniquePositionsUtil::hkFindUniquePositionsUtil::Entry, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f199c0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x141f199c0)
 template void hkArray<hkIntVector, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f19a20  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x141f19a20)
 template void hkArray<hkVector4d, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f19a80  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x141f19a80)
 template void hkArray<hkcdPlanarGeometryPredicates::Orientation, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f19af0  Havok/geometry/collide/datastructures/planar/predicates/hkcdPlanarGeometryPredicates.inl:257

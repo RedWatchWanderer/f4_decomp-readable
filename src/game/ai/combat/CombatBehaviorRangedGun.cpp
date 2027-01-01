@@ -8408,7 +8408,6 @@ char* CombatBehaviorContextChild_GetContext_CombatBehaviorContextGun()
 }   // namespace ns_CombatBehaviorContextChild_GetContext_CombatBehaviorContextGun
 
 // @f4 0x1408980c0  bscore/BSTArray.inl:537
-// src: reasoned name. A 16-byte item.
 template const BSTTuple<unsigned int,CombatBehaviorThread*>& BSTArray<BSTTuple<unsigned int,CombatBehaviorThread*>, BSTArrayHeapAllocator>::GetLast() const;
 
 // @f4 0x1408980d0  game/ai/combat/CombatState.h:126

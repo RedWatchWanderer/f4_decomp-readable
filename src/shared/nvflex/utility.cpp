@@ -1245,7 +1245,6 @@ void* hkGeometry::hkGeometry_scalar_deleting_dtor(unsigned flags) {
 template unsigned int BSTArray<int, BSTArrayHeapAllocator>::Add(int&&);
 
 // @f4 0x14027e9d0  bscore/BSTArray.inl:584
-// A growable array of 32-bit values: the heap block plus the element count.
 template unsigned int BSTArray<int, BSTArrayHeapAllocator>::Add(const int&);
 
 // @f4 0x14027ea30  bscore/BSTArray.inl:616
@@ -1338,7 +1337,6 @@ struct Triangle {
 template unsigned int BSTArray<ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add::Triangle, BSTArrayHeapAllocator>::Add(ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_Add::Triangle&&);
 
 // @f4 0x14027eb80  bscore/BSTArray.inl:584
-// NiPoint3
 template unsigned int BSTArray<NiPoint3, BSTArrayHeapAllocator>::Add(const NiPoint3&);
 
 // @f4 0x14027ec00  bscore/BSTArray.inl:616
@@ -1973,7 +1971,6 @@ template void hkArrayBase<ns_hkArrayBase_hkGeometry_Triangle_clearAndDeallocate:
 template void hkArrayBase<hkVector4f>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14027fe10  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 template void hkArrayBase<int>::_pushBack(hkMemoryAllocator&, const int&);
 
 // @f4 0x14027fe80  Havok/physics/physics/collide/shape/convex/triangle/hknpTriangleShape.inl:78
@@ -2251,7 +2248,6 @@ void hknpShapeCollector::prepareShape(int index)
 }   // namespace ns_hknpShapeCollector_prepareShape
 
 // @f4 0x140280850  Havok/common/base/container/array/hkarray.h:345
-// src: reasoned name unknown; kept as the placeholder.
 template void hkArray<int, hkContainerHeapAllocator>::pushBack(const int&);
 
 // @f4 0x1402808b0  Havok/physics/physics/collide/shape/hknpShapeCollector.inl:24

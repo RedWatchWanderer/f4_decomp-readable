@@ -2979,7 +2979,6 @@ void Array::BSTArray_PendingAudioIO_BSTArrayHeapAllocator_InitialReserve(uint32_
 }   // namespace ns_BSTArray_PendingAudioIO_BSTArrayHeapAllocator_InitialReserve
 
 // @f4 0x141ae5400  bscore/BSTArray.inl:763
-// BSTArrayBase with the insert entry point (not in the shared header yet).
 template bool BSTArray<unsigned int, BSScrapArrayAllocator>::Insert(unsigned int, unsigned int&&);
 
 // @f4 0x141ae5480  bsaudio/BSSoundMessageContainers.h:55

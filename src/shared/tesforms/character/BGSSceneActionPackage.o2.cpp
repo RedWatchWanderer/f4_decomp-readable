@@ -32,7 +32,6 @@ void AllocateSufficient_TESPackage_BSTArrayHeapAllocator(PointerArray* arArray, 
 }   // namespace ns_AllocateSufficient_TESPackage_BSTArrayHeapAllocator
 
 // @f4 0x14059caa0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 class TESPackage;
 template unsigned int BSTArray<TESPackage*, BSTArrayHeapAllocator>::Add(TESPackage* const&);
 

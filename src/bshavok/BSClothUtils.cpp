@@ -4291,7 +4291,6 @@ void* hclBuffer_prepareRuntimeBuffers(hclBuffer* object, void* buffer)
 }   // namespace ns_hclBuffer_prepareRuntimeBuffers
 
 // @f4 0x141db3200  Havok/common/base/container/array/hkarray.inl:76
-// src: modding community (Havok hkResult)
 template hkResult hkArrayBase<hclTransformSetUsage::TransformTracker>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x141db3250  Havok/common/base/container/array/hkarray.inl:310
@@ -4304,7 +4303,6 @@ template void hkArrayBase<hkMatrix4f>::_setSize(hkMemoryAllocator&, int, const h
 template void hkArrayBase<hkQsTransformf>::_setSize(hkMemoryAllocator&, int, const hkQsTransformf&);
 
 // @f4 0x141db3510  Havok/common/base/container/array/hkarray.inl:90
-// Transform tracker stored in the transform set usage array.  // src: PDB 1.10.155
 template void hkArrayBase<hclTransformSetUsage::TransformTracker>::clear();
 
 // @f4 0x141db3560  Havok/cloth/cloth/transformset/usage/hclTransformSetUsage.inl:66

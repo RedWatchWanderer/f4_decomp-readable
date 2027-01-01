@@ -19413,7 +19413,6 @@ void initializeUnwrapShapeCastFunctions(
 }   // namespace ns_initializeUnwrapShapeCastFunctions_hknpWorld
 
 // @f4 0x1414d2210  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 template void hkArrayBase<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant> >::_pushBack(hkMemoryAllocator&, const hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>&);
 
 // @f4 0x1414d2350  Havok/common/base/container/array/hkarray.inl:76
@@ -19946,7 +19945,6 @@ struct hkMassElement {
     uint64_t f[18];   // size 0x90
 };
 }   // namespace ns_hkArray_hkMassElement_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x0x
 template void hkArray<ns_hkArray_hkMassElement_hkContainerHeapAllocator_clearAndDeallocate::hkMassElement, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1414d2d50  Havok/common/base/container/array/hkarray.h:343
@@ -19956,7 +19954,6 @@ struct hknpBodyId
 	char m_pad[4];
 };
 }   // namespace ns_hkArray_hknpBodyId_hkContainerTempAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x0x
 template void hkArray<ns_hkArray_hknpBodyId_hkContainerTempAllocator_clearAndDeallocate::hknpBodyId, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x1414d2db0  Havok/common/base/container/array/hkarray.h:343
@@ -19966,7 +19963,6 @@ struct hknpBodyIdPair
 	char m_pad[8];
 };
 }   // namespace ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x1414d2db0
 template void hkArray<ns_hkArray_hknpBodyIdPair_hkContainerHeapAllocator_clearAndDeallocate::hknpBodyIdPair, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1414d2e10  Havok/common/base/container/array/hkarray.h:343
@@ -19975,7 +19971,6 @@ struct LinkedRange {
     uint64_t f[4];   // size 0x20
 };
 }   // namespace ns_hkArray_clearAndDeallocate_LinkedRange
-// src: PC_PDB_2019 0x1414d2e10
 template void hkArray<ns_hkArray_clearAndDeallocate_LinkedRange::LinkedRange, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1414d2e70  Havok/common/base/container/array/hkarray.h:343
@@ -19984,7 +19979,6 @@ struct hknpSolverSumVelocity {
     uint64_t f[4];   // size 0x20
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hknpSolverSumVelocity
-// src: PC_PDB_2019 0x1414d2e70
 template void hkArray<ns_hkArray_clearAndDeallocate_hknpSolverSumVelocity::hknpSolverSumVelocity, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1414d2ed0  Havok/common/base/container/array/hkarray.h:343
@@ -19993,7 +19987,6 @@ struct hknpSolverVelocity {
     uint64_t f[4];   // size 0x20
 };
 }   // namespace ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x1414d2ed0
 template void hkArray<ns_hkArray_hknpSolverVelocity_hkContainerHeapAllocator_clearAndDeallocate::hknpSolverVelocity, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1414d2fc0  Havok/physics/physics/collide/narrowphase/detector/hknpCollisionDetector.h:43
@@ -21369,7 +21362,6 @@ struct Range {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Range_getSize
-// src: PC_PDB_2019 0x1414d4390
 template int hkArrayBase<ns_hkArrayBase_hkBlockStreamBase_Range_getSize::Range>::getSize() const;
 
 // @f4 0x1414d43a0  Havok/common/base/container/array/hkarray.inl:41
@@ -21456,7 +21448,6 @@ struct ScheduledBodyChange {
     uint32_t f[3];   // size 0xc
 };
 }   // namespace ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_isEmpty
-// src: reasoned layout: a count at +8
 template hkBool hkArrayBase<ns_hkArrayBase_hknpBodyManager_ScheduledBodyChange_isEmpty::ScheduledBodyChange>::isEmpty() const;
 
 // @f4 0x1414d4440  Havok/common/base/container/array/hkarray.inl:59
@@ -21465,7 +21456,6 @@ struct TaskInfo {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArrayBase_hkTaskGraph_TaskInfo_isEmpty
-// src: reasoned layout: a count at +8
 template hkBool hkArrayBase<ns_hkArrayBase_hkTaskGraph_TaskInfo_isEmpty::TaskInfo>::isEmpty() const;
 
 // @f4 0x1414d4450  Havok/common/base/container/blockstream/hkBlockStreamBaseRange.inl:40

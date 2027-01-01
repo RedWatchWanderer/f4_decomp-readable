@@ -1481,7 +1481,6 @@ namespace ObjectiveState { struct Event; }
 template BSTArray<BSTEventSink<ObjectiveState::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x1405786b0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace ObjectiveState { struct Event; }
 template BSTEventSource<ObjectiveState::Event>::BSTEventSource();
 
@@ -1745,7 +1744,6 @@ void* TESQuestTarget_scalar_deleting_dtor(void* object, uint32_t flags)
 }
 
 // @f4 0x140578de0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace ObjectiveState { struct Event; }
 template unsigned int BSTArray<BSTEventSink<ObjectiveState::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<ObjectiveState::Event>* const&);
 
@@ -1753,7 +1751,6 @@ template unsigned int BSTArray<BSTEventSink<ObjectiveState::Event>*, BSTArrayHea
 template unsigned int BSTArray<TESQuestTarget*, BSScrapArrayAllocator>::Add(TESQuestTarget* const&);
 
 // @f4 0x140578ea0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<TESQuestTarget*, BSTArrayHeapAllocator>::Add(TESQuestTarget* const&);
 
 // @f4 0x140578f00  bscore/BSTArray.inl:731

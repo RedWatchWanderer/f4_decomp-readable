@@ -13094,7 +13094,6 @@ struct hknpCsContactJacRange
     uint8_t unknown000[0x50];
 };
 }   // namespace ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver_2
-// src: PDB 1.10.155 (names and layouts of this function and its classes)
 template ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver_2::hknpCsContactJacRange& hkArrayBase<ns_hkArrayBase_hknpCsContactJacRange_operator_index_hknpStreamContactSolver_2::hknpCsContactJacRange>::operator[](int);
 
 // @f4 0x1416d17e0  Havok/common/base/types/hkBaseTypes.h:759
@@ -13128,7 +13127,6 @@ void* hkPadSpu::getPtr() const
 }   // namespace ns_hkPadSpu_hknpModifierManager_operator_cast_hknpModifierManager
 
 // @f4 0x1416d1800  Havok/common/base/types/hkBaseTypes.h:878
-// src: PC_PDB_2019 0x1416d1800  hkPadSpu<hknpModifierManager*>::operator->
 template hknpModifierManager*hkPadSpu<hknpModifierManager *>::operator->() const;
 
 // @f4 0x1416d1810  Havok/common/base/container/blockstream/hkblockstream.inl:193

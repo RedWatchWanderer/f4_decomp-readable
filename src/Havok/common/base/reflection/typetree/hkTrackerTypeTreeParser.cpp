@@ -626,7 +626,6 @@ void hkArray_hkTrackerTypeTreeNode_hkContainerTempAllocator_dtor(hkArray_hkTrack
 template void hkArrayBase<hkTrackerTypeTreeNode const**>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141ac7730  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 template void hkArrayBase<hkTrackerTypeTreeNode const**>::_pushBack(hkMemoryAllocator&, const hkTrackerTypeTreeNode** const&);
 
 // @f4 0x141ac77c0  Havok/common/base/container/array/hkarray.h:343

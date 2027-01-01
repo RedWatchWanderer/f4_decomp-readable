@@ -121,6 +121,5 @@ void hkArrayBase_hkbEventPayload_clearAndDeallocate(ValueBuffer* buffer, Allocat
 }
 
 // @f4 0x141872380  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x141872380)
 class hkbEventPayload;
 template void hkArray<hkbEventPayload*, hkContainerHeapAllocator>::clearAndDeallocate();

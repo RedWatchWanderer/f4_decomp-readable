@@ -2981,12 +2981,10 @@ void* BGSInstanceNamingRules_RuleData_scalar_deleting_dtor(void* apArg1, int apA
 }   // namespace ns_BGSInstanceNamingRules_RuleData_scalar_deleting_dtor
 
 // @f4 0x1402d57a0  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 class BGSInstanceNamingRules;
 template unsigned int BSTArray<BGSInstanceNamingRules const*, BSTArrayHeapAllocator>::Add(const BGSInstanceNamingRules*&&);
 
 // @f4 0x1402d58d0  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 class BGSInstanceNamingRules;
 template unsigned int BSTArray<BGSInstanceNamingRules const*, BSTArrayHeapAllocator>::AddUninitialized();
 

@@ -8420,8 +8420,6 @@ template unsigned int BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHan
 template unsigned int BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::Add(const NiPointer<NiNode>&);
 
 // @f4 0x1403d7bf0  bscore/BSTArray.inl:584
-// A reference-counted engine object stored by pointer.  Only the reference
-// count is touched here; it sits at 0x28 in the engine's layout.
 template unsigned int BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::Add(const NiPointer<TESObjectREFR>&);
 
 // @f4 0x1403d7c60  bscore/BSTArray.inl:584
@@ -9190,7 +9188,6 @@ void bhkWorldM_CheckForMove_NiPoint3(PhysicsObject* object, const Point3& arPos)
 template void BSTArray<Actor*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1403d89f0  bscore/BSTArray.inl:1188
-// Reference-counted collision object: vtable at offset 0, intrusive count at offset 8 // src: PDB 1.10.155
 template void BSTArray<BSTTuple<NiPointer<bhkNPCollisionObjectBase>,unsigned int>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1403d8a70  bscore/BSTArray.inl:1188
@@ -9270,7 +9267,6 @@ void NiCamera::BSTArray_Clear_TESObjectCELL(bool abFreeMemory)
 template void BSTArray<NiPointer<NiNode>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1403d8bd0  bscore/BSTArray.inl:1188
-// A handle-counted object: the low ten bits of the count at +8 are the references.
 template void BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1403d8c60  bscore/BSTObjectArena.h:367
@@ -14425,7 +14421,6 @@ void BSTScatterTableBase_SetAtImpl_TESObjectCELL_2(HashMap* map, void** aKey, vo
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_TESObjectCELL_2
 
 // @f4 0x1403de370  bscore/BSTArray.inl:380
-// src: PC_PDB_2019 (class names)
 template bool BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 // @f4 0x1403de6c0  bscore/bstbtree.h:883

@@ -1005,12 +1005,10 @@ namespace HourPassed { struct Event; }
 template BSTArray<BSTEventSink<HourPassed::Event>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140d1ec00  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace DaysPassed { struct Event; }
 template BSTEventSource<DaysPassed::Event>::BSTEventSource();
 
 // @f4 0x140d1ec70  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace HourPassed { struct Event; }
 template BSTEventSource<HourPassed::Event>::BSTEventSource();
 
@@ -1031,13 +1029,11 @@ namespace HourPassed { struct Event; }
 template BSTEventSource<HourPassed::Event>::~BSTEventSource();
 
 // @f4 0x140d1f000  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template<class T0> class BSTEventSink;
 namespace DaysPassed { struct Event; }
 template unsigned int BSTArray<BSTEventSink<DaysPassed::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<DaysPassed::Event>* const&);
 
 // @f4 0x140d1f060  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template<class T0> class BSTEventSink;
 namespace HourPassed { struct Event; }
 template unsigned int BSTArray<BSTEventSink<HourPassed::Event>*, BSTArrayHeapAllocator>::Add(BSTEventSink<HourPassed::Event>* const&);

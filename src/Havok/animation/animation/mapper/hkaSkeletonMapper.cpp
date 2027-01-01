@@ -1110,7 +1110,6 @@ hkArray<hkaSkeletonMapperData::SimpleMapping, hkContainerHeapAllocator>::operato
 }   // namespace ns_hkArray_operator_assign_SimpleMapping
 
 // @f4 0x1418776a0  Havok/common/base/types/hkrefptr.inl:73
-// src: PC_PDB_2019 0x14165cd30 (twin 0x1418776a0)
 class hkaSkeleton;
 template void hkRefPtr<hkaSkeleton const>::operator=(const hkRefPtr<hkaSkeleton const>&);
 
@@ -1315,7 +1314,6 @@ struct hkaSkeletonMapperData {
     };
 };
 }   // namespace ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_copyFromArray
-// src: PDB 1.10.155
 template hkArrayBase<ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_copyFromArray::hkaSkeletonMapperData::SimpleMapping>& hkArrayBase<ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_copyFromArray::hkaSkeletonMapperData::SimpleMapping>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_copyFromArray::hkaSkeletonMapperData::SimpleMapping>&, hkTrait::TraitBool<1>);
 
 // @f4 0x141878330  Havok/common/base/container/array/hkarray.h:345

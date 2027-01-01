@@ -705,5 +705,4 @@ public:
     };
 };
 }   // namespace ns_hkArrayBase_hkImage_ChannelInfo_copyFromArray
-// src: PC_PDB_2019 0x142038fc0
 template hkArrayBase<ns_hkArrayBase_hkImage_ChannelInfo_copyFromArray::hkImage::ChannelInfo>& hkArrayBase<ns_hkArrayBase_hkImage_ChannelInfo_copyFromArray::hkImage::ChannelInfo>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkImage_ChannelInfo_copyFromArray::hkImage::ChannelInfo>&, hkTrait::TraitBool<0>);

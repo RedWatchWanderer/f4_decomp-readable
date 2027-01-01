@@ -15175,7 +15175,6 @@ template BSTArrayConstIterator<ns_BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAl
 template BSTArrayIterator<TESObjectARMO*> BSTArray<TESObjectARMO*, BSScrapArrayAllocator>::end();
 
 // @f4 0x1409dd100  bscore/BSTArray.inl:308
-// 16-byte array element.
 template BSTArrayIterator<BSTTuple<TESObjectARMO*,unsigned int>> BSTArray<BSTTuple<TESObjectARMO*,unsigned int>, BSScrapArrayAllocator>::end();
 
 // @f4 0x1409dd130  bscore/BSTArray.inl:297

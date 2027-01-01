@@ -1249,7 +1249,6 @@ class BGSCollisionLayer;
 template unsigned int BSTArray<BGSCollisionLayer*, BSScrapArrayAllocator>::Add(BGSCollisionLayer* const&);
 
 // @f4 0x1404a7e60  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 class BGSCollisionLayer;
 template unsigned int BSTArray<BGSCollisionLayer*, BSTArrayHeapAllocator>::Add(BGSCollisionLayer*&&);
 

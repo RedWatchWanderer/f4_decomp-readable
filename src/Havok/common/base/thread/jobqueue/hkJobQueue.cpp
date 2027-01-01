@@ -1322,7 +1322,6 @@ struct CustomJobTypeSetup {
     uint32_t f[3];   // size 0xc
 };
 }   // namespace ns_hkArrayBase_hkJobQueue_CustomJobTypeSetup_clearAndDeallocate
-// src: PC_PDB_2019 0x1418f13b0
 template void hkArrayBase<ns_hkArrayBase_hkJobQueue_CustomJobTypeSetup_clearAndDeallocate::CustomJobTypeSetup>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418f1400  Havok/common/base/container/array/hkarray.inl:361
@@ -1611,8 +1610,6 @@ struct CustomJobTypeSetup
     float v[3];
 };
 }   // namespace ns_hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_expandOne
-// addr: 0x1414b88f0
-// src: reasoned
 template ns_hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_expandOne::CustomJobTypeSetup& hkArray<ns_hkArray_hkJobQueue_CustomJobTypeSetup_hkContainerHeapAllocator_expandOne::CustomJobTypeSetup, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x1418f1f00  Havok/common/base/thread/jobqueue/hkJobQueue.cpp:941

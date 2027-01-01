@@ -304,9 +304,6 @@ BGSImpactManager::BGSImpactManager() {}
 
 // @f4 0x140d462b0  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_MovementControllerActiveSetDescription_Description {
-// src: PC_PDB_2019 0x140d462b0
-// BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<256> >::~BSTArray()
-// (Game/Misc/Main.cpp): destroys the elements, frees the storage and the BSTArrayBase part.
 
 
 // BSTArrayBase destructor (not declared by the shared header yet).
@@ -372,9 +369,6 @@ template class BSTArray<MovementControllerActiveSetDescription::Description, BST
 
 // @f4 0x140d46340  bscore/BSTArray.inl:155
 namespace ns_BSTArray_dtor_MovementControllerActiveSetDescription_1024 {
-// src: PC_PDB_2019 0x140d46340
-// BSTArray<MovementControllerActiveSetDescription::Description, BSTSmallArrayHeapAllocator<1024> >::~BSTArray()
-// (Game/Misc/Main.cpp): destroys the elements, frees the storage and the BSTArrayBase part.
 
 
 // BSTArrayBase destructor (not declared by the shared header yet).

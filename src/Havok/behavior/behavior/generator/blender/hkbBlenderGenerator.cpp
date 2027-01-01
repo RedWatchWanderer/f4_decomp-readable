@@ -1517,7 +1517,6 @@ struct ChildInternalState {
     uint16_t f[1];   // size 0x2
 };
 }   // namespace ns_hkArrayBase_hkbBlenderGenerator_ChildInternalState_clearAndDeallocate
-// src: PC_PDB_2019 0x1418ce600
 template void hkArrayBase<ns_hkArrayBase_hkbBlenderGenerator_ChildInternalState_clearAndDeallocate::ChildInternalState>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418ce660  Havok/common/base/container/array/hkarray.inl:274
@@ -1700,7 +1699,6 @@ struct ChildInternalState {
     uint16_t f[1];   // size 0x2
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkbBlenderGenerator
-// src: PC_PDB_2019 0x1418ceb20
 template void hkArray<ns_hkArray_clearAndDeallocate_hkbBlenderGenerator::ChildInternalState, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418cebf0  Havok/common/base/container/array/hkarray.h:345

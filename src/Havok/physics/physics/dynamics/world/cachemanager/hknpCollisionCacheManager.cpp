@@ -518,7 +518,6 @@ struct Range {
     uint64_t f[2];
 };
 }   // namespace ns_hkArrayBase_hkBlockStreamBase_Range_clearAndDeallocate_hknpCollisionCacheManager
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x14176f160)
 template void hkArrayBase<ns_hkArrayBase_hkBlockStreamBase_Range_clearAndDeallocate_hknpCollisionCacheManager::Range>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x14176f1c0  Havok/common/base/container/array/hkarray.inl:76
@@ -564,7 +563,6 @@ struct Range {
     uint64_t f[2];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hknpCollisionCacheManager
-// src: PC_PDB_2019 0x140060630 (twin 0x14176f2a0)
 template void hkArray<ns_hkArray_clearAndDeallocate_hknpCollisionCacheManager::Range, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14176f310  Havok/common/base/container/array/hkarray.h:348

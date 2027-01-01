@@ -3236,22 +3236,18 @@ namespace BSResource { namespace SDirectory2 { class Cursor; } }
 template BSTArray<BSResource::SDirectory2::Cursor*, BSTArrayHeapAllocator>::BSTArray(unsigned int);
 
 // @f4 0x141b73b60  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace BSResource { struct ArchiveRegisteredEvent; }
 template BSTEventSource<BSResource::ArchiveRegisteredEvent>::BSTEventSource();
 
 // @f4 0x141b73bd0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace BSResource { namespace Archive2 { struct ClearRegistryEvent; } }
 template BSTEventSource<BSResource::Archive2::ClearRegistryEvent>::BSTEventSource();
 
 // @f4 0x141b73c40  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace BSResource { namespace Archive2 { class RegisteredEvent; } }
 template BSTEventSource<BSResource::Archive2::RegisteredEvent>::BSTEventSource();
 
 // @f4 0x141b73cb0  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
 template BSTEventSource<BSResource::Archive2::StreamOpenedEvent>::BSTEventSource();
 

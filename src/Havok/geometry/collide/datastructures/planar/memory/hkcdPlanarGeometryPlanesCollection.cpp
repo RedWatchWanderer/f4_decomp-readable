@@ -1038,7 +1038,6 @@ struct Plane {
     uint64_t f[8];
 };
 }   // namespace ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141f28690)
 template void hkArrayBase<ns_hkArrayBase_hkcdPlanarGeometryPrimitives_Plane_clearAndDeallocate::Plane>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141f286f0  Havok/common/base/container/array/hkarray.inl:418
@@ -1078,7 +1077,6 @@ struct Plane {
     uint64_t f[8];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_Plane
-// src: PC_PDB_2019 0x140060630 (twin 0x141f28960)
 template void hkArray<ns_hkArray_clearAndDeallocate_Plane::Plane, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141f289c0  Havok/geometry/collide/datastructures/planar/memory/hkcdPlanarGeometryPlanesCollection.inl:138

@@ -341,7 +341,6 @@ template void hkArrayBase<hkaMeshBinding::Mapping>::_clearAndDeallocate(hkMemory
 }   // namespace ns_hkArrayBase_hkaMeshBinding_Mapping_clearAndDeallocate
 
 // @f4 0x141a6a1f0  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141a6a1f0)
 template void hkArrayBase<hkTransformf>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141a6a250  Havok/common/base/container/array/hkarray.inl:90
@@ -508,5 +507,4 @@ template void hkArray<hkaMeshBinding::Mapping, hkContainerHeapAllocator>::clearA
 }   // namespace ns_hkArray_clearAndDeallocate_Mapping
 
 // @f4 0x141a6a3c0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x141a6a3c0)
 template void hkArray<hkTransformf, hkContainerHeapAllocator>::clearAndDeallocate();

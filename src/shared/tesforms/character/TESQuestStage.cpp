@@ -1595,7 +1595,6 @@ void* TESQuestStageItem_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_TESQuestStageItem_scalar_deleting_dtor
 
 // @f4 0x1405fa680  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<TESQuestStageItem*, BSTArrayHeapAllocator>::Add(TESQuestStageItem* const&);
 
 // @f4 0x1405fa6e0  bscore/BSTArray.inl:731

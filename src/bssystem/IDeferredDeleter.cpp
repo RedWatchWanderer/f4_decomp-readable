@@ -20496,7 +20496,6 @@ bool RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue(PointerArray* 
 }   // namespace ns_RemoveFirstEqualFast_IGCQueue_BSTArrayHeapAllocator_IGCQueue
 
 // @f4 0x141b66f80  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<IGCQueue*, BSTArrayHeapAllocator>::Add(IGCQueue*&&);
 
 // @f4 0x141b66fe0  bscore/BSTArray.inl:731

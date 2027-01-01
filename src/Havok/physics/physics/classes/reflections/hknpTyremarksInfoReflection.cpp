@@ -445,11 +445,9 @@ struct hknpTyremarkPoint {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_hknpTyremarkPoint_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141e07660)
 template void hkArrayBase<ns_hkArrayBase_hknpTyremarkPoint_clearAndDeallocate::hknpTyremarkPoint>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141e076e0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x141e076e0)
 class hknpTyremarksWheel;
 template void hkArray<hknpTyremarksWheel*, hkContainerHeapAllocator>::clearAndDeallocate();
 
@@ -459,7 +457,6 @@ struct hknpTyremarkPoint {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x140060630 (twin 0x141e07740)
 template void hkArray<ns_hkArray_hknpTyremarkPoint_hkContainerHeapAllocator_clearAndDeallocate::hknpTyremarkPoint, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x142b11b60  Havok/physics/physics/classes/reflections/hknpTyremarksInfoReflection.cpp:59

@@ -242,5 +242,4 @@ struct hkxAttribute
 	RefHolder m_ref;
 };
 }   // namespace ns_hkArray_hkxAttribute_hkContainerHeapAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x141a69920
 template void hkArray<ns_hkArray_hkxAttribute_hkContainerHeapAllocator_clearAndDeallocate::hkxAttribute, hkContainerHeapAllocator>::clearAndDeallocate();

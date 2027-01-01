@@ -879,7 +879,6 @@ class hkbGenerator;
 template void hkArrayBase<hkbGenerator*>::_setSize(hkMemoryAllocator&, int, hkbGenerator* const&);
 
 // @f4 0x141eee2c0  Havok/common/base/container/array/hkarray.inl:119
-// src: PC_PDB_2019 0x141eee2c0
 class hkbGenerator;
 template hkArrayBase<hkbGenerator*>& hkArrayBase<hkbGenerator*>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<hkbGenerator*>&, hkTrait::TraitBool<1>);
 

@@ -2727,7 +2727,6 @@ namespace hkaNpRagdollPenetrationDetector
 	};
 }
 }   // namespace ns_hkArrayBase_clearAndDeallocate_BonePenetration
-// src: PC_PDB_2019 0x141db8bb0
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_BonePenetration::hkaNpRagdollPenetrationDetector::BonePenetration>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141db8c40  bshavok/bhkRagdollPenetrationUtil.cpp:395

@@ -7583,7 +7583,6 @@ MainStatusHandler_scalar_deleting_dtor_InventoryUserUIInterface::MainStatusHandl
 }   // namespace ns_MainStatusHandler_scalar_deleting_dtor_InventoryUserUIInterface
 
 // @f4 0x140af7a90  bscore/BSTArray.inl:584
-// BSTTuple<float,TESForm*>
 template unsigned int BSTArray<BSTTuple<float,TESForm*>, BSTArrayHeapAllocator>::Add(const BSTTuple<float,TESForm*>&);
 
 // @f4 0x140af7af0  bscore/BSTArray.inl:731

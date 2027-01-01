@@ -1162,7 +1162,6 @@ struct SequencedEvent {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1419ccc40)
 template void hkArrayBase<ns_hkArrayBase_hkbEventSequencedData_SequencedEvent_clearAndDeallocate::SequencedEvent>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419ccce0  Havok/common/base/container/array/hkarray.h:343
@@ -1171,7 +1170,6 @@ struct Sample {
     uint64_t f;
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkbBoolVariableSequencedData_Sample
-// src: PC_PDB_2019 0x140060630 (twin 0x1419ccce0)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkbBoolVariableSequencedData_Sample::Sample, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419ccd40  Havok/common/base/container/array/hkarray.h:343
@@ -1180,7 +1178,6 @@ struct Sample {
     uint64_t f;
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkbIntVariableSequencedData_Sample
-// src: PC_PDB_2019 0x140060630 (twin 0x1419ccd40)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkbIntVariableSequencedData_Sample::Sample, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419ccda0  Havok/common/base/container/array/hkarray.h:343
@@ -1189,7 +1186,6 @@ struct Sample {
     uint64_t f;
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkbRealVariableSequencedData_Sample
-// src: PC_PDB_2019 0x140060630 (twin 0x1419ccda0)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkbRealVariableSequencedData_Sample::Sample, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1419cce00  Havok/common/base/container/array/hkarray.h:343

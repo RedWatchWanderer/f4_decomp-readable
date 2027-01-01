@@ -810,7 +810,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 }   // namespace ns_hkbVariableBindingSet_scalar_deleting_dtor
 
 // @f4 0x1419b6b20  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x1419b6b20
 template void hkArrayBase<hkbVariableBindingSet::Binding>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1419b6bb0  Havok/common/base/container/array/hkarray.inl:274

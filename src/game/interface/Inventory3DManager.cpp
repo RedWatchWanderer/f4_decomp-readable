@@ -3885,7 +3885,6 @@ int32_t EntryVisitor::Inventory3DManager_lambda_1eff7c84_operator_call(const BGS
 
 // @f4 0x141290610  bsmenu/bstinterpolator.h:139
 namespace ns_GetCurrentRotationPositionFunctor_RotationPositionInfo_operator_call {
-// src: PC_PDB_2019 0x141290610
 
 
 struct RotationPositionInfo

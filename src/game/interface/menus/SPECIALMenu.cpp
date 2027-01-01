@@ -1257,7 +1257,6 @@ namespace SPECIALMenuEvent { struct NameChangedEvent; }
 template BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140bbad60  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 namespace SPECIALMenuEvent { struct NameChangedEvent; }
 template BSTEventSource<SPECIALMenuEvent::NameChangedEvent>::BSTEventSource();
 
@@ -1388,7 +1387,6 @@ void *ObjectStub::SPECIALMenu_scalar_deleting_dtor(unsigned int flag)
 }
 
 // @f4 0x140bbb0b0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace SPECIALMenuEvent { struct NameChangedEvent; }
 template unsigned int BSTArray<BSTEventSink<SPECIALMenuEvent::NameChangedEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<SPECIALMenuEvent::NameChangedEvent>* const&);
 

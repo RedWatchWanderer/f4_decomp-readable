@@ -3285,7 +3285,6 @@ struct SoundPair {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add
-// One element of the array: two words.  src: reasoned name
 template unsigned int BSTArray<ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add::SoundPair, BSTArrayHeapAllocator>::Add(const ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add::SoundPair&);
 
 // @f4 0x1400718c0  bscore/BSSimpleList.inl:93

@@ -880,6 +880,5 @@ void hkArrayBase_hkDisplayGeometry_clearAndDeallocate(ValueBuffer* buffer, Alloc
 }
 
 // @f4 0x1419d0c90  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x140060630 (twin 0x1419d0c90)
 class hkDisplayGeometry;
 template void hkArray<hkDisplayGeometry*, hkContainerHeapAllocator>::clearAndDeallocate();

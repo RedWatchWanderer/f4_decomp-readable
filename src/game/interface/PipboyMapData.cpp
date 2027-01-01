@@ -4840,7 +4840,6 @@ Item* std_Allocate_lambda_ed11d247(size_t _Count)
 template BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140c2bb60  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 template BSTEventSource<PlayerUpdateEvent>::BSTEventSource();
 
 // @f4 0x140c2c2a0  game/interface/PipboyPrimitiveValue.h:72
@@ -6267,15 +6266,12 @@ void* ScalarDeletingDestructor(PipboyMapData* object, unsigned int flags)
 }   // namespace ns_PipboyMapData_scalar_deleting_dtor
 
 // @f4 0x140c2db80  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<BGSActorCellEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<BGSActorCellEvent>* const&);
 
 // @f4 0x140c2dbe0  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<PlayerUpdateEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<PlayerUpdateEvent>* const&);
 
 // @f4 0x140c2dc40  bscore/BSTArray.inl:602
-// The element type: the array holds pointers to keywords.
 template unsigned int BSTArray<PipboyObject*, BSTArrayHeapAllocator>::Add(PipboyObject*&&);
 
 // @f4 0x140c2dcb0  bscore/BSTArray.inl:731
@@ -7111,7 +7107,6 @@ bool BSTScatterTableBase_QContainsKeyImpl_BSPointerHandle_PipboyObject(HashTable
 template void BSTEventSource<BGSActorCellEvent>::RegisterSink(BSTEventSink<BGSActorCellEvent>*);
 
 // @f4 0x140c2ef10  bscore/bstevent.h:131
-// BSTEventSource<PlayerUpdateEvent>::RegisterSink  // src: PDB 1.10.155
 template void BSTEventSource<PlayerUpdateEvent>::RegisterSink(BSTEventSink<PlayerUpdateEvent>*);
 
 // @f4 0x140c2f0c0  bscore/BSTScatterTable.h:916

@@ -379,7 +379,6 @@ void BSTGlobalEvent_RegisterSink_UIAdvanceMenusFunctionCompleteEvent(void* apSin
 template BSTArray<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140a02350  bscore/bstevent.h:126
-// The array halves' constructors.  src: BSTArray.h note
 template BSTEventSource<UIAdvanceMenusFunctionCompleteEvent>::BSTEventSource();
 
 // @f4 0x140a02550  bscore/BSTArray.inl:155
@@ -482,7 +481,6 @@ void* FlatScreenModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_FlatScreenModel_scalar_deleting_dtor
 
 // @f4 0x140a02810  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>*, BSTArrayHeapAllocator>::Add(BSTEventSink<UIAdvanceMenusFunctionCompleteEvent>* const&);
 
 // @f4 0x140a02870  bscore/BSTArray.inl:731

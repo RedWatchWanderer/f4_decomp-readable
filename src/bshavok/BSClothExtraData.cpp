@@ -2631,8 +2631,6 @@ void BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear(RefCountedArray*
 }   // namespace ns_BSTArray_hkRefPtr_hclClothData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x141da9dd0  bscore/BSTArray.inl:1188
-// A reference-counted element: slot 3 destroys it, and the low word of the
-// state field is the count with the flag word above it.  src: reasoned name
 template void BSTArray<hkRefPtr<hclClothInstance>, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x141da9e80  bscore/BSTObjectArena.h:367

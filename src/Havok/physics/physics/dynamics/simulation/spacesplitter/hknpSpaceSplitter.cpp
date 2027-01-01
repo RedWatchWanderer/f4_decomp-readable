@@ -1265,7 +1265,6 @@ struct Link {
     uint16_t f[1];   // size 0x2
 };
 }   // namespace ns_hkArrayBase_hknpSpaceSplitter_Link_clearAndDeallocate
-// src: PC_PDB_2019 0x141778ac0
 template void hkArrayBase<ns_hkArrayBase_hknpSpaceSplitter_Link_clearAndDeallocate::Link>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141778b20  Havok/common/base/container/array/hkarray.inl:274
@@ -1321,7 +1320,6 @@ struct Link {
     uint16_t f[1];   // size 0x2
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hknpSpaceSplitter
-// src: PC_PDB_2019 0x141778cd0
 template void hkArray<ns_hkArray_clearAndDeallocate_hknpSpaceSplitter::Link, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141778da0  Havok/physics/physics/dynamics/simulation/spacesplitter/hknpSpaceSplitter.h:180

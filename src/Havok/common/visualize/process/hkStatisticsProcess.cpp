@@ -401,7 +401,6 @@ struct GlobalFixup {
     uint64_t f[3];   // size 0x18
 };
 }   // namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_clearAndDeallocate
-// src: PC_PDB_2019 0x141a908c0
 template void hkArrayBase<ns_hkArrayBase_hkObjectSerialize_GlobalFixup_clearAndDeallocate::GlobalFixup>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141a90910  Havok/common/base/container/array/hkarray.inl:169
@@ -416,7 +415,6 @@ namespace hkMonitorStreamStringMap
 		};
 }
 }   // namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clearAndDeallocate
-// src: PC_PDB_2019 0x141a90910
 template void hkArrayBase<ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clearAndDeallocate::hkMonitorStreamStringMap::StringMap>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141a909a0  Havok/common/base/container/array/hkarray.inl:361
@@ -492,11 +490,9 @@ public:
 	~StringMap() {}
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkMonitorStreamStringMap
-// src: PC_PDB_2019 0x141a90ad0
 template void hkArray<ns_hkArray_clearAndDeallocate_hkMonitorStreamStringMap::StringMap, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141a90b90  Havok/common/base/container/array/hkarray.inl:119
-// src: PC_PDB_2019 0x141a90b90
 template hkArrayBase<char const*>& hkArrayBase<char const*>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<char const*>&, hkTrait::TraitBool<1>);
 
 // @f4 0x141a90c50  Havok/common/base/container/array/hkarray.h:351

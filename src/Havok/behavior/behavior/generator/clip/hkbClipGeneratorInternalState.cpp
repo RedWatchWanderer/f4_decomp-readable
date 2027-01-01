@@ -308,5 +308,4 @@ hkArray<hkbClipGenerator::Echo, hkContainerHeapAllocator>::operator=(const hkArr
 namespace ns_hkArrayBase_hkbClipGenerator_Echo_copyFromArray {
 struct hkbClipGenerator { struct __declspec(align(16)) Echo { __m128 v; }; };
 }   // namespace ns_hkArrayBase_hkbClipGenerator_Echo_copyFromArray
-// src: PDB 1.10.155
 template hkArrayBase<ns_hkArrayBase_hkbClipGenerator_Echo_copyFromArray::hkbClipGenerator::Echo>& hkArrayBase<ns_hkArrayBase_hkbClipGenerator_Echo_copyFromArray::hkbClipGenerator::Echo>::copyFromArray(hkMemoryAllocator&, const hkArrayBase<ns_hkArrayBase_hkbClipGenerator_Echo_copyFromArray::hkbClipGenerator::Echo>&, hkTrait::TraitBool<1>);

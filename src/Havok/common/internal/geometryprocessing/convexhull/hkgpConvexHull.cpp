@@ -7792,7 +7792,6 @@ struct Edge {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArrayBase_hkgpConvexHullImpl_Edge_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141825810)
 template void hkArrayBase<ns_hkArrayBase_hkgpConvexHullImpl_Edge_clearAndDeallocate::Edge>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141825870  Havok/common/base/container/array/hkarray.inl:169
@@ -7801,7 +7800,6 @@ struct EdgeCollapseData {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_EdgeCollapseData_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141825870)
 template void hkArrayBase<ns_hkArrayBase_EdgeCollapseData_clearAndDeallocate::EdgeCollapseData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418258d0  Havok/common/base/container/array/hkarray.inl:169
@@ -7810,7 +7808,6 @@ struct EdgeData {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_EdgeData_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x1418258d0)
 template void hkArrayBase<ns_hkArrayBase_EdgeData_clearAndDeallocate::EdgeData>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141825930  Havok/common/base/container/array/hkarray.inl:169
@@ -7847,7 +7844,6 @@ struct SortedTriangle {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArrayBase_hkgpConvexHullImpl_SortedTriangle_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141825980)
 template void hkArrayBase<ns_hkArrayBase_hkgpConvexHullImpl_SortedTriangle_clearAndDeallocate::SortedTriangle>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418259e0  Havok/common/base/container/array/hkarray.inl:169
@@ -7887,7 +7883,6 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 }   // namespace ns_hkArrayBase_VertexInfo_clearAndDeallocate
 
 // @f4 0x141825a90  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x141571400 (twin 0x141825a90)
 template void hkArrayBase<hkArray<int,hkContainerHeapAllocator> >::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141825b60  Havok/common/base/container/array/hkarray.inl:169
@@ -7899,7 +7894,6 @@ struct hkFourTransposedPointsf {
     uint64_t f[6];   // size 0x30
 };
 }   // namespace ns_hkArrayBase_hkFourTransposedPointsf_clearAndDeallocate
-// src: PC_PDB_2019 0x141825c30
 template void hkArrayBase<ns_hkArrayBase_hkFourTransposedPointsf_clearAndDeallocate::hkFourTransposedPointsf>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141825c80  Havok/common/base/container/array/hkarray.inl:169
@@ -7908,7 +7902,6 @@ struct hkSphere {
     uint64_t f[2];
 };
 }   // namespace ns_hkArrayBase_hkSphere_clearAndDeallocate
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141825c80)
 template void hkArrayBase<ns_hkArrayBase_hkSphere_clearAndDeallocate::hkSphere>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141825ce0  Havok/common/base/container/array/hkarray.inl:361
@@ -7959,8 +7952,6 @@ struct hkSphere {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArrayBase_hkSphere_expandOne
-// addr: 0x1414f8f70
-// src: reasoned name -- Havok array expand-by-one for a 16-byte element type
 template ns_hkArrayBase_hkSphere_expandOne::hkSphere& hkArrayBase<ns_hkArrayBase_hkSphere_expandOne::hkSphere>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141825df0  Havok/common/base/container/array/hkarray.inl:192
@@ -8379,7 +8370,6 @@ void hkArrayBaseVertexInfo::_setSize(hkMemoryAllocator& alloc, int n)
 }   // namespace ns_hkArrayBase_VertexInfo_setSize
 
 // @f4 0x141826380  Havok/common/base/container/array/hkarray.inl:310
-// src: PC_PDB_2019 0x1417607b0 (twin 0x141826380)
 template void hkArrayBase<hkArray<int,hkContainerHeapAllocator> >::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1418264f0  Havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.inl:34
@@ -9198,7 +9188,6 @@ struct Edge {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkgpConvexHullImpl_Edge
-// src: PC_PDB_2019 0x140060630 (twin 0x141827620)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkgpConvexHullImpl_Edge::Edge, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141827680  Havok/common/base/container/array/hkarray.h:343
@@ -9207,7 +9196,6 @@ struct EdgeCollapseData {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_EdgeCollapseData_hkContainerTempAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x140060630 (twin 0x141827680)
 template void hkArray<ns_hkArray_EdgeCollapseData_hkContainerTempAllocator_clearAndDeallocate::EdgeCollapseData, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x1418276e0  Havok/common/base/container/array/hkarray.h:343
@@ -9216,7 +9204,6 @@ struct EdgeData {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_EdgeData_hkContainerTempAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x140060630 (twin 0x1418276e0)
 template void hkArray<ns_hkArray_EdgeData_hkContainerTempAllocator_clearAndDeallocate::EdgeData, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x141827740  Havok/common/base/container/array/hkarray.h:343
@@ -9240,7 +9227,6 @@ struct SortedTriangle {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArray_clearAndDeallocate_SortedTriangle
-// src: PC_PDB_2019 0x140060630 (twin 0x1418277a0)
 template void hkArray<ns_hkArray_clearAndDeallocate_SortedTriangle::SortedTriangle, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141827800  Havok/common/base/container/array/hkarray.h:343
@@ -9249,7 +9235,6 @@ struct Vertex {
     uint64_t f[8];   // size 0x40
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkgpConvexHull_2
-// src: PC_PDB_2019 0x140060630 (twin 0x141827800)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkgpConvexHull_2::Vertex, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141827860  Havok/common/base/container/array/hkarray.h:343
@@ -9268,11 +9253,9 @@ template struct hkArray<Elem>;
 }   // namespace ns_hkArray_VertexInfo_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x1418278c0  Havok/common/base/container/array/hkarray.h:343
-// src: PC_PDB_2019 0x141572400 (twin 0x1418278c0)
 template void hkArray<hkArray<int,hkContainerHeapAllocator>, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141827980  Havok/common/base/container/array/hkarray.h:343
-// The engine's memory manager: releases a block of the given size.
 template void hkArray<hkArray<hkVector4f,hkContainerHeapAllocator>, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141827a40  Havok/common/base/container/array/hkarray.h:343
@@ -9281,7 +9264,6 @@ struct hkFourTransposedPointsf {
     uint64_t f[6];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkFourTransposedPointsf
-// src: PC_PDB_2019 0x1400653a0 (twin 0x141827a40)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkFourTransposedPointsf::hkFourTransposedPointsf, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141827aa0  Havok/common/base/container/array/hkarray.h:343
@@ -9290,7 +9272,6 @@ struct hkSphere {
     uint64_t f[2];
 };
 }   // namespace ns_hkArray_hkSphere_hkContainerTempAllocator_clearAndDeallocate
-// src: PC_PDB_2019 0x140060630 (twin 0x141827aa0)
 template void hkArray<ns_hkArray_hkSphere_hkContainerTempAllocator_clearAndDeallocate::hkSphere, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x141829c70  Havok/common/base/container/array/hkarray.h:351
@@ -9334,7 +9315,6 @@ struct SortedEdge {
     uint64_t f[3];   // size 0x18
 };
 }   // namespace ns_hkArray_hkgpConvexHullImpl_SortedEdge_hkContainerHeapAllocator_expandOne
-// src: PC_PDB_2019 0x141829ce0
 template ns_hkArray_hkgpConvexHullImpl_SortedEdge_hkContainerHeapAllocator_expandOne::SortedEdge& hkArray<ns_hkArray_hkgpConvexHullImpl_SortedEdge_hkContainerHeapAllocator_expandOne::SortedEdge, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141829d30  Havok/common/base/container/array/hkarray.h:351

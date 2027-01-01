@@ -2264,7 +2264,6 @@ template bool BSTArray<EditorNavMeshBoundsTriangle*, BSScrapArrayAllocator>::Set
 template bool BSTArray<EditorNavMeshBoundsTriangle*, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x142513f20  bscore/BSTArray.inl:380
-// An array of 8-byte items preceded by one pointer-sized member.
 template bool BSTArray<EditorNavMeshBoundsVertex*, BSScrapArrayAllocator>::SetSize(unsigned int);
 
 // @f4 0x142513fb0  bspathfinding/bspathingstream.h:64

@@ -2622,12 +2622,10 @@ template void hkArrayBase<hkaBoneAttachment*>::_clearAndDeallocate(hkMemoryAlloc
 template void hkArrayBase<hkbCharacter*>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141880dd0  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 class hkaBoneAttachment;
 template void hkArrayBase<hkaBoneAttachment*>::_pushBack(hkMemoryAllocator&, hkaBoneAttachment* const&);
 
 // @f4 0x141880e20  Havok/common/base/container/array/hkarray.inl:274
-// src: New Vegas reference; FO4 target uses its address-specific name.
 template void hkArrayBase<hkbCharacter*>::_pushBack(hkMemoryAllocator&, hkbCharacter* const&);
 
 // @f4 0x141880ea0  Havok/common/base/container/array/hkarray.h:343

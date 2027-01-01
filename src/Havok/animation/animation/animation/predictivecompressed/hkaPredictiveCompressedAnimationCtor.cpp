@@ -826,11 +826,9 @@ struct TrackCompressionParams {
     uint64_t f[4];
 };
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkaPredictiveCompressedAnimation_TrackCompressionParams
-// src: PC_PDB_2019 0x14005f6c0 (twin 0x141fa6ba0)
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hkaPredictiveCompressedAnimation_TrackCompressionParams::TrackCompressionParams>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141fa6c00  Havok/common/base/container/array/hkarray.inl:169
-// src: PC_PDB_2019 0x141fa6c00
 template void hkArrayBase<hkArray<short,hkContainerTempAllocator> >::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141fa6cd0  Havok/common/base/container/array/hkarray.inl:169
@@ -867,7 +865,6 @@ struct Range {
     uint64_t f[6];   // size 0x30
 };
 }   // namespace ns_hkArrayBase_clearAndDeallocate_hkaPredictiveCompressedAnimationUtil
-// src: PC_PDB_2019 0x141fa6d30
 template void hkArrayBase<ns_hkArrayBase_clearAndDeallocate_hkaPredictiveCompressedAnimationUtil::Range>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x141fa6d80  Havok/common/base/container/array/hkarray.inl:192
@@ -888,7 +885,6 @@ struct TrackCompressionParams {
     uint64_t f[4];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkaPredictiveCompressedAnimation_TrackCompressionParams
-// src: PC_PDB_2019 0x140060630 (twin 0x141fa7100)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkaPredictiveCompressedAnimation_TrackCompressionParams::TrackCompressionParams, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141fa7160  Havok/common/base/container/array/hkarray.h:343
@@ -915,7 +911,6 @@ struct Range {
     uint64_t f[6];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkaPredictiveCompressedAnimationUtil
-// src: PC_PDB_2019 0x1400653a0 (twin 0x141fa7280)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkaPredictiveCompressedAnimationUtil::Range, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x141fa7330  Havok/animation/animation/animation/predictivecompressed/hkapredictivecompressedanimationutil.inl:65

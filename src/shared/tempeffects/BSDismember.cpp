@@ -11717,7 +11717,6 @@ void BSDismembermentExtraData::AddObjectForBodyPart(int32_t aeBodyPart, NiAVObje
 }   // namespace ns_BSDismembermentExtraData_AddObjectForBodyPart
 
 // @f4 0x1402bde80  bscore/BSTArray.inl:731
-// Element type of the array; only its pointer is ever stored.
 namespace BSDismember { struct DismemberCSData; }
 template unsigned int BSTArray<BSDismember::DismemberCSData*, BSTArrayHeapAllocator>::AddUninitialized();
 

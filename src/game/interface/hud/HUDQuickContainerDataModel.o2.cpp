@@ -3781,7 +3781,6 @@ struct OpenContainerMenuEventData;
 template void BSTEventSource<OpenContainerMenuEventData>::RegisterSink(BSTEventSink<OpenContainerMenuEventData>*);
 
 // @f4 0x140aa4d40  bscore/bstevent.h:131
-// A list of pointers held in the engine's growable array.
 template void BSTEventSource<BSTValueRequestEvent<BlockPipboyOpeningEvent> >::RegisterSink(BSTEventSink<BSTValueRequestEvent<BlockPipboyOpeningEvent>>*);
 
 // @f4 0x140aa4ef0  bscore/bstevent.h:131

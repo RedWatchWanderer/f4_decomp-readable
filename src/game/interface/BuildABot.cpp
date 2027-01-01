@@ -11233,12 +11233,10 @@ void* BuildABot_ModTreeNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 }   // namespace ns_BuildABot_ModTreeNode_scalar_deleting_dtor
 
 // @f4 0x1409f3a30  bscore/BSTArray.inl:602
-// src: modding community (Buffout 4 PDB)
 namespace BuildABot { class ModTreeNode; }
 template unsigned int BSTArray<BuildABot::ModTreeNode*, BSScrapArrayAllocator>::Add(BuildABot::ModTreeNode*&&);
 
 // @f4 0x1409f3a90  bscore/BSTArray.inl:584
-// Array object: the heap block (data and capacity) followed by the element count.
 namespace BuildABot { class ModTreeNode; }
 template unsigned int BSTArray<BuildABot::ModTreeNode*, BSTArrayHeapAllocator>::Add(BuildABot::ModTreeNode* const&);
 
@@ -11249,12 +11247,10 @@ template unsigned int BSTArray<TESBoundObject*, BSScrapArrayAllocator>::Add(TESB
 template unsigned int BSTArray<BSTTuple<unsigned int,unsigned int>, BSTArrayHeapAllocator>::Add(BSTTuple<unsigned int,unsigned int>&&);
 
 // @f4 0x1409f3bb0  bscore/BSTArray.inl:584
-// BSTTuple<BGSMod::Attachment::Mod*,uchar>
 namespace BGSMod { namespace Attachment { class Mod; } }
 template unsigned int BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSScrapArrayAllocator>::Add(const BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>&);
 
 // @f4 0x1409f3c20  bscore/BSTArray.inl:584
-// BSTTuple<BGSMod::Attachment::Mod*,uchar>
 namespace BGSMod { namespace Attachment { class Mod; } }
 template unsigned int BSTArray<BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>, BSTArrayHeapAllocator>::Add(const BSTTuple<BGSMod::Attachment::Mod const*,unsigned char>&);
 

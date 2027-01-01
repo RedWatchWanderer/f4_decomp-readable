@@ -757,8 +757,6 @@ struct NodeBehaviorPair {
     uint64_t f[2];   // size 0x10
 };
 }   // namespace ns_hkArrayBase_hkbUtils_NodeBehaviorPair_expandOne
-// addr: 0x1414f8f70
-// src: reasoned name -- Havok array expand-by-one for a 16-byte element type
 template ns_hkArrayBase_hkbUtils_NodeBehaviorPair_expandOne::NodeBehaviorPair& hkArrayBase<ns_hkArrayBase_hkbUtils_NodeBehaviorPair_expandOne::NodeBehaviorPair>::_expandOne(hkMemoryAllocator&);
 
 // @f4 0x141a816d0  Havok/common/base/container/array/hkarray.inl:361
@@ -856,7 +854,6 @@ struct hkbFootIkTransforms {
     uint64_t f[18];   // size 0x90
 };
 }   // namespace ns_hkArray_hkbFootIkTransforms_hkContainerHeapAllocator_expandOne
-// Havok container internals; the shared headers do not carry them yet.
 template ns_hkArray_hkbFootIkTransforms_hkContainerHeapAllocator_expandOne::hkbFootIkTransforms& hkArray<ns_hkArray_hkbFootIkTransforms_hkContainerHeapAllocator_expandOne::hkbFootIkTransforms, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141a81c60  Havok/common/base/container/array/hkarray.h:351

@@ -660,7 +660,6 @@ struct TaskDepth {
     uint64_t f;
 };
 }   // namespace ns_hkArray_clearAndDeallocate_TaskDepth
-// src: PC_PDB_2019 0x140060630 (twin 0x1418e6f30)
 template void hkArray<ns_hkArray_clearAndDeallocate_TaskDepth::TaskDepth, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1418e6ff0  Havok/common/base/thread/task/hkTaskScheduler.h:111
@@ -687,7 +686,6 @@ bool hkTaskScheduler_TaskDepth_lessDepthFirst(const TaskDepth* a, const TaskDept
 namespace ns_hkArray_pushBack_hkTaskGraph {
 class hkTaskGraph { public: struct TaskIdDiscriminant; };
 }   // namespace ns_hkArray_pushBack_hkTaskGraph
-// src: PC_PDB_2019 0x1418e7010
 template void hkArray<hkHandle<unsigned short,65535,ns_hkArray_pushBack_hkTaskGraph::hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::pushBack(const hkHandle<unsigned short,65535,ns_hkArray_pushBack_hkTaskGraph::hkTaskGraph::TaskIdDiscriminant>&);
 
 // @f4 0x1418e7070  Havok/common/base/container/array/hkarray.h:346

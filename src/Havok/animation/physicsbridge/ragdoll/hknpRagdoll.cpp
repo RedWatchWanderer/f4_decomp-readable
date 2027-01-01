@@ -904,7 +904,6 @@ public:
 template hkArray<ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_operator_assign::hknpConstraintCinfo,hkContainerHeapAllocator>& hkArray<ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_operator_assign::hknpConstraintCinfo, hkContainerHeapAllocator>::operator=(const hkArray<ns_hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_operator_assign::hknpConstraintCinfo,hkContainerHeapAllocator>&);
 
 // @f4 0x1418ddaf0  Havok/common/base/types/hkrefptr.inl:73
-// src: PC_PDB_2019 0x14165cd30 (twin 0x1418ddaf0)
 template void hkRefPtr<hkReferencedObject const>::operator=(const hkRefPtr<hkReferencedObject const>&);
 
 // @f4 0x1418ddb90

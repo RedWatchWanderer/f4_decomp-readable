@@ -1374,7 +1374,6 @@ struct InstanceBlock {
     uint64_t f[6];   // size 0x30
 };
 }   // namespace ns_BSTArray_Add_InstanceBlock
-// BSDistantObjectInstanceRenderer::InstanceBlock
 template unsigned int BSTArray<ns_BSTArray_Add_InstanceBlock::InstanceBlock, BSTArrayHeapAllocator>::Add(const ns_BSTArray_Add_InstanceBlock::InstanceBlock&);
 
 // @f4 0x1428312f0  bscore/BSTArray.inl:731

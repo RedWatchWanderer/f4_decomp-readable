@@ -5957,11 +5957,9 @@ uint32_t NiAVObjectNiPtrArray::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapA
 template unsigned int BSTArray<NiPointer<TESWaterDisplacement>, BSTArrayHeapAllocator>::Add(const NiPointer<TESWaterDisplacement>&);
 
 // @f4 0x1407e4a10  bscore/BSTArray.inl:584
-// src: RTTI (class key)
 template unsigned int BSTArray<NiPointer<TESWaterNormals>, BSTArrayHeapAllocator>::Add(const NiPointer<TESWaterNormals>&);
 
 // @f4 0x1407e4a80  bscore/BSTArray.inl:584
-// The base of reference-counted engine objects.  src: RTTI
 template unsigned int BSTArray<NiPointer<TESWaterReflections>, BSTArrayHeapAllocator>::Add(const NiPointer<TESWaterReflections>&);
 
 // @f4 0x1407e4af0  bscore/BSTArray.inl:584
@@ -5970,7 +5968,6 @@ struct NiPoint2 {
     uint64_t f[1];   // size 0x8
 };
 }   // namespace ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_Add
-// Array object: the heap block (data and capacity) followed by the element count.
 template unsigned int BSTArray<ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_Add::NiPoint2, BSTArrayHeapAllocator>::Add(const ns_BSTArray_NiPoint2_BSTArrayHeapAllocator_Add::NiPoint2&);
 
 // @f4 0x1407e4b50  bsshader/BSCubeMapCamera.h:70

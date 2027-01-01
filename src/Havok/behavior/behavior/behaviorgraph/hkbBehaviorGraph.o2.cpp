@@ -1183,12 +1183,9 @@ struct NodeBehaviorPair {
     uint64_t f[2];
 };
 }   // namespace ns_hkArray_clearAndDeallocate_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator
-// src: PC_PDB_2019 0x140060630 (twin 0x1417473c0)
 template void hkArray<ns_hkArray_clearAndDeallocate_hkbUtils_NodeBehaviorPair_hkContainerTempAllocator::NodeBehaviorPair, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x141747420  Havok/common/base/container/array/hkarray.h:343
-// Havok array of reference-counted pointers: releases every element, newest first, then frees the
-// buffer unless the array does not own it.
 template void hkArray<hkRefVariant, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x1417474f0  Havok/common/base/container/array/hkarray.h:343
