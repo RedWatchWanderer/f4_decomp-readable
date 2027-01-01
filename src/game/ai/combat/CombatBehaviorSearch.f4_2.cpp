@@ -5,6 +5,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "types/BSNavmesh.h"
@@ -266,7 +267,6 @@ class PathingLockData : public BSPathingLockData
 {
 public:
 	PathingLockData(const unsigned int* apActorHandle, bool abFlag);
-	void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 	uint8_t pad10[0x48 - 0x10];
 };
 
@@ -535,8 +535,6 @@ public:
     // src: PC_PDB_2019 0x14251f740
     BSPathingLOSMap(NiPoint3 aCenter, float afRadius);
 
-    void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     uint8_t unk00[0x78];    // 00
 };

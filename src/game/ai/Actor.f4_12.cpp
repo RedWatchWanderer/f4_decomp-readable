@@ -2,7 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSReadWriteLock.h"
 #include "AIProcess.h"
@@ -402,7 +402,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
             AIProcess* p = a->pCurrentProcess;
             if (p) {
                 AIProcess_dtor(p);
-                MemoryManager::Instance().Deallocate(p, false);
+                operator delete(p);
             }
             a->pCurrentProcess = 0;
         } else if (!TESObjectREFR_Get3D(a) && a != pPlayer) {

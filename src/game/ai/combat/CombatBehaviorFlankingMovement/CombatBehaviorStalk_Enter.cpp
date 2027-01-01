@@ -7,7 +7,7 @@
 #include "BSHandleRefObject.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class HandleManager;
 
@@ -225,11 +225,6 @@ class CombatEventSource
 enum COMBAT_STANCE : int;
 // Current AI time in seconds (name is a guess).
 extern float AITimer_fTimer;
-
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
 // A countdown measured on the AI clock (member names are guesses).
 struct AITimer

@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <float.h>
 #include "shared/CombatMember.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class BSTSmartPointerIntrusiveRefCount;
 class CombatCluster;
@@ -86,9 +86,6 @@ public:
   virtual void Read(PathingStreamLoadGame &stream);
   char pad[0x80 - 8];
   volatile long iRefCount;
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 
 struct AITimeStamp {

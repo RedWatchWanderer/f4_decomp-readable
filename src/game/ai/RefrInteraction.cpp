@@ -12,7 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include <emmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <windows.h>
 #include "shared/BGSDefaultObjectManager.h"
@@ -2317,7 +2317,7 @@ void* ScalarDeletingDestructor(RefrInteraction* object, unsigned int flags)
 {
     object->RefrInteraction::~RefrInteraction();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2337,7 +2337,7 @@ void* ScalarDeletingDestructor(SyncQueueObj* object, unsigned int flags)
 {
     object->SyncQueueObj::~SyncQueueObj();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

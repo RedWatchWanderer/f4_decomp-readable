@@ -14,6 +14,7 @@
 #include <stdint.h>
 #include "Actor.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <new>
 #include <cstdint>
@@ -6204,7 +6205,7 @@ struct StringBufferReleaser : public MemoryManager
     {
         if (apData)
         {
-            MemoryManager::Instance().Deallocate(apData, false);
+            operator delete[](apData);
         }
     }
 };

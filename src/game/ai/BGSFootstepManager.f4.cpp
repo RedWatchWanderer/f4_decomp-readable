@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
@@ -137,7 +138,7 @@ public:
         uiGood = uiCapacity;
     }
 
-    static void Deallocate(void* p) { MemoryManager::Instance().Deallocate(p, false); }
+    static void Deallocate(void* p) { ourFree(p); }
 
     unsigned int uiPad00;
     unsigned int uiCapacity;
@@ -342,7 +343,7 @@ public:
                 ++pEntry;
             }
             entry_type* pData = pEntries;
-            MemoryManager::Instance().Deallocate(pData, false);
+            ourFree(pData);
             pEntries = 0;
             uiCapacity = 0;
         }

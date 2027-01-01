@@ -47,6 +47,7 @@
 #include "BSTScrapHashMap.h"
 #include "BSTHashMap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140eee710  bscore/bstevent.h:131
 namespace DaysJailed { struct Event; }
@@ -1136,7 +1137,7 @@ extern "C" void BSSimpleList_Crime_RemoveHead(BSSimpleList_Crime_ptr* self, void
             return;
         }
         BSSimpleList_Crime_dtor(pkNext);
-        MemoryManager::Instance().Deallocate(pkNext, false);
+        operator delete(pkNext);
         return;
     }
     self->m_item = nullptr;

@@ -37,6 +37,7 @@
 #include "shared/BSTArrayIterator.h"
 #include "BSExtraData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "SEX.h"
 #include "shared/TESModel.h"
 #include "shared/BGSLocalizedString.h"
@@ -14668,7 +14669,7 @@ void* BSTEventSink_TESTriggerEnterEvent_scalar_deleting_dtor(TriggerEnterEventSi
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -14693,7 +14694,7 @@ void* BSTEventSink<TESTriggerLeaveEvent>::BSTEventSink_TESTriggerLeaveEvent_scal
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -14704,7 +14705,7 @@ namespace ns_BSTEventSink_TESHitEvent_scalar_deleting_dtor {
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Receiver interface for an event type.
@@ -14749,7 +14750,7 @@ void* PowerArmor_EventHandler_scalar_deleting_dtor(EventHandler* apArg1, unsigne
     apArg1->m0 = BSTEventSink_TESHitEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -14776,7 +14777,7 @@ LoadWatcher_scalar_deleting_dtor::LoadWatcher_scalar_deleting_dtor(int flag)
     MainStatus_UnregisterForStageEvents(this);
     vptr = BSTEventSink_MainStatus_StageEvent_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 }
 

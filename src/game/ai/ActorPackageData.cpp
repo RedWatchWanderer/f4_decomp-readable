@@ -12,7 +12,7 @@
 #include "types/ActorPackageData.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140e228d0  game/ai/ActorPackageData.cpp:29
 // The destructor of ActorPackageData: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
@@ -39,27 +39,27 @@ Object* ActorPackageData_CreateActorPackageDataFromType(int type)
     switch (type)
     {
     case 2:
-        if (void* memory = MemoryManager::Instance().Allocate(0x30, 0, false))
+        if (void* memory = operator new(0x30))
             result = EscortActorPackageData_ctor(memory);
         break;
 
     case 13:
-        if (void* memory = MemoryManager::Instance().Allocate(0x40, 0, false))
+        if (void* memory = operator new(0x40))
             result = PatrolActorPackageData_ctor(memory);
         break;
 
     case 14:
-        if (void* memory = MemoryManager::Instance().Allocate(0x48, 0, false))
+        if (void* memory = operator new(0x48))
             result = GuardActorPackageData_ctor(memory);
         break;
 
     case 16:
-        if (void* memory = MemoryManager::Instance().Allocate(0x10, 0, false))
+        if (void* memory = operator new(0x10))
             result = UseWeaponActorPackageData_ctor(memory);
         break;
 
     case 18:
-        if (void* memory = MemoryManager::Instance().Allocate(0x28, 0, false))
+        if (void* memory = operator new(0x28))
             result = CustomActorPackageData_ctor(memory, 0);
         break;
     }

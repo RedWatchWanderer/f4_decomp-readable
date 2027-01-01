@@ -13,7 +13,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "layout/hkBool.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140834840  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSLookAtModifierInterface_lambda_3917b636_operator_call {
@@ -287,7 +287,7 @@ BSLookAtModifierInterface *BSLookAtModifierInterface_scalar_deleting_dtor(BSLook
     BSILookAtModifierSingleton_dtor(thisPtr);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }

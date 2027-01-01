@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <new>
 #include "NiRefObject.h"
@@ -927,8 +928,6 @@ public:
     NiRefObject() throw() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
     virtual ~NiRefObject() throw();
 
-    void* operator new(size_t size) throw() { return MemoryManager::Instance().Allocate(size, 0, false); }
-
     uint32_t m_uiRefCount;
 };
 
@@ -1339,7 +1338,7 @@ private:
 // src: RTTI (owning class); reasoned name from copying the controller and registering the result.
 CombatTrackTargetAimController* CombatTrackTargetAimController::Clone()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(*this), 0, false);
+    void* storage = operator new(sizeof(*this));
     CombatTrackTargetAimController* clone = storage ? ::new (storage) CombatTrackTargetAimController(*this) : nullptr;
     if (clone->pCombatController) {
         CombatController_AddAimController(clone->pCombatController, clone);
@@ -1797,7 +1796,7 @@ struct Object2
 
 CombatMeleeAimController* CombatMeleeAimController_Clone(Object2* apArg1)
 {
-    CombatMeleeAimController* clone = (CombatMeleeAimController*)MemoryManager::Instance().Allocate(0x50, 0, false);
+    CombatMeleeAimController* clone = (CombatMeleeAimController*)operator new(0x50);
     CombatMeleeAimController* result;
 
     if (clone != 0)
@@ -2373,7 +2372,7 @@ void CombatController_AddAimController(void* owner, CombatProjectileAimControlle
 // the controller on the engine heap (0xD0 bytes) and registers it with its owner at +0x10 when it has one.
 CombatProjectileAimController* CombatProjectileAimController_Clone(CombatProjectileAimController* controller)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xd0, 0, false);
+    void* memory = operator new(0xd0);
     CombatProjectileAimController* paimController = memory ? CombatProjectileAimController_ctor_CombatAimController(memory, controller) : 0;
     if (paimController->pCombatController) {
         CombatController_AddAimController(paimController->pCombatController, paimController);
@@ -3351,7 +3350,7 @@ static inline Trace* InitializeTrace(Trace* trace)
 }
 static inline Trace* NewTrace()
 {
-    Trace* trace = static_cast<Trace*>(MemoryManager::Instance().Allocate(sizeof(Trace), 0, false));
+    Trace* trace = static_cast<Trace*>(operator new(sizeof(Trace)));
     return trace ? InitializeTrace(trace) : 0;
 }
 static inline void ResizeSegments(Samples& samples, unsigned count)
@@ -5349,7 +5348,7 @@ int BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData(void
         }
         BSTArrayBase_dtor(&apThing->LocationArray_iSize);
         BSTArrayHeapAllocator_dtor(apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -5414,7 +5413,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAimController>* ob
 {
     object->AutoRegisterCombatObject<CombatAimController>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5479,7 +5478,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatDisableAimControll
 {
     object->AutoRegisterCombatObject<CombatDisableAimController>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5544,7 +5543,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMatchTargetAimCont
 {
     object->AutoRegisterCombatObject<CombatMatchTargetAimController>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5609,7 +5608,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMeleeAimController
 {
     object->AutoRegisterCombatObject<CombatMeleeAimController>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5674,7 +5673,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatProjectileAimContr
 {
     object->AutoRegisterCombatObject<CombatProjectileAimController>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5739,7 +5738,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatProjectileDebugDat
 {
     object->AutoRegisterCombatObject<CombatProjectileDebugData>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5804,7 +5803,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTrackTargetAimCont
 {
     object->AutoRegisterCombatObject<CombatTrackTargetAimController>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5860,7 +5859,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAimController, BSTCreat
 {
     object->AutoRegisterCreator<CombatAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5916,7 +5915,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatDisableAimController, B
 {
     object->AutoRegisterCreator<CombatDisableAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5972,7 +5971,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatMatchTargetAimControlle
 {
     object->AutoRegisterCreator<CombatMatchTargetAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6028,7 +6027,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatMeleeAimController, BST
 {
     object->AutoRegisterCreator<CombatMeleeAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6084,7 +6083,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatProjectileAimController
 {
     object->AutoRegisterCreator<CombatProjectileAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6140,7 +6139,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatProjectileDebugData, BS
 {
     object->AutoRegisterCreator<CombatProjectileDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6196,7 +6195,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTrackTargetAimControlle
 {
     object->AutoRegisterCreator<CombatTrackTargetAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6243,7 +6242,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAimCo
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatAimController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6273,7 +6272,7 @@ CombatDisableAimControllerCreator* CombatDisableAimControllerCreator::AutoRegist
 {
     this->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -6319,7 +6318,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatMatch
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatMatchTargetAimController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6366,7 +6365,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatMelee
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatMeleeAimController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6413,7 +6412,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatProje
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatProjectileAimController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6460,7 +6459,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatProje
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6507,7 +6506,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTrack
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6543,7 +6542,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAimController, CombatObje
 {
     object->BSTDerivedCreator<CombatAimController, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6579,7 +6578,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatDisableAimController, Com
 {
     object->BSTDerivedCreator<CombatDisableAimController, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6615,7 +6614,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMatchTargetAimController,
 {
     object->BSTDerivedCreator<CombatMatchTargetAimController, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6651,7 +6650,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMeleeAimController, Comba
 {
     object->BSTDerivedCreator<CombatMeleeAimController, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6687,7 +6686,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatProjectileAimController, 
 {
     object->BSTDerivedCreator<CombatProjectileAimController, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6723,7 +6722,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatProjectileDebugData, Comb
 {
     object->BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6759,7 +6758,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTrackTargetAimController,
 {
     object->BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6789,7 +6788,7 @@ extern "C" CombatAimController* CombatAimController_scalar_deleting_dtor(CombatA
     self->vtable = &CombatAimControllerBase_vftable;
     CombatObjectBase_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6813,7 +6812,7 @@ void* CombatAimControllerBase::CombatAimControllerBase_scalar_deleting_dtor(unsi
 {
 	this->CombatAimControllerBase::~CombatAimControllerBase();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6857,7 +6856,7 @@ CombatDisableAimController* CombatDisableAimController_scalar_deleting_dtor(Comb
     CombatObjectBase_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6868,7 +6867,7 @@ namespace ns_CombatMatchTargetAimController_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 class CombatAimControllerBase;
@@ -6940,7 +6939,7 @@ extern "C" CombatAimController* CombatMeleeAimController_scalar_deleting_dtor(Co
     self->vtable = &CombatAimControllerBase_vftable;
     CombatObjectBase_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6987,7 +6986,7 @@ CombatProjectileAimController* CombatProjectileAimController_ScalarDeletingDestr
     controller->vtable = &CombatAimControllerBase_vftable;
     CombatObjectBase_dtor(controller);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(controller, false);
+        operator delete(controller);
     }
     return controller;
 }
@@ -7005,7 +7004,7 @@ void* ScalarDeletingDestructor(CombatProjectileDebugData* object, unsigned int f
 {
     CombatProjectileDebugData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7052,7 +7051,7 @@ void* CombatTrackTargetAimController::Destroy(unsigned int flags)
     this->CombatAimController::~CombatAimController();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7111,7 +7110,7 @@ void* CombatProjectileDebugData_ProjectileData_scalar_deleting_dtor(ProjectileDa
     BSTArrayHeapAllocator_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7239,8 +7238,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatAimController, CombatObjectBase>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);  // sizeof(CombatAimController)
-    return memory ? new (memory) CombatAimController : 0;
+    return new CombatAimController;
 }
 }   // namespace ns_BSTDerivedCreator_CombatAimController_CombatObjectBase_Create
 
@@ -7335,8 +7333,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatDisableAimController, CombatObjectBase>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);  // sizeof(CombatDisableAimController)
-    return memory ? new (memory) CombatDisableAimController : 0;
+    return new CombatDisableAimController;
 }
 }   // namespace ns_BSTDerivedCreator_CombatDisableAimController_CombatObjectBase_Create
 
@@ -7376,7 +7373,7 @@ struct BSTDerivedCreator_CombatMatchTargetAimController_CombatObjectBase_Create_
 // Factory: allocates and constructs a target aim controller, or returns null when allocation fails.
 BSTDerivedCreator_CombatMatchTargetAimController_CombatObjectBase_Create_Object* BSTDerivedCreator_CombatMatchTargetAimController_CombatObjectBase_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void* memory = operator new(0x40);
     return memory ? BSTDerivedCreator_CombatMatchTargetAimController_CombatObjectBase_Create_Builder::Construct(memory) : 0;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMatchTargetAimController_CombatObjectBase_Create
@@ -7457,7 +7454,7 @@ CombatObjectBase* CombatProjectileAimController_ctor_CombatAimController_2(void*
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatProjectileAimController, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xd0, 0, false);
+    void* memory = operator new(0xd0);
     if (memory) {
         return CombatProjectileAimController_ctor_CombatAimController_2(memory);
     }
@@ -7477,7 +7474,7 @@ CombatObjectBase* CombatProjectileDebugData_ctor(void* memory);  // CombatProjec
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xf8, 0, false);
+    void* memory = operator new(0xf8);
     if (memory) {
         return CombatProjectileDebugData_ctor(memory);
     }
@@ -7577,8 +7574,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x48, 0, false);  // sizeof(CombatTrackTargetAimController)
-    return memory ? new (memory) CombatTrackTargetAimController : 0;
+    return new CombatTrackTargetAimController;
 }
 }   // namespace ns_BSTDerivedCreator_CombatTrackTargetAimController_CombatObjectBase_Create
 

@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include "shared/TESCamera.h"
 #include "shared/NiQuaternion.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141255cf0  game/ai/camera/TweenMenuCameraState.cpp:34
 namespace ns_TweenMenuCameraState_ctor {
@@ -196,7 +196,7 @@ void* BSInputEventUser::TweenMenuCameraState_scalar_deleting_dtor(unsigned int f
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

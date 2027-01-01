@@ -109,6 +109,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace Bleedout { struct Event; }
@@ -769,7 +770,7 @@ protected:
   void Deallocate(void *, bool) throw();
 public:
   static __forceinline void Free(void *apMem) {
-    ::MemoryManager::Instance().Deallocate(apMem, false);
+    operator delete[](apMem);
   }
 };
 
@@ -905,7 +906,7 @@ protected:
   void Deallocate(void *, bool) throw();
 public:
   static __forceinline void Free(void *apMem) {
-    ::MemoryManager::Instance().Deallocate(apMem, false);
+    operator delete[](apMem);
   }
 };
 
@@ -1067,7 +1068,7 @@ void Actor_AdjustArrowsInQuiver(ModelOwner* owner, BSTSmartPointer_BipedAnim* as
         if (part)
             part->SetHidden(n >= icount);
         if (buffer) {
-            MemoryManager::Instance().Deallocate(buffer, false);
+            operator delete[](buffer);
             arrowName.pString = 0;
         }
     }

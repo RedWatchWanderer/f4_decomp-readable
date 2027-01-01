@@ -30,6 +30,7 @@
 #include "types/CombatPath.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14114f0c0  game/ai/combat/CombatBehaviorFlight.cpp:251
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -763,8 +764,7 @@ void CombatBehaviorHover::Enter()
         spPath = CombatPathUtilities::CreateHoverPath(attacker, destinationArray, 5);
         spPath->Start();
 
-        void* const pStorage = MemoryManager::Instance().Allocate(
-            sizeof(CombatTrackTargetAimController), 0, false);
+        void* const pStorage = operator new(sizeof(CombatTrackTargetAimController));
 
         CombatTrackTargetAimController* pAimController;
         if (pStorage != 0)

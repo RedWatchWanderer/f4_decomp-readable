@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "TESForm.h"
 #include "NiRefObject.h"
@@ -340,8 +340,6 @@ class ActorMagicCaster : public MagicCaster
 public:
     ActorMagicCaster(Actor* apActor, MagicSystem::CastingSource aeSource);
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     char cData08[0x100 - 8];
 };
@@ -458,7 +456,7 @@ void Actor::RemoveCastPower(SpellItem* apPower)
                 pprev->pNext = pcurr->pNext;
             else
                 pCastPowerItems = pcurr->pNext;
-            MemoryManager::Instance().Deallocate(pcurr, false);
+            operator delete(pcurr);
             return;
         }
         pprev = pcurr;
@@ -512,7 +510,7 @@ void Actor::AddCastPower(SpellItem* apPower, float afTimeRemaining)
 
         if (!found)
         {
-            CastPowerItem* added = static_cast<CastPowerItem*>(MemoryManager::Instance().Allocate(0x18, 0, false));
+            CastPowerItem* added = static_cast<CastPowerItem*>(operator new(0x18));
             CastPowerItem* entry = nullptr;
             if (added)
             {

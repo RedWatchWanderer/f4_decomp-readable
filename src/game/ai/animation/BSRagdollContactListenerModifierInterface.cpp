@@ -14,6 +14,7 @@
 #include "NiObject.h"
 #include <atomic>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdlib>
 #include <cstring>
 #include "shared/BlockTree.h"
@@ -2462,7 +2463,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_bhkPhysicsSyst
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* block = pTable;
-            MemoryManager::Instance().Deallocate(block, false);
+            ourFree(block);
             uiSize = 0;
             pTable = 0;
         }
@@ -3325,7 +3326,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_bhkPhy
 	}
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -3343,7 +3344,7 @@ void* DeleteBSRagdollContactListenerModifierInterface(void* object, uint32_t fla
     BSTSingletonSDMBase_pinstanceS_BSRagdollContactListenerModifierInterface = nullptr;
     BSIRagdollContactListenerModifierSingleton_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3358,7 +3359,7 @@ void* ContactListenerData_scalar_deleting_dtor(void* apArg1, int apArg2)
     ContactListenerData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3370,7 +3371,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_bhkPhysicsSystem(void* apArg1, unsi
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

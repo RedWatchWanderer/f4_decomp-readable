@@ -20,7 +20,7 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include <xmmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <float.h>
 #include "BSFixedString.h"
@@ -4121,7 +4121,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAreaHoldPosition>*
 {
     object->AutoRegisterCombatObject<CombatAreaHoldPosition>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4186,7 +4186,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAreaReference>* ob
 {
     object->AutoRegisterCombatObject<CombatAreaReference>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4251,7 +4251,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAreaShape>* object
 {
     object->AutoRegisterCombatObject<CombatAreaShape>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4316,7 +4316,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAreaStandard>* obj
 {
     object->AutoRegisterCombatObject<CombatAreaStandard>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4372,7 +4372,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAreaHoldPosition, BSTCr
 {
     object->AutoRegisterCreator<CombatAreaHoldPosition, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4428,7 +4428,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAreaReference, BSTCreat
 {
     object->AutoRegisterCreator<CombatAreaReference, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4484,7 +4484,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAreaShape, BSTCreateFac
 {
     object->AutoRegisterCreator<CombatAreaShape, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4540,7 +4540,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAreaStandard, BSTCreate
 {
     object->AutoRegisterCreator<CombatAreaStandard, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4587,7 +4587,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAreaH
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4634,7 +4634,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAreaR
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatAreaReference, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4681,7 +4681,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAreaS
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatAreaShape, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4728,7 +4728,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAreaS
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatAreaStandard, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4764,7 +4764,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAreaHoldPosition, CombatO
 {
     object->BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4800,7 +4800,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAreaReference, CombatObje
 {
     object->BSTDerivedCreator<CombatAreaReference, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4836,7 +4836,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAreaShape, CombatObjectBa
 {
     object->BSTDerivedCreator<CombatAreaShape, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4872,7 +4872,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAreaStandard, CombatObjec
 {
     object->BSTDerivedCreator<CombatAreaStandard, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4887,7 +4887,7 @@ void* BSTSet_scalar_deleting_dtor_TESObjectREFR(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_PipboyMapData((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4915,7 +4915,7 @@ void* ScalarDeletingDestructor(CombatBlackboardKey<BSTSet<BSPointerHandle<TESObj
 {
     CombatBlackboardMemberBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4945,7 +4945,7 @@ void* ScalarDeletingDestructor(CombatBlackboardMember<CombatBlackboardMemberBase
 {
     CombatBlackboardMemberBase_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4963,7 +4963,7 @@ void* ScalarDeletingDestructor(CombatAreaHoldPosition* object, unsigned int flag
 {
     CombatAreaHoldPosition_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4985,7 +4985,7 @@ CombatArea* CombatArea::CombatAreaReference_scalar_deleting_dtor(uint32_t delete
 {
     this->CombatArea::~CombatArea();
     if (deleteFlags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5002,7 +5002,7 @@ void* CombatArea_ScalarDeletingDestructor(const void** area, uint32_t flags)
     *area = &CombatArea_vftable;
     CombatObjectBase_dtor(area);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(area, false);
+        operator delete(area);
     }
     return area;
 }
@@ -5181,7 +5181,7 @@ CombatObjectBase* CombatAreaHoldPosition_ctor(void* memory);  // CombatAreaHoldP
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x110, 0, false);
+    void* memory = operator new(0x110);
     if (memory) {
         return CombatAreaHoldPosition_ctor(memory);
     }
@@ -5290,8 +5290,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatAreaReference, CombatObjectBase>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0xE8, 0, false);  // sizeof(CombatAreaReference)
-    return memory ? new (memory) CombatAreaReference : 0;
+    return new CombatAreaReference;
 }
 }   // namespace ns_BSTDerivedCreator_CombatAreaReference_CombatObjectBase_Create
 
@@ -5347,7 +5346,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x141000da0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 
@@ -5364,10 +5363,6 @@ public:
     NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
     virtual ~NiRefObject();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void*);
 
     unsigned int m_uiRefCount;  // 08

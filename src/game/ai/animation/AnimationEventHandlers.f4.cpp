@@ -9,7 +9,7 @@
 #include "TESForm.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <float.h>
 #include "Setting.h"
@@ -845,7 +845,6 @@ public:
     BSTerrainEffect();
     virtual bool SetupTerrainEffect(const char*, RefHandle, unsigned);
     void SetFollowNode(NiAVObject*);
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     unsigned char terrainData[0x88 - sizeof(BSTempEffect)];
     NiPointer<NiNode> spModel;
     unsigned char modelData[0x28];

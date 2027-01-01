@@ -8,6 +8,7 @@
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "Actor.h"
 #include "BSSpinLock.h"
@@ -4721,7 +4722,7 @@ void CombatController::StartHoldPosition(TESPackage* apPackage, const IAIWorldLo
     };
     if (holdAreaArray[0].location || holdAreaArray[1].location || holdAreaArray[2].location) {
         CombatAreaHoldPosition* area =
-            new (MemoryManager::Instance().Allocate(sizeof(CombatAreaHoldPosition), 0, false)) CombatAreaHoldPosition(this, holdAreaArray);
+            new CombatAreaHoldPosition(this, holdAreaArray);
         area->package = apPackage;
         CombatAreaArray.Add(area);
     }

@@ -1,6 +1,6 @@
 // Functions of game/ai/BSSimpleScaleController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <stdint.h>
@@ -32,11 +32,6 @@ class BSSimpleScaleController : public NiTimeController_ctor_
 public:
     BSSimpleScaleController() throw();
     virtual ~BSSimpleScaleController();
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     virtual void DeleteThis();
     virtual void GetRTTI();
@@ -168,7 +163,7 @@ void* BSSimpleScaleController::BSSimpleScaleController_scalar_deleting_dtor(unsi
 {
 	this->BSSimpleScaleController::~BSSimpleScaleController();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

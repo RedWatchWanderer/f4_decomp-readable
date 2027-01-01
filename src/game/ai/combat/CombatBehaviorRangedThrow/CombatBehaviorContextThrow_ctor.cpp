@@ -16,7 +16,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "NiPointer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -643,8 +643,7 @@ CombatBehaviorContextThrow::CombatBehaviorContextThrow(const CombatInventoryItem
 
     if (pprojectile != 0)
     {
-        void* const pStorage = MemoryManager::Instance().Allocate(
-            sizeof(CombatProjectileAimController), 0, false);
+        void* const pStorage = operator new(sizeof(CombatProjectileAimController));
 
         CombatProjectileAimController* pAimController;
         if (pStorage != 0)

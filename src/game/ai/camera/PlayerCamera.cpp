@@ -72,7 +72,7 @@
 #include "layout/BSTSmallArray_TESCameraState.h"
 #include "layout/BSTSmartPointer_TESCameraState.h"
 #include "layout/PlayerCamera.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class BleedoutCameraState;
@@ -5709,7 +5709,7 @@ struct TESCameraState { char pad00[0x10]; unsigned int uiRefCount; };   // the m
 struct BSTSmartPointer_TESCameraState { TESCameraState* pPtr; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_TESCameraState(BSTSmartPointer_TESCameraState* self, uint32_t flags) {
@@ -5733,7 +5733,7 @@ void* AutoVanityState_scalar_deleting_dtor(void* apArg1, int apArg2)
     AutoVanityState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5748,7 +5748,7 @@ void* BleedoutCameraState_scalar_deleting_dtor(void* apArg1, int apArg2)
     BleedoutCameraState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5762,7 +5762,7 @@ void* FirstPersonState_scalar_deleting_dtor(void* apArg1, int apArg2)
     FirstPersonState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5776,7 +5776,7 @@ void* FreeCameraState_scalar_deleting_dtor(void* apArg1, int apArg2)
     FreeCameraState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5791,7 +5791,7 @@ void* FurnitureCameraState_scalar_deleting_dtor(void* apArg1, int apArg2)
     FurnitureCameraState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5806,7 +5806,7 @@ void* IronSightsState_scalar_deleting_dtor(void* apArg1, int apArg2)
     IronSightsState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5820,7 +5820,7 @@ void* PlayerCamera_scalar_deleting_dtor(void* apArg1, int apArg2)
     PlayerCamera_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5877,7 +5877,7 @@ void* PlayerCameraTransitionState_scalar_deleting_dtor(PlayerCameraTransitionSta
     apArg1->m0 = BSInputEventUser_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

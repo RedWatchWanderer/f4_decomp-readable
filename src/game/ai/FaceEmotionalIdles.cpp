@@ -10,6 +10,7 @@
 #include <cstdint>
 #include "SEX.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 #include "layout/FaceEmotionalIdles_InstanceData.h"
 
@@ -1139,7 +1140,7 @@ extern "C" void FreeRawData()
     if (rbx == nullptr) {
         return;
     }
-    MemoryManager::Instance().Deallocate(rbx, false);
+    operator delete(rbx);
     void* rcx = state_pStateNamesA;
     pRawData = nullptr;
     if (rcx != nullptr) {
@@ -1154,7 +1155,7 @@ extern "C" void FreeRawData()
                 --rdi;
             } while (rdi >= 0);
         }
-        MemoryManager::Instance().Deallocate(rsi, false);
+        operator delete[](rsi);
     }
     state_uiNumStates = 0;
     state_pStateNamesA = nullptr;

@@ -12,6 +12,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <time.h>
 #include <xmmintrin.h>
@@ -7706,10 +7707,10 @@ void PlayerCharacter_Resurrect(PlayerCharacter* apArg1)
     {
         void* value = apArg1->pCurrentProcess;
         AIProcess_dtor(apArg1->pCurrentProcess);
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete(value);
         value5 = value;
     }
-    void* memory = MemoryManager::Instance().Allocate(0xe8, 0, false);
+    void* memory = operator new(0xe8);
     void* value9 = memory;
     if (memory != 0)
     {

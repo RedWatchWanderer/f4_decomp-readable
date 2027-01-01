@@ -15,6 +15,7 @@
 #include "AITimer.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <math.h>
 #include "shared/HandleManager.h"
@@ -1228,10 +1229,6 @@ public:
         }
     }
 
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     long m_uiRefCount;
 };
 
@@ -1440,7 +1437,7 @@ protected:
 
 // src: PC_PDB_2019 0x1411bd800
 void CombatBehaviorFindCover::StartPath() {
-    void* enterMem = MemoryManager::Instance().Allocate(sizeof(CombatEnterCoverPathController), 0, false);
+    void* enterMem = operator new(sizeof(CombatEnterCoverPathController));
     float defaultParam = real_ff7fffff;
     CombatEnterCoverPathController* penterCoverController = enterMem
         ? ::new (enterMem) CombatEnterCoverPathController(
@@ -1927,7 +1924,6 @@ extern float AITimer_fTimer;
 class CombatObject : public RefCounted
 {
 public:
-	__forceinline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 };
 
 class CombatCoverEdge
@@ -4749,7 +4745,7 @@ bool CombatPathManager_SetPath(Handler* handler, void* argument, const SharedRef
 // both accept it.
 bool CombatPathRequest_Build_CombatPathingGoalPolicyFindFlankCover(CombatPathRequest* source, void* apPath)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSTSmartPointer_BSPathingSolution request(memory ? BSPathingSolution_ctor(memory) : 0);
     bool bresult = BSPathing_BuildPath(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS, source->spRequest, request);
     return bresult ? CombatPathManager_SetPath(BSTSingletonSDMBase_pinstanceS_CombatPathManager, apPath, source->spRequest, request) : false;
@@ -4929,7 +4925,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x1411cf3d0
 CombatObjectBase* BSTDerivedCreator<SharedPath, CombatObjectBase>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(SharedPath), 0, false);
+    void* storage = operator new(sizeof(SharedPath));
     return new (storage) SharedPath;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatBehaviorUseCover
@@ -4988,7 +4984,7 @@ public:
 // src: PC_PDB_2019 0x1411cf660
 BSPathingRequest* BSTDerivedCreator<FlankRequest, BSPathingRequest>::Create() const
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(FlankRequest), 0, false);
+    void* storage = operator new(sizeof(FlankRequest));
     return new (storage) FlankRequest;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindFlankCover

@@ -16,7 +16,7 @@
 #include "types/CombatAttackData.h"
 #include "types/CombatObjectSaveLoadManager.h"
 #include "types/BGSLoadGameBuffer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IBSTCreator.h"
 
 // @f4 0x141164d70  game/ai/combat/CombatBehaviorMelee.cpp:203
@@ -270,7 +270,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x14116b9b0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 

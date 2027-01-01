@@ -8,7 +8,7 @@
 #include "shared/DispatchObject.h"
 #include "IMovementState.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/GUN_STATE.h"
 
 // @f4 0x140e22df0  game/ai/ActorState.cpp:82
@@ -671,7 +671,7 @@ void* IMovementState::ActorState_scalar_deleting_dtor(unsigned int flags)
 {
 	this->IMovementState::~IMovementState();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

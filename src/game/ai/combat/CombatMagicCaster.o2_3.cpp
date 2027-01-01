@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <float.h>
@@ -53,7 +54,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -76,7 +77,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -99,7 +100,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -122,7 +123,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -134,7 +135,7 @@ namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterTargetEff
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 
@@ -180,7 +181,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -203,7 +204,7 @@ void* IBSTCreator<CombatObjectBase>::BSTDerivedCreator_scalar_deleting_dtor_Comb
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -227,7 +228,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -251,7 +252,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -275,7 +276,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -299,7 +300,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -323,7 +324,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -347,7 +348,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -371,7 +372,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -395,7 +396,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -418,7 +419,7 @@ void* IBSTCreator<CombatObjectBase>::BSTDerivedCreator_scalar_deleting_dtor_Comb
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -442,7 +443,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -482,7 +483,7 @@ void* BSTDerivedCreator<ScriptItemMagic, CombatObjectBase>::BSTDerivedCreator_sc
 {
     this->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1u) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -506,7 +507,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -530,7 +531,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -554,7 +555,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatInventoryItemMagicT_Comba
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -594,7 +595,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -634,7 +635,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -674,7 +675,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -714,7 +715,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -754,7 +755,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -794,7 +795,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -834,7 +835,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -874,7 +875,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -914,7 +915,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterOffensive>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -954,7 +955,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -994,7 +995,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1034,7 +1035,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1074,7 +1075,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1114,7 +1115,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1154,7 +1155,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1194,7 +1195,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1234,7 +1235,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1274,7 +1275,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1314,7 +1315,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1354,7 +1355,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1394,7 +1395,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1434,7 +1435,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1474,7 +1475,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1514,7 +1515,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1554,7 +1555,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1594,7 +1595,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1634,7 +1635,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1674,7 +1675,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1714,7 +1715,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1754,7 +1755,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1794,7 +1795,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1834,7 +1835,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1874,7 +1875,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1914,7 +1915,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1954,7 +1955,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1994,7 +1995,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterChameleon>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2034,7 +2035,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2074,7 +2075,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2114,7 +2115,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2154,7 +2155,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2194,7 +2195,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2234,7 +2235,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2274,7 +2275,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2314,7 +2315,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2354,7 +2355,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2394,7 +2395,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2434,7 +2435,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2474,7 +2475,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2514,7 +2515,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatInventoryItemMagicT<Comba
 {
     object->BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2550,7 +2551,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterArmor, CombatO
 {
     object->BSTDerivedCreator<CombatMagicCasterArmor, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2586,7 +2587,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterBoundItem, Com
 {
     object->BSTDerivedCreator<CombatMagicCasterBoundItem, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2622,7 +2623,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterChameleon, Com
 {
     object->BSTDerivedCreator<CombatMagicCasterChameleon, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2658,7 +2659,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterCloak, CombatO
 {
     object->BSTDerivedCreator<CombatMagicCasterCloak, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2694,7 +2695,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterDisarm, Combat
 {
     object->BSTDerivedCreator<CombatMagicCasterDisarm, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2730,7 +2731,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterInvisibility, 
 {
     object->BSTDerivedCreator<CombatMagicCasterInvisibility, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2766,7 +2767,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterLight, CombatO
 {
     object->BSTDerivedCreator<CombatMagicCasterLight, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2802,7 +2803,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterOffensive, Com
 {
     object->BSTDerivedCreator<CombatMagicCasterOffensive, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2838,7 +2839,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterParalyze, Comb
 {
     object->BSTDerivedCreator<CombatMagicCasterParalyze, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2874,7 +2875,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterReanimate, Com
 {
     object->BSTDerivedCreator<CombatMagicCasterReanimate, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2910,7 +2911,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterRestore, Comba
 {
     object->BSTDerivedCreator<CombatMagicCasterRestore, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2946,7 +2947,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterScript, Combat
 {
     object->BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2982,7 +2983,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterStagger, Comba
 {
     object->BSTDerivedCreator<CombatMagicCasterStagger, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3018,7 +3019,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterSummon, Combat
 {
     object->BSTDerivedCreator<CombatMagicCasterSummon, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3054,7 +3055,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterTargetEffect, 
 {
     object->BSTDerivedCreator<CombatMagicCasterTargetEffect, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3090,7 +3091,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMagicCasterWard, CombatOb
 {
     object->BSTDerivedCreator<CombatMagicCasterWard, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3104,7 +3105,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatMagicEffectData(OwnedObjec
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3128,7 +3129,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3153,7 +3154,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3178,7 +3179,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3203,7 +3204,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3228,7 +3229,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3253,7 +3254,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3278,7 +3279,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3303,7 +3304,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3328,7 +3329,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3353,7 +3354,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3378,7 +3379,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3416,7 +3417,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT_scalar_deleting_dtor_Combat
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
+        operator delete((OwnedObject*)object);
     }
 
     return object;
@@ -3441,7 +3442,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3466,7 +3467,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3498,7 +3499,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT_scalar_deleting_dtor_Combat
     CombatObjectBase_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3522,7 +3523,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemMagic_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3547,7 +3548,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3572,7 +3573,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3597,7 +3598,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3637,7 +3638,7 @@ void *DestroyCombatInventoryItemMagicT(TargetItem *item, unsigned int flags) {
   }
   CombatObjectBase_dtor(item);
   if (flags & 1) {
-    MemoryManager::Instance().Deallocate(item, false);
+    operator delete(item);
   }
   return item;
 }
@@ -3661,7 +3662,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3686,7 +3687,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3711,7 +3712,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3736,7 +3737,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3801,7 +3802,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3826,7 +3827,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3851,7 +3852,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3876,7 +3877,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3911,7 +3912,7 @@ void* CombatInventoryItemMagicPotionSummon::ScalarDeletingDestructor( uint32_t f
     CombatObjectBase_dtor( this );
     if ( ( flags & 1 ) != 0 )
     {
-        MemoryManager::Instance().Deallocate(this, false );
+        operator delete(this);
     }
     return this;
 }
@@ -3935,7 +3936,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3960,7 +3961,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemPotion_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -3997,7 +3998,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::CombatInventoryItemMagicT_
     }
     CombatObjectBase_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4021,7 +4022,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4054,7 +4055,7 @@ ReferenceOwner* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryIt
     CombatObjectBase_dtor(&owner->base);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(owner, false);
+        operator delete(owner);
     }
     return owner;
 }
@@ -4095,7 +4096,7 @@ CombatInventoryItemMagicT* CombatInventoryItemMagicT::CombatInventoryItemMagicT_
     CombatObjectBase_dtor(this);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4119,7 +4120,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4144,7 +4145,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4197,7 +4198,7 @@ ResourceOwner* ResourceOwner::CombatInventoryItemMagicT_scalar_deleting_dtor_Com
     this->ResourceOwner::~ResourceOwner();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4221,7 +4222,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4246,7 +4247,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4271,7 +4272,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4284,7 +4285,7 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Base of reference-counted engine objects (NiRefObject).
@@ -4338,7 +4339,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4363,7 +4364,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4388,7 +4389,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4401,7 +4402,7 @@ namespace ns_CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemS
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Reference-counted object destroyed with delete when the last reference goes.
@@ -4457,7 +4458,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemScroll_C
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4482,7 +4483,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4507,7 +4508,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4532,7 +4533,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4557,7 +4558,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4582,7 +4583,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4607,7 +4608,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4632,7 +4633,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4657,7 +4658,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4682,7 +4683,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4707,7 +4708,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4772,7 +4773,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4797,7 +4798,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4822,7 +4823,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4861,7 +4862,7 @@ CombatInventoryItemMagicStaff* CombatInventoryItemMagicStaff::CombatInventoryIte
     CombatObjectBase_dtor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4885,7 +4886,7 @@ void* CombatInventoryItemMagicT_scalar_deleting_dtor_CombatInventoryItemStaff_Co
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4910,7 +4911,7 @@ void* CombatInventoryItemPotion_scalar_deleting_dtor(FunctorObject* object, unsi
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4935,7 +4936,7 @@ void* CombatInventoryItemScroll_scalar_deleting_dtor(FunctorObject* object, unsi
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4960,7 +4961,7 @@ void* CombatInventoryItemStaff_scalar_deleting_dtor(FunctorObject* object, unsig
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5013,7 +5014,7 @@ void* ScalarDeletingDestructor(CombatMagicCaster* object, unsigned int flags)
 {
     object->CombatMagicCaster::~CombatMagicCaster();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5071,7 +5072,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterArmor* object, unsigned int flag
 {
     object->CombatMagicCasterArmor::~CombatMagicCasterArmor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5109,7 +5110,7 @@ void* CombatMagicCasterBoundItem_scalar_deleting_dtor(CombatMagicCaster* self, i
     CombatObjectBase_dtor(self);
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -5167,7 +5168,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterChameleon* object, unsigned int 
 {
     object->CombatMagicCasterChameleon::~CombatMagicCasterChameleon();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5225,7 +5226,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterCloak* object, unsigned int flag
 {
     object->CombatMagicCasterCloak::~CombatMagicCasterCloak();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5283,7 +5284,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterDisarm* object, unsigned int fla
 {
     object->CombatMagicCasterDisarm::~CombatMagicCasterDisarm();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5341,7 +5342,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterInvisibility* object, unsigned i
 {
     object->CombatMagicCasterInvisibility::~CombatMagicCasterInvisibility();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5399,7 +5400,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterLight* object, unsigned int flag
 {
     object->CombatMagicCasterLight::~CombatMagicCasterLight();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5457,7 +5458,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterOffensive* object, unsigned int 
 {
     object->CombatMagicCasterOffensive::~CombatMagicCasterOffensive();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5515,7 +5516,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterParalyze* object, unsigned int f
 {
     object->CombatMagicCasterParalyze::~CombatMagicCasterParalyze();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5579,7 +5580,7 @@ void* CombatMagicCasterReanimate_scalar_deleting_dtor(CombatMagicCasterReanimate
     CombatObjectBase_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5637,7 +5638,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterRestore* object, unsigned int fl
 {
     object->CombatMagicCasterRestore::~CombatMagicCasterRestore();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5716,7 +5717,7 @@ CombatMagicCaster* CombatMagicCaster::CombatMagicCasterStagger_scalar_deleting_d
     CombatObjectBase_dtor(this);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5774,7 +5775,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterSummon* object, unsigned int fla
 {
     object->CombatMagicCasterSummon::~CombatMagicCasterSummon();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5832,7 +5833,7 @@ void* ScalarDeletingDestructor(CombatMagicCasterTargetEffect* object, unsigned i
 {
     object->CombatMagicCasterTargetEffect::~CombatMagicCasterTargetEffect();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5844,7 +5845,7 @@ namespace ns_CombatMagicCasterWard_scalar_deleting_dtor {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Reference-counted engine object (NiRefObject layout): slot 1 deletes the object.
@@ -5913,7 +5914,7 @@ void* ScalarDeletingDestructor(CombatMagicItemData* object, unsigned int flags)
 {
     CombatMagicItemData_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5935,7 +5936,7 @@ void* CombatMagicItemSkillChecker::ScalarDeletingDestructor(unsigned int flags)
 {
     this->CombatMagicItemSkillChecker::~CombatMagicItemSkillChecker();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7292,10 +7293,6 @@ public:
     CombatInventoryItem_ctor_(const CombatInventoryItem_ctor_& other) throw();
     virtual ~CombatInventoryItem_ctor_();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 
     char pad08[0x38 - 0x8];
@@ -7346,7 +7343,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterBoundItem(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7408,7 +7405,7 @@ typedef CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCha
 // Clones this item into a freshly allocated instance, or 0 when the allocator returns none.
 Item* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterChameleon(Item* self)
 {
-    Item* p = (Item*)MemoryManager::Instance().Allocate(0x58, 0, false);
+    Item* p = (Item*)operator new(0x58);
     if (p) {
         CombatInventoryItem_ctor(p, self);
         new (p) Item(self);
@@ -7428,7 +7425,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterCloak(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7454,7 +7451,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterDisarm(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7480,7 +7477,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterInvisibility(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7536,7 +7533,7 @@ public:
 // src: RTTI (owner of virtual slot 10) and the allocator/helper symbols in the executable.
 CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterLight(CombatInventoryItemMagic* self)
 {
-    void* mem = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* mem = operator new(0x58);
     if (mem) {
         CombatInventoryItem_ctor(mem, self);
 
@@ -7563,7 +7560,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterOffensive(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7589,7 +7586,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterParalyze(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7688,7 +7685,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterRestore(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7714,7 +7711,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterScript(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7740,7 +7737,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterStagger(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7766,7 +7763,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterSummon(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7792,7 +7789,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7818,7 +7815,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemMagic_CombatMagicCasterWard(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7845,7 +7842,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterArmor(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7872,7 +7869,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterBoundItem(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7899,7 +7896,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterChameleon(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7926,7 +7923,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterCloak(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7953,7 +7950,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterDisarm(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -7980,7 +7977,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterInvisibility(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8007,7 +8004,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterLight(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8034,7 +8031,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterOffensive(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8061,7 +8058,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterParalyze(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8088,7 +8085,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterReanimate(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8115,7 +8112,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterRestore(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8142,7 +8139,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterScript(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8169,7 +8166,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterStagger(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8196,7 +8193,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterSummon(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8223,7 +8220,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8250,7 +8247,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemPotion_CombatMagicCasterWard(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8277,7 +8274,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterArmor(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8304,7 +8301,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterBoundItem(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8331,7 +8328,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterChameleon(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8358,7 +8355,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterCloak(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8385,7 +8382,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterDisarm(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8412,7 +8409,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterInvisibility(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8439,7 +8436,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterLight(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8466,7 +8463,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterOffensive(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8493,7 +8490,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterParalyze(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8520,7 +8517,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterReanimate(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8547,7 +8544,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterRestore(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8574,7 +8571,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterScript(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8601,7 +8598,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterStagger(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8628,7 +8625,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterSummon(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8675,7 +8672,7 @@ struct CombatInventoryItemMagicT {
 
 void* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(CombatInventoryItemMagicT* item)
 {
-    CombatInventoryItemMagicT* copy = (CombatInventoryItemMagicT*)MemoryManager::Instance().Allocate(sizeof(CombatInventoryItemMagicT), 0, false);
+    CombatInventoryItemMagicT* copy = (CombatInventoryItemMagicT*)operator new(sizeof(CombatInventoryItemMagicT));
     if (copy) {
         CombatInventoryItem_ctor(copy, item);
         copy->vtable = &CombatInventoryItemMagic_vftable;
@@ -8701,7 +8698,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemScroll_CombatMagicCasterWard(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8753,7 +8750,7 @@ CombatInventoryItem* CombatInventoryItem_ctor(CombatInventoryItem*, const Combat
 CombatInventoryItemMagicT* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterArmor(const CombatInventoryItemMagicT* source)
 {
     CombatInventoryItemMagicT* item = static_cast<CombatInventoryItemMagicT*>(
-        MemoryManager::Instance().Allocate(sizeof(CombatInventoryItemMagicT), 0, false));
+        operator new(sizeof(CombatInventoryItemMagicT)));
     if (item) {
         CombatInventoryItem_ctor(&item->base, &source->base);
         item->base.dispatch = CombatInventoryItemMagic_vftable;
@@ -8779,7 +8776,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterBoundItem(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8806,7 +8803,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterChameleon(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8833,7 +8830,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterCloak(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8860,7 +8857,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterDisarm(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8887,7 +8884,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterInvisibility(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8929,7 +8926,7 @@ extern "C" void CombatInventoryItem_ctor(void* object, const void* source);
 // heap state first).  src: reasoned name
 inline void* AllocBlock(uint32_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Copy-constructs a new item in a heap block and returns it.
@@ -8964,7 +8961,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterOffensive(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -8991,7 +8988,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterParalyze(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9029,7 +9026,7 @@ struct CombatInventoryItemMagic {
 // Returns a copy of this object in a freshly allocated block of the same size.
 CombatInventoryItemMagic* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterReanimate(CombatInventoryItemMagic* self) {
     CombatInventoryItemMagic* copy =
-        static_cast<CombatInventoryItemMagic*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+        static_cast<CombatInventoryItemMagic*>(operator new(0x58));
     if (copy != nullptr) {
         CombatInventoryItem_ctor(copy, self);
         copy->vtable = CombatInventoryItemMagic_vftable;
@@ -9055,7 +9052,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterRestore(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9082,7 +9079,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterScript(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9109,7 +9106,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterStagger(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9136,7 +9133,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterSummon(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9163,7 +9160,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9190,7 +9187,7 @@ void CombatInventoryItem_ctor(CopiedObject* object, const CopiedObject* source);
 // Allocates a 0x58-byte object, copy-constructs it from the source and returns it.
 CopiedObject* CombatInventoryItemMagicT_Clone_CombatInventoryItemStaff_CombatMagicCasterWard(const CopiedObject* source)
 {
-    CopiedObject* object = static_cast<CopiedObject*>(MemoryManager::Instance().Allocate(0x58, 0, false));
+    CopiedObject* object = static_cast<CopiedObject*>(operator new(0x58));
     if (object) {
         CombatInventoryItem_ctor(object, source);
         object->vtable = &CombatInventoryItemMagic_vftable;
@@ -9226,7 +9223,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterArmor>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterArmor(memory);
     }
@@ -9253,7 +9250,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterBoundItem>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterBoundItem(memory);
     }
@@ -9280,7 +9277,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterChameleon>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterChameleon(memory);
     }
@@ -9307,7 +9304,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterCloak>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterCloak(memory);
     }
@@ -9334,7 +9331,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterDisarm>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterDisarm(memory);
     }
@@ -9361,7 +9358,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterInvisibility>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterInvisibility(memory);
     }
@@ -9388,7 +9385,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterLight>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterLight(memory);
     }
@@ -9415,7 +9412,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterOffensive>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterOffensive(memory);
     }
@@ -9442,7 +9439,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterParalyze>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterParalyze(memory);
     }
@@ -9469,7 +9466,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterReanimate>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterReanimate(memory);
     }
@@ -9496,7 +9493,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterRestore>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore(memory);
     }
@@ -9523,7 +9520,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterScript>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterScript(memory);
     }
@@ -9550,7 +9547,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterStagger>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger(memory);
     }
@@ -9577,7 +9574,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterSummon>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon(memory);
     }
@@ -9604,7 +9601,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatMagicCaster_2(void* memor
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterTargetEffect>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatMagicCaster_2(memory);
     }
@@ -9631,7 +9628,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemMagic, CombatMagicCasterWard>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard(memory);
     }
@@ -9658,7 +9655,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterArmor>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_CombatMagicCaster_2(memory);
     }
@@ -9685,7 +9682,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterBoundItem>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem(memory);
     }
@@ -9712,7 +9709,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterChameleon>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon(memory);
     }
@@ -9739,7 +9736,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterCloak>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak(memory);
     }
@@ -9766,7 +9763,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterDisarm>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm(memory);
     }
@@ -9793,7 +9790,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterInvisibility>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility(memory);
     }
@@ -9820,7 +9817,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterLight>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight(memory);
     }
@@ -9836,7 +9833,7 @@ OffensivePotionItem* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_Co
 
 inline void* AllocateCombatItem(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 OffensivePotionItem* BSTDerivedCreator_Create_CombatInventoryItemPotion()
@@ -9866,7 +9863,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterParalyze>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterParalyze(memory);
     }
@@ -9893,7 +9890,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterReanimate>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterReanimate(memory);
     }
@@ -9920,7 +9917,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterRestore>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterRestore(memory);
     }
@@ -9947,7 +9944,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterScript>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterScript(memory);
     }
@@ -9974,7 +9971,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterStagger>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterStagger(memory);
     }
@@ -10001,7 +9998,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterSummon>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterSummon(memory);
     }
@@ -10028,7 +10025,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterTargetEffect>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterTargetEffect(memory);
     }
@@ -10055,7 +10052,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemPotion, CombatMagicCasterWard>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard(memory);
     }
@@ -10082,7 +10079,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterArmor>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterArmor(memory);
     }
@@ -10109,7 +10106,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterBoundItem>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem(memory);
     }
@@ -10136,7 +10133,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterChameleon>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon(memory);
     }
@@ -10163,7 +10160,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterCloak>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak(memory);
     }
@@ -10190,7 +10187,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterDisarm>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm(memory);
     }
@@ -10217,7 +10214,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterInvisibility>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility(memory);
     }
@@ -10244,7 +10241,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterLight>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight(memory);
     }
@@ -10271,7 +10268,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterOffensive>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterOffensive(memory);
     }
@@ -10298,7 +10295,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterParalyze(memory);
     }
@@ -10325,7 +10322,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterReanimate>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterReanimate(memory);
     }
@@ -10352,7 +10349,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterRestore>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterRestore(memory);
     }
@@ -10379,7 +10376,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterScript>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterScript(memory);
     }
@@ -10406,7 +10403,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterStagger>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterStagger(memory);
     }
@@ -10433,7 +10430,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterSummon>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterSummon(memory);
     }
@@ -10460,7 +10457,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterTargetEffect>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterTargetEffect(memory);
     }
@@ -10487,7 +10484,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_Comba
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterWard>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterWard_CombatMagicCaster_2(memory);
     }
@@ -10514,7 +10511,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterArmor>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterArmor(memory);
     }
@@ -10541,7 +10538,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterBoundItem>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterBoundItem(memory);
     }
@@ -10557,7 +10554,7 @@ MenuInstance* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagi
 
 MenuInstance* BSTDerivedCreator_Create_CombatInventoryItemStaff()
 {
-    void* storage = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* storage = operator new(0x58);
     return storage ? CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterChameleon(storage) : 0;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatInventoryItemStaff_CombatMagicCasterChameleon
@@ -10581,7 +10578,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterCloak>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterCloak(memory);
     }
@@ -10608,7 +10605,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterDisarm>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterDisarm(memory);
     }
@@ -10635,7 +10632,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterInvisibility>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterInvisibility(memory);
     }
@@ -10662,7 +10659,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterLight>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterLight(memory);
     }
@@ -10689,7 +10686,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterOffensive>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterOffensive(memory);
     }
@@ -10716,7 +10713,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterParalyze>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterParalyze(memory);
     }
@@ -10743,7 +10740,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterReanimate>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterReanimate(memory);
     }
@@ -10770,7 +10767,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterRestore>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterRestore_CombatMagicCaster_2(memory);
     }
@@ -10797,7 +10794,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterScript>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterScript(memory);
     }
@@ -10824,7 +10821,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterStagger>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterStagger(memory);
     }
@@ -10851,7 +10848,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterSummon>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterSummon(memory);
     }
@@ -10878,7 +10875,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterTargetEffect>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterTargetEffect(memory);
     }
@@ -10902,7 +10899,7 @@ CombatObjectBase* CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_Combat
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatInventoryItemMagicT<CombatInventoryItemStaff, CombatMagicCasterWard>, CombatObjectBase>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     if (memory) {
         return CombatInventoryItemMagicT_ctor_CombatInventoryItemStaff_CombatMagicCasterWard(memory);
     }
@@ -10943,7 +10940,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterArmor_CombatObjectBase_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
+    void* memory = operator new(sizeof(MagicCasterScript));
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterArmor_CombatObjectBase_Create
@@ -10981,7 +10978,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterBoundItem_CombatObjectBase_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
+    void* memory = operator new(sizeof(MagicCasterScript));
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterBoundItem_CombatObjectBase_Create
@@ -11019,7 +11016,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterChameleon_CombatObjectBase_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
+    void* memory = operator new(sizeof(MagicCasterScript));
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterChameleon_CombatObjectBase_Create
@@ -11057,7 +11054,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterCloak_CombatObjectBase_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
+    void* memory = operator new(sizeof(MagicCasterScript));
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterCloak_CombatObjectBase_Create
@@ -11095,7 +11092,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterDisarm_CombatObjectBase_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
+    void* memory = operator new(sizeof(MagicCasterScript));
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterDisarm_CombatObjectBase_Create
@@ -11133,7 +11130,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterInvisibility_CombatObjectBase_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
+    void* memory = operator new(sizeof(MagicCasterScript));
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterInvisibility_CombatObjectBase_Create
@@ -11171,7 +11168,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterLight_CombatObjectBase_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
+    void* memory = operator new(sizeof(MagicCasterScript));
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterLight_CombatObjectBase_Create
@@ -11230,8 +11227,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x14107b950
 CombatObjectBase* BSTDerivedCreator<CombatMagicCasterOffensive, CombatObjectBase>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(CombatMagicCasterOffensive), 0, false);
-    return new (storage) CombatMagicCasterOffensive;
+    return new CombatMagicCasterOffensive;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterOffensive_CombatObjectBase_Create
 
@@ -11268,7 +11264,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterParalyze_CombatObjectBase_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
+    void* memory = operator new(sizeof(MagicCasterScript));
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterParalyze_CombatObjectBase_Create
@@ -11287,10 +11283,6 @@ public:
     NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
     virtual ~NiRefObject();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* block);
 
     uint32_t m_uiRefCount;   // 08
@@ -11425,8 +11417,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatMagicCasterRestore, CombatObjectBase>::Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);  // sizeof(CombatMagicCasterRestore)
-    return memory ? new (memory) CombatMagicCasterRestore : 0;
+    return new CombatMagicCasterRestore;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterRestore_CombatObjectBase_Create
 
@@ -11463,7 +11454,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterScript_CombatObjectBase_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
+    void* memory = operator new(sizeof(MagicCasterScript));
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterScript_CombatObjectBase_Create
@@ -11501,7 +11492,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterStagger_CombatObjectBase_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
+    void* memory = operator new(sizeof(MagicCasterScript));
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterStagger_CombatObjectBase_Create
@@ -11539,7 +11530,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterSummon_CombatObjectBase_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
+    void* memory = operator new(sizeof(MagicCasterScript));
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterSummon_CombatObjectBase_Create
@@ -11577,7 +11568,7 @@ struct Creator {
 // src: RTTI - BSTDerivedCreator<CombatMagicCasterScript, CombatObjectBase>, virtual function slot 1: a new caster.
 MagicCasterScript* Creator::BSTDerivedCreator_CombatMagicCasterTargetEffect_CombatObjectBase_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(MagicCasterScript), 0, false);
+    void* memory = operator new(sizeof(MagicCasterScript));
     return memory ? new (memory) MagicCasterScript : NULL;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMagicCasterTargetEffect_CombatObjectBase_Create
@@ -11636,11 +11627,6 @@ public:
     {
     }
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     virtual void GetObjectType();
 
     char unknown18[8];
@@ -11664,7 +11650,7 @@ extern char CombatMagicCasterArmor_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterArmor(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -11689,7 +11675,7 @@ extern char CombatMagicCasterBoundItem_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterBoundItem(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -11714,7 +11700,7 @@ extern char CombatMagicCasterChameleon_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterChameleon(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -11739,7 +11725,7 @@ extern char CombatMagicCasterCloak_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterCloak(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -11764,7 +11750,7 @@ extern char CombatMagicCasterDisarm_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterDisarm(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -11789,7 +11775,7 @@ extern char CombatMagicCasterInvisibility_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterInvisibility(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -11814,7 +11800,7 @@ extern char CombatMagicCasterLight_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterLight(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -11837,7 +11823,7 @@ void CombatMagicCasterOffensive_ctor(void* slot, void* object);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterOffensive(void* object)
 {
-    void* slot = MemoryManager::Instance().Allocate(0x30, 0, false);
+    void* slot = operator new(0x30);
     if (slot != NULL)
         CombatMagicCasterOffensive_ctor(slot, object);
 }
@@ -11853,7 +11839,7 @@ extern char CombatMagicCasterParalyze_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterParalyze(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -11877,7 +11863,7 @@ Object* CombatMagicCasterReanimate_ctor(void* memory, void* source);
 // Allocates and constructs a new object from the source; nothing when out of memory.
 Object* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterReanimate(void* source)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);
+    void* memory = operator new(0x30);
     if (memory)
         return CombatMagicCasterReanimate_ctor(memory, source);
     return nullptr;
@@ -11890,7 +11876,7 @@ void CombatMagicCasterRestore_ctor(void*, void*);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterRestore(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(48, 0, false);
+    void* result = operator new(48);
     if (result != 0) {
         CombatMagicCasterRestore_ctor(result, object);
     }
@@ -11907,7 +11893,7 @@ extern char CombatMagicCasterScript_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterScript(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -11932,7 +11918,7 @@ extern char CombatMagicCasterStagger_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterStagger(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -11957,7 +11943,7 @@ extern char CombatMagicCasterSummon_vftable;
 // Allocates a 0x20-byte object, holds a reference to the owner and stores a value obtained from it.
 HeldObject* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterSummon(RefOwner* owner)
 {
-    HeldObject* object = static_cast<HeldObject*>(MemoryManager::Instance().Allocate(0x20, 0, false));
+    HeldObject* object = static_cast<HeldObject*>(operator new(0x20));
     if (object) {
         object->vtable = &NiRefObject_vftable;
         object->refCount = 0;
@@ -12024,7 +12010,7 @@ struct TargetCaster {
 };
 
 TargetCaster* CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterTargetEffect(MagicItemOwner* owner) {
-    TargetCaster* caster = (TargetCaster*)MemoryManager::Instance().Allocate(0x20u, 0u, 0u);
+    TargetCaster* caster = (TargetCaster*)operator new(0x20u);
     if (caster) {
         caster->vftable = &NiRefObject_vftable;
         caster->m_uiRefCount = 0;
@@ -12046,7 +12032,7 @@ void CombatMagicCasterWard_ctor(void* slot, void* object);
 
 void CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemMagic_CombatMagicCasterWard(void* object)
 {
-    void* slot = MemoryManager::Instance().Allocate(0x28, 0, false);
+    void* slot = operator new(0x28);
     if (slot != NULL)
         CombatMagicCasterWard_ctor(slot, object);
 }

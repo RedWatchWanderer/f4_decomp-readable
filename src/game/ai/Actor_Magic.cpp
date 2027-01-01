@@ -13,6 +13,7 @@
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include <new>
 #include <cstdint>
@@ -6026,7 +6027,7 @@ void Actor::UpdateCastPowers(float afElapsedTime)
             else
                 pCastPowerItems = pcurr;
 
-            MemoryManager::Instance().Deallocate(pelapsed, false);
+            operator delete(pelapsed);
         }
         else
         {
@@ -12384,7 +12385,7 @@ void* CastAliasSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->CastAliasSpellVisitor::~CastAliasSpellVisitor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -12414,7 +12415,7 @@ void* DispelAliasSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->DispelAliasSpellVisitor::~DispelAliasSpellVisitor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -12436,7 +12437,7 @@ void* DispelFirstOnlyFunctor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->DispelFirstOnlyFunctor::~DispelFirstOnlyFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -12461,7 +12462,7 @@ void* Actor::ForEachSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->Actor::ForEachSpellVisitor::~ForEachSpellVisitor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -12492,7 +12493,7 @@ void* HasSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->HasSpellVisitor::~HasSpellVisitor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -12513,7 +12514,7 @@ void* MagicItemTraversalFunctor::StopStartEquipabilityFunctor_scalar_deleting_dt
 {
 	this->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
