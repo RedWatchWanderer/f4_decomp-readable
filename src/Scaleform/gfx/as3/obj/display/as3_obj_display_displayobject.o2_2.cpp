@@ -21,6 +21,10 @@
 #include "layout/AS3_SPtr_DisplayObject.h"
 #include "layout/ASString.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom { class Rectangle; } } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_filters { class BitmapFilter; } } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom { class Vector3D; } } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom { class Point; } } } } }
 
 // @f4 0x142256680  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:646
@@ -32,12 +36,14 @@ struct DisplayObject
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_SPtr(void*, DisplayObject*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_SPtr(void*, DisplayObject*,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject*);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_AS3_Obj_Display_All(void* apArg1, DisplayObject* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_AS3_Obj_Display_All(void* apArg1, DisplayObject* apArg2,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject* child)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChild_SPtr(apArg1, apArg2, child);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_AS3_Obj_Display_All
@@ -61,12 +67,14 @@ struct Object
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChildAt_SPtr(void*, Object*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChildAt_SPtr(void*, Object*,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject*, long);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChildAt_AS3_Obj_Display_All(void* apArg1, Object* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChildAt_AS3_Obj_Display_All(void* apArg1, Object* apArg2,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject* child, long index)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChildAt_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChildAt_SPtr(apArg1, apArg2, child, index);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChildAt_AS3_Obj_Display_All
@@ -80,12 +88,14 @@ struct Object
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChildAt_SPtr(void*, Object*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChildAt_SPtr(void*, Object*,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject*, long);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_Stage_addChildAt_AS3_Obj_Display_All(void* apArg1, Object* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_Stage_addChildAt_AS3_Obj_Display_All(void* apArg1, Object* apArg2,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject* child, long index)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChildAt_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_addChildAt_SPtr(apArg1, apArg2, child, index);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_addChildAt_AS3_Obj_Display_All
@@ -5649,12 +5659,14 @@ struct Object
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_generateFilterRect_SPtr(void*, Object*);
+void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_generateFilterRect_SPtr(void*, Object*, Scaleform::GFx::AS3::Instances::fl_geom::Rectangle*,
+    Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter*);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_BitmapData_generateFilterRect_AS3_Obj_Display_All(void* apArg1, Object* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_BitmapData_generateFilterRect_AS3_Obj_Display_All(void* apArg1, Object* apArg2,
+    Scaleform::GFx::AS3::Instances::fl_geom::Rectangle* sourceRect, Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter* filter)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_BitmapData_generateFilterRect_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_BitmapData_generateFilterRect_SPtr(apArg1, apArg2, sourceRect, filter);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_generateFilterRect_AS3_Obj_Display_All
@@ -5668,12 +5680,14 @@ struct DisplayObject
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_getBounds_SPtr(void*, DisplayObject*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_getBounds_SPtr(void*, DisplayObject*,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject*);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_getBounds_AS3_Obj_Display_All(void* apArg1, DisplayObject* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_getBounds_AS3_Obj_Display_All(void* apArg1, DisplayObject* apArg2,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject* targetCoordinateSpace)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_getBounds_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_getBounds_SPtr(apArg1, apArg2, targetCoordinateSpace);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_getBounds_AS3_Obj_Display_All
@@ -5687,12 +5701,12 @@ struct Object
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getChildAt_SPtr(void*, Object*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getChildAt_SPtr(void*, Object*, long);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getChildAt_AS3_Obj_Display_All(void* apArg1, Object* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getChildAt_AS3_Obj_Display_All(void* apArg1, Object* apArg2, long index)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getChildAt_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getChildAt_SPtr(apArg1, apArg2, index);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getChildAt_AS3_Obj_Display_All
@@ -5854,12 +5868,13 @@ struct ASString
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getChildByName_SPtr(void*, ASString*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getChildByName_SPtr(void*, ASString*, const Scaleform::GFx::ASString&);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getChildByName_AS3_Obj_Display_All(void* apArg1, ASString* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getChildByName_AS3_Obj_Display_All(void* apArg1, ASString* apArg2,
+    const Scaleform::GFx::ASString& name)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getChildByName_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getChildByName_SPtr(apArg1, apArg2, name);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getChildByName_AS3_Obj_Display_All
@@ -6184,12 +6199,13 @@ struct Rectangle
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getPixels_SPtr(void*, Rectangle*);
+void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getPixels_SPtr(void*, Rectangle*, Scaleform::GFx::AS3::Instances::fl_geom::Rectangle*);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getPixels_AS3_Obj_Display_All(void* apArg1, Rectangle* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getPixels_AS3_Obj_Display_All(void* apArg1, Rectangle* apArg2,
+    Scaleform::GFx::AS3::Instances::fl_geom::Rectangle* rect)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getPixels_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getPixels_SPtr(apArg1, apArg2, rect);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getPixels_AS3_Obj_Display_All
@@ -6203,12 +6219,14 @@ struct DisplayObject
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_getRect_SPtr(void*, DisplayObject*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_getRect_SPtr(void*, DisplayObject*,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject*);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_getRect_AS3_Obj_Display_All(void* apArg1, DisplayObject* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_getRect_AS3_Obj_Display_All(void* apArg1, DisplayObject* apArg2,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject* targetCoordinateSpace)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_getRect_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_getRect_SPtr(apArg1, apArg2, targetCoordinateSpace);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_getRect_AS3_Obj_Display_All
@@ -6222,12 +6240,13 @@ struct Rectangle
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getVector_SPtr(void*, Rectangle*);
+void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getVector_SPtr(void*, Rectangle*, Scaleform::GFx::AS3::Instances::fl_geom::Rectangle*);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getVector_AS3_Obj_Display_All(void* apArg1, Rectangle* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getVector_AS3_Obj_Display_All(void* apArg1, Rectangle* apArg2,
+    Scaleform::GFx::AS3::Instances::fl_geom::Rectangle* rect)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getVector_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getVector_SPtr(apArg1, apArg2, rect);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getVector_AS3_Obj_Display_All
@@ -6241,12 +6260,13 @@ struct Point
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal3D_SPtr(void*, Point*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal3D_SPtr(void*, Point*, Scaleform::GFx::AS3::Instances::fl_geom::Point*);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal3D_AS3_Obj_Display_All(void* apArg1, Point* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal3D_AS3_Obj_Display_All(void* apArg1, Point* apArg2,
+    Scaleform::GFx::AS3::Instances::fl_geom::Point* point)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal3D_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal3D_SPtr(apArg1, apArg2, point);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal3D_AS3_Obj_Display_All
@@ -8108,12 +8128,13 @@ struct Vector3D
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_local3DToGlobal_SPtr(void*, Vector3D*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_local3DToGlobal_SPtr(void*, Vector3D*, Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_local3DToGlobal_AS3_Obj_Display_All(void* apArg1, Vector3D* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_local3DToGlobal_AS3_Obj_Display_All(void* apArg1, Vector3D* apArg2,
+    Scaleform::GFx::AS3::Instances::fl_geom::Vector3D* point)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_local3DToGlobal_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_local3DToGlobal_SPtr(apArg1, apArg2, point);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_local3DToGlobal_AS3_Obj_Display_All
@@ -8127,12 +8148,13 @@ struct Point
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_localToGlobal_SPtr(void*, Point*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_localToGlobal_SPtr(void*, Point*, Scaleform::GFx::AS3::Instances::fl_geom::Point*);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_localToGlobal_AS3_Obj_Display_All(void* apArg1, Point* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_localToGlobal_AS3_Obj_Display_All(void* apArg1, Point* apArg2,
+    Scaleform::GFx::AS3::Instances::fl_geom::Point* point)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_localToGlobal_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_localToGlobal_SPtr(apArg1, apArg2, point);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_localToGlobal_AS3_Obj_Display_All
@@ -11069,12 +11091,12 @@ struct Object
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildAt_SPtr(void*, Object*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildAt_SPtr(void*, Object*, long);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildAt_AS3_Obj_Display_All(void* apArg1, Object* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildAt_AS3_Obj_Display_All(void* apArg1, Object* apArg2, long index)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildAt_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildAt_SPtr(apArg1, apArg2, index);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildAt_AS3_Obj_Display_All
@@ -11088,12 +11110,12 @@ struct Object
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildAt_SPtr(void*, Object*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildAt_SPtr(void*, Object*, long);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_Stage_removeChildAt_AS3_Obj_Display_All(void* apArg1, Object* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_Stage_removeChildAt_AS3_Obj_Display_All(void* apArg1, Object* apArg2, long index)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildAt_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_removeChildAt_SPtr(apArg1, apArg2, index);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_removeChildAt_AS3_Obj_Display_All

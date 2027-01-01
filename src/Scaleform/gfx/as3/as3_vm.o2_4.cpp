@@ -22,6 +22,9 @@
 #include "layout/DisplayObjectBase.h"
 #include "layout/Ptr_TreeNode.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { struct ClassInfo; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class VMAppDomain; } } }
+
 // @f4 0x1420a6ed0  Scaleform/kernel/sf_hash.h:1141
 namespace ns_Scaleform_HashNode_NodeRef_GetHash_Object {
 struct Scaleform_HashNode_NodeRef;
@@ -5539,11 +5542,12 @@ struct Object
     void* ITraits;
 };
 
-Object* Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(void* arg);
+Object* Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(void* arg, const Scaleform::GFx::AS3::ClassInfo&, Scaleform::GFx::AS3::VMAppDomain&);
 
-void* Scaleform_GFx_AS3_InstanceTraits_CTraits_GetParentInstanceTraits(void* vm)
+void* Scaleform_GFx_AS3_InstanceTraits_CTraits_GetParentInstanceTraits(void* vm, const Scaleform::GFx::AS3::ClassInfo& ci,
+    Scaleform::GFx::AS3::VMAppDomain& appDomain)
 {
-    Object* obj = Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(vm);
+    Object* obj = Scaleform_GFx_AS3_Traits_RetrieveParentClassTraits(vm, ci, appDomain);
     if (obj != 0)
         return obj->ITraits;
     return 0;

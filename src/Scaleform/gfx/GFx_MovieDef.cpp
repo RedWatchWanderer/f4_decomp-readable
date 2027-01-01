@@ -52,6 +52,10 @@
 #include "layout/String.h"
 #include "layout/StringLH.h"
 
+namespace Scaleform { namespace Render { class ShapeMeshProvider; } }
+namespace Scaleform { namespace GFx { class ResourceId; } }
+namespace Scaleform { class String; }
+
 namespace Scaleform { namespace GFx { class FontResource; } }
 
 // @f4 0x1421ed1e0  Scaleform/kernel/SF_RefCount.h:409
@@ -1327,11 +1331,11 @@ struct Object
     Element* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(Object* object);
+int64_t Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(Object* object, Scaleform::Render::ShapeMeshProvider* const&);
 
-Element* Scaleform_HashSetBase_GetAlt_ShapeMeshProvider(Object* object)
+Element* Scaleform_HashSetBase_GetAlt_ShapeMeshProvider(Object* object, Scaleform::Render::ShapeMeshProvider* const& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(object);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(object, key);
     if (index >= 0)
         return &object->unknown000[index + 1];
     return nullptr;
@@ -1436,11 +1440,11 @@ struct Object
     Element* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_ResourceId(Object* object);
+int64_t Scaleform_HashSetBase_findIndexAlt_ResourceId(Object* object, const Scaleform::GFx::ResourceId&);
 
-Element* Scaleform_HashSetBase_GetAlt_ResourceId(Object* object)
+Element* Scaleform_HashSetBase_GetAlt_ResourceId(Object* object, const Scaleform::GFx::ResourceId& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_ResourceId(object);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_ResourceId(object, key);
     if (index >= 0)
         return &object->unknown000[index + 1];
     return nullptr;
@@ -5442,11 +5446,11 @@ void* Scaleform_StringLH_ctor_GFx_MovieDef(void* apArg1)
 
 // @f4 0x1421f25c0  Scaleform/kernel/SF_String.h:457
 namespace ns_Scaleform_StringLH_ctor_String {
-void Scaleform_StringLH_CopyConstructHelper(void*);
+void Scaleform_StringLH_CopyConstructHelper(void*, const Scaleform::String&);
 
-void* Scaleform_StringLH_ctor_String(void* apArg1)
+void* Scaleform_StringLH_ctor_String(void* apArg1, const Scaleform::String& src)
 {
-    Scaleform_StringLH_CopyConstructHelper(apArg1);
+    Scaleform_StringLH_CopyConstructHelper(apArg1, src);
     return apArg1;
 }
 }   // namespace ns_Scaleform_StringLH_ctor_String
@@ -13484,11 +13488,11 @@ struct Container
     BSTArrayData array;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(Container* container);
+int64_t Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(Container* container, Scaleform::Render::ShapeMeshProvider* const&);
 
-void* Scaleform_Hash_Get_ShapeMeshProvider(Container* container)
+void* Scaleform_Hash_Get_ShapeMeshProvider(Container* container, Scaleform::Render::ShapeMeshProvider* const& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(container);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_ShapeMeshProvider(container, key);
     if (index >= 0)
     {
         void* pointer = (uint8_t*)container->array.data + ((index + 1) << 5);
@@ -13515,11 +13519,11 @@ struct Container
     BSTArrayData array;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_ResourceId(Container* container);
+int64_t Scaleform_HashSetBase_findIndexAlt_ResourceId(Container* container, const Scaleform::GFx::ResourceId&);
 
-void* Scaleform_Hash_Get_ResourceId(Container* container)
+void* Scaleform_Hash_Get_ResourceId(Container* container, const Scaleform::GFx::ResourceId& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_ResourceId(container);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_ResourceId(container, key);
     if (index >= 0)
     {
         void* pointer = (uint8_t*)container->array.data + ((index + 1) << 5);

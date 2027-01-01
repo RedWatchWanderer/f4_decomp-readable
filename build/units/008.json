@@ -104303,7 +104303,7 @@
 },
 {
 "address":"0x1420141d0",
-"symbol":"?hkaPredictiveBlockCompression_decodeWholeBlock@@YAXXZ",
+"symbol":"?hkaPredictiveBlockCompression_decodeWholeBlock@@YAXPEBEPEAUBlock@hkaPredictiveBlockCompression@@@Z",
 "size":5
 },
 {
@@ -104378,7 +104378,7 @@
 "?hkaPredictiveBlockCompression_ScalarDecoder_decodeAdjacentFrames@ns_hkaPredictiveBlockCompression_decodeAdjacentFrames@@YAXXZ":"0x142014960",
 "?hkaPredictiveBlockCompression_ScalarDecoder_decodeSingleFrame@@YAXXZ":"0x142014200",
 "?hkaPredictiveBlockCompression_ScalarDecoder_decodeSingleFrame@ns_hkaPredictiveBlockCompression_decodeSingleFrame@@YAXXZ":"0x142014200",
-"?hkaPredictiveBlockCompression_ScalarDecoder_decodeWholeBlock@@YAXXZ":"0x1420150e0",
+"?hkaPredictiveBlockCompression_ScalarDecoder_decodeWholeBlock@@YAXPEBEPEAUBlock@hkaPredictiveBlockCompression@@@Z":"0x1420150e0",
 "?hkaPredictiveBlockCompression_ScalarDecoder_decodeWholeBlock@ns_hkaPredictiveBlockCompression_decodeWholeBlock@@YAXXZ":"0x1420150e0",
 "?hkaPredictiveBlockCompression_ScalarEncoder_encodeBlock@@YAXXZ":"0x142015770",
 "?hkaPredictiveBlockCompression_ScalarEncoder_encodeBlock@ns_hkaPredictiveBlockCompression_encodeBlock@@YAXXZ":"0x142015770",
@@ -109935,7 +109935,7 @@
 },
 {
 "address":"0x141747e70",
-"symbol":"?hkStringMap_int_hkContainerHeapAllocator_isValid@@YAPEAXPEAX0@Z",
+"symbol":"?hkStringMap_int_hkContainerHeapAllocator_isValid@@YAPEAXPEAX0PEAVDummy@@@Z",
 "size":23
 },
 {
@@ -109977,7 +109977,7 @@
 "?hkArrayUtil_reserveMore@ns_hkArray_pushBack_GlobalTransitionData@@YAXAEAVhkMemoryAllocator@1@PEAXH@Z":"0x1414d7200",
 "?hkBitFieldBase_countOnes@ns_hkbGeneratorPartitionInfo_hasSameNumBones@@YAH_JH@Z":"0x141747590",
 "?hkBitFieldBase_countOnes@ns_hkbGeneratorPartitionInfo_isAllPartitions@@YAGPEAXI@Z":"0x141747590",
-"?hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid@@YAXPEAX0@Z":"0x1417c90b0",
+"?hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid@@YAXPEAX0PEAVDummy@@@Z":"0x1417c90b0",
 "?hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid@ns_hkStringMap_int_hkContainerHeapAllocator_isValid@@YAXPEAX0@Z":"0x1417c90b0",
 "?hkContainerHeapAllocator_s_alloc@ns_hkArray_hkRefVariant_hkContainerHeapAllocator_clearAndDeallocate@@3VhkMemoryAllocator@1@A":"0x14382a4d0",
 "?hkContainerHeapAllocator_s_alloc@ns_hkArray_hkbGeneratorOutput_hkContainerHeapAllocator_pushBack@@3VhkMemoryAllocator@1@A":"0x14382a4d0",

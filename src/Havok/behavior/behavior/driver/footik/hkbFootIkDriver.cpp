@@ -768,24 +768,24 @@ struct hkMatrixfNm
     unsigned int m_elements_m_capacityAndFlags; // +0xc
 };
 
-void hkMatrixfNm_setSize_2(hkMatrixfNm*);
+void hkMatrixfNm_setSize_2(hkMatrixfNm*, int, int);
 
-void* hkMatrixfNm_ctor(hkMatrixfNm* apArg1)
+void* hkMatrixfNm_ctor(hkMatrixfNm* apArg1, int numRows, int numCols)
 {
     apArg1->m_elements_m_capacityAndFlags = 0x80000000;
     apArg1->m_elements_m_data = 0;
     apArg1->m_elements_m_size = 0;
-    hkMatrixfNm_setSize_2(apArg1);
+    hkMatrixfNm_setSize_2(apArg1, numRows, numCols);
     return apArg1;
 }
 }   // namespace ns_hkMatrixfNm_ctor_int
 
 // @f4 0x1417293d0  Havok/common/base/math/quaternion/hkQuaternionf.inl:59
-void hkQuaternionf_setAxisAngle_float(void*);
+void hkQuaternionf_setAxisAngle_float(void*, const hkVector4f&, float);
 
-void* hkQuaternionf_ctor_hkVector4f(void* apArg1)
+void* hkQuaternionf_ctor_hkVector4f(void* apArg1, const hkVector4f& axis, float angle)
 {
-    hkQuaternionf_setAxisAngle_float(apArg1);
+    hkQuaternionf_setAxisAngle_float(apArg1, axis, angle);
     return apArg1;
 }
 

@@ -26,6 +26,8 @@
 #include "layout/DisplayObject.h"
 #include "layout/Slots_Pair.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class MbiInd; } } } }
+
 // @f4 0x14208a9f0  Scaleform/gfx/as3/as3_vm.h:2381
 namespace ns_Scaleform_GFx_AS3_VM_CreateObject {
 struct Scaleform_GFx_AS3_VM;
@@ -13223,11 +13225,11 @@ struct Container
     BSTArrayData array;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_Abc(Container* container);
+int64_t Scaleform_HashSetBase_findIndexAlt_Abc(Container* container, const Scaleform::GFx::AS3::Abc::MbiInd&);
 
-void* Scaleform_Hash_Get_Abc(Container* container)
+void* Scaleform_Hash_Get_Abc(Container* container, const Scaleform::GFx::AS3::Abc::MbiInd& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_Abc(container);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_Abc(container, key);
     if (index >= 0)
     {
         void* pointer = (uint8_t*)container->array.data + ((index + 1) << 5);

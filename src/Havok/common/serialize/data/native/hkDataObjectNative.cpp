@@ -32,6 +32,8 @@
 #include "types/hkDataClassNative.h"
 #include "types/hkVtableClassRegistry.h"
 
+class Dummy;
+
 // @f4 0x1417d8c20  Havok/common/serialize/data/native/hkDataObjectNative.cpp:959
 namespace ns_hkDataWorldNative_getContents {
 struct Object;
@@ -3218,11 +3220,11 @@ uint8_t * hkDataClassNative_isSuperClass(int64_t *argument1,uint8_t *argument2,i
 }   // namespace ns_hkDataClassNative_isSuperClass
 
 // @f4 0x1417dafe0  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_hkDataClassNative_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_hkDataClassNative_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 
@@ -3255,11 +3257,11 @@ unsigned int hkDataObjectNative::isValid(int it) const
 }
 
 // @f4 0x1417db020  Havok/common/base/reflection/hkClassMemberAccessor.h:218
-void hkClassMemberAccessor_ctor_hkVariant(void*, void*);
+void hkClassMemberAccessor_ctor_hkVariant(void*, void*, const char*);
 
-void* hkClassAccessor_member_char(void* apArg1, void* apArg2)
+void* hkClassAccessor_member_char(void* apArg1, void* apArg2, const char* memberName)
 {
-    hkClassMemberAccessor_ctor_hkVariant(apArg2, apArg1);
+    hkClassMemberAccessor_ctor_hkVariant(apArg2, apArg1, memberName);
     return apArg2;
 }
 

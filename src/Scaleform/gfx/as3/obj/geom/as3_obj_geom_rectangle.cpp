@@ -43,6 +43,11 @@
 #include "layout/fl_display_DisplayObject.h"
 #include "layout/fl_geom_Vector3D.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom { class Point; } } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom { class Vector3D; } } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class DisplayObject; } } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x1423bd4b0  Scaleform/gfx/as3/as3_marshalling.h:2626
@@ -6346,17 +6351,17 @@ public:
 class Object;
 extern const char Scaleform_GFx_AS3_fl_geom_Matrix3DTI[];
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(Object* object, const char* name, Value& result) throw();
+void Scaleform_GFx_AS3_Impl_CoerceInternal(Object* object, const char* name, Value& result, const Scaleform::GFx::AS3::Value&) throw();
 
 struct ObjectSlot
 {
-    ObjectSlot& Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D(Object* object, void** result);
+    ObjectSlot& Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D(Object* object, void** result, const Scaleform::GFx::AS3::Value& from);
 };
 
-ObjectSlot& ObjectSlot::Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D(Object* vm, void** to)
+ObjectSlot& ObjectSlot::Scaleform_GFx_AS3_Impl_Coerce_ctor_Matrix3D(Object* vm, void** to, const Scaleform::GFx::AS3::Value& from)
 {
     Value r;
-    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_geom_Matrix3DTI, r);
+    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_geom_Matrix3DTI, r, from);
     *to = r.value;
     return *this;
 }
@@ -6393,12 +6398,12 @@ struct Scaleform_GFx_AS3_Value
 };
 
 extern const char Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI[];
-void Scaleform_GFx_AS3_Impl_CoerceInternal(void* source, const char* name, Scaleform_GFx_AS3_Value* out) throw();
+void Scaleform_GFx_AS3_Impl_CoerceInternal(void* source, const char* name, Scaleform_GFx_AS3_Value* out, const Scaleform::GFx::AS3::Value&) throw();
 
-void* Scaleform_GFx_AS3_Impl_Coerce_ctor_PerspectiveProjection(void* self, void* vm, unsigned __int64* to)
+void* Scaleform_GFx_AS3_Impl_Coerce_ctor_PerspectiveProjection(void* self, void* vm, unsigned __int64* to, const Scaleform::GFx::AS3::Value& from)
 {
     Scaleform_GFx_AS3_Value r;
-    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI, &r);
+    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_geom_PerspectiveProjectionTI, &r, from);
     *to = r.aux;
     return self;
 }
@@ -8302,15 +8307,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_geom_Point_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_geom_Point_vftable;
     return this;
 }
@@ -15295,22 +15300,25 @@ void Vector3D::decrementBy(void* unused, Vector3D* v)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_decrementBy
 
 // @f4 0x1423cf170  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:273
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr(void* apThis, void** apOut);
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr(void* apThis, void** apOut, Scaleform::GFx::AS3::Instances::fl_geom::Point*);
 
-void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_AS3_Obj_Geom_All(void* apThis, void** apOut)
+void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_AS3_Obj_Geom_All(void* apThis, void** apOut,
+    Scaleform::GFx::AS3::Instances::fl_geom::Point* point)
 {
 	*apOut = 0;
-	Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr(apThis, apOut);
+	Scaleform_GFx_AS3_Instances_fl_geom_Matrix_deltaTransformPoint_SPtr(apThis, apOut, point);
 	return apOut;
 }
 
 // @f4 0x1423cf2c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:541
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr(void* apThis, void** apOut);
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr(void* apThis, void** apOut,
+    Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*);
 
-void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj_Geom_All(void* apThis, void** apOut)
+void** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_AS3_Obj_Geom_All(void* apThis, void** apOut,
+    Scaleform::GFx::AS3::Instances::fl_geom::Vector3D* v)
 {
 	*apOut = 0;
-	Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr(apThis, apOut);
+	Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_deltaTransformVector_SPtr(apThis, apOut, v);
 	return apOut;
 }
 
@@ -15886,12 +15894,14 @@ void PerspectiveProjection::focalLengthGet(unsigned __int64* result) const
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_focalLengthGet
 
 // @f4 0x1423cfa30  Scaleform/gfx/as3/obj/geom/as3_obj_geom_transform.cpp:465
-void Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr(void* apThis, void** apOut);
+void Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr(void* apThis, void** apOut,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject*);
 
-void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_AS3_Obj_Geom_All(void* apThis, void** apOut)
+void** Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_AS3_Obj_Geom_All(void* apThis, void** apOut,
+    Scaleform::GFx::AS3::Instances::fl_display::DisplayObject* relativeTo)
 {
 	*apOut = 0;
-	Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr(apThis, apOut);
+	Scaleform_GFx_AS3_Instances_fl_geom_Transform_getRelativeMatrix3D_SPtr(apThis, apOut, relativeTo);
 	return apOut;
 }
 
@@ -18235,13 +18245,14 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Rectangle_topSet(Scaleform_GFx_AS3_Inst
 // @f4 0x1423d6160  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix.cpp:279
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(Self* self, Result** out, Scaleform::GFx::AS3::Instances::fl_geom::Point*);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_AS3_Obj_Geom_All(Self* self, Result** out,
+    Scaleform::GFx::AS3::Instances::fl_geom::Point* point)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(self, out, point);
     return out;
 }
 
@@ -18367,13 +18378,14 @@ void Matrix::Scaleform_GFx_AS3_Instances_fl_geom_Matrix_transformPoint_SPtr(void
 // @f4 0x1423d62c0  Scaleform/gfx/as3/obj/geom/as3_obj_geom_matrix3d.cpp:547
 struct Self;
 struct Result;
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(Self* self, Result** out);
+void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(Self* self, Result** out, Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*);
 
 // Clears the out pointer, lets the helper fill it, and returns it.
-Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_All(Self* self, Result** out)
+Result** Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_AS3_Obj_Geom_All(Self* self, Result** out,
+    Scaleform::GFx::AS3::Instances::fl_geom::Vector3D* v)
 {
     *out = 0;
-    Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(self, out);
+    Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(self, out, v);
     return out;
 }
 

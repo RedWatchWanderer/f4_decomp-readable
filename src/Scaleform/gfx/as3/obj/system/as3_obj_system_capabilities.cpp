@@ -16,6 +16,8 @@
 #include "shared/RefObject.h"
 #include "shared/ASStringNode.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x1422a7250  Scaleform/gfx/as3/as3_marshalling.h:2626
@@ -1298,11 +1300,11 @@ struct ApplicationDomain
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_system_ApplicationDomain_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_system_ApplicationDomain_ctor(ApplicationDomain* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_system_ApplicationDomain_ctor(ApplicationDomain* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_system_ApplicationDomain_vftable;
     return apArg1;
 }
@@ -1414,11 +1416,11 @@ struct Capabilities
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_system_Capabilities_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_system_Capabilities_ctor(Capabilities* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_system_Capabilities_ctor(Capabilities* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_system_Capabilities_vftable;
     return apArg1;
 }
@@ -1454,11 +1456,11 @@ struct IME
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_system_IME_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_system_IME_ctor(IME* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_system_IME_ctor(IME* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_system_IME_vftable;
     return apArg1;
 }
@@ -1640,11 +1642,11 @@ struct SecurityDomain
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_system_SecurityDomain_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_system_SecurityDomain_ctor(SecurityDomain* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_system_SecurityDomain_ctor(SecurityDomain* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_system_SecurityDomain_vftable;
     return apArg1;
 }
@@ -1760,11 +1762,11 @@ struct System
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_system_System_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_system_System_ctor(System* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_system_System_ctor(System* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_system_System_vftable;
     apArg1->useCodePage = 0;
     return apArg1;

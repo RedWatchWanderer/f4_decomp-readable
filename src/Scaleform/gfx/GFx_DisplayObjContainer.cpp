@@ -1090,13 +1090,13 @@ uint64_t Scaleform_ArrayDataBase_GetCapacity_AmpMovieObjectDesc(Scaleform_ArrayD
 }
 
 // @f4 0x1422090b0  Scaleform/gfx/GFx_DisplayObjContainer.cpp:236
-extern uint64_t Scaleform_GFx_DisplayList_GetDisplayIndex(uint64_t);
+extern uint64_t Scaleform_GFx_DisplayList_GetDisplayIndex(uint64_t, int);
 
-uint64_t Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth(int64_t self)
+uint64_t Scaleform_GFx_DisplayObjContainer_GetCharacterAtDepth(int64_t self, int depth)
 {
   int64_t displayIndex;
 
-  displayIndex = Scaleform_GFx_DisplayList_GetDisplayIndex((uint64_t)((int64_t *)(self + 0xd8)));
+  displayIndex = Scaleform_GFx_DisplayList_GetDisplayIndex((uint64_t)((int64_t *)(self + 0xd8)), depth);
   if (displayIndex == -1) {
     return 0;
   }

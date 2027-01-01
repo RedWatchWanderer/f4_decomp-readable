@@ -38,6 +38,8 @@
 #include "layout/Text_DocView.h"
 #include "layout/fl_display_DisplayObject.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
 
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
@@ -4957,12 +4959,12 @@ struct Scaleform_GFx_AS3_Value
 };
 
 extern const char Scaleform_GFx_AS3_fl_display_DisplayObjectContainerTI[];
-void Scaleform_GFx_AS3_Impl_CoerceInternal(void* source, const char* name, Scaleform_GFx_AS3_Value* out) throw();
+void Scaleform_GFx_AS3_Impl_CoerceInternal(void* source, const char* name, Scaleform_GFx_AS3_Value* out, const Scaleform::GFx::AS3::Value&) throw();
 
-void* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_display(void* self, void* vm, unsigned __int64* to)
+void* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_display(void* self, void* vm, unsigned __int64* to, const Scaleform::GFx::AS3::Value& from)
 {
     Scaleform_GFx_AS3_Value r;
-    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_display_DisplayObjectContainerTI, &r);
+    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_display_DisplayObjectContainerTI, &r, from);
     *to = r.aux;
     return self;
 }
@@ -4997,12 +4999,12 @@ struct Scaleform_GFx_AS3_Value
 };
 
 extern const char Scaleform_GFx_AS3_fl_gfx_IMECandidateListStyleTI[];
-void Scaleform_GFx_AS3_Impl_CoerceInternal(void* source, const char* name, Scaleform_GFx_AS3_Value* out) throw();
+void Scaleform_GFx_AS3_Impl_CoerceInternal(void* source, const char* name, Scaleform_GFx_AS3_Value* out, const Scaleform::GFx::AS3::Value&) throw();
 
-void* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_gfx(void* self, void* vm, unsigned __int64* to)
+void* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_gfx(void* self, void* vm, unsigned __int64* to, const Scaleform::GFx::AS3::Value& from)
 {
     Scaleform_GFx_AS3_Value r;
-    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_gfx_IMECandidateListStyleTI, &r);
+    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, Scaleform_GFx_AS3_fl_gfx_IMECandidateListStyleTI, &r, from);
     *to = r.aux;
     return self;
 }
@@ -8760,15 +8762,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObjectEx_vftabl
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObjectEx_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObjectEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObjectEx_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObjectEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_gfx_DisplayObjectEx_vftable;
     return this;
 }
@@ -8916,15 +8918,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_vftable[]
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_vftable;
     return this;
 }
@@ -9083,12 +9085,12 @@ struct Object
 	void** pVtable50;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_gfx_GamePadAnalogEvent_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(Object* apThis);
+void Scaleform_GFx_AS3_Class_ctor(Object* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 extern void* str_gamePadAnalogChange[];
 
-Object* Scaleform_GFx_AS3_Classes_fl_gfx_GamePadAnalogEvent_ctor(Object* apThis)
+Object* Scaleform_GFx_AS3_Classes_fl_gfx_GamePadAnalogEvent_ctor(Object* apThis, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_gfx_GamePadAnalogEvent_vftable;
 	apThis->pVtable50 = str_gamePadAnalogChange;
 	return apThis;
@@ -9360,15 +9362,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_gfx_IMEEx_vftable;
     return this;
 }
@@ -9513,12 +9515,12 @@ struct Object
 	void** pVtable50;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_gfx_MouseCursorEvent_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(Object* apThis);
+void Scaleform_GFx_AS3_Class_ctor(Object* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 extern void* str_mouseCursorChange[];
 
-Object* Scaleform_GFx_AS3_Classes_fl_gfx_MouseCursorEvent_ctor(Object* apThis)
+Object* Scaleform_GFx_AS3_Classes_fl_gfx_MouseCursorEvent_ctor(Object* apThis, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_gfx_MouseCursorEvent_vftable;
 	apThis->pVtable50 = str_mouseCursorChange;
 	return apThis;
@@ -9704,11 +9706,11 @@ struct SystemEx
 	unsigned int u5c;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(SystemEx* apThis);
+void Scaleform_GFx_AS3_Class_ctor(SystemEx* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-SystemEx* Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_ctor(SystemEx* apThis)
+SystemEx* Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_ctor(SystemEx* apThis, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_vftable;
 	apThis->REPORT_SHORT_FILENAMES = 1;
 	apThis->REPORT_NO_CIRCULAR_REFERENCES = 2;
@@ -9750,13 +9752,13 @@ struct TextEventEx
 	void** LINK_MOUSE_OUT;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_gfx_TextEventEx_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(TextEventEx* apThis);
+void Scaleform_GFx_AS3_Class_ctor(TextEventEx* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 extern void* str_linkMouseOver[];
 extern void* str_linkMouseOut[];
 
-TextEventEx* Scaleform_GFx_AS3_Classes_fl_gfx_TextEventEx_ctor(TextEventEx* apThis)
+TextEventEx* Scaleform_GFx_AS3_Classes_fl_gfx_TextEventEx_ctor(TextEventEx* apThis, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_gfx_TextEventEx_vftable;
 	apThis->LINK_MOUSE_OVER = str_linkMouseOver;
 	apThis->LINK_MOUSE_OUT = str_linkMouseOut;
@@ -9794,14 +9796,14 @@ struct PairOfUInt32 {
     uint32_t second;
 };
 extern "C" void* Scaleform_GFx_AS3_Instances_fl_gfx_TextEventEx_vftable;
-void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(void* entry);
+void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(void* entry, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 struct TextEventEx {
     void* vtable;
     unsigned char reserved[0x60];
     PairOfUInt32 lock;
 };
-TextEventEx* Scaleform_GFx_AS3_Instances_fl_gfx_TextEventEx_ctor(TextEventEx* self) {
-    Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(self);
+TextEventEx* Scaleform_GFx_AS3_Instances_fl_gfx_TextEventEx_ctor(TextEventEx* self, Scaleform::GFx::AS3::InstanceTraits::Traits& t) {
+    Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(self, t);
     self->vtable = &Scaleform_GFx_AS3_Instances_fl_gfx_TextEventEx_vftable;
     self->lock.first = 0;
     self->lock.second = 0;

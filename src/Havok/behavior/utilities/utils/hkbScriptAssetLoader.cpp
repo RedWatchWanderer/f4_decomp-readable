@@ -12,6 +12,8 @@
 #include "shared/hkStringMapOperations.h"
 #include "havok_base.h"
 
+class Dummy;
+
 // @f4 0x141a5dab0  Havok/behavior/utilities/utils/hkbScriptAssetLoader.cpp:25
 namespace ns_hkbScriptAssetLoader_ctor {
 // Vtable of the script asset loader.  src: PDB 1.10.155
@@ -583,10 +585,10 @@ const char* hkStorageStringMap_insert_hkbScriptAssetLoader(StorageStringMap* sel
 }   // namespace ns_hkStorageStringMap_insert_hkbScriptAssetLoader
 
 // @f4 0x141a5e420  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_isValid_hkbScriptAssetLoader(void* apArg1, void* apArg2)
+void* hkStringMap_isValid_hkbScriptAssetLoader(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }

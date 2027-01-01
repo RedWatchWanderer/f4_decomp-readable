@@ -17,6 +17,9 @@
 #include "shared/CheckResult.h"
 #include "shared/ASStringNode.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class StringManager; } } }
 
@@ -956,15 +959,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_external_ExtensionContext_vftable;
     return this;
 }
@@ -1022,13 +1025,13 @@ struct ExtensionContext {
     ASStringNode* second;      // +0x60
 };
 
-extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(ExtensionContext* self);
+extern "C" void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(ExtensionContext* self, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 extern "C" char Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_vftable[];
 
 // src: reasoned name
-ExtensionContext* Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_ctor(ExtensionContext* self)
+ExtensionContext* Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_ctor(ExtensionContext* self, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(self);
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(self, t);
     self->vfptr = Scaleform_GFx_AS3_Instances_fl_external_ExtensionContext_vftable;
 
     ASStringNode* first = self->owner->source->slot->value;
@@ -1073,15 +1076,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_vftable;
     return this;
 }

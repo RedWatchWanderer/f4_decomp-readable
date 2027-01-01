@@ -58,6 +58,9 @@
 #include "layout/String.h"
 #include "layout/WeakPtr_DisplayObject.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class MbiInd; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class CallFrame; } } }
+
 // @f4 0x142050370  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Class_1358 {
 struct Value
@@ -1726,11 +1729,11 @@ struct Object
     Element* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_Function(Object* object);
+int64_t Scaleform_HashSetBase_findIndexAlt_Function(Object* object, const unsigned long&);
 
-Element* Scaleform_HashSetBase_GetAlt_Function(Object* object)
+Element* Scaleform_HashSetBase_GetAlt_Function(Object* object, const unsigned long& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_Function(object);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_Function(object, key);
     if (index >= 0)
         return &object->unknown000[index + 1];
     return nullptr;
@@ -2321,11 +2324,11 @@ struct Object
     Element* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_Abc(Object* object);
+int64_t Scaleform_HashSetBase_findIndexAlt_Abc(Object* object, const Scaleform::GFx::AS3::Abc::MbiInd&);
 
-Element* Scaleform_HashSetBase_GetAlt_Abc(Object* object)
+Element* Scaleform_HashSetBase_GetAlt_Abc(Object* object, const Scaleform::GFx::AS3::Abc::MbiInd& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_Abc(object);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_Abc(object, key);
     if (index >= 0)
         return &object->unknown000[index + 1];
     return nullptr;
@@ -10142,11 +10145,11 @@ ASStringBuiltinManagerT::ASStringBuiltinManagerT(ASStringManager* stringManager,
 }   // namespace ns_Scaleform_GFx_ASStringBuiltinManagerT_ctor
 
 // @f4 0x142058e40  Scaleform/kernel/sf_array.h:804
-void Scaleform_ArrayData_ctor_int(void* apThis);
+void Scaleform_ArrayData_ctor_int(void* apThis, int);
 
-void* Scaleform_Array_ctor_GFx(void* apThis)
+void* Scaleform_Array_ctor_GFx(void* apThis, int size)
 {
-	Scaleform_ArrayData_ctor_int(apThis);
+	Scaleform_ArrayData_ctor_int(apThis, size);
 	return apThis;
 }
 
@@ -10618,15 +10621,15 @@ struct Object
 	Member28_Object k28;
 };
 
-void Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(void*);
+void Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(void*, const Scaleform::GFx::AS3::CallFrame&);
 
-Object* Scaleform_ArrayPagedCC_Scaleform_GFx_AS3_CallFrame_6_64_329_ctor(Object* apThis)
+Object* Scaleform_ArrayPagedCC_Scaleform_GFx_AS3_CallFrame_6_64_329_ctor(Object* apThis, const Scaleform::GFx::AS3::CallFrame& v)
 {
 	apThis->u8 = 0;
 	apThis->u10 = 0;
 	apThis->u18 = 0;
 	apThis->u20 = 0;
-	Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(&apThis->k28);
+	Scaleform_GFx_AS3_CallFrame_ctor_AS3_All(&apThis->k28, v);
 	return apThis;
 }
 }   // namespace ns_Scaleform_ArrayPagedCC_Scaleform_GFx_AS3_CallFrame_6_64_329_ctor
@@ -18646,12 +18649,12 @@ struct ReadArgsObjectValue
     Field value;     // 0x160
 };
 
-void Scaleform_GFx_AS3_TR_ReadArgs_ctor(ReadArgsObjectValue* self, void* a, State* source);
+void Scaleform_GFx_AS3_TR_ReadArgs_ctor(ReadArgsObjectValue* self, void* a, State* source, unsigned long);
 void Scaleform_ArrayBase_Pop_AS3(Field* from, Field* to);
 
-ReadArgsObjectValue* Scaleform_GFx_AS3_TR_ReadArgsObjectValue_ctor(ReadArgsObjectValue* self, void* vm, State* s)
+ReadArgsObjectValue* Scaleform_GFx_AS3_TR_ReadArgsObjectValue_ctor(ReadArgsObjectValue* self, void* vm, State* s, unsigned long arg_count)
 {
-    Scaleform_GFx_AS3_TR_ReadArgs_ctor(self, vm, s);
+    Scaleform_GFx_AS3_TR_ReadArgs_ctor(self, vm, s, arg_count);
     Scaleform_ArrayBase_Pop_AS3(&s->OpStack, &self->ArgObject);
     ++self->Num;
     Scaleform_ArrayBase_Pop_AS3(&s->OpStack, &self->value);

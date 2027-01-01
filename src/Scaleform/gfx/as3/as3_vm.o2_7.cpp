@@ -40,6 +40,10 @@
 #include "layout/fl_display_DisplayObject.h"
 #include "layout/fl_display_Loader.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class DisplayObject; } } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class Traits; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x1420cdae0  Scaleform/kernel/sf_hash.h:1295
 namespace ns_Scaleform_Hash_Set_ASString_ASStringHashFunctor {
 // src: PC_PDB_2019 0x1420cdae0
@@ -765,11 +769,11 @@ struct AvmDisplayObj
     void* pAS3RawPtr; // +0x10
 };
 
-void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(void*);
+void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(void*, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject*);
 
-void Scaleform_GFx_AS3_AvmDisplayObj_SetAS3ObjCollectible(AvmDisplayObj* apArg1)
+void Scaleform_GFx_AS3_AvmDisplayObj_SetAS3ObjCollectible(AvmDisplayObj* apArg1, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject* p)
 {
-    Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(&apArg1->m8);
+    Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(&apArg1->m8, p);
     apArg1->pAS3RawPtr = 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_AvmDisplayObj_SetAS3ObjCollectible
@@ -3836,14 +3840,14 @@ struct Traits
 {
     uint8_t pad0[0x90];
     unsigned char m90; // +0x90
-    void SetParentTraits();
+    void SetParentTraits(const Scaleform::GFx::AS3::Traits* pt);
 };
 
-void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits_SetPtr(void*);
+void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits_SetPtr(void*, const Scaleform::GFx::AS3::Traits*);
 
-void Traits::SetParentTraits()
+void Traits::SetParentTraits(const Scaleform::GFx::AS3::Traits* pt)
 {
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits_SetPtr(&m90);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Traits_SetPtr(&m90, pt);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Traits_SetParentTraits
 
@@ -8550,15 +8554,15 @@ struct VM
     unsigned char ma8; // +0xa8
     uint8_t pada9[0x7];
     unsigned char mb0; // +0xb0
-    void Throw();
+    void Throw(const Scaleform::GFx::AS3::Value& e);
 };
 
-void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*);
+void Scaleform_GFx_AS3_Value_Assign_AS3_All(void*, const Scaleform::GFx::AS3::Value&);
 
-void VM::Throw()
+void VM::Throw(const Scaleform::GFx::AS3::Value& e)
 {
     ma8 = 1;
-    Scaleform_GFx_AS3_Value_Assign_AS3_All(&mb0);
+    Scaleform_GFx_AS3_Value_Assign_AS3_All(&mb0, e);
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_Throw
 

@@ -20,6 +20,9 @@
 #include "enums/Scaleform_GFx_AS3_Value_KindType.h"
 #include "layout/ASStringNode.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x1421ba950  Scaleform/gfx/as3/as3_marshalling.h:2636
@@ -11240,11 +11243,11 @@ struct NetConnection
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_net_NetConnection_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(void*);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(void*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Instances_fl_net_NetConnection_ctor(NetConnection* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_net_NetConnection_ctor(NetConnection* apArg1, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(apArg1);
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_net_NetConnection_vftable;
     return apArg1;
 }
@@ -11284,11 +11287,11 @@ struct ObjectEncoding
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_net_ObjectEncoding_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_net_ObjectEncoding_ctor(ObjectEncoding* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_net_ObjectEncoding_ctor(ObjectEncoding* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_net_ObjectEncoding_vftable;
     apArg1->AMF0 = 0;
     apArg1->AMF3 = 3;
@@ -11418,13 +11421,14 @@ struct SharedObjectFlushStatus
     const char* PENDING;
 };
 
-void Scaleform_GFx_AS3_Class_ctor(SharedObjectFlushStatus* object);
+void Scaleform_GFx_AS3_Class_ctor(SharedObjectFlushStatus* object, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 extern const char Scaleform_GFx_AS3_Classes_fl_net_SharedObjectFlushStatus_vftable;
 
-SharedObjectFlushStatus* Scaleform_GFx_AS3_Classes_fl_net_SharedObjectFlushStatus_ctor(SharedObjectFlushStatus* object)
+SharedObjectFlushStatus* Scaleform_GFx_AS3_Classes_fl_net_SharedObjectFlushStatus_ctor(SharedObjectFlushStatus* object,
+    Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(object);
+    Scaleform_GFx_AS3_Class_ctor(object, t);
     object->vtable = &Scaleform_GFx_AS3_Classes_fl_net_SharedObjectFlushStatus_vftable;
     object->FLUSHED = "flushed";
     object->PENDING = "pending";
@@ -11636,12 +11640,12 @@ struct URLLoader
 
 extern void* Scaleform_GFx_AS3_Instances_fl_net_URLLoader_vftable;
 
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(URLLoader* object);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(URLLoader* object, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 void Scaleform_GFx_ASString_operator_assign_char(RefCounted** slot, const char* name);
 
-URLLoader* Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ctor(URLLoader* object)
+URLLoader* Scaleform_GFx_AS3_Instances_fl_net_URLLoader_ctor(URLLoader* object, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(object);
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(object, t);
     object->vtable = &Scaleform_GFx_AS3_Instances_fl_net_URLLoader_vftable;
     object->unk58 = 0;
     object->unk60 = 0;

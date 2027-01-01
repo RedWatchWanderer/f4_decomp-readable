@@ -13637,11 +13637,11 @@ struct Object
     uint64_t unknown008;
 };
 
-void Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_Reserve(Object* object, uint64_t value);
+void Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_Reserve(Object* object, uint64_t value, unsigned __int64);
 
-void Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_Resize(Object* object, uint64_t size)
+void Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_Resize(Object* object, uint64_t size, unsigned __int64 extraTail)
 {
-    Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_Reserve(object, size);
+    Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_Reserve(object, size, extraTail);
     object->unknown008 = size;
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_char_Scaleform_AllocatorGH_POD_char_2_Resize
@@ -13654,11 +13654,11 @@ struct Object
     uint64_t unknown008;
 };
 
-void Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH_POD(Object* object, uint64_t value);
+void Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH_POD(Object* object, uint64_t value, unsigned __int64);
 
-void Scaleform_ArrayUnsafeBase_Resize_AllocatorGH_POD(Object* object, uint64_t size)
+void Scaleform_ArrayUnsafeBase_Resize_AllocatorGH_POD(Object* object, uint64_t size, unsigned __int64 extraTail)
 {
-    Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH_POD(object, size);
+    Scaleform_ArrayUnsafeBase_Reserve_AllocatorGH_POD(object, size, extraTail);
     object->unknown008 = size;
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_Resize_AllocatorGH_POD

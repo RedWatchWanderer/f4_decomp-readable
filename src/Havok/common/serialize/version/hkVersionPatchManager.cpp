@@ -29,6 +29,8 @@
 #include "shared/hkCachedHashMap.h"
 #include "types/UidItem.h"
 
+class Dummy;
+
 // @f4 0x1417f4f70  Havok/common/serialize/version/hkVersionPatchManager.cpp:209
 namespace ns_hkVersionPatchManager_dtor {
 struct Object2;
@@ -3343,11 +3345,11 @@ template hkBool32 hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<unsign
 }   // namespace ns_hkSerializeMultiMap_insert_uint64
 
 // @f4 0x1417f9a30  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_hkDataClassImpl_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_hkDataClassImpl_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

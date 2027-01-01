@@ -15,6 +15,9 @@
 #include "types/Scaleform_MemoryHeap.h"
 #include "layout/AS3_DefArgs1_InteractiveObject.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x14220b850  Scaleform/gfx/as3/as3_marshalling.h:2636
@@ -9570,11 +9573,11 @@ struct ErrorEvent
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(void*);
+void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(void*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_ctor(ErrorEvent* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_ctor(ErrorEvent* apArg1, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(apArg1);
+    Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_events_ErrorEvent_vftable;
     return apArg1;
 }
@@ -9852,11 +9855,11 @@ struct EventPhase
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_events_EventPhase_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_events_EventPhase_ctor(EventPhase* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_events_EventPhase_ctor(EventPhase* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_events_EventPhase_vftable;
     apArg1->AT_TARGET = 2;
     apArg1->BUBBLING_PHASE = 3;
@@ -10537,11 +10540,11 @@ struct IMEEvent
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_events_IMEEvent_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(void*);
+void Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(void*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Instances_fl_events_IMEEvent_ctor(IMEEvent* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_events_IMEEvent_ctor(IMEEvent* apArg1, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(apArg1);
+    Scaleform_GFx_AS3_Instances_fl_events_TextEvent_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_events_IMEEvent_vftable;
     return apArg1;
 }
@@ -11292,11 +11295,12 @@ struct PressAndTapGestureEvent
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctor(void*);
+void Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctor(void*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_ctor(PressAndTapGestureEvent* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_ctor(PressAndTapGestureEvent* apArg1,
+    Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctor(apArg1);
+    Scaleform_GFx_AS3_Instances_fl_events_GestureEvent_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_events_PressAndTapGestureEvent_vftable;
     apArg1->TapLocalY = 0;
     apArg1->TapLocalX = 0;

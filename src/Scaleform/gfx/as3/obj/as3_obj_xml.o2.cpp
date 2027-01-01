@@ -25,6 +25,8 @@
 #include "layout/ArrayLH_XML.h"
 #include "layout/HashSetDH_HashNode_unsigned_int64.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { struct ThunkInfo; } } }
+
 // @f4 0x14216ab20
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_EvalError_dtor {
 // src: PC_PDB_2019 0x14216ab20
@@ -13063,12 +13065,12 @@ struct Value
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3attribute_SPtr(void*, Value*);
+void Scaleform_GFx_AS3_Instances_fl_XML_AS3attribute_SPtr(void*, Value*, const Scaleform::GFx::AS3::Value&);
 
-void* Scaleform_GFx_AS3_Instances_fl_XML_AS3attribute_AS3_Obj_All(void* apArg1, Value* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_XML_AS3attribute_AS3_Obj_All(void* apArg1, Value* apArg2, const Scaleform::GFx::AS3::Value& arg)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_XML_AS3attribute_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_XML_AS3attribute_SPtr(apArg1, apArg2, arg);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3attribute_AS3_Obj_All
@@ -13243,12 +13245,12 @@ struct Value
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3child_SPtr(void*, Value*);
+void Scaleform_GFx_AS3_Instances_fl_XML_AS3child_SPtr(void*, Value*, const Scaleform::GFx::AS3::Value&);
 
-void* Scaleform_GFx_AS3_Instances_fl_XML_AS3child_AS3_Obj_All(void* apArg1, Value* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_XML_AS3child_AS3_Obj_All(void* apArg1, Value* apArg2, const Scaleform::GFx::AS3::Value& propertyName)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_XML_AS3child_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_XML_AS3child_SPtr(apArg1, apArg2, propertyName);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3child_AS3_Obj_All
@@ -18626,12 +18628,12 @@ struct Value
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3removeNamespace_SPtr(void*, Value*);
+void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3removeNamespace_SPtr(void*, Value*, const Scaleform::GFx::AS3::Value&);
 
-void* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3removeNamespace_AS3_Obj_All(void* apArg1, Value* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3removeNamespace_AS3_Obj_All(void* apArg1, Value* apArg2, const Scaleform::GFx::AS3::Value& ns)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_XMLList_AS3removeNamespace_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_XMLList_AS3removeNamespace_SPtr(apArg1, apArg2, ns);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3removeNamespace_AS3_Obj_All
@@ -18988,12 +18990,12 @@ struct Value
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_SPtr(void*, Value*);
+void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_SPtr(void*, Value*, const Scaleform::GFx::AS3::Value&);
 
-void* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_AS3_Obj_All(void* apArg1, Value* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_AS3_Obj_All(void* apArg1, Value* apArg2, const Scaleform::GFx::AS3::Value& value)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_SPtr(apArg1, apArg2, value);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_AS3_Obj_All
@@ -20459,11 +20461,13 @@ void Scaleform_GFx_AS3_Instances_fl_Date_AS3toLocaleString(void)
 }
 
 // @f4 0x14217dce0  Scaleform/gfx/as3/obj/as3_obj_number.cpp:177
-void Scaleform_GFx_AS3_InstanceTraits_fl_Number_AS3toString();
+void Scaleform_GFx_AS3_InstanceTraits_fl_Number_AS3toString(const Scaleform::GFx::AS3::ThunkInfo&, Scaleform::GFx::AS3::VM&,
+    const Scaleform::GFx::AS3::Value&, Scaleform::GFx::AS3::Value&);
 
-void Scaleform_GFx_AS3_InstanceTraits_fl_Number_AS3toLocaleString(void)
+void Scaleform_GFx_AS3_InstanceTraits_fl_Number_AS3toLocaleString(const Scaleform::GFx::AS3::ThunkInfo& ti, Scaleform::GFx::AS3::VM& vm,
+    const Scaleform::GFx::AS3::Value& _this, Scaleform::GFx::AS3::Value& result, unsigned int argc, const Scaleform::GFx::AS3::Value* argv)
 {
-    Scaleform_GFx_AS3_InstanceTraits_fl_Number_AS3toString();
+    Scaleform_GFx_AS3_InstanceTraits_fl_Number_AS3toString(ti, vm, _this, result);
     return;
 }
 

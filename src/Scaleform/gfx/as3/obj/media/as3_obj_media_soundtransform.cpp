@@ -29,6 +29,9 @@
 #include "shared/ScaleformHeap.h"
 #include "shared/ASStringNode.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { class ASString; } }
 
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
@@ -2308,17 +2311,17 @@ struct Var
     bool IsHeap() const { return (type >> 9) & 1; }
 };
 
-void Scaleform_GFx_AS3_Impl_CoerceInternal(void* a, void* table, Var* out);
+void Scaleform_GFx_AS3_Impl_CoerceInternal(void* a, void* table, Var* out, const Scaleform::GFx::AS3::Value&);
 void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Var* v);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Var* v);
 extern char Scaleform_GFx_AS3_fl_media_SoundLoaderContextTI;
 
-void* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_media(void* self, void* vm, uint64_t* to)
+void* Scaleform_GFx_AS3_Impl_Coerce_ctor_fl_media(void* self, void* vm, uint64_t* to, const Scaleform::GFx::AS3::Value& from)
 {
     Var r;
     r.type = 0;
     r.value = 0;
-    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_media_SoundLoaderContextTI, &r);
+    Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_media_SoundLoaderContextTI, &r, from);
     *to = r.result;
     if ((int)(r.type & 0x1f) > 9)
     {
@@ -2843,15 +2846,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_media_Camera_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_media_Camera_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_media_Camera_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_media_Camera_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_media_Camera_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_media_Camera_vftable;
     return this;
 }
@@ -3013,15 +3016,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_media_Microphone_vftable[]
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_media_Microphone_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_media_Microphone_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_media_Microphone_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_media_Microphone_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_media_Microphone_vftable;
     return this;
 }
@@ -3079,15 +3082,15 @@ extern const void* const Scaleform_GFx_AS3_Instances_fl_media_Sound_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Instances_fl_media_Sound_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Instances_fl_media_Sound_ctor(Scaleform::GFx::AS3::InstanceTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_media_Sound_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_media_Sound_ctor(Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(this);
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Instances_fl_media_Sound_vftable;
     return this;
 }
@@ -3145,15 +3148,15 @@ extern const void* const Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_vftab
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_ctor(Scaleform::GFx::AS3::InstanceTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_ctor(Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(this);
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_vftable;
     return this;
 }
@@ -3255,15 +3258,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_media_SoundMixer_vftable[]
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_media_SoundMixer_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_media_SoundMixer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_media_SoundMixer_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_media_SoundMixer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_media_SoundMixer_vftable;
     return this;
 }

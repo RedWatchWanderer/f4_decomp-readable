@@ -22,6 +22,8 @@
 #include "layout/hks_HksGlobal.h"
 #include "layout/hks_StringTable.h"
 
+namespace hkbInternal { namespace LuaPlus { class LuaObject; } }
+
 namespace hkbInternal { struct lua_State; }
 
 // @f4 0x141a12310  Havok/script/vm/debugger/Debugger.cpp:60
@@ -1374,11 +1376,11 @@ void* hkbInternal_LuaPlus_LuaObject_RawGetByIndex(void* apArg1, void* apArg2)
 }
 
 // @f4 0x141a15d50  Havok/script/vm/luaplus/LuaObject.cpp:295
-void hkbInternal_LuaPlus_LuaObject_GetByType_hkbInternal_LuaPlus_LuaObject_1(void*, void*);
+void hkbInternal_LuaPlus_LuaObject_GetByType_hkbInternal_LuaPlus_LuaObject_1(void*, void*, const hkbInternal::LuaPlus::LuaObject&);
 
-void* hkbInternal_LuaPlus_LuaObject_RawGetByObject(void* apArg1, void* apArg2)
+void* hkbInternal_LuaPlus_LuaObject_RawGetByObject(void* apArg1, void* apArg2, const hkbInternal::LuaPlus::LuaObject& key)
 {
-    hkbInternal_LuaPlus_LuaObject_GetByType_hkbInternal_LuaPlus_LuaObject_1(apArg1, apArg2);
+    hkbInternal_LuaPlus_LuaObject_GetByType_hkbInternal_LuaPlus_LuaObject_1(apArg1, apArg2, key);
     return apArg2;
 }
 

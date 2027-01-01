@@ -28,6 +28,8 @@
 #include "types/hkMonitorStreamAnalyzer.h"
 #include "layout/hkArray_char.h"
 
+class Dummy;
+
 // @f4 0x141a9e400  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:24
 struct hkMonitorStreamStringMap;
 
@@ -5861,11 +5863,11 @@ void hkMonitorStreamAnalyzer_TimerCollector_init(int64_t self,uint64_t timerName
 }   // namespace ns_hkMonitorStreamAnalyzer_TimerCollector_init
 
 // @f4 0x141aa8c30  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_isValid_hkMonitorStreamAnalyzerPrintByTypeInfo(void* apArg1, void* apArg2)
+void* hkStringMap_isValid_hkMonitorStreamAnalyzerPrintByTypeInfo(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

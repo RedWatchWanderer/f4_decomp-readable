@@ -17,6 +17,8 @@
 #include "shared/hkCachedHashMap.h"
 #include "types/hkClass.h"
 
+class Dummy;
+
 // @f4 0x1415054a0  Havok/common/serialize/util/hkBuiltinTypeRegistry.cpp:30
 namespace ns_hkBuiltinTypeRegistry_addType {
 class hkTypeInfo { public: const char* m_typeName; const char* m_scopedName; void* m_finishLoadedObjectFunction; void* m_cleanupLoadedObjectFunction; const void* m_vtable; unsigned long long m_size; };
@@ -1359,11 +1361,11 @@ void hkDefaultBuiltinTypeRegistry::init() {
 }   // namespace ns_hkDefaultBuiltinTypeRegistry_init
 
 // @f4 0x141506580  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_hkClass_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_hkClass_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

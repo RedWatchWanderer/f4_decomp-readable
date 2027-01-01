@@ -20,6 +20,8 @@
 #include "types/hkTrackerTypeTreeCache.h"
 #include "types/hkTrackerLayoutHandler.h"
 
+class Dummy;
+
 // @f4 0x141abcd00  Havok/common/base/memory/tracker/layoutcalculator/hkTrackerLayoutCalculator.cpp:268
 namespace ns_hkTrackerLayoutCalculator_addHandler {
 // hkTrackerLayoutCalculator::addHandler
@@ -2989,11 +2991,11 @@ const char* hkStorageStringMap_insert_hkTrackerLayoutHandler(StorageStringMap* s
 }   // namespace ns_hkStorageStringMap_insert_hkTrackerLayoutHandler
 
 // @f4 0x141ac0d70  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_hkTrackerLayoutHandler_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

@@ -501,14 +501,14 @@ struct Characters
 };
 
 extern unsigned char hkXmlParser_Characters_vftable[];
-void hkStringPtr_ctor_char(void*);
+void hkStringPtr_ctor_char(void*, const char*);
 
-void* hkXmlParser_Characters_ctor(Characters* apArg1)
+void* hkXmlParser_Characters_ctor(Characters* apArg1, const char* t)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->type = 3;
     apArg1->m0 = hkXmlParser_Characters_vftable;
-    hkStringPtr_ctor_char(&apArg1->m18);
+    hkStringPtr_ctor_char(&apArg1->m18, t);
     return apArg1;
 }
 }   // namespace ns_hkXmlParser_Characters_ctor

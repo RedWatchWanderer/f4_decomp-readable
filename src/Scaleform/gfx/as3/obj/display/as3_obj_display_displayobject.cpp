@@ -20945,14 +20945,14 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_AVM1Movie_ctor(AVM1Movie* apAr
 
 // @f4 0x1422469b0  Scaleform/gfx/as3/obj/display/as3_obj_display_avm1movie.cpp:37
 // Base constructor of the object.
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(ConstructedObject* object);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(ConstructedObject* object, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
 extern const char Scaleform_GFx_AS3_Instances_fl_display_AVM1Movie_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* Scaleform_GFx_AS3_Instances_fl_display_AVM1Movie_ctor(ConstructedObject* object)
+ConstructedObject* Scaleform_GFx_AS3_Instances_fl_display_AVM1Movie_ctor(ConstructedObject* object, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(object);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(object, t);
     object->vtable = &Scaleform_GFx_AS3_Instances_fl_display_AVM1Movie_vftable;
     return object;
 }
@@ -20990,11 +20990,11 @@ struct ActionScriptVersion
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_display_ActionScriptVersion_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_display_ActionScriptVersion_ctor(ActionScriptVersion* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_display_ActionScriptVersion_ctor(ActionScriptVersion* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_display_ActionScriptVersion_vftable;
     apArg1->ACTIONSCRIPT2 = 2;
     apArg1->ACTIONSCRIPT3 = 3;
@@ -21171,11 +21171,11 @@ struct BitmapDataChannel
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_display_BitmapDataChannel_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_display_BitmapDataChannel_ctor(BitmapDataChannel* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_display_BitmapDataChannel_ctor(BitmapDataChannel* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_display_BitmapDataChannel_vftable;
     apArg1->ALPHA = 8;
     apArg1->BLUE = 4;
@@ -22474,7 +22474,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_Loader_ctor(Loader* apArg1)
 // @f4 0x142247750  Scaleform/gfx/as3/obj/display/as3_obj_display_loader.cpp:73
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Loader_ctor {
 struct ConstructedObject;
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(ConstructedObject*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(ConstructedObject*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
 extern const char Scaleform_GFx_AS3_Instances_fl_display_Loader_vftable;
 
@@ -22491,9 +22491,9 @@ struct Loader {
     uint64_t pContentLoaderInfo;
 };
 
-Loader* Scaleform_GFx_AS3_Instances_fl_display_Loader_ctor(Loader* object)
+Loader* Scaleform_GFx_AS3_Instances_fl_display_Loader_ctor(Loader* object, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor((ConstructedObject*)object);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor((ConstructedObject*)object, t);
     uint64_t zero = 0;
     const void** vtableSlot = &object->vtable;
     object->pContextMenu = zero;
@@ -22669,11 +22669,11 @@ struct MorphShape
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_display_MorphShape_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_MorphShape_ctor(MorphShape* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_display_MorphShape_ctor(MorphShape* apArg1, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(apArg1);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Instances_fl_display_MorphShape_vftable;
     return apArg1;
 }
@@ -22740,11 +22740,11 @@ struct MovieClip
 };
 
 extern unsigned char Scaleform_GFx_AS3_Instances_fl_display_MovieClip_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_ctor(MovieClip* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_display_MovieClip_ctor(MovieClip* apArg1, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(apArg1);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(apArg1, t);
     apArg1->pContextMenu = 0;
     apArg1->pGraphics = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_display_MovieClip_vftable;
@@ -22828,11 +22828,11 @@ struct SWFVersion
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_display_SWFVersion_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_display_SWFVersion_ctor(SWFVersion* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_display_SWFVersion_ctor(SWFVersion* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_display_SWFVersion_vftable;
     apArg1->FLASH1 = 1;
     apArg1->FLASH2 = 2;
@@ -23072,11 +23072,11 @@ struct SimpleButton
 };
 
 extern bool Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_vftable[];
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(void*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_ctor(SimpleButton* apArg1)
+void* Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_ctor(SimpleButton* apArg1, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(apArg1);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(apArg1, t);
     apArg1->pContextMenu = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_vftable;
     apArg1->m78 = 0;
@@ -23232,11 +23232,11 @@ struct Stage
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_display_Stage_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_display_Stage_ctor(Stage* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_display_Stage_ctor(Stage* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_display_Stage_vftable;
     return apArg1;
 }

@@ -2164,11 +2164,11 @@ hkMap::hkMap(int32_t nelem) : m_elem(NULL), m_numElems(0), m_hashMod(0xFFFFFFFF)
 
 // @f4 0x1416e55c0  Havok/common/base/container/pointermap/hkMap.cxx:33
 namespace ns_hkMapBase_ctor_ushort {
-void hkMapBase_init_ushort(void* apThis);
+void hkMapBase_init_ushort(void* apThis, void*, int);
 
-void* hkMapBase_ctor_ushort(void* apThis)
+void* hkMapBase_ctor_ushort(void* apThis, void* ptr, int sizeInBytes)
 {
-	hkMapBase_init_ushort(apThis);
+	hkMapBase_init_ushort(apThis, ptr, sizeInBytes);
 	return apThis;
 }
 }   // namespace ns_hkMapBase_ctor_ushort

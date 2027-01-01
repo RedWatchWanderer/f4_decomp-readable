@@ -11797,11 +11797,11 @@ void hkGeometryProcessing_PoolAllocator_releasePool_Vertex(Node** head, Node* po
 }   // namespace ns_hkGeometryProcessing_PoolAllocator_releasePool_Vertex
 
 // @f4 0x14182d050  Havok/common/base/container/pointermap/hkpointermap.h:209
-void hkMapBase_remove_uint64_hkMapOperations(void*, void*);
+void hkMapBase_remove_uint64_hkMapOperations(void*, void*, unsigned __int64);
 
-void* hkPointerMap_remove_uint64(void* apArg1, void* apArg2)
+void* hkPointerMap_remove_uint64(void* apArg1, void* apArg2, unsigned __int64 key)
 {
-    hkMapBase_remove_uint64_hkMapOperations(apArg1, apArg2);
+    hkMapBase_remove_uint64_hkMapOperations(apArg1, apArg2, key);
     return apArg2;
 }
 
