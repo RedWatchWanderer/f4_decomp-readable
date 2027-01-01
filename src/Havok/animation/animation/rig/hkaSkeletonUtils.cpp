@@ -1582,52 +1582,7 @@ hkBitFieldStorage<hkInplaceArray<unsigned int, 8, hkContainerHeapAllocator> >::o
 }   // namespace ns_hkBitFieldStorage_operator_assign_hkInplaceArray
 
 // @f4 0x141888670  Havok/common/base/container/array/hkarray.inl:648
-namespace ns_hkInplaceArray_unsigned_int_8_hkContainerHeapAllocator_operator_assign {
-class Object;
-
-class hkMemoryAllocator {
-public:
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree();
-    virtual void* bufAlloc(int32_t* sizeInBytes);
-    virtual void bufFree(void* block, int32_t sizeInBytes);
-};
-
-struct hkInplaceArray_unsigned_int_8 {
-    uint32_t* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-};
-
-extern Object hkContainerHeapAllocator_s_alloc;
-
-static inline hkMemoryAllocator* GlobalAllocator()
-{
-    return reinterpret_cast<hkMemoryAllocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc));
-}
-
-hkInplaceArray_unsigned_int_8* hkInplaceArray_unsigned_int_8_hkContainerHeapAllocator_operator_assign(hkInplaceArray_unsigned_int_8* destination, const hkInplaceArray_unsigned_int_8* a)
-{
-    int32_t capacity = destination->m_capacityAndFlags;
-    int32_t decoded = capacity & 0x3fffffff;
-    if (decoded < a->m_size)
-    {
-        if (capacity >= 0)
-            GlobalAllocator()->bufFree(destination->m_data, decoded * 4);
-        int32_t sizeInBytes = a->m_size * 4;
-        destination->m_data = (uint32_t*)GlobalAllocator()->bufAlloc(&sizeInBytes);
-        destination->m_capacityAndFlags = sizeInBytes / 4;
-    }
-    int32_t count = a->m_size;
-    uint32_t* dst = destination->m_data;
-    destination->m_size = count;
-    const uint32_t* src = a->m_data;
-    for (int32_t index = 0; index < count; ++index)
-        dst[index] = src[index];
-    return destination;
-}
-}   // namespace ns_hkInplaceArray_unsigned_int_8_hkContainerHeapAllocator_operator_assign
+template hkArray<unsigned int,hkContainerHeapAllocator>&hkInplaceArray<unsigned int, 8, hkContainerHeapAllocator>::operator=(const hkInplaceArray<unsigned int,8,hkContainerHeapAllocator>&);
 
 // @f4 0x141888720
 void hkBitFieldStorage_operator_assign_hkInplaceArray(void*);

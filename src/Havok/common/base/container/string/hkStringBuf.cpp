@@ -1341,56 +1341,7 @@ template struct hkArray<Elem>;
 template hkArray<char,hkContainerTempAllocator>& hkArray<char, hkContainerTempAllocator>::operator=(const hkArray<char,hkContainerTempAllocator>&);
 
 // @f4 0x14175d480  Havok/common/base/container/array/hkarray.inl:648
-namespace ns_hkInplaceArray_char_128_hkContainerTempAllocator_operator_assign {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);           // 0x20
-};
-
-extern hkMemoryAllocator hkContainerTempAllocator_s_alloc;   // hkContainerTempAllocator::s_alloc
-
-struct hkContainerTempAllocator
-{
-    static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; }
-};
-
-
-template <class T, int N, class Allocator>
-class hkInplaceArray : public hkArray<T, Allocator>
-{
-public:
-    hkArray<T, Allocator>& operator=(const hkInplaceArray& a);
-
-    T m_storage[N];
-};
-
-// src: PC_PDB_2019 0x14175d480
-
-template <>
-hkArray<char, hkContainerTempAllocator>& hkInplaceArray<char, 128, hkContainerTempAllocator>::operator=(const hkInplaceArray& a)
-{
-    if ((this->m_capacityAndFlags & hkArrayBase<char>::CAPACITY_MASK) < a.m_size)
-    {
-        if (this->m_capacityAndFlags >= 0)
-            hkContainerTempAllocator::get().bufFree(this->m_data, this->m_capacityAndFlags & hkArrayBase<char>::CAPACITY_MASK);
-        int numBytes = a.m_size;
-        this->m_data = (char*)hkContainerTempAllocator::get().bufAlloc(numBytes);
-        this->m_capacityAndFlags = numBytes;
-    }
-    int n = a.m_size;
-    this->m_size = n;
-    char* dst = this->m_data;
-    const char* src = a.m_data;
-    for (int i = 0; i < n; i++)
-        dst[i] = src[i];
-    return *this;
-}
-}   // namespace ns_hkInplaceArray_char_128_hkContainerTempAllocator_operator_assign
+template hkArray<char,hkContainerTempAllocator>&hkInplaceArray<char, 128, hkContainerTempAllocator>::operator=(const hkInplaceArray<char,128,hkContainerTempAllocator>&);
 
 // @f4 0x14175d530  Havok/common/base/container/array/hkarray.inl:406
 template void hkArrayBase<char>::_append(hkMemoryAllocator&, const char*, int);

@@ -319,62 +319,8 @@ void* hkaAnnotationTrack_Annotation_ctor_hkaAnimation(hkaAnnotationTrack_Annotat
 }   // namespace ns_hkaAnnotationTrack_Annotation_ctor_hkaAnimation
 
 // @f4 0x141a61bc0  Havok/common/base/types/hkrefptr.inl:73
-namespace ns_hkRefPtr_hkaAnimatedReferenceFrame_operator_assign_hkaAnimation {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x141a61bc0)
-
-struct hkRefObj {
-    void* vftable;
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_refAndFlags;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal, newVal;
-            do {
-                oldVal = m_refAndFlags;
-                newVal = (((oldVal + 1) ^ oldVal) & 0xFFFF) ^ oldVal;
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refAndFlags), newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal, newVal;
-            do {
-                oldVal = m_refAndFlags;
-                newVal = (((oldVal - 1) ^ oldVal) & 0xFFFF) ^ oldVal;
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refAndFlags), newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                typedef void (*DtorFn)(const hkRefObj*);
-                reinterpret_cast<DtorFn*>(vftable)[3](this);
-            }
-        }
-    }
-};
-
-struct hkRefPtr {
-    const hkRefObj* m_pntr;
-
-    void hkRefPtr_hkaAnimatedReferenceFrame_operator_assign(const hkRefPtr& rp) {
-        if (rp.m_pntr) {
-            rp.m_pntr->addReference();
-        }
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = rp.m_pntr;
-    }
-};
-
-void call(hkRefPtr* a, const hkRefPtr& b) {
-    a->hkRefPtr_hkaAnimatedReferenceFrame_operator_assign(b);
-}
-}   // namespace ns_hkRefPtr_hkaAnimatedReferenceFrame_operator_assign_hkaAnimation
+template void hkRefPtr<hkaAnimatedReferenceFrame const>::operator=(const hkRefPtr<hkaAnimatedReferenceFrame const>&);
 
 // @f4 0x141a61c60
 namespace ns_hkaAnnotationTrack_Annotation_operator_assign {

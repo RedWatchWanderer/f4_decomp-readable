@@ -466,29 +466,7 @@ void hkbEvaluateHandleModifier_operator_delete(GameObject* object, uint64_t inde
 }
 
 // @f4 0x141ed35b0  Havok/common/base/types/hkrefptr.inl:109
-namespace ns_hkRefPtr_hkbHandle_operator_assign {
-
-class Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void operator=(T* e);
-};
-
-// src: PC_PDB_2019 0x141ed35b0
-template <>
-void hkRefPtr<Obj>::operator=(Obj* e) {
-    if (e) {
-        e->addReference();
-    }
-    if (m_pntr) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkbHandle_operator_assign
+template void hkRefPtr<hkbHandle>::operator=(hkbHandle*);
 
 // @f4 0x141ed3670
 namespace ns_hkbEvaluateHandleModifier_scalar_deleting_dtor {

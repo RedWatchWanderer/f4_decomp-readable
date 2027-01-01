@@ -35364,12 +35364,12 @@
 },
 {
 "address":"0x140254360",
-"symbol":"?getSize@hkArrayBase@ns_hkArrayBase_hkAabb_getSize@@UEBAHXZ",
+"symbol":"?getSize@?$hkArrayBase@UhkAabb@ns_hkArrayBase_hkAabb_getSize@@@@QEBAHXZ",
 "size":4
 },
 {
 "address":"0x140254370",
-"symbol":"?getSize@hkArrayBase@ns_hkArrayBase_hknpMaterial_getSize@@UEBAHXZ",
+"symbol":"?getSize@?$hkArrayBase@UhknpMaterial@ns_hkArrayBase_hknpMaterial_getSize@@@@QEBAHXZ",
 "size":4
 },
 {

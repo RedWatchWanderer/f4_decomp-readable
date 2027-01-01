@@ -53765,46 +53765,23 @@ int hkcdTreeQueriesStacks_Dynamic_getSize(const hkcdTreeQueriesStacks_Dynamic* r
 }   // namespace ns_hkcdTreeQueriesStacks_Dynamic_getSize
 
 // @f4 0x1415730e0  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hknpShapeKeyMask_getSize {
-struct hkArrayBase_hknpShapeKeyMask_ptr
-{
-    int unk00;
-    int unk04;
-    int m_size;
-};
-int hkArrayBase_hknpShapeKeyMask_getSize(const hkArrayBase_hknpShapeKeyMask_ptr* record)
-{
-    return record->m_size;
-}
-}   // namespace ns_hkArrayBase_hknpShapeKeyMask_getSize
+template int hkArrayBase<hknpShapeKeyMask*>::getSize() const;
 
 // @f4 0x1415730f0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis6_getSize {
-struct hkArrayBase_hkcdStaticTree_Codec3Axis6
-{
-    int unk00;
-    int unk04;
-    int m_size;
+struct Codec3Axis6 {
+    uint16_t f[3];   // size 0x6
 };
-int hkArrayBase_hkcdStaticTree_Codec3Axis6_getSize(const hkArrayBase_hkcdStaticTree_Codec3Axis6* record)
-{
-    return record->m_size;
-}
 }   // namespace ns_hkArrayBase_hkcdStaticTree_Codec3Axis6_getSize
+template int hkArrayBase<ns_hkArrayBase_hkcdStaticTree_Codec3Axis6_getSize::Codec3Axis6>::getSize() const;
 
 // @f4 0x141573100  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkcdDynamicTree_CodecRawUlong_getSize {
-struct hkArrayBase_hkcdDynamicTree_CodecRawUlong
-{
-    int unk00;
-    int unk04;
-    int m_size;
+struct CodecRawUlong {
+    uint64_t f[8];   // size 0x40
 };
-int hkArrayBase_hkcdDynamicTree_CodecRawUlong_getSize(const hkArrayBase_hkcdDynamicTree_CodecRawUlong* record)
-{
-    return record->m_size;
-}
 }   // namespace ns_hkArrayBase_hkcdDynamicTree_CodecRawUlong_getSize
+template int hkArrayBase<ns_hkArrayBase_hkcdDynamicTree_CodecRawUlong_getSize::CodecRawUlong>::getSize() const;
 
 // @f4 0x141573110  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_getSize_hkcdStaticTree_DynamicStorage6 {
@@ -53849,18 +53826,7 @@ int hkArrayBase_getSize_Slot(const hkArrayBase* record)
 }   // namespace ns_hkArrayBase_getSize_Slot
 
 // @f4 0x141573140  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_unsigned_int64_getSize {
-struct hkArrayBase_unsigned___int64
-{
-    int unk00;
-    int unk04;
-    int m_size;
-};
-int hkArrayBase_unsigned_int64_getSize(const hkArrayBase_unsigned___int64* record)
-{
-    return record->m_size;
-}
-}   // namespace ns_hkArrayBase_unsigned_int64_getSize
+template int hkArrayBase<unsigned __int64>::getSize() const;
 
 // @f4 0x141573150  Havok/physics/internal/collide/shape/composite/compound/static/hknpStaticCompoundShapeInternals.h:40
 namespace ns_hknpStaticCompoundShapeInternals_getTree {

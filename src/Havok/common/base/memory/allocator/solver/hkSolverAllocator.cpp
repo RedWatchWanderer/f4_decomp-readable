@@ -547,24 +547,8 @@ struct Element {
     int unk00;
 };
 }
-
-template <typename T>
-class hkArrayBase {
-public:
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    int popBack(int numToRemove);
-};
-
-template <typename T>
-int hkArrayBase<T>::popBack(int numToRemove) {
-    return m_size;
-}
-
-// src: PC_PDB_2019 0x141e20ed0
-template int hkArrayBase<hkSolverAllocator::Element>::popBack(int numToRemove);
 }   // namespace ns_hkArrayBase_hkSolverAllocator_Element_getSize
+template int hkArrayBase<ns_hkArrayBase_hkSolverAllocator_Element_getSize::hkSolverAllocator::Element>::getSize() const;
 
 // @f4 0x141e20ee0  Havok/common/base/container/array/hkarray.inl:266
 namespace ns_hkArrayBase_hkSolverAllocator_Element_popBack {

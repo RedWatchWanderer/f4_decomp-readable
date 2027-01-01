@@ -1371,42 +1371,7 @@ uint64_t hkStopwatch::getElapsedTicks()
 }
 
 // @f4 0x1419c7d90  Havok/common/base/container/array/hkarray.inl:236
-namespace ns_hkArrayBase_hkStringPtr_indexOf {
-// src: Havok (hkString)
-namespace hkString
-{
-    int strCmp(const char* s1, const char* s2);
-}
-
-
-// src: PC_PDB_2019 (hkArrayBase<T>)
-template <typename T>
-class hkArrayBase
-{
-public:
-    int indexOf(const T& t, int startIdx, int endIdx) const;
-
-    T* m_data;                 // 00
-    int m_size;                // 08
-    int m_capacityAndFlags;    // 0c
-};
-
-// src: PC_PDB_2019 0x1419c7d90
-template <typename T>
-int hkArrayBase<T>::indexOf(const T& t, int startIdx, int endIdx) const
-{
-    if (endIdx < 0)
-        endIdx = m_size;
-    for (int i = startIdx; i < endIdx; ++i)
-    {
-        if (m_data[i] == t)
-            return i;
-    }
-    return -1;
-}
-
-template int hkArrayBase<hkStringPtr>::indexOf(const hkStringPtr& t, int startIdx, int endIdx) const;
-}   // namespace ns_hkArrayBase_hkStringPtr_indexOf
+template int hkArrayBase<hkStringPtr>::indexOf(const hkStringPtr&, int, int) const;
 
 // @f4 0x1419c7e30  Havok/common/base/container/array/hkarray.h:355
 namespace ns_hkArray_hkProcess_hkContainerHeapAllocator_insertAt {

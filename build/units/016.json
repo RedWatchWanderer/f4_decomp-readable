@@ -253577,7 +253577,7 @@
 },
 {
 "address":"0x140635780",
-"symbol":"?hkArrayBase_HavokError_hkFileLine_getCapacity@ns_hkArrayBase_HavokError_hkFileLine_getCapacity@@YAIPEAUhkArrayBase_HavokError_hkFileLine@1@@Z",
+"symbol":"?getCapacity@?$hkArrayBase@UhkFileLine@ns_hkArrayBase_HavokError_hkFileLine_getCapacity@@@@QEBAHXZ",
 "size":9
 },
 {
@@ -255113,7 +255113,7 @@
 },
 {
 "address":"0x140069070",
-"symbol":"?getSize@hkArrayBase@ns_hkArrayBase_hknpCollisionResult_getSize@@UEBAHXZ",
+"symbol":"?getSize@?$hkArrayBase@UhknpCollisionResult@ns_hkArrayBase_hknpCollisionResult_getSize@@@@QEBAHXZ",
 "size":4
 },
 {
@@ -289775,7 +289775,7 @@
 },
 {
 "address":"0x1401a3200",
-"symbol":"?hkFlags_hknpShape_FlagsEnum_unsigned_short_orWith@ns_hkFlags_hknpShape_FlagsEnum_unsigned_short_orWith@@YAXPEAUhkFlags_hknpShape_FlagsEnum_unsigned_short@1@G@Z",
+"symbol":"?orWith@?$hkFlags@W4FlagsEnum@hknpShape@@G@@QEAAXG@Z",
 "size":4
 },
 {

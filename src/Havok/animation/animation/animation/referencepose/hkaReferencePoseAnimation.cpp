@@ -785,29 +785,7 @@ void hkaReferencePoseAnimation_operator_delete(GameObject* object, uint64_t inde
 }
 
 // @f4 0x1419aef70  Havok/common/base/types/hkrefptr.inl:109
-namespace ns_hkRefPtr_hkaAnimatedReferenceFrame_operator_assign_hkaReferencePoseAnimation {
-
-class Obj_1419aef70 : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void operator=(T* e);
-};
-
-// src: PC_PDB_2019 0x1419aef70
-template <>
-void hkRefPtr<Obj_1419aef70>::operator=(Obj_1419aef70* e) {
-    if (e) {
-        e->addReference();
-    }
-    if (m_pntr) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkaAnimatedReferenceFrame_operator_assign_hkaReferencePoseAnimation
+template void hkRefPtr<hkaAnimatedReferenceFrame const>::operator=(const hkaAnimatedReferenceFrame*);
 
 // @f4 0x1419af010
 namespace ns_hkaAnnotationTrack_Annotation_scalar_deleting_dtor {

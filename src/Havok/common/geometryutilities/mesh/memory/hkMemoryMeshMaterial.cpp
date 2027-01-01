@@ -572,29 +572,7 @@ void hkMeshMaterial_operator_delete(GameObject* object, uint64_t index)
 }
 
 // @f4 0x141f5a680  Havok/common/base/types/hkrefptr.inl:109
-namespace ns_hkRefPtr_hkMeshTexture_operator_assign {
-
-class Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void operator=(T* e);
-};
-
-// src: PC_PDB_2019 0x141f5a680
-template <>
-void hkRefPtr<Obj>::operator=(Obj* e) {
-    if (e) {
-        e->addReference();
-    }
-    if (m_pntr) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkMeshTexture_operator_assign
+template void hkRefPtr<hkMeshTexture>::operator=(hkMeshTexture*);
 
 // @f4 0x141f5a750
 namespace ns_hkRefPtr_hkMeshTexture_scalar_deleting_dtor {
@@ -817,18 +795,7 @@ float hkMeshMaterial::getDisplacementAmount() const
 }
 
 // @f4 0x141f5b050  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hkRefPtr_hkMeshTexture_getSize {
-struct hkArrayBase_hkRefPtr_hkMeshTexture
-{
-    char pad[8];
-    int m_size;
-};
-
-int hkArrayBase_hkRefPtr_hkMeshTexture_getSize(hkArrayBase_hkRefPtr_hkMeshTexture* p)
-{
-    return p->m_size;
-}
-}   // namespace ns_hkArrayBase_hkRefPtr_hkMeshTexture_getSize
+template int hkArrayBase<hkRefPtr<hkMeshTexture> >::getSize() const;
 
 // @f4 0x141f5b060  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshMaterial.h:79
 struct Record

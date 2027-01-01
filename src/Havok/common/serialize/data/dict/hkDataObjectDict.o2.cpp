@@ -107,37 +107,12 @@ int hkDataArrayImpl::getUnderlyingIntegerSize() const
 }   // namespace ns_hkDataArrayImpl_getUnderlyingIntegerSize
 
 // @f4 0x1417d4cd0  Havok/common/base/container/pointermap/hkpointermap.h:257
-namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_getValue {
-struct MapStorage
-{
-    uint8_t unknown000[0x8];
-    int32_t value;
-    uint8_t unknown00c[0x4];
-};
-
-struct hkPointerMap_hkDataClassDict_ptr_int
-{
-    MapStorage* m_map_m_elem;
-};
-
-int32_t hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_getValue(const hkPointerMap_hkDataClassDict_ptr_int* object, int32_t i)
-{
-    return object->m_map_m_elem[i].value;
-}
-}   // namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_getValue
+class hkDataClassDict;
+template int hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>::getValue(Dummy*) const;
 
 // @f4 0x1417d4ce0  Havok/common/base/container/pointermap/hkpointermap.h:257
-namespace ns_hkPointerMap_getValue {
-struct hkPointerMap
-{
-    void** m_map_m_elem;
-};
-
-void* hkPointerMap_getValue(hkPointerMap* table, int i)
-{
-    return table->m_map_m_elem[i * 2 + 1];
-}
-}   // namespace ns_hkPointerMap_getValue
+class hkDataClassDict;
+template hkPointerMap<hkDataArrayImpl*,int,hkContainerHeapAllocator>*hkPointerMap<hkDataClassDict *, hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::getValue(Dummy*) const;
 
 // @f4 0x1417d4cf0  Havok/common/serialize/util/hkserializemultimap.h:50
 namespace ns_hkSerializeMultiMap_getValue_hkDataObjectDict_2 {
@@ -5826,23 +5801,9 @@ void hkDataArrayImpl_setString()
 }
 
 // @f4 0x1417d8060  Havok/common/base/container/pointermap/hkpointermap.h:263
-namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_setValue {
 // src: reasoned; a 16-byte entry (pointer, then a 64-bit value)
-struct hkMapBase_Pair {
-    void* key;    // 00
-    long long val;  // 08
-};
-
-struct hkPointerMap_hkDataClassDict_ptr_int {
-    hkMapBase_Pair* m_map_m_elem;  // 00
-};
-
-// src: reasoned; stores the value of entry i. Name unknown.
-void hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_setValue(hkPointerMap_hkDataClassDict_ptr_int* array, int i, int val)
-{
-    array->m_map_m_elem[i].val = val;
-}
-}   // namespace ns_hkPointerMap_hkDataClassDict_int_hkContainerHeapAllocator_setValue
+class hkDataClassDict;
+template void hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator>::setValue(Dummy*, int);
 
 // @f4 0x1417d8080  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1990
 namespace ns_VecArrayImplementation_setVec {

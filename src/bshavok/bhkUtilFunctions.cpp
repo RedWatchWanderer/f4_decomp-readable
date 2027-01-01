@@ -7238,19 +7238,11 @@ int BGSActionData::hknpCompressedMeshShapeCinfo_getConvexShapeTag() {
 
 // @f4 0x141d957c0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hknpBSMaterial_getSize {
-// src: PC_PDB_2019 0x141d957c0  int hkArrayBase<hknpBSMaterial>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
+struct hknpBSMaterial {
+    uint64_t f[3];   // size 0x18
 };
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
 }   // namespace ns_hkArrayBase_hknpBSMaterial_getSize
+template int hkArrayBase<ns_hkArrayBase_hknpBSMaterial_getSize::hknpBSMaterial>::getSize() const;
 
 // @f4 0x141d957d0  Havok/physics/physics/collide/shape/composite/mesh/compressed/hknpCompressedMeshShapeCinfo.h:47
 namespace ns_hknpCompressedMeshShapeCinfo_getTriangleShapeTag {
@@ -7267,29 +7259,12 @@ int BGSActionData::hknpCompressedMeshShapeCinfo_getTriangleShapeTag() {
 
 // @f4 0x141d957e0  Havok/common/base/container/array/hkarray.inl:59
 namespace ns_hkArrayBase_hkGeometry_Triangle_isEmpty {
-// A one-byte yes/no result returned by value.
-struct BoolResult
-{
-	bool m_value;  // 00
+struct Triangle {
+    uint64_t f[2];   // size 0x10
 };
-
-// An object holding a 32-bit count at +8.
-struct hkArrayBase_hkGeometry_Triangle
-{
-	void* m_data;
-	unsigned int m_size;  // 08
-
-	BoolResult hkArrayBase_hkGeometry_Triangle_isEmpty() const;
-};
-
-// Returns whether the count is zero.
-BoolResult hkArrayBase_hkGeometry_Triangle::hkArrayBase_hkGeometry_Triangle_isEmpty() const
-{
-	BoolResult result;
-	result.m_value = m_size == 0;
-	return result;
-}
 }   // namespace ns_hkArrayBase_hkGeometry_Triangle_isEmpty
+// A one-byte yes/no result returned by value.
+template hkBool hkArrayBase<ns_hkArrayBase_hkGeometry_Triangle_isEmpty::Triangle>::isEmpty() const;
 
 // @f4 0x141d957f0  Havok/geometry/internal/types/hkcdRay.h:136
 // Stand-in for the object whose first dword is a flags word.

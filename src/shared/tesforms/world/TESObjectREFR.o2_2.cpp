@@ -12478,11 +12478,4 @@ int MatchesTypedPointerPayload(void* object, void* const* methodData, unsigned i
 }   // namespace ns_hkSignal2_GlobalSlot_matchMethod_hknpEventHandlerInput
 
 // @f4 0x14042fcc0  Havok/common/base/types/hkBaseTypes.h:799
-namespace ns_hkFlags_void_int_orWith {
-struct hkFlags_void_int { int m_storage; };   // the members used here
-
-// src: REASONED enables all bits selected by the mask.
-void EnableMaskedFlags(hkFlags_void_int* flags, uint32_t s) {
-    flags->m_storage |= s;
-}
-}   // namespace ns_hkFlags_void_int_orWith
+template void hkFlags<void, int>::orWith(int);

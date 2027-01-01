@@ -1134,26 +1134,7 @@ template class hkArrayBase<hkbExpressionData>;
 }   // namespace ns_hkArrayBase_hkbExpressionData_copy
 
 // @f4 0x141ed2960  Havok/common/base/types/hkrefptr.inl:139
-namespace ns_hkRefPtr_hkbExpressionDataArray_setAndDontIncrementRefCount {
-
-struct Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void setAndDontIncrementRefCount(T* e);
-};
-
-// src: PC_PDB_2019 0x141ed2960
-template <>
-void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
-    if (m_pntr && m_pntr != e) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkbExpressionDataArray_setAndDontIncrementRefCount
+template void hkRefPtr<hkbExpressionDataArray>::setAndDontIncrementRefCount(hkbExpressionDataArray*);
 
 // @f4 0x141ed29d0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_setSize_hkbEvaluateExpressionModifier {

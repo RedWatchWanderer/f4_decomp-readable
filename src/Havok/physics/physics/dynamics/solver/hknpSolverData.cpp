@@ -1893,31 +1893,12 @@ template void hkArrayBase<ns_hkArrayBase_hknpCsAtomJacRange_clearAndDeallocate::
 
 // @f4 0x1418f6270  Havok/common/base/container/array/hkarray.inl:169
 namespace ns_hkArrayBase_hknpCsContactJacRange_clearAndDeallocate_hknpSolverData {
-// src: PC_PDB_2019 0x1418f6270
-
-struct hkMemoryAllocator {
-    virtual void v0();
-    virtual void blockAlloc();
-    virtual void v2();
-    virtual void bufAlloc();
-    virtual void bufFree(void* p, int32_t numBytes);
+struct hknpCsContactJacRange {
+    uint64_t f[10];   // size 0x50
 };
-
-struct hkArrayBase {
-    void* m_data;
-    int32_t m_size;
-    uint32_t m_capacityAndFlags;
-};
-
-void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
-    self->m_size = 0;
-    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
-        alloc->bufFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 80u));
-    }
-    self->m_data = nullptr;
-    self->m_capacityAndFlags = 0x80000000u;
-}
 }   // namespace ns_hkArrayBase_hknpCsContactJacRange_clearAndDeallocate_hknpSolverData
+// src: PC_PDB_2019 0x1418f6270
+template void hkArrayBase<ns_hkArrayBase_hknpCsContactJacRange_clearAndDeallocate_hknpSolverData::hknpCsContactJacRange>::_clearAndDeallocate(hkMemoryAllocator&);
 
 // @f4 0x1418f62c0  Havok/common/base/types/hkSignalSlots.hxx:124
 namespace ns_hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData {
@@ -1983,154 +1964,14 @@ template hkResult hkArrayBase<ns_hkArrayBase_hknpCsAtomJacRange_reserve::hknpCsA
 
 // @f4 0x1418f6430  Havok/common/base/container/array/hkarray.inl:76
 namespace ns_hkArrayBase_hknpCsContactJacRange_reserve {
-struct HashSlot;
-struct HashTable;
-
-struct hkResult
-{
-    uint32_t m_enum;
+struct hknpCsContactJacRange {
+    uint64_t f[10];   // size 0x50
 };
-
-struct hkArrayBase_hknpCsContactJacRange
-{
-    int unk00;
-    int unk04;
-    int m_size;
-    uint32_t m_capacityAndFlags;
-};
-void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
-
-hkResult* hkArrayBase_hknpCsContactJacRange_reserve(hkArrayBase_hknpCsContactJacRange* table, hkResult* slot, void* alloc, int n)
-{
-    const int count = table->m_capacityAndFlags & 0x3FFFFFFF;
-    if (count < n)
-    {
-        const int doubled = count * 2;
-        if (n < doubled)
-            n = doubled;
-        hkArrayUtil_reserve((HashSlot*)slot, alloc, (HashTable*)table, n, 0x50);
-    }
-    else
-    {
-        slot->m_enum = 0;
-    }
-    return slot;
-}
 }   // namespace ns_hkArrayBase_hknpCsContactJacRange_reserve
+template hkResult hkArrayBase<ns_hkArrayBase_hknpCsContactJacRange_reserve::hknpCsContactJacRange>::_reserve(hkMemoryAllocator&, int);
 
 // @f4 0x1418f65f0  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_hknpCsAtomJacRange_setSize {
-
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-    virtual void* bufAlloc(int& reqNumBytesInOut);
-    virtual void bufFree(void* p, int numBytes);
-};
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int reqElem, int sizeElem);
-
-    // (Havok declares these HK_FORCE_INLINE.)
-    template<typename T>
-    static __forceinline void destruct(T* t, int n)
-    {
-        for (int i = n - 1; i >= 0; --i)
-        {
-            t[i].~T();
-        }
-    }
-
-    template<typename T>
-    static __forceinline void construct(T* t, int n)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            new (t + i) T();
-        }
-    }
-};
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum
-    {
-        CAPACITY_MASK = 0x3FFFFFFF,
-        DONT_DEALLOCATE_FLAG = 0x80000000
-    };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void _reserve(hkMemoryAllocator& alloc, int n)
-    {
-        const int capacity = getCapacity();
-        if (capacity < n)
-        {
-            int cap2 = 2 * capacity;
-            int newSize = (n < cap2) ? cap2 : n;
-            hkArrayUtil::_reserve(alloc, this, newSize, sizeof(T));
-        }
-    }
-
-    // (Havok declares this HK_FORCE_INLINE.)
-    __forceinline void clear()
-    {
-        hkArrayUtil::destruct(m_data, m_size);
-        m_size = 0;
-    }
-
-    void _clearAndDeallocate(hkMemoryAllocator& alloc)
-    {
-        clear();
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
-        {
-            alloc.bufFree(m_data, getCapacity() * static_cast<int>(sizeof(T)));
-        }
-        m_data = 0;
-        m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
-    }
-
-    // Resizes to n elements, destroying removed ones and default-constructing new ones.
-    // src: PC_PDB_2019 0x1418f65f0
-    void _setSize(hkMemoryAllocator& alloc, int n)
-    {
-        _reserve(alloc, n);
-        hkArrayUtil::destruct(m_data + n, m_size - n);
-        hkArrayUtil::construct(m_data + m_size, n - m_size);
-        m_size = n;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-struct hkContainerHeapAllocator
-{
-    struct Allocator : public hkMemoryAllocator
-    {
-    };
-
-    static hkMemoryAllocator& get(const void*);
-};
-
-// hkContainerHeapAllocator::s_alloc
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-inline hkMemoryAllocator& hkContainerHeapAllocator::get(const void*)
-{
-    return hkContainerHeapAllocator_s_alloc;
-}
-
-
 class hkBlockStreamBase
 {
 public:
@@ -2155,7 +1996,6 @@ public:
         int          m_startBlockNumElements;
     };
 };
-
 // A constraint-solver Jacobian range (64 bytes): a linked block-stream range plus solver data.
 class hknpConstraintSolverJacobianRange2 : public hkBlockStreamBase::LinkedRange
 {
@@ -2171,13 +2011,11 @@ public:
     unsigned int  unk38;
     unsigned int  unk3c;
 };
-
 class hknpCsAtomJacRange : public hknpConstraintSolverJacobianRange2
 {
 };
-
-template void hkArrayBase<hknpCsAtomJacRange>::_setSize(hkMemoryAllocator& alloc, int n);
 }   // namespace ns_hkArrayBase_hknpCsAtomJacRange_setSize
+template void hkArrayBase<ns_hkArrayBase_hknpCsAtomJacRange_setSize::hknpCsAtomJacRange>::_setSize(hkMemoryAllocator&, int);
 
 // @f4 0x1418f6680  Havok/common/base/container/array/hkarray.inl:310
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -2550,17 +2388,6 @@ void hkSignal2_hknpWorld_hknpConstraint_fire_hknpSolverData_2(hkSignal2_hknpWorl
 
 // @f4 0x1418f6be0  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpCsAtomJacRange_hkContainerHeapAllocator_setSize {
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-
-class hkArrayUtil
-{
-public:
-    static hkResult _reserve(hkMemoryAllocator& allocator, void* array, int capacity, int elementSize);
-};
-
 struct hknpCsAtomJacRange
 {
     int m_a;
@@ -2578,35 +2405,8 @@ struct hknpCsAtomJacRange
     {
     }
 };
-
-
-template <class Element, class Allocator>
-class hkArray : public hkArrayBase<Element>
-{
-public:
-    void setSize(int size);
-};
-
-// src: PC_PDB_2019 0x1418f6be0
-template <>
-void hkArray<hknpCsAtomJacRange, hkContainerHeapAllocator>::setSize(int size)
-{
-    int capacity = m_capacityAndFlags & 0x3fffffff;
-    if (capacity < size)
-    {
-        int doubled = capacity + capacity;
-        int newCapacity = (size < doubled) ? doubled : size;
-        hkArrayUtil::_reserve(hkContainerHeapAllocator_s_alloc, this, newCapacity, sizeof(hknpCsAtomJacRange));
-    }
-    int count = size - m_size;
-    hknpCsAtomJacRange* dest = m_data + m_size;
-    for (int i = 0; i < count; ++i)
-    {
-        new (dest + i) hknpCsAtomJacRange();
-    }
-    m_size = size;
-}
 }   // namespace ns_hkArray_hknpCsAtomJacRange_hkContainerHeapAllocator_setSize
+template void hkArray<ns_hkArray_hknpCsAtomJacRange_hkContainerHeapAllocator_setSize::hknpCsAtomJacRange, hkContainerHeapAllocator>::setSize(int);
 
 // @f4 0x1418f6c70  Havok/common/base/container/array/hkarray.h:348
 namespace ns_hkArray_hknpCsContactJacRange_hkContainerHeapAllocator_setSize {

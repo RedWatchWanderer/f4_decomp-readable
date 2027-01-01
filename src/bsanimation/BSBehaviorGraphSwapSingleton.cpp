@@ -7098,40 +7098,7 @@ uint32_t hkbBehaviorGraph::getInternalEventId(int externalEventId)
 }   // namespace ns_hkbBehaviorGraph_getInternalEventId
 
 // @f4 0x1416fc6a0  Havok/common/base/container/pointermap/hkpointermap.h:245
-namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getIterator {
-struct hkMapBase_Pair
-{
-    uint64_t key;
-    uint8_t unknown008[0x8];
-};
-
-struct hkPointerMap_int_short
-{
-    hkMapBase_Pair* m_map_m_elem;
-    uint8_t unknown008[0x4];
-    int32_t m_map_m_hashMod;
-};
-
-int64_t hkPointerMap_int_short_hkContainerHeapAllocator_getIterator(hkPointerMap_int_short* object)
-{
-    int64_t count = object->m_map_m_hashMod;
-    int32_t index = 0;
-    int64_t i = 0;
-    if (count >= 0)
-    {
-        hkMapBase_Pair* entry = object->m_map_m_elem;
-        do
-        {
-            if (entry->key != -1)
-                break;
-            ++i;
-            ++index;
-            ++entry;
-        } while (i <= count);
-    }
-    return index;
-}
-}   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getIterator
+template Dummy*hkPointerMap<int, short, hkContainerHeapAllocator>::getIterator() const;
 
 // @f4 0x1416fc6d0  Havok/common/base/container/pointermap/hkpointermap.h:251
 uint32_t hkPointerMap_int_short_hkContainerHeapAllocator_getKey(uint64_t self, uint64_t i)
@@ -7142,40 +7109,7 @@ uint32_t hkPointerMap_int_short_hkContainerHeapAllocator_getKey(uint64_t self, u
 }
 
 // @f4 0x1416fc6e0  Havok/common/base/container/pointermap/hkpointermap.h:269
-namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getNext {
-struct hkMapBase_Pair
-{
-    uint64_t key;
-    uint8_t unknown008[0x8];
-};
-
-struct hkPointerMap_int_short
-{
-    hkMapBase_Pair* m_map_m_elem;
-    uint8_t unknown008[0x4];
-    int32_t m_map_m_hashMod;
-};
-
-int64_t hkPointerMap_int_short_hkContainerHeapAllocator_getNext(hkPointerMap_int_short* object, int32_t i)
-{
-    int64_t count = object->m_map_m_hashMod;
-    int32_t nextIndex = i + 1;
-    int64_t index = nextIndex;
-    if (index <= count)
-    {
-        hkMapBase_Pair* entry = object->m_map_m_elem + index;
-        do
-        {
-            if (entry->key != -1)
-                break;
-            ++index;
-            ++nextIndex;
-            ++entry;
-        } while (index <= count);
-    }
-    return nextIndex;
-}
-}   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_getNext
+template Dummy*hkPointerMap<int, short, hkContainerHeapAllocator>::getNext(Dummy*) const;
 
 // @f4 0x1416fc720  Havok/behavior/behavior/statemachine/hkbStateMachine.inl:235
 namespace ns_hkbStateMachine_getNumStates {
@@ -7216,31 +7150,19 @@ int hkArrayBase_hkbStateMachine_StateInfo_getSize(const hkArrayBase_hkbStateMach
 
 // @f4 0x1416fc750  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_getSize {
-struct hkArrayBase_hkbStateMachine_ActiveTransitionInfo
-{
-    int unk00;
-    int unk04;
-    int m_size;
+struct ActiveTransitionInfo {
+    uint64_t f[5];   // size 0x28
 };
-int hkArrayBase_hkbStateMachine_ActiveTransitionInfo_getSize(const hkArrayBase_hkbStateMachine_ActiveTransitionInfo* record)
-{
-    return record->m_size;
-}
 }   // namespace ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_getSize
+template int hkArrayBase<ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_getSize::ActiveTransitionInfo>::getSize() const;
 
 // @f4 0x1416fc760  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_getSize {
-struct hkArrayBase_hkbBehaviorGraph_StateMachineInfo
-{
-    int unk00;
-    int unk04;
-    int m_size;
+struct StateMachineInfo {
+    uint64_t f[6];   // size 0x30
 };
-int hkArrayBase_hkbBehaviorGraph_StateMachineInfo_getSize(const hkArrayBase_hkbBehaviorGraph_StateMachineInfo* record)
-{
-    return record->m_size;
-}
 }   // namespace ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_getSize
+template int hkArrayBase<ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_getSize::StateMachineInfo>::getSize() const;
 
 // @f4 0x1416fc770  Havok/behavior/behavior/statemachine/hkbStateMachine.inl:103
 namespace ns_hkbStateMachine_StateInfo_getStateId {
@@ -7435,16 +7357,7 @@ unsigned int hkbStateMachine::isInTransition() const
 }   // namespace ns_hkbStateMachine_isInTransition
 
 // @f4 0x1416fc860  Havok/common/base/container/pointermap/hkpointermap.h:275
-namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_isValid {
-struct hkPointerMap_int_short { layout::hkMap_unsigned_int64 m_map; };   // the members used here
-
-uint64_t hkPointerMap_int_short_hkContainerHeapAllocator_isValid(hkPointerMap_int_short* arg1, uint64_t arg2, uint64_t i)
-{
-    const uint32_t value1 = arg1->m_map.m_hashMod;
-    *reinterpret_cast<uint8_t*>(arg2) = static_cast<uint8_t>(static_cast<int32_t>(static_cast<uint32_t>(i)) <= static_cast<int32_t>(value1));
-    return arg2;
-}
-}   // namespace ns_hkPointerMap_int_short_hkContainerHeapAllocator_isValid
+template hkBool hkPointerMap<int, short, hkContainerHeapAllocator>::isValid(Dummy*) const;
 
 // @f4 0x1416fc870  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_pushBack_StateMachineInfo {

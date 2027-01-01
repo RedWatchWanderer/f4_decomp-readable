@@ -425,52 +425,13 @@ unsigned int hkRemoteObjectProcess_getProcessTag()
 }   // namespace ns_hkRemoteObjectProcess_getProcessTag
 
 // @f4 0x141a8f7c0  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_getSize {
-// src: PC_PDB_2019 0x141a8f7c0  int hkArrayBase<hkRemoteObjectServerSideListener*>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
-};
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
-}   // namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_getSize
+class hkRemoteObjectServerSideListener;
+template int hkArrayBase<hkRemoteObjectServerSideListener*>::getSize() const;
 
 // @f4 0x141a8f7d0  Havok/common/base/container/array/hkarray.inl:236
-namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_indexOf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
-
 class hkRemoteObjectServerSideListener;
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    T** m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    int indexOf(T* const& value, int startIdx, int endIdx) const;
-};
-
-int hkArrayBase_hkRemoteObjectServerSideListener_indexOf(const hkArrayBase<hkRemoteObjectServerSideListener>* object, hkRemoteObjectServerSideListener* const& t, int startIdx, int endIdx)
-{
-    if (endIdx < 0)
-        endIdx = object->m_size;
-
-    int index = startIdx;
-    for (int i = startIdx; i < endIdx; ++i)
-    {
-        if (object->m_data[i] == t)
-            return i;
-    }
-    return -1;
-}
-}   // namespace ns_hkArrayBase_hkRemoteObjectServerSideListener_indexOf
+template int hkArrayBase<hkRemoteObjectServerSideListener*>::indexOf(hkRemoteObjectServerSideListener* const&, int, int) const;
 
 // @f4 0x141a8f810  Havok/common/base/container/array/hkarray.h:345
 class hkRemoteObjectServerSideListener;

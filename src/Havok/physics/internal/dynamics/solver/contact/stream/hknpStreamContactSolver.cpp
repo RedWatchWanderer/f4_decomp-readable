@@ -13061,27 +13061,7 @@ void* Copy(hknpStreamContactJacobian* dst, const hknpStreamContactJacobian* src)
 }   // namespace ns_hknpStreamContactJacobian_operator_assign
 
 // @f4 0x1416d17a0  Havok/common/base/types/hkBaseTypes.h:767
-namespace ns_hkEnum_hknpManifoldBase_ManifoldType_unsigned_char_operator_eq {
-struct hkEnum_hknpManifoldBase_ManifoldType_unsigned_char;
-struct hkBool;
-
-struct hkEnum_hknpManifoldBase_ManifoldType_unsigned_char
-{
-    unsigned char m_storage; // +0x0
-};
-
-struct hkBool
-{
-    unsigned char m_bool; // +0x0
-};
-
-
-hkBool* hkEnum_hknpManifoldBase_ManifoldType_unsigned_char_operator_eq(hkEnum_hknpManifoldBase_ManifoldType_unsigned_char* apArg1, hkBool* apArg2, unsigned char e)
-{
-    apArg2->m_bool = (apArg1->m_storage == e);
-    return apArg2;
-}
-}   // namespace ns_hkEnum_hknpManifoldBase_ManifoldType_unsigned_char_operator_eq
+template hkBool hkEnum<hknpManifoldBase::ManifoldType, unsigned char>::operator==(hknpManifoldBase::ManifoldType) const;
 
 // @f4 0x1416d17b0  Havok/common/base/container/array/hkarray.inl:20
 namespace ns_hkArrayBase_hkBlockStreamBase_Range_operator_index {
@@ -13148,19 +13128,8 @@ void* hkPadSpu::getPtr() const
 }   // namespace ns_hkPadSpu_hknpModifierManager_operator_cast_hknpModifierManager
 
 // @f4 0x1416d1800  Havok/common/base/types/hkBaseTypes.h:878
-namespace ns_hkPadSpu_hknpModifierManager_operator_arrow {
 // src: PC_PDB_2019 0x1416d1800  hkPadSpu<hknpModifierManager*>::operator->
-struct hkPadSpu
-{
-    void* m_storage;                // 0x00
-    void* hkPadSpu_hknpModifierManager_operator_arrow() const;
-};
-
-void* hkPadSpu::hkPadSpu_hknpModifierManager_operator_arrow() const
-{
-    return m_storage;
-}
-}   // namespace ns_hkPadSpu_hknpModifierManager_operator_arrow
+template hknpModifierManager*hkPadSpu<hknpModifierManager *>::operator->() const;
 
 // @f4 0x1416d1810  Havok/common/base/container/blockstream/hkblockstream.inl:193
 namespace ns_hkBlockStream_Modifier_access {

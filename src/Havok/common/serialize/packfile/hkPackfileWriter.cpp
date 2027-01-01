@@ -1526,54 +1526,10 @@ template int hkSerializeMultiMap<const void*, int, hkPointerMap<const void*, int
 }   // namespace ns_hkSerializeMultiMap_getFreeIndex_hkPackfileWriter
 
 // @f4 0x1417c8630  Havok/common/base/container/pointermap/hkpointermap.h:179
-namespace ns_hkPointerMap_void_int_hkContainerHeapAllocator_hasKey {
-struct hkPointerMap_void_ptr_int;
-struct hkBool;
-
-struct hkPointerMap_void_ptr_int
-{
-    uint8_t pad0[0xc];
-    int m_map_m_hashMod; // +0xc
-};
-
-struct hkBool
-{
-    unsigned char m_bool; // +0x0
-};
-
-int hkMapBase_findKey_uint64(void*, void*, void*);
-
-void* hkPointerMap_void_int_hkContainerHeapAllocator_hasKey(hkPointerMap_void_ptr_int* apArg1, hkBool* apArg2, void* key)
-{
-    apArg2->m_bool = (hkMapBase_findKey_uint64(apArg1, key, key) <= apArg1->m_map_m_hashMod);
-    return apArg2;
-}
-}   // namespace ns_hkPointerMap_void_int_hkContainerHeapAllocator_hasKey
+template hkBool hkPointerMap<void const *, int, hkContainerHeapAllocator>::hasKey(const void*) const;
 
 // @f4 0x1417c8660  Havok/common/base/container/pointermap/hkpointermap.h:179
-namespace ns_hkPointerMap_void_unsigned_int_hkContainerHeapAllocator_hasKey {
-struct hkPointerMap_void_ptr_unsigned_int;
-struct hkBool;
-
-struct hkPointerMap_void_ptr_unsigned_int
-{
-    uint8_t pad0[0xc];
-    int m_map_m_hashMod; // +0xc
-};
-
-struct hkBool
-{
-    unsigned char m_bool; // +0x0
-};
-
-int hkMapBase_findKey_uint64(void*, void*, void*);
-
-void* hkPointerMap_void_unsigned_int_hkContainerHeapAllocator_hasKey(hkPointerMap_void_ptr_unsigned_int* apArg1, hkBool* apArg2, void* key)
-{
-    apArg2->m_bool = (hkMapBase_findKey_uint64(apArg1, key, key) <= apArg1->m_map_m_hashMod);
-    return apArg2;
-}
-}   // namespace ns_hkPointerMap_void_unsigned_int_hkContainerHeapAllocator_hasKey
+template hkBool hkPointerMap<void const *, unsigned int, hkContainerHeapAllocator>::hasKey(const void*) const;
 
 // @f4 0x1417c8710  Havok/common/serialize/util/hkserializemultimap.inl:33
 namespace ns_hkSerializeMultiMap_insert_hkPackfileWriter {

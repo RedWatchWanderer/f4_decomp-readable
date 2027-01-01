@@ -153446,7 +153446,7 @@
 },
 {
 "address":"0x1416aa3d0",
-"symbol":"?hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton@ns_hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton@@YAXPEAUhkRefPtr_hkbAnimationBindingWithTriggers@1@0@Z",
+"symbol":"??4?$hkRefPtr@VhkbAnimationBindingWithTriggers@@@@QEAAXAEBV0@@Z",
 "size":151
 },
 {
@@ -167401,7 +167401,7 @@
 },
 {
 "address":"0x1416fc6a0",
-"symbol":"?hkPointerMap_int_short_hkContainerHeapAllocator_getIterator@ns_hkPointerMap_int_short_hkContainerHeapAllocator_getIterator@@YA_JPEAUhkPointerMap_int_short@1@@Z",
+"symbol":"?getIterator@?$hkPointerMap@HFUhkContainerHeapAllocator@@@@QEBAPEAVDummy@@XZ",
 "size":39
 },
 {
@@ -167411,7 +167411,7 @@
 },
 {
 "address":"0x1416fc6e0",
-"symbol":"?hkPointerMap_int_short_hkContainerHeapAllocator_getNext@ns_hkPointerMap_int_short_hkContainerHeapAllocator_getNext@@YA_JPEAUhkPointerMap_int_short@1@H@Z",
+"symbol":"?getNext@?$hkPointerMap@HFUhkContainerHeapAllocator@@@@QEBAPEAVDummy@@PEAV2@@Z",
 "size":57
 },
 {
@@ -167431,12 +167431,12 @@
 },
 {
 "address":"0x1416fc750",
-"symbol":"?hkArrayBase_hkbStateMachine_ActiveTransitionInfo_getSize@ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_getSize@@YAHPEBUhkArrayBase_hkbStateMachine_ActiveTransitionInfo@1@@Z",
+"symbol":"?getSize@?$hkArrayBase@UActiveTransitionInfo@ns_hkArrayBase_hkbStateMachine_ActiveTransitionInfo_getSize@@@@QEBAHXZ",
 "size":4
 },
 {
 "address":"0x1416fc760",
-"symbol":"?hkArrayBase_hkbBehaviorGraph_StateMachineInfo_getSize@ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_getSize@@YAHPEBUhkArrayBase_hkbBehaviorGraph_StateMachineInfo@1@@Z",
+"symbol":"?getSize@?$hkArrayBase@UStateMachineInfo@ns_hkArrayBase_hkbBehaviorGraph_StateMachineInfo_getSize@@@@QEBAHXZ",
 "size":4
 },
 {
@@ -167496,7 +167496,7 @@
 },
 {
 "address":"0x1416fc860",
-"symbol":"?hkPointerMap_int_short_hkContainerHeapAllocator_isValid@ns_hkPointerMap_int_short_hkContainerHeapAllocator_isValid@@YA_KPEAUhkPointerMap_int_short@1@_K1@Z",
+"symbol":"?isValid@?$hkPointerMap@HFUhkContainerHeapAllocator@@@@QEBA?AVhkBool@@PEAVDummy@@@Z",
 "size":13
 },
 {
@@ -173661,7 +173661,7 @@
 },
 {
 "address":"0x14163a3b0",
-"symbol":"?hkArrayBase_hkbNodeInfo_operator_index@hkArrayBase_hkbNodeInfo_ptr@ns_hkArrayBase_hkbNodeInfo_operator_index@@QEBAPEA_KH@Z",
+"symbol":"??A?$hkArrayBase@PEAUhkbNodeInfo@@@@QEBAAEBQEAUhkbNodeInfo@@H@Z",
 "size":11
 },
 {
@@ -173671,7 +173671,7 @@
 },
 {
 "address":"0x14163a3d0",
-"symbol":"?hkArrayBase_hkaSkeletonMapperData_SimpleMapping_operator_index@hkArrayBase_hkaSkeletonMapperData_SimpleMapping@ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_operator_index@@QEAAPEAUEntry@2@H@Z",
+"symbol":"??A?$hkArrayBase@USimpleMapping@ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_operator_index@@@@QEBAAEBUSimpleMapping@ns_hkArrayBase_hkaSkeletonMapperData_SimpleMapping_operator_index@@H@Z",
 "size":11
 },
 {
@@ -173681,12 +173681,12 @@
 },
 {
 "address":"0x14163a3f0",
-"symbol":"?hkArrayBase_hkQsTransformf_operator_index@ns_hkArrayBase_hkQsTransformf_operator_index@@YAPEAUElement@1@PEBUhkArrayBase_hkQsTransformf@1@H@Z",
+"symbol":"??A?$hkArrayBase@VhkQsTransformf@@@@QEBAAEBVhkQsTransformf@@H@Z",
 "size":15
 },
 {
 "address":"0x14163a400",
-"symbol":"?hkArrayBase_hkStringPtr_operator_index@hkArrayBase_hkStringPtr@ns_hkArrayBase_hkStringPtr_operator_index@@QEBAPEA_KH@Z",
+"symbol":"??A?$hkArrayBase@VhkStringPtr@@@@QEBAAEBVhkStringPtr@@H@Z",
 "size":11
 },
 {
@@ -173696,7 +173696,7 @@
 },
 {
 "address":"0x14163a420",
-"symbol":"?hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph_2@hkArrayBase_hkaBone@ns_hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph_2@@QEBAPEBUItem@2@H@Z",
+"symbol":"??A?$hkArrayBase@UhkaBone@ns_hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph_2@@@@QEBAAEBUhkaBone@ns_hkArrayBase_hkaBone_operator_index_BShkbAnimationGraph_2@@H@Z",
 "size":11
 },
 {
@@ -173706,7 +173706,7 @@
 },
 {
 "address":"0x14163a440",
-"symbol":"?hkArrayBase_hkbVariableValue_operator_index_BShkbAnimationGraph_2@hkArrayBase_hkbVariableValue@ns_hkArrayBase_hkbVariableValue_operator_index_BShkbAnimationGraph_2@@QEBAPEAIH@Z",
+"symbol":"??A?$hkArrayBase@UhkbVariableValue@ns_hkArrayBase_hkbVariableValue_operator_index_BShkbAnimationGraph_2@@@@QEBAAEBUhkbVariableValue@ns_hkArrayBase_hkbVariableValue_operator_index_BShkbAnimationGraph_2@@H@Z",
 "size":11
 },
 {

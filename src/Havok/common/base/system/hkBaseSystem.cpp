@@ -504,21 +504,7 @@ void Obj::hkDummySingleton_forceLinkage()
 }
 
 // @f4 0x1418943c0  Havok/common/base/container/array/hkarray.inl:47
-namespace ns_hkArrayBase_hkSingletonInitNode_getCapacity {
-struct hkArrayBase_hkSingletonInitNode_ptr;
-
-struct hkArrayBase_hkSingletonInitNode_ptr
-{
-    uint8_t pad0[0xc];
-    int m_capacityAndFlags; // +0xc
-};
-
-
-int hkArrayBase_hkSingletonInitNode_getCapacity(hkArrayBase_hkSingletonInitNode_ptr* apArg1)
-{
-    return apArg1->m_capacityAndFlags & 0x3fffffff;
-}
-}   // namespace ns_hkArrayBase_hkSingletonInitNode_getCapacity
+template int hkArrayBase<hkSingletonInitNode*>::getCapacity() const;
 
 // @f4 0x1418943d0  Havok/common/base/object/hkSingleton.h:28
 class hkDummySingleton;
@@ -530,20 +516,7 @@ void* hkSingleton_hkDummySingleton_getInstance()
 }
 
 // @f4 0x1418943e0  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hkSingletonInitNode_getSize {
-// src: PC_PDB_2019 0x1418943e0  int hkArrayBase<hkSingletonInitNode*>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
-};
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
-}   // namespace ns_hkArrayBase_hkSingletonInitNode_getSize
+template int hkArrayBase<hkSingletonInitNode*>::getSize() const;
 
 // @f4 0x1418943f0  Havok/common/base/container/array/hkarray.h:345
 template void hkArray<hkSingletonInitNode*, hkContainerHeapAllocator>::pushBack(hkSingletonInitNode* const&);

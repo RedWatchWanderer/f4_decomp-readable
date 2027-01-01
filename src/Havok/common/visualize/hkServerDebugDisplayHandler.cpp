@@ -2151,61 +2151,15 @@ int hkServerDebugDisplayHandler_getProcessTag()
 
 // @f4 0x141a94d30  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkServerDebugDisplayHandler_UnbuiltGeometryInfo_getSize {
-// src: PC_PDB_2019 0x141a94d30  int hkArrayBase<hkServerDebugDisplayHandler::UnbuiltGeometryInfo>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
+struct UnbuiltGeometryInfo {
+    uint64_t f[3];   // size 0x18
 };
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
 }   // namespace ns_hkArrayBase_hkServerDebugDisplayHandler_UnbuiltGeometryInfo_getSize
+template int hkArrayBase<ns_hkArrayBase_hkServerDebugDisplayHandler_UnbuiltGeometryInfo_getSize::UnbuiltGeometryInfo>::getSize() const;
 
 // @f4 0x141a94d40  Havok/common/base/container/pointermap/hkpointermap.h:257
-namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_getValue {
 // src: PC_PDB_2019 0x141a94d40
-
-class Dummy;
-
-
-template <typename K, typename V>
-struct hkMapPair
-{
-    K key;
-    V value;
-};
-
-template <typename K, typename V>
-class hkMapOperations
-{
-};
-
-template <typename K, typename V, typename Ops, typename Alloc>
-class hkMap
-{
-public:
-    hkMapPair<K, V>* m_items;
-};
-
-template <typename K, typename V, typename Alloc>
-class hkPointerMap
-{
-public:
-    int getValue(Dummy* i) const
-    {
-        return (int)m_map.m_items[(int)i].value;
-    }
-
-private:
-    hkMap<K, V, hkMapOperations<K, V>, Alloc> m_map;
-};
-
-template class hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>;
-}   // namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_getValue
+template int hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::getValue(Dummy*) const;
 
 // @f4 0x141a94d50  Havok/common/base/container/pointermap/hkpointermap.h:203
 void hkMapBase_remove_uint64_Dummy();
@@ -2234,16 +2188,5 @@ Object* hkServerDebugDisplayHandler_setGeometryVisibility(void* apArg1, Object* 
 }   // namespace ns_hkServerDebugDisplayHandler_setGeometryVisibility
 
 // @f4 0x141a94e20  Havok/common/base/container/pointermap/hkpointermap.h:263
-namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_setValue {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
-struct hkPointerMap_unsigned___int64_int
-{
-    uint64_t* m_map_m_elem;
-};
-
-void hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_setValue(hkPointerMap_unsigned___int64_int* object, int i, int val)
-{
-    object->m_map_m_elem[i * 2 + 1] = val;
-}
-}   // namespace ns_hkPointerMap_unsigned_int64_int_hkContainerHeapAllocator_setValue
+template void hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator>::setValue(Dummy*, int);

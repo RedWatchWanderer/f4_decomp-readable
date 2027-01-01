@@ -1358,29 +1358,8 @@ hkResult hkStringMap<int, hkContainerHeapAllocator>::get(char const* key, int* o
 }   // namespace ns_hkStringMap_int_hkContainerHeapAllocator_get
 
 // @f4 0x141747b70  Havok/common/base/container/pointermap/hkpointermap.h:179
-namespace ns_hkPointerMap_hkbGenerator_int_hkContainerHeapAllocator_hasKey {
-struct hkPointerMap_hkbGenerator_ptr_int;
-struct hkBool;
-
-struct hkPointerMap_hkbGenerator_ptr_int
-{
-    uint8_t pad0[0xc];
-    int m_map_m_hashMod; // +0xc
-};
-
-struct hkBool
-{
-    unsigned char m_bool; // +0x0
-};
-
-int hkMapBase_findKey_uint64(void*, void*, void*);
-
-void* hkPointerMap_hkbGenerator_int_hkContainerHeapAllocator_hasKey(hkPointerMap_hkbGenerator_ptr_int* apArg1, hkBool* apArg2, void* key)
-{
-    apArg2->m_bool = (hkMapBase_findKey_uint64(apArg1, key, key) <= apArg1->m_map_m_hashMod);
-    return apArg2;
-}
-}   // namespace ns_hkPointerMap_hkbGenerator_int_hkContainerHeapAllocator_hasKey
+class hkbGenerator;
+template hkBool hkPointerMap<hkbGenerator *, int, hkContainerHeapAllocator>::hasKey(hkbGenerator*) const;
 
 // @f4 0x141747bb0  Havok/behavior/behavior/generator/hkbGeneratorPartitionInfo.inl:76
 namespace ns_hkbGeneratorPartitionInfo_hasSameNumBones {

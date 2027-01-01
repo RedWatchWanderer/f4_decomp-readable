@@ -797,52 +797,23 @@ int64_t hkPointerMap_void_char_hkContainerHeapAllocator_getNext(Container* objec
 }
 
 // @f4 0x141940990  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hkPackfileData_Chunk_getSize {
-// src: PC_PDB_2019 0x141940990  int hkArrayBase<hkResource::Import>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
-};
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
-}   // namespace ns_hkArrayBase_hkPackfileData_Chunk_getSize
+template int hkArrayBase<hkPackfileData::Chunk>::getSize() const;
 
 // @f4 0x1419409a0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkResource_Export_getSize {
-// src: PC_PDB_2019 0x1419409a0  int hkArrayBase<hkResource::Export>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
+struct Export {
+    uint64_t f[2];   // size 0x10
 };
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
 }   // namespace ns_hkArrayBase_hkResource_Export_getSize
+template int hkArrayBase<ns_hkArrayBase_hkResource_Export_getSize::Export>::getSize() const;
 
 // @f4 0x1419409b0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkResource_Import_getSize {
-// src: PC_PDB_2019 0x1419409b0  int hkStringMap<hkTypeInfo const*,hkContainerHeapAllocator>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
+struct Import {
+    uint64_t f[2];   // size 0x10
 };
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
 }   // namespace ns_hkArrayBase_hkResource_Import_getSize
+template int hkArrayBase<ns_hkArrayBase_hkResource_Import_getSize::Import>::getSize() const;
 
 // @f4 0x1419409c0  Havok/common/base/container/stringmap/hkstringmap.h:118
 namespace ns_hkStringMap_hkTypeInfo_hkContainerHeapAllocator_getSize {

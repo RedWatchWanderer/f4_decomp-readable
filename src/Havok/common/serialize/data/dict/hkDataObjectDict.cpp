@@ -11215,17 +11215,7 @@ uint32_t hkArrayBase_hkDataClassDict_Enum_getCapacity(hkArrayBase_hkDataClassDic
 }   // namespace ns_hkArrayBase_hkDataClassDict_Enum_getCapacity
 
 // @f4 0x1417d3e20  Havok/common/base/container/array/hkarray.inl:47
-namespace ns_hkArrayBase_hkDataArrayImpl_getCapacity {
-struct hkArrayBase_hkDataArrayImpl_ptr {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
-};
-
-uint32_t hkArrayBase_hkDataArrayImpl_getCapacity(hkArrayBase_hkDataArrayImpl_ptr* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
-}   // namespace ns_hkArrayBase_hkDataArrayImpl_getCapacity
+template int hkArrayBase<hkDataArrayImpl*>::getCapacity() const;
 
 // @f4 0x1417d3e30  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hkDataClassDict_getCapacity {
@@ -11241,95 +11231,50 @@ uint32_t hkArrayBase_hkDataClassDict_getCapacity(hkArrayBase_hkDataClassDict_ptr
 }   // namespace ns_hkArrayBase_hkDataClassDict_getCapacity
 
 // @f4 0x1417d3e40  Havok/common/base/container/array/hkarray.inl:47
-namespace ns_hkArrayBase_hkDataObjectDict_getCapacity {
-struct hkArrayBase_hkDataObjectDict_ptr {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
-};
-
-uint32_t hkArrayBase_hkDataObjectDict_getCapacity(hkArrayBase_hkDataObjectDict_ptr* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
-}   // namespace ns_hkArrayBase_hkDataObjectDict_getCapacity
+template int hkArrayBase<hkDataObjectDict*>::getCapacity() const;
 
 // @f4 0x1417d3e50  Havok/common/base/container/array/hkarray.inl:47
-namespace ns_hkArrayBase_hkDataObjectImpl_getCapacity {
-struct hkArrayBase_hkDataObjectImpl_ptr {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
-};
-
-uint32_t hkArrayBase_hkDataObjectImpl_getCapacity(hkArrayBase_hkDataObjectImpl_ptr* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
-}   // namespace ns_hkArrayBase_hkDataObjectImpl_getCapacity
+template int hkArrayBase<hkDataObjectImpl*>::getCapacity() const;
 
 // @f4 0x1417d3e60  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hkDataClassDict_Enum_Item_getCapacity {
-struct hkArrayBase_hkDataClassDict_Enum_Item {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
+struct Item {
+    uint64_t f[2];   // size 0x10
 };
-
-uint32_t hkArrayBase_hkDataClassDict_Enum_Item_getCapacity(hkArrayBase_hkDataClassDict_Enum_Item* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
 }   // namespace ns_hkArrayBase_hkDataClassDict_Enum_Item_getCapacity
+template int hkArrayBase<ns_hkArrayBase_hkDataClassDict_Enum_Item_getCapacity::Item>::getCapacity() const;
 
 // @f4 0x1417d3e70  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hkDataClass_Cinfo_Member_getCapacity {
-struct hkArrayBase_hkDataClass_Cinfo_Member {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
+struct Member {
+    uint64_t f[3];   // size 0x18
 };
-
-uint32_t hkArrayBase_hkDataClass_Cinfo_Member_getCapacity(hkArrayBase_hkDataClass_Cinfo_Member* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
 }   // namespace ns_hkArrayBase_hkDataClass_Cinfo_Member_getCapacity
+template int hkArrayBase<ns_hkArrayBase_hkDataClass_Cinfo_Member_getCapacity::Member>::getCapacity() const;
 
 // @f4 0x1417d3e80  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_StructArrayImplementation_MemberData_getCapacity {
-struct hkArrayBase_StructArrayImplementation_MemberData {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
+struct MemberData {
+    uint64_t f[2];   // size 0x10
 };
-
-uint32_t hkArrayBase_StructArrayImplementation_MemberData_getCapacity(hkArrayBase_StructArrayImplementation_MemberData* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
 }   // namespace ns_hkArrayBase_StructArrayImplementation_MemberData_getCapacity
+template int hkArrayBase<ns_hkArrayBase_StructArrayImplementation_MemberData_getCapacity::MemberData>::getCapacity() const;
 
 // @f4 0x1417d3e90  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hkDataObjectDict_MemberData_getCapacity {
-struct hkArrayBase_hkDataObjectDict_MemberData {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
+struct MemberData {
+    uint64_t f[2];   // size 0x10
 };
-
-uint32_t hkArrayBase_hkDataObjectDict_MemberData_getCapacity(hkArrayBase_hkDataObjectDict_MemberData* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
 }   // namespace ns_hkArrayBase_hkDataObjectDict_MemberData_getCapacity
+template int hkArrayBase<ns_hkArrayBase_hkDataObjectDict_MemberData_getCapacity::MemberData>::getCapacity() const;
 
 // @f4 0x1417d3ea0  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hkDataClassDict_MemberInfo_getCapacity {
-struct hkArrayBase_hkDataClassDict_MemberInfo {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
+struct MemberInfo {
+    uint64_t f[4];   // size 0x20
 };
-
-uint32_t hkArrayBase_hkDataClassDict_MemberInfo_getCapacity(hkArrayBase_hkDataClassDict_MemberInfo* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
 }   // namespace ns_hkArrayBase_hkDataClassDict_MemberInfo_getCapacity
+template int hkArrayBase<ns_hkArrayBase_hkDataClassDict_MemberInfo_getCapacity::MemberInfo>::getCapacity() const;
 
 // @f4 0x1417d3eb0  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_getCapacity_hkDataObjectDict_2 {
@@ -11359,16 +11304,11 @@ uint32_t hkArrayBase_getCapacity_hkDataObjectDict(hkArrayBase* obj)
 
 // @f4 0x1417d3ed0  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hkDataClass_MemberInfo_getCapacity {
-struct hkArrayBase_hkDataClass_MemberInfo {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
+struct hkDataClass_MemberInfo {
+    uint64_t f[4];   // size 0x20
 };
-
-uint32_t hkArrayBase_hkDataClass_MemberInfo_getCapacity(hkArrayBase_hkDataClass_MemberInfo* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
 }   // namespace ns_hkArrayBase_hkDataClass_MemberInfo_getCapacity
+template int hkArrayBase<ns_hkArrayBase_hkDataClass_MemberInfo_getCapacity::hkDataClass_MemberInfo>::getCapacity() const;
 
 // @f4 0x1417d3ee0  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_int64_getCapacity {
@@ -12047,40 +11987,7 @@ int VariableIntArrayImplementation_getIntType(VariableIntArrayImplementation* re
 }   // namespace ns_VariableIntArrayImplementation_getIntType
 
 // @f4 0x1417d42c0  Havok/common/base/container/pointermap/hkpointermap.h:245
-namespace ns_hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_getIterator {
-struct hkMapBase_Pair
-{
-    uint64_t key;
-    uint8_t unknown008[0x8];
-};
-
-struct hkPointerMap_hkDataArrayImpl_ptr_int
-{
-    hkMapBase_Pair* m_map_m_elem;
-    uint8_t unknown008[0x4];
-    int32_t m_map_m_hashMod;
-};
-
-int64_t hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_getIterator(hkPointerMap_hkDataArrayImpl_ptr_int* object)
-{
-    int64_t count = object->m_map_m_hashMod;
-    int32_t index = 0;
-    int64_t i = 0;
-    if (count >= 0)
-    {
-        hkMapBase_Pair* entry = object->m_map_m_elem;
-        do
-        {
-            if (entry->key != -1)
-                break;
-            ++i;
-            ++index;
-            ++entry;
-        } while (i <= count);
-    }
-    return index;
-}
-}   // namespace ns_hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_getIterator
+template Dummy*hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator>::getIterator() const;
 
 // @f4 0x1417d42f0  Havok/common/base/container/pointermap/hkpointermap.h:245
 namespace ns_hkPointerMap_getIterator {
@@ -12146,24 +12053,8 @@ void hkStringMap_hkDataClassDict_hkContainerHeapAllocator_getIterator(void)
 }
 
 // @f4 0x1417d4350  Havok/common/base/container/pointermap/hkpointermap.h:251
-namespace ns_hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_getKey {
 // src: reasoned; a 16-byte entry (pointer, then a 32-bit value)
-struct Entry {
-    void* key;       // 00
-    unsigned int value;  // 08
-    unsigned int unk0c;  // 0c
-};
-
-struct hkPointerMap_hkDataArrayImpl_ptr_int {
-    Entry* m_map_m_elem;  // 00
-};
-
-// src: reasoned; the pointer of entry i. Name unknown.
-void* hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_getKey(const hkPointerMap_hkDataArrayImpl_ptr_int* array, int i)
-{
-    return array->m_map_m_elem[i].key;
-}
-}   // namespace ns_hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_getKey
+template hkDataArrayImpl*hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator>::getKey(Dummy*) const;
 
 // @f4 0x1417d4360  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:516
 namespace ns_hkDataClassDict_getMemberIndexByName {
@@ -12529,40 +12420,7 @@ void* hkDataClassDict_getName(const hkDataClassDict* apArg1)
 }   // namespace ns_hkDataClassDict_getName
 
 // @f4 0x1417d4650  Havok/common/base/container/pointermap/hkpointermap.h:269
-namespace ns_hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_getNext {
-struct hkMapBase_Pair
-{
-    uint64_t key;
-    uint8_t unknown008[0x8];
-};
-
-struct hkPointerMap_hkDataArrayImpl_ptr_int
-{
-    hkMapBase_Pair* m_map_m_elem;
-    uint8_t unknown008[0x4];
-    int32_t m_map_m_hashMod;
-};
-
-int64_t hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_getNext(hkPointerMap_hkDataArrayImpl_ptr_int* object, int32_t i)
-{
-    int64_t count = object->m_map_m_hashMod;
-    int32_t nextIndex = i + 1;
-    int64_t index = nextIndex;
-    if (index <= count)
-    {
-        hkMapBase_Pair* entry = object->m_map_m_elem + index;
-        do
-        {
-            if (entry->key != -1)
-                break;
-            ++index;
-            ++nextIndex;
-            ++entry;
-        } while (index <= count);
-    }
-    return nextIndex;
-}
-}   // namespace ns_hkPointerMap_hkDataArrayImpl_int_hkContainerHeapAllocator_getNext
+template Dummy*hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator>::getNext(Dummy*) const;
 
 // @f4 0x1417d4690  Havok/common/base/container/pointermap/hkpointermap.h:269
 namespace ns_hkPointerMap_getNext {
@@ -12909,19 +12767,7 @@ int hkArrayBase_hkDataClassDict_Enum_getSize(const hkArrayBase_hkDataClassDict_E
 }   // namespace ns_hkArrayBase_hkDataClassDict_Enum_getSize
 
 // @f4 0x1417d4820  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hkDataArrayImpl_getSize {
-struct hkArrayBase_hkDataArrayImpl_ptr
-{
-    uint8_t unk00[0x8];
-    uint32_t m_size; // 0x08
-};
-
-// Returns the 32-bit field at offset 0x8.
-uint32_t hkArrayBase_hkDataArrayImpl_getSize(const hkArrayBase_hkDataArrayImpl_ptr* object)
-{
-    return object->m_size;
-}
-}   // namespace ns_hkArrayBase_hkDataArrayImpl_getSize
+template int hkArrayBase<hkDataArrayImpl*>::getSize() const;
 
 // @f4 0x1417d4830  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkDataClassDict_getSize {
@@ -12938,90 +12784,42 @@ int hkArrayBase_hkDataClassDict_getSize(const hkArrayBase_hkDataClassDict_ptr* r
 }   // namespace ns_hkArrayBase_hkDataClassDict_getSize
 
 // @f4 0x1417d4840  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hkDataObjectDict_getSize {
-struct hkArrayBase_hkDataObjectDict_ptr
-{
-    int unk00;
-    int unk04;
-    int m_size;
-};
-int hkArrayBase_hkDataObjectDict_getSize(const hkArrayBase_hkDataObjectDict_ptr* record)
-{
-    return record->m_size;
-}
-}   // namespace ns_hkArrayBase_hkDataObjectDict_getSize
+template int hkArrayBase<hkDataObjectDict*>::getSize() const;
 
 // @f4 0x1417d4850  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hkDataObjectImpl_getSize {
-struct hkArrayBase_hkDataObjectImpl_ptr
-{
-    uint8_t unk00[0x8];
-    uint32_t m_size; // 0x08
-};
-
-// Returns the 32-bit field at offset 0x8.
-uint32_t hkArrayBase_hkDataObjectImpl_getSize(const hkArrayBase_hkDataObjectImpl_ptr* object)
-{
-    return object->m_size;
-}
-}   // namespace ns_hkArrayBase_hkDataObjectImpl_getSize
+template int hkArrayBase<hkDataObjectImpl*>::getSize() const;
 
 // @f4 0x1417d4860  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkDataClass_Cinfo_Member_getSize {
-struct hkArrayBase_hkDataClass_Cinfo_Member
-{
-    int unk00;
-    int unk04;
-    int m_size;
+struct Member {
+    uint64_t f[3];   // size 0x18
 };
-int hkArrayBase_hkDataClass_Cinfo_Member_getSize(const hkArrayBase_hkDataClass_Cinfo_Member* record)
-{
-    return record->m_size;
-}
 }   // namespace ns_hkArrayBase_hkDataClass_Cinfo_Member_getSize
+template int hkArrayBase<ns_hkArrayBase_hkDataClass_Cinfo_Member_getSize::Member>::getSize() const;
 
 // @f4 0x1417d4870  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_StructArrayImplementation_MemberData_getSize {
-struct hkArrayBase_StructArrayImplementation_MemberData
-{
-    int unk00;
-    int unk04;
-    int m_size;
+struct MemberData {
+    uint64_t f[2];   // size 0x10
 };
-int hkArrayBase_StructArrayImplementation_MemberData_getSize(const hkArrayBase_StructArrayImplementation_MemberData* record)
-{
-    return record->m_size;
-}
 }   // namespace ns_hkArrayBase_StructArrayImplementation_MemberData_getSize
+template int hkArrayBase<ns_hkArrayBase_StructArrayImplementation_MemberData_getSize::MemberData>::getSize() const;
 
 // @f4 0x1417d4880  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkDataObjectDict_MemberData_getSize {
-struct hkArrayBase_hkDataObjectDict_MemberData
-{
-    int unk00;
-    int unk04;
-    int m_size;
+struct MemberData {
+    uint64_t f[2];   // size 0x10
 };
-int hkArrayBase_hkDataObjectDict_MemberData_getSize(const hkArrayBase_hkDataObjectDict_MemberData* record)
-{
-    return record->m_size;
-}
 }   // namespace ns_hkArrayBase_hkDataObjectDict_MemberData_getSize
+template int hkArrayBase<ns_hkArrayBase_hkDataObjectDict_MemberData_getSize::MemberData>::getSize() const;
 
 // @f4 0x1417d4890  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkDataClassDict_MemberInfo_getSize {
-struct hkArrayBase_hkDataClassDict_MemberInfo
-{
-    uint8_t unk00[0x8];
-    uint32_t m_size; // 0x08
+struct MemberInfo {
+    uint64_t f[4];   // size 0x20
 };
-
-// Returns the 32-bit field at offset 0x8.
-uint32_t hkArrayBase_hkDataClassDict_MemberInfo_getSize(const hkArrayBase_hkDataClassDict_MemberInfo* object)
-{
-    return object->m_size;
-}
 }   // namespace ns_hkArrayBase_hkDataClassDict_MemberInfo_getSize
+template int hkArrayBase<ns_hkArrayBase_hkDataClassDict_MemberInfo_getSize::MemberInfo>::getSize() const;
 
 // @f4 0x1417d48a0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_getSize_hkSerializeMultiMap_hkDataClassDict {
@@ -13053,17 +12851,11 @@ int hkArrayBase_getSize_hkDataObjectDict(const hkArrayBase* record)
 
 // @f4 0x1417d48c0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkDataClass_MemberInfo_getSize {
-struct hkArrayBase_hkDataClass_MemberInfo
-{
-    int unk00;
-    int unk04;
-    int m_size;
+struct hkDataClass_MemberInfo {
+    uint64_t f[4];   // size 0x20
 };
-int hkArrayBase_hkDataClass_MemberInfo_getSize(const hkArrayBase_hkDataClass_MemberInfo* record)
-{
-    return record->m_size;
-}
 }   // namespace ns_hkArrayBase_hkDataClass_MemberInfo_getSize
+template int hkArrayBase<ns_hkArrayBase_hkDataClass_MemberInfo_getSize::hkDataClass_MemberInfo>::getSize() const;
 
 // @f4 0x1417d48d0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_int64_getSize {

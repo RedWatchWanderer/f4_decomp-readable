@@ -13669,33 +13669,20 @@ int hkArrayBase::getSize() const
 
 // @f4 0x140254360  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkAabb_getSize {
-// src: PC_PDB_2019 0x140254360  hkArrayBase::getSize
-struct hkArrayBase
-{
-    int m_size;                 // 0x00
-    virtual int getSize() const;
+struct hkAabb {
+    uint64_t f[4];   // size 0x20
 };
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
 }   // namespace ns_hkArrayBase_hkAabb_getSize
+template int hkArrayBase<ns_hkArrayBase_hkAabb_getSize::hkAabb>::getSize() const;
 
 // @f4 0x140254370  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hknpMaterial_getSize {
-// src: PC_PDB_2019 0x140254370
-struct hkArrayBase
-{
-    int m_size;                 // 0x00
-    virtual int getSize() const;
+struct hknpMaterial {
+    uint64_t f[10];   // size 0x50
 };
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
 }   // namespace ns_hkArrayBase_hknpMaterial_getSize
+// src: PC_PDB_2019 0x140254370
+template int hkArrayBase<ns_hkArrayBase_hknpMaterial_getSize::hknpMaterial>::getSize() const;
 
 // @f4 0x140254380  Havok/common/base/container/relarray/hkrelarray.inl:42
 namespace ns_hkRelArray_hknpConvexPolytopeShape_Face_getSize {

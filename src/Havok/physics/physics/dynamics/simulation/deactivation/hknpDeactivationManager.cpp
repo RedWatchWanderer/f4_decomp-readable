@@ -10339,50 +10339,9 @@ hknpCollisionCacheRange* hkArrayBase_hknpCollisionCacheRange_expandOne(hkArrayBa
 
 // @f4 0x14175a000  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpDeactivatedIsland_pushBack {
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
-
-    template<typename T>
-    static void constructWithCopy(T* t, int n, const T& tcopy)
-    {
-        for (int i = 0; i < n; ++i)
-        {
-            t[i] = tcopy;
-        }
-    }
-};
-
 class hknpDeactivatedIsland;
-
-template<typename T>
-class hkArrayBase
-{
-public:
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    // src: PC_PDB_2019 0x14175a000
-    void _pushBack(hkMemoryAllocator& alloc, const T& t)
-    {
-        if (m_size == getCapacity())
-        {
-            hkArrayUtil::_reserveMore(alloc, this, sizeof(T));
-        }
-        hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
-        m_size++;
-    }
-
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template void hkArrayBase<hknpDeactivatedIsland*>::_pushBack(hkMemoryAllocator& alloc, hknpDeactivatedIsland* const& t);
 }   // namespace ns_hkArrayBase_hknpDeactivatedIsland_pushBack
+template void hkArrayBase<ns_hkArrayBase_hknpDeactivatedIsland_pushBack::hknpDeactivatedIsland*>::_pushBack(hkMemoryAllocator&, ns_hkArrayBase_hknpDeactivatedIsland_pushBack::hknpDeactivatedIsland* const&);
 
 // @f4 0x14175a050  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpCollisionCacheRange_pushBack {
@@ -10518,41 +10477,12 @@ template void hkArray<hknpDeactivationState, hkContainerHeapAllocator>::clearAnd
 
 // @f4 0x14175a3e0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hknpCollisionCacheRange {
-// src: PC_PDB_2019 0x140060630 (twin 0x14175a3e0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
+struct hknpCollisionCacheRange {
+    uint64_t f[2];   // size 0x10
 };
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[2];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_clearAndDeallocate_hknpCollisionCacheRange
+// src: PC_PDB_2019 0x140060630 (twin 0x14175a3e0)
+template void hkArray<ns_hkArray_clearAndDeallocate_hknpCollisionCacheRange::hknpCollisionCacheRange, hkContainerHeapAllocator>::clearAndDeallocate();
 
 // @f4 0x14175a440  Havok/physics/physics/collide/narrowphase/detector/hknpCollisionCache.inl:36
 struct IndexSource

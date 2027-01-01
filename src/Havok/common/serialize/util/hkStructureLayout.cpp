@@ -290,29 +290,7 @@ template void hkArrayBase<hkClass*>::_spliceInto(hkMemoryAllocator&, int, int, h
 template void hkArray<hkClass*, hkContainerTempAllocator>::clearAndDeallocate();
 
 // @f4 0x1417faba0  Havok/common/base/container/pointermap/hkpointermap.h:179
-namespace ns_hkPointerMap_hkClass_int_hkContainerHeapAllocator_hasKey {
-struct hkPointerMap_hkClass_ptr_int;
-struct hkBool;
-
-struct hkPointerMap_hkClass_ptr_int
-{
-    uint8_t pad0[0xc];
-    int m_map_m_hashMod; // +0xc
-};
-
-struct hkBool
-{
-    unsigned char m_bool; // +0x0
-};
-
-int hkMapBase_findKey_uint64(void*, void*, void*);
-
-void* hkPointerMap_hkClass_int_hkContainerHeapAllocator_hasKey(hkPointerMap_hkClass_ptr_int* apArg1, hkBool* apArg2, void* key)
-{
-    apArg2->m_bool = (hkMapBase_findKey_uint64(apArg1, key, key) <= apArg1->m_map_m_hashMod);
-    return apArg2;
-}
-}   // namespace ns_hkPointerMap_hkClass_int_hkContainerHeapAllocator_hasKey
+template hkBool hkPointerMap<hkClass const *, int, hkContainerHeapAllocator>::hasKey(const hkClass*) const;
 
 // @f4 0x1417fac10  Havok/common/base/container/array/hkarray.h:346
 template hkResult hkArray<hkClass*, hkContainerTempAllocator>::reserve(int);

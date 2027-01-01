@@ -251,29 +251,7 @@ void hkbBehaviorGraphData_operator_delete(GameObject* object, uint64_t index)
 }
 
 // @f4 0x1419affe0  Havok/common/base/types/hkrefptr.inl:109
-namespace ns_hkRefPtr_hkbBehaviorGraphStringData_operator_assign {
-
-class Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void operator=(T* e);
-};
-
-// src: PC_PDB_2019 0x1419affe0
-template <>
-void hkRefPtr<Obj>::operator=(Obj* e) {
-    if (e) {
-        e->addReference();
-    }
-    if (m_pntr) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkbBehaviorGraphStringData_operator_assign
+template void hkRefPtr<hkbBehaviorGraphStringData>::operator=(hkbBehaviorGraphStringData*);
 
 // @f4 0x1419b0080
 namespace ns_hkbBehaviorGraphData_scalar_deleting_dtor {

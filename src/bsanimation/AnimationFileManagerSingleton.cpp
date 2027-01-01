@@ -2271,59 +2271,7 @@ void hkRefPtr_hkaAnimationBinding_operator_assign(SharedObject** slot, SharedObj
 }
 
 // @f4 0x1416aa3d0  Havok/common/base/types/hkrefptr.inl:73
-namespace ns_hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton {
-struct hkReferencedObject {
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void getClassType();
-    virtual void deleteThisReferencedObject();
-
-    uint16_t refCount;
-    uint16_t flags;
-};
-
-static inline void IncRef(hkReferencedObject* obj)
-{
-    long* word = (long*)&obj->refCount;
-    long oldValue;
-    long newValue;
-    do {
-        oldValue = *word;
-        newValue = (oldValue & 0xFFFF0000) | ((oldValue + 1) & 0xFFFF);
-    } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
-}
-
-static inline uint16_t DecRef(hkReferencedObject* obj)
-{
-    long* word = (long*)&obj->refCount;
-    long oldValue;
-    long newValue;
-    do {
-        oldValue = *word;
-        newValue = (oldValue & 0xFFFF0000) | ((oldValue - 1) & 0xFFFF);
-    } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
-    return (uint16_t)newValue;
-}
-
-struct hkRefPtr_hkbAnimationBindingWithTriggers {
-    hkReferencedObject* m_pntr;
-};
-
-void hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton(hkRefPtr_hkbAnimationBindingWithTriggers* self, hkRefPtr_hkbAnimationBindingWithTriggers* rp)
-{
-    hkReferencedObject* incoming = rp->m_pntr;
-    if (incoming && incoming->flags) {
-        IncRef(incoming);
-    }
-    hkReferencedObject* old = self->m_pntr;
-    if (old && old->flags) {
-        if (DecRef(old) == 0) {
-            old->deleteThisReferencedObject();
-        }
-    }
-    self->m_pntr = rp->m_pntr;
-}
-}   // namespace ns_hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton
+template void hkRefPtr<hkbAnimationBindingWithTriggers>::operator=(const hkRefPtr<hkbAnimationBindingWithTriggers>&);
 
 // @f4 0x1416aa470  Havok/common/base/types/hkrefptr.inl:109
 void hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManagerSingleton_2(SharedObject** slot, SharedObject* object)

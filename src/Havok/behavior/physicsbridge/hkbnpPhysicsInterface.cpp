@@ -6895,36 +6895,10 @@ const hkLocalFrame* hkbPhysicsInterface::getRigidBodyLocalFrameImpl(hkReferenced
 }
 
 // @f4 0x1418dab20  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_getSize_hkbnpRefCountedId {
-// src: PC_PDB_2019 0x1418dab20  int hkArrayBase<hkbnpRefCountedId<hknpBodyId>*>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
-};
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
-}   // namespace ns_hkArrayBase_getSize_hkbnpRefCountedId
+template int hkArrayBase<hkbnpRefCountedId<hkHandle<unsigned int,2147483647,hknpConstraintIdDiscriminant>>*>::getSize() const;
 
 // @f4 0x1418dab30  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hkbnpRefCountedId_hknpBodyId_getSize {
-// src: PC_PDB_2019 0x1418dab30  int hkArrayBase<hkbnpRefCountedId<hknpBodyId>*>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
-};
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
-}   // namespace ns_hkArrayBase_hkbnpRefCountedId_hknpBodyId_getSize
+template int hkArrayBase<hkbnpRefCountedId<hknpBodyId>*>::getSize() const;
 
 // @f4 0x1418dacc0  Havok/physics/physics/collide/filter/group/hknpGroupCollisionFilter.inl:59
 // The grouped collision filter defers to the type-specific filter.

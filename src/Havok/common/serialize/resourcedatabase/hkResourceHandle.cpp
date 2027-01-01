@@ -1973,64 +1973,26 @@ void* Unk::hkMemoryResourceContainer_getParent() {
 }
 
 // @f4 0x141efafa0  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hkResourceHandle_getSize {
-struct hkArrayBase_hkResourceHandle_ptr
-{
-    char pad[8];
-    int m_size;
-    int hkArrayBase_hkResourceHandle_getSize();
-};
-
-int hkArrayBase_hkResourceHandle_ptr::hkArrayBase_hkResourceHandle_getSize()
-{
-    return m_size;
-}
-}   // namespace ns_hkArrayBase_hkResourceHandle_getSize
+template int hkArrayBase<hkResourceHandle*>::getSize() const;
 
 // @f4 0x141efafb0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkMemoryResourceHandle_ExternalLink_getSize {
-struct hkArrayBase_hkMemoryResourceHandle_ExternalLink
-{
-    char pad[8];
-    int m_size;
-    int hkArrayBase_hkMemoryResourceHandle_ExternalLink_getSize();
+struct ExternalLink {
+    uint64_t f[2];   // size 0x10
 };
-
-int hkArrayBase_hkMemoryResourceHandle_ExternalLink::hkArrayBase_hkMemoryResourceHandle_ExternalLink_getSize()
-{
-    return m_size;
-}
 }   // namespace ns_hkArrayBase_hkMemoryResourceHandle_ExternalLink_getSize
+template int hkArrayBase<ns_hkArrayBase_hkMemoryResourceHandle_ExternalLink_getSize::ExternalLink>::getSize() const;
 
 // @f4 0x141efafc0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkResourceHandle_Link_getSize {
-struct hkArrayBase_hkResourceHandle_Link
-{
-    char pad[8];
-    int m_size;
-    int hkArrayBase_hkResourceHandle_Link_getSize();
+struct Link {
+    uint64_t f[4];   // size 0x20
 };
-
-int hkArrayBase_hkResourceHandle_Link::hkArrayBase_hkResourceHandle_Link_getSize()
-{
-    return m_size;
-}
 }   // namespace ns_hkArrayBase_hkResourceHandle_Link_getSize
+template int hkArrayBase<ns_hkArrayBase_hkResourceHandle_Link_getSize::Link>::getSize() const;
 
 // @f4 0x141efafd0  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_getSize {
-struct hkArrayBase_hkRefPtr_hkMemoryResourceContainer
-{
-    char pad[8];
-    int m_size;
-    int hkArrayBase_hkRefPtr_hkMemoryResourceContainer_getSize();
-};
-
-int hkArrayBase_hkRefPtr_hkMemoryResourceContainer::hkArrayBase_hkRefPtr_hkMemoryResourceContainer_getSize()
-{
-    return m_size;
-}
-}   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_getSize
+template int hkArrayBase<hkRefPtr<hkMemoryResourceContainer> >::getSize() const;
 
 // @f4 0x141efafe0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_getSize {
@@ -2083,36 +2045,8 @@ void hkStringMap_hkResourceHandle_hkContainerHeapAllocator_getWithDefault(void)
 }
 
 // @f4 0x141efb020  Havok/common/base/container/array/hkarray.inl:236
-namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_indexOf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
-
-class hkRemoteObjectServerSideListener;
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    T** m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    int indexOf(T* const& value, int startIdx, int endIdx) const;
-};
-
-int hkArrayBase_hkRefPtr_hkMemoryResourceContainer_indexOf(const hkArrayBase<hkRemoteObjectServerSideListener>* object, hkRemoteObjectServerSideListener* const& t, int startIdx, int endIdx)
-{
-    if (endIdx < 0)
-        endIdx = object->m_size;
-
-    int index = startIdx;
-    for (int i = startIdx; i < endIdx; ++i)
-    {
-        if (object->m_data[i] == t)
-            return i;
-    }
-    return -1;
-}
-}   // namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_indexOf
+template int hkArrayBase<hkRefPtr<hkMemoryResourceContainer> >::indexOf(const hkRefPtr<hkMemoryResourceContainer>&, int, int) const;
 
 // @f4 0x141efb060  Havok/common/base/container/array/hkarray.inl:236
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_indexOf {

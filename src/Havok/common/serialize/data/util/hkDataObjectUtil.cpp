@@ -922,29 +922,7 @@ void hkMapBase_operator_delete_hkDataObject_Handle_hkMapOperations(void* p, uint
 }   // namespace ns_hkMapBase_operator_delete_hkDataObject_Handle_hkMapOperations
 
 // @f4 0x1417dcbe0  Havok/common/base/types/hkrefptr.inl:109
-namespace ns_hkRefPtr_hkPackfileData_operator_assign {
-
-class Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void operator=(T* e);
-};
-
-// src: PC_PDB_2019 0x1417dcbe0
-template <>
-void hkRefPtr<Obj>::operator=(Obj* e) {
-    if (e) {
-        e->addReference();
-    }
-    if (m_pntr) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkPackfileData_operator_assign
+template void hkRefPtr<hkPackfileData>::operator=(hkPackfileData*);
 
 // @f4 0x1417dcce0  Havok/common/serialize/data/hkDataObject.inl:154
 namespace ns_hkDataObject_operator_index_hkDataObjectUtil {
@@ -4064,26 +4042,7 @@ hkResult Copier::resolvePointer(const PointerPatch& patch, const hkDataObject_Ha
 }   // namespace ns_Copier_resolvePointer
 
 // @f4 0x1417df7d0  Havok/common/base/types/hkrefptr.inl:139
-namespace ns_hkRefPtr_hkPackfileData_setAndDontIncrementRefCount {
-
-struct Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void setAndDontIncrementRefCount(T* e);
-};
-
-// src: PC_PDB_2019 0x1417df7d0
-template <>
-void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
-    if (m_pntr && m_pntr != e) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkPackfileData_setAndDontIncrementRefCount
+template void hkRefPtr<hkPackfileData>::setAndDontIncrementRefCount(hkPackfileData*);
 
 // @f4 0x1417df910  Havok/common/serialize/data/util/hkDataObjectUtil.cpp:418
 namespace ns_Copier_toObject {

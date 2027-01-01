@@ -1877,56 +1877,17 @@ void hclWorldListener_collidableRemovedCallback(hclWorldListener* object)
 }
 
 // @f4 0x141dd19b0  Havok/common/base/container/array/hkarray.inl:47
-namespace ns_hkArrayBase_hclClothInstance_getCapacity {
-struct hkArrayBase_hclClothInstance_ptr {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
-};
-
-uint32_t hkArrayBase_hclClothInstance_getCapacity(hkArrayBase_hclClothInstance_ptr* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
-}   // namespace ns_hkArrayBase_hclClothInstance_getCapacity
+template int hkArrayBase<hclClothInstance*>::getCapacity() const;
 
 // @f4 0x141dd19c0  Havok/common/base/container/array/hkarray.inl:47
-namespace ns_hkArrayBase_hclWorldListener_getCapacity {
-struct hkArrayBase_hclWorldListener_ptr {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
-};
-
-uint32_t hkArrayBase_hclWorldListener_getCapacity(hkArrayBase_hclWorldListener_ptr* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
-}   // namespace ns_hkArrayBase_hclWorldListener_getCapacity
+class hclWorldListener;
+template int hkArrayBase<hclWorldListener*>::getCapacity() const;
 
 // @f4 0x141dd19d0  Havok/common/base/container/array/hkarray.inl:47
-namespace ns_hkArrayBase_hclAction_getCapacity {
-struct hkArrayBase_hclAction_ptr {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
-};
-
-uint32_t hkArrayBase_hclAction_getCapacity(hkArrayBase_hclAction_ptr* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
-}   // namespace ns_hkArrayBase_hclAction_getCapacity
+template int hkArrayBase<hclAction const*>::getCapacity() const;
 
 // @f4 0x141dd19e0  Havok/common/base/container/array/hkarray.inl:47
-namespace ns_hkArrayBase_hclCollidable_getCapacity {
-struct hkArrayBase_hclCollidable_ptr {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
-};
-
-uint32_t hkArrayBase_hclCollidable_getCapacity(hkArrayBase_hclCollidable_ptr* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
-}   // namespace ns_hkArrayBase_hclCollidable_getCapacity
+template int hkArrayBase<hclCollidable const*>::getCapacity() const;
 
 // @f4 0x141dd19f0  Havok/cloth/cloth/cloth/hclClothData.inl:11
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
@@ -1935,144 +1896,35 @@ uint64_t MaskQwordAt10ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
 }
 
 // @f4 0x141dd1a00  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hclCollidable_getSize_hclWorld {
-struct hkArrayBase_hclCollidable_ptr
-{
-    int unk00;
-    int unk04;
-    int m_size;
-};
-int hkArrayBase_hclCollidable_getSize_hclWorld(const hkArrayBase_hclCollidable_ptr* record)
-{
-    return record->m_size;
-}
-}   // namespace ns_hkArrayBase_hclCollidable_getSize_hclWorld
+template int hkArrayBase<hclCollidable*>::getSize() const;
 
 // @f4 0x141dd1a10  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hclWorldListener_getSize {
-struct hkArrayBase_hclWorldListener_ptr
-{
-    uint8_t unk00[0x8];
-    uint32_t m_size; // 0x08
-};
-
-// Returns the 32-bit field at offset 0x8.
-uint32_t hkArrayBase_hclWorldListener_getSize(const hkArrayBase_hclWorldListener_ptr* object)
-{
-    return object->m_size;
-}
-}   // namespace ns_hkArrayBase_hclWorldListener_getSize
+class hclWorldListener;
+template int hkArrayBase<hclWorldListener*>::getSize() const;
 
 // @f4 0x141dd1a20  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hclAction_getSize {
-struct hkArrayBase_hclAction_ptr
-{
-    int unk00;
-    int unk04;
-    int m_size;
-};
-int hkArrayBase_hclAction_getSize(const hkArrayBase_hclAction_ptr* record)
-{
-    return record->m_size;
-}
-}   // namespace ns_hkArrayBase_hclAction_getSize
+template int hkArrayBase<hclAction const*>::getSize() const;
 
 // @f4 0x141dd1a30  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hclCollidable_getSize_hclWorld_2 {
-struct hkArrayBase_hclCollidable_ptr
-{
-    int unk00;
-    int unk04;
-    int m_size;
-};
-int hkArrayBase_hclCollidable_getSize_hclWorld_2(const hkArrayBase_hclCollidable_ptr* record)
-{
-    return record->m_size;
-}
-}   // namespace ns_hkArrayBase_hclCollidable_getSize_hclWorld_2
+template int hkArrayBase<hclCollidable const*>::getSize() const;
 
 // @f4 0x141dd1a40  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclClothState_BufferAccess_getSize {
-struct hkArrayBase_hclClothState_BufferAccess
-{
-    int unk00;
-    int unk04;
-    int m_size;
+struct BufferAccess {
+    uint64_t f[2];   // size 0x10
 };
-int hkArrayBase_hclClothState_BufferAccess_getSize(const hkArrayBase_hclClothState_BufferAccess* record)
-{
-    return record->m_size;
-}
 }   // namespace ns_hkArrayBase_hclClothState_BufferAccess_getSize
+template int hkArrayBase<ns_hkArrayBase_hclClothState_BufferAccess_getSize::BufferAccess>::getSize() const;
 
 // @f4 0x141dd1a50  Havok/common/base/container/array/hkarray.inl:236
-namespace ns_hkArrayBase_hclWorldListener_indexOf {
-struct Body;
-struct hkArrayBase_hclWorldListener_ptr
-{
-    Body** m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    int hkArrayBase_hclWorldListener_indexOf(Body* const& value, int first, int last) const;
-};
-
-// src: New Vegas Havok array search reference.
-int hkArrayBase_hclWorldListener_ptr::hkArrayBase_hclWorldListener_indexOf(Body* const& t, int startIdx, int endIdx) const
-{
-    if (endIdx < 0)
-        endIdx = m_size;
-    for (int i = startIdx; i < endIdx; ++i)
-        if (m_data[i] == t)
-            return i;
-    return -1;
-}
-}   // namespace ns_hkArrayBase_hclWorldListener_indexOf
+class hclWorldListener;
+template int hkArrayBase<hclWorldListener*>::indexOf(hclWorldListener* const&, int, int) const;
 
 // @f4 0x141dd1a90  Havok/common/base/container/array/hkarray.inl:236
-namespace ns_hkArrayBase_hclAction_indexOf {
-struct Body;
-struct hkArrayBase_hclAction_ptr
-{
-    Body** m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    int hkArrayBase_hclAction_indexOf(Body* const& value, int first, int last) const;
-};
-
-// src: New Vegas Havok array search reference.
-int hkArrayBase_hclAction_ptr::hkArrayBase_hclAction_indexOf(Body* const& t, int startIdx, int endIdx) const
-{
-    if (endIdx < 0)
-        endIdx = m_size;
-    for (int i = startIdx; i < endIdx; ++i)
-        if (m_data[i] == t)
-            return i;
-    return -1;
-}
-}   // namespace ns_hkArrayBase_hclAction_indexOf
+template int hkArrayBase<hclAction const*>::indexOf(const hclAction* const&, int, int) const;
 
 // @f4 0x141dd1ad0  Havok/common/base/container/array/hkarray.inl:236
-namespace ns_hkArrayBase_hclCollidable_indexOf {
-struct Body;
-struct hkArrayBase_hclCollidable_ptr
-{
-    Body** m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    int hkArrayBase_hclCollidable_indexOf(Body* const& value, int first, int last) const;
-};
-
-// src: New Vegas Havok array search reference.
-int hkArrayBase_hclCollidable_ptr::hkArrayBase_hclCollidable_indexOf(Body* const& t, int startIdx, int endIdx) const
-{
-    if (endIdx < 0)
-        endIdx = m_size;
-    for (int i = startIdx; i < endIdx; ++i)
-        if (m_data[i] == t)
-            return i;
-    return -1;
-}
-}   // namespace ns_hkArrayBase_hclCollidable_indexOf
+template int hkArrayBase<hclCollidable const*>::indexOf(const hclCollidable* const&, int, int) const;
 
 // @f4 0x141dd1b10  Havok/common/base/thread/jobqueue/hkJobQueue.h:296
 // src: unknown (stand-in type; address 0x141dd1b10)

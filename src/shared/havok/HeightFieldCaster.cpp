@@ -6478,18 +6478,11 @@ int hkArrayBase::getSize() const
 
 // @f4 0x140069070  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hknpCollisionResult_getSize {
-// src: PC_PDB_2019 0x140069070  hkArrayBase::getSize
-struct hkArrayBase
-{
-    int m_size;                 // 0x00
-    virtual int getSize() const;
+struct hknpCollisionResult {
+    uint64_t f[12];   // size 0x60
 };
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
 }   // namespace ns_hkArrayBase_hknpCollisionResult_getSize
+template int hkArrayBase<ns_hkArrayBase_hknpCollisionResult_getSize::hknpCollisionResult>::getSize() const;
 
 // @f4 0x140069080  Havok/common/base/container/relarray/hkrelarray.inl:42
 namespace ns_hkRelArray_hkcdVertex_getSize {

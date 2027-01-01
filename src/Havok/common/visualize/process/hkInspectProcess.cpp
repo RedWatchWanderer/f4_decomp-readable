@@ -812,19 +812,11 @@ int hkInspectProcess::getProcessTag()
 
 // @f4 0x141a8ec40  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_getSize {
-// src: PC_PDB_2019 0x141a8ec40  int hkArrayBase<hkInspectProcess::ObjectPair>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
+struct ObjectPair {
+    uint64_t f[2];   // size 0x10
 };
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
 }   // namespace ns_hkArrayBase_hkInspectProcess_ObjectPair_getSize
+template int hkArrayBase<ns_hkArrayBase_hkInspectProcess_ObjectPair_getSize::ObjectPair>::getSize() const;
 
 // @f4 0x141a8ec50  Havok/common/visualize/hkVisualDebugger.h:163
 struct Obj

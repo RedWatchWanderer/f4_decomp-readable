@@ -1462,48 +1462,27 @@ int BGSActionData::hkSkinnedMeshShape_getName() {
 
 // @f4 0x141f59810  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSection_getSize {
-struct hkArrayBase_hkSkinnedMeshShape_BoneSection
-{
-    char pad[8];
-    int m_size;
-    int hkArrayBase_hkSkinnedMeshShape_BoneSection_getSize();
+struct BoneSection {
+    uint64_t f[2];   // size 0x10
 };
-
-int hkArrayBase_hkSkinnedMeshShape_BoneSection::hkArrayBase_hkSkinnedMeshShape_BoneSection_getSize()
-{
-    return m_size;
-}
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSection_getSize
+template int hkArrayBase<ns_hkArrayBase_hkSkinnedMeshShape_BoneSection_getSize::BoneSection>::getSize() const;
 
 // @f4 0x141f59820  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_getSize {
-struct hkArrayBase_hkSkinnedMeshShape_BoneSet
-{
-    char pad[8];
-    int m_size;
-    int hkArrayBase_hkSkinnedMeshShape_BoneSet_getSize();
+struct BoneSet {
+    uint32_t f[1];   // size 0x4
 };
-
-int hkArrayBase_hkSkinnedMeshShape_BoneSet::hkArrayBase_hkSkinnedMeshShape_BoneSet_getSize()
-{
-    return m_size;
-}
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_getSize
+template int hkArrayBase<ns_hkArrayBase_hkSkinnedMeshShape_BoneSet_getSize::BoneSet>::getSize() const;
 
 // @f4 0x141f59830  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkSkinnedMeshShape_Part_getSize {
-struct hkArrayBase_hkSkinnedMeshShape_Part
-{
-    char pad[8];
-    int m_size;
-    int hkArrayBase_hkSkinnedMeshShape_Part_getSize();
+struct Part {
+    uint64_t f[6];   // size 0x30
 };
-
-int hkArrayBase_hkSkinnedMeshShape_Part::hkArrayBase_hkSkinnedMeshShape_Part_getSize()
-{
-    return m_size;
-}
 }   // namespace ns_hkArrayBase_hkSkinnedMeshShape_Part_getSize
+template int hkArrayBase<ns_hkArrayBase_hkSkinnedMeshShape_Part_getSize::Part>::getSize() const;
 
 // @f4 0x141f59840  Havok/common/base/types/hkhandle.h:78
 namespace ns_hkHandle_invalid {

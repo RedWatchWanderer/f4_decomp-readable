@@ -14700,16 +14700,11 @@ int bhkBlockStreamAllocator_2048_getBytesUsed(const bhkBlockStreamAllocator_2048
 
 // @f4 0x141d7d850  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_hclFullClothJob_getCapacity {
-struct hkArrayBase_hclFullClothJob {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
+struct hclFullClothJob {
+    uint64_t f[8];   // size 0x40
 };
-
-uint32_t hkArrayBase_hclFullClothJob_getCapacity(hkArrayBase_hclFullClothJob* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
 }   // namespace ns_hkArrayBase_hclFullClothJob_getCapacity
+template int hkArrayBase<ns_hkArrayBase_hclFullClothJob_getCapacity::hclFullClothJob>::getCapacity() const;
 
 // @f4 0x141d7d860  Havok/cloth/cloth/cloth/hclClothData.inl:87
 namespace ns_hclClothData_getClothState {

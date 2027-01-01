@@ -6327,15 +6327,7 @@ void hkMxVectorf_4_moveLoad(Source* __restrict a, Source* __restrict v)
 }   // namespace ns_hkMxVectorf_4_moveLoad
 
 // @f4 0x1401a3200  Havok/common/base/types/hkBaseTypes.h:799
-namespace ns_hkFlags_hknpShape_FlagsEnum_unsigned_short_orWith {
-// Stand-in for the owner class until include/ defines it.
-struct hkFlags_hknpShape_FlagsEnum_unsigned_short {
-    uint16_t m_storage;
-};
-
-// Updates the object's field in place.
-void hkFlags_hknpShape_FlagsEnum_unsigned_short_orWith(hkFlags_hknpShape_FlagsEnum_unsigned_short* p, uint16_t s) { p->m_storage |= s; }
-}   // namespace ns_hkFlags_hknpShape_FlagsEnum_unsigned_short_orWith
+template void hkFlags<hknpShape::FlagsEnum, unsigned short>::orWith(unsigned short);
 
 // @f4 0x1401a3210  Havok/common/base/math/vector/mx/hkmxvectorf.inl:187
 struct Matrix { __m128 a,b,c,d; void hkMxVectorf_4_setBroadcast(const Matrix& other); };

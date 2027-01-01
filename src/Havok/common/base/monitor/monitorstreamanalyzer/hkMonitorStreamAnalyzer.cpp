@@ -5186,75 +5186,10 @@ hkMonitorStreamAnalyzer::Node* hkArray<hkMonitorStreamAnalyzer::Node, hkContaine
 }   // namespace ns_hkArray_hkMonitorStreamAnalyzer_Node_hkContainerDebugAllocator_expandBy
 
 // @f4 0x141aa88b0  Havok/common/base/container/pointermap/hkpointermap.h:191
-namespace ns_hkPointerMap_char_unsigned_int_hkContainerHeapAllocator_get {
-typedef unsigned __int64 hkUlong;
-
-
-
-
-
-
-
-template<typename K, typename V, typename Allocator>
-class hkPointerMap
-{
-public:
-    // Looks key up; on success stores its value in out.
-    // src: PC_PDB_2019 0x141aa88b0
-    hkResult get(K key, V* out) const
-    {
-        hkUlong tmp;
-        if (m_map.get(hkUlong(key), &tmp) == HK_SUCCESS)
-        {
-            *out = V(tmp);
-            return HK_SUCCESS;
-        }
-        return HK_FAILURE;
-    }
-
-    hkMap<hkUlong, hkUlong, hkMapOperations<hkUlong>, Allocator> m_map;
-};
-
-typedef const char* ConstCharPtr;
-
-template hkResult hkPointerMap<ConstCharPtr, unsigned int, hkContainerHeapAllocator>::get(ConstCharPtr key, unsigned int* out) const;
-}   // namespace ns_hkPointerMap_char_unsigned_int_hkContainerHeapAllocator_get
+template hkResult hkPointerMap<char const *, unsigned int, hkContainerHeapAllocator>::get(const char*, unsigned int*) const;
 
 // @f4 0x141aa8910  Havok/common/base/container/pointermap/hkpointermap.h:191
-namespace ns_hkPointerMap_void_char_hkContainerHeapAllocator_get {
-typedef unsigned __int64 hkUlong;
-
-
-
-
-
-
-
-template<typename K, typename V, typename Allocator>
-class hkPointerMap
-{
-public:
-    // Looks key up; on success stores its value in out.
-    // src: PC_PDB_2019 0x141aa8910
-    hkResult get(K key, V* out) const
-    {
-        hkUlong tmp;
-        if (m_map.get(hkUlong(key), &tmp) == HK_SUCCESS)
-        {
-            *out = V(tmp);
-            return HK_SUCCESS;
-        }
-        return HK_FAILURE;
-    }
-
-    hkMap<hkUlong, hkUlong, hkMapOperations<hkUlong>, Allocator> m_map;
-};
-
-typedef const void* ConstVoidPtr;
-typedef const char* ConstCharPtr;
-
-template hkResult hkPointerMap<ConstVoidPtr, ConstCharPtr, hkContainerHeapAllocator>::get(ConstVoidPtr key, ConstCharPtr* out) const;
-}   // namespace ns_hkPointerMap_void_char_hkContainerHeapAllocator_get
+template hkResult hkPointerMap<void const *, char const *, hkContainerHeapAllocator>::get(const void*, const char**) const;
 
 // @f4 0x141aa8b40  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:1299
 struct Record { unsigned char unknown[4]; float key; };

@@ -453,37 +453,4 @@ void* hkPlatformObjectWriter_scalar_deleting_dtor(hkReferencedObject* self, unsi
 }   // namespace ns_hkPlatformObjectWriter_scalar_deleting_dtor
 
 // @f4 0x1419356f0  Havok/common/base/container/pointermap/hkpointermap.h:191
-namespace ns_hkPointerMap_void_void_hkContainerHeapAllocator_get {
-typedef unsigned __int64 hkUlong;
-
-
-
-
-
-
-
-template<typename K, typename V, typename Allocator>
-class hkPointerMap
-{
-public:
-    // Looks key up; on success stores its value in out.
-    // src: PC_PDB_2019 0x1419356f0
-    hkResult get(K key, V* out) const
-    {
-        hkUlong tmp;
-        if (m_map.get(hkUlong(key), &tmp) == HK_SUCCESS)
-        {
-            *out = V(tmp);
-            return HK_SUCCESS;
-        }
-        return HK_FAILURE;
-    }
-
-    hkMap<hkUlong, hkUlong, hkMapOperations<hkUlong>, Allocator> m_map;
-};
-
-typedef const void* ConstVoidPtr;
-typedef void* VoidPtr;
-
-template hkResult hkPointerMap<ConstVoidPtr, VoidPtr, hkContainerHeapAllocator>::get(ConstVoidPtr key, VoidPtr* out) const;
-}   // namespace ns_hkPointerMap_void_void_hkContainerHeapAllocator_get
+template hkResult hkPointerMap<void const *, void *, hkContainerHeapAllocator>::get(const void*, void**) const;

@@ -1609,36 +1609,10 @@ const char* LOCALNAMESPACE_hkNativeResource_getName()
 }
 
 // @f4 0x14174c3f0  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hkVariant_getSize {
-// src: PC_PDB_2019 0x14174c3f0  int hkArrayBase<hkPackfileSectionHeader>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
-};
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
-}   // namespace ns_hkArrayBase_hkVariant_getSize
+template int hkArrayBase<hkVariant>::getSize() const;
 
 // @f4 0x14174c400  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hkPackfileSectionHeader_getSize {
-// src: PC_PDB_2019 0x14174c400  int hkArrayBase<hkPackfileSectionHeader>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
-};
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
-}   // namespace ns_hkArrayBase_hkPackfileSectionHeader_getSize
+template int hkArrayBase<hkPackfileSectionHeader>::getSize() const;
 
 // @f4 0x14174c410  Havok/common/base/container/array/hkarray.h:345
 template void hkArray<hkPackfileSectionHeader*, hkContainerHeapAllocator>::pushBack(hkPackfileSectionHeader* const&);

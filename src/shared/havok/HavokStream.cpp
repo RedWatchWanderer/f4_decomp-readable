@@ -2210,16 +2210,11 @@ void hkStreamWriter::flush() {}
 
 // @f4 0x140635780  Havok/common/base/container/array/hkarray.inl:47
 namespace ns_hkArrayBase_HavokError_hkFileLine_getCapacity {
-struct hkArrayBase_HavokError_hkFileLine {
-    uint8_t pad0[0xc];
-    uint32_t m_capacityAndFlags;
+struct hkFileLine {
+    uint64_t f[2];   // size 0x10
 };
-
-uint32_t hkArrayBase_HavokError_hkFileLine_getCapacity(hkArrayBase_HavokError_hkFileLine* obj)
-{
-    return obj->m_capacityAndFlags & 0x3fffffff;
-}
 }   // namespace ns_hkArrayBase_HavokError_hkFileLine_getCapacity
+template int hkArrayBase<ns_hkArrayBase_HavokError_hkFileLine_getCapacity::hkFileLine>::getCapacity() const;
 
 // @f4 0x140635790  shared/havok/RagdollFurnitureListener.h:31
 namespace ns_RagdollFurnitureModifier_getEnabledFunctions {

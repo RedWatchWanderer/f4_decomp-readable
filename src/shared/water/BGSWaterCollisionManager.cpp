@@ -3632,34 +3632,12 @@ void hkVector4f_setW(float* dst, const float* src)
 }
 
 // @f4 0x1407db430  Havok/common/base/types/hkrefptr.inl:127
-namespace ns_hkRefPtr_hknpMotionPropertiesLibrary_val {
 // Holds the pointer this accessor returns.
-struct hkRefPtr_hknpMotionPropertiesLibrary
-{
-    void* m_pntr; // 00
-};
-
-// Returns the held pointer.
-void* hkRefPtr_hknpMotionPropertiesLibrary_val(hkRefPtr_hknpMotionPropertiesLibrary* self)
-{
-    return self->m_pntr;
-}
-}   // namespace ns_hkRefPtr_hknpMotionPropertiesLibrary_val
+template hknpMotionPropertiesLibrary*hkRefPtr<hknpMotionPropertiesLibrary>::val() const;
 
 // @f4 0x1407db440  Havok/common/base/types/hkhandle.h:67
-namespace ns_hkHandle_value_hknpMotionPropertiesIdBaseDiscriminant {
 // Holds the word this accessor returns.
-struct hkHandle
-{
-    uint16_t m_value; // 00
-};
-
-// Returns the held word.
-uint16_t hkHandle_value_hknpMotionPropertiesIdBaseDiscriminant(hkHandle* self)
-{
-    return self->m_value;
-}
-}   // namespace ns_hkHandle_value_hknpMotionPropertiesIdBaseDiscriminant
+template unsigned short hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>::value() const;
 
 // @f4 0x142a68260  bscore/bscoremath.h:47
 namespace ns_init_DEG_15_BGSWaterCollisionManager {

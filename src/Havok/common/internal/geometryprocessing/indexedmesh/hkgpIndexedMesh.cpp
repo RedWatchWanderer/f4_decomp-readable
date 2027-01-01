@@ -3288,7 +3288,6 @@ struct Triangle
     char pad[0x10];
     uint64_t m_vertices[3];
 };
-
 struct Edge
 {
     Triangle* m_triangle;
@@ -3297,7 +3296,6 @@ struct Edge
     uint64_t Start() const { return m_triangle->m_vertices[m_index]; }
     uint64_t End() const { return m_triangle->m_vertices[Next(m_index)]; }
 };
-
 struct EdgeMatch
 {
     Edge m_edge;
@@ -3308,27 +3306,8 @@ struct EdgeMatch
         return m_edge.Start() == o.m_edge.End() && m_edge.End() == o.m_edge.Start();
     }
 };
-
-struct hkArrayBase_hkgpIndexedMesh_EdgeMatch
-{
-    EdgeMatch* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    int indexOf(const EdgeMatch& t, int startIdx, int endIdx) const;
-};
-
-int hkArrayBase_hkgpIndexedMesh_EdgeMatch::indexOf(const EdgeMatch& t, int startIdx, int endIdx) const
-{
-    if (endIdx < 0)
-        endIdx = m_size;
-    for (int i = startIdx; i < endIdx; ++i)
-    {
-        if (m_data[i] == t)
-            return i;
-    }
-    return -1;
-}
 }   // namespace ns_hkArrayBase_hkgpIndexedMesh_EdgeMatch_indexOf
+template int hkArrayBase<ns_hkArrayBase_hkgpIndexedMesh_EdgeMatch_indexOf::EdgeMatch>::indexOf(const ns_hkArrayBase_hkgpIndexedMesh_EdgeMatch_indexOf::EdgeMatch&, int, int) const;
 
 // @f4 0x14197cc20  Havok/common/internal/geometryprocessing/hkGeometryProcessing.h:146
 namespace ns_hkGeometryProcessing_HashTable_insert_hkgpIndexedMesh {

@@ -2177,29 +2177,8 @@ template class hkRefPtr<hkcdPlanarGeometry::VertexStorage>;
 }   // namespace ns_hkRefPtr_hkcdPlanarGeometry_VertexStorage_operator_assign
 
 // @f4 0x141f17770  Havok/common/base/types/hkrefptr.inl:109
-namespace ns_hkRefPtr_hkcdPlanarGeometryPlanesCollection_operator_assign {
-
-class Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void operator=(T* e);
-};
-
-// src: PC_PDB_2019 0x141f17770
-template <>
-void hkRefPtr<Obj>::operator=(Obj* e) {
-    if (e) {
-        e->addReference();
-    }
-    if (m_pntr) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkcdPlanarGeometryPlanesCollection_operator_assign
+class hkcdPlanarGeometryPlanesCollection;
+template void hkRefPtr<hkcdPlanarGeometryPlanesCollection>::operator=(hkcdPlanarGeometryPlanesCollection*);
 
 // @f4 0x141f17990
 namespace ns_hkcdPlanarGeometry_VertexStorage_scalar_deleting_dtor {

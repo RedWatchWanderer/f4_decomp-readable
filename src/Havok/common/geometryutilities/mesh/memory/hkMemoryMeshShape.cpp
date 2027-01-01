@@ -267,54 +267,10 @@ void hkMeshShape_operator_delete(GameObject* object, uint64_t index)
 }
 
 // @f4 0x141f5c7e0  Havok/common/base/types/hkrefptr.inl:109
-namespace ns_hkRefPtr_hkMeshMaterial_operator_assign {
-
-class Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void operator=(T* e);
-};
-
-// src: PC_PDB_2019 0x141f5c7e0
-template <>
-void hkRefPtr<Obj>::operator=(Obj* e) {
-    if (e) {
-        e->addReference();
-    }
-    if (m_pntr) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkMeshMaterial_operator_assign
+template void hkRefPtr<hkMeshMaterial>::operator=(hkMeshMaterial*);
 
 // @f4 0x141f5c870  Havok/common/base/types/hkrefptr.inl:109
-namespace ns_hkRefPtr_hkMeshVertexBuffer_operator_assign_hkMemoryMeshShape {
-
-class Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void operator=(T* e);
-};
-
-// src: PC_PDB_2019 0x141f5c870
-template <>
-void hkRefPtr<Obj>::operator=(Obj* e) {
-    if (e) {
-        e->addReference();
-    }
-    if (m_pntr) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkMeshVertexBuffer_operator_assign_hkMemoryMeshShape
+template void hkRefPtr<hkMeshVertexBuffer>::operator=(hkMeshVertexBuffer*);
 
 // @f4 0x141f5c960
 namespace ns_hkMemoryMeshShape_scalar_deleting_dtor {
@@ -712,24 +668,10 @@ int BGSActionData::hkMeshShape_getName() {
 
 // @f4 0x141f5ccf0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hkMemoryMeshShape_Section_getSize {
-// src: PC_PDB_2019 0x141f5ccf0
-
 namespace hkMemoryMeshShape { struct Section; }
-
-template <typename T>
-class hkArrayBase
-{
-public:
-    int getSize() const { return m_size; }
-
-private:
-    T*  m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-template class hkArrayBase<hkMemoryMeshShape::Section>;
 }   // namespace ns_hkArrayBase_hkMemoryMeshShape_Section_getSize
+// src: PC_PDB_2019 0x141f5ccf0
+template int hkArrayBase<ns_hkArrayBase_hkMemoryMeshShape_Section_getSize::hkMemoryMeshShape::Section>::getSize() const;
 
 // @f4 0x141f5cd00  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshShape.h:99
 namespace ns_hkMemoryMeshShape_setName {

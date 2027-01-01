@@ -1558,62 +1558,8 @@ void hkbnpRagdollInterface_operator_delete(GameObject* object, uint64_t index)
 template hkArray<hkReferencedObject*,hkContainerHeapAllocator>& hkArray<hkReferencedObject*, hkContainerHeapAllocator>::operator=(const hkArray<hkReferencedObject*,hkContainerHeapAllocator>&);
 
 // @f4 0x141738ac0  Havok/common/base/types/hkrefptr.inl:73
-namespace ns_hkRefPtr_hkbnpPhysicsInterface_operator_assign {
 // src: PC_PDB_2019 0x14165cd30 (twin 0x141738ac0)
-
-struct hkRefObj {
-    void* vftable;
-    union {
-        struct {
-            uint16_t m_referenceCount;
-            uint16_t m_memSizeAndFlags;
-        };
-        long m_refAndFlags;
-    };
-
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal, newVal;
-            do {
-                oldVal = m_refAndFlags;
-                newVal = (((oldVal + 1) ^ oldVal) & 0xFFFF) ^ oldVal;
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refAndFlags), newVal, oldVal) != oldVal);
-        }
-    }
-
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long oldVal, newVal;
-            do {
-                oldVal = m_refAndFlags;
-                newVal = (((oldVal - 1) ^ oldVal) & 0xFFFF) ^ oldVal;
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_refAndFlags), newVal, oldVal) != oldVal);
-            if (static_cast<uint16_t>(newVal) == 0) {
-                typedef void (*DtorFn)(const hkRefObj*);
-                reinterpret_cast<DtorFn*>(vftable)[3](this);
-            }
-        }
-    }
-};
-
-struct hkRefPtr {
-    const hkRefObj* m_pntr;
-
-    void hkRefPtr_hkbnpPhysicsInterface_operator_assign(const hkRefPtr& rp) {
-        if (rp.m_pntr) {
-            rp.m_pntr->addReference();
-        }
-        if (m_pntr) {
-            m_pntr->removeReference();
-        }
-        m_pntr = rp.m_pntr;
-    }
-};
-
-void call(hkRefPtr* a, const hkRefPtr& b) {
-    a->hkRefPtr_hkbnpPhysicsInterface_operator_assign(b);
-}
-}   // namespace ns_hkRefPtr_hkbnpPhysicsInterface_operator_assign
+template void hkRefPtr<hkbnpPhysicsInterface>::operator=(const hkRefPtr<hkbnpPhysicsInterface>&);
 
 // @f4 0x141738bc0
 namespace ns_hkRefPtr_hkReferencedObject_scalar_deleting_dtor_hkbnpRagdollInterface {
@@ -1774,41 +1720,7 @@ hkRefPtr_hkReferencedObject* AddElement(hkArray_hkRefPtr_hkReferencedObject* sel
 }   // namespace ns_hkArray_hkRefPtr_hkReferencedObject_hkContainerHeapAllocator_expandOne
 
 // @f4 0x1417393c0  Havok/common/base/container/pointermap/hkpointermap.h:191
-namespace ns_hkPointerMap_hknpShape_hknpShape_hkContainerHeapAllocator_get {
-typedef unsigned __int64 hkUlong;
-
-
-
-
-
-
-
-template<typename K, typename V, typename Allocator>
-class hkPointerMap
-{
-public:
-    // Looks key up; on success stores its value in out.
-    // src: PC_PDB_2019 0x1417393c0
-    hkResult get(K key, V* out) const
-    {
-        hkUlong tmp;
-        if (m_map.get(hkUlong(key), &tmp) == HK_SUCCESS)
-        {
-            *out = V(tmp);
-            return HK_SUCCESS;
-        }
-        return HK_FAILURE;
-    }
-
-    hkMap<hkUlong, hkUlong, hkMapOperations<hkUlong>, Allocator> m_map;
-};
-
-
-typedef const hknpShape* ConstShapePtr;
-typedef hknpShape* ShapePtr;
-
-template hkResult hkPointerMap<ConstShapePtr, ShapePtr, hkContainerHeapAllocator>::get(ConstShapePtr key, ShapePtr* out) const;
-}   // namespace ns_hkPointerMap_hknpShape_hknpShape_hkContainerHeapAllocator_get
+template hkResult hkPointerMap<hknpShape const *, hknpShape *, hkContainerHeapAllocator>::get(const hknpShape*, hknpShape**) const;
 
 // @f4 0x141739420  Havok/animation/physicsbridge/ragdoll/hknpRagdoll.inl:34
 namespace ns_hknpRagdoll_getBoneIndexOfBody {
@@ -1848,21 +1760,7 @@ int hknpRagdoll::getBoneIndexOfBody(hknpBodyId bodyId) const
 }   // namespace ns_hknpRagdoll_getBoneIndexOfBody
 
 // @f4 0x141739570  Havok/common/base/container/pointermap/hkpointermap.h:179
-namespace ns_hkPointerMap_hknpShape_hknpShape_hkContainerHeapAllocator_hasKey {
-int hkMapBase_findKey_uint64(void* object, long long key);
-
-struct hkPointerMap_hknpShape_ptr_hknpShape_ptr {
-    char unk00[0xc];
-    int m_map_m_hashMod;  // 0c
-};
-
-// src: reasoned; writes whether hkMapBase_findKey_uint64's value stays within the limit to *result and returns result. Name unknown.
-bool* hkPointerMap_hknpShape_hknpShape_hkContainerHeapAllocator_hasKey(hkPointerMap_hknpShape_ptr_hknpShape_ptr* object, bool* result, long long key)
-{
-    *result = hkMapBase_findKey_uint64(object, key) <= object->m_map_m_hashMod;
-    return result;
-}
-}   // namespace ns_hkPointerMap_hknpShape_hknpShape_hkContainerHeapAllocator_hasKey
+template hkBool hkPointerMap<hknpShape const *, hknpShape *, hkContainerHeapAllocator>::hasKey(const hknpShape*) const;
 
 // @f4 0x141739640  Havok/common/base/container/array/hkarray.h:345
 template void hkArray<hkLocalFrame*, hkContainerHeapAllocator>::pushBack(hkLocalFrame* const&);

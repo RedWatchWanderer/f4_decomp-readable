@@ -2609,37 +2609,10 @@ void hknpEventDispatcher::flushRemainingEvents()
 }   // namespace ns_hknpEventDispatcher_flushRemainingEvents
 
 // @f4 0x141774500  Havok/common/base/container/array/hkarray.inl:47
-namespace ns_hkArrayBase_hknpEventDispatcher_Entry_getCapacity {
-struct hkArrayBase_hknpEventDispatcher_Entry;
-
-struct hkArrayBase_hknpEventDispatcher_Entry
-{
-    uint8_t pad0[0xc];
-    int m_capacityAndFlags; // +0xc
-};
-
-
-int hkArrayBase_hknpEventDispatcher_Entry_getCapacity(hkArrayBase_hknpEventDispatcher_Entry* apArg1)
-{
-    return apArg1->m_capacityAndFlags & 0x3fffffff;
-}
-}   // namespace ns_hkArrayBase_hknpEventDispatcher_Entry_getCapacity
+template int hkArrayBase<hknpEventDispatcher::Entry>::getCapacity() const;
 
 // @f4 0x141774510  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hknpEventDispatcher_Entry_getSize {
-// src: PC_PDB_2019 0x141774510  int hkArrayBase<hknpEventDispatcher::Entry>::getSize() const
-struct hkArrayBase
-{
-    void** m_data;              // 0x00
-    int m_size;                 // 0x08
-    int getSize() const;
-};
-
-int hkArrayBase::getSize() const
-{
-    return m_size;
-}
-}   // namespace ns_hkArrayBase_hknpEventDispatcher_Entry_getSize
+template int hkArrayBase<hknpEventDispatcher::Entry>::getSize() const;
 
 // @f4 0x141774520  Havok/physics/physics/dynamics/world/events/hknpEvents.h:46
 namespace ns_hknpEvent_isBinaryEvent {

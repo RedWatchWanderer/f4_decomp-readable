@@ -4731,74 +4731,26 @@ const void* BGSProcedureRangeExecState::hkMatrix4f_getIdentity() const
 }   // namespace ns_hkMatrix4f_getIdentity
 
 // @f4 0x141db3dc0  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hclSimClothInstance_getSize {
-struct hkArrayBase_hclSimClothInstance_ptr
-{
-    int unk00;
-    int unk04;
-    int m_size;
-};
-int hkArrayBase_hclSimClothInstance_getSize(const hkArrayBase_hclSimClothInstance_ptr* record)
-{
-    return record->m_size;
-}
-}   // namespace ns_hkArrayBase_hclSimClothInstance_getSize
+template int hkArrayBase<hclSimClothInstance*>::getSize() const;
 
 // @f4 0x141db3dd0  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hclClothState_getSize {
-struct hkArrayBase_hclClothState_ptr
-{
-    int unk00;
-    int unk04;
-    int m_size;
-};
-int hkArrayBase_hclClothState_getSize(const hkArrayBase_hclClothState_ptr* record)
-{
-    return record->m_size;
-}
-}   // namespace ns_hkArrayBase_hclClothState_getSize
+class hclClothState;
+template int hkArrayBase<hclClothState const*>::getSize() const;
 
 // @f4 0x141db3de0  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hclTransformSetDefinition_getSize {
-struct hkArrayBase_hclTransformSetDefinition_ptr
-{
-    int unk00;
-    int unk04;
-    int m_size;
-};
-int hkArrayBase_hclTransformSetDefinition_getSize(const hkArrayBase_hclTransformSetDefinition_ptr* record)
-{
-    return record->m_size;
-}
-}   // namespace ns_hkArrayBase_hclTransformSetDefinition_getSize
+class hclTransformSetDefinition;
+template int hkArrayBase<hclTransformSetDefinition const*>::getSize() const;
 
 // @f4 0x141db3df0  Havok/common/base/container/array/hkarray.inl:41
 namespace ns_hkArrayBase_hclClothState_TransformSetAccess_getSize {
-struct hkArrayBase_hclClothState_TransformSetAccess
-{
-    int unk00;
-    int unk04;
-    int m_size;
+struct TransformSetAccess {
+    uint64_t f[4];   // size 0x20
 };
-int hkArrayBase_hclClothState_TransformSetAccess_getSize(const hkArrayBase_hclClothState_TransformSetAccess* record)
-{
-    return record->m_size;
-}
 }   // namespace ns_hkArrayBase_hclClothState_TransformSetAccess_getSize
+template int hkArrayBase<ns_hkArrayBase_hclClothState_TransformSetAccess_getSize::TransformSetAccess>::getSize() const;
 
 // @f4 0x141db3e00  Havok/common/base/container/array/hkarray.inl:41
-namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_getSize {
-struct hkArrayBase_hclTransformSetUsage_TransformTracker
-{
-    int unk00;
-    int unk04;
-    int m_size;
-};
-int hkArrayBase_hclTransformSetUsage_TransformTracker_getSize(const hkArrayBase_hclTransformSetUsage_TransformTracker* record)
-{
-    return record->m_size;
-}
-}   // namespace ns_hkArrayBase_hclTransformSetUsage_TransformTracker_getSize
+template int hkArrayBase<hclTransformSetUsage::TransformTracker>::getSize() const;
 
 // @f4 0x141db3e10  Havok/common/base/container/bitfield/hkBitField.inl:142
 // Returns a null pointer.

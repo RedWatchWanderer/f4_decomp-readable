@@ -1546,39 +1546,7 @@ void hkSubStreamWriter_flush(hkSubStreamWriter* apArg1)
 }   // namespace ns_hkSubStreamWriter_flush
 
 // @f4 0x1417e2300  Havok/common/base/container/pointermap/hkpointermap.h:191
-namespace ns_hkPointerMap_void_int_hkContainerHeapAllocator_get {
-typedef unsigned __int64 hkUlong;
-
-
-
-
-
-
-
-template<typename K, typename V, typename Allocator>
-class hkPointerMap
-{
-public:
-    // Looks key up; on success stores its value in out.
-    // src: PC_PDB_2019 0x1417e2300
-    hkResult get(K key, V* out) const
-    {
-        hkUlong tmp;
-        if (m_map.get(hkUlong(key), &tmp) == HK_SUCCESS)
-        {
-            *out = V(tmp);
-            return HK_SUCCESS;
-        }
-        return HK_FAILURE;
-    }
-
-    hkMap<hkUlong, hkUlong, hkMapOperations<hkUlong>, Allocator> m_map;
-};
-
-typedef const void* ConstVoidPtr;
-
-template hkResult hkPointerMap<ConstVoidPtr, int, hkContainerHeapAllocator>::get(ConstVoidPtr key, int* out) const;
-}   // namespace ns_hkPointerMap_void_int_hkContainerHeapAllocator_get
+template hkResult hkPointerMap<void const *, int, hkContainerHeapAllocator>::get(const void*, int*) const;
 
 // @f4 0x1417e2470  Havok/common/base/container/stringmap/hkstringmap.h:75
 extern uint64_t hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_findKey(uint64_t, uint64_t);

@@ -2393,34 +2393,7 @@ int hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage4_findLeafByValue(const Rec
 }
 
 // @f4 0x1415e4fd0  Havok/common/base/container/pointermap/hkpointermap.h:191
-namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_get {
-
-
-
-
-
-template <typename K, typename V, typename A>
-class hkPointerMap
-{
-public:
-    hkResult get(K key, V* out) const;
-
-    hkMap<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64>, A> m_map;
-};
-
-// src: PC_PDB_2019 0x1415e4fd0
-template <>
-hkResult hkPointerMap<int, int, hkContainerHeapAllocator>::get(int key, int* out) const
-{
-    unsigned __int64 tmp;
-    if (m_map.get((unsigned __int64)(__int64)key, &tmp) == HK_SUCCESS)
-    {
-        *out = (int)tmp;
-        return HK_SUCCESS;
-    }
-    return HK_FAILURE;
-}
-}   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_get
+template hkResult hkPointerMap<int, int, hkContainerHeapAllocator>::get(int, int*) const;
 
 // @f4 0x1415e5f90  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl:1387
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")
@@ -3124,38 +3097,10 @@ uint64_t hkcdStaticMeshTree_BuildGeometryProvider_getVertices(uint64_t self, uin
 }
 
 // @f4 0x1415e7650  Havok/common/base/container/pointermap/hkMap.h:125
-namespace ns_hkMapBase_hasKey_uint64 {
-int hkMapBase_findKey_uint64(void* object, long long key);
-
-struct hkMapBase {
-    char unk00[0xc];
-    int m_hashMod;  // 0c
-};
-
-// src: reasoned; writes whether hkMapBase_findKey_uint64's value stays within the limit to *result and returns result. Name unknown.
-bool* hkMapBase_hasKey_uint64(hkMapBase* object, bool* result, long long key)
-{
-    *result = hkMapBase_findKey_uint64(object, key) <= object->m_hashMod;
-    return result;
-}
-}   // namespace ns_hkMapBase_hasKey_uint64
+template hkBool hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> >::hasKey(unsigned __int64) const;
 
 // @f4 0x1415e7680  Havok/common/base/container/pointermap/hkpointermap.h:179
-namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_hasKey {
-int hkMapBase_findKey_uint64(void* object, long long key);
-
-struct hkPointerMap_int_int {
-    char unk00[0xc];
-    int m_map_m_hashMod;  // 0c
-};
-
-// src: reasoned; writes whether hkMapBase_findKey_uint64's value for the widened index stays within the limit to *result. Name unknown.
-bool* hkPointerMap_int_int_hkContainerHeapAllocator_hasKey(hkPointerMap_int_int* object, bool* result, int key)
-{
-    *result = hkMapBase_findKey_uint64(object, key) <= object->m_map_m_hashMod;
-    return result;
-}
-}   // namespace ns_hkPointerMap_int_int_hkContainerHeapAllocator_hasKey
+template hkBool hkPointerMap<int, int, hkContainerHeapAllocator>::hasKey(int) const;
 
 // @f4 0x1415e86f0  Havok/physics/internal/collide/shape/composite/mesh/compressed/hknpcompressedmeshshapeinternalsqueries.inl:110
 namespace ns_hknpCompressedMeshShapeInternals_AabbOverlaps_initialize_hknpCollisionQueryCollector {

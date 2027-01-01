@@ -228,29 +228,7 @@ public:
 template ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_expandOne::hkObjectSerialize::GlobalFixup& hkArray<ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_expandOne::hkObjectSerialize::GlobalFixup, hkContainerHeapAllocator>::expandOne();
 
 // @f4 0x141a9ce50  Havok/common/base/container/pointermap/hkpointermap.h:179
-namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_hasKey {
-struct hkPointerMap_void_ptr_hkClass_ptr;
-struct hkBool;
-
-struct hkPointerMap_void_ptr_hkClass_ptr
-{
-    uint8_t pad0[0xc];
-    int m_map_m_hashMod; // +0xc
-};
-
-struct hkBool
-{
-    unsigned char m_bool; // +0x0
-};
-
-int hkMapBase_findKey_uint64(void*, void*, void*);
-
-void* hkPointerMap_void_hkClass_hkContainerHeapAllocator_hasKey(hkPointerMap_void_ptr_hkClass_ptr* apArg1, hkBool* apArg2, void* key)
-{
-    apArg2->m_bool = (hkMapBase_findKey_uint64(apArg1, key, key) <= apArg1->m_map_m_hashMod);
-    return apArg2;
-}
-}   // namespace ns_hkPointerMap_void_hkClass_hkContainerHeapAllocator_hasKey
+template hkBool hkPointerMap<void const *, hkClass const *, hkContainerHeapAllocator>::hasKey(const void*) const;
 
 // @f4 0x141a9ce80  Havok/common/base/container/array/hkarray.h:346
 namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_reserve {

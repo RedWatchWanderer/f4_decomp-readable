@@ -170826,7 +170826,7 @@
 },
 {
 "address":"0x14042fcc0",
-"symbol":"?EnableMaskedFlags@ns_hkFlags_void_int_orWith@@YAXPEAUhkFlags_void_int@1@I@Z",
+"symbol":"?orWith@?$hkFlags@XH@@QEAAXH@Z",
 "size":3
 }
 ],
@@ -203631,12 +203631,12 @@
 },
 {
 "address":"0x1407db430",
-"symbol":"?hkRefPtr_hknpMotionPropertiesLibrary_val@ns_hkRefPtr_hknpMotionPropertiesLibrary_val@@YAPEAXPEAUhkRefPtr_hknpMotionPropertiesLibrary@1@@Z",
+"symbol":"?val@?$hkRefPtr@VhknpMotionPropertiesLibrary@@@@QEBAPEAVhknpMotionPropertiesLibrary@@XZ",
 "size":4
 },
 {
 "address":"0x1407db440",
-"symbol":"?hkHandle_value_hknpMotionPropertiesIdBaseDiscriminant@ns_hkHandle_value_hknpMotionPropertiesIdBaseDiscriminant@@YAGPEAUhkHandle@1@@Z",
+"symbol":"?value@?$hkHandle@G$0PPPP@UhknpMotionPropertiesIdBaseDiscriminant@@@@QEBAGXZ",
 "size":4
 },
 {

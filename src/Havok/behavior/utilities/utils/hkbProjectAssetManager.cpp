@@ -1986,54 +1986,10 @@ void hkbProjectAssetManager_operator_delete(GameObject* object, uint64_t index)
 }
 
 // @f4 0x141993a00  Havok/common/base/types/hkrefptr.inl:109
-namespace ns_hkRefPtr_hkbAssetLoader_operator_assign {
-
-class Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void operator=(T* e);
-};
-
-// src: PC_PDB_2019 0x141993a00
-template <>
-void hkRefPtr<Obj>::operator=(Obj* e) {
-    if (e) {
-        e->addReference();
-    }
-    if (m_pntr) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkbAssetLoader_operator_assign
+template void hkRefPtr<hkbAssetLoader>::operator=(hkbAssetLoader*);
 
 // @f4 0x141993a90  Havok/common/base/types/hkrefptr.inl:109
-namespace ns_hkRefPtr_hkbScriptAssetLoader_operator_assign {
-
-class Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void operator=(T* e);
-};
-
-// src: PC_PDB_2019 0x141993a90
-template <>
-void hkRefPtr<Obj>::operator=(Obj* e) {
-    if (e) {
-        e->addReference();
-    }
-    if (m_pntr) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkbScriptAssetLoader_operator_assign
+template void hkRefPtr<hkbScriptAssetLoader>::operator=(hkbScriptAssetLoader*);
 
 // @f4 0x141993b70
 namespace ns_hkbProjectAssetManager_AnimationBindingSetInfo_scalar_deleting_dtor {
@@ -2727,101 +2683,11 @@ void* hkPointerMap_remove_hkbAnimationBindingSet(void* apArg1, void* apArg2)
 }
 
 // @f4 0x141994590  Havok/common/base/types/hkrefptr.inl:139
-namespace ns_hkRefPtr_hkbCharacterSetup_setAndDontIncrementRefCount_hkbProjectAssetManager {
-
-struct Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void setAndDontIncrementRefCount(T* e);
-};
-
-// src: PC_PDB_2019 0x141994590
-template <>
-void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
-    if (m_pntr && m_pntr != e) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkbCharacterSetup_setAndDontIncrementRefCount_hkbProjectAssetManager
+template void hkRefPtr<hkbCharacterSetup>::setAndDontIncrementRefCount(hkbCharacterSetup*);
 
 // @f4 0x141994600  Havok/common/base/types/hkrefptr.inl:139
-namespace ns_hkRefPtr_hkbRagdollInterface_setAndDontIncrementRefCount {
-
-struct Obj : public hkReferencedObject {};
-
-template <typename T>
-class hkRefPtr {
-public:
-    T* m_pntr;
-    void setAndDontIncrementRefCount(T* e);
-};
-
-// src: PC_PDB_2019 0x141994600
-template <>
-void hkRefPtr<Obj>::setAndDontIncrementRefCount(Obj* e) {
-    if (m_pntr && m_pntr != e) {
-        m_pntr->removeReference();
-    }
-    m_pntr = e;
-}
-}   // namespace ns_hkRefPtr_hkbRagdollInterface_setAndDontIncrementRefCount
+template void hkRefPtr<hkbRagdollInterface>::setAndDontIncrementRefCount(hkbRagdollInterface*);
 
 // @f4 0x141994670  Havok/common/base/types/hkrefptr.inl:139
-namespace ns_hkRefPtr_hkbScriptAssetLoader_setAndDontIncrementRefCount {
 // src: PC_PDB_2019 0x141994670
-
-class hkbScriptAssetLoader
-{
-public:
-    virtual ~hkbScriptAssetLoader();
-    virtual void addReference();
-    virtual void removeReference();
-    virtual void deleteThisReferencedObject();
-
-    unsigned short m_referenceCount;    // 0x08: low half of the packed word
-    unsigned short m_memSizeAndFlags;   // 0x0a: memory size and flags, beside the count
-    char m_pad0[4];                     // 0x0c
-    bool m_precompileScripts;           // 0x10
-    char m_pad1[7];                     // 0x11
-    void* m_scriptEntries;              // 0x18
-};
-
-template <typename T>
-class hkRefPtr
-{
-public:
-    void setAndDontIncrementRefCount(T* e);
-
-private:
-    T* m_pntr;
-};
-
-template <typename T>
-void hkRefPtr<T>::setAndDontIncrementRefCount(T* e)
-{
-    T* owned = m_pntr;
-
-    // Only heap objects (the ones that carry memory size and flags) give up a reference.
-    if (owned != nullptr && owned != e && owned->m_memSizeAndFlags != 0)
-    {
-        unsigned int* packed = (unsigned int*)&owned->m_referenceCount;
-        unsigned int old;
-        unsigned int desired;
-        do
-        {
-            old = *packed;
-            desired = (old & 0xffff0000u) | ((old - 1) & 0xffffu);
-        } while (_InterlockedCompareExchange(packed, (long)desired, (long)old) != (long)old);
-
-        if ((unsigned short)desired == 0)
-            owned->deleteThisReferencedObject();
-    }
-    m_pntr = e;
-}
-
-template class hkRefPtr<hkbScriptAssetLoader>;
-}   // namespace ns_hkRefPtr_hkbScriptAssetLoader_setAndDontIncrementRefCount
+template void hkRefPtr<hkbScriptAssetLoader>::setAndDontIncrementRefCount(hkbScriptAssetLoader*);
