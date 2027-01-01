@@ -1760,7 +1760,6 @@ void* CombatUtilities_CheckDistance_CombatHandlePtrProxy_Actor_NiPoint3(CombatUt
     void* result;
     NiRefObject* sub;
     long result2;
-    void* result3;
     float result4;
     tmp.m0 = 0;
     void* value5;
@@ -1777,7 +1776,7 @@ void* CombatUtilities_CheckDistance_CombatHandlePtrProxy_Actor_NiPoint3(CombatUt
         result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result2 - 1) & 0x3ff) == 0)
         {
-            result3 = sub->DeleteThis();
+            sub->DeleteThis();
         }
         value5 = tmp.m8;
     }
@@ -6376,7 +6375,6 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestG
     if (!(value461 == 0)) {
         const uint32_t atomicValue581 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value461 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue581 != 0)) {
-            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(value461);
             delete reinterpret_cast<CombatPathingRequest*>(value461);
         }
     }
@@ -13991,8 +13989,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindAtta
     uint8_t* base = reinterpret_cast<uint8_t*>(offset + reinterpret_cast<uint64_t>(apThread->Stack.pBuffer));
     void* value = *reinterpret_cast<void**>(base);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value);
-    void* value2 = *reinterpret_cast<void**>(base + 8);
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value2);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(base + 8));
     AITimer_SaveGame(base + 0x10, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFindAttackLocation

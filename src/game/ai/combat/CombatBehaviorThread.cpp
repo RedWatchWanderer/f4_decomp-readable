@@ -1058,21 +1058,18 @@ void CombatBehaviorThread_Abort(layout::CombatBehaviorThread* self)
     }
     const uint8_t value231 = *reinterpret_cast<const uint8_t*>(&self->Flags);
     if (!((value231 & 1) != 0)) {
-        const uint64_t value561 = CombatBehaviorController_pCurrentThread;
-        if (!(value561 == reinterpret_cast<uint64_t>(self))) {
+        if (!(CombatBehaviorController_pCurrentThread == reinterpret_cast<uint64_t>(self))) {
             self->Flags.Flags = (self->Flags.Flags & 0xfffffffeu);
             const uint32_t value691 = self->Flags.Flags;
             if (!((static_cast<uint8_t>((value691 >> 1)) & 1) != 0)) {
-                const uint64_t value811 = reinterpret_cast<uint64_t>(self->pController);
-                CombatBehaviorController_QueueThread(value811, self);
+                CombatBehaviorController_QueueThread(reinterpret_cast<uint64_t>(self->pController), self);
             }
         }
     } else {
         self->Flags.Flags = (self->Flags.Flags & 0xfffffffeu);
         const uint32_t value691 = self->Flags.Flags;
         if (!((static_cast<uint8_t>((value691 >> 1)) & 1) != 0)) {
-            const uint64_t value811 = reinterpret_cast<uint64_t>(self->pController);
-            CombatBehaviorController_QueueThread(value811, self);
+            CombatBehaviorController_QueueThread(reinterpret_cast<uint64_t>(self->pController), self);
         }
     }
 }

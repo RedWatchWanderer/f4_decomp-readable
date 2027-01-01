@@ -370,9 +370,8 @@ void MovementHandlerAgentSprintActionTrigger_Activate(MovementHandlerAgentSprint
 {
 	Local8 kLocal8;
 	unsigned int r0 = apThis->pMovementState->DoGetNumericID();
-	unsigned int v0 = (unsigned int)r0;
 	apThis->MyID = (unsigned int)r0;
-	TESForm* pform = TESForm_GetFormByNumericID(v0);
+	TESForm* pform = TESForm_GetFormByNumericID((unsigned int)r0);
 	if (pform)
 	{
 	if (pform->cFormType == 0x41)

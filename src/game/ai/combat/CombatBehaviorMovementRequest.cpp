@@ -862,18 +862,14 @@ CombatMovementRequestFollowActor* CombatMovementRequestFollowActor_ctor_CombatPa
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatMovementRequestFollowActor_vftable);
     self->spPath.m_pObject = reinterpret_cast<CombatPath*>(apPath);
     if (apPath == 0) {
-        const uint32_t value7 = ahActor->iBits;
-        self->hActor.iBits = value7;
-        const uint32_t value9 = ahTarget->iBits;
-        self->hTarget.iBits = value9;
+        self->hActor.iBits = ahActor->iBits;
+        self->hTarget.iBits = ahTarget->iBits;
         self->fDistance = afDistance;
         return self;
     }
     _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(apPath)->value);
-    const uint32_t value8 = ahActor->iBits;
-    self->hActor.iBits = value8;
-    const uint32_t value10 = ahTarget->iBits;
-    self->hTarget.iBits = value10;
+    self->hActor.iBits = ahActor->iBits;
+    self->hTarget.iBits = ahTarget->iBits;
     self->fDistance = afDistance;
     return self;
 }

@@ -734,8 +734,7 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 uint64_t CombatBehaviorMaintainOptimalRange_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     AITimer_SaveGame((self + 8));
-    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(self);
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value411);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self));
     const float value521 = *reinterpret_cast<const float*>(self + 0x10);
     const float value571 = *reinterpret_cast<const float*>(self + 0x14);
     const float value621 = *reinterpret_cast<const float*>(self + 0x18);
@@ -1810,8 +1809,7 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorMovementIdle_CombatBehaviorC
     if ((static_cast<uint64_t>(value3) + value7) == 0) {
         return arg2;
     }
-    const float value8 = 0.25f;
-    CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + value7), value8);
+    CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + value7), 0.25f);
     *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x8) = 0xff7fffffu;
     *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0xc) = 0xff7fffffu;
     return arg2;
@@ -3929,8 +3927,7 @@ uint64_t CombatBehaviorTreeNodeObject2_ctor_CombatBehaviorChangeResourcePriority
     CombatBehaviorTreeNode_ctor();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatBehaviorTreeNodeObject2_vftable_CombatBehaviorChangeResourcePriority);
     BSFixedString_ctor_2(self + 0x28, arData1);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arData2);
-    *reinterpret_cast<uint32_t*>(self + 0x30) = value4;
+    *reinterpret_cast<uint32_t*>(self + 0x30) = *reinterpret_cast<const uint32_t*>(arData2);
     return self;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject2_ctor_CombatBehaviorChangeResourcePriority
@@ -7463,8 +7460,7 @@ void CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc2_CombatBehaviorTar
 {
     const uint64_t callResult1 = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor((self + 0x39));
     const uint64_t callResult2 = CombatBehaviorTree_CombatBehaviorAttacker_operator_cast_Actor(self + 0x38);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    reinterpret_cast<HelperCallback_36>(value3)(callResult2, callResult1);
+    reinterpret_cast<HelperCallback_36>(*reinterpret_cast<const uint64_t*>(self + 0x30))(callResult2, callResult1);
     return;
 }
 }   // namespace ns_CombatBehaviorTreeValueNodeT_GetValue_CombatBehaviorFunc2_CombatBehaviorTarget

@@ -963,8 +963,7 @@ void BSTArray_ConstructDefaultItems_BGSInstancedQuestObjective(BSTArray_BGSInsta
 void BSTScatterTableKernel_ConstructEntry_SayOnceTimeStampStruct(uint64_t apEntry, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
     if (!(apEntry == 0)) {
-        const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aKey);
-        *reinterpret_cast<uint32_t*>(apEntry) = value1;
+        *reinterpret_cast<uint32_t*>(apEntry) = *reinterpret_cast<const uint32_t*>(aKey);
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(aValue);
         *reinterpret_cast<uint64_t*>(apEntry + 0x10) = apNext;
         *reinterpret_cast<uint64_t*>(apEntry + 0x4) = value3;
@@ -979,8 +978,7 @@ void BSTScatterTableKernel_ConstructEntry_TESQuest(void* apEntry, void* apNext, 
         void* ptr = *(void**)aKey;
         *(void**)apEntry = ptr;
 
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
         *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }

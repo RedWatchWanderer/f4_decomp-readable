@@ -1444,12 +1444,9 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 uint64_t CombatBehaviorFlyingAttack_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value131);
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value431);
-    const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value551);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x8));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x10));
     AITimer_SaveGame(self + 0x24, apSaveGameBuffer);
     const float value791 = *reinterpret_cast<const float*>(self + 0x18);
     const float value841 = *reinterpret_cast<const float*>(self + 0x1c);
@@ -11216,8 +11213,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_CombatBehaviorGroundAttack_Save
     uint8_t* base = reinterpret_cast<uint8_t*>(offset + reinterpret_cast<uint64_t>(apThread->Stack.pBuffer));
     void* value = *reinterpret_cast<void**>(base);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value);
-    void* value2 = *reinterpret_cast<void**>(base + 8);
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value2);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(base + 8));
     AITimer_SaveGame(base + 0x10, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorGroundAttack_SaveGame

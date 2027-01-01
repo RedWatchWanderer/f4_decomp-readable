@@ -2369,28 +2369,23 @@ struct ObservedLayout1 {
 uint64_t PowerArmor_lambda_af355c13_operator_call(const ObservedLayout1* typed1, const ObservedLayout2* typed2)
 {
     if (!(reinterpret_cast<uintptr_t>(typed2) == 0)) {
-        const uint8_t value141 = typed2->cFormType;
-        if (!(value141 != 0x8f)) {
-            const uint32_t value201 = typed2->iFormFlags;
-            if (!((static_cast<uint8_t>((value201 >> 5)) & 1) != 0)) {
+        if (!(typed2->cFormType != 0x8f)) {
+            if (!((static_cast<uint8_t>((typed2->iFormFlags >> 5)) & 1) != 0)) {
                 const uint64_t value301 = typed2->field60;
                 if (!(value301 == 0)) {
-                    const uint64_t value391 = typed1->arMod;
-                    const uint32_t value421 = *reinterpret_cast<const uint32_t*>(value391 + 0x14);
+                    const uint32_t value421 = *reinterpret_cast<const uint32_t*>(typed1->arMod + 0x14);
                     const uint32_t value451 = *reinterpret_cast<const uint32_t*>(value301 + 0x14);
                     if (!(value451 != value421)) {
                         const uint64_t callResult541 = PowerArmor_GetFirstRequiredItem(reinterpret_cast<uintptr_t>(typed2), reinterpret_cast<uintptr_t>(typed2), value301);
                         if (!(callResult541 == 0)) {
-                            const uint64_t value641 = typed1->prequiredBoundObject;
-                            *reinterpret_cast<uint64_t*>(value641) = callResult541;
+                            *reinterpret_cast<uint64_t*>(typed1->prequiredBoundObject) = callResult541;
                         }
                     }
                 }
             }
         }
     }
-    const uint64_t value711 = typed1->prequiredBoundObject;
-    const uint64_t value771 = *reinterpret_cast<const uint64_t*>(value711);
+    const uint64_t value771 = *reinterpret_cast<const uint64_t*>(typed1->prequiredBoundObject);
     return static_cast<uint8_t>(value771 == static_cast<uint64_t>(0));
 }
 
@@ -4226,7 +4221,6 @@ uint32_t PowerArmor_lambda_e17eb040_operator_call(lambda_e17eb040* self, uint64_
     if (!(value701 == 0)) {
         const uint32_t atomicValue801 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value));
         if (!(atomicValue801 != 0)) {
-            const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value701);
             reinterpret_cast<NiRefObject*>(value701)->DeleteThis();
         }
     }
@@ -5436,7 +5430,6 @@ unsigned int PowerArmor_lambda_e35733d4_operator_call(Object* apThis, NiAVObject
 	Result1* powningFormIDExtra = NiObjectNET_GetExtraData(apObj, BSConnectPoint_ChildOrigin_TagS);
 	if (powningFormIDExtra)
 	{
-	Type3_0* v0 = apThis->pcoreMod->p0;
 	if (powningFormIDExtra->u28 == apThis->pcoreMod->p0->u14)
 	{
 	apObj->SetAppCulled(1);
@@ -5507,17 +5500,14 @@ uint64_t BipedAnim_RemovePart_BIPED_OBJECT(BipedAnim*, uint32_t, uint8_t);
 
 void RemoveArmorFromBiped(uint64_t arArmor, layout::BSTSmartPointer_BipedAnim* arspBiped)
 {
-    BipedAnim* value61 = arspBiped->pPtr;
-    if (value61 == 0) {
+    if (arspBiped->pPtr == 0) {
         return;
     } else {
         uint32_t i = 0;
         for (;;) {
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arArmor + 0x1e0);
             const uint64_t callResult421 = reinterpret_cast<DispatchInterface_2a*>(arArmor + 0x1e0)->FillsBipedSlot(i);
             if (!(static_cast<uint8_t>(callResult421) == 0)) {
-                BipedAnim* value491 = arspBiped->pPtr;
-                BipedAnim_RemovePart_BIPED_OBJECT(value491, i, 1);
+                BipedAnim_RemovePart_BIPED_OBJECT(arspBiped->pPtr, i, 1);
             }
             i = (i + 1);
             if (i < 0x2c) {
@@ -14653,8 +14643,7 @@ bool SetAddonTextureDegradeFunctor_operator_call(uint64_t arg1, uint64_t arArmor
 {
     const uint64_t parmorAddon = *reinterpret_cast<const uint64_t*>(arArmorAddon + 0x8);
     if (!(parmorAddon == 0)) {
-        const uint32_t value221 = *reinterpret_cast<const uint32_t*>(arg1);
-        const uint64_t callResult271 = TESObjectARMA_GetBipedTESModel(parmorAddon, value221);
+        const uint64_t callResult271 = TESObjectARMA_GetBipedTESModel(parmorAddon, *reinterpret_cast<const uint32_t*>(arg1));
         if (!(callResult271 == 0)) {
             const uint64_t callResult421 = DemandAndSetTextureDegrade(callResult271, 0);
             *reinterpret_cast<uint8_t*>(arg1 + 0x4) = static_cast<uint8_t>(callResult421);

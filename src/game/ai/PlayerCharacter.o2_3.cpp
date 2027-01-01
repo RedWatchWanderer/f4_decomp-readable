@@ -2407,8 +2407,7 @@ struct SayOnceTimeStampStruct
 void BSTScatterTableDefaultKVStorage_unsigned_int_SayOnceTimeStampStruct_Set_PlayerCharacter(BSTScatterTableDefaultKVStorage* apThis, Arg1* aKey, SayOnceTimeStampStruct* aValue)
 {
 	apThis->Key = aKey->u0;
-	unsigned __int64 v0 = aValue->u0;
-	apThis->Value = v0;
+	apThis->Value = aValue->u0;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_SayOnceTimeStampStruct_Set_PlayerCharacter
 
@@ -2436,8 +2435,7 @@ struct Object
 void BSTScatterTableDefaultKVStorage_unsigned_int_SayOnceTimeStampStruct_Set_PlayerCharacter_2(Object* apThis, BSTScatterTableDefaultKVStorage* aRhs)
 {
 	apThis->Key = aRhs->Key;
-	unsigned __int64 v0 = aRhs->Value;
-	apThis->Value = v0;
+	apThis->Value = aRhs->Value;
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_SayOnceTimeStampStruct_Set_PlayerCharacter_2
 

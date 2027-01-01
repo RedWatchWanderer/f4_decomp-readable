@@ -1104,12 +1104,9 @@ struct FadeNodeListT   // the members used here
 void FadeNodeListT_NiPointer_BSFadeNode_DetachFence(FadeNodeListT* self, uint64_t arIter)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arIter);
-    NiTListItem* value61 = self->m_pkHead;
-    if (!(value1 != reinterpret_cast<uint64_t>(value61))) {
-        const uint64_t value111 = *reinterpret_cast<const uint64_t*>(value1);
-        *reinterpret_cast<uint64_t*>(arIter) = value111;
-        NiTListItem* value171 = self->m_pkHead;
-        NiTListItem* value201 = value171->m_pkNext;
+    if (!(value1 != reinterpret_cast<uint64_t>(self->m_pkHead))) {
+        *reinterpret_cast<uint64_t*>(arIter) = *reinterpret_cast<const uint64_t*>(value1);
+        NiTListItem* value201 = self->m_pkHead->m_pkNext;
         self->m_pkHead = value201;
         if (!(value201 == 0)) {
             value201->m_pkPrev = nullptr;
@@ -1117,8 +1114,7 @@ void FadeNodeListT_NiPointer_BSFadeNode_DetachFence(FadeNodeListT* self, uint64_
             self->m_pkTail = nullptr;
         }
     } else {
-        NiTListItem* value491 = self->m_pkTail;
-        if (!(value1 != reinterpret_cast<uint64_t>(value491))) {
+        if (!(value1 != reinterpret_cast<uint64_t>(self->m_pkTail))) {
             *reinterpret_cast<uint64_t*>(arIter) = static_cast<uint64_t>(0);
             const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
             self->m_pkTail = reinterpret_cast<NiTListItem*>(value601);

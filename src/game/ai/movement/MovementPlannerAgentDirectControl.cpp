@@ -1022,8 +1022,7 @@ void MovementVector::SetEulerAnglesAndSpeed(const NiPoint3& arEulerAngles, float
 {
 	EulerAngles_x = arEulerAngles.x;
 	EulerAngles_y = arEulerAngles.y;
-	unsigned int v0 = arEulerAngles.z;
-	EulerAngles_z = v0;
+	EulerAngles_z = arEulerAngles.z;
 	fSpeed = afSpeed;
 }
 }   // namespace ns_MovementVector_SetEulerAnglesAndSpeed

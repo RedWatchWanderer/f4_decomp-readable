@@ -754,8 +754,7 @@ uint8_t BSShaderAccumulator_RegisterObject_Interface(uint64_t apAccumulator, uin
     const uint64_t callResult251 = BSPointerAllocator_Allocate((apAccumulator + 0x28));
     *reinterpret_cast<uint64_t*>(callResult251 + 0x10) = apGeometry;
     *reinterpret_cast<uint64_t*>(callResult251) = 0;
-    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(apAccumulator + 0x20);
-    *reinterpret_cast<uint64_t*>(callResult251 + 0x8) = value411;
+    *reinterpret_cast<uint64_t*>(callResult251 + 0x8) = *reinterpret_cast<const uint64_t*>(apAccumulator + 0x20);
     const uint64_t value491 = *reinterpret_cast<const uint64_t*>(apAccumulator + 0x20);
     if (!(value491 == 0)) {
         *reinterpret_cast<uint64_t*>(value491) = callResult251;

@@ -1998,7 +1998,6 @@ void ImageSpaceManager::ShutdownGeometry()
         spScreenTriShape = 0;
         const uint32_t atomicValue301 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue301 != 0)) {
-            const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
     }
@@ -2007,7 +2006,6 @@ void ImageSpaceManager::ShutdownGeometry()
         spPartialScreenTriShape = 0;
         const uint32_t atomicValue591 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value));
         if (!(atomicValue591 != 0)) {
-            const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value421);
             reinterpret_cast<DispatchInterface_44*>(value421)->DeleteThis();
         }
     }
@@ -2016,7 +2014,6 @@ void ImageSpaceManager::ShutdownGeometry()
         spDynamicScreenTriShape = 0;
         const uint32_t atomicValue881 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value711)->value));
         if (!(atomicValue881 != 0)) {
-            const uint64_t value941 = *reinterpret_cast<const uint64_t*>(value711);
             reinterpret_cast<DispatchInterface_61*>(value711)->DeleteThis();
         }
     }
@@ -2051,7 +2048,6 @@ void ImageSpaceManager_PrepareEndOfFrameEffects(uint64_t self)
         const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self + 0x18);
         const uint64_t value521 = *reinterpret_cast<const uint64_t*>(loopValue2 + value481);
         if (!(value521 == 0)) {
-            const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value521);
             const uint64_t callResult641 = reinterpret_cast<ImageSpaceEffect*>(value521)->IsActive();
             if (!(static_cast<uint8_t>(callResult641) == 0)) {
                 ImageSpaceManager_iActiveEffectsCount = (ImageSpaceManager_iActiveEffectsCount + 1);
@@ -11561,17 +11557,15 @@ __int64 BSImagespaceShaderRadialBlurHigh_ctor(__int64 obj)
     unsigned int pixelConstantNamesA_iAllocSize = *(int *)&((fields::BSImagespaceShaderRadialBlurHigh *)obj)->PixelConstantNamesA_iAllocSize;
     unsigned int value5 = *(int*)(ptr + 8);
     __int64 value6 = (__int64)&locals;
-    __int64 value7 = ptr + 16;
     unsigned int value8 = pixelConstantNamesA_iAllocSize > value3 ? pixelConstantNamesA_iAllocSize : value3;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    BSTArrayBase_SetAllocSize(value7, value6, value5, value8, 8);
+    BSTArrayBase_SetAllocSize(ptr + 16, value6, value5, value8, 8);
     unsigned int value9 = *(int*)(ptr + 8);
     __int64 value10 = (__int64)&locals;
-    __int64 value11 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    unsigned int addUninitialized = BSTArrayBase_AddUninitialized(value11, value10, value9, 8);
+    unsigned int addUninitialized = BSTArrayBase_AddUninitialized(ptr + 16, value10, value9, 8);
     if (addUninitialized != -1) {
         ptr2 = *(__int64*)ptr + ((__int64)addUninitialized << 3);
         if (ptr2 != 0) {
@@ -11580,10 +11574,9 @@ __int64 BSImagespaceShaderRadialBlurHigh_ctor(__int64 obj)
     }
     unsigned int value13 = *(int*)(ptr + 8);
     __int64 value14 = (__int64)&locals;
-    __int64 value15 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    unsigned int addUninitialized2 = BSTArrayBase_AddUninitialized(value15, value14, value13, 8);
+    unsigned int addUninitialized2 = BSTArrayBase_AddUninitialized(ptr + 16, value14, value13, 8);
     if (addUninitialized2 != -1) {
         ptr3 = *(__int64*)ptr + ((__int64)addUninitialized2 << 3);
         if (ptr3 != 0) {
@@ -11593,10 +11586,9 @@ __int64 BSImagespaceShaderRadialBlurHigh_ctor(__int64 obj)
     __int64 ptr4 = obj + 528;
     __int64 value17 = (__int64)&locals;
     unsigned int value18 = *(int*)(ptr4 + 8);
-    __int64 value19 = ptr4 + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr4;
-    unsigned int addUninitialized3 = BSTArrayBase_AddUninitialized(value19, value17, value18, 8);
+    unsigned int addUninitialized3 = BSTArrayBase_AddUninitialized(ptr4 + 16, value17, value18, 8);
     if (addUninitialized3 != -1) {
         ptr5 = *(__int64*)ptr4 + ((__int64)addUninitialized3 << 3);
         if (ptr5 != 0) {
@@ -11643,17 +11635,15 @@ __int64 BSImagespaceShaderRadialBlurMedium_ctor(__int64 obj)
     unsigned int pixelConstantNamesA_iAllocSize = *(int *)&((fields::BSImagespaceShaderRadialBlurMedium *)obj)->PixelConstantNamesA_iAllocSize;
     unsigned int value5 = *(int*)(ptr + 8);
     __int64 value6 = (__int64)&locals;
-    __int64 value7 = ptr + 16;
     unsigned int value8 = pixelConstantNamesA_iAllocSize > value3 ? pixelConstantNamesA_iAllocSize : value3;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    BSTArrayBase_SetAllocSize(value7, value6, value5, value8, 8);
+    BSTArrayBase_SetAllocSize(ptr + 16, value6, value5, value8, 8);
     unsigned int value9 = *(int*)(ptr + 8);
     __int64 value10 = (__int64)&locals;
-    __int64 value11 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    unsigned int addUninitialized = BSTArrayBase_AddUninitialized(value11, value10, value9, 8);
+    unsigned int addUninitialized = BSTArrayBase_AddUninitialized(ptr + 16, value10, value9, 8);
     if (addUninitialized != -1) {
         ptr2 = *(__int64*)ptr + ((__int64)addUninitialized << 3);
         if (ptr2 != 0) {
@@ -11662,10 +11652,9 @@ __int64 BSImagespaceShaderRadialBlurMedium_ctor(__int64 obj)
     }
     unsigned int value13 = *(int*)(ptr + 8);
     __int64 value14 = (__int64)&locals;
-    __int64 value15 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    unsigned int addUninitialized2 = BSTArrayBase_AddUninitialized(value15, value14, value13, 8);
+    unsigned int addUninitialized2 = BSTArrayBase_AddUninitialized(ptr + 16, value14, value13, 8);
     if (addUninitialized2 != -1) {
         ptr3 = *(__int64*)ptr + ((__int64)addUninitialized2 << 3);
         if (ptr3 != 0) {
@@ -11675,10 +11664,9 @@ __int64 BSImagespaceShaderRadialBlurMedium_ctor(__int64 obj)
     __int64 ptr4 = obj + 528;
     __int64 value17 = (__int64)&locals;
     unsigned int value18 = *(int*)(ptr4 + 8);
-    __int64 value19 = ptr4 + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr4;
-    unsigned int addUninitialized3 = BSTArrayBase_AddUninitialized(value19, value17, value18, 8);
+    unsigned int addUninitialized3 = BSTArrayBase_AddUninitialized(ptr4 + 16, value17, value18, 8);
     if (addUninitialized3 != -1) {
         ptr5 = *(__int64*)ptr4 + ((__int64)addUninitialized3 << 3);
         if (ptr5 != 0) {
@@ -18428,17 +18416,13 @@ extern __declspec(thread) uint64_t BSGraphics_pContext;
 void BSGraphics_Renderer_FlushConstantGroup(uint64_t self, ConstantGroup* apConstantGroup1, ConstantGroup* apConstantGroup2)
 {
     BSGraphics_CheckCurrentThread();
-    ID3D11Buffer* value261 = apConstantGroup1->pBuffer;
-    if (!(value261 == 0)) {
+    if (!(apConstantGroup1->pBuffer == 0)) {
         const uint64_t value611 = BSGraphics_pContext;
-        const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value611);
-        reinterpret_cast<ID3D11DeviceContext*>(value611)->Unmap(reinterpret_cast<uint64_t>(value261), 0);
+        reinterpret_cast<ID3D11DeviceContext*>(value611)->Unmap(reinterpret_cast<uint64_t>(apConstantGroup1->pBuffer), 0);
     }
-    ID3D11Buffer* value711 = apConstantGroup2->pBuffer;
-    if (!(value711 == 0)) {
+    if (!(apConstantGroup2->pBuffer == 0)) {
         const uint64_t value951 = BSGraphics_pContext;
-        const uint64_t value991 = *reinterpret_cast<const uint64_t*>(value951);
-        reinterpret_cast<DispatchInterface_66*>(value951)->Unmap(reinterpret_cast<uint64_t>(value711), 0);
+        reinterpret_cast<DispatchInterface_66*>(value951)->Unmap(reinterpret_cast<uint64_t>(apConstantGroup2->pBuffer), 0);
     }
 }
 }   // namespace ns_BSGraphics_Renderer_FlushConstantGroup

@@ -454,14 +454,11 @@ extern float fWarningTimer_uValue_str;
 
 void PlayerCharacter_ModPickPocketWarning(layout::PlayerCharacter* self)
 {
-    const float value1 = -1.0f;
     self->iNumberofPickpocketWarnings = (self->iNumberofPickpocketWarnings + 1);
-    const float value141 = self->fPickPocketWarningTimer;
-    if (value1 != value141) {
+    if (-1.0f != self->fPickPocketWarningTimer) {
         return;
     } else {
-        const float value231 = fWarningTimer_uValue_str;
-        self->fPickPocketWarningTimer = value231;
+        self->fPickPocketWarningTimer = fWarningTimer_uValue_str;
         return;
     }
 }

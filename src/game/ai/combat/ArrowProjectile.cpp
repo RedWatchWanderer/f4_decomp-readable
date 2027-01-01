@@ -253,9 +253,8 @@ uint64_t ArrowProjectile_dtor(uint64_t self)
     if ((static_cast<uint8_t>((value12 >> 1)) & 1) != 0) {
         return MissileProjectile_dtor(self);
     }
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(self + 0x2c0);
     const uint64_t value14 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
-    const uint64_t callResult2 = BGSCreatedObjectManager_DecrementRef(value14, value13);
+    const uint64_t callResult2 = BGSCreatedObjectManager_DecrementRef(value14, *reinterpret_cast<const uint64_t*>(self + 0x2c0));
     return MissileProjectile_dtor(self);
 }
 }   // namespace ns_ArrowProjectile_dtor

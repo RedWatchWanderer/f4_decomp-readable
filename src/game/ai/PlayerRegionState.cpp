@@ -76,8 +76,7 @@ uint64_t PlayerRegionState_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PlayerRegionState_vftable_BGSActorCellEvent);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(PlayerRegionState_vftable_BGSHotloadCompletedEvent);
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink(value3, self + 0x8);
+    BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_TESDataHandler, self + 0x8);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x70);
     if (value5 == 0) {
         const uint64_t callResult2 = PlayerRegionState_Data_dtor(self + 0x18);

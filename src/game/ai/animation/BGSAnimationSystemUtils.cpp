@@ -4996,13 +4996,10 @@ uint32_t BSTObjectArena_Add_BSTTuple_BSFixedString_bool_SubgraphIdentifier(layou
         BSFixedString_ctor_3(callResult1, amValue);
         const uint8_t value3 = *reinterpret_cast<const uint8_t*>(amValue + 0x8);
         *reinterpret_cast<uint8_t*>(callResult1 + 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value3));
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(amValue + 0x10);
-        *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = value5;
-        const uint32_t value7 = self->Size;
-        return (value7 - 1);
+        *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = *reinterpret_cast<const uint64_t*>(amValue + 0x10);
+        return (self->Size - 1);
     }
-    const uint32_t value2 = self->Size;
-    return (value2 - 1);
+    return (self->Size - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_BSFixedString_bool_SubgraphIdentifier
 
@@ -5715,8 +5712,7 @@ uint32_t BSTScatterTableDefaultHashPolicy_short_Hash(uint64_t self, uint64_t aKe
     uint32_t outputValue1;
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(aKey);
     BSCRC32_GenerateCRC_2(reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(value1), 0);
-    const uint32_t value3 = outputValue1;
-    return value3;
+    return outputValue1;
 }
 }   // namespace ns_BSTScatterTableDefaultHashPolicy_short_Hash
 

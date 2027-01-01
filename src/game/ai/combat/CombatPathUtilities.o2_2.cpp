@@ -9895,12 +9895,9 @@ void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFollow(char* self
 {
     CombatPathingRequest_CopyTo(self);
     CombatPathingGoalPolicyFollow_operator_assign((apRequest + 0x168), (self + 0x168));
-    char* v3 = *reinterpret_cast<char**>((self + 0x1D0));
-    *reinterpret_cast<char**>((apRequest + 0x1D0)) = v3;
-    char* v4 = *reinterpret_cast<char**>((self + 0x1D8));
-    *reinterpret_cast<char**>((apRequest + 0x1D8)) = v4;
-    char* v5 = *reinterpret_cast<char**>((self + 0x1E0));
-    *reinterpret_cast<char**>((apRequest + 0x1E0)) = v5;
+    *reinterpret_cast<char**>((apRequest + 0x1D0)) = *reinterpret_cast<char**>((self + 0x1D0));
+    *reinterpret_cast<char**>((apRequest + 0x1D8)) = *reinterpret_cast<char**>((self + 0x1D8));
+    *reinterpret_cast<char**>((apRequest + 0x1E0)) = *reinterpret_cast<char**>((self + 0x1E0));
 }
 
 // @f4 0x14121dac0  bssystem/bstcreatefactory.h:110
@@ -10212,8 +10209,7 @@ extern char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRe
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover()
 {
-    int value1 = MemoryManager_Instance_uiinitFence;
-    if (value1 != 2) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     char* result3 = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xF0, 0, false));
@@ -10711,8 +10707,7 @@ extern char CombatPathT_vftable_69[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathUtilities_2()
 {
-    int value1 = MemoryManager_Instance_uiinitFence;
-    if (value1 != 2) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     char* result3 = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140, 0, false));
@@ -11015,8 +11010,7 @@ extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestHo
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestHover()
 {
-    int value1 = MemoryManager_Instance_uiinitFence;
-    if (value1 != 2) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     char* result3 = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xB8, 0, false));
@@ -11533,8 +11527,7 @@ extern char CombatPathT_vftable_67[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatPath_CombatPathUtilities_2()
 {
-    int value1 = MemoryManager_Instance_uiinitFence;
-    if (value1 != 2) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     char* result3 = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x108, 0, false));

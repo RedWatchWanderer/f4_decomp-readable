@@ -478,8 +478,7 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 void CombatBehaviorContextHide_Enter(CombatBehaviorContextHide* self)
 {
-    const uint64_t value331 = CombatBehaviorController_pCurrentThread;
-    const uint64_t value371 = *reinterpret_cast<const uint64_t*>(value331 + 0x158);
+    const uint64_t value371 = *reinterpret_cast<const uint64_t*>(CombatBehaviorController_pCurrentThread + 0x158);
     const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value371 + 0x68);
     const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value441 + 0x48);
     const float callResult541 = CombatState_GetUnreachableTargetDistance(value481, 0);
@@ -5008,8 +5007,7 @@ void CombatBlackboardUtilities_LoadObject_TESObjectREFR(uint64_t apLoadGameBuffe
     uint32_t outputValue1;
     outputValue1 = 0;
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value3 = outputValue1;
-    const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
+    const uint64_t callResult2 = TESForm_GetFormByNumericID(outputValue1);
     const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(arObject) = callResult3;
 }
@@ -6911,25 +6909,19 @@ extern unsigned char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_Com
 uint64_t CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(CombatPathT* self, uint64_t apActor, CombatPathRequestGeneric* arRequest, uint64_t arDestination, uint64_t aParameters)
 {
     CombatSharedPathT_CombatCoveredPath_ctor_Actor(reinterpret_cast<uint64_t>(self), apActor, aParameters);
-    CombatPathingRequest* value261 = arRequest->spRequest.pPtr;
-    self->spRequest.pPtr = value261;
-    CombatPathingRequest* value361 = arRequest->spRequest.pPtr;
-    if (!(value361 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value361)->value);
+    self->spRequest.pPtr = arRequest->spRequest.pPtr;
+    if (!(arRequest->spRequest.pPtr == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arRequest->spRequest.pPtr)->value);
     }
-    CombatNavmeshSearch* value481 = arRequest->GoalData.pSearch;
-    self->GoalData.pSearch = value481;
-    CombatCoverSearch* value591 = arRequest->GoalData.spCoverSearch.m_pObject;
-    self->GoalData.spCoverSearch.m_pObject = value591;
+    self->GoalData.pSearch = arRequest->GoalData.pSearch;
+    self->GoalData.spCoverSearch.m_pObject = arRequest->GoalData.spCoverSearch.m_pObject;
     CombatCoverSearch* value701 = arRequest->GoalData.spCoverSearch.m_pObject;
     if (!(value701 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value701)->value);
     }
     self->GoalData.spCoverSearch.m_pObject = value701;
-    CombatNavmeshSearch* value901 = arRequest->SearchData.pSearch;
-    self->SearchData.pSearch = value901;
-    CombatPathingRequest* value1011 = arRequest->SearchData.pRequest;
-    self->SearchData.pRequest = value1011;
+    self->SearchData.pSearch = arRequest->SearchData.pSearch;
+    self->SearchData.pRequest = arRequest->SearchData.pRequest;
     const uint64_t value1121 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(arRequest) + 0x28);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0xf8) = value1121;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover);
@@ -7264,25 +7256,19 @@ extern unsigned char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGene
 uint64_t CombatPathT_ctor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover_CombatBehaviorFlee(CombatPathT* self, uint64_t apActor, CombatPathRequestGeneric* arRequest, uint64_t arDestination, uint64_t aParameters)
 {
     CombatCoveredPath_ctor_Actor(reinterpret_cast<uint64_t>(self), apActor, aParameters);
-    CombatPathingRequest* value261 = arRequest->spRequest.pPtr;
-    self->spRequest.pPtr = value261;
-    CombatPathingRequest* value331 = arRequest->spRequest.pPtr;
-    if (!(value331 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value331)->value);
+    self->spRequest.pPtr = arRequest->spRequest.pPtr;
+    if (!(arRequest->spRequest.pPtr == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arRequest->spRequest.pPtr)->value);
     }
-    CombatNavmeshSearch* value451 = arRequest->GoalData.pSearch;
-    self->GoalData.pSearch = value451;
-    CombatCoverSearch* value561 = arRequest->GoalData.spCoverSearch.m_pObject;
-    self->GoalData.spCoverSearch.m_pObject = value561;
+    self->GoalData.pSearch = arRequest->GoalData.pSearch;
+    self->GoalData.spCoverSearch.m_pObject = arRequest->GoalData.spCoverSearch.m_pObject;
     CombatCoverSearch* value671 = arRequest->GoalData.spCoverSearch.m_pObject;
     if (!(value671 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value671)->value);
     }
     self->GoalData.spCoverSearch.m_pObject = value671;
-    CombatNavmeshSearch* value871 = arRequest->SearchData.pSearch;
-    self->SearchData.pSearch = value871;
-    CombatPathingRequest* value981 = arRequest->SearchData.pRequest;
-    self->SearchData.pRequest = value981;
+    self->SearchData.pSearch = arRequest->SearchData.pSearch;
+    self->SearchData.pRequest = arRequest->SearchData.pRequest;
     const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(arRequest) + 0x28);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0xa0) = value1091;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatPathT_vftable_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover);

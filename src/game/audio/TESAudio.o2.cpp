@@ -42,12 +42,10 @@ void BSTSmartPointerIntrusiveRefCount_TESAudio_RepeaterData_Release(RepeaterData
     if (apPtr != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(apPtr));
         if (interlockedDecrement == 0) {
-            uint32_t value2 = apPtr->CurrSound.iSoundID;
-            if (value2 != 0xFFFFFFFF) {
+            if (apPtr->CurrSound.iSoundID != 0xFFFFFFFF) {
                 BSSoundHandle_FadeOutAndRelease((reinterpret_cast<char*>(&apPtr->CurrSound)), 0x1F4);
             }
-            int value4 = MemoryManager_Instance_uiinitFence;
-            if (value4 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(apPtr), false);
@@ -1862,8 +1860,7 @@ unsigned short BSAudioUtil_ClampAttenDecibels(float);
 
 void TESAudio_DuckingMgmt_AttenInstancedIni_UpdateCachedVal(Object* apThis, Arg1* arSetting)
 {
-	float v0 = arSetting->f8 * -1.0f;
-	unsigned short clampAttenDecibels = BSAudioUtil_ClampAttenDecibels(v0);
+	unsigned short clampAttenDecibels = BSAudioUtil_ClampAttenDecibels(arSetting->f8 * -1.0f);
 	unsigned __int64 v1 = clampAttenDecibels;
 	apThis->CachedVal = (unsigned short)v1;
 }

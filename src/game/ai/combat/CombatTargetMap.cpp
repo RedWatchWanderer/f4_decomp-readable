@@ -345,8 +345,7 @@ void CombatTargetLocation_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, self + 0x14);
     CombatTargetLocationAngle_LoadGame(self + 0x18, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x28, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
-    const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_CombatTargetMap;
-    CombatTargetMap_ReserveTarget_CombatTargetLocation(value5, self);
+    CombatTargetMap_ReserveTarget_CombatTargetLocation(BSTSingletonSDMBase_pinstanceS_CombatTargetMap, self);
 }
 }   // namespace ns_CombatTargetLocation_LoadGame
 
@@ -1595,12 +1594,9 @@ uint8_t CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation(layout::Combat
         *reinterpret_cast<uint32_t*>(arGoalLocation + 0x8) = value8;
         return 1;
     }
-    const uint32_t value2 = *reinterpret_cast<uint32_t*>(&self->Goal.Location.x);
-    *reinterpret_cast<uint32_t*>(arGoalLocation) = value2;
-    const uint32_t value4 = *reinterpret_cast<uint32_t*>(&self->Goal.Location.y);
-    *reinterpret_cast<uint32_t*>(arGoalLocation + 0x4) = value4;
-    const uint32_t value6 = *reinterpret_cast<uint32_t*>(&self->Goal.Location.z);
-    *reinterpret_cast<uint32_t*>(arGoalLocation + 0x8) = value6;
+    *reinterpret_cast<uint32_t*>(arGoalLocation) = *reinterpret_cast<uint32_t*>(&self->Goal.Location.x);
+    *reinterpret_cast<uint32_t*>(arGoalLocation + 0x4) = *reinterpret_cast<uint32_t*>(&self->Goal.Location.y);
+    *reinterpret_cast<uint32_t*>(arGoalLocation + 0x8) = *reinterpret_cast<uint32_t*>(&self->Goal.Location.z);
     return 1;
 }
 
@@ -1647,7 +1643,6 @@ void CombatPathingGoalPolicyFindTargetLocation_LoadGame(layout::CombatPathingGoa
             if (atomicValue441 != 0) {
                 return;
             } else {
-                const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value171);
                 reinterpret_cast<NiRefObject*>(value171)->DeleteThis();
                 return;
             }
@@ -3345,8 +3340,7 @@ unsigned __int64 CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager();
 void CombatObjectT_Load_CombatObject_CombatTargetLocationSearchResult(void*, Arg1* arpCombatObject)
 {
 	unsigned __int64 combatObjectSaveLoadManager = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager();
-	unsigned __int64 v0 = combatObjectSaveLoadManager;
-	arpCombatObject->u0 = v0;
+	arpCombatObject->u0 = combatObjectSaveLoadManager;
 }
 }   // namespace ns_CombatObjectT_Load_CombatObject_CombatTargetLocationSearchResult
 
@@ -9815,8 +9809,7 @@ void BSTScatterTableKernel_ConstructEntry_CombatTargetReservation(void* apEntry,
         int value = *(int*)aKey;
         *(int*)apEntry = value;
 
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
+        *(void**)((uint8_t*)apEntry + 8) = *(void**)aValue;
         *(void**)((uint8_t*)apEntry + 0x10) = apNext;
     }
 }

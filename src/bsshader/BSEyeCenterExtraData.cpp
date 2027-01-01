@@ -232,8 +232,7 @@ extern unsigned char NiFloatsExtraData_vftable[];
 uint64_t BSEyeCenterExtraData_dtor(BSEyeCenterExtraData* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiFloatsExtraData_vftable);
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->m_pfValue);
-    NiFree_NiMemoryDefines(value2);
+    NiFree_NiMemoryDefines(reinterpret_cast<uint64_t>(self->m_pfValue));
     self->m_pfValue = nullptr;
     return NiExtraData_dtor(reinterpret_cast<uint64_t>(self));
 }

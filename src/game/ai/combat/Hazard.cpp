@@ -705,8 +705,7 @@ void Hazard_Kill(uint64_t self)
         return;
     }
     *reinterpret_cast<uint32_t*>(self + 0x148) = (value1 | 8);
-    const uint64_t value3 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueKillHazard(value3, self);
+    TaskQueueInterface_QueueKillHazard(TaskQueueInterface_pInstance, self);
     return;
 }
 
@@ -1021,10 +1020,8 @@ void Hazard_InitItemImpl(uint64_t self)
     const uint64_t callResult2 = RTDynamicCast(value2, 0, reinterpret_cast<uintptr_t>(TESBoundObject_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSHazard_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint32_t*>(self + 0x120) = 0xbf800000u;
     *reinterpret_cast<uint64_t*>(self + 0x130) = callResult2;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(callResult2 + 0xc4);
-    *reinterpret_cast<uint32_t*>(self + 0x128) = value6;
-    const uint64_t value8 = BSTSingletonSDMBase_pinstanceS_Hazard;
-    Hazard_Manager_Add(value8, self);
+    *reinterpret_cast<uint32_t*>(self + 0x128) = *reinterpret_cast<const uint32_t*>(callResult2 + 0xc4);
+    Hazard_Manager_Add(BSTSingletonSDMBase_pinstanceS_Hazard, self);
 }
 }   // namespace ns_Hazard_InitItemImpl
 
@@ -2544,8 +2541,7 @@ extern float fLastSpawnTime;
 
 void SetLastSpawnTime(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-    const float systemTimeClock = ProcessLists_GetSystemTimeClock(value1, arg2, arg3, arg4);
+    const float systemTimeClock = ProcessLists_GetSystemTimeClock(BSTSingletonSDMBase_pinstanceS_ProcessLists, arg2, arg3, arg4);
     fLastSpawnTime = systemTimeClock;
 }
 }   // namespace ns_SetLastSpawnTime

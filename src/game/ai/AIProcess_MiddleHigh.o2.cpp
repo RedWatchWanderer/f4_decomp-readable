@@ -967,9 +967,8 @@ void BSTArray_EquippedItem_BSTArrayHeapAllocator_dtor(BSTArray_EquippedItem* apA
         if (apArg1->iSize != 0)
         {
             void* value = &apArg1->pBuffer->Item_spInstanceData;
-            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 if (cur->m18 != 0)

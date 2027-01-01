@@ -327,12 +327,10 @@ uint64_t BSScript_Variable_Cleanup(uint64_t);
 
 void BSScript_Struct_DestructVariables(Struct* self)
 {
-    const uint8_t value61 = self->bConstructed;
-    if (value61 == 0) {
+    if (self->bConstructed == 0) {
         return;
     } else {
-        layout::BSScript_StructTypeInfo* value151 = self->pType.pPtr;
-        const uint32_t uicount = value151->VariablesA.iSize;
+        const uint32_t uicount = self->pType.pPtr->VariablesA.iSize;
         if (uicount == 0) {
             self->bConstructed = false;
             return;
@@ -990,8 +988,7 @@ extern unsigned __int64 uiTerminatorLenC;
 
 void init_BSScript_uiTerminatorLenC()
 {
-	unsigned __int64 v0 = uiEllipsisLenC + 2;
-	uiTerminatorLenC = v0;
+	uiTerminatorLenC = uiEllipsisLenC + 2;
 }
 
 // @f4 0x142c078e0

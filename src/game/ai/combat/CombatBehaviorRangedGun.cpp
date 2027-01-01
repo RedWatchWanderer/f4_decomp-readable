@@ -1180,12 +1180,9 @@ uint64_t AITimer_SaveGame(uint64_t, uint64_t);
 void CombatBehaviorContextGun_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextGun();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value4);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value6);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x10));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x18));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x20));
     BGSObjectInstance_SaveGame_BGSSaveFormBuffer(self + 0x28, apSaveGameBuffer);
     BGSEquipIndex_SaveGame(self + 0x38, apSaveGameBuffer);
     AITimer_SaveGame(self, apSaveGameBuffer);
@@ -4024,12 +4021,9 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorGunReloadBehindCover(layout:
     }
     CombatBehaviorEventSink_ctor_CombatBehaviorGunReload((static_cast<uint64_t>(value3) + value7) + 0x1);
     *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x8) = 0;
-    const float value10 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(value3) + value7) + 0x10) = value10;
-    const float value12 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(value3) + value7) + 0x14) = value12;
-    const float value14 = NiPoint3_ZERO_z;
-    *reinterpret_cast<float*>((static_cast<uint64_t>(value3) + value7) + 0x18) = value14;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(value3) + value7) + 0x10) = NiPoint3_ZERO;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(value3) + value7) + 0x14) = NiPoint3_ZERO_y;
+    *reinterpret_cast<float*>((static_cast<uint64_t>(value3) + value7) + 0x18) = NiPoint3_ZERO_z;
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorGunReloadBehindCover
@@ -9487,13 +9481,11 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorLoopFallbackSelecto
     const uint32_t value191 = apThread->uiStackPosition;
     const uint64_t value251 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
     const uint32_t value281 = *reinterpret_cast<const uint32_t*>(static_cast<uint64_t>(value191) + value251 + 0x4);
-    const uint32_t value381 = apSaveGameBuffer->iBufferSize;
-    if (!((value151 + 4) <= value381)) {
+    if (!((value151 + 4) <= apSaveGameBuffer->iBufferSize)) {
         BGSSaveGameBuffer_ExpandBuffer(reinterpret_cast<uint64_t>(apSaveGameBuffer), (value151 + 4));
     }
-    const uint32_t value541 = apSaveGameBuffer->iBufferPosition;
     const uint64_t value571 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
-    *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value541) + value571) = value281;
+    *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(apSaveGameBuffer->iBufferPosition) + value571) = value281;
     apSaveGameBuffer->iBufferPosition = (value151 + 4);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorLoopFallbackSelector

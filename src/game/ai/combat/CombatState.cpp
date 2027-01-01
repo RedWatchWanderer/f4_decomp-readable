@@ -139,7 +139,6 @@ void CombatUnreachableTarget_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     const uint64_t callResult2 = reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
     if (static_cast<uint8_t>(callResult2) < 8) {
         const uint64_t callResult3 = BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x20, 4, 4);
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apLoadGameBuffer);
         const uint64_t callResult4 = reinterpret_cast<DispatchInterface_4f*>(apLoadGameBuffer)->GetVersion();
         if (static_cast<uint8_t>(callResult4) < 8) {
             return;
@@ -1352,8 +1351,7 @@ uint8_t CombatState_BoostConfidence(layout::CombatState* self)
     const uint8_t value91 = self->cCurrentConfidence;
     if (!(static_cast<uint8_t>(static_cast<uint32_t>(value91)) >= 4)) {
         const float callResult181 = TESAIForm_GetConfidenceLevel_uchar(static_cast<uint8_t>(static_cast<uint32_t>(value91)));
-        const float value231 = 100.0f;
-        if (!(callResult181 >= value231)) {
+        if (!(callResult181 >= 100.0f)) {
             self->cCurrentConfidence = (self->cCurrentConfidence + 1);
             return 1;
         } else {
@@ -1609,7 +1607,6 @@ bool CombatState::CheckShouldFlee()
     bool bresult;
     NiRefObject* sub2;
     long result5;
-    void* result6;
     if (pCombatController->hTarget != 0)
     {
         tmp = pCombatController->hAttacker;
@@ -1657,7 +1654,7 @@ bool CombatState::CheckShouldFlee()
             result5 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
             if (((result5 - 1) & 0x3ff) == 0)
             {
-                result6 = sub2->DeleteThis();
+                sub2->DeleteThis();
             }
         }
         return bresult;
@@ -1671,11 +1668,7 @@ extern uint32_t HidingBlackboardFlag_uiFlag;
 
 bool CombatState_IsHiding(layout::CombatState* self)
 {
-    CombatController* value1 = self->pCombatController;
-    CombatBlackboard* value2 = value1->pCombatBlackboard;
-    const uint32_t value3 = value2->uiFlags;
-    const uint32_t value4 = HidingBlackboardFlag_uiFlag;
-    return (value4 & value3) > 0;
+    return (HidingBlackboardFlag_uiFlag & self->pCombatController->pCombatBlackboard->uiFlags) > 0;
 }
 
 // @f4 0x14108e730  game/ai/combat/CombatState.cpp:670

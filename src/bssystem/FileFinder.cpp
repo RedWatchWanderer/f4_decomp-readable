@@ -161,22 +161,12 @@ void FileFinder_DeleteFileNameList(Object* apFilenameList)
     void* pfilename;
     void* value;
     void* result;
-    void* result2;
     BSSimpleList_char_ptr* value5;
     Object2* value6;
-    void* value7;
-    void* result3;
-    void* result4;
-    void* result5;
     void* value17;
     void* value13;
-    void* result6;
-    void* result7;
-    void* result8;
     if (apFilenameList->m0 != 0)
     {
-        void* value11;
-        void* value12;
         do
         {
             if (!(apFilenameList->m0->m_pkNext != 0 || apFilenameList->m0->m_item != 0))
@@ -190,37 +180,34 @@ void FileFinder_DeleteFileNameList(Object* apFilenameList)
                 result = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 pfilename = value;
             }
-            result2 = MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pfilename, 0);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pfilename, 0);
             if (apFilenameList->m0->m_pkNext != 0)
             {
                 value5 = apFilenameList->m0->m_pkNext;
                 value6 = apFilenameList->m0;
                 apFilenameList->m0->m_pkNext = (BSSimpleList_char_ptr*)apFilenameList->m0->m_pkNext->m_pkNext;
                 value6->m_item = value5->m_item;
-                value7 = value5->m_item;
                 value5->m_pkNext = 0;
-                result3 = BSSimpleList_char_dtor_FileFinder(value5);
+                BSSimpleList_char_dtor_FileFinder(value5);
                 if (MemoryManager_Instance_uiinitFence != 2)
                 {
-                    result4 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 }
-                result5 = MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
+                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
                 continue;
             }
-            value11 = apFilenameList->m0->m_pkNext;
-            value12 = apFilenameList->m0;
             apFilenameList->m0->m_item = 0;
         } while (1);
         value17 = apFilenameList->m0;
         if (apFilenameList->m0 != 0)
         {
             value13 = apFilenameList->m0;
-            result6 = BSSimpleList_char_dtor_FileFinder(apFilenameList->m0);
+            BSSimpleList_char_dtor_FileFinder(apFilenameList->m0);
             if (MemoryManager_Instance_uiinitFence != 2)
             {
-                result7 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            result8 = MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value13, 0);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value13, 0);
             value17 = value13;
         }
     }

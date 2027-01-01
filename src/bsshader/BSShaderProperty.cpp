@@ -971,7 +971,6 @@ void BSShaderProperty_ToggleMotionBlurRecurse(__int64);
 void BSShaderProperty_ToggleMotionBlurRecurse(__int64 apObject)
 {
     __int64 ptr;
-    __int64 ptr2;
     unsigned int value;
     __int64 cursor;
     __int64 count;
@@ -979,14 +978,13 @@ void BSShaderProperty_ToggleMotionBlurRecurse(__int64 apObject)
     if (apObject != 0) {
         if ((__int64)((NiAVObject *)apObject)->IsGeometry() == 0) {
             ptr = (__int64)((NiAVObject *)apObject)->IsNode();
-            ptr2 = ptr;
             if (ptr != 0) {
                 value = *(unsigned short*)(ptr + 0x132);
                 if (value != 0) {
                     cursor = 0;
                     count = value;
                     do {
-                        value2 = *(__int64*)(cursor + *(__int64*)(ptr2 + 0x128));
+                        value2 = *(__int64*)(cursor + *(__int64*)(ptr + 0x128));
                         if (value2 != 0) {
                             BSShaderProperty_ToggleMotionBlurRecurse(value2);
                         }

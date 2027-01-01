@@ -238,8 +238,7 @@ char* bhkCharacterCollisionHandler_scalar_deleting_dtor(char* arg0, uint8_t arg1
     *reinterpret_cast<char**>(arg0) = bhkCharacterCollisionHandler_vftable;
     BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler = 0;
     if ((arg1 & 1) != 0) {
-        int value1 = MemoryManager_Instance_uiinitFence;
-        if (value1 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(arg0, false);

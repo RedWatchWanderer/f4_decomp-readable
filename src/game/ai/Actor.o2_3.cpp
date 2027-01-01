@@ -4121,13 +4121,11 @@ struct InterlockedWord4At8 {
 uint64_t BSTScatterTableDefaultKVStorage_ctor_BSResponse(BSTScatterTableDefaultKVStorage* self, uint64_t aKey, BSTSmartPointer* aValue)
 {
     BSFixedString_ctor_2();
-    BSResponse_BSFixedString* value2 = aValue->pPtr;
-    self->Value.pPtr = value2;
-    BSResponse_BSFixedString* value4 = aValue->pPtr;
-    if (value4 == 0) {
+    self->Value.pPtr = aValue->pPtr;
+    if (aValue->pPtr == 0) {
         return reinterpret_cast<uint64_t>(self);
     }
-    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value4)->value);
+    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(aValue->pPtr)->value);
     return reinterpret_cast<uint64_t>(self);
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_ctor_BSResponse
@@ -4441,8 +4439,7 @@ void BSFixedString_ctor_2(char*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 BGSFootstepEvent* BGSFootstepEvent_ctor(BGSFootstepEvent* self, void* arTag, layout::BSPointerHandle_Actor* arActor)
 {
-    uint32_t v1 = arActor->iBits;
-    self->hActor.iBits = v1;
+    self->hActor.iBits = arActor->iBits;
     BSFixedString_ctor_2((reinterpret_cast<char*>(&self->Tag)));
     return self;
 }
@@ -4743,26 +4740,20 @@ DetectionData* DetectionData_ctor_Actor(DetectionData* self, DetectionData* arg1
 {
     uint32_t value1 = arg1->eLOSLocation;
     self->eLOSLocation = value1;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>(&arg1->fTimeStamp.fTimeStamp);
-    *reinterpret_cast<uint32_t*>(&self->fTimeStamp.fTimeStamp) = value2;
+    *reinterpret_cast<uint32_t*>(&self->fTimeStamp.fTimeStamp) = *reinterpret_cast<uint32_t*>(&arg1->fTimeStamp.fTimeStamp);
     uint32_t value3 = arg1->iAmbush;
     self->iAmbush = value3;
     uint32_t value4 = arg1->iTargetRaceSize;
     self->iTargetRaceSize = value4;
     uint32_t value5 = arg1->iTargetActionSound;
     self->iTargetActionSound = value5;
-    uint32_t value6 = *reinterpret_cast<uint32_t*>(&arg1->fLightLevel);
-    *reinterpret_cast<uint32_t*>(&self->fLightLevel) = value6;
-    uint32_t value7 = *reinterpret_cast<uint32_t*>(&arg1->fModifiedLightLevel);
-    *reinterpret_cast<uint32_t*>(&self->fModifiedLightLevel) = value7;
+    *reinterpret_cast<uint32_t*>(&self->fLightLevel) = *reinterpret_cast<uint32_t*>(&arg1->fLightLevel);
+    *reinterpret_cast<uint32_t*>(&self->fModifiedLightLevel) = *reinterpret_cast<uint32_t*>(&arg1->fModifiedLightLevel);
     uint32_t value8 = *reinterpret_cast<uint32_t*>(&arg1->fVisualDetectionDistance);
     *reinterpret_cast<uint32_t*>(&self->fVisualDetectionDistance) = value8;
-    uint32_t value9 = *reinterpret_cast<uint32_t*>(&arg1->fSoundDetectionDistance);
-    *reinterpret_cast<uint32_t*>(&self->fSoundDetectionDistance) = value9;
-    uint32_t value10 = *reinterpret_cast<uint32_t*>(&arg1->fPerception);
-    *reinterpret_cast<uint32_t*>(&self->fPerception) = value10;
-    uint32_t value11 = *reinterpret_cast<uint32_t*>(&arg1->fBasePerception);
-    *reinterpret_cast<uint32_t*>(&self->fBasePerception) = value11;
+    *reinterpret_cast<uint32_t*>(&self->fSoundDetectionDistance) = *reinterpret_cast<uint32_t*>(&arg1->fSoundDetectionDistance);
+    *reinterpret_cast<uint32_t*>(&self->fPerception) = *reinterpret_cast<uint32_t*>(&arg1->fPerception);
+    *reinterpret_cast<uint32_t*>(&self->fBasePerception) = *reinterpret_cast<uint32_t*>(&arg1->fBasePerception);
     uint32_t value12 = *reinterpret_cast<uint32_t*>(&arg1->fBlindness);
     *reinterpret_cast<uint32_t*>(&self->fBlindness) = value12;
     uint32_t value13 = *reinterpret_cast<uint32_t*>(&arg1->fDeafness);
@@ -4870,12 +4861,10 @@ char* FindActorsToRespondToCrimeinHighListVisitor_ctor(char* self, char* arOutAc
 {
     uint32_t l30;
     *reinterpret_cast<char**>(self) = arOutActorArray;
-    uint32_t v1 = *reinterpret_cast<uint32_t*>((arCrime + 0xC));
-    l30 = v1;
+    l30 = *reinterpret_cast<uint32_t*>((arCrime + 0xC));
     *reinterpret_cast<char**>((self + 0x8)) = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&l30, (self + 0x8));
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((arCrime + 0x8));
-    l30 = v3;
+    l30 = *reinterpret_cast<uint32_t*>((arCrime + 0x8));
     *reinterpret_cast<char**>((self + 0x10)) = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&l30, (self + 0x10));
     return self;
@@ -4889,8 +4878,7 @@ void InventoryInterface_Handle_ConstructHandle(char*, uint32_t*);
 char* InventoryInterface_Handle_ctor_BSPointerHandle_TESObjectREFR(char* self, char* ahItemOwner)
 {
     uint32_t out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
-    out1 = value1;
+    out1 = *reinterpret_cast<uint32_t*>(ahItemOwner);
     InventoryInterface_Handle_ConstructHandle(self, &out1);
     return self;
 }
@@ -5850,9 +5838,8 @@ void BSTArray_EquippedWeapon_BSScrapArrayAllocator_dtor(BSTArray_EquippedWeapon_
         if (apArg1->iSize != 0)
         {
             void* value = &apArg1->pBuffer->Item_spInstanceData;
-            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 if (cur->m18 != 0)
@@ -6964,10 +6951,8 @@ void BSTTuple_dtor_IMovementPlayIdleResult(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x8));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
         uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*)>(value1))[3](value1);
         if (result3 == 0) {
-            char* value4 = *reinterpret_cast<char**>(value1);
             (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
         }
         return;
@@ -7056,8 +7041,7 @@ void CombatPathStartedEvent_dtor(CombatPathStartedEvent* self)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
             BSPathingSolution_dtor(value1);
-            int value4 = MemoryManager_Instance_uiinitFence;
-            if (value4 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);
@@ -8014,8 +7998,7 @@ unsigned char AddLevItemToActor(unsigned __int64, unsigned __int64);
 unsigned int DeathItemAdder_operator_call(Object* apThis, unsigned __int64 arRefAlias)
 {
 	unsigned __int64 deathItem = BGSRefAlias_GetDeathItem(arRefAlias);
-	unsigned __int64 v0 = deathItem;
-	unsigned char r1 = AddLevItemToActor(v0, apThis->rActor);
+	unsigned char r1 = AddLevItemToActor(deathItem, apThis->rActor);
 	apThis->bAdded = apThis->bAdded | (unsigned char)r1;
 	return BSContainer::Continue;
 }
@@ -9023,11 +9006,9 @@ uint32_t GetBestFoodItemFunctor_operator_call(char* arg0, char* arItem)
         uint8_t result3 = reinterpret_cast<TESBoundObject*>(value1)->IsMagicItem();
         if (result3 != 0) {
             char* value4 = *reinterpret_cast<char**>(arItem);
-            char* value5 = *reinterpret_cast<char**>(value4);
             uint8_t result6 = (*reinterpret_cast<uint8_t (***)(char*)>(value4))[113](value4);
             if (result6 != 0) {
-                char* value7 = *reinterpret_cast<char**>(arItem);
-                *reinterpret_cast<char**>(arg0) = value7;
+                *reinterpret_cast<char**>(arg0) = *reinterpret_cast<char**>(arItem);
                 return BSContainer::Stop;
             }
             return BSContainer::Continue;
@@ -9163,8 +9144,7 @@ void Actor_SetSelectedSpell(Actor*, void*, uint32_t);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint8_t RevertSelectedSpellFunctor_operator_call(RevertSelectedSpellFunctor* p0, void* aeCastingSource)
 {
-    Actor* v1 = p0->pCastersOwner;
-    Actor_SetSelectedSpell(v1, aeCastingSource, 0);
+    Actor_SetSelectedSpell(p0->pCastersOwner, aeCastingSource, 0);
     return 1;
 }
 }   // namespace ns_RevertSelectedSpellFunctor_operator_call
@@ -11502,17 +11482,14 @@ uint32_t BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Add(BSTObjec
 {
     char* result1 = BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Reserve();
     if (result1 != 0) {
-        Actor* value2 = arElem->m_pObject;
-        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value2);
+        *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(arElem->m_pObject);
         Actor* value3 = arElem->m_pObject;
         if (value3 != 0) {
             long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(&value3->m_uiRefCount));
         }
         *reinterpret_cast<char**>(result1) = reinterpret_cast<char*>(value3);
     }
-    uint32_t value5 = self->Size;
-    uint32_t value6 = value5 - 1;
-    return value6;
+    return self->Size - 1;
 }
 }   // namespace ns_BSTObjectArena_NiPointer_Actor_BSTObjectArenaScrapAlloc_32_Add
 

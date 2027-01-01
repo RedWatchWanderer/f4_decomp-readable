@@ -6788,9 +6788,8 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint64_t TESImageSpaceModifier_GetExplosionInFace()
 {
-    const uint64_t value1 = TESImageSpaceModifier_pExplosionInFace;
-    if (value1 != 0) {
-        return value1;
+    if (TESImageSpaceModifier_pExplosionInFace != 0) {
+        return TESImageSpaceModifier_pExplosionInFace;
     }
     const uint64_t callResult1 = TESForm_GetFormByNumericID(0x166);
     const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESImageSpaceModifier_RTTI_Type_Descriptor), 0);

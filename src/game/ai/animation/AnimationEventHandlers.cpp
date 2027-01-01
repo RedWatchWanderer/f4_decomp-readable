@@ -1476,12 +1476,11 @@ unsigned char MagicCaster_ReleaseCast(Result0*, unsigned int, unsigned char);
 unsigned char LeftHandSpellFireHandler_executeHandler(void*, Actor* arActor)
 {
 	Result0* r0 = arActor->GetMagicCaster(0);
-	Result0* v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	if (v0->u28)
+	if (r0->u28)
 	{
-	unsigned char releaseCast = MagicCaster_ReleaseCast(v0, 0, 1);
+	unsigned char releaseCast = MagicCaster_ReleaseCast(r0, 0, 1);
 	unsigned __int64 v1 = releaseCast;
 	if ((unsigned char)v1)
 	{
@@ -1640,12 +1639,11 @@ unsigned char MagicCaster_ReleaseCast(Result0*, unsigned int, unsigned char);
 unsigned char RightHandSpellFireHandler_executeHandler(void*, Actor* arActor)
 {
 	Result0* r0 = arActor->GetMagicCaster(1);
-	Result0* v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	if (v0->u28)
+	if (r0->u28)
 	{
-	unsigned char releaseCast = MagicCaster_ReleaseCast(v0, 0, 1);
+	unsigned char releaseCast = MagicCaster_ReleaseCast(r0, 0, 1);
 	unsigned __int64 v1 = releaseCast;
 	if ((unsigned char)v1)
 	{
@@ -3704,8 +3702,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 uint8_t FlightTakeOffHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, FLY_STATE_TAKEOFF);
+    TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, arActor, FLY_STATE_TAKEOFF);
     return 1;
 }
 
@@ -3717,8 +3714,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 uint8_t FlightCruisingHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, 2);
+    TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, arActor, 2);
     return 1;
 }
 }   // namespace ns_FlightCruisingHandler_executeHandler
@@ -3744,8 +3740,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 uint8_t FlightLandingHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, 4);
+    TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, arActor, 4);
     return 1;
 }
 }   // namespace ns_FlightLandingHandler_executeHandler
@@ -3758,8 +3753,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 uint8_t FlightPerchingHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, 5);
+    TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, arActor, 5);
     return 1;
 }
 }   // namespace ns_FlightPerchingHandler_executeHandler
@@ -3805,10 +3799,8 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 uint8_t FlightActionHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueHavokCollisionGroupChangeForFlyActionRequest(value1, arActor, 1);
-    const uint64_t value3 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value3, arActor, 6);
+    TaskQueueInterface_QueueHavokCollisionGroupChangeForFlyActionRequest(TaskQueueInterface_pInstance, arActor, 1);
+    TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, arActor, 6);
     return 1;
 }
 }   // namespace ns_FlightActionHandler_executeHandler
@@ -8894,9 +8886,7 @@ void* GetEquipIndexFromPayload(BGSEquipIndex* apArg1, void* arActor, void* arPay
     }
     else
     {
-        void* result4 = BSFixedString_QString(arPayload);
-        int result5 = imp_atoi(result4);
-        tmp = result5;
+        tmp = imp_atoi(BSFixedString_QString(arPayload));
         value6 = &tmp;
         value7 = 0;
     }
@@ -9135,12 +9125,11 @@ unsigned char MagicCaster_ReleaseCast(Result0*, unsigned int, unsigned char);
 unsigned char MagicEventHelper_ReleaseCastForActor(Actor& arActor, Arg1* areSource)
 {
 	Result0* pcaster = arActor.GetMagicCaster(areSource->u0);
-	Result0* v0 = pcaster;
-	if (v0)
+	if (pcaster)
 	{
-	if (v0->u28)
+	if (pcaster->u28)
 	{
-	unsigned char releaseCast = MagicCaster_ReleaseCast(v0, 0, 1);
+	unsigned char releaseCast = MagicCaster_ReleaseCast(pcaster, 0, 1);
 	unsigned __int64 v1 = releaseCast;
 	if ((unsigned char)v1)
 	{

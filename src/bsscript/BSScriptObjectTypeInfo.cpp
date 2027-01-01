@@ -318,56 +318,42 @@ bool BSScript_ObjectTypeInfo_HasVariableRecurse(layout::BSScript_ObjectTypeInfo*
 {
     unsigned int v1004;
     unsigned int v1007;
-    layout::BSScript_ObjectTypeInfo* v1008;
-    __int64 v1009;
     __int64 string;
     unsigned int v1023;
     __int64 v1024;
     __int64 v1025;
-    __int64 v1026;
     __int64 v1027;
-    unsigned int v1028;
     __int64 v1029;
     unsigned int v1030;
     __int64 v1031;
-    layout::BSScript_ObjectTypeInfo* v1032;
     __int64 variableInfo;
     layout::BSScript_ObjectTypeInfo* v1046;
     __int64 v1048;
     unsigned char v1053;
-    unsigned char v1062;
-    unsigned char v1068;
     __int64 t5; bool vret = true;
     v1004 = (unsigned int)(*(int*)((char*)((__int64)(self)) + 64));
     v1007 = (unsigned int)(v1004 & (unsigned int)3);
-    v1008 = self;
     if (v1007 == (unsigned int)3 || ((unsigned char)(abCheckValid) == (unsigned char)0 && v1007 == (unsigned int)2)) {
-        v1009 = (__int64)((__int64)(asName));
-        string = (__int64)BSFixedString_QString((__int64)(v1009));
-        v1023 = (unsigned int)(*(int*)((char*)(v1008) + 64));
+        string = (__int64)BSFixedString_QString((__int64)(asName));
+        v1023 = (unsigned int)(*(int*)((char*)(self) + 64));
         v1024 = (unsigned int)(v1023);
         v1025 = (__int64)(string);
-        v1026 = (__int64)(v1008->pData);
         v1027 = (__int64)((unsigned __int64)(v1024) >> (unsigned char)3);
-        v1028 = (unsigned int)(v1023 >> (unsigned char)8);
         v1029 = (unsigned int)((unsigned int)(v1027) & (unsigned int)31);
-        v1030 = (unsigned int)(v1028 & (unsigned int)1023);
+        v1030 = (unsigned int)((unsigned int)(v1023 >> (unsigned char)8) & (unsigned int)1023);
         t5 = (__int64)(v1029 << (int)3);
-        v1031 = (__int64)(v1026 + t5);
-        v1032 = v1008;
-        variableInfo = (__int64)BSScript_ObjectTypeInfo_BinarySearch_VariableInfo((__int64)(v1032), (__int64)(v1031), (int)((int)(v1030)), (__int64)(v1025));
+        v1031 = (__int64)((__int64)(self->pData) + t5);
+        variableInfo = (__int64)BSScript_ObjectTypeInfo_BinarySearch_VariableInfo((__int64)(self), (__int64)(v1031), (int)((int)(v1030)), (__int64)(v1025));
         if (variableInfo != (__int64)0) goto LCopy;
     }
-    v1046 = v1008->pParentTypeInfo.pPtr;
+    v1046 = self->pParentTypeInfo.pPtr;
     if (v1046 != (__int64)0) {
         v1048 = (__int64)((asName));
         v1053 = ((((unsigned char)BSScript_ObjectTypeInfo_HasVariableRecurse(v1046, (__int64)(v1048), (int)((int)(((unsigned char)(abCheckValid)))))) != 0) != 0) != 0;
         if (v1053 != (unsigned char)0) goto LCopy;
     }
-    v1062 = (unsigned char)((unsigned char)0);
     vret = false; goto L_ret;
     LCopy:;
-    v1068 = (unsigned char)((unsigned char)1);
     L_ret:; return vret;
 }
 }   // namespace ns_BSScript_ObjectTypeInfo_HasVariableRecurse
@@ -4917,8 +4903,7 @@ uint64_t BSFixedString_QString(uint64_t);
 uint64_t BSScript_ObjectTypeInfo_GetItemName_UserFlagInfo(uint64_t self, UserFlagInfo* arItem)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = arItem->uiData;
-    outputValue1 = (value1 & 0xfffffffffffffffeULL);
+    outputValue1 = (arItem->uiData & 0xfffffffffffffffeULL);
     const uint64_t callResult1 = BSFixedString_QString(reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
@@ -4971,8 +4956,7 @@ uint64_t BSFixedString_QString(uint64_t);
 uint64_t BSScript_ObjectTypeInfo_UserFlagInfo_QName(UserFlagInfo* self)
 {
     uint64_t uimasked;
-    const uint64_t value1 = self->uiData;
-    uimasked = (value1 & 0xfffffffffffffffeULL);
+    uimasked = (self->uiData & 0xfffffffffffffffeULL);
     const uint64_t callResult1 = BSFixedString_QString(reinterpret_cast<uintptr_t>(&uimasked));
     return callResult1;
 }

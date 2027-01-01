@@ -313,10 +313,9 @@ unsigned char ArchiveManager_CloseArchive(unsigned __int64 apArchiveName)
 	if (ArchiveManager_pArchiveList)
 	{
 	strcpy_s((char*)&pnewPath, 0x104, (const char*)apArchiveName);
-	unsigned __int64 v0 = FileFinder_pFinder;
-	if (v0)
+	if (FileFinder_pFinder)
 	{
-	unsigned int exist = FileFinder_Exist(v0, apArchiveName, &pnewPath, 1, 0xffffffff);
+	unsigned int exist = FileFinder_Exist(FileFinder_pFinder, apArchiveName, &pnewPath, 1, 0xffffffff);
 	if ((unsigned int)exist)
 	{
 	unsigned __int64 archive = ArchiveManager_GetArchive(&pnewPath);
@@ -1456,51 +1455,35 @@ __declspec(noalias) bool Archive_FindFileInDirectory(__int64, __int64, __int64, 
 struct U_lframe { __int64 q[2]; U_lframe() {} }; bool Archive_InvalidateFile(layout::Archive* self, __int64 arDirectoryHash, __int64 arFileNameHash, __int64 a3)
 {
     U_lframe uidirectoryIndex;
-    __int64 v1003;
     __int64 v1004;
-    unsigned int v1005;
-    layout::Archive* v1006;
     unsigned char directory;
     __int64 v1020;
     __int64 v1021;
     __int64 v1022;
-    layout::Archive* v1023;
-    __int64 v1024;
     unsigned char fileInDirectory;
-    BSDirectoryEntry* v1038;
     __int64 v1039;
     __int64 v1040;
     __int64 v1041;
     __int64 v1042;
-    unsigned char v1043;
-    unsigned char v1046;
     __int64 t13;
-    v1003 = (__int64)((__int64)(arFileNameHash));
     v1004 = (__int64)((__int64)&uidirectoryIndex);
-    v1005 = (unsigned int)((unsigned int)0);
-    v1006 = self;
-    directory = (unsigned char)Archive_FindDirectory((__int64)((__int64)(self)), (__int64)((__int64)(arDirectoryHash)), (__int64)(v1004), (int)((int)(v1005)));
+    directory = (unsigned char)Archive_FindDirectory((__int64)((__int64)(self)), (__int64)((__int64)(arDirectoryHash)), (__int64)(v1004), (int)((int)(0)));
     if (directory != (unsigned char)0) {
-        v1020 = (__int64)(v1003);
+        v1020 = (__int64)(arFileNameHash);
         v1021 = (__int64)(*(__int64*)((char*)((__int64)&uidirectoryIndex)));
         v1022 = (__int64)((__int64)&uidirectoryIndex + (__int64)8);
-        v1023 = v1006;
-        v1024 = (__int64)(v1021);
-        fileInDirectory = (unsigned char)Archive_FindFileInDirectory((__int64)(v1023), (__int64)(v1024), (__int64)(v1020), (__int64)(v1022), (__int64)((__int64)0), (unsigned char)((unsigned char)0));
+        fileInDirectory = (unsigned char)Archive_FindFileInDirectory((__int64)(self), (__int64)(v1021), (__int64)(v1020), (__int64)(v1022), (__int64)((__int64)0), (unsigned char)((unsigned char)0));
         if (fileInDirectory != (unsigned char)0) {
-            v1038 = v1006->pDirectories;
             v1039 = (__int64)(*(__int64*)((char*)((__int64)&uidirectoryIndex) + 8));
             t13 = (__int64)(v1021 << (int)1);
             v1040 = (__int64)(v1021 + t13);
             v1041 = (__int64)(v1039 << (unsigned char)4);
-            v1042 = (__int64)(v1041 + (__int64)*(__int64*)((char*)(v1038) + (v1040)*8 + 16));
-            v1043 = (unsigned char)((unsigned char)1);
+            v1042 = (__int64)(v1041 + (__int64)*(__int64*)((char*)(self->pDirectories) + (v1040)*8 + 16));
             *(int*)((char*)(v1042) + 12) &= (int)((-2147483647 - 1));
-            return ((unsigned char)(v1043)) != 0;
+            return ((unsigned char)(1)) != 0;
         }
     }
-    v1046 = (unsigned char)((unsigned char)0);
-    return ((unsigned char)(v1046)) != 0;
+    return ((unsigned char)(0)) != 0;
 }
 }   // namespace ns_Archive_InvalidateFile
 

@@ -3315,12 +3315,10 @@ void AIProcess_ModTrackedDamage(layout::AIProcess* self, uint64_t apAggressor, f
     if (apAggressor == 0) {
         return;
     }
-    const uint64_t value1 = TESObjectREFR_pPlayerRefr;
-    if (apAggressor != value1) {
+    if (apAggressor != TESObjectREFR_pPlayerRefr) {
         return;
     }
-    const float value2 = self->fTrackedDamage;
-    self->fTrackedDamage = (afAmount + value2);
+    self->fTrackedDamage = (afAmount + self->fTrackedDamage);
     return;
 }
 }   // namespace ns_AIProcess_ModTrackedDamage
@@ -4564,38 +4562,25 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
     Object2* sptarget;
     Object5* value22;
     void* result;
-    void* value2;
-    void* result2;
-    void* result3;
-    void* result4;
     Object3* ptarg;
     void* value7;
-    void* result5;
     void* value9;
     int result6;
     unsigned char result7;
-    void* result8;
-    void* result9;
     float result10;
-    void* result11;
-    void* result12;
-    void* result13;
-    void* result14;
     NiRefObject* sub2;
     long result15;
-    void* result16;
     sptarget = 0;
     result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&mbc, &sptarget);
     if (sptarget == 0)
     {
-        value2 = sptarget;
-        result2 = AIProcess_SetTargetForPackage(this, apActor);
-        result3 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&mbc, &sptarget);
+        AIProcess_SetTargetForPackage(this, apActor);
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&mbc, &sptarget);
         if (sptarget != 0)
         {
             goto L_7d;
         }
-        result4 = AIProcess_AddToProcedureIndexRunning(this, apActor, 0 + 1);
+        AIProcess_AddToProcedureIndexRunning(this, apActor, 0 + 1);
     }
     else
     {
@@ -4605,7 +4590,7 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
         if (ptarg->pCurrentProcess != 0 && ptarg->pCurrentProcess->bEndAlarmOnActor != 0)
         {
             value7 = sptarget;
-            result5 = Actor_StopAlarmOnActor(apActor);
+            Actor_StopAlarmOnActor(apActor);
             value21 = value7;
         }
         else
@@ -4617,8 +4602,8 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
                 result7 = Actor_IsAlarmed(apActor);
                 if (result7 == 0)
                 {
-                    result8 = AIProcess_AddToProcedureIndexRunning(this, apActor, 2);
-                    result9 = Actor_RemoveFleeTarget(ptarg, apActor);
+                    AIProcess_AddToProcedureIndexRunning(this, apActor, 2);
+                    Actor_RemoveFleeTarget(ptarg, apActor);
                 }
             }
             result10 = TESObjectREFR_GetDistanceSqFromReference(apActor, value9, 0, 0, 1);
@@ -4627,23 +4612,21 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
             {
                 if (pHigh != 0)
                 {
-                    result11 = AIProcess_ProcessFollow_High(this, apActor, 0, emovemode, 1);
+                    AIProcess_ProcessFollow_High(this, apActor, 0, emovemode, 1);
                     value22 = (Object5*)value9;
                     goto L_140;
                 }
                 if (pMiddleHigh != 0)
                 {
-                    result12 = AIProcess_ProcessFollow_MiddleHigh(this, apActor, 0, emovemode);
+                    AIProcess_ProcessFollow_MiddleHigh(this, apActor, 0, emovemode);
                     value22 = (Object5*)value9;
                     goto L_140;
                 }
-                result13 = AIProcess_ProcessFollow_Low(this, apActor);
-                value19 = result13;
+                value19 = AIProcess_ProcessFollow_Low(this, apActor);
             }
             else
             {
-                result14 = AIProcess_AddToProcedureIndexRunning(this, apActor, 1);
-                value19 = result14;
+                value19 = AIProcess_AddToProcedureIndexRunning(this, apActor, 1);
             }
             value21 = value9;
         }
@@ -4653,7 +4636,7 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
         result15 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
         if (((result15 - 1) & 0x3ff) == 0)
         {
-            result16 = sub2->DeleteThis();
+            sub2->DeleteThis();
         }
     }
 }
@@ -7190,8 +7173,7 @@ void ObjectstoAcquire_dtor(char* self)
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
         if (interlockedDecrement == 0) {
             ExtraDataList_dtor(value1);
-            int value4 = MemoryManager_Instance_uiinitFence;
-            if (value4 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -7751,9 +7733,8 @@ void BSTArray_EquippedItem_BSTArrayHeapAllocator_Clear(BSTArray_EquippedItem* ap
         if (apArg1->iSize != 0)
         {
             void* value = &apArg1->pBuffer->Item_spInstanceData;
-            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 if (cur->m18 != 0)

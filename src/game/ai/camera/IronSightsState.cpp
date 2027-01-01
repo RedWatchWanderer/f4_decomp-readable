@@ -139,12 +139,9 @@ void IronSightsState_GetTranslation(IronSightsState* self, NiPoint3* arTranslati
         *reinterpret_cast<uint32_t*>(&arTranslation->z) = value7;
         return;
     }
-    float value2 = NiPoint3_ZERO;
-    arTranslation->x = value2;
-    float value3 = NiPoint3_ZERO_y;
-    arTranslation->y = value3;
-    float value4 = NiPoint3_ZERO_z;
-    arTranslation->z = value4;
+    arTranslation->x = NiPoint3_ZERO;
+    arTranslation->y = NiPoint3_ZERO_y;
+    arTranslation->z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_IronSightsState_GetTranslation
 

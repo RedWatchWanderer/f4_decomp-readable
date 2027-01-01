@@ -1249,8 +1249,7 @@ extern float AITimer_fTimer;
 CombatBehaviorDynamicConditionalNode* CombatBehaviorDynamicConditionalNode_ctor(CombatBehaviorDynamicConditionalNode* apThis, float afInterval)
 {
 	apThis->pChildThread = 0;
-	float v0 = AITimer_fTimer;
-	apThis->UpdateTimer_fStartTime = v0;
+	apThis->UpdateTimer_fStartTime = AITimer_fTimer;
 	apThis->UpdateTimer_fTargetTime = afInterval;
 	return apThis;
 }

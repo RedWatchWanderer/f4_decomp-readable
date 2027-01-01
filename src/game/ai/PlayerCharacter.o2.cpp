@@ -4883,8 +4883,7 @@ uint32_t AnimationSystemUtils_GetEventSourcePointersFunctor_operator_call_BSTran
     if (value1 == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    BSTArray_Add_BSTransformDeltaEvent(value2, value1);
+    BSTArray_Add_BSTransformDeltaEvent(*reinterpret_cast<const uint64_t*>(self), value1);
     *reinterpret_cast<uint8_t*>(self + 0x8) = 1;
     return BSContainer::Continue;
 }
@@ -5381,8 +5380,7 @@ uint32_t SetIsFirstPersonActiveVarFunctor_operator_call(SetIsFirstPersonActiveVa
     if (value1 == 0) {
         return BSContainer::Stop;
     }
-    const uint8_t value2 = arg1->bFirstPersonActive;
-    hkbFootIkDriver_setDisabled(value1, static_cast<uint32_t>(value2));
+    hkbFootIkDriver_setDisabled(value1, static_cast<uint32_t>(arg1->bFirstPersonActive));
     return BSContainer::Stop;
 }
 }   // namespace ns_SetIsFirstPersonActiveVarFunctor_operator_call
@@ -5419,15 +5417,12 @@ uint32_t StatInventoryVisitor_operator_call(uint64_t arg1, BGSInventoryItem* arg
     LocalHelperState1 localState1;
     uint32_t localState2;
     uint32_t localState3;
-    const uint32_t value1 = hPlayer;
     const uint64_t value2 = reinterpret_cast<uint64_t>(arg2->pObject);
-    localState3 = value1;
+    localState3 = hPlayer;
     InventoryInterface_Handle_ctor_TESBoundObject(reinterpret_cast<uintptr_t>(&localState2), reinterpret_cast<uintptr_t>(&localState3), value2);
-    const uint64_t value5 = pPlayer;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value5 + 0x14);
+    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(pPlayer + 0x14);
     const uint64_t callResult2 = BGSInventoryItem_SumStackCounts(arg2);
-    const uint32_t value8 = localState2;
-    localState1.value2 = value8;
+    localState1.value2 = localState2;
     const uint64_t value10 = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
     localState1.value1 = value6;
     localState1.value3 = static_cast<uint32_t>(callResult2);
@@ -6623,10 +6618,9 @@ unsigned int BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add(
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)iindex;
 	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->p0 = aValue->First;
@@ -6639,7 +6633,7 @@ unsigned int BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add(
 	v2->u8 = (unsigned char)aValue->Second;
 	}
 	}
-	return v1;
+	return (unsigned int)iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add
 

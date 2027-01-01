@@ -438,8 +438,7 @@ uint64_t BSTEventSource_ChestLooted_Event_Notify(uint64_t, uint64_t);
 void ChestLooted_NotifyOfChestLooted(layout::BSPointerHandle_TESObjectREFR* ahChest)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = ahChest->iBits;
-    outputValue1 = value1;
+    outputValue1 = ahChest->iBits;
     const uint64_t callResult1 = ChestLooted_QEventSource();
     BSTEventSource_ChestLooted_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
 }
@@ -851,8 +850,7 @@ void ItemCrafted_NotifyOfItemCrafted(char* apWorkbench, char* apRecipe)
     Local20 out1;
     out1.f0 = apWorkbench;
     out1.f8 = apRecipe;
-    char* result1 = ItemCrafted_QEventSource();
-    BSTEventSource_ItemCrafted_Event_Notify(result1, &out1);
+    BSTEventSource_ItemCrafted_Event_Notify(ItemCrafted_QEventSource(), &out1);
 }
 }   // namespace ns_ItemCrafted_NotifyOfItemCrafted
 
@@ -899,8 +897,7 @@ void ItemPickpocketed_NotifyOfItemPickpocketed(char* apPickpocket, char* apVicti
     out1.f0 = apPickpocket;
     out1.f8 = apVictim;
     out1.f10 = aFirstItemTaken;
-    char* result1 = ItemPickpocketed_QEventSource();
-    BSTEventSource_ItemPickpocketed_Event_Notify(result1, &out1);
+    BSTEventSource_ItemPickpocketed_Event_Notify(ItemPickpocketed_QEventSource(), &out1);
 }
 }   // namespace ns_ItemPickpocketed_NotifyOfItemPickpocketed
 
@@ -2464,8 +2461,7 @@ void PlayerCharacter_CheckGetAwayFromGuards(PlayerCharacter* apArg1)
             cur = cur + 1;
         } while (((unsigned int)cur) < (&value10->m1a)[0]);
     }
-    unsigned char value12 = ftor.bCombatingAGuard;
-    pPlayer->mdfe_b3 = value12;
+    pPlayer->mdfe_b3 = ftor.bCombatingAGuard;
 }
 }   // namespace ns_PlayerCharacter_CheckGetAwayFromGuards
 
@@ -6500,7 +6496,6 @@ unsigned char PlayerCharacter_ShouldHandleEquipNow()
 	unsigned char equipReady = Actor_IsEquipReady();
 	if ((unsigned char)equipReady)
 	{
-	Type_1458d0898* v0 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	if (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->u1e0 <= 0)
 	{
 	return 1;
@@ -7786,21 +7781,18 @@ void PlayerCharacter_Resurrect(PlayerCharacter* apArg1)
     void* value9 = result5;
     if (result5 != 0)
     {
-        void* result6 = AIProcess_ctor(result5);
-        value9 = result6;
+        value9 = AIProcess_ctor(result5);
     }
     apArg1->pCurrentProcess = value9;
     {
         int tmp;
         tmp = hPlayer;
         void* value10 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        int result7 = Actor_GetCurrentProcessType(apArg1);
-        ProcessLists_RemoveReference(value10, &tmp, result7);
+        ProcessLists_RemoveReference(value10, &tmp, Actor_GetCurrentProcessType(apArg1));
         AIProcess_MoveToHigh(apArg1->pCurrentProcess, apArg1);
         tmp = hPlayer;
         value10 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        int result10 = Actor_GetCurrentProcessType(apArg1);
-        ProcessLists_RemoveReference(value10, &tmp, result10);
+        ProcessLists_RemoveReference(value10, &tmp, Actor_GetCurrentProcessType(apArg1));
     }
     ((Object3*)apArg1)->m428;
     apArg1->InitHavok();
@@ -10394,9 +10386,7 @@ void PlayerCharacter_CheckPlayerGreetFlag(layout::PlayerCharacter* self)
     if ((static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 16) == 0) {
         return;
     }
-    const float value2 = 5.0f;
-    const float value3 = self->fGreetTimer;
-    if (value2 >= value3) {
+    if (5.0f >= self->fGreetTimer) {
         return;
     }
     self->fGreetTimer = 0.0f;
@@ -10412,9 +10402,7 @@ void PlayerCharacter_ModPlayerGreetTimer(layout::PlayerCharacter* self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(self) + 0xdfd);
     if (!((value1 & 16) == 0)) {
-        const float value2 = appTimer_fDelta;
-        const float value3 = self->fGreetTimer;
-        self->fGreetTimer = (value2 + value3);
+        self->fGreetTimer = (appTimer_fDelta + self->fGreetTimer);
     }
 }
 }   // namespace ns_PlayerCharacter_ModPlayerGreetTimer
@@ -11147,10 +11135,9 @@ void BSSoundHandle_Stop(void*);
 void PlayerCharacter::DisablePowerArmorInteriorSounds()
 {
 	unsigned __int64 interiorSoundCategorySnapshot = PowerArmor_GetInteriorSoundCategorySnapshot();
-	unsigned __int64 v0 = interiorSoundCategorySnapshot;
-	if (v0)
+	if (interiorSoundCategorySnapshot)
 	{
-	TESAudio_RemoveCategorySnapshot(v0);
+	TESAudio_RemoveCategorySnapshot(interiorSoundCategorySnapshot);
 	}
 	BSSoundHandle_Stop(&hPowerArmorInteriorSoundHandle);
 }
@@ -15677,7 +15664,6 @@ extern Type* pPlayer;
 
 void PlayerCharacter_SpeakDoneCallback(void*, bool)
 {
-	Type* v0 = pPlayer;
 	pPlayer->udfd = pPlayer->udfd & 0xfd;
 }
 }   // namespace ns_PlayerCharacter_SpeakDoneCallback
@@ -23035,7 +23021,6 @@ void PlayerCharacter::ClearPrison()
 	unsigned __int64 r1 = ClearAllCrimeGold(ua283);
 	unsigned __int64 u3002 = pCurrentProcess;
 	pCurrentPrisonFaction = 0;
-	unsigned __int64 v3 = r1;
 	AIProcess_SetEndAlarm(u3002, 0);
 	}
 	ue00 = ue00 & 0xfd;
@@ -23186,11 +23171,9 @@ void PlayerCharacter_TogglePipboyLight(layout::PlayerCharacter* self)
 {
     BSLight* value1 = self->spPipboyLight.m_pObject;
     UIUtils_PlayMenuSound_char((value1 != 0) ? reinterpret_cast<uintptr_t>("UIPipBoyLightOff") : reinterpret_cast<uintptr_t>("UIPipBoyLightOn"));
-    BSLight* value3 = self->spPipboyLight.m_pObject;
-    PlayerCharacter_ShowPipboyLight(self, value3 == 0, 0);
-    BSLight* value5 = self->spPipboyLight.m_pObject;
+    PlayerCharacter_ShowPipboyLight(self, self->spPipboyLight.m_pObject == 0, 0);
     const uint64_t value6 = BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
-    BSInputDeviceManager_SetInputDeviceLightState(value6, DEVICE_LIGHT_STATE_PIPBOY_LIGHT, value5 != 0);
+    BSInputDeviceManager_SetInputDeviceLightState(value6, DEVICE_LIGHT_STATE_PIPBOY_LIGHT, self->spPipboyLight.m_pObject != 0);
 }
 
 // @f4 0x140eb93f0  game/ai/PlayerCharacter.cpp:15926
@@ -25352,10 +25335,8 @@ void PlayerCharacter::RemovePlayerLights()
         Object3* value8 = (Object3*)sub->m0;
         if (sub->m10 != 0)
         {
-            void* value2 = sub->m0;
-            int value3 = sub->m10;
-            Object3* cur = (Object3*)value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            Object3* cur = (Object3*)sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 if (cur->m0 != 0)

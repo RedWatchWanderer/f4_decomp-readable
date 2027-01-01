@@ -273,8 +273,7 @@ void MuzzleFlash::Init(unsigned __int64 apParentRef)
 	UpdateData.FadeNodeDepth = 0;
 	NiAVObject_Update(u103, &UpdateData);
 	unsigned __int64 u104 = spAVObject;
-	float v4 = fCellAppTime;
-	UpdateData.fTime = v4;
+	UpdateData.fTime = fCellAppTime;
 	NiAVObject_Update(u104, &UpdateData);
 	}
 }
@@ -403,8 +402,7 @@ void MuzzleFlash::Update(float afDelta, TESObjectREFR* apParentRef)
     }
     if (bEnabled == 0 && bMPSEnabled != 0)
     {
-        void* result6 = spAVObject->IsNode();
-        TESObjectREFR_RemoveMasterParticleAddonNodes(result6);
+        TESObjectREFR_RemoveMasterParticleAddonNodes(spAVObject->IsNode());
         bMPSEnabled = 0;
     }
     if (bUpdateLight != 0)
@@ -426,8 +424,7 @@ void MuzzleFlash::Update(float afDelta, TESObjectREFR* apParentRef)
         {
             return;
         }
-        BGSProjectile* value12 = pProjectile;
-        int value14 = value12->Data_fMuzzleFlashDuration;
+        int value14 = pProjectile->Data_fMuzzleFlashDuration;
         (*(int*)&fEnableTimer) = 0x3dcccccd;
         bEnabled = 0;
         (*(int*)&fDurationTimer) = value14;
@@ -608,12 +605,10 @@ extern uint64_t BSShaderManager_St;
 
 void MuzzleFlash_DetachLight(MuzzleFlash* self)
 {
-    NiLight* value1 = self->spLight.m_pObject;
-    if (value1 == 0) {
+    if (self->spLight.m_pObject == 0) {
         return;
     }
-    const uint64_t value2 = BSShaderManager_St;
-    ShadowSceneNode_RemoveLight_NiLight(value2, value1);
+    ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, self->spLight.m_pObject);
     NiLight* value4 = self->spLight.m_pObject;
     if (value4 == 0) {
         return;

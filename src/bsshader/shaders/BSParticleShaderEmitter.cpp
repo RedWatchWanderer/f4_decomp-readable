@@ -816,9 +816,8 @@ int BSTArray_Add_BonePair(__int64 obj, __int64 aP0, __int64 aP1)
     unsigned int value = *(int*)(obj + 8);
     locals.second = obj;
     __int64 value2 = (__int64)&locals;
-    __int64 value3 = obj + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    unsigned int iindex = BSTArrayBase_AddUninitialized(value3, value2, value, 32);
+    unsigned int iindex = BSTArrayBase_AddUninitialized(obj + 16, value2, value, 32);
     if (iindex != -1) {
         ptr = *(__int64*)aP1;
         if (ptr != 0) {
@@ -1262,7 +1261,6 @@ void BSFlattenedBoneSmartRef_ClearRef(BSFlattenedBoneSmartRef* self)
     if (!(pobj == 0)) {
         const uint32_t atomicValue171 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pobj)->value));
         if (!(atomicValue171 != 0)) {
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(pobj);
             reinterpret_cast<DispatchInterface_1f*>(pobj)->DeleteThis();
         }
         NiAVObject* value341 = self->BaseRef.spBaseObj.m_pObject;
@@ -1270,7 +1268,6 @@ void BSFlattenedBoneSmartRef_ClearRef(BSFlattenedBoneSmartRef* self)
             self->BaseRef.spBaseObj.m_pObject = nullptr;
             const uint32_t atomicValue491 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
             if (!(atomicValue491 != 0)) {
-                const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value341);
                 reinterpret_cast<DispatchInterface_3a*>(value341)->DeleteThis();
             }
         }

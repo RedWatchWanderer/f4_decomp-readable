@@ -3583,8 +3583,7 @@ void BSTOptional_NiPoint3_SetValue(BSTOptional_NiPoint3* self, const NiPoint3* v
 void BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster(uint64_t self, uint64_t arValue)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x4);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arValue);
-    *reinterpret_cast<uint32_t*>(self) = value2;
+    *reinterpret_cast<uint32_t*>(self) = *reinterpret_cast<const uint32_t*>(arValue);
     if (value1 != 0) {
         return;
     }

@@ -1319,28 +1319,23 @@ BSPathingSolution* CombatPathUtilities_BuildStraightPath_BSPathingLocation(void*
     BSPathingSolution* value5;
     if (result2 != 0)
     {
-        BSPathingSolution* result3 = BSPathingSolution_ctor(result2);
-        value5 = result3;
+        value5 = BSPathingSolution_ctor(result2);
     }
     else
     {
         value5 = 0;
     }
-    void* result4 = BSPathingLocation_ctor_2(tmp, arStart);
-    BSTArray_Add_BSVirtualPathingNode_112_uchar(&value5->m8, result4, 3);
-    void* result6 = BSPathingLocation_ctor_2(tmp, arDestination);
-    BSTArray_Add_BSVirtualPathingNode_112_uchar(&value5->m8, result6, 3);
+    BSTArray_Add_BSVirtualPathingNode_112_uchar(&value5->m8, BSPathingLocation_ctor_2(tmp, arStart), 3);
+    BSTArray_Add_BSVirtualPathingNode_112_uchar(&value5->m8, BSPathingLocation_ctor_2(tmp, arDestination), 3);
     BSPathingSolution_SetLoadedVirtualNodeIndices(value5, 0, 0 + 1);
     tmp2.x = NiPoint3_ZERO;
     tmp2.y = NiPoint3_ZERO_y;
     tmp2.z = NiPoint3_ZERO_z;
-    void* result9 = BSPathingLocation_ctor_2(tmp, arStart);
-    BSTArray_Add_BSPathingNode(&value5->m90, result9, &tmp2);
+    BSTArray_Add_BSPathingNode(&value5->m90, BSPathingLocation_ctor_2(tmp, arStart), &tmp2);
     tmp2.x = NiPoint3_ZERO;
     tmp2.y = NiPoint3_ZERO_y;
     tmp2.z = NiPoint3_ZERO_z;
-    void* result11 = BSPathingLocation_ctor_2(tmp, arDestination);
-    BSTArray_Add_BSPathingNode(&value5->m90, result11, &tmp2);
+    BSTArray_Add_BSPathingNode(&value5->m90, BSPathingLocation_ctor_2(tmp, arDestination), &tmp2);
     return value5;
 }
 }   // namespace ns_CombatPathUtilities_BuildStraightPath_BSPathingLocation
@@ -2123,12 +2118,11 @@ unsigned char BSPathingSolution_ComputeLocationFromParameter(BSPathingSolution*)
 
 unsigned char CombatPathingSolution::CalculateLocation()
 {
-	BSPathingSolution* v0 = spPath;
-	if (v0)
+	if (spPath)
 	{
-	if (v0->CurrentPathingNodes_iSize >= 2)
+	if (spPath->CurrentPathingNodes_iSize >= 2)
 	{
-	unsigned char computeLocationFromParameter = BSPathingSolution_ComputeLocationFromParameter(v0);
+	unsigned char computeLocationFromParameter = BSPathingSolution_ComputeLocationFromParameter(spPath);
 	unsigned __int64 v1 = computeLocationFromParameter;
 	if ((unsigned char)v1)
 	{
@@ -21991,14 +21985,12 @@ extern char CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRe
 char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor(char* self, char* apActor, char* arRequest, char* aParameters)
 {
     CombatSharedPathT_CombatCoveredPath_ctor_Actor(self, apActor, aParameters);
-    char* value2 = *reinterpret_cast<char**>(arRequest);
-    *reinterpret_cast<char**>((self + 0xD0)) = value2;
+    *reinterpret_cast<char**>((self + 0xD0)) = *reinterpret_cast<char**>(arRequest);
     char* value3 = *reinterpret_cast<char**>(arRequest);
     if (value3 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
     }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arRequest + 0x8));
-    *reinterpret_cast<uint32_t*>((self + 0xD8)) = value5;
+    *reinterpret_cast<uint32_t*>((self + 0xD8)) = *reinterpret_cast<uint32_t*>((arRequest + 0x8));
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack;
     return self;
 }

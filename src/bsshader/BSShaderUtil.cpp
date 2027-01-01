@@ -2136,8 +2136,7 @@ void BSShaderUtil_GetD3DTransposeFromNiNoAdjust_NiMatrix3(XMFLOAT4X4* kD3D, NiMa
 	kD3D->_23 = fNiScale * kNiRot->f24;
 	kD3D->_22 = fNiScale * kNiRot->f14;
 	kD3D->_24 = kNiTrans.y;
-	float v0 = fNiScale * kNiRot->f8;
-	kD3D->_31 = v0;
+	kD3D->_31 = fNiScale * kNiRot->f8;
 	kD3D->_32 = fNiScale * kNiRot->f18;
 	kD3D->_33 = fNiScale * kNiRot->f28;
 	unsigned int v1 = kNiTrans.z;
@@ -2420,17 +2419,16 @@ void BSShaderUtil_PrepareObjectWithNoLightingRecurse(__int64 apObject)
         }
     }
     __int64 ptr2 = (__int64)((NiAVObject *)apObject)->IsNode();
-    __int64 ptr3 = ptr2;
     if (ptr2 != 0) {
         if (*(int*)(ptr2 + 0xbc) != 0) {
             index = 0;
             if ((unsigned short)index < *(unsigned short*)(ptr2 + 0x132)) {
                 do {
-                    value4 = *(__int64*)((char*)*(__int64*)(ptr3 + 0x128) + (__int64)index * 8);
+                    value4 = *(__int64*)((char*)*(__int64*)(ptr2 + 0x128) + (__int64)index * 8);
                     if (value4 != 0) {
                         BSShaderUtil_PrepareObjectWithNoLightingRecurse(value4);
                     }
-                    value5 = *(unsigned short*)(ptr3 + 0x132);
+                    value5 = *(unsigned short*)(ptr2 + 0x132);
                     ++index;
                 } while (index < value5);
             }
@@ -5056,30 +5054,21 @@ uint32_t DoSetProjectedUVColor_operator_call(uint64_t arg1, uint64_t apAVObject)
     const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->GetRTTI();
     if (callResult1 == reinterpret_cast<uintptr_t>(BSLightingShaderProperty_ms_RTTI)) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4);
-        *reinterpret_cast<uint32_t*>(pprop + 0x80) = value5;
-        const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value4 + 0x4);
-        *reinterpret_cast<uint32_t*>(pprop + 0x84) = value7;
-        const uint32_t value9 = *reinterpret_cast<const uint32_t*>(value4 + 0x8);
-        *reinterpret_cast<uint32_t*>(pprop + 0x88) = value9;
-        const uint32_t value11 = *reinterpret_cast<const uint32_t*>(value4 + 0xc);
-        *reinterpret_cast<uint32_t*>(pprop + 0x8c) = value11;
+        *reinterpret_cast<uint32_t*>(pprop + 0x80) = *reinterpret_cast<const uint32_t*>(value4);
+        *reinterpret_cast<uint32_t*>(pprop + 0x84) = *reinterpret_cast<const uint32_t*>(value4 + 0x4);
+        *reinterpret_cast<uint32_t*>(pprop + 0x88) = *reinterpret_cast<const uint32_t*>(value4 + 0x8);
+        *reinterpret_cast<uint32_t*>(pprop + 0x8c) = *reinterpret_cast<const uint32_t*>(value4 + 0xc);
         return BSVisit::Continue;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(pprop);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_34*>(pprop)->GetRTTI();
     if (callResult2 != reinterpret_cast<uintptr_t>(BSGrassShaderProperty_ms_RTTI)) {
         return BSVisit::Continue;
     }
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value6);
-    *reinterpret_cast<uint32_t*>(pprop + 0x80) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(value6 + 0x4);
-    *reinterpret_cast<uint32_t*>(pprop + 0x84) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(value6 + 0x8);
-    *reinterpret_cast<uint32_t*>(pprop + 0x88) = value11;
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(value6 + 0xc);
-    *reinterpret_cast<uint32_t*>(pprop + 0x8c) = value13;
+    *reinterpret_cast<uint32_t*>(pprop + 0x80) = *reinterpret_cast<const uint32_t*>(value6);
+    *reinterpret_cast<uint32_t*>(pprop + 0x84) = *reinterpret_cast<const uint32_t*>(value6 + 0x4);
+    *reinterpret_cast<uint32_t*>(pprop + 0x88) = *reinterpret_cast<const uint32_t*>(value6 + 0x8);
+    *reinterpret_cast<uint32_t*>(pprop + 0x8c) = *reinterpret_cast<const uint32_t*>(value6 + 0xc);
     return BSVisit::Continue;
 }
 }   // namespace ns_DoSetProjectedUVColor_operator_call
@@ -5256,8 +5245,7 @@ bool FindBloodDecalGeometryVisitor_operator_call(FindBloodDecalGeometryVisitor* 
             }
         }
     }
-    NiAVObject* value751 = arg1->pResult;
-    return value751 != static_cast<uint64_t>(0);
+    return arg1->pResult != static_cast<uint64_t>(0);
 }
 }   // namespace ns_FindBloodDecalGeometryVisitor_operator_call
 

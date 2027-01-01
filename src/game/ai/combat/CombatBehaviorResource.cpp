@@ -1393,8 +1393,7 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 layout::CombatBehaviorResetResource* CombatBehaviorResetResource_ctor(layout::CombatBehaviorResetResource* self, uint64_t arResourceID)
 {
     self->spResource.m_pObject = nullptr;
-    const uint64_t value411 = CombatBehaviorController_pCurrentThread;
-    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value411 + 0x158);
+    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(CombatBehaviorController_pCurrentThread + 0x158);
     CombatBehaviorController_GetResource(value481, arResourceID, reinterpret_cast<uint64_t>(self));
     return self;
 }

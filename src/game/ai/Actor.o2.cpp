@@ -290,13 +290,11 @@ void Perks_ApplyPerksFromBase(Perks*, Actor*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_ApplyPerksFromBase(Actor* self)
 {
-    AIProcess* value1 = self->pCurrentProcess;
-    if (value1 != 0) {
-        AIProcess_ApplyPerksFromBase(value1, self);
+    if (self->pCurrentProcess != 0) {
+        AIProcess_ApplyPerksFromBase(self->pCurrentProcess, self);
     }
-    Perks* value3 = self->pPerks;
-    if (value3 != 0) {
-        Perks_ApplyPerksFromBase(value3, self);
+    if (self->pPerks != 0) {
+        Perks_ApplyPerksFromBase(self->pPerks, self);
     }
 }
 
@@ -603,8 +601,7 @@ extern float fActorAlertSoundTimer_uValue_str;
 void Actor_SetActionSoundValue(Actor* self, uint32_t aiValue)
 {
     self->iActionValue = aiValue;
-    float value1 = fActorAlertSoundTimer_uValue_str;
-    self->fTimeronAction = value1;
+    self->fTimeronAction = fActorAlertSoundTimer_uValue_str;
 }
 
 // @f4 0x140da6e10  game/ai/Actor.cpp:24208
@@ -692,16 +689,13 @@ void Actor_AddFollower(uint64_t self, Actor* apFollower, float afIntendedDistanc
 {
     uint32_t outputValue1;
     if (!(reinterpret_cast<uint64_t>(apFollower) == 0)) {
-        const uint32_t value101 = apFollower->m_uiRefCount;
-        if (!((value101 & 0x3ff) != 0)) {
-            const uint32_t value301 = BSUntypedPointerHandle_21_5_hNull;
-            outputValue1 = value301;
+        if (!((apFollower->m_uiRefCount & 0x3ff) != 0)) {
+            outputValue1 = BSUntypedPointerHandle_21_5_hNull;
         } else {
             BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(reinterpret_cast<uintptr_t>(&outputValue1));
         }
         const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x100);
         ExtraDataList_AddFollower(value521, reinterpret_cast<uintptr_t>(&outputValue1), afIntendedDistance);
-        const uint64_t value721 = *reinterpret_cast<const uint64_t*>(self);
         reinterpret_cast<TESForm*>(self)->AddChange(0x800);
     }
 }
@@ -1076,8 +1070,7 @@ unsigned char Actor::GetCanDoFavor(bool abWhileDown)
 	{
 	if (!((unsigned char)(uiMoreFlags >> 0xd) & 1))
 	{
-	unsigned int v0 = u130 & 0x1e0000;
-	if ((unsigned char)((unsigned char)abWhileDown) || (v0) != 0xe0000)
+	if ((unsigned char)((unsigned char)abWhileDown) || (u130 & 0x1e0000) != 0xe0000)
 	{
 	return 1;
 	}
@@ -1103,12 +1096,10 @@ void Actor_SetCanDoFavor(Actor* self, bool abCanDoFavor)
         return;
     }
     self->uiFlags &= 0xFFFFFF7F;
-    char* value1 = pPlayer;
-    char* result2 = PlayerCharacter_GetActorDoingPlayerCommand(value1);
+    char* result2 = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer);
     if (result2 == reinterpret_cast<char*>(self)) {
         Actor_SetCommandState(self, 0, 0);
-        char* value4 = pPlayer;
-        PlayerCharacter_SetActorDoingPlayerCommand(value4, 0);
+        PlayerCharacter_SetActorDoingPlayerCommand(pPlayer, 0);
     }
 }
 }   // namespace ns_Actor_SetCanDoFavor
@@ -1323,10 +1314,7 @@ void Actor::SetLastSeenTime(unsigned int updateTime)
 bool Actor_IsTryingToEnterFurniture(char* self)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x134));
-    uint32_t value2 = value1 >> 0x12;
-    uint32_t value3 = value2 & 3;
-    uint32_t value4 = value3 - 1;
-    bool value5 = (value4 & 0xFFFFFFFD) == 0;
+    bool value5 = ((((value1 >> 0x12) & 3) - 1) & 0xFFFFFFFD) == 0;
     return value5;
 }
 
@@ -1433,10 +1421,9 @@ unsigned char Actor::IsinDialogue()
 	if (u3002)
 	{
 	TESPackage* packageThatIsRunning = AIProcess_GetPackageThatIsRunning_2(u3002);
-	TESPackage* v1 = packageThatIsRunning;
-	if (v1)
+	if (packageThatIsRunning)
 	{
-	if (v1->PackData_cPackType == 0x1c)
+	if (packageThatIsRunning->PackData_cPackType == 0x1c)
 	{
 	return 1;
 	}
@@ -2111,8 +2098,7 @@ void Actor_DisplaySubTitleCallback()
 {
     TESForm* pform = TESForm_GetFormByNumericID();
     if (pform != 0) {
-        uint8_t value2 = pform->cFormType;
-        char* value3 = value2 == 0x41 ? reinterpret_cast<char*>(pform) : 0;
+        char* value3 = pform->cFormType == 0x41 ? reinterpret_cast<char*>(pform) : 0;
         if (value3 != 0) {
             *((value3 + 0x489)) = 3;
         }
@@ -2307,8 +2293,7 @@ char* Actor_GetDetectionState(char* self)
     if (value1 != 0) {
         char* result2 = AIProcess_GetActorKnowledge(value1);
         if (result2 != 0) {
-            char* value3 = *reinterpret_cast<char**>((result2 + 0x28));
-            return value3;
+            return *reinterpret_cast<char**>((result2 + 0x28));
         }
         return 0;
     }
@@ -2400,9 +2385,8 @@ void ActorKnowledge_RemoveDetectionListener(char*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_RemoveDetectionListener(Actor* self, char* apTarget, char* apListener)
 {
-    AIProcess* value1 = self->pCurrentProcess;
-    if (value1 != 0) {
-        char* result2 = AIProcess_GetActorKnowledge(reinterpret_cast<char*>(value1));
+    if (self->pCurrentProcess != 0) {
+        char* result2 = AIProcess_GetActorKnowledge(reinterpret_cast<char*>(self->pCurrentProcess));
         if (result2 != 0) {
             ActorKnowledge_RemoveDetectionListener(result2, apListener);
         }
@@ -2505,18 +2489,14 @@ char* ActorKnowledge_RequestDetectionState(char*, uint32_t);
 uint32_t Actor_RequestLOSLocation(Actor* self, char* apTarget, uint32_t aePriority)
 {
     if (apTarget != 0) {
-        AIProcess* value1 = self->pCurrentProcess;
-        if (value1 != 0) {
-            uint8_t value2 = value1->ucProcessLevel;
-            if (value2 == 0) {
-                char* result3 = AIProcess_CreateActorKnowledge(value1, self, apTarget);
+        if (self->pCurrentProcess != 0) {
+            if (self->pCurrentProcess->ucProcessLevel == 0) {
+                char* result3 = AIProcess_CreateActorKnowledge(self->pCurrentProcess, self, apTarget);
                 if (result3 != 0) {
                     char* result4 = ActorKnowledge_RequestDetectionState(result3, aePriority);
                     if (result4 != 0) {
                         uint32_t value5 = *reinterpret_cast<uint32_t*>((result4 + 0x50));
-                        uint32_t value6 = value5 >> 4;
-                        uint32_t value7 = value6 & 7;
-                        return value7;
+                        return (value5 >> 4) & 7;
                     }
                     return ACTOR_LOS_LOCATION_NONE;
                 }
@@ -2590,16 +2570,13 @@ layout::DetectionState* ActorKnowledge_RequestDetectionState(char*, uint32_t);
 uint32_t Actor_RequestVisualDetectionLevel(Actor* self, char* apTarget, uint32_t aePriority)
 {
     if (apTarget != 0) {
-        AIProcess* value1 = self->pCurrentProcess;
-        if (value1 != 0) {
-            uint8_t value2 = value1->ucProcessLevel;
-            if (value2 == 0) {
-                char* result3 = AIProcess_CreateActorKnowledge(value1, self, apTarget);
+        if (self->pCurrentProcess != 0) {
+            if (self->pCurrentProcess->ucProcessLevel == 0) {
+                char* result3 = AIProcess_CreateActorKnowledge(self->pCurrentProcess, self, apTarget);
                 if (result3 != 0) {
                     layout::DetectionState* result4 = ActorKnowledge_RequestDetectionState(result3, aePriority);
                     if (result4 != 0) {
-                        int16_t value5 = result4->DetectionLevel.sVisualLevel;
-                        return value5;
+                        return result4->DetectionLevel.sVisualLevel;
                     }
                     return 0xFFFFFC18;
                 }
@@ -2619,16 +2596,13 @@ layout::DetectionState* ActorKnowledge_RequestDetectionState(char*, uint32_t);
 uint32_t Actor_RequestSoundDetectionLevel(Actor* self, char* apTarget, uint32_t aePriority)
 {
     if (apTarget != 0) {
-        AIProcess* value1 = self->pCurrentProcess;
-        if (value1 != 0) {
-            uint8_t value2 = value1->ucProcessLevel;
-            if (value2 == 0) {
-                char* result3 = AIProcess_CreateActorKnowledge(value1, self, apTarget);
+        if (self->pCurrentProcess != 0) {
+            if (self->pCurrentProcess->ucProcessLevel == 0) {
+                char* result3 = AIProcess_CreateActorKnowledge(self->pCurrentProcess, self, apTarget);
                 if (result3 != 0) {
                     layout::DetectionState* result4 = ActorKnowledge_RequestDetectionState(result3, aePriority);
                     if (result4 != 0) {
-                        int16_t value5 = result4->DetectionLevel.sSoundLevel;
-                        return value5;
+                        return result4->DetectionLevel.sSoundLevel;
                     }
                     return 0xFFFFFC18;
                 }
@@ -7380,10 +7354,8 @@ void MovementControllerNPC_SetStaticPathingState(MovementControllerNPC*, uint8_t
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t Actor_OnSetStaticPath(layout::Actor* self, MovementMessageSetStaticPath* arSetStaticPathMessage)
 {
-    MovementControllerNPC* value1 = self->spMovementController.pPtr;
-    if (value1 != 0) {
-        uint8_t value2 = arSetStaticPathMessage->bStaticPath;
-        MovementControllerNPC_SetStaticPathingState(value1, value2);
+    if (self->spMovementController.pPtr != 0) {
+        MovementControllerNPC_SetStaticPathingState(self->spMovementController.pPtr, arSetStaticPathMessage->bStaticPath);
     }
     return BSContainer::Continue;
 }
@@ -7395,8 +7367,7 @@ void Actor_Jump(void*, float, void*, void*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 uint32_t Actor_OnJump(void* self, char* arJumpMessage, void* arg2, void* arg3)
 {
-    float value1 = *reinterpret_cast<float*>((arJumpMessage + 0x18));
-    Actor_Jump(self, value1, arg2, arg3);
+    Actor_Jump(self, *reinterpret_cast<float*>((arJumpMessage + 0x18)), arg2, arg3);
     return BSContainer::Continue;
 }
 
@@ -8213,7 +8184,6 @@ void MemoryManager_UpdateInitState(void*, void*);
 void Actor::DoReset3D(bool abReloadAll, unsigned int auiAdditionalFlags, unsigned int auiExcludeFlags)
 {
     BSTSmartPointer_BipedAnim* result2;
-    BSTSmartPointer_BipedAnim* result4;
     Object6* result7;
     Object5* value7;
     Object7* value10;
@@ -8236,8 +8206,7 @@ void Actor::DoReset3D(bool abReloadAll, unsigned int auiAdditionalFlags, unsigne
                             BipedAnim_RemoveAllParts(spbipedAnim);
                         }
                     }
-                    result4 = pPlayer->GetBiped(1);
-                    BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(&spbipedAnim, result4);
+                    BSTSmartPointer_operator_assign_BipedAnim_ExtraDataList(&spbipedAnim, pPlayer->GetBiped(1));
                     if (spbipedAnim == 0)
                     {
                         goto L_11a;
@@ -9939,8 +9908,7 @@ void Actor_ClearBaseSkillsAndAttributes(layout::Actor*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void Actor_InitValues(layout::Actor* self)
 {
-    TESBoundObject* value1 = self->data.pObjectReference;
-    TESNPC_InitValues(reinterpret_cast<char*>(value1), 0);
+    TESNPC_InitValues(reinterpret_cast<char*>(self->data.pObjectReference), 0);
     Actor_ClearCachedActorValues(self, 0);
     Actor_ClearBaseSkillsAndAttributes(self);
 }
@@ -11609,9 +11577,8 @@ bool Actor_ComputeCurrentMovementType(Actor* self, char* arRetMovementTypeData)
 {
     char* result1 = Actor_GetMovementType();
     if (result1 != 0) {
-        TESRace* value2 = self->pRace;
-        if (value2 != 0) {
-            uint8_t result3 = TESRace_GetMovementTypeDataForMovementType(value2, result1, arRetMovementTypeData);
+        if (self->pRace != 0) {
+            uint8_t result3 = TESRace_GetMovementTypeDataForMovementType(self->pRace, result1, arRetMovementTypeData);
             if (result3 != 0) {
                 Actor_ModifyMovementTypeBasedOnCurrentState(self, arRetMovementTypeData);
                 return true;
@@ -12113,12 +12080,10 @@ float AIProcess_GetDesiredSpeed(AIProcess*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float Actor_GetDesiredSpeed(Actor* self)
 {
-    AIProcess* value1 = self->pCurrentProcess;
-    if (value1 != 0) {
+    if (self->pCurrentProcess != 0) {
         uint8_t result2 = Actor_IsOnMount();
         if (result2 == 0) {
-            AIProcess* value3 = self->pCurrentProcess;
-            return AIProcess_GetDesiredSpeed(value3);
+            return AIProcess_GetDesiredSpeed(self->pCurrentProcess);
         }
         return 0.0f;
     }
@@ -12596,8 +12561,7 @@ void TESObjectREFR_GetVisualsRace(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_GetVisualsRace(layout::Actor* self)
 {
-    ExtraDataList* value1 = self->spExtraList.pPtr;
-    char* result2 = ExtraDataList_GetPowerArmorRace(value1);
+    char* result2 = ExtraDataList_GetPowerArmorRace(self->spExtraList.pPtr);
     if (result2 == 0) {
         TESObjectREFR_GetVisualsRace(reinterpret_cast<char*>(self));
     }
@@ -12722,9 +12686,8 @@ void Actor_OnHeadInitialized(Actor* self)
     Actor_SetFaceToArchetypeExpression();
     uint8_t result3 = reinterpret_cast<Actor*>(self)->IsDead(false);
     if (result3 != 0) {
-        AIProcess* value4 = self->pCurrentProcess;
-        if (value4 != 0) {
-            AIProcess_CloseEyesInstantly(value4, self);
+        if (self->pCurrentProcess != 0) {
+            AIProcess_CloseEyesInstantly(self->pCurrentProcess, self);
         }
         return;
     }
@@ -15445,14 +15408,10 @@ void AIProcess_SetDirection(AIProcess*, float);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t Actor_UpdateFeedbackGraphSpeedAndDirection(Actor* self, ActorMotionFeedbackOutput* arData)
 {
-    AIProcess* value1 = self->pCurrentProcess;
-    bool bret = value1 != 0;
+    bool bret = self->pCurrentProcess != 0;
     if (bret != 0) {
-        float value3 = arData->fSpeed;
-        AIProcess_SetDesiredSpeed(value1, value3);
-        AIProcess* value5 = self->pCurrentProcess;
-        float value6 = arData->fDirection;
-        AIProcess_SetDirection(value5, value6);
+        AIProcess_SetDesiredSpeed(self->pCurrentProcess, arData->fSpeed);
+        AIProcess_SetDirection(self->pCurrentProcess, arData->fDirection);
     }
     return bret;
 }
@@ -15794,11 +15753,10 @@ uint64_t CombatController_SetInventoryDirty(CombatController*, uint8_t);
 void Actor_SendContainerChangedEvent(Actor* self, uint64_t apOldContainer, uint64_t apNewContainer, uint64_t apBaseObject, uint64_t aiCount, uint64_t auiReferenceFormID, uint64_t ausUniqueID)
 {
     TESObjectREFR_SendContainerChangedEvent_uint(reinterpret_cast<uint64_t>(self), apOldContainer, apNewContainer, apBaseObject, static_cast<uint32_t>(aiCount), static_cast<uint32_t>(auiReferenceFormID), static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausUniqueID))));
-    CombatController* value2 = self->pCombatController;
-    if (value2 == 0) {
+    if (self->pCombatController == 0) {
         return;
     }
-    CombatController_SetInventoryDirty(value2, 1);
+    CombatController_SetInventoryDirty(self->pCombatController, 1);
 }
 
 // @f4 0x140dc1320  game/ai/Actor.cpp:18079
@@ -16213,9 +16171,8 @@ void Actor_CreateActorMover(Actor* apThis)
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_DestroyActorMover(Actor* self)
 {
-    ActorMover* value1 = self->pActorMover;
-    if (value1 != 0) {
-        delete reinterpret_cast<ActorMover*>(value1);
+    if (self->pActorMover != 0) {
+        delete reinterpret_cast<ActorMover*>(self->pActorMover);
         self->pActorMover = nullptr;
     }
 }
@@ -16871,8 +16828,7 @@ float Actor_DoGetMovementPitch(char* self)
     if (value1 != 0) {
         bhkCharacterController* pcon = AIProcess_GetCharController(value1);
         if (pcon != 0) {
-            float value3 = pcon->fPitchAngle;
-            return value3;
+            return pcon->fPitchAngle;
         }
         return 0.0f;
     }
@@ -17602,9 +17558,7 @@ void Actor_DoGetMaxAngles(const Actor* a, float* arMaxAngles)
 bool Actor_DoIsHovering(char* self)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
-    uint32_t value2 = value1 & 0x1c000;
-    bool value3 = value2 == 0xC000;
-    return value3;
+    return (value1 & 0x1c000) == 0xC000;
 }
 
 // @f4 0x140dc3e90  game/ai/Actor.cpp:23047
@@ -17692,8 +17646,7 @@ char* Actor_FindHorsetoRide(char* self, bool abSteal)
     actorFunctor.f10 = abSteal;
     actorFunctor.f8 = 0x0;
     ProcessLists_ForHighProcessArray_FindHorsetoRideFunctor(value1, &actorFunctor);
-    char* value3 = actorFunctor.f8;
-    return value3;
+    return actorFunctor.f8;
 }
 }   // namespace ns_Actor_FindHorsetoRide
 
@@ -17943,16 +17896,13 @@ extern char* BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_PreUpdateAnimationGraphManager(char* self, layout::BSTSmartPointer_BSAnimationGraphManager* aspAnimGraphMgrC)
 {
-    BSAnimationGraphManager* value1 = aspAnimGraphMgrC->pPtr;
-    if (value1 != 0) {
-        char* value2 = BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
-        if (value2 != 0) {
-            AnimationFileManagerSingleton_UpdateForManager(value2);
+    if (aspAnimGraphMgrC->pPtr != 0) {
+        if (BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton != 0) {
+            AnimationFileManagerSingleton_UpdateForManager(BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton);
         }
-        char* value4 = BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton;
-        if (value4 != 0) {
+        if (BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton != 0) {
             BSAnimationGraphManager* value5 = aspAnimGraphMgrC->pPtr;
-            BSBehaviorGraphSwapSingleton_UpdateForManager(value4, value5);
+            BSBehaviorGraphSwapSingleton_UpdateForManager(BSTSingletonSDMBase_pinstanceS_BSBehaviorGraphSwapSingleton, value5);
         }
         return;
     }
@@ -19233,8 +19183,7 @@ void ActorKill_NotifyOfKill(char* apKiller, char* apVictim)
     Local20 out1;
     out1.f0 = apKiller;
     out1.f8 = apVictim;
-    char* result1 = ActorKill_QEventSource();
-    BSTEventSource_ActorKill_Event_Notify(result1, &out1);
+    BSTEventSource_ActorKill_Event_Notify(ActorKill_QEventSource(), &out1);
 }
 
 // @f4 0x140dc60e0  game/ai/Actor.cpp:1054
@@ -19314,8 +19263,7 @@ void DisarmedEvent_NotifyOfDisarmedEvent(char* apAttacker, char* apVictim)
         if (apVictim != 0) {
             out1.f0 = apAttacker;
             out1.f8 = apVictim;
-            char* result1 = DisarmedEvent_QEventSource();
-            BSTEventSource_DisarmedEvent_Event_Notify(result1, &out1);
+            BSTEventSource_DisarmedEvent_Event_Notify(DisarmedEvent_QEventSource(), &out1);
         }
     }
 }
@@ -19413,8 +19361,7 @@ void FactionRankChange_NotifyOfFactionRankChange(char* apActor, char* apFaction,
     out1.f0 = apActor;
     out1.f8 = apFaction;
     out1.f10 = acNewRank;
-    char* result1 = FactionRankChange_QEventSource();
-    BSTEventSource_FactionRankChange_Event_Notify(result1, &out1);
+    BSTEventSource_FactionRankChange_Event_Notify(FactionRankChange_QEventSource(), &out1);
 }
 }   // namespace ns_FactionRankChange_NotifyOfFactionRankChange
 
@@ -19714,8 +19661,7 @@ void EquippedWeaponData_StopLoopingFireSounds(char*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_27e767d5_operator_call(void* self, layout::EquippedWeapon* arEquippedWeapon)
 {
-    EquippedItemData* value1 = arEquippedWeapon->spData.m_pObject;
-    EquippedWeaponData_StopLoopingFireSounds(reinterpret_cast<char*>(value1));
+    EquippedWeaponData_StopLoopingFireSounds(reinterpret_cast<char*>(arEquippedWeapon->spData.m_pObject));
     return BSContainer::Continue;
 }
 }   // namespace ns_Actor_lambda_27e767d5_operator_call
@@ -19727,8 +19673,7 @@ void EquippedWeaponData_StopLoopingFireSounds(char*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_27e767d5_helper_func_cdecl(layout::EquippedWeapon* arEquippedWeapon)
 {
-    EquippedItemData* value1 = arEquippedWeapon->spData.m_pObject;
-    EquippedWeaponData_StopLoopingFireSounds(reinterpret_cast<char*>(value1));
+    EquippedWeaponData_StopLoopingFireSounds(reinterpret_cast<char*>(arEquippedWeapon->spData.m_pObject));
     return BSContainer::Continue;
 }
 }   // namespace ns_Actor_lambda_27e767d5_helper_func_cdecl
@@ -19743,12 +19688,10 @@ float CalcVelocityMult(TESRace* apRace)
     if (!(apRace == 0)) {
         const uint32_t value91 = apRace->Data.eRaceSize;
         const float callResult221 = AiFormulas_GetWaterKnockdownMult(value91);
-        const float value271 = fWaterKnockdownVelocity_uValue_str;
-        return (value271 * callResult221);
+        return (fWaterKnockdownVelocity_uValue_str * callResult221);
     } else {
         const float callResult221 = AiFormulas_GetWaterKnockdownMult(RACE_SIZE_MEDIUM);
-        const float value271 = fWaterKnockdownVelocity_uValue_str;
-        return (value271 * callResult221);
+        return (fWaterKnockdownVelocity_uValue_str * callResult221);
     }
 }
 
@@ -20267,11 +20210,10 @@ extern char* TaskQueueInterface_pInstance;
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_67fe10fa_operator_call(lambda_67fe10fa* self, layout::EquippedItem* arEquippedItem)
 {
-    uint32_t value1 = arEquippedItem->EquipIndex.uiIndex;
     TESForm* value2 = arEquippedItem->Item.pObject;
     Actor* value3 = self->__this;
     char* value4 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueAttachTorch(value4, value3, reinterpret_cast<char*>(value2), value1);
+    TaskQueueInterface_QueueAttachTorch(value4, value3, reinterpret_cast<char*>(value2), arEquippedItem->EquipIndex.uiIndex);
     return BSContainer::Continue;
 }
 }   // namespace ns_Actor_lambda_67fe10fa_operator_call
@@ -20308,16 +20250,13 @@ char* ExtraDataList_GetInstanceData(char*);
 uint32_t Actor_lambda_c0ccfbcf_operator_call(char* self, char* arStack)
 {
     char* value1 = *reinterpret_cast<char**>(self);
-    char* value2 = *reinterpret_cast<char**>((arStack + 0x18));
     char* value3 = *reinterpret_cast<char**>((value1 + 0x8));
-    char* result4 = ExtraDataList_GetInstanceData(value2);
+    char* result4 = ExtraDataList_GetInstanceData(*reinterpret_cast<char**>((arStack + 0x18)));
     if (value3 == result4) {
-        char* value6 = *reinterpret_cast<char**>((self + 0x8));
-        *reinterpret_cast<char**>(value6) = arStack;
+        *reinterpret_cast<char**>(*reinterpret_cast<char**>((self + 0x8))) = arStack;
         return BSContainer::Stop;
     }
-    char* value5 = *reinterpret_cast<char**>((self + 0x10));
-    *reinterpret_cast<uint32_t*>(value5) += 1;
+    *reinterpret_cast<uint32_t*>(*reinterpret_cast<char**>((self + 0x10))) += 1;
     return BSContainer::Continue;
 }
 }   // namespace ns_Actor_lambda_c0ccfbcf_operator_call
@@ -20543,11 +20482,10 @@ void ActorEquipManager_UnequipObject(unsigned __int64, unsigned __int64, void*, 
 unsigned int Actor_lambda_aaae007d_operator_call(Object* apThis, EquippedItem* arEquippedItem)
 {
 	BGSObjectInstance kLocalm18;
-	TESForm* v0 = arEquippedItem->Item_pObject;
 	unsigned char u1a2 = arEquippedItem->Item_pObject->cFormType;
 	if ((unsigned char)u1a2 == 0x22 || (unsigned char)u1a2 == 0x1d)
 	{
-	BGSObjectInstance_ctor_TESForm(&kLocalm18, v0, 0);
+	BGSObjectInstance_ctor_TESForm(&kLocalm18, arEquippedItem->Item_pObject, 0);
 	ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apThis->__this, &kLocalm18, 1, arEquippedItem->pEquipSlot, 0xffffffff, 0, 0, 1, 0, 0);
 	TBO_InstanceData* v2 = kLocalm18.spInstanceData;
 	if (v2)
@@ -20810,8 +20748,7 @@ void EquippedWeaponData_ReleaseSounds(char*, uint32_t);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t Actor_lambda_74ec4ce6_helper_func_cdecl(layout::EquippedWeapon* arEquippedWeapon)
 {
-    EquippedItemData* value1 = arEquippedWeapon->spData.m_pObject;
-    EquippedWeaponData_ReleaseSounds(reinterpret_cast<char*>(value1), 0);
+    EquippedWeaponData_ReleaseSounds(reinterpret_cast<char*>(arEquippedWeapon->spData.m_pObject), 0);
     return BSContainer::Continue;
 }
 }   // namespace ns_Actor_lambda_74ec4ce6_helper_func_cdecl
@@ -21465,7 +21402,6 @@ void SubscribeControllerToWorld(__int64 arCon)
 {
     __int64 value;
     unsigned int value2;
-    __int64 value3;
     if (((Callback)*(__int64*)((char*)*(__int64*)arCon + 0x230))() == 0) {
         value = bhkNPCollisionObject_GetWorld(arCon);
         value2 = 1;
@@ -21483,12 +21419,11 @@ void SubscribeControllerToWorld(__int64 arCon)
             bhkNPCollisionObject_SetAngularVelocity(arCon, (__int64)g_vectorfConstants_2_m128_f32_0);
         }
         if (value != 0) {
-            value3 = value;
             if (value2 == 0) {
-                hknpBSWorld_unmarkForRead(value3);
+                hknpBSWorld_unmarkForRead(value);
                 return;
             }
-            hknpBSWorld_unmarkForWrite(value3);
+            hknpBSWorld_unmarkForWrite(value);
         }
     }
 }
@@ -21621,14 +21556,11 @@ void UnsubscribeControllerFromWorld(bhkCharacterController* arCon)
 uint32_t Actor_lambda_f6b56162_operator_call(char* self, char* aspGraph)
 {
     char* value1 = *reinterpret_cast<char**>(aspGraph);
-    char* value2 = *reinterpret_cast<char**>(value1);
     uint8_t result3 = (*reinterpret_cast<uint8_t (***)(char*)>(value1))[19](value1);
     char* value4 = *reinterpret_cast<char**>(self);
     *value4 = result3;
-    char* value5 = *reinterpret_cast<char**>(self);
-    uint8_t value6 = *reinterpret_cast<uint8_t*>(value5);
-    bool value7 = value6 == 0;
-    return value7;
+    uint8_t value6 = *reinterpret_cast<uint8_t*>(*reinterpret_cast<char**>(self));
+    return value6 == 0;
 }
 
 // @f4 0x140dc8fe0  game/ai/Actor.cpp:18725

@@ -1144,13 +1144,11 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
 {
     __int64 v1005;
     __int64 v1006;
-    __int64 v1007;
     __int64 v1008;
     __int64 v1009;
     unsigned int v1010;
     __int64 v1011;
     __int64 v1012;
-    __int64 v1013;
     __int64 v1014;
     __int64 v1015;
     __int64 v1016;
@@ -1161,26 +1159,21 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     __int64 v1021;
     __int64 v1022;
     __int64 v1023;
-    __int64 v1024;
     __int64 v1025;
     __int64 v1026;
     unsigned int v1027;
     __int64 v1028;
     __int64 v1029;
-    __int64 v1030;
     __int64 v1031;
     __int64 v1032;
     unsigned int v1034;
     __int64 v1035;
     __int64 v1036;
-    __int64 v1037;
     __int64 v1038;
     __int64 v1039;
     unsigned char v1040;
     __int64 v1041;
     __int64 v1044;
-    __int64 v1045;
-    __int64 v1046;
     unsigned char setShaders;
     unsigned char v1060;
     unsigned char v1062;
@@ -1192,17 +1185,15 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     uint64_t dsFound;
     v1005 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 72));
     v1006 = (unsigned int)((unsigned int)0);
-    v1007 = (__int64)((__int64)(self));
     v1008 = (unsigned int)((unsigned int)(auiDsID));
     v1009 = (unsigned int)((unsigned int)(v1006));
     hsFound = v1006;
     dsFound = v1006;
     if (v1005 != (__int64)0) {
-        v1010 = (unsigned int)(*(int*)((char*)(v1007) + 44));
+        v1010 = (unsigned int)(*(int*)((char*)(self) + 44));
         v1011 = (unsigned int)((unsigned int)(auiVsID));
         v1012 = (unsigned int)(v1010 - (unsigned int)1);
-        v1013 = (__int64)(v1012 & v1011);
-        v1014 = (__int64)(v1013 << (unsigned char)4);
+        v1014 = (__int64)((__int64)(v1012 & v1011) << (unsigned char)4);
         v1015 = (__int64)(v1014 + v1005);
         if (v1015 != (__int64)0) {
             if ((__int64)*(__int64*)((char*)(v1015) + 8) != v1009) {
@@ -1211,7 +1202,7 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
                 if ((int)*(int*)((char*)(v1016)) != (int)((unsigned int)(auiVsID))) {
                     v1015 = (__int64)(*(__int64*)((char*)(v1015) + 8));
                     if (v1015 != (__int64)0) {
-                        if (v1015 != (__int64)*(__int64*)((char*)(v1007) + 56)) goto LocalL;
+                        if (v1015 != (__int64)*(__int64*)((char*)(self) + 56)) goto LocalL;
                     }
                 } else {
                     v1009 = (__int64)(v1015);
@@ -1227,15 +1218,14 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
         v1018 = (__int64)((__int64)(*(__int64*)BSShader_pCurrentVertexShader));
     }
     if ((unsigned int)(auiHsID) != (unsigned int)0) {
-        v1019 = (__int64)(*(__int64*)((char*)(v1007) + 120));
+        v1019 = (__int64)(*(__int64*)((char*)(self) + 120));
         if (v1019 != (__int64)0) {
-            v1020 = (unsigned int)(*(int*)((char*)(v1007) + 92));
+            v1020 = (unsigned int)(*(int*)((char*)(self) + 92));
             v1021 = (unsigned int)((unsigned int)(auiHsID));
             v1022 = (unsigned int)(v1020 - (unsigned int)1);
             v1023 = (__int64)(v1022 & v1021);
             t11 = (__int64)(v1023 << (int)1);
-            v1024 = (__int64)(v1023 + t11);
-            t12 = (__int64)(v1024 << (int)3);
+            t12 = (__int64)((__int64)(v1023 + t11) << (int)3);
             v1009 = (__int64)(v1019 + t12);
             if (v1009 != (__int64)0) {
                 if ((__int64)*(__int64*)((char*)(v1009) + 16) != v1006) {
@@ -1246,7 +1236,7 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
                     }
                     v1009 = (__int64)(*(__int64*)((char*)(v1009) + 16));
                     if (v1009 != (__int64)0) {
-                        if (v1009 != (__int64)*(__int64*)((char*)(v1007) + 104)) goto LType;
+                        if (v1009 != (__int64)*(__int64*)((char*)(self) + 104)) goto LType;
                     }
                 }
             }
@@ -1256,14 +1246,13 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     v1025 = (__int64)((__int64)(*(__int64*)BSShader_pCurrentHullShader));
     L142891e7f:;
     if ((unsigned int)(v1008) != (unsigned int)0) {
-        v1026 = (__int64)(*(__int64*)((char*)(v1007) + 168));
+        v1026 = (__int64)(*(__int64*)((char*)(self) + 168));
         if (v1026 != (__int64)0) {
-            v1027 = (unsigned int)(*(int*)((char*)(v1007) + 140));
+            v1027 = (unsigned int)(*(int*)((char*)(self) + 140));
             v1028 = (unsigned int)(v1027 - (unsigned int)1);
             v1029 = (__int64)(v1028 & v1008);
             t20 = (__int64)(v1029 << (int)1);
-            v1030 = (__int64)(v1029 + t20);
-            t21 = (__int64)(v1030 << (int)3);
+            t21 = (__int64)((__int64)(v1029 + t20) << (int)3);
             v1009 = (__int64)(v1026 + t21);
             if (v1009 != (__int64)0) {
                 if ((__int64)*(__int64*)((char*)(v1009) + 16) != v1006) {
@@ -1274,7 +1263,7 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
                     }
                     v1009 = (__int64)(*(__int64*)((char*)(v1009) + 16));
                     if (v1009 != (__int64)0) {
-                        if (v1009 != (__int64)*(__int64*)((char*)(v1007) + 152)) goto L142891eb0;
+                        if (v1009 != (__int64)*(__int64*)((char*)(self) + 152)) goto L142891eb0;
                     }
                 }
             }
@@ -1283,13 +1272,12 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     L142891eca:;
     v1031 = (__int64)((__int64)(*(__int64*)BSShader_pCurrentDomainShader));
     L142891ed1:;
-    v1032 = (__int64)(*(__int64*)((char*)(v1007) + 216));
+    v1032 = (__int64)(*(__int64*)((char*)(self) + 216));
     if (v1032 == (__int64)0) goto L142891f4a;
-    v1034 = (unsigned int)(*(int*)((char*)(v1007) + 188));
+    v1034 = (unsigned int)(*(int*)((char*)(self) + 188));
     v1035 = (unsigned int)((int)(auiPsID));
     v1036 = (unsigned int)(v1034 - (unsigned int)1);
-    v1037 = (__int64)(v1036 & v1035);
-    v1038 = (__int64)(v1037 << (unsigned char)4);
+    v1038 = (__int64)((__int64)(v1036 & v1035) << (unsigned char)4);
     v1009 = (__int64)(v1038 + v1032);
     if (v1009 == (__int64)0) goto L142891f4a;
     if ((__int64)*(__int64*)((char*)(v1009) + 8) == v1006) goto L142891f4a;
@@ -1298,7 +1286,7 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
         if ((int)*(int*)((char*)(v1039)) == (int)((unsigned int)(v1035))) goto L142891f47;
         v1009 = (__int64)(*(__int64*)((char*)(v1009) + 8));
         if (v1009 == (__int64)0) break;
-    } while (v1009 != (__int64)*(__int64*)((char*)(v1007) + 200));
+    } while (v1009 != (__int64)*(__int64*)((char*)(self) + 200));
     goto L142891f4a;
     L142891f1c:;
     if ((uint64_t)hsFound > (uint64_t)0) {
@@ -1331,9 +1319,7 @@ unsigned char BSShader_BeginTechnique(__int64 self, unsigned int auiVsID, unsign
     if (v1017 != (unsigned char)0) {
         if (v1040 != (unsigned char)0) {
             v1044 = (__int64)((__int64)BSGraphics_gRenderer);
-            v1045 = (__int64)(v1025);
-            v1046 = (__int64)(v1018);
-            setShaders = (unsigned char)BSGraphics_Renderer_SetShaders((__int64)(v1044), (__int64)(v1046), (__int64)(v1045), (__int64)(v1031), (__int64)(v1041));
+            setShaders = (unsigned char)BSGraphics_Renderer_SetShaders((__int64)(v1044), (__int64)(v1018), (__int64)(v1025), (__int64)(v1031), (__int64)(v1041));
             v1060 = (unsigned char)((unsigned char)1);
             return (unsigned char)(v1060);
         }

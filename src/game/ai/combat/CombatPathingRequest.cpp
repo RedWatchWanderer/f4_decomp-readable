@@ -1025,9 +1025,8 @@ void BSPathingRequest_Write(CombatPathingRequest*, Arg1*);
 void CombatPathingRequest_Write(CombatPathingRequest* apThis, Arg1* arStream)
 {
 	unsigned int r0 = arStream->GetType();
-	unsigned int v0 = (unsigned int)r0;
 	unsigned int classType = PathingStreamSaveGame_GetClassType();
-	if (v0 == (unsigned int)classType)
+	if ((unsigned int)r0 == (unsigned int)classType)
 	{
 	apThis->SaveGame(arStream->u8);
 	return;
@@ -1096,9 +1095,8 @@ void BSPathingRequest_Read(CombatPathingRequest*, Arg1*);
 void CombatPathingRequest_Read(CombatPathingRequest* apThis, Arg1* arStream)
 {
 	unsigned int r0 = arStream->GetType();
-	unsigned int v0 = (unsigned int)r0;
 	unsigned int classType = PathingStreamLoadGame_GetClassType();
-	if (v0 == (unsigned int)classType)
+	if ((unsigned int)r0 == (unsigned int)classType)
 	{
 	apThis->LoadGame(arStream->u8);
 	return;
@@ -1653,8 +1651,6 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
     } locals;
     unsigned int value;
     __int64 count;
-    __int64 value2;
-    __int64 value3;
     __int64 ptr2;
     unsigned int value4;
     float f;
@@ -1676,10 +1672,8 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
     if (value != 0) {
         count = value;
         do {
-            value2 = *(__int64*)ptr;
-            value3 = (__int64)&locals;
-            ptr2 = value2 + index;
-            BSPathingLocation_Write(ptr2, value3);
+            ptr2 = *(__int64*)ptr + index;
+            BSPathingLocation_Write(ptr2, (__int64)&locals);
             value4 = *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition;
             f = *(float*)(ptr2 + 0x30);
             value5 = value4 + 4;
@@ -4749,10 +4743,8 @@ void CombatPathingRequestMultiGoal_dtor(CombatPathingRequestMultiGoal* apArg1)
         void* value10 = sub->pBuffer;
         if (sub->m10 != 0)
         {
-            int value5 = sub->m10;
-            void* value6 = sub->pBuffer;
-            void* cur = value6;
-            unsigned __int64 cur2 = (unsigned int)value5;
+            void* cur = sub->pBuffer;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSPathingLocation_dtor(cur);

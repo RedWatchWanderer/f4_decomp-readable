@@ -697,24 +697,20 @@ extern "C" int Projectile_AddImpact(void*, Object*);
 unsigned int ConeProjectile_AddImpact(__int64 self, __int64 arCData)
 {
     unsigned int v1003;
-    __int64 v1004;
     unsigned int v1005;
     __int64 v1006;
-    __int64 v1007;
     __int64 v1008;
     unsigned int uiimpactIndex;
     FlagsA* flags1;
     Flags16* flags2;
 
     v1003 = (unsigned int)(*(int*)((char*)((__int64)(arCData)) + 44));
-    v1004 = (__int64)((__int64)(arCData));
     v1005 = (unsigned int)(*(int*)((char*)((__int64)(arCData)) + 40));
     v1006 = (__int64)((__int64)(self));
-    v1007 = (__int64)((__int64)(self));
-    v1008 = (__int64)(*(__int64*)((char*)(v1004) + 32));
-    if (Projectile_IsValidImpact((void*)v1008, (int)v1005, (void*)v1007, (int)v1003) != 0)
+    v1008 = (__int64)(*(__int64*)((char*)(arCData) + 32));
+    if (Projectile_IsValidImpact((void*)v1008, (int)v1005, (void*)self, (int)v1003) != 0)
     {
-        uiimpactIndex = (unsigned int)Projectile_AddImpact((void*)v1006, (Object*)v1004);
+        uiimpactIndex = (unsigned int)Projectile_AddImpact((void*)v1006, (Object*)arCData);
         if (uiimpactIndex == (unsigned int)-1 || *(int*)(v1006 + 288) == 0) return uiimpactIndex;
         flags1 = (FlagsA*)(v1006 + 608);
         flags2 = (Flags16*)(v1006 + 608);

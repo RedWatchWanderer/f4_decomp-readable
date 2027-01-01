@@ -149,8 +149,7 @@ uint64_t CombatEquipment_ctor(uint64_t self, uint64_t arg2, uint64_t arg3, uint6
     localState1.value2 = self;
     BSTArrayBase_InitialReserve(self + 0x10, reinterpret_cast<uintptr_t>(&localState1), value1, 8);
     *reinterpret_cast<uint32_t*>(self + 0x18) = 0;
-    const float value8 = fCombatMaximumRange_uValue_str;
-    *reinterpret_cast<float*>(self + 0x1c) = value8;
+    *reinterpret_cast<float*>(self + 0x1c) = fCombatMaximumRange_uValue_str;
     const float value10 = fCombatMaximumRange_uValue_str;
     *reinterpret_cast<uint32_t*>(self + 0x24) = 0;
     *reinterpret_cast<uint16_t*>(self + 0x28) = static_cast<uint16_t>(0);
@@ -1245,10 +1244,8 @@ struct CombatInventory { char pad00[0xe0]; const BSTArray_EquipSlotData* pEquipS
 
 uint64_t CombatInventory_GetEquipSlot(CombatInventory* self, uint64_t auiIndex)
 {
-    const BSTArray_EquipSlotData* value1 = self->pEquipSlotArray;
-    const uint32_t value2 = value1->iSize;
-    if (!(static_cast<uint32_t>(auiIndex) >= value2)) {
-        const uint64_t value3 = reinterpret_cast<uint64_t>(value1->pBuffer);
+    if (!(static_cast<uint32_t>(auiIndex) >= self->pEquipSlotArray->iSize)) {
+        const uint64_t value3 = reinterpret_cast<uint64_t>(self->pEquipSlotArray->pBuffer);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + ((static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) + static_cast<uint64_t>(static_cast<uint32_t>(auiIndex))) * 8));
         return value4;
     }
@@ -1861,8 +1858,7 @@ void CombatInventory_ForceEquipmentUpdate(uint64_t self, uint64_t arg2, uint64_t
                 if (!(value541 == 0)) {
                     const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value541)->value));
                     if (!(atomicValue621 != 0)) {
-                        const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value541);
-                        loopValue1 = value681;
+                        loopValue1 = *reinterpret_cast<const uint64_t*>(value541);
                         const uint64_t callResult711 = reinterpret_cast<NiRefObject*>(value541)->DeleteThis();
                         loopValue1 = callResult711;
                     }
@@ -3799,12 +3795,9 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 uint32_t CombatInventory_lambda_e5e79c06_operator_call(lambda_e5e79c06* self, uint64_t objectInstance, uint64_t uicount)
 {
-    const uint64_t value181 = reinterpret_cast<uint64_t>(self->apSaveGameBuffer);
-    const uint64_t value241 = *reinterpret_cast<const uint64_t*>(value181);
-    BGSObjectInstance_SaveGame_BGSSaveFormBuffer(objectInstance, value241);
+    BGSObjectInstance_SaveGame_BGSSaveFormBuffer(objectInstance, *reinterpret_cast<const uint64_t*>(self->apSaveGameBuffer));
     const uint32_t value381 = *reinterpret_cast<const uint32_t*>(uicount);
-    const uint64_t value401 = reinterpret_cast<uint64_t>(self->apSaveGameBuffer);
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value401);
+    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self->apSaveGameBuffer);
     const uint32_t value461 = *reinterpret_cast<const uint32_t*>(value431 + 0x14);
     const uint32_t value521 = *reinterpret_cast<const uint32_t*>(value431 + 0x10);
     if (!((value461 + 4) <= value521)) {
@@ -4675,8 +4668,7 @@ unsigned int BSTArray_Add_CombatEquippedItem(Object* apThis, CombatInventoryItem
 	{
 	_InterlockedIncrement(&aP0->m_uiRefCount);
 	}
-	float v2 = AITimer_fTimer;
-	v1->f8 = v2;
+	v1->f8 = AITimer_fTimer;
 	}
 	}
 	return iindex;

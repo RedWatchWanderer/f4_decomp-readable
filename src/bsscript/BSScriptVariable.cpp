@@ -842,8 +842,7 @@ void BSFixedString_operator_shl(void*, const char*);
 
 void BSScriptVariable_lambda_312354d4_operator_call(lambda_312354d4* apArg1, void* arsError)
 {
-    void* v1 = apArg1->uiobjHandle;
-    void* v2 = *(void**)v1;
+    void* v2 = *(void**)apArg1->uiobjHandle;
     char serrorText[1024];
     FormatTextBuffer(serrorText, sizeof(serrorText), "Array handle 0x%016I64X is missing from the array table - variable value will be cleared", v2);
     BSFixedString_operator_shl(arsError, serrorText);
@@ -859,8 +858,7 @@ void BSFixedString_operator_shl(void*, const char*);
 
 void BSScriptVariable_lambda_37f85511_operator_call(lambda_37f85511* apArg1, void* arsError)
 {
-    void* v1 = apArg1->uiobjHandle;
-    void* v2 = *(void**)v1;
+    void* v2 = *(void**)apArg1->uiobjHandle;
     char serrorText[1024];
     FormatTextBuffer(serrorText, sizeof(serrorText), "Object handle 0x%016I64X is missing from the object table - variable value will be cleared", v2);
     BSFixedString_operator_shl(arsError, serrorText);
@@ -876,8 +874,7 @@ void BSFixedString_operator_shl(void*, const char*);
 
 void BSScriptVariable_lambda_659ba9f0_operator_call(lambda_659ba9f0* apArg1, void* arsError)
 {
-    void* v1 = apArg1->uistructHandle;
-    void* v2 = *(void**)v1;
+    void* v2 = *(void**)apArg1->uistructHandle;
     char serrorText[1024];
     FormatTextBuffer(serrorText, sizeof(serrorText), "Struct handle 0x%016I64X is missing from the struct table - variable value will be cleared", v2);
     BSFixedString_operator_shl(arsError, serrorText);

@@ -386,8 +386,7 @@ uint32_t AIProcess_GetEquippedWeapons(uint64_t self, BSScrapArray_EquippedWeapon
     outputValue1 = reinterpret_cast<uint64_t>(arEquippedWeaponArray);
     outputValue2 = reinterpret_cast<uintptr_t>(&outputValue1);
     AIProcess_ForEachEquippedItem_lambda_8c842921(self, 0x2b, reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint32_t value4 = arEquippedWeaponArray->iSize;
-    return value4;
+    return arEquippedWeaponArray->iSize;
 }
 }   // namespace ns_AIProcess_GetEquippedWeapons
 
@@ -882,11 +881,9 @@ namespace ns_TESObjectWEAP_GetReach {
 float TESObjectWEAP_GetReach(layout::TESObjectWEAP* self, layout::TESObjectWEAP_InstanceData* apData)
 {
     if (apData != 0) {
-        float value2 = apData->fReach;
-        return value2;
+        return apData->fReach;
     }
-    float value1 = self->WeaponData.fReach;
-    return value1;
+    return self->WeaponData.fReach;
 }
 }   // namespace ns_TESObjectWEAP_GetReach
 
@@ -1643,8 +1640,7 @@ unsigned char TESRace::GoesOverWater()
 {
 	if (!((unsigned char)(Data_iFlags >> 7) & 1))
 	{
-	unsigned int v0 = Data_uiFlags2 >> 2;
-	if (!((unsigned char)(v0) & 1))
+	if (!((unsigned char)(Data_uiFlags2 >> 2) & 1))
 	{
 	return 0;
 	}
@@ -2007,8 +2003,7 @@ namespace ns_ActorState_IsSleeping {
 bool ActorState_IsSleeping(char* self)
 {
     uint32_t result2 = reinterpret_cast<ActorState*>(self)->DoGetSitSleepState();
-    bool value3 = result2 == 7;
-    return value3;
+    return result2 == 7;
 }
 }   // namespace ns_ActorState_IsSleeping
 
@@ -4624,8 +4619,7 @@ uint32_t hknpCharacterContext_getState(char*);
 bool bhkCharacterController_QIsSwimming(char* self)
 {
     uint32_t result1 = hknpCharacterContext_getState((self + 0x2A0));
-    bool value2 = result1 == 5;
-    return value2;
+    return result1 == 5;
 }
 }   // namespace ns_bhkCharacterController_QIsSwimming
 
@@ -6743,8 +6737,7 @@ void BSFixedString_dtor(uint64_t*);
 void TESIdleForm_SetAnimFileName(char* self)
 {
     uint64_t out1;
-    char* result1 = BSFixedString_ctor_char(&out1);
-    BSFixedString_operator_assign_2((self + 0x58), result1);
+    BSFixedString_operator_assign_2((self + 0x58), BSFixedString_ctor_char(&out1));
     BSFixedString_dtor(&out1);
 }
 }   // namespace ns_TESIdleForm_SetAnimFileName

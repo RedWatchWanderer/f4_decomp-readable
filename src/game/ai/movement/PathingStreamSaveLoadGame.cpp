@@ -289,8 +289,7 @@ uint64_t BGSLoadGameBuffer_LoadFormID(uint64_t);
 
 uint8_t PathingStreamLoadGame_DoReadNumericID_bool(PathingStreamLoadGame* self, uint64_t arRetID, uint64_t arbSavedNonNull)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->apLoadGameBuffer);
-    const uint64_t callResult1 = BGSLoadGameBuffer_LoadFormID(value1);
+    const uint64_t callResult1 = BGSLoadGameBuffer_LoadFormID(reinterpret_cast<uint64_t>(self->apLoadGameBuffer));
     *reinterpret_cast<uint8_t*>(arbSavedNonNull) = static_cast<uint8_t>(callResult1);
     return 1;
 }
@@ -773,8 +772,7 @@ void BGSSaveGameBuffer_SaveFormID(char*, void*, uint32_t);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 uint8_t PathingStreamSaveGame_DoWriteNumericID(char* self, void* arRetID)
 {
-    char* v1 = *reinterpret_cast<char**>((self + 0x8));
-    BGSSaveGameBuffer_SaveFormID(v1, arRetID, 0);
+    BGSSaveGameBuffer_SaveFormID(*reinterpret_cast<char**>((self + 0x8)), arRetID, 0);
     return 1;
 }
 
@@ -1180,10 +1178,8 @@ public:
 
 uint64_t BSTTuple_ctor_IMovementPlayIdleResult(uint64_t self, uint64_t arFirst, uint64_t arSecond)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arFirst);
-    *reinterpret_cast<uint64_t*>(self) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arSecond);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
+    *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<const uint64_t*>(arFirst);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(arSecond);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arSecond);
     if (value5 == 0) {
         return self;

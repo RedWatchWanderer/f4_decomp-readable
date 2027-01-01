@@ -2190,7 +2190,6 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
     unsigned char result4;
     NiRefObject* sub2;
     long result5;
-    void* result6;
     tmp = hAttacker_iBits;
     value = spCachedAttacker_m_pObject;
     spattacker.tmp2.m10 = value;
@@ -2230,7 +2229,7 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
         result5 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
         if (((result5 - 1) & 0x3ff) == 0)
         {
-            result6 = sub2->DeleteThis();
+            sub2->DeleteThis();
         }
     }
     return value10;
@@ -3424,8 +3423,7 @@ uint64_t BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGS
 
 void CombatController_CacheActorHandles(CombatController* self)
 {
-    const uint32_t value61 = self->uiCacheCount;
-    if (!(value61 != 0)) {
+    if (!(self->uiCacheCount != 0)) {
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((reinterpret_cast<uint64_t>(&self->hAttacker)), reinterpret_cast<uint64_t>(&self->spCachedAttacker));
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(reinterpret_cast<uint64_t>(&self->hTarget), reinterpret_cast<uint64_t>(&self->spCachedTarget));
     }

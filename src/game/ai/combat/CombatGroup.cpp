@@ -938,22 +938,16 @@ extern unsigned char pCombatSearchLocationScoreArray[];
 
 float CombatSearchLocation_GetScore(const CombatSearchLocation* self)
 {
-    const float value1 = self->fTimeStamp.fTimeStamp;
-    const float value2 = -FLT_MAX;
-    if (!(!(value1 > value2))) {
-        const float value3 = FLT_MAX;
-        if (!(value1 >= value3)) {
+    if (!(!(self->fTimeStamp.fTimeStamp > -FLT_MAX))) {
+        if (!(self->fTimeStamp.fTimeStamp >= FLT_MAX)) {
             const int32_t value4 = self->eType;
-            const float value5 = AITimer_fTimer;
             const uint64_t value6 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pCombatSearchLocationScoreArray) + (static_cast<uint64_t>(static_cast<int64_t>(value4)) * 8));
             const float value7 = *reinterpret_cast<const float*>(value6 + 0x8);
-            return (value7 - (value5 - value1));
+            return (value7 - (AITimer_fTimer - self->fTimeStamp.fTimeStamp));
         }
-        const float value4 = -1.0f;
-        return value4;
+        return -1.0f;
     }
-    const float value3 = -1.0f;
-    return value3;
+    return -1.0f;
 }
 }   // namespace ns_CombatSearchLocation_GetScore
 
@@ -1117,7 +1111,6 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 apKnowled
     __int64 value4;
     int value5;
     unsigned int value6;
-    __int64 value7;
     __int64 value8;
     int value9;
     __int64 ptr;
@@ -1134,11 +1127,10 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 apKnowled
         auto t3 = apKnowledge;
         value6 = *(int*)(t3 + 0x14);
         auto* fieldPtr1 = &spmember.second;
-        value7 = (__int64)fieldPtr1;
         value8 = (__int64)&value9;
         value9 = value6;
         spmember.second = 0;
-        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(value8, value7);
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(value8, (__int64)fieldPtr1);
         ptr = (&spmember.first)[0];
         ptr2 = spmember.second;
         if (ptr != 0) {
@@ -7347,7 +7339,6 @@ unsigned int CombatGroup_lambda_abdbd35d_operator_call(Object* apThis, Arg1* apM
 	unsigned __int64 u3282 = apMember->pCombatController;
 	if (u3282)
 	{
-	unsigned __int64 v1 = canMove;
 	unsigned char f242 = CombatController_CheckMovement_BGSWorldLocation(u3282, apThis->searchLocation, apThis->searchLocation->fRadius);
 	unsigned __int64 v2 = f242;
 	if ((unsigned char)v2)
@@ -14026,10 +14017,8 @@ unsigned __int64 BSPrecisionTimer_GetTimer();
 BSPrecisionTimer* BSPrecisionTimer_ctor(BSPrecisionTimer* apThis, float afTarget)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
-	unsigned __int64 v0 = timer;
-	apThis->iStartTime = v0;
-	float v1 = BSPrecisionTimer_fFrequencyMS * afTarget;
-	apThis->iTargetTime = (__int64)(v1);
+	apThis->iStartTime = timer;
+	apThis->iTargetTime = (__int64)(BSPrecisionTimer_fFrequencyMS * afTarget);
 	return apThis;
 }
 
@@ -14390,8 +14379,7 @@ extern "C" TargetStruct* BSTObjectArena_Iterator_ctor_BSTTuple_Actor_CombatMembe
 uint64_t BSTObjectArena_Page_ctor_BSTTuple3(uint64_t self, uint64_t appTail)
 {
     *reinterpret_cast<uint64_t*>(self + 0x600) = 0;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(appTail);
-    *reinterpret_cast<uint64_t*>(value2) = self;
+    *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(appTail)) = self;
     *reinterpret_cast<uint64_t*>(appTail) = self + 0x600;
     return self;
 }
@@ -16521,8 +16509,7 @@ unsigned int BSTArray_CombatMember_BSTArrayHeapAllocator_Add(Object* apThis, Com
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = (unsigned int)iindex;
-	Elem2_0* ploc = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)(v1)];
+	Elem2_0* ploc = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (ploc)
 	{
 	ploc->u0 = amValue->hActor;
@@ -16537,7 +16524,7 @@ unsigned int BSTArray_CombatMember_BSTArrayHeapAllocator_Add(Object* apThis, Com
 	}
 	ploc->p10 = p102;
 	}
-	return v1;
+	return (unsigned int)iindex;
 }
 }   // namespace ns_BSTArray_CombatMember_BSTArrayHeapAllocator_Add
 

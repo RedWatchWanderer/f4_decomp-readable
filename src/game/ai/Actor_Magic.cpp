@@ -5722,11 +5722,9 @@ void Actor::PostReanimate()
             }
             if (pCurrentProcess != 0)
             {
-                void* value7 = pCurrentProcess;
                 pspell = 0;
-                void* pcaster = AIProcess_GetReanimateCaster(value7);
-                void* result6 = AIProcess_GetReanimateSpell(pCurrentProcess);
-                BGSObjectInstance_ctor_TESForm(&spellInstance, result6, 0);
+                void* pcaster = AIProcess_GetReanimateCaster(pCurrentProcess);
+                BGSObjectInstance_ctor_TESForm(&spellInstance, AIProcess_GetReanimateSpell(pCurrentProcess), 0);
                 BGSObjectInstance_ctor_TESForm(&targetInstance, this, 0);
                 BGSEntryPoint_HandleEntryPoint(0x35, pcaster, &spellInstance, &targetInstance, &pspell);
                 if (pspell != 0)
@@ -6348,8 +6346,7 @@ void SoulsTrapped_NotifyOfSoulTrapped(char* apCaster, char* apVictim)
         if (apVictim != 0) {
             out1.f0 = apCaster;
             out1.f8 = apVictim;
-            char* result1 = SoulsTrapped_QEventSource();
-            BSTEventSource_SoulsTrapped_Event_Notify(result1, &out1);
+            BSTEventSource_SoulsTrapped_Event_Notify(SoulsTrapped_QEventSource(), &out1);
         }
     }
 }
@@ -6430,15 +6427,12 @@ uint64_t Actor_Magic_lambda_e732fd04_operator_call(lambda_e732fd04* self, uint64
         if (!(static_cast<uint32_t>(callResult271) != 0)) {
             const uint64_t callResult431 = reinterpret_cast<EnchantmentItem*>(apEnch)->GetDelivery();
             if (!(static_cast<uint32_t>(callResult431) != 0)) {
-                Actor* value531 = self->__this;
-                const uint64_t callResult601 = Actor_CanCastWornEnchantment(value531, apEnch);
-                const uint64_t value651 = reinterpret_cast<uint64_t>(self->bretval);
-                *reinterpret_cast<uint8_t*>(value651) = static_cast<uint8_t>(callResult601);
+                const uint64_t callResult601 = Actor_CanCastWornEnchantment(self->__this, apEnch);
+                *reinterpret_cast<uint8_t*>(self->bretval) = static_cast<uint8_t>(callResult601);
             }
         }
     }
-    const uint64_t value701 = reinterpret_cast<uint64_t>(self->bretval);
-    const uint8_t value801 = *reinterpret_cast<const uint8_t*>(value701);
+    const uint8_t value801 = *reinterpret_cast<const uint8_t*>(self->bretval);
     return static_cast<uint8_t>(value801 != static_cast<uint8_t>(0));
 }
 }   // namespace ns_Actor_Magic_lambda_e732fd04_operator_call
@@ -6729,15 +6723,12 @@ uint32_t Actor_Magic_lambda_0143ac9f_operator_call(uint64_t self, uint64_t apEnc
     if (apEnch == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t callResult1 = Actor_CanCastWornEnchantment(value1, apEnch, arg3, arg4);
+    const uint64_t callResult1 = Actor_CanCastWornEnchantment(*reinterpret_cast<const uint64_t*>(self), apEnch, arg3, arg4);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x10));
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
     MagicCaster_CastWornEnchantment(value6, apEnch, value5, 1);
     return BSContainer::Continue;
 }
@@ -8479,10 +8470,9 @@ public:
 
 unsigned int Actor_Magic_lambda_794956d3_operator_call(Object* apThis, EquippedItem* arEquippedItem)
 {
-	TESForm* v0 = arEquippedItem->Item_pObject;
 	if (arEquippedItem->Item_pObject->cFormType == (unsigned char)apThis->aeFormType->u0)
 	{
-	apThis->arFunctor->arFunctor->__this->ReloadWeapon(arEquippedItem, arEquippedItem->EquipIndex, v0);
+	apThis->arFunctor->arFunctor->__this->ReloadWeapon(arEquippedItem, arEquippedItem->EquipIndex, arEquippedItem->Item_pObject);
 	}
 	return BSContainer::Continue;
 }
@@ -11557,7 +11547,6 @@ bool CheckCastMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t apCaster)
 {
     if (!(apCaster == 0)) {
         const uint64_t value171 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        const uint64_t value211 = *reinterpret_cast<const uint64_t*>(apCaster);
         const uint8_t value241 = *reinterpret_cast<const uint8_t*>(arg1 + 0x9);
         const uint64_t value291 = *reinterpret_cast<const uint64_t*>(arg1);
         const uint64_t callResult481 = reinterpret_cast<DispatchInterface_30*>(apCaster)->CheckCast(value291, static_cast<uint32_t>(value241), 0, value171, 0);
@@ -12419,8 +12408,7 @@ uint8_t UpdateMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t apCaster)
     if (apCaster == 0) {
         return 1;
     }
-    const float value1 = *reinterpret_cast<const float*>(arg1);
-    reinterpret_cast<DispatchInterface_13*>(apCaster)->Update(value1);
+    reinterpret_cast<DispatchInterface_13*>(apCaster)->Update(*reinterpret_cast<const float*>(arg1));
     return 1;
 }
 

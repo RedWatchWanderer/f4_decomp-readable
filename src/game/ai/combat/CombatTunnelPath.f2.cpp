@@ -65,8 +65,7 @@ L_77:
         if (f < self->UpdateTimer.fTargetTime) return;
         if (f < self->TunnelTimer.fTargetTime) return;
         float v1 = fCombatPathingTunnelControllerUpdateTime_uValue_str;
-        float v0 = AITimer_fTimer;
-        self->UpdateTimer.fStartTime = v0;
+        self->UpdateTimer.fStartTime = AITimer_fTimer;
         self->UpdateTimer.fTargetTime = v1;
         return;
     }

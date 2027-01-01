@@ -1050,45 +1050,35 @@ void DrawWorld_AccumulateSunShadowLight()
         if (static_cast<uint8_t>(callResult2) == 0) {
             return;
         }
-        const uint8_t value3 = DrawWorld_bShadows;
-        if (value3 == 0) {
+        if (DrawWorld_bShadows == 0) {
             return;
         }
-        const uint64_t value4 = BSShaderManager_St;
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x208);
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x208);
         BSShadowDirectionalLight_AccumulateFromLists(value5, reinterpret_cast<uintptr_t>(DrawWorld_kCullingGroup));
         return;
     }
-    const uint8_t value2 = DrawWorld_bShadows;
-    if (value2 == 0) {
+    if (DrawWorld_bShadows == 0) {
         const uint64_t callResult2 = CullingJob_QBatchEnabled();
         if (static_cast<uint8_t>(callResult2) == 0) {
             return;
         }
-        const uint8_t value4 = DrawWorld_bShadows;
-        if (value4 == 0) {
+        if (DrawWorld_bShadows == 0) {
             return;
         }
-        const uint64_t value5 = BSShaderManager_St;
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0x208);
+        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x208);
         BSShadowDirectionalLight_AccumulateFromLists(value6, reinterpret_cast<uintptr_t>(DrawWorld_kCullingGroup));
         return;
     }
-    const uint64_t value3 = BSShaderManager_St;
-    const uint64_t value4 = DrawWorld_pVisCamera;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3 + 0x208);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
-    const uint64_t callResult2 = reinterpret_cast<BSShadowLight*>(value5)->UpdateCamerasI(value4);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x208);
+    const uint64_t callResult2 = reinterpret_cast<BSShadowLight*>(value5)->UpdateCamerasI(DrawWorld_pVisCamera);
     const uint64_t callResult3 = CullingJob_QBatchEnabled();
     if (static_cast<uint8_t>(callResult3) == 0) {
         return;
     }
-    const uint8_t value9 = DrawWorld_bShadows;
-    if (value9 == 0) {
+    if (DrawWorld_bShadows == 0) {
         return;
     }
-    const uint64_t value10 = BSShaderManager_St;
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value10 + 0x208);
+    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x208);
     BSShadowDirectionalLight_AccumulateFromLists(value11, reinterpret_cast<uintptr_t>(DrawWorld_kCullingGroup));
     return;
 }
@@ -1443,18 +1433,14 @@ extern uint64_t BSShaderManager_spCamera;
 
 void DrawWorld_DeferredPrePassLODAndBlendedDecals()
 {
-    const uint64_t value1 = DrawWorld_pCamera;
     const uint64_t value2 = DrawWorld_spDrawWorldAccum;
-    BSShaderManager_spCamera = value1;
+    BSShaderManager_spCamera = DrawWorld_pCamera;
     BSShaderAccumulator_RenderOpaqueDecals(value2);
-    const uint64_t value5 = DrawWorld_spDrawWorldAccum;
-    BSShaderAccumulator_RenderGeometryGroup(value5, 0, 0);
+    BSShaderAccumulator_RenderGeometryGroup(DrawWorld_spDrawWorldAccum, 0, 0);
     const uint64_t callResult3 = BSDistantObjectInstanceRenderer_QInstance();
     BSDistantObjectInstanceRenderer_Render(callResult3);
-    const uint64_t value9 = DrawWorld_spDrawWorldAccum;
-    BSShaderAccumulator_RenderGeometryGroup(value9, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), 0);
-    const uint64_t value11 = DrawWorld_spDrawWorldAccum;
-    BSShaderAccumulator_RenderBlendedDecals(value11);
+    BSShaderAccumulator_RenderGeometryGroup(DrawWorld_spDrawWorldAccum, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), 0);
+    BSShaderAccumulator_RenderBlendedDecals(DrawWorld_spDrawWorldAccum);
 }
 }   // namespace ns_DrawWorld_DeferredPrePassLODAndBlendedDecals
 
@@ -6229,9 +6215,8 @@ void atexit_DrawWorld_Additional1stPersonGeom()
         if (DrawWorld_Additional1stPersonGeom_iSize != 0)
         {
             void* value = DrawWorld_Additional1stPersonGeom;
-            int value2 = DrawWorld_Additional1stPersonGeom_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)DrawWorld_Additional1stPersonGeom_iSize;
             do
             {
                 if (cur->m0 != 0)
@@ -6322,9 +6307,8 @@ void atexit_DrawWorld_kAccumNonShadowA()
         if (DrawWorld_kAccumNonShadowA_iSize != 0)
         {
             void* value = DrawWorld_kAccumNonShadowA;
-            int value2 = DrawWorld_kAccumNonShadowA_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)DrawWorld_kAccumNonShadowA_iSize;
             do
             {
                 if (cur->m0 != 0)
@@ -6383,9 +6367,8 @@ void atexit_DrawWorld_kAccumOneA()
         if (DrawWorld_kAccumOneA_iSize != 0)
         {
             void* value = DrawWorld_kAccumOneA;
-            int value2 = DrawWorld_kAccumOneA_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)DrawWorld_kAccumOneA_iSize;
             do
             {
                 if (cur->m0 != 0)
@@ -6444,9 +6427,8 @@ void atexit_DrawWorld_kAccumTwoA()
         if (DrawWorld_kAccumTwoA_iSize != 0)
         {
             void* value = DrawWorld_kAccumTwoA;
-            int value2 = DrawWorld_kAccumTwoA_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)DrawWorld_kAccumTwoA_iSize;
             do
             {
                 if (cur->m0 != 0)

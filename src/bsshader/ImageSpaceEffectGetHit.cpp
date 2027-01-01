@@ -312,8 +312,6 @@ void ImageSpaceTexture_SetTextureRenderTarget(void*, int);
 void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
 {
     void* value;
-    void* value2;
-    void* value3;
     ImageSpaceTexture_SetTextureRenderTarget(&apArg1->mb8, 0x46);
     if (2 >= apArg1->pTextures_m_usSize)
     {
@@ -335,10 +333,8 @@ void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
     else
     if (apArg1->pTextures_m_pBase->m10 != 0)
     {
-        value2 = apArg1->pTextures_m_pBase;
         apArg1->pTextures_m_usESize += 0xffff;
     }
-    value3 = apArg1->pTextures_m_pBase;
     (&apArg1->pTextures_m_pBase->m10)[0] = &apArg1->mb8;
     ImageSpaceTexture_SetTextureRenderTarget(&apArg1->me0, 0x44);
     if (((unsigned short)(2 + 1)) >= apArg1->pTextures_m_usSize)
@@ -380,8 +376,7 @@ struct ImageSpaceEffectGetHit { char pad00[0x40]; NiTPrimitiveArray_ImageSpaceTe
 uint64_t ImageSpaceEffectGetHit_ReturnTextures(ImageSpaceEffectGetHit* self)
 {
     uint64_t result;
-    const uint16_t value151 = self->pTextures.m_usSize;
-    if (!(static_cast<uint16_t>(2) < value151)) {
+    if (!(static_cast<uint16_t>(2) < self->pTextures.m_usSize)) {
         self->pTextures.m_usSize = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint64_t>(2) + 0x1));
     } else {
         const uint64_t value281 = reinterpret_cast<uint64_t>(self->pTextures.m_pBase);
@@ -392,8 +387,7 @@ uint64_t ImageSpaceEffectGetHit_ReturnTextures(ImageSpaceEffectGetHit* self)
     }
     const uint64_t value441 = reinterpret_cast<uint64_t>(self->pTextures.m_pBase);
     *reinterpret_cast<uint64_t*>(value441 + 0x10) = static_cast<uint64_t>(0);
-    const uint16_t value541 = self->pTextures.m_usSize;
-    if (!(static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint64_t>(2) + 0x1)) < value541)) {
+    if (!(static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint64_t>(2) + 0x1)) < self->pTextures.m_usSize)) {
         self->pTextures.m_usSize = 4;
         const uint64_t value701 = reinterpret_cast<uint64_t>(self->pTextures.m_pBase);
         *reinterpret_cast<uint64_t*>(value701 + 0x18) = static_cast<uint64_t>(0);

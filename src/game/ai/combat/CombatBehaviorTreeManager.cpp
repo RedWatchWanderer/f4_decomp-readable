@@ -828,15 +828,12 @@ void CombatBehaviorTreeCombat_Initialize(CombatBehaviorTreeCombat* apArg1)
     {
         value5 = 0;
     }
-    void* result4 = CombatBehaviorTree_CreateLink("Action");
-    void* result5 = CombatBehaviorTree_AddNode(&actionLink, "Action Link", result4);
-    void* result6 = CombatBehaviorTree_CreateLink("Movement");
-    void* result7 = CombatBehaviorTree_AddNode(&movementLink, "Movement Link", result6);
+    void* result5 = CombatBehaviorTree_AddNode(&actionLink, "Action Link", CombatBehaviorTree_CreateLink("Action"));
+    void* result7 = CombatBehaviorTree_AddNode(&movementLink, "Movement Link", CombatBehaviorTree_CreateLink("Movement"));
     void* result8 = CombatBehaviorTree_TreeBuilder_operator_comma(result7, result5);
     void* result9 = CombatBehaviorTree_AddNode(&parallelLink, "Combat Parallel", value5);
     void* result10 = CombatBehaviorTree_TreeBuilder_operator_index(result9, result8);
-    void* result11 = CombatBehaviorTree_TreeBuilder_GetNode(result10);
-    CombatBehaviorTree_CreateTree(apArg1, result11);
+    CombatBehaviorTree_CreateTree(apArg1, CombatBehaviorTree_TreeBuilder_GetNode(result10));
     if (parallelLink.data != 0)
     {
         BSTArrayHeapAllocator_Deallocate(&parallelLink);

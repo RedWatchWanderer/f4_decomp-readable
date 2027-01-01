@@ -678,8 +678,7 @@ void CombatController_UpdateCurrentCombatStyle(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void Actor_SetCombatStyle(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x100));
-    ExtraDataList_SetCombatStyle(value1);
+    ExtraDataList_SetCombatStyle(*reinterpret_cast<char**>((self + 0x100)));
     reinterpret_cast<Actor*>(self)->AddChange(0x80000000);
     char* value5 = *reinterpret_cast<char**>((self + 0x328));
     if (value5 != 0) {
@@ -1868,17 +1867,14 @@ bool Actor_CheckValidTarget(Actor* self, char* arRef)
 {
     uint8_t result2 = reinterpret_cast<Actor*>(self)->IsInCombat();
     if (result2 != 0) {
-        AIProcess* value3 = self->pCurrentProcess;
-        if (value3 != 0) {
-            uint8_t result4 = AIProcess_GetIgnoringCombat(value3);
+        if (self->pCurrentProcess != 0) {
+            uint8_t result4 = AIProcess_GetIgnoringCombat(self->pCurrentProcess);
             if (result4 == 0) {
-                CombatController* value5 = self->pCombatController;
-                return CombatController_CheckValidTarget(value5, arRef);
+                return CombatController_CheckValidTarget(self->pCombatController, arRef);
             }
             return true;
         }
-        CombatController* value6 = self->pCombatController;
-        return CombatController_CheckValidTarget(value6, arRef);
+        return CombatController_CheckValidTarget(self->pCombatController, arRef);
     }
     return true;
 }
@@ -2320,9 +2316,8 @@ extern char* pDefaultUnarmedWeapon;
 char* Actor_GetUnarmedWeapon(char* arg0, char* arg1)
 {
     char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(arg0)->GetVisualsRace());
-    char* value3 = pDefaultUnarmedWeapon;
     char* value4 = *reinterpret_cast<char**>((result2 + 0x5F8));
-    char* value5 = value4 != 0 ? value4 : value3;
+    char* value5 = value4 != 0 ? value4 : pDefaultUnarmedWeapon;
     BGSObjectInstance_ctor_TESForm(arg1, value5, 0);
     return arg1;
 }
@@ -2337,8 +2332,7 @@ uint64_t Actor_GetCurrentMeleeAttackEquipIndex(Actor* arg1, uint64_t arg2)
 {
     uint64_t outputValue1;
     uint64_t outputValue2;
-    const uint32_t value1 = BGSEquipIndex_INVALID;
-    *reinterpret_cast<uint32_t*>(arg2) = value1;
+    *reinterpret_cast<uint32_t*>(arg2) = BGSEquipIndex_INVALID;
     AIProcess* value3 = arg1->pCurrentProcess;
     if (value3 == 0) {
         return arg2;
@@ -6270,13 +6264,11 @@ uint64_t AIProcess_SetBleedoutAttacker(AIProcess*, uint64_t);
 void Actor_SetBleedoutAttacker(Actor* self, layout::BSPointerHandle_Actor* ahAttacker)
 {
     uint32_t outputValue1;
-    AIProcess* value1 = self->pCurrentProcess;
-    if (value1 == 0) {
+    if (self->pCurrentProcess == 0) {
         return;
     }
-    const uint32_t value2 = ahAttacker->iBits;
-    outputValue1 = value2;
-    AIProcess_SetBleedoutAttacker(value1, reinterpret_cast<uintptr_t>(&outputValue1));
+    outputValue1 = ahAttacker->iBits;
+    AIProcess_SetBleedoutAttacker(self->pCurrentProcess, reinterpret_cast<uintptr_t>(&outputValue1));
     return;
 }
 
@@ -6977,9 +6969,7 @@ bool Actor_Combat_lambda_2ed18b72_operator_call(lambda_2ed18b72* self, layout::E
         BGSObjectInstanceT_TESObjectWEAP* value261 = self->weapon;
         BGSObjectInstance_operator_assign(reinterpret_cast<uint64_t>(value261), reinterpret_cast<uint64_t>(arEquippedWeapon), (value131 - 1));
     }
-    BGSObjectInstanceT_TESObjectWEAP* value341 = self->weapon;
-    TESForm* value391 = value341->pObject;
-    return value391 == static_cast<uint64_t>(0);
+    return self->weapon->pObject == static_cast<uint64_t>(0);
 }
 }   // namespace ns_Actor_Combat_lambda_2ed18b72_operator_call
 
@@ -7400,12 +7390,9 @@ bool Actor_Combat_lambda_de5c96e4_operator_call(lambda_de5c96e4* self, layout::E
     EquippedItemData* value91 = arEquippedItem->spData.m_pObject;
     const uint32_t value131 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(value91) + 0x38);
     if (!((value131 - 1) > 5)) {
-        BGSObjectInstanceT_TESObjectWEAP* value231 = value61->weapon;
-        BGSObjectInstance_operator_assign(reinterpret_cast<uint64_t>(value231));
+        BGSObjectInstance_operator_assign(reinterpret_cast<uint64_t>(value61->weapon));
     }
-    BGSObjectInstanceT_TESObjectWEAP* value311 = value61->weapon;
-    TESForm* value361 = value311->pObject;
-    return value361 == static_cast<uint64_t>(0);
+    return value61->weapon->pObject == static_cast<uint64_t>(0);
 }
 }   // namespace ns_Actor_Combat_lambda_de5c96e4_operator_call
 
@@ -7420,11 +7407,9 @@ uint32_t Actor_Combat_lambda_e687dbce_operator_call(lambda_e687dbce* self, BGSIn
 {
     const uint64_t callResult1 = BGSInventoryItem_IsEquipped(arItem, 0);
     if (!(static_cast<uint8_t>(callResult1) == 0)) {
-        TESBoundObject* value2 = arItem->pObject;
         GetCurrentWeaponHealthPctFunctor* value3 = self->arFunctor;
-        if (!(value2 == 0)) {
-            const uint8_t value4 = value2->cFormType;
-            if (!(value4 != 0x2b)) {
+        if (!(arItem->pObject == 0)) {
+            if (!(arItem->pObject->cFormType != 0x2b)) {
                 BGSInventoryItem_ForEachStack_GetCurrentWeaponHealthPctFunctor(arItem, value3);
                 const uint32_t value6 = value3->eResult;
                 return value6;
@@ -8954,7 +8939,6 @@ int BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e687dbce(BSTA
             int value9;
             if (BGSInventoryItem_IsEquipped(cur, 0))
             {
-                GetCurrentWeaponHealthPctFunctor* value8 = functor->arFunctor;
                 TESBoundObject* rax = cur->pObject;
                 GetCurrentWeaponHealthPctFunctor* rdi = functor->arFunctor;
                 if (rax != 0 && rax->cFormType == 0x2b)

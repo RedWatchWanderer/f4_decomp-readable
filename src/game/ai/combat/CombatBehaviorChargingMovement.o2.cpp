@@ -1702,7 +1702,6 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
     if (!(value341 == 0)) {
         const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue461 != 0)) {
-            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value341);
             delete reinterpret_cast<CombatPathingRequest*>(value341);
         }
     }
@@ -2072,9 +2071,8 @@ void CombatSharedPathT_CombatPath_dtor(void* self)
         if (pObject != 0) {
             void* v1023 = *(void**)((char*)pObject + 0x328);
             if (v1023 != 0) {
-                int v1024 = CombatBlackboardDisableMovementRequestFlag_uiFlag;
                 void* v1025 = *(void**)((char*)v1023 + 0x58);
-                *(int*)((char*)v1025 + 0x48) &= ~v1024;
+                *(int*)((char*)v1025 + 0x48) &= ~CombatBlackboardDisableMovementRequestFlag_uiFlag;
             }
         }
     }
@@ -10374,8 +10372,7 @@ uint32_t BSCRC32_CRC_char_uint(uint64_t apString, uint64_t aInitialValue)
 {
     uint32_t uiCRC;
     BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&uiCRC), apString, BSCRC32::FORCE_CASE_NONE, static_cast<uint32_t>(aInitialValue));
-    const uint32_t value2 = uiCRC;
-    return value2;
+    return uiCRC;
 }
 }   // namespace ns_BSCRC32_CRC_char_uint
 

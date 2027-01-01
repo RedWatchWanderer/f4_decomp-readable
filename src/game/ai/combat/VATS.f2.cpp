@@ -877,15 +877,10 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, layout::NiPoint
     __int64 v1010;
     __int64 sptarget;
     __int64 v1011;
-    __int64 v1012;
     __int64 v1017;
     __int64 v1026;
     __int64 v1027;
-    __int64 v1043;
-    int v1048;
     __int64 v1057;
-    unsigned int v1058;
-    __int64 v1060;
     float v1073;
     __int64 v1074;
     __int64 v1075;
@@ -908,20 +903,16 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, layout::NiPoint
               t4 = (__int64)((__int64)&*(int*)((char*)(v1010) + 40));
               t6 = (int)_InterlockedIncrement((long*)(t4));
               v1011 = (__int64)((__int64)"KillActor");
-              v1012 = (__int64)((__int64)&lframe);
-              v1017 = (__int64)BSFixedString_ctor_char((__int64)(v1012), (__int64)(v1011));
+              v1017 = (__int64)BSFixedString_ctor_char((__int64)(&lframe), (__int64)(v1011));
               v1026 = (__int64)((__int64)&funused);
               v1027 = (__int64)((__int64)&sptarget);
               GetTimesForClipFromEventOnActor_NiPointer_Actor((__int64)(v1027), (__int64)(v1017), (__int64)(arHitFrameSec), (__int64)(v1026));
-              v1043 = (__int64)((__int64)&lframe);
-              v1048 = (int)BSFixedString_dtor((__int64)(v1043));
+              BSFixedString_dtor((__int64)(&lframe));
               v1057 = (__int64)(v1010 + (__int64)32);
-              v1058 = (unsigned int)((int)(-1));
               t14 = (__int64)((__int64)&*(int*)((char*)(v1057) + 8));
               v1001 = (unsigned int)_InterlockedDecrement((long*)(t14));
               t16 = (unsigned int)((unsigned int)(v1001) & (unsigned int)1023);
               if (t16 == (unsigned int)0) {
-                  v1060 = (__int64)(*(__int64*)((char*)(v1057)));
                   v1001 = (unsigned char)((NiRefObject*)(v1057))->DeleteThis();
               }
               if (v1006 != (float)((float*)arHitFrameSec)[0]) { ret_p2 = (unsigned char)1; {

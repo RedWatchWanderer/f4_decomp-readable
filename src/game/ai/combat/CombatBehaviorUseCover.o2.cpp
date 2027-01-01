@@ -4134,7 +4134,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_LoadGame(uin
         if (!(value1451 == 0)) {
             const uint32_t atomicValue1721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1451)->value));
             if (!(atomicValue1721 != 0)) {
-                const uint64_t value1781 = *reinterpret_cast<const uint64_t*>(value1451);
                 reinterpret_cast<NiRefObject*>(value1451)->DeleteThis();
                 return;
             } else {
@@ -4204,7 +4203,6 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorBlindFireFromCover(
         if (!(value1451 == 0)) {
             const uint32_t atomicValue1721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1451)->value));
             if (!(atomicValue1721 != 0)) {
-                const uint64_t value1781 = *reinterpret_cast<const uint64_t*>(value1451);
                 reinterpret_cast<NiRefObject*>(value1451)->DeleteThis();
                 return;
             } else {
@@ -6884,13 +6882,11 @@ void CombatChangePositionPathController_SaveGame(CombatChangePositionPathControl
     CombatPathController_SaveGame();
     const uint32_t value261 = self->uiDirection;
     const uint32_t value291 = apSaveGameBuffer->iBufferPosition;
-    const uint32_t value351 = apSaveGameBuffer->iBufferSize;
-    if (!((value291 + 4) <= value351)) {
+    if (!((value291 + 4) <= apSaveGameBuffer->iBufferSize)) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value291 + 4));
     }
-    const uint32_t value501 = apSaveGameBuffer->iBufferPosition;
     const uint64_t value531 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
-    *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value501) + value531) = value261;
+    *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(apSaveGameBuffer->iBufferPosition) + value531) = value261;
     apSaveGameBuffer->iBufferPosition = (value291 + 4);
 }
 }   // namespace ns_CombatChangePositionPathController_SaveGame

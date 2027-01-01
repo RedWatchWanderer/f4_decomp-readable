@@ -793,8 +793,7 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 void CombatBehaviorEnableBlackboardFlag_Exit(CombatBehaviorEnableBlackboardFlag* self)
 {
-    const uint64_t value251 = CombatBehaviorController_pCurrentThread;
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(value251 + 0x158);
+    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(CombatBehaviorController_pCurrentThread + 0x158);
     const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value291 + 0x68);
     const uint64_t value401 = reinterpret_cast<uint64_t>(self->pFlag);
     const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value401 + 0x8);
@@ -2408,14 +2407,12 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(layout::BGSSaveGameBuffer*, uint32_t);
 
 uint64_t CombatPathingGoalPolicyReturnToCombatArea_SaveGame(layout::CombatPathingGoalPolicyReturnToCombatArea* self, layout::BGSSaveGameBuffer* apSaveGameBuffer)
 {
-    CombatArea* value131 = self->spCombatArea.m_pObject;
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, reinterpret_cast<uint64_t>(value131));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, reinterpret_cast<uint64_t>(self->spCombatArea.m_pObject));
     const float value441 = self->GoalLocation.x;
     const float value491 = self->GoalLocation.y;
     const float value541 = self->GoalLocation.z;
     const uint32_t value601 = apSaveGameBuffer->iBufferPosition;
-    const uint32_t value661 = apSaveGameBuffer->iBufferSize;
-    if (!((value601 + 12) <= value661)) {
+    if (!((value601 + 12) <= apSaveGameBuffer->iBufferSize)) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value601 + 12));
     }
     const uint32_t value811 = apSaveGameBuffer->iBufferPosition;
@@ -7954,41 +7951,30 @@ struct InterlockedWord4At8 {
 
 uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorMisc(CombatPathRequestGeneric* self, CombatPathRequestGeneric* arg2)
 {
-    CombatPathingRequest* value1 = arg2->spRequest.pPtr;
-    self->spRequest.pPtr = value1;
-    CombatPathingRequest* value61 = arg2->spRequest.pPtr;
-    if (!(value61 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value);
+    self->spRequest.pPtr = arg2->spRequest.pPtr;
+    if (!(arg2->spRequest.pPtr == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg2->spRequest.pPtr)->value);
     }
-    CombatNavmeshSearch* value181 = arg2->GoalData.pSearch;
-    self->GoalData.pSearch = value181;
-    BSNavmesh* value261 = arg2->GoalData.Goal.pNavMesh;
-    self->GoalData.Goal.pNavMesh = value261;
-    const uint16_t value341 = arg2->GoalData.Goal.usTriangle;
-    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(value341));
+    self->GoalData.pSearch = arg2->GoalData.pSearch;
+    self->GoalData.Goal.pNavMesh = arg2->GoalData.Goal.pNavMesh;
+    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(arg2->GoalData.Goal.usTriangle));
     const uint32_t value421 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.x);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = value421;
     const uint32_t value481 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.y);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = value481;
     const uint32_t value541 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.z);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value541;
-    CombatArea* value601 = arg2->GoalData.spCombatArea.m_pObject;
-    self->GoalData.spCombatArea.m_pObject = value601;
+    self->GoalData.spCombatArea.m_pObject = arg2->GoalData.spCombatArea.m_pObject;
     CombatArea* value681 = arg2->GoalData.spCombatArea.m_pObject;
     if (!(value681 == 0)) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value681)->value);
     }
     self->GoalData.spCombatArea.m_pObject = value681;
-    const uint32_t value851 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.GoalLocation.x);
-    *reinterpret_cast<uint32_t*>(&self->GoalData.GoalLocation.x) = value851;
-    const uint32_t value911 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.GoalLocation.y);
-    *reinterpret_cast<uint32_t*>(&self->GoalData.GoalLocation.y) = value911;
-    const uint32_t value971 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.GoalLocation.z);
-    *reinterpret_cast<uint32_t*>(&self->GoalData.GoalLocation.z) = value971;
-    CombatNavmeshSearch* value1031 = arg2->SearchData.pSearch;
-    self->SearchData.pSearch = value1031;
-    CombatPathingRequest* value1111 = arg2->SearchData.pRequest;
-    self->SearchData.pRequest = value1111;
+    *reinterpret_cast<uint32_t*>(&self->GoalData.GoalLocation.x) = *reinterpret_cast<uint32_t*>(&arg2->GoalData.GoalLocation.x);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.GoalLocation.y) = *reinterpret_cast<uint32_t*>(&arg2->GoalData.GoalLocation.y);
+    *reinterpret_cast<uint32_t*>(&self->GoalData.GoalLocation.z) = *reinterpret_cast<uint32_t*>(&arg2->GoalData.GoalLocation.z);
+    self->SearchData.pSearch = arg2->SearchData.pSearch;
+    self->SearchData.pRequest = arg2->SearchData.pRequest;
     const uint64_t value1191 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(arg2) + 0x58);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x58) = value1191;
     return reinterpret_cast<uint64_t>(self);
@@ -10289,7 +10275,6 @@ uint64_t CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_
     if (!(value341 == 0)) {
         const uint32_t atomicValue461 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value341 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue461 != 0)) {
-            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value341);
             delete reinterpret_cast<CombatPathingRequest*>(value341);
         }
     }

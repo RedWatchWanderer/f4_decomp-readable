@@ -360,10 +360,8 @@ uint64_t CombatBehaviorTrackTarget_ctor(uint64_t, float, uint8_t);
 
 uint64_t CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget_float(uint64_t self, uint64_t arArg)
 {
-    const float value1 = *reinterpret_cast<const float*>(arArg);
-    CombatBehaviorIdle_ctor(self, value1);
-    const float value3 = FLT_MAX;
-    CombatBehaviorTrackTarget_ctor(self + 0x8, value3, 1);
+    CombatBehaviorIdle_ctor(self, *reinterpret_cast<const float*>(arArg));
+    CombatBehaviorTrackTarget_ctor(self + 0x8, FLT_MAX, 1);
     return self;
 }
 }   // namespace ns_CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget_float
@@ -984,10 +982,8 @@ uint64_t CombatBehaviorStack_Allocate_CombatBehaviorMovementTree(layout::CombatB
     if ((static_cast<uint64_t>(value3) + value7) == 0) {
         return arg2;
     }
-    const float value8 = 0.25f;
-    CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + value7), value8);
-    const float value10 = FLT_MAX;
-    CombatBehaviorTrackTarget_ctor((static_cast<uint64_t>(value3) + value7) + 0x8, value10, 1);
+    CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + value7), 0.25f);
+    CombatBehaviorTrackTarget_ctor((static_cast<uint64_t>(value3) + value7) + 0x8, FLT_MAX, 1);
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMovementTree
@@ -1630,10 +1626,8 @@ uint64_t CombatBehaviorTrackTarget_ctor(uint64_t, float, uint8_t);
 
 uint64_t CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget(uint64_t self)
 {
-    const float value1 = 0.25f;
-    CombatBehaviorIdle_ctor(self, value1);
-    const float value3 = FLT_MAX;
-    CombatBehaviorTrackTarget_ctor(self + 0x8, value3, 1);
+    CombatBehaviorIdle_ctor(self, 0.25f);
+    CombatBehaviorTrackTarget_ctor(self + 0x8, FLT_MAX, 1);
     return self;
 }
 }   // namespace ns_CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget

@@ -20,10 +20,9 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void BSDFCompositeShaderEnvmapAccumulator_Kill()
 {
-	unsigned __int64 v0 = BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
-	if (v0)
+	if (BSDFCompositeShaderEnvmapAccumulator_pTextureArray)
 	{
-	BSGraphics_Renderer_DecRef_Texture(BSGraphics_gRenderer, v0);
+	BSGraphics_Renderer_DecRef_Texture(BSGraphics_gRenderer, BSDFCompositeShaderEnvmapAccumulator_pTextureArray);
 	BSDFCompositeShaderEnvmapAccumulator_pTextureArray = 0;
 	}
 	unsigned __int64 v1 = BSDFCompositeShaderEnvmapAccumulator_sliceInfo;

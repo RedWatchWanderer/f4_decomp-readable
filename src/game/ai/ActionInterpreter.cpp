@@ -24,16 +24,14 @@ bool ActionInterpreter_InterpretAction(BGSActionData* arData)
         if (value2 != 0) {
             return true;
         }
-        char* value3 = BSTSingletonSDMBase_pinstanceS_TESIdleManager;
-        char* result4 = TESIdleManager_GetIdleToPlay_BGSActionData(value3, arData);
+        char* result4 = TESIdleManager_GetIdleToPlay_BGSActionData(BSTSingletonSDMBase_pinstanceS_TESIdleManager, arData);
         bool value5 = result4 != 0;
         if (value5 == 0) {
             arData->iResult = 0xFFFFFFFF;
         }
         return value5;
     }
-    char* value6 = BSTSingletonSDMBase_pinstanceS_TESIdleManager;
-    char* result7 = TESIdleManager_GetIdleToPlay_BGSActionData(value6, arData);
+    char* result7 = TESIdleManager_GetIdleToPlay_BGSActionData(BSTSingletonSDMBase_pinstanceS_TESIdleManager, arData);
     bool bretVal = result7 != 0;
     if (bretVal == 0) {
         arData->iResult = 0xFFFFFFFF;

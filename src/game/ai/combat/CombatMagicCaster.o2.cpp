@@ -78,8 +78,7 @@ void CombatMagicCasterReanimate_NotifyStopCast(void*, Arg1* apArg1)
 {
 	AITimer kLocal10;
 	unsigned __int64 u582 = apArg1->pCombatBlackboard;
-	float v1 = AITimer_fTimer;
-	kLocal10.fStartTime = v1;
+	kLocal10.fStartTime = AITimer_fTimer;
 	kLocal10.fTargetTime = 30.0f;
 	CombatBlackboard_Set_AITimer(u582, MagicReanimateRestrictionTimerKey, &kLocal10);
 }
@@ -835,7 +834,6 @@ float GetEffectScoreStandard(uint64_t apMagicItem, uint64_t apEffect, uint64_t a
             if (!(callResult471 == 0)) {
                 const uint64_t value571 = *reinterpret_cast<const uint64_t*>(apMagicItem + 0x28);
                 const uint64_t value611 = *reinterpret_cast<const uint64_t*>(apMagicItem + 0x10);
-                const uint64_t value781 = *reinterpret_cast<const uint64_t*>((value571 + 0x110));
                 const float fresistance = reinterpret_cast<Actor*>((value571 + 0x110))->CheckResistance(value611, apEffect, 0);
                 return (fresistance * afMagnitude);
             } else {
@@ -2878,8 +2876,7 @@ extern uint64_t pPlayer;
 uint64_t ProcessLists_ForEachLoadedActor_lambda_046db60e(uint64_t self, uint64_t arFunctor)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = pPlayer;
-    const uint64_t callResult1 = CombatMagicCaster_lambda_046db60e_operator_call(arFunctor, value1);
+    const uint64_t callResult1 = CombatMagicCaster_lambda_046db60e_operator_call(arFunctor, pPlayer);
     if (static_cast<uint32_t>(callResult1) != 1) {
         return callResult1;
     }
@@ -2899,8 +2896,7 @@ extern uint64_t pPlayer;
 uint64_t ProcessLists_ForEachLoadedActor_lambda_3e443665(uint64_t self, uint64_t arFunctor)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = pPlayer;
-    const uint64_t callResult1 = CombatMagicCaster_lambda_3e443665_operator_call(arFunctor, value1);
+    const uint64_t callResult1 = CombatMagicCaster_lambda_3e443665_operator_call(arFunctor, pPlayer);
     if (static_cast<uint32_t>(callResult1) != 1) {
         return callResult1;
     }

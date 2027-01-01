@@ -1218,7 +1218,6 @@ void CombatMagicCaster_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
         if (!(value291 == 0)) {
             const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
             if (!(atomicValue561 != 0)) {
-                const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value291);
                 reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
             }
         }
@@ -3069,8 +3068,7 @@ void CombatMagicCasterSummon_NotifyStopCast(void*, Arg1* apArg1)
 {
 	AITimer kLocal10;
 	unsigned __int64 u582 = apArg1->pCombatBlackboard;
-	float v1 = AITimer_fTimer;
-	kLocal10.fStartTime = v1;
+	kLocal10.fStartTime = AITimer_fTimer;
 	kLocal10.fTargetTime = 30.0f;
 	CombatBlackboard_Set_AITimer(u582, MagicSummonRestrictionTimerKey, &kLocal10);
 }

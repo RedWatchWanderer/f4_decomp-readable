@@ -171,8 +171,7 @@ float CombatAIFormulas_CalcRestoreRestrictTime(char* apActorValue)
     char* result1 = BSTSingletonImplicit_ActorValue_QInstance();
     char* value2 = *reinterpret_cast<char**>((result1 + 0xD8));
     if (value2 == apActorValue) {
-        float value3 = fCombatRestoreHealthRestrictTime_uValue_str;
-        return value3;
+        return fCombatRestoreHealthRestrictTime_uValue_str;
     }
     return 0.0f;
 }

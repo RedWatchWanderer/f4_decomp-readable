@@ -4395,8 +4395,7 @@ void CombatBehaviorTreeNodeEvaluateFunction_Update_CombatBehaviorFlee(uint64_t s
     if (!(static_cast<uint8_t>(callResult361) != 0)) {
         apThread->eStatus = 1;
     }
-    const CombatBehaviorTreeNode* value531 = apThread->pCurrentNode;
-    if (pcurrentNode != reinterpret_cast<uint64_t>(value531)) {
+    if (pcurrentNode != reinterpret_cast<uint64_t>(apThread->pCurrentNode)) {
         return;
     } else {
         CombatBehaviorThread_Ascend(apThread);

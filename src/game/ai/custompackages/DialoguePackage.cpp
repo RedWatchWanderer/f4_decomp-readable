@@ -701,31 +701,24 @@ void DialoguePackage::SetSceneGenerated(bool abFlag)
     int tmp3;
     Object6* value16;
     void* result;
-    int value2;
-    void* result2;
     void* value10;
     Object4* value11;
     void* value8;
     void* value9;
     void* value4;
     void* value5;
-    void* result3;
-    void* result4;
     void* value15;
     Object5* sub;
     long result5;
-    void* result6;
     int value21;
     Object7* sub2;
     long result7;
-    void* result8;
     bSceneGenerated = abFlag;
     tmp = 0;
     result = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&md0, &tmp);
     tmp3 = hTargetActor_iBits;
-    value2 = hTargetActor_iBits;
     tmp2 = 0;
-    result2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp3, &tmp2);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp3, &tmp2);
     value10 = tmp;
     value11 = (Object4*)tmp2;
     if (tmp != 0)
@@ -741,8 +734,8 @@ void DialoguePackage::SetSceneGenerated(bool abFlag)
         {
             value4 = tmp;
             value5 = tmp2;
-            result3 = tmp2->PutCreatedPackage(this, 0, 1, 0);
-            result4 = Actor_StopMoving(value5, 1.0f);
+            tmp2->PutCreatedPackage(this, 0, 1, 0);
+            Actor_StopMoving(value5, 1.0f);
             value8 = value4;
             value9 = value5;
         }
@@ -756,7 +749,7 @@ void DialoguePackage::SetSceneGenerated(bool abFlag)
         result5 = _InterlockedDecrement((long*)&sub->m8);
         if (((result5) & 0x3ff) == 0)
         {
-            result6 = sub->DeleteThis();
+            sub->DeleteThis();
         }
         value15 = tmp;
     }
@@ -769,7 +762,7 @@ void DialoguePackage::SetSceneGenerated(bool abFlag)
         result7 = _InterlockedDecrement((long*)&sub2->m8);
         if (((result7) & 0x3ff) == 0)
         {
-            result8 = sub2->DeleteThis();
+            sub2->DeleteThis();
         }
         value21 = result7;
     }

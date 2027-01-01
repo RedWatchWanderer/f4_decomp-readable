@@ -397,8 +397,7 @@ uint32_t PlayerCamera_ProcessEvent_UserEventEnabledEvent(uint64_t self, uint64_t
     if ((value2 & 0x20) != 0) {
         return Continue;
     }
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-    PlayerCamera_StopAutoVanityMode(value3);
+    PlayerCamera_StopAutoVanityMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
     return Continue;
 }
 
@@ -418,8 +417,7 @@ uint32_t PlayerCamera_ProcessEvent_OtherEventEnabledEvent(uint64_t self, uint64_
     if ((value2 & 8) != 0) {
         return Continue;
     }
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
-    PlayerCamera_StopAutoVanityMode(value3);
+    PlayerCamera_StopAutoVanityMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
     return Continue;
 }
 }   // namespace ns_PlayerCamera_ProcessEvent_OtherEventEnabledEvent
@@ -435,13 +433,10 @@ float PlayerCamera_Get1stPersonCameraPosition(char* self, char* arPosition)
 {
     char* pstate = *reinterpret_cast<char**>((self + 0xE0));
     if (pstate != 0) {
-        char* value5 = *reinterpret_cast<char**>(pstate);
         return (*reinterpret_cast<float (***)(char*)>(pstate))[13](pstate);
     }
-    float value2 = NiPoint3_ZERO;
-    *reinterpret_cast<float*>(arPosition) = value2;
-    float value3 = NiPoint3_ZERO_y;
-    *reinterpret_cast<float*>((arPosition + 0x4)) = value3;
+    *reinterpret_cast<float*>(arPosition) = NiPoint3_ZERO;
+    *reinterpret_cast<float*>((arPosition + 0x4)) = NiPoint3_ZERO_y;
     float value4 = NiPoint3_ZERO_z;
     *reinterpret_cast<float*>((arPosition + 0x8)) = value4;
     return value4;
@@ -724,8 +719,7 @@ void FirstPersonState_Init3D(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PlayerCamera_Init1stPersonCamera3D(char* self, char* ar3DRoot, char* apCamera3D)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0xE0));
-    FirstPersonState_Init3D(value1);
+    FirstPersonState_Init3D(*reinterpret_cast<char**>((self + 0xE0)));
     if (apCamera3D != 0) {
         char* value3 = *reinterpret_cast<char**>((self + 0x100));
         *reinterpret_cast<char**>((value3 + 0x28)) = apCamera3D;
@@ -898,11 +892,9 @@ uint32_t BSTArray_Add_PlayerCamera(char*, TESCameraState*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PlayerCamera_StartTempForced3rdPerson(layout::PlayerCamera* self)
 {
-    TESCameraState* value1 = self->spCurrentState.pPtr;
     TESCameraState* value2 = self->CameraStatesA[8].pPtr;
-    if (value1 != 0) {
-        TESCameraState* value3 = self->CameraStatesA[6].pPtr;
-        if (value1 == value3) {
+    if (self->spCurrentState.pPtr != 0) {
+        if (self->spCurrentState.pPtr == self->CameraStatesA[6].pPtr) {
             BSTArray_Add_PlayerCamera((reinterpret_cast<char*>(&self->TempReturnStatesA)), value2);
             return;
         }
@@ -1451,8 +1443,7 @@ void PlayerCamera_ToggleAnimatorMode(char* self)
 {
     char* pstate = *reinterpret_cast<char**>((self + 0x120));
     uint8_t value2 = *((pstate + 0x12C));
-    bool value3 = value2 == 0;
-    *reinterpret_cast<uint8_t*>((pstate + 0x12C)) = value3;
+    *reinterpret_cast<uint8_t*>((pstate + 0x12C)) = value2 == 0;
 }
 
 // @f4 0x14124a7c0  game/ai/camera/PlayerCamera.cpp:604
@@ -1721,8 +1712,7 @@ extern uint8_t bForceAutoVanityMode_G_uValue_str;
 
 void PlayerCamera_ForceAutoVanityMode(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint8_t value1 = bDisableAutoVanityMode_G_uValue_str;
-    bForceAutoVanityMode_G_uValue_str = static_cast<uint8_t>(value1 == 0);
+    bForceAutoVanityMode_G_uValue_str = static_cast<uint8_t>(bDisableAutoVanityMode_G_uValue_str == 0);
     SettingHandlerMap_SettingUpdated(reinterpret_cast<uintptr_t>(bForceAutoVanityMode_G), arg2, arg3, arg4);
 }
 }   // namespace ns_PlayerCamera_ForceAutoVanityMode
@@ -2089,13 +2079,10 @@ extern uint32_t hPlayer;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PlayerCamera_ForceVATSMode(layout::PlayerCamera* self)
 {
-    uint32_t value1 = hPlayer;
-    uint32_t value2 = self->hCameraTarget.iBits;
-    if (value2 == value1) {
+    if (self->hCameraTarget.iBits == hPlayer) {
         uint8_t result3 = PlayerCamera_IsInVATSState();
         if (result3 == 0) {
-            TESCameraState* value4 = self->CameraStatesA[2].pPtr;
-            TESCamera_SetState(reinterpret_cast<char*>(self), value4);
+            TESCamera_SetState(reinterpret_cast<char*>(self), self->CameraStatesA[2].pPtr);
         }
         return;
     }
@@ -2148,12 +2135,10 @@ void PlayerCamera_SetSpecialCameraPosition(char* self, char* arNewPosition)
             DialogueCameraState_SetCameraTranslation(value2, arNewPosition, value1);
             return;
         }
-        char* value3 = *reinterpret_cast<char**>((self + 0xF0));
-        VATSCameraState_SetCameraTranslation(value3, arNewPosition, value1);
+        VATSCameraState_SetCameraTranslation(*reinterpret_cast<char**>((self + 0xF0)), arNewPosition, value1);
         return;
     }
-    char* value4 = *reinterpret_cast<char**>((self + 0xF0));
-    VATSCameraState_SetCameraTranslation(value4, arNewPosition, value1);
+    VATSCameraState_SetCameraTranslation(*reinterpret_cast<char**>((self + 0xF0)), arNewPosition, value1);
 }
 }   // namespace ns_PlayerCamera_SetSpecialCameraPosition
 
@@ -2171,12 +2156,10 @@ void PlayerCamera_SetSpecialCameraRotation(char* self)
             DialogueCameraState_SetCameraRotation(value2, value1);
             return;
         }
-        char* value3 = *reinterpret_cast<char**>((self + 0xF0));
-        VATSCameraState_SetCameraRotation(value3, value1);
+        VATSCameraState_SetCameraRotation(*reinterpret_cast<char**>((self + 0xF0)), value1);
         return;
     }
-    char* value4 = *reinterpret_cast<char**>((self + 0xF0));
-    VATSCameraState_SetCameraRotation(value4, value1);
+    VATSCameraState_SetCameraRotation(*reinterpret_cast<char**>((self + 0xF0)), value1);
 }
 
 // @f4 0x14124ac10  game/ai/camera/PlayerCamera.cpp:664
@@ -2657,12 +2640,9 @@ uint32_t TESCamera_SetState(char*, char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void PlayerCamera_StopIronSightsMode(layout::PlayerCamera* self)
 {
-    TESCameraState* value1 = self->spCurrentState.pPtr;
-    if (value1 != 0) {
-        TESCameraState* value2 = self->CameraStatesA[4].pPtr;
-        if (value1 == value2) {
-            char* result3 = PlayerCamera_PopState();
-            TESCamera_SetState(reinterpret_cast<char*>(self), result3);
+    if (self->spCurrentState.pPtr != 0) {
+        if (self->spCurrentState.pPtr == self->CameraStatesA[4].pPtr) {
+            TESCamera_SetState(reinterpret_cast<char*>(self), PlayerCamera_PopState());
         }
         return;
     }
@@ -3943,18 +3923,13 @@ extern float BSSceneGraph_fDefault1stPersonFOV_uValue_str;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float PlayerCamera_GetDefaultFOV(layout::PlayerCamera* self)
 {
-    TESCameraState* value1 = self->spCurrentState.pPtr;
-    if (value1 != 0) {
-        TESCameraState* value2 = self->CameraStatesA[0].pPtr;
-        if (value1 == value2) {
-            float value4 = BSSceneGraph_fDefault1stPersonFOV_uValue_str;
-            return value4;
+    if (self->spCurrentState.pPtr != 0) {
+        if (self->spCurrentState.pPtr == self->CameraStatesA[0].pPtr) {
+            return BSSceneGraph_fDefault1stPersonFOV_uValue_str;
         }
-        float value3 = BSSceneGraph_fDefaultWorldFOV_uValue_str;
-        return value3;
+        return BSSceneGraph_fDefaultWorldFOV_uValue_str;
     }
-    float value5 = BSSceneGraph_fDefaultWorldFOV_uValue_str;
-    return value5;
+    return BSSceneGraph_fDefaultWorldFOV_uValue_str;
 }
 
 // @f4 0x14124d1e0  game/ai/camera/PlayerCamera.cpp:1766
@@ -4005,10 +3980,8 @@ extern float BSSceneGraph_fDefault1stPersonFOV_uValue_str;
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void PlayerCamera_ResetFOVToDefaults(PlayerCamera* self)
 {
-    float v1 = BSSceneGraph_fDefault1stPersonFOV_uValue_str;
-    self->f1stPersonFOV = v1;
-    float v2 = BSSceneGraph_fDefaultWorldFOV_uValue_str;
-    self->fWorldFOV = v2;
+    self->f1stPersonFOV = BSSceneGraph_fDefault1stPersonFOV_uValue_str;
+    self->fWorldFOV = BSSceneGraph_fDefaultWorldFOV_uValue_str;
 }
 }   // namespace ns_PlayerCamera_ResetFOVToDefaults
 
@@ -4681,10 +4654,8 @@ uint64_t BSTArray_Add_PlayerCamera(uint64_t, uint64_t);
 uint64_t PlayerCamera_PushState(layout::PlayerCamera* self, uint64_t aeState)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(static_cast<uint32_t>(aeState)) * 8) + 0xe0);
-    TESCameraState* value2 = self->spCurrentState.pPtr;
-    if (!(value2 == 0)) {
-        TESCameraState* value3 = self->CameraStatesA[6].pPtr;
-        if (!(value2 != value3)) {
+    if (!(self->spCurrentState.pPtr == 0)) {
+        if (!(self->spCurrentState.pPtr != self->CameraStatesA[6].pPtr)) {
             const uint64_t callResult1 = BSTArray_Add_PlayerCamera((reinterpret_cast<uint64_t>(&self->TempReturnStatesA)), value1);
             return value1;
         }
@@ -5629,7 +5600,6 @@ uint64_t BleedoutCameraState_dtor(uint64_t self)
     if (!(value231 == 0)) {
         const uint32_t atomicValue351 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
         if (!(atomicValue351 != 0)) {
-            const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value231);
             reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
         }
     }
@@ -5638,7 +5608,6 @@ uint64_t BleedoutCameraState_dtor(uint64_t self)
     if (!(value471 == 0)) {
         const uint32_t atomicValue691 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value471)->value));
         if (!(atomicValue691 != 0)) {
-            const uint64_t value751 = *reinterpret_cast<const uint64_t*>(value471);
             reinterpret_cast<DispatchInterface_4e*>(value471)->DeleteThis();
         }
     }

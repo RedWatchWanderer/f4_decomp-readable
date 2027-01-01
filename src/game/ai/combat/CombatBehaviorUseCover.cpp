@@ -1759,16 +1759,11 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 void CombatBehaviorFindCover_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value131);
-    const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value321);
-    const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value441);
-    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value561);
-    const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    CombatObjectT_Save_CombatSharedObject(apSaveGameBuffer, value681);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x8));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x10));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x18));
+    CombatObjectT_Save_CombatSharedObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self + 0x20));
     AITimer_SaveGame(self + 0x28, apSaveGameBuffer);
     const float value921 = *reinterpret_cast<const float*>(self + 0x30);
     const uint32_t value971 = *reinterpret_cast<const uint32_t*>(apSaveGameBuffer + 0x14);
@@ -4088,13 +4083,11 @@ void CombatPathingGoalPolicyFindFlankCover_SaveGame(CombatPathingGoalPolicyFindF
     CombatPathingGoalPolicyFindCover_SaveGame();
     const float value261 = self->fThreatHeading;
     const uint32_t value311 = apSaveGameBuffer->iBufferPosition;
-    const uint32_t value371 = apSaveGameBuffer->iBufferSize;
-    if (!((value311 + 4) <= value371)) {
+    if (!((value311 + 4) <= apSaveGameBuffer->iBufferSize)) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value311 + 4));
     }
-    const uint32_t value521 = apSaveGameBuffer->iBufferPosition;
     const uint64_t value551 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
-    *reinterpret_cast<float*>(static_cast<uint64_t>(value521) + value551) = value261;
+    *reinterpret_cast<float*>(static_cast<uint64_t>(apSaveGameBuffer->iBufferPosition) + value551) = value261;
     apSaveGameBuffer->iBufferPosition = (value311 + 4);
 }
 }   // namespace ns_CombatPathingGoalPolicyFindFlankCover_SaveGame

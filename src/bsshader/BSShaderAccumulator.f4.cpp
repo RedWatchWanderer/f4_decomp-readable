@@ -186,26 +186,24 @@ void BSShaderAccumulator::DoSunOcclusionQueury(BSGeometry * apSunGeometry, unsig
     uint8_t * a1 = (uint8_t *)apSunGeometry;
     uint8_t * a3 = (uint8_t *)apCamera;
     uint8_t *v3;
-    uint64_t v4;
     uint8_t krenderPass[96];
 
     MemoryContextScope ctx0(0x5a);
     if ((self[0x5c] != (uint8_t)0x0) || (3 <= aiTestNumber)) {
         return;
     }
-    v4 = (uint64_t)aiTestNumber;
-    if (self[v4 * 0x18 + 0x7c] != (uint8_t)0x0) {
+    if (self[(uint64_t)aiTestNumber * 0x18 + 0x7c] != (uint8_t)0x0) {
         return;
     }
-    v3 = *(uint8_t **)(self + v4 * 0x18 + 0x68);
+    v3 = *(uint8_t **)(self + (uint64_t)aiTestNumber * 0x18 + 0x68);
     if (v3 == (uint8_t *)0x0) {
         v3 = ((uint8_t *)(((BSGraphics::Renderer *)((uint8_t *)&BSGraphics_gRenderer))->CreateOcclusionQuery()));
-        *(uint8_t **)(self + v4 * 0x18 + 0x68) = v3;
+        *(uint8_t **)(self + (uint64_t)aiTestNumber * 0x18 + 0x68) = v3;
     }
     if (v3 == (uint8_t *)0x0) {
-        *(bool *)(self + v4 * 0x18 + 0x7c) = false;
-        *(uint32_t *)(self + v4 * 0x18 + 0x78) = 0;
-        *(uint32_t *)(self + v4 * 0x18 + 0x70) = 0;
+        *(bool *)(self + (uint64_t)aiTestNumber * 0x18 + 0x7c) = false;
+        *(uint32_t *)(self + (uint64_t)aiTestNumber * 0x18 + 0x78) = 0;
+        *(uint32_t *)(self + (uint64_t)aiTestNumber * 0x18 + 0x70) = 0;
         return;
     }
     BSGraphics_Renderer_BeginOcclusionQuery(&BSGraphics_gRenderer,v3);
@@ -214,8 +212,8 @@ void BSShaderAccumulator::DoSunOcclusionQueury(BSGeometry * apSunGeometry, unsig
     BSBatchRenderer::RenderPassImmediately((BSRenderPass *)(krenderPass), 0, false);
     BSBatchRenderer::EndPass();
     BSGraphics_Renderer_EndOcclusionQuery(&BSGraphics_gRenderer,v3);
-    *(uint32_t *)(self + v4 * 0x18 + 0x78) = 0;
-    self[v4 * 0x18 + 0x7c] = (uint8_t)0x1;
+    *(uint32_t *)(self + (uint64_t)aiTestNumber * 0x18 + 0x78) = 0;
+    self[(uint64_t)aiTestNumber * 0x18 + 0x7c] = (uint8_t)0x1;
     BSRenderPass_dtor(krenderPass);
 }
 }   // namespace ns_BSShaderAccumulator_DoSunOcclusionQueury

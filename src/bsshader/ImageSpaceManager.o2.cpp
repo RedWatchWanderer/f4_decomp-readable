@@ -1368,10 +1368,9 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(void*, un
 	Localm18 mappedData;
 	BSGraphics_CheckCurrentThread();
 	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, apShader, (unsigned int)aeLevel);
-	unsigned __int64 v0 = pgroup->pBuffer;
-	if (v0)
+	if (pgroup->pBuffer)
 	{
-	BSGraphics_pContext->Map(v0, 0, 4, 0, &mappedData);
+	BSGraphics_pContext->Map(pgroup->pBuffer, 0, 4, 0, &mappedData);
 	pgroup->pData = mappedData.u0;
 	}
 	return pgroup;

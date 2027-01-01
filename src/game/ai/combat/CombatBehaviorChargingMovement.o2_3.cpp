@@ -457,13 +457,11 @@ void CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw(Combat
     CombatPathingSearchPolicyStandard_SaveGame(reinterpret_cast<uint64_t>(&self->SearchData), apSaveGameBuffer);
     const float value561 = self->SearchData.fGoalDirection;
     const uint32_t value641 = apSaveGameBuffer->iBufferPosition;
-    const uint32_t value701 = apSaveGameBuffer->iBufferSize;
-    if (!((value641 + 4) <= value701)) {
+    if (!((value641 + 4) <= apSaveGameBuffer->iBufferSize)) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value641 + 4));
     }
-    const uint32_t value851 = apSaveGameBuffer->iBufferPosition;
     const uint64_t value881 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
-    *reinterpret_cast<float*>(static_cast<uint64_t>(value851) + value881) = value561;
+    *reinterpret_cast<float*>(static_cast<uint64_t>(apSaveGameBuffer->iBufferPosition) + value881) = value561;
     apSaveGameBuffer->iBufferPosition = (value641 + 4);
 }
 }   // namespace ns_CombatPathingRequestGeneric_SaveGame_CombatPathingGoalPolicyWithdraw

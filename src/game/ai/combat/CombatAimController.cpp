@@ -2564,7 +2564,6 @@ void CombatProjectileAimController_FinishLoadGame(__int64 self)
     struct { __int64 q[8]; } spattacker;
     unsigned int v1007;
     __int64 v1008;
-    unsigned int v1009;
     __int64 v1010;
     __int64 v1011;
     __int64 v1039;
@@ -2581,28 +2580,16 @@ void CombatProjectileAimController_FinishLoadGame(__int64 self)
     __int64 v1049;
     __int64 v1050;
     __int64 v1051;
-    __int64 v1065;
     __int64 v1078;
     unsigned int v1080;
-    __int64 v1081;
     __int64 v1082;
     __int64 v1087;
-    unsigned int v1096;
-    __int64 v1097;
-    __int64 v1098;
-    __int64 v1099;
     __int64 v1104;
-    __int64 v1116;
-    unsigned char v1128;
     __int64 v1129;
-    __int64 v1130;
-    unsigned int v1131;
     __int64 objectByName;
     __int64 v1145;
     __int64 v1146;
     __int64 v1160;
-    unsigned int v1161;
-    __int64 v1163;
     unsigned char t1;
     __int64 t31;
     unsigned int t33;
@@ -2610,10 +2597,9 @@ void CombatProjectileAimController_FinishLoadGame(__int64 self)
     v1008 = (__int64)((__int64)(self));
     t1 = (unsigned char)((unsigned char)(v1007) & (unsigned char)1);
     if (t1 == (unsigned char)0) {
-        v1009 = (unsigned int)(v1007 | (unsigned int)1);
         v1010 = (__int64)((__int64)"");
         v1011 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
-        *(int*)BSFixedString_QEmptyString_local_static_guard = (int)(v1009);
+        *(int*)BSFixedString_QEmptyString_local_static_guard = (int)(v1007 | (unsigned int)1);
         BSFixedString_ctor_char((__int64)(v1011), (__int64)(v1010));
         atexit((void(*)())(uintptr_t)atexit_BSFixedString_QEmptyString_empty);
     }
@@ -2654,30 +2640,20 @@ void CombatProjectileAimController_FinishLoadGame(__int64 self)
         }
         if (v1049 != (__int64)0) {
             if ((__int64)*(__int64*)((char*)(v1049) + 768) != (__int64)0) {
-                v1065 = (__int64)(v1049);
-                v1039 = (__int64)(__int64)((Actor *)v1065)->Get3D();
+                v1039 = (__int64)(__int64)((Actor *)v1049)->Get3D();
                 if (v1039 != (__int64)0) {
                     v1078 = (__int64)((__int64)(*(__int64*)FixedStrings_strProjectileNode));
                     if ((__int64)*(__int64*)((char*)(v1008) + 200) == v1078) {
                         v1080 = (unsigned int)(*(unsigned char*)((char*)(v1008) + 48));
-                        v1081 = (__int64)(v1049);
                         v1082 = (__int64)(*(__int64*)((char*)(v1049) + 768));
-                        v1087 = (__int64)(__int64)(&((Actor *)v1081)->GetBiped());
-                        v1096 = (unsigned int)(v1080);
-                        v1097 = (__int64)(v1049);
-                        v1098 = (__int64)(v1087);
-                        v1099 = (__int64)(v1082);
-                        v1104 = (__int64)AIProcess_GetWeaponBone((__int64)(v1099), (__int64)(v1097), (__int64)(v1098), (int)((int)(v1096)));
+                        v1087 = (__int64)(__int64)(&((Actor *)v1049)->GetBiped());
+                        v1104 = (__int64)AIProcess_GetWeaponBone((__int64)(v1082), (__int64)(v1049), (__int64)(v1087), (int)((int)(v1080)));
                         if (v1104 != (__int64)0) goto LocalL;
                     }
-                    v1116 = (__int64)(v1049);
-                    v1104 = (__int64)(__int64)((Actor *)v1116)->Get3D();
+                    v1104 = (__int64)(__int64)((Actor *)v1049)->Get3D();
                     LocalL:;
-                    v1128 = (unsigned char)((unsigned char)1);
                     v1129 = (__int64)(v1008 + (__int64)200);
-                    v1130 = (__int64)(v1104);
-                    v1131 = (unsigned int)(v1128);
-                    objectByName = (__int64)BSUtilities_GetObjectByName((void*)(v1130), (void*)(v1129), true, true);
+                    objectByName = (__int64)BSUtilities_GetObjectByName((void*)(v1104), (void*)(v1129), true, true);
                     v1145 = (__int64)(v1008 + (__int64)184);
                     v1146 = (__int64)(objectByName);
                     v1039 = (__int64)NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra((__int64)(v1145), (__int64)(v1146));
@@ -2686,12 +2662,10 @@ void CombatProjectileAimController_FinishLoadGame(__int64 self)
         }
         if (v1041 != (__int64)0) {
             v1160 = (__int64)(v1041 + (__int64)32);
-            v1161 = (unsigned int)((int)(-1));
             t31 = (__int64)((__int64)&*(int*)((char*)(v1160) + 8));
             v1039 = (__int64)(uint32_t)_InterlockedDecrement((long*)(t31));
             t33 = (unsigned int)((unsigned int)(v1039) & 1023);
             if (t33 == (unsigned int)0) {
-                v1163 = (__int64)(*(__int64*)((char*)(v1160)));
                 v1039 = (__int64)((NiRefObject*)(v1160))->DeleteThis();
             }
         }
@@ -5282,7 +5256,6 @@ uint64_t CombatProjectileAimController_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
         return CombatObjectBase_dtor(self);
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
     const uint64_t callResult2 = reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);

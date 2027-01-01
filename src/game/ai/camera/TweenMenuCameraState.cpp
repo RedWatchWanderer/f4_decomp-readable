@@ -70,16 +70,12 @@ extern float fTweenCamZoomFOVMod_uValue_str;
 float TweenMenuCameraState_Begin(char* self)
 {
     *((self + 0x54)) = 0;
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    float result2 = PlayerCamera_GetDefaultFOV(value1);
+    float result2 = PlayerCamera_GetDefaultFOV(*reinterpret_cast<char**>((self + 0x18)));
     *reinterpret_cast<uint32_t*>((self + 0x4C)) = 0;
     *reinterpret_cast<float*>((self + 0x38)) = result2;
-    float value3 = fTweenCamZoomFOVMod_uValue_str;
-    *reinterpret_cast<float*>((self + 0x50)) = value3;
-    char* value4 = NiPoint2_ZERO;
-    *reinterpret_cast<char**>((self + 0x3C)) = value4;
-    char* value5 = NiPoint2_ZERO;
-    *reinterpret_cast<char**>((self + 0x44)) = value5;
+    *reinterpret_cast<float*>((self + 0x50)) = fTweenCamZoomFOVMod_uValue_str;
+    *reinterpret_cast<char**>((self + 0x3C)) = NiPoint2_ZERO;
+    *reinterpret_cast<char**>((self + 0x44)) = NiPoint2_ZERO;
     return result2;
 }
 

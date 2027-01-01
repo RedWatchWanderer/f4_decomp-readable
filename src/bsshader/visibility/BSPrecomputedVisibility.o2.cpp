@@ -537,12 +537,10 @@ void MultiCellVisibilityData::ClearAllData()
         BSTArrayHeapAllocator_Deallocate(&ActiveCellVisibilityDataA_pBuffer);
         (&ActiveCellVisibilityDataA_iSize)[0] = 0;
     }
-    void* value12 = DynamicObjectsA_pTable;
-    if (value12 != 0)
+    if (DynamicObjectsA_pTable != 0)
     {
-        int value3 = DynamicObjectsA_uiSize;
-        Object2* cur = (Object2*)value12;
-        int count = value3;
+        Object2* cur = (Object2*)DynamicObjectsA_pTable;
+        int count = DynamicObjectsA_uiSize;
         while (count != 0)
         {
             count = count - 1;
@@ -563,15 +561,12 @@ void MultiCellVisibilityData::ClearAllData()
     }
     (&DynamicObjectsA_uiSize)[0] = 0;
     (&m98)[0] = 0;
-    Object3* value21 = (Object3*)PendingDynamicObjectUpdatesA_pBuffer;
-    if (value21 != 0)
+    if ((Object3*)PendingDynamicObjectUpdatesA_pBuffer != 0)
     {
         if (PendingDynamicObjectUpdatesA_iSize != 0)
         {
-            void* value13 = value21;
-            uint64_t value14 = (uint64_t)PendingDynamicObjectUpdatesA_iSize;
-            uint64_t cur3 = value14;
-            Object3* cur4 = (Object3*)value13;
+            uint64_t cur3 = (uint64_t)PendingDynamicObjectUpdatesA_iSize;
+            Object3* cur4 = (Object3*)PendingDynamicObjectUpdatesA_pBuffer;
             while (cur3 != 0)
             {
                 if (cur4->m0 != 0)
@@ -598,10 +593,9 @@ void MultiCellVisibilityData::ClearAllData()
             value22->vf0(1);
         }
     }
-    void* value28 = spUmbraTomeCollection;
-    if (value28 != 0)
+    if (spUmbraTomeCollection != 0)
     {
-        TomeCollection* value24 = (TomeCollection*)value28;
+        TomeCollection* value24 = (TomeCollection*)spUmbraTomeCollection;
         (&spUmbraTomeCollection)[0] = 0;
         if (_InterlockedDecrement((long*)&value24->uiRefCount) == 0)
         {

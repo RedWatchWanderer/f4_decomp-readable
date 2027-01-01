@@ -73,29 +73,23 @@ struct ImageSpaceEffectVLSLight {
 uint64_t ImageSpaceEffectVLSLight_dtor(ImageSpaceEffectVLSLight* typed1)
 {
     typed1->field0 = reinterpret_cast<uintptr_t>(ImageSpaceEffectVLSLight_vftable);
-    const uint64_t value191 = typed1->pEffectParamList_m_pBase;
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(value191 + 0x38);
+    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(typed1->pEffectParamList_m_pBase + 0x38);
     if (!(value231 == 0)) {
-        const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value231);
         reinterpret_cast<ImageSpaceEffectParam*>(value231)->Invoke(1);
-        const uint16_t value471 = typed1->pEffectParamList_m_usSize;
-        if (!(static_cast<uint16_t>(7) < value471)) {
+        if (!(static_cast<uint16_t>(7) < typed1->pEffectParamList_m_usSize)) {
             typed1->pEffectParamList_m_usSize = static_cast<uint16_t>(8);
         } else {
-            const uint64_t value641 = typed1->pEffectParamList_m_pBase;
-            const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value641 + 0x38);
+            const uint64_t value681 = *reinterpret_cast<const uint64_t*>(typed1->pEffectParamList_m_pBase + 0x38);
             if (!(value681 == 0)) {
                 typed1->pEffectParamList_m_usESize = (typed1->pEffectParamList_m_usESize + static_cast<uint16_t>(0xffff));
             }
         }
-        const uint64_t value841 = typed1->pEffectParamList_m_pBase;
-        *reinterpret_cast<uint64_t*>(value841 + 0x38) = 0;
+        *reinterpret_cast<uint64_t*>(typed1->pEffectParamList_m_pBase + 0x38) = 0;
     }
     const uint64_t value961 = typed1->spNoiseLUT;
     if (!(value961 == 0)) {
         const uint32_t atomicValue1081 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value961)->value));
         if (!(atomicValue1081 != 0)) {
-            const uint64_t value1141 = *reinterpret_cast<const uint64_t*>(value961);
             reinterpret_cast<NiRefObject*>(value961)->DeleteThis();
         }
     }

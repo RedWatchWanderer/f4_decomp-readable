@@ -73,11 +73,10 @@ void NVFlex_DebrisInstanceGroup_dtor(DebrisInstanceGroup* apArg1)
     BSGeometry* hoist0 = apArg1->m_geometry;
     if (hoist0 != 0)
     {
-        BSGeometry* value3 = hoist0;
         long count0 = _InterlockedDecrement((long*)&apArg1->m_geometry->m_uiRefCount);
         if (count0 == 0)
         {
-            value3->DeleteThis();
+            hoist0->DeleteThis();
         }
     }
     if (apArg1->m_visibleInstances != 0)

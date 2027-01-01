@@ -54,8 +54,7 @@ extern char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestHover_CombatP
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone()
 {
-    int value1 = MemoryManager_Instance_uiinitFence;
-    if (value1 != 2) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     char* result3 = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x98, 0, false));
@@ -4879,39 +4878,31 @@ uint32_t CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow()
     uint32_t out2;
     uint32_t value1 = CombatPathRequestGeneric_local_static_guard_CombatPathingGoalPolicyFollow;
     if ((value1 & 1) == 0) {
-        uint32_t value3 = value1 | 1;
-        CombatPathRequestGeneric_local_static_guard_CombatPathingGoalPolicyFollow = value3;
+        CombatPathRequestGeneric_local_static_guard_CombatPathingGoalPolicyFollow = value1 | 1;
         uint32_t value4 = CombatPathingGoalPolicyFollow_GetClassType_local_static_guard;
         uint32_t m9;
         if ((value4 & 1) == 0) {
-            uint32_t value6 = value4 | 1;
             out1 = 0;
-            CombatPathingGoalPolicyFollow_GetClassType_local_static_guard = value6;
+            CombatPathingGoalPolicyFollow_GetClassType_local_static_guard = value4 | 1;
             BSCRC32_GenerateCRC_char_ForceCaseMode(&out1, "CombatPathingGoalPolicyFollow", BSCRC32::FORCE_CASE_NONE, 0);
-            uint32_t value8 = out1;
-            CombatPathingGoalPolicyFollow_GetClassType_uiclassType = value8;
-            m9 = value8;
+            CombatPathingGoalPolicyFollow_GetClassType_uiclassType = out1;
+            m9 = out1;
         } else {
-            uint32_t value5 = CombatPathingGoalPolicyFollow_GetClassType_uiclassType;
-            m9 = value5;
+            m9 = CombatPathingGoalPolicyFollow_GetClassType_uiclassType;
         }
         uint32_t value11 = CombatPathingSearchPolicyStandard_GetClassType_local_static_guard;
         uint32_t m17;
         if ((value11 & 1) == 0) {
-            uint32_t value13 = value11 | 1;
             out2 = 0;
-            CombatPathingSearchPolicyStandard_GetClassType_local_static_guard = value13;
+            CombatPathingSearchPolicyStandard_GetClassType_local_static_guard = value11 | 1;
             BSCRC32_GenerateCRC_char_ForceCaseMode(&out2, "CombatPathingSearchPolicyStandard", BSCRC32::FORCE_CASE_NONE, 0);
-            uint32_t value15 = out2;
-            CombatPathingSearchPolicyStandard_GetClassType_uiclassType = value15;
-            m17 = value15;
+            CombatPathingSearchPolicyStandard_GetClassType_uiclassType = out2;
+            m17 = out2;
         } else {
-            uint32_t value12 = CombatPathingSearchPolicyStandard_GetClassType_uiclassType;
-            m17 = value12;
+            m17 = CombatPathingSearchPolicyStandard_GetClassType_uiclassType;
         }
         uint32_t result18 = CombatObjectBase_GenerateClassType("CombatPathRequestGeneric");
-        uint32_t value19 = result18 ^ m17;
-        uint32_t value20 = value19 ^ m9;
+        uint32_t value20 = (result18 ^ m17) ^ m9;
         CombatPathRequestGeneric_uiclassType_CombatPathingGoalPolicyFollow = value20;
         return value20;
     }

@@ -539,7 +539,6 @@ void BSShaderManager_State_dtor(uint64_t self)
     if (!(value131 == 0)) {
         const uint32_t atomicValue251 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue251 != 0)) {
-            const uint64_t value311 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
         }
     }
@@ -547,7 +546,6 @@ void BSShaderManager_State_dtor(uint64_t self)
     if (!(value371 == 0)) {
         const uint32_t atomicValue461 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value371)->value));
         if (!(atomicValue461 != 0)) {
-            const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value371);
             reinterpret_cast<DispatchInterface_37*>(value371)->DeleteThis();
         }
     }
@@ -3741,9 +3739,8 @@ void atexit_BSShaderManager_InstanceGroups()
         if (BSShaderManager_InstanceGroups_iSize != 0)
         {
             void* value = BSShaderManager_InstanceGroups;
-            int value2 = BSShaderManager_InstanceGroups_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)BSShaderManager_InstanceGroups_iSize;
             do
             {
                 if (cur->m0 != 0)

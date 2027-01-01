@@ -211,10 +211,8 @@ MovementControllerNPC::~MovementControllerNPC()
         void* value18 = sub->m0;
         if (sub->m10 != 0)
         {
-            int value13 = sub->m10;
-            void* value14 = sub->m0;
-            void* cur = value14;
-            unsigned __int64 cur2 = (unsigned int)value13;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSPathingLocation_dtor(cur);
@@ -3658,8 +3656,7 @@ unsigned char MovementControllerNPC_GetGraphMovementDelta(const MovementControll
 	arOutDelta.x = NiPoint3_ZERO;
 	float v0 = NiPoint3_ZERO_y;
 	arOutDelta.y = v0;
-	float v1 = NiPoint3_ZERO_z;
-	arOutDelta.z = v1;
+	arOutDelta.z = NiPoint3_ZERO_z;
 	unsigned __int64 u3002 = apThis->p48->u300;
 	kLocal8.f0 = 0.0f;
 	unsigned __int64 v3;
@@ -3736,7 +3733,6 @@ unsigned int MovementControllerNPC_ProcessMessageAndCheckProcessLevel(MovementCo
 {
 	unsigned int p1902 = Actor_ProcessMessage(apThis->pActor);
 	unsigned __int64 v0 = p1902;
-	unsigned int v1 = (unsigned int)v0;
 	unsigned int p1903 = Actor_GetDesiredProcessLevel(apThis->pActor);
 	if ((unsigned int)p1903 == (unsigned int)aeCurrentProcessLevel)
 	{
@@ -3745,7 +3741,7 @@ unsigned int MovementControllerNPC_ProcessMessageAndCheckProcessLevel(MovementCo
 	{
 	if (!((unsigned char)(u102 >> 5) & 1))
 	{
-	return v1;
+	return (unsigned int)v0;
 	}
 	}
 	}
@@ -5180,44 +5176,25 @@ void* BSTObjectArena_ctor_IdleResultMovementData(void* apArg1)
 namespace ns_IdleMovementData_ctor_MovementControllerNPC {
 uint64_t IdleMovementData_ctor_MovementControllerNPC(uint64_t self, uint64_t arg2)
 {
-    const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(arg2));
-    _mm_store_ps(reinterpret_cast<float*>(self), value1);
-    const __m128 value3 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x10));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x10), value3);
-    const __m128 value5 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x20));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x20), value5);
-    const __m128 value7 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x30));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x30), value7);
-    const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x40));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x40), value9);
-    const __m128 value11 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x50));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x50), value11);
-    const __m128 value13 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x60));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x60), value13);
-    const __m128 value15 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x70));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x70), value15);
-    const __m128 value17 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x80));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x80), value17);
-    const __m128 value19 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x90));
-    _mm_store_ps(reinterpret_cast<float*>(self + 0x90), value19);
-    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa0);
-    *reinterpret_cast<uint32_t*>(self + 0xa0) = value21;
-    const uint32_t value23 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa4);
-    *reinterpret_cast<uint32_t*>(self + 0xa4) = value23;
-    const uint32_t value25 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa8);
-    *reinterpret_cast<uint32_t*>(self + 0xa8) = value25;
-    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(arg2 + 0xac);
-    *reinterpret_cast<uint32_t*>(self + 0xac) = value27;
-    const uint32_t value29 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb0);
-    *reinterpret_cast<uint32_t*>(self + 0xb0) = value29;
-    const uint32_t value31 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb4);
-    *reinterpret_cast<uint32_t*>(self + 0xb4) = value31;
-    const uint32_t value33 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb8);
-    *reinterpret_cast<uint32_t*>(self + 0xb8) = value33;
-    const uint32_t value35 = *reinterpret_cast<const uint32_t*>(arg2 + 0xbc);
-    *reinterpret_cast<uint32_t*>(self + 0xbc) = value35;
-    const uint32_t value37 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc0);
-    *reinterpret_cast<uint32_t*>(self + 0xc0) = value37;
+    _mm_store_ps(reinterpret_cast<float*>(self), _mm_load_ps(reinterpret_cast<const float*>(arg2)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x10), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x10)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x20), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x20)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x30), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x30)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x40), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x40)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x50), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x50)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x60), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x60)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x70), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x70)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x80), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x80)));
+    _mm_store_ps(reinterpret_cast<float*>(self + 0x90), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x90)));
+    *reinterpret_cast<uint32_t*>(self + 0xa0) = *reinterpret_cast<const uint32_t*>(arg2 + 0xa0);
+    *reinterpret_cast<uint32_t*>(self + 0xa4) = *reinterpret_cast<const uint32_t*>(arg2 + 0xa4);
+    *reinterpret_cast<uint32_t*>(self + 0xa8) = *reinterpret_cast<const uint32_t*>(arg2 + 0xa8);
+    *reinterpret_cast<uint32_t*>(self + 0xac) = *reinterpret_cast<const uint32_t*>(arg2 + 0xac);
+    *reinterpret_cast<uint32_t*>(self + 0xb0) = *reinterpret_cast<const uint32_t*>(arg2 + 0xb0);
+    *reinterpret_cast<uint32_t*>(self + 0xb4) = *reinterpret_cast<const uint32_t*>(arg2 + 0xb4);
+    *reinterpret_cast<uint32_t*>(self + 0xb8) = *reinterpret_cast<const uint32_t*>(arg2 + 0xb8);
+    *reinterpret_cast<uint32_t*>(self + 0xbc) = *reinterpret_cast<const uint32_t*>(arg2 + 0xbc);
+    *reinterpret_cast<uint32_t*>(self + 0xc0) = *reinterpret_cast<const uint32_t*>(arg2 + 0xc0);
     const uint8_t value39 = *reinterpret_cast<const uint8_t*>(arg2 + 0xc4);
     *reinterpret_cast<uint8_t*>(self + 0xc4) = static_cast<uint8_t>(static_cast<uint32_t>(value39));
     return self;
@@ -5804,44 +5781,25 @@ BSTSmartPointer_MovementMessagePlayIdle* BSTSmartPointer_MovementMessagePlayIdle
 namespace ns_IdleMovementData_operator_assign {
 uint64_t IdleMovementData_operator_assign(uint64_t arg1, uint64_t arg2)
 {
-    const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(arg2));
-    _mm_store_ps(reinterpret_cast<float*>(arg1), value1);
-    const __m128 value3 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x10));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x10), value3);
-    const __m128 value5 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x20));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x20), value5);
-    const __m128 value7 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x30));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x30), value7);
-    const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x40));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x40), value9);
-    const __m128 value11 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x50));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x50), value11);
-    const __m128 value13 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x60));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x60), value13);
-    const __m128 value15 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x70));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x70), value15);
-    const __m128 value17 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x80));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x80), value17);
-    const __m128 value19 = _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x90));
-    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x90), value19);
-    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa0) = value21;
-    const uint32_t value23 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa4) = value23;
-    const uint32_t value25 = *reinterpret_cast<const uint32_t*>(arg2 + 0xa8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xa8) = value25;
-    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(arg2 + 0xac);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xac) = value27;
-    const uint32_t value29 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xb0) = value29;
-    const uint32_t value31 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xb4) = value31;
-    const uint32_t value33 = *reinterpret_cast<const uint32_t*>(arg2 + 0xb8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xb8) = value33;
-    const uint32_t value35 = *reinterpret_cast<const uint32_t*>(arg2 + 0xbc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xbc) = value35;
-    const uint32_t value37 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc0) = value37;
+    _mm_store_ps(reinterpret_cast<float*>(arg1), _mm_load_ps(reinterpret_cast<const float*>(arg2)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x10), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x10)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x20), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x20)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x30), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x30)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x40), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x40)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x50), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x50)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x60), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x60)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x70), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x70)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x80), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x80)));
+    _mm_store_ps(reinterpret_cast<float*>(arg1 + 0x90), _mm_load_ps(reinterpret_cast<const float*>(arg2 + 0x90)));
+    *reinterpret_cast<uint32_t*>(arg1 + 0xa0) = *reinterpret_cast<const uint32_t*>(arg2 + 0xa0);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xa4) = *reinterpret_cast<const uint32_t*>(arg2 + 0xa4);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xa8) = *reinterpret_cast<const uint32_t*>(arg2 + 0xa8);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xac) = *reinterpret_cast<const uint32_t*>(arg2 + 0xac);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xb0) = *reinterpret_cast<const uint32_t*>(arg2 + 0xb0);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xb4) = *reinterpret_cast<const uint32_t*>(arg2 + 0xb4);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xb8) = *reinterpret_cast<const uint32_t*>(arg2 + 0xb8);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xbc) = *reinterpret_cast<const uint32_t*>(arg2 + 0xbc);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xc0) = *reinterpret_cast<const uint32_t*>(arg2 + 0xc0);
     const uint8_t value39 = *reinterpret_cast<const uint8_t*>(arg2 + 0xc4);
     *reinterpret_cast<uint8_t*>(arg1 + 0xc4) = static_cast<uint8_t>(static_cast<uint32_t>(value39));
     return arg1;
@@ -6677,13 +6635,10 @@ uint32_t BSTObjectArena_Add_IdleResultMovementData(BSTObjectArena* self, IdleRes
     if (!(callResult1 == 0)) {
         IdleMovementData_ctor_MovementControllerNPC(callResult1, reinterpret_cast<uint64_t>(arElem));
         BSFixedString_ctor_2(callResult1 + 0xd0, reinterpret_cast<uint64_t>(&arElem->DynamicAnimationFilename));
-        const uint32_t value4 = arElem->IdleFormID;
-        *reinterpret_cast<uint32_t*>(callResult1 + 0xd8) = value4;
-        const uint32_t value6 = self->Size;
-        return (value6 - 1);
+        *reinterpret_cast<uint32_t*>(callResult1 + 0xd8) = arElem->IdleFormID;
+        return (self->Size - 1);
     }
-    const uint32_t value2 = self->Size;
-    return (value2 - 1);
+    return (self->Size - 1);
 }
 }   // namespace ns_BSTObjectArena_Add_IdleResultMovementData
 
@@ -9092,14 +9047,10 @@ public:
 uint8_t BSPathingStream_Trait_OptWarpToMessage_Write(uint64_t arStream, OptWarpToMessage* arVal)
 {
     BSPathingLocation_Write(reinterpret_cast<uint64_t>(arVal), arStream);
-    const float value3 = arVal->Angle.x;
-    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(value3);
-    const float value6 = arVal->Angle.y;
-    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(value6);
-    const float value9 = arVal->Angle.z;
-    reinterpret_cast<DispatchInterface_42*>(arStream)->DoWrite(value9);
-    const uint32_t value12 = arVal->uiMessageCount;
-    reinterpret_cast<DispatchInterface_4e*>(arStream)->DoWrite(value12);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(arVal->Angle.x);
+    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(arVal->Angle.y);
+    reinterpret_cast<DispatchInterface_42*>(arStream)->DoWrite(arVal->Angle.z);
+    reinterpret_cast<DispatchInterface_4e*>(arStream)->DoWrite(arVal->uiMessageCount);
     return 1;
 }
 }   // namespace ns_BSPathingStream_Trait_OptWarpToMessage_Write

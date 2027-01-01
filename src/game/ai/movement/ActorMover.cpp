@@ -847,7 +847,6 @@ uint8_t ActorMover::DidPathingFail()
 {
     uint8_t bres = 0;
     BSTSmartPointer_MovementControllerNPC* result = Actor_QMovementControllerNPC(pActor);
-    MovementControllerNPC* value9 = result->pPtr;
     if (result->pPtr != 0)
     {
         MovementControllerNPC* value2 = result->pPtr;
@@ -1183,7 +1182,6 @@ unsigned char ActorMover::IsPathing()
     void* value2;
     IMovementQueryPathingState* pqueryPathingState;
     unsigned char isPathing;
-    void* result4;
     result = Actor_QMovementControllerNPC(pActor);
     value3 = result->pPtr;
     if (result->pPtr != 0)
@@ -1216,7 +1214,7 @@ unsigned char ActorMover::IsPathing()
     {
         if (_InterlockedDecrement((long*)&value3->uiRefCount) == 0)
         {
-            result4 = value3->vf0(1);
+            value3->vf0(1);
         }
     }
     return value6;
@@ -1400,7 +1398,6 @@ unsigned char ActorMover::ActorMover_IsPathValid()
 {
     unsigned char bres = 0;
     BSTSmartPointer_MovementControllerNPC* result = Actor_QMovementControllerNPC(this->pActor);
-    MovementControllerNPC* value9 = result->pPtr;
     if (result->pPtr != 0)
     {
         MovementControllerNPC* value2 = result->pPtr;

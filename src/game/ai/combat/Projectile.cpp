@@ -345,7 +345,6 @@ void Projectile_ImpactData_dtor(const ImpactData* typed1)
     if (!(value281 == 0)) {
         const uint32_t atomicValue371 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
         if (!(atomicValue371 != 0)) {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value281);
             reinterpret_cast<NiRefObject*>(value281)->DeleteThis();
         }
     }
@@ -353,7 +352,6 @@ void Projectile_ImpactData_dtor(const ImpactData* typed1)
     if (!(value491 == 0)) {
         const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value491)->value));
         if (!(atomicValue581 != 0)) {
-            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(value491);
             reinterpret_cast<DispatchInterface_43*>(value491)->DeleteThis();
         }
     }
@@ -926,10 +924,9 @@ struct TESObjectCELL
 
 unsigned char Projectile_Manager_IsProjectileCellAttached(BSPointerHandleSmartPointer* aspProjectile)
 {
-	Projectile* v0 = aspProjectile->m_pObject;
-	if (v0)
+	if (aspProjectile->m_pObject)
 	{
-	TESObjectCELL* pb82 = v0->pParentCell;
+	TESObjectCELL* pb82 = aspProjectile->m_pObject->pParentCell;
 	if (pb82)
 	{
 	if (pb82->cCellState == ::TESObjectCELL::CS_ATTACHED)
@@ -2333,11 +2330,9 @@ void Projectile_InitLoadGame(Projectile* apThis)
 	if (u1c82)
 	{
 	unsigned __int64 aVEffect = MagicItem_GetAVEffect(u1c82);
-	unsigned __int64 v2 = aVEffect;
-	apThis->pAVEffect = v2;
+	apThis->pAVEffect = aVEffect;
 	return;
 	}
-	unsigned __int64 v3 = initLoadGame;
 	apThis->pAVEffect = 0;
 }
 }   // namespace ns_Projectile_InitLoadGame
@@ -3192,8 +3187,7 @@ void Projectile_DetachLight(uint64_t self)
     if (value1 == 0) {
         return;
     }
-    const uint64_t value2 = BSShaderManager_St;
-    ShadowSceneNode_RemoveLight_NiLight(value2, value1);
+    ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, value1);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     if (value4 == 0) {
         return;
@@ -4063,8 +4057,7 @@ uint64_t bhkWorld_SetMotion(uint64_t, uint32_t, uint8_t, uint32_t, uint8_t);
 
 void Projectile_HandleNew3D(layout::Projectile* self, uint64_t ap3D)
 {
-    bhkNPCollisionObject* value1 = self->spCollisionObject.m_pObject;
-    reinterpret_cast<DispatchInterface_13*>(value1)->SetSceneGraphObject();
+    reinterpret_cast<DispatchInterface_13*>(self->spCollisionObject.m_pObject)->SetSceneGraphObject();
     bhkWorld_EnableCollision(ap3D, 0, 1, 0);
     bhkWorld_SetMotion(ap3D, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), 1, 0, 1);
 }
@@ -4112,8 +4105,7 @@ unsigned char Projectile_GetAllowMovement(const Projectile* apThis)
 	unsigned int u1202 = apThis->ImpactsA_iSize;
 	if (u1202)
 	{
-	unsigned __int64 v1 = apThis->uiFlags >> 0x26;
-	if (!((unsigned char)(v1) & 1) || u1202 >= 3)
+	if (!((unsigned char)(apThis->uiFlags >> 0x26) & 1) || u1202 >= 3)
 	{
 	return 0;
 	}
@@ -5667,7 +5659,6 @@ void Projectile::DropRef(Tag)
         TESObjectREFR_Enable(spDroppedRefr, 1);
         TESObjectREFR_SetLocationOnReference(spDroppedRefr, &md0);
         TESObjectREFR_SetAngleOnReference(spDroppedRefr, &mc0);
-        TESObjectREFR* value4 = spDroppedRefr;
         spDroppedRefr->iFormFlags |= 0x8000000;
         spshooter = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&m1a8, &spshooter);

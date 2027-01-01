@@ -222,7 +222,6 @@ void MovementAvoidanceManager_Update(__int64 self)
     unsigned int v1008;
     __int64 v1009;
     __int64 v1023;
-    unsigned int v1024;
     unsigned int v1025;
     __int64 v1026;
     __int64 v1027;
@@ -240,12 +239,8 @@ void MovementAvoidanceManager_Update(__int64 self)
     __int64 v1050;
     unsigned int v1063;
     __int64 v1064;
-    __int64 v1065;
     int v_lh1;
     __int64 v1079;
-    __int64 v1080;
-    unsigned int v1081;
-    __int64 v1095;
     __int64 v1096;
     unsigned int v1110;
     unsigned int v1111;
@@ -265,14 +260,13 @@ void MovementAvoidanceManager_Update(__int64 self)
     *(int*)((char*)((__int64)&lframe) + 32) = (int)((unsigned int)(v1006));
     BSTArrayBase_ctor((__int64)(v1009));
     v1023 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
-    v1024 = (unsigned int)(v1008 + (unsigned int)1);
     v1025 = (unsigned int)((unsigned int)(v1006) + (unsigned int)44);
     *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1023);
     v1026 = (__int64)((__int64)&lframe + (__int64)16);
     v1027 = (__int64)((__int64)&lframe);
     v1028 = (__int64)((__int64)&lframe + (__int64)40);
     *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1026);
-    BSTArrayBase_InitialReserve((__int64)(v1028), (__int64)(v1027), (int)((int)(v1024)), (int)((int)(v1025)));
+    BSTArrayBase_InitialReserve((__int64)(v1028), (__int64)(v1027), (int)((int)(v1008 + (unsigned int)1)), (int)((int)(v1025)));
     v1042 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_ProcessLists));
     v1043 = (__int64)((__int64)&lframe + (__int64)16);
     std::atomic_signal_fence(std::memory_order_seq_cst);
@@ -295,16 +289,12 @@ void MovementAvoidanceManager_Update(__int64 self)
     }
     v1063 = (unsigned int)((int)(*(int*)hPlayer));
     v1064 = (__int64)((__int64)&v_lh1);
-    v1065 = (__int64)((__int64)&collectAvoidanceData);
     v_lh1 = (int)(v1063);
-    CollectHighActorsAvoidanceData_operator_call((__int64)(v1065), (__int64)(v1064));
+    CollectHighActorsAvoidanceData_operator_call((__int64)(&collectAvoidanceData), (__int64)(v1064));
     v1079 = (__int64)(v1007 + (__int64)12);
-    v1080 = (__int64)(v1079);
-    v1081 = (unsigned int)((unsigned int)0);
-    BSSpinLock_Lock((__int64)(v1080), (int)((int)(v1081)));
-    v1095 = (__int64)(v1007 + (__int64)24);
+    BSSpinLock_Lock((__int64)(v1079), (int)((int)(0)));
     v1096 = (__int64)((__int64)&lframe + (__int64)16);
-    BSTArray_CopyTo_IMovementAvoidanceManager((__int64)(v1096), (__int64)(v1095));
+    BSTArray_CopyTo_IMovementAvoidanceManager((__int64)(v1096), (__int64)(v1007 + (__int64)24));
     if (v1079 != (__int64)0) {
         v1110 = (unsigned int)(*(int*)((char*)(v1079) + 4));
         v1111 = (unsigned int)(v1110 + (unsigned int)(-1));
@@ -1749,8 +1739,7 @@ char* IMovementAvoidanceManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
     *reinterpret_cast<char**>(arg0) = IMovementAvoidanceManager_vftable;
     BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS = 0;
     if ((arg1 & 1) != 0) {
-        int value1 = MemoryManager_Instance_uiinitFence;
-        if (value1 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(arg0, false);

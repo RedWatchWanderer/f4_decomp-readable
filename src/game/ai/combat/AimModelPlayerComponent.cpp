@@ -209,18 +209,12 @@ ActorTargetCollector* AimModelPlayerComponent_ActorTargetCollector_ctor(ActorTar
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_vftable);
     localState1.value2 = reinterpret_cast<uint64_t>(self);
     BSTArrayBase_InitialReserve(reinterpret_cast<uint64_t>(self) + 0x68, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(0x18) - 0x14), 0x18);
-    const float value6 = NiPoint3_ZERO;
-    self->AimingPos.x = value6;
-    const float value8 = NiPoint3_ZERO_y;
-    self->AimingPos.y = value8;
-    const float value10 = NiPoint3_ZERO_z;
-    self->AimingPos.z = value10;
-    const float value12 = NiPoint3_ZERO;
-    self->AimingDir.x = value12;
-    const float value14 = NiPoint3_ZERO_y;
-    self->AimingDir.y = value14;
-    const float value16 = NiPoint3_ZERO_z;
-    self->AimingDir.z = value16;
+    self->AimingPos.x = NiPoint3_ZERO;
+    self->AimingPos.y = NiPoint3_ZERO_y;
+    self->AimingPos.z = NiPoint3_ZERO_z;
+    self->AimingDir.x = NiPoint3_ZERO;
+    self->AimingDir.y = NiPoint3_ZERO_y;
+    self->AimingDir.z = NiPoint3_ZERO_z;
     return self;
 }
 }   // namespace ns_AimModelPlayerComponent_ActorTargetCollector_ctor

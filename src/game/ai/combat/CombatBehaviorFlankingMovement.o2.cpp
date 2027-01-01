@@ -11754,13 +11754,11 @@ struct CombatPathingSearchPolicyDistract {
 extern "C" void CombatPathingSearchPolicyDistract_Setup(CombatPathingSearchPolicyDistract* self, CombatNavmeshSearch* apSearch)
 {
     CombatPathingSearchPolicyFlank_Setup(self, apSearch);
-    void* v0 = self->pSearch;
-    void* v18 = self->spSearchData;
-    void* r8 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(v0) + 0x170);
-    void* rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(v0) + 0x168);
+    void* r8 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pSearch) + 0x170);
+    void* rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pSearch) + 0x168);
     rdx = reinterpret_cast<uint8_t*>(rdx) + 0x18;
     r8 = reinterpret_cast<uint8_t*>(r8) + 0x58;
-    CombatFlankingSearchData_Setup(v18, rdx, r8);
+    CombatFlankingSearchData_Setup(self->spSearchData, rdx, r8);
     CombatPathingSearchPolicyFlank_Setup(self, apSearch);
     void* rax = self->spSearchData;
     *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rax) + 0x44) = fCombatFlankingGoalAngleNear_uValue_str;

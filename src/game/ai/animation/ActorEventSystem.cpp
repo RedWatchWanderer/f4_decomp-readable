@@ -863,8 +863,7 @@ struct InterlockedWord4At8 {
 uint64_t BSTScatterTableEntry_ctor_IHandlerFunctor_Actor_BSTSmartPointerIntrusiveRefCount(uint64_t self, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
     BSFixedString_ctor_2(self, aKey);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(aValue);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value2;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(aValue);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(aValue);
     if (value4 == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x10) = apNext;

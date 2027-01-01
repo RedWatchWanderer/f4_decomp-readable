@@ -588,9 +588,8 @@ void EquippedWeaponData::ClearFireLocationData()
         if (sub->m10 != 0)
         {
             void* value2 = FireLocationArray_pBuffer->Second;
-            int value3 = sub->m10;
             void* cur = value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 AnimationStanceFireLocationData_NiPoint3_dtor(cur);
@@ -2067,9 +2066,7 @@ void AIProcess_SetCurrentAmmoCount(uint64_t self, uint64_t aEquipIndex, uint32_t
         if (atomicValue451 != 0) {
             return;
         } else {
-            const uint64_t value511 = spequippedWeaponData;
-            const uint64_t value561 = *reinterpret_cast<const uint64_t*>(value511);
-            reinterpret_cast<NiRefObject*>(value511)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(spequippedWeaponData)->DeleteThis();
             return;
         }
     }
@@ -6924,12 +6921,9 @@ void AIProcess_SetFurnitureEntryPosition(uint64_t self, uint64_t arPoint)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arPoint);
-        *reinterpret_cast<uint32_t*>(value1 + 0xdc) = value2;
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arPoint + 0x4);
-        *reinterpret_cast<uint32_t*>(value1 + 0xe0) = value4;
-        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arPoint + 0x8);
-        *reinterpret_cast<uint32_t*>(value1 + 0xe4) = value6;
+        *reinterpret_cast<uint32_t*>(value1 + 0xdc) = *reinterpret_cast<const uint32_t*>(arPoint);
+        *reinterpret_cast<uint32_t*>(value1 + 0xe0) = *reinterpret_cast<const uint32_t*>(arPoint + 0x4);
+        *reinterpret_cast<uint32_t*>(value1 + 0xe4) = *reinterpret_cast<const uint32_t*>(arPoint + 0x8);
     }
 }
 
@@ -7551,11 +7545,9 @@ void AIProcess_SetCurrentFurnitureToOccupied(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x3a4);
-        *reinterpret_cast<uint32_t*>(value1 + 0x3a8) = value2;
+        *reinterpret_cast<uint32_t*>(value1 + 0x3a8) = *reinterpret_cast<const uint32_t*>(value1 + 0x3a4);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4 + 0x478);
-        *reinterpret_cast<uint32_t*>(value4 + 0x47c) = value5;
+        *reinterpret_cast<uint32_t*>(value4 + 0x47c) = *reinterpret_cast<const uint32_t*>(value4 + 0x478);
     }
 }
 
@@ -7675,12 +7667,9 @@ void AIProcess_SetHorseMountEntryPosition(uint64_t self, uint64_t arPoint)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arPoint);
-        *reinterpret_cast<uint32_t*>(value1 + 0xd0) = value2;
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arPoint + 0x4);
-        *reinterpret_cast<uint32_t*>(value1 + 0xd4) = value4;
-        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arPoint + 0x8);
-        *reinterpret_cast<uint32_t*>(value1 + 0xd8) = value6;
+        *reinterpret_cast<uint32_t*>(value1 + 0xd0) = *reinterpret_cast<const uint32_t*>(arPoint);
+        *reinterpret_cast<uint32_t*>(value1 + 0xd4) = *reinterpret_cast<const uint32_t*>(arPoint + 0x4);
+        *reinterpret_cast<uint32_t*>(value1 + 0xd8) = *reinterpret_cast<const uint32_t*>(arPoint + 0x8);
     }
 }
 
@@ -7752,8 +7741,7 @@ void AIProcess_ModTorchEvalTimer(AIProcess* self)
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->pMiddleHigh);
     if (!(value1 == 0)) {
         const float value2 = *reinterpret_cast<const float*>(value1 + 0x444);
-        const float value3 = appTimer_fDelta;
-        *reinterpret_cast<float*>(value1 + 0x444) = (value2 - value3);
+        *reinterpret_cast<float*>(value1 + 0x444) = (value2 - appTimer_fDelta);
     }
 }
 }   // namespace ns_AIProcess_ModTorchEvalTimer
@@ -9223,8 +9211,7 @@ void AIProcess::SetFurniture(Actor& arActor, BSPointerHandle_TESObjectREFR* ahRe
 	unsigned int r0 = arActor.k128.DoGetSitSleepState();
 	if ((unsigned int)r0 != 9)
 	{
-	unsigned int v0 = ahRef->iBits;
-	pMiddleHigh->hCurrentFurniture = v0;
+	pMiddleHigh->hCurrentFurniture = ahRef->iBits;
 	return;
 	}
 	}
@@ -9902,8 +9889,7 @@ void* AIProcess_CreateMuzzleFlash(AIProcess* apArg1, Projectile* apArg2, TESObje
             void* value8 = 0;
             if (result3 != 0)
             {
-                void* result4 = MuzzleFlash_ctor(result3, apArg2, apParentRef);
-                value8 = result4;
+                value8 = MuzzleFlash_ctor(result3, apArg2, apParentRef);
             }
             value5->m28 = value8;
             value9 = value8;
@@ -10444,12 +10430,11 @@ void BSFaceGenAnimationData_SetDead(BSFaceGenAnimationData*, unsigned int, unsig
 void AIProcess_OpenEyes()
 {
 	BSFaceGenAnimationData* panimData = AIProcess_GetFaceAnimationData();
-	BSFaceGenAnimationData* v0 = panimData;
-	if (v0)
+	if (panimData)
 	{
-	if (v0->bDead)
+	if (panimData->bDead)
 	{
-	BSFaceGenAnimationData_SetDead(v0, 0, 0);
+	BSFaceGenAnimationData_SetDead(panimData, 0, 0);
 	return;
 	}
 	}
@@ -10472,12 +10457,11 @@ void BSFaceGenAnimationData_SetDead(BSFaceGenAnimationData*, unsigned char, unsi
 void AIProcess_CloseEyes()
 {
 	BSFaceGenAnimationData* panimData = AIProcess_GetFaceAnimationData();
-	BSFaceGenAnimationData* v0 = panimData;
-	if (v0)
+	if (panimData)
 	{
-	if (!v0->bDead)
+	if (!panimData->bDead)
 	{
-	BSFaceGenAnimationData_SetDead(v0, 1, 0);
+	BSFaceGenAnimationData_SetDead(panimData, 1, 0);
 	return;
 	}
 	}
@@ -10656,10 +10640,9 @@ unsigned char BSFaceGenAnimationData_TransitionToExpression(unsigned __int64, un
 unsigned char AIProcess_TransitionToExpression(void*, void*, unsigned __int64 arExpression)
 {
 	unsigned __int64 panimData = AIProcess_GetFaceAnimationData();
-	unsigned __int64 v0 = panimData;
-	if (v0)
+	if (panimData)
 	{
-	return BSFaceGenAnimationData_TransitionToExpression(v0, arExpression);
+	return BSFaceGenAnimationData_TransitionToExpression(panimData, arExpression);
 
 	}
 	return 1;
@@ -10700,10 +10683,9 @@ void BSFaceGenAnimationData_ResetCurrentMorphs(unsigned __int64, float);
 void AIProcess_ResetFaceData(void*, void*, float afOverTime)
 {
 	unsigned __int64 panimData = AIProcess_GetFaceAnimationData();
-	unsigned __int64 v0 = panimData;
-	if (v0)
+	if (panimData)
 	{
-	BSFaceGenAnimationData_ResetCurrentMorphs(v0, afOverTime);
+	BSFaceGenAnimationData_ResetCurrentMorphs(panimData, afOverTime);
 	}
 }
 }   // namespace ns_AIProcess_ResetFaceData
@@ -10930,15 +10912,12 @@ void AIProcess_SetWeaponIdleSound(uint64_t self, uint64_t aEquipIndex, uint64_t 
     const uint64_t callResult231 = AIProcess_GetEquippedWeaponData(self, aEquipIndex, reinterpret_cast<uintptr_t>(&spequippedWeaponData), arg4);
     const uint64_t value281 = spequippedWeaponData;
     if (!(static_cast<uint8_t>(callResult231) == 0)) {
-        const uint64_t value371 = *reinterpret_cast<const uint64_t*>(ahSound);
-        *reinterpret_cast<uint64_t*>(value281 + 0x70) = value371;
+        *reinterpret_cast<uint64_t*>(value281 + 0x70) = *reinterpret_cast<const uint64_t*>(ahSound);
     }
     if (!(value281 == 0)) {
         const uint32_t atomicValue491 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value281 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue491 != 0)) {
-            const uint64_t value551 = spequippedWeaponData;
-            const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value551);
-            reinterpret_cast<NiRefObject*>(value551)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(spequippedWeaponData)->DeleteThis();
         }
     }
 }
@@ -11020,9 +10999,7 @@ uint64_t AIProcess_SetupFireSounds(uint64_t self, uint64_t arFiringActor, uint64
             if (atomicValue711 != 0) {
                 return callResult381;
             } else {
-                const uint64_t value771 = spequippedWeaponData;
-                const uint64_t value821 = *reinterpret_cast<const uint64_t*>(value771);
-                const uint64_t callResult851 = reinterpret_cast<NiRefObject*>(value771)->DeleteThis();
+                const uint64_t callResult851 = reinterpret_cast<NiRefObject*>(spequippedWeaponData)->DeleteThis();
                 return callResult851;
             }
         }
@@ -11035,9 +11012,7 @@ uint64_t AIProcess_SetupFireSounds(uint64_t self, uint64_t arFiringActor, uint64
             if (atomicValue711 != 0) {
                 return callResult611;
             } else {
-                const uint64_t value771 = spequippedWeaponData;
-                const uint64_t value821 = *reinterpret_cast<const uint64_t*>(value771);
-                const uint64_t callResult851 = reinterpret_cast<NiRefObject*>(value771)->DeleteThis();
+                const uint64_t callResult851 = reinterpret_cast<NiRefObject*>(spequippedWeaponData)->DeleteThis();
                 return callResult851;
             }
         }
@@ -14180,8 +14155,7 @@ void AIProcess_StartDeferredKillTimer(AIProcess* self)
     if (value2 <= 0) {
         return;
     }
-    const float value3 = fBetaDeferredKillTimer_uValue_str;
-    *reinterpret_cast<float*>(value1 + 0x454) = value3;
+    *reinterpret_cast<float*>(value1 + 0x454) = fBetaDeferredKillTimer_uValue_str;
     return;
 }
 }   // namespace ns_AIProcess_StartDeferredKillTimer
@@ -16406,7 +16380,6 @@ unsigned __int64 Actor_ClearLookAtTarget(unsigned __int64);
 void MiddleHighUtil_ClearShootingAction(MiddleHighProcessData& arData, unsigned __int64 arActor)
 {
 	unsigned __int64 clearLookAtTarget = Actor_ClearLookAtTarget(arActor);
-	unsigned __int64 v0 = clearLookAtTarget;
 	arData.bAimingTarget = 0;
 }
 }   // namespace ns_MiddleHighUtil_ClearShootingAction
@@ -17323,8 +17296,7 @@ uint32_t AIProcess_MiddleHigh_lambda_78bb82ff_operator_call(lambda_78bb82ff* sel
     BSTObjectArena_SubgraphIdentifier* value1 = self->identifiersToSaveDataFor;
     const uint64_t callResult1 = BSTObjectArena_SubgraphIdentifier_BSTObjectArenaScrapAlloc_32_Reserve(value1);
     if (!(callResult1 == 0)) {
-        const uint64_t value3 = arIdentifier->ulIdentifier;
-        *reinterpret_cast<uint64_t*>(callResult1) = value3;
+        *reinterpret_cast<uint64_t*>(callResult1) = arIdentifier->ulIdentifier;
         return BSContainer::Continue;
     }
     return BSContainer::Continue;
@@ -17384,10 +17356,8 @@ int AIProcess_MiddleHigh_lambda_282d8ff6_operator_call(void* apArg1, EquippedWea
         if (arEquippedWeapon->spData->m50 != 0)
         {
             void* value = arEquippedWeapon->spData;
-            void* value2 = &arEquippedWeapon->spData->m40->m8;
-            int value3 = arEquippedWeapon->spData->m50;
-            void* cur = value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            void* cur = &arEquippedWeapon->spData->m40->m8;
+            unsigned __int64 cur2 = (unsigned int)arEquippedWeapon->spData->m50;
             do
             {
                 AnimationStanceFireLocationData_NiPoint3_dtor(cur);
@@ -17450,10 +17420,8 @@ int AIProcess_MiddleHigh_lambda_282d8ff6_helper_func_cdecl(EquippedWeapon* arEqu
         if (arEquippedWeapon->spData->m50 != 0)
         {
             void* value = arEquippedWeapon->spData;
-            void* value2 = &arEquippedWeapon->spData->m40->m8;
-            int value3 = arEquippedWeapon->spData->m50;
-            void* cur = value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            void* cur = &arEquippedWeapon->spData->m40->m8;
+            unsigned __int64 cur2 = (unsigned int)arEquippedWeapon->spData->m50;
             do
             {
                 AnimationStanceFireLocationData_NiPoint3_dtor(cur);
@@ -17481,15 +17449,11 @@ uint64_t AIProcess_EnterCombat(AIProcess*, layout::Actor*, uint64_t, uint64_t);
 uint32_t AIProcess_MiddleHigh_lambda_3eca36aa_operator_call(lambda_3eca36aa* self, layout::NiPointer_Actor* arspRider)
 {
     layout::Actor* value1 = reinterpret_cast<layout::Actor*>(arspRider->m_pObject);
-    AIProcess* value2 = value1->pCurrentProcess;
-    if (value2 == 0) {
+    if (value1->pCurrentProcess == 0) {
         return BSContainer::Continue;
     }
-    const uint64_t value3 = reinterpret_cast<uint64_t>(self->apAlly);
-    const uint64_t value4 = reinterpret_cast<uint64_t>(self->apTarget);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value3);
-    AIProcess_EnterCombat(value2, value1, value5, value6);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self->apAlly);
+    AIProcess_EnterCombat(value1->pCurrentProcess, value1, *reinterpret_cast<const uint64_t*>(self->apTarget), value6);
     return BSContainer::Continue;
 }
 }   // namespace ns_AIProcess_MiddleHigh_lambda_3eca36aa_operator_call
@@ -17866,8 +17830,7 @@ unsigned int MagicSystem_CheckEffectFlares(unsigned __int64);
 unsigned int AIProcess_MiddleHigh_lambda_d9fb5679_operator_call(Object* apThis, Arg1* arspEffect)
 {
 	unsigned __int64 r0 = ActiveEffect_QEffectSetting(arspEffect->pPtr);
-	unsigned __int64 v0 = r0;
-	unsigned int etype = MagicSystem_CheckEffectFlares(v0);
+	unsigned int etype = MagicSystem_CheckEffectFlares(r0);
 	apThis->uiflags->u0 = apThis->uiflags->u0 | (unsigned int)etype;
 	return BSContainer::Continue;
 }
@@ -18046,8 +18009,7 @@ uint64_t DeferredDeleter_Add_MuzzleFlash(uint64_t);
 uint32_t AIProcess_MiddleHigh_lambda_72b2000f_helper_func_cdecl(uint64_t arEquippedWeapon)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arEquippedWeapon + 0x20);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x28);
-    DeferredDeleter_Add_MuzzleFlash(value2);
+    DeferredDeleter_Add_MuzzleFlash(*reinterpret_cast<const uint64_t*>(value1 + 0x28));
     *reinterpret_cast<uint64_t*>(value1 + 0x28) = 0;
     return BSContainer::Continue;
 }
@@ -18543,10 +18505,8 @@ int AIProcess_MiddleHigh_lambda_92ca0823_operator_call(void* apArg1, EquippedIte
         if (arEquippedItem->spData->m50 != 0)
         {
             void* value = arEquippedItem->spData;
-            void* value2 = &arEquippedItem->spData->m40->m8;
-            int value3 = arEquippedItem->spData->m50;
-            void* cur = value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            void* cur = &arEquippedItem->spData->m40->m8;
+            unsigned __int64 cur2 = (unsigned int)arEquippedItem->spData->m50;
             do
             {
                 AnimationStanceFireLocationData_NiPoint3_dtor(cur);
@@ -18634,18 +18594,13 @@ uint64_t EquippedWeaponData_GenerateFireLocationData(uint64_t, uint64_t, uint64_
 
 uint32_t AIProcess_MiddleHigh_lambda_f28200fb_operator_call(lambda_f28200fb* self, layout::EquippedItem* arEquippedItem)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->aeFormType);
-    TESForm* value2 = arEquippedItem->Item.pObject;
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value1);
-    const uint8_t value4 = value2->cFormType;
-    if (value4 != static_cast<uint8_t>(static_cast<uint32_t>(value3))) {
+    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self->aeFormType);
+    if (arEquippedItem->Item.pObject->cFormType != static_cast<uint8_t>(static_cast<uint32_t>(value3))) {
         return BSContainer::Continue;
     }
-    const lambda_88b1d2a3* value5 = self->arFunctor;
     const uint32_t value6 = arEquippedItem->EquipIndex.uiIndex;
     EquippedItemData* value7 = arEquippedItem->spData.m_pObject;
-    const lambda_c5ad06f0* value8 = value5->arFunctor;
-    const Actor* value9 = value8->arActor;
+    const Actor* value9 = self->arFunctor->arFunctor->arActor;
     EquippedWeaponData_GenerateFireLocationData(reinterpret_cast<uint64_t>(value7), reinterpret_cast<uint64_t>(value9), reinterpret_cast<uint64_t>(arEquippedItem), value6);
     return BSContainer::Continue;
 }

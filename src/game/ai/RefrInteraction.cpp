@@ -221,10 +221,9 @@ extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
 unsigned char RefrInteraction::IsInteractionTarget(BSPointerHandle_TESObjectREFR* arhTargetRefr)
 {
-	unsigned int v0 = arhTargetRefr->iBits;
-	if (v0 != BSUntypedPointerHandle_21_5_hNull)
+	if (arhTargetRefr->iBits != BSUntypedPointerHandle_21_5_hNull)
 	{
-	if (v0 == hTargetRefr)
+	if (arhTargetRefr->iBits == hTargetRefr)
 	{
 	return 1;
 	}
@@ -1284,7 +1283,6 @@ void RefrInteraction::Desync(TESObjectREFR const & arRef, bool aDeleting)
 {
     uint8_t * a1 = (uint8_t *)&arRef;
     struct { uint8_t *v; } w_self;
-    int64_t *v1;
     int64_t v2;
     bool v3;
     int64_t *spint;
@@ -1303,8 +1301,7 @@ void RefrInteraction::Desync(TESObjectREFR const & arRef, bool aDeleting)
             (*(void (**)(int64_t *, uint64_t, bool))(*spint + 0x50))(spint,0,aDeleting);
         }
         if (spint != (int64_t *)0x0) {
-            v1 = spint + 1;
-            decref_21(v1, spint);
+            decref_21(spint + 1, spint);
         }
     }
     return;

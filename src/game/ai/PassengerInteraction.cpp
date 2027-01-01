@@ -433,8 +433,7 @@ uint64_t PassengerInteraction_DetermineSeatKeyword(uint64_t arRider, uint64_t ar
             BSTArray_ForEach_lambda_6e953b57(callResult451 + 0x18, reinterpret_cast<uintptr_t>(&localState1));
         }
     }
-    const uint64_t value841 = pseatKeyword;
-    return value841;
+    return pseatKeyword;
 }
 }   // namespace ns_PassengerInteraction_DetermineSeatKeyword
 

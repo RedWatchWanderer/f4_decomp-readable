@@ -329,8 +329,7 @@ void* NVFlex_DebrisInstanceNode_ctor(DebrisInstanceNode* apArg1)
     apArg1->m1d0 = 0;
     apArg1->m1d8 = 0;
     apArg1->m148 = 0;
-    void* result2 = BSFixedString_ctor_char(&tmp, "FLEX");
-    NiObjectNET_SetName_2(apArg1, result2);
+    NiObjectNET_SetName_2(apArg1, BSFixedString_ctor_char(&tmp, "FLEX"));
     BSFixedString_dtor(&tmp);
     return apArg1;
 }

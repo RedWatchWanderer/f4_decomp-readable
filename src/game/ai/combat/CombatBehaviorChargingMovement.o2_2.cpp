@@ -800,9 +800,8 @@ void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSetBlackboardFlag(CombatB
     if ((static_cast<uint64_t>(value3) + value5) == 0) {
         return;
     }
-    const uint8_t value6 = self->Data2;
     CombatBlackboardFlag* value7 = self->Data1;
-    CombatBehaviorSetBlackboardFlag_ctor((static_cast<uint64_t>(value3) + value5), value7, static_cast<uint32_t>(value6));
+    CombatBehaviorSetBlackboardFlag_ctor((static_cast<uint64_t>(value3) + value5), value7, static_cast<uint32_t>(self->Data2));
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSetBlackboardFlag
 

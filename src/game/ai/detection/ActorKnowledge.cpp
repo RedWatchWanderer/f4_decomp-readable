@@ -1641,9 +1641,8 @@ void atexit_ActorKnowledge_QueuedDetectionListenerArray()
         if (ActorKnowledge_QueuedDetectionListenerArray_iSize != 0)
         {
             void* value = ActorKnowledge_QueuedDetectionListenerArray;
-            int value2 = ActorKnowledge_QueuedDetectionListenerArray_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)ActorKnowledge_QueuedDetectionListenerArray_iSize;
             do
             {
                 if (cur->m0 != 0)

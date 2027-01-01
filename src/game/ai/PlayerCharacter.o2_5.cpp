@@ -589,7 +589,6 @@ unsigned __int64 Actor_ModifyAnimationUpdateData();
 void PlayerCharacter_ModifyAnimationUpdateData(void*, Arg1* arUpdateData)
 {
 	unsigned __int64 modifyAnimationUpdateData = Actor_ModifyAnimationUpdateData();
-	unsigned __int64 v0 = modifyAnimationUpdateData;
 	arUpdateData->pOptionalEyePosition = 0;
 }
 
@@ -1490,7 +1489,6 @@ void PlayerCharacter_EffectActiveStatusChanged(uint64_t self, uint64_t apEffect)
         if (atomicValue641 != 0) {
             return;
         } else {
-            const uint64_t value701 = *reinterpret_cast<const uint64_t*>(value12);
             reinterpret_cast<ActiveEffect*>(value12)->Invoke(1);
             return;
         }
@@ -2492,12 +2490,10 @@ extern __declspec(thread) uint32_t PlayerCharacter_ScopedInventoryChangeMessageC
 
 void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(ScopedInventoryChangeMessageContext* self)
 {
-    const uint8_t value1 = self->SuppressAudio;
-    if (!(value1 == 0)) {
+    if (!(self->SuppressAudio == 0)) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressAudioCounter - 1);
     }
-    const uint8_t value361 = self->SuppressMessages;
-    if (!(value361 == 0)) {
+    if (!(self->SuppressMessages == 0)) {
         PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter = (PlayerCharacter_ScopedInventoryChangeMessageContext_SuppressMessageCounter - 1);
     }
 }
@@ -6649,21 +6645,16 @@ uint32_t PlayerCharacter_lambda_1a84d0e7_operator_call(lambda_1a84d0e7* self, la
 {
     if (!(apContObj == 0)) {
         layout::BGSInventoryItem* value111 = self->ritem;
-        TESBoundObject* value141 = apContObj->pObj;
         const uint32_t value181 = apContObj->i_count;
-        value111->pObject = value141;
-        layout::BGSInventoryItem_Stack* value241 = value111->spStackData.pPtr;
-        if (!(value241 == 0)) {
-            value241->uiCount = (value181 < 1) ? 1 : value181;
+        value111->pObject = apContObj->pObj;
+        if (!(value111->spStackData.pPtr == 0)) {
+            value111->spStackData.pPtr->uiCount = (value181 < 1) ? 1 : value181;
         }
         layout::BGSInventoryItem* value541 = self->ritem;
         const lambda_6dd04e6c* value571 = self->arFunctor;
-        TESBoundObject* value611 = value541->pObject;
-        if (!(value611 == 0)) {
-            const uint64_t value691 = reinterpret_cast<uint64_t>(value571->evalidFormType);
-            const uint8_t value721 = value611->cFormType;
-            const uint32_t value771 = *reinterpret_cast<const uint32_t*>(value691);
-            if (!(static_cast<uint32_t>(value721) != value771)) {
+        if (!(value541->pObject == 0)) {
+            const uint32_t value771 = *reinterpret_cast<const uint32_t*>(value571->evalidFormType);
+            if (!(static_cast<uint32_t>(value541->pObject->cFormType) != value771)) {
                 const uint64_t value821 = reinterpret_cast<uint64_t>(value571->uiammoCount);
                 const uint64_t callResult891 = BGSInventoryItem_SumStackCounts(value541);
                 *reinterpret_cast<uint32_t*>(value821) = (*reinterpret_cast<const uint32_t*>(value821) + static_cast<uint32_t>(callResult891));
@@ -6794,8 +6785,7 @@ int PlayerCharacter_lambda_1027b657_operator_call(Object* apArg1, ContainerObjec
             value->spStackData->uiCount = ((unsigned int)value2 < 1 ? 1 : value2);
         }
         Object5* value4 = apArg1->arFunctor;
-        BGSInventoryItem* value5 = apArg1->ritem;
-        void* arg2 = value5->pObject;
+        void* arg2 = apArg1->ritem->pObject;
         unsigned char result = FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, arg2, value);
         int value8 = 1;
         if (result != 0)

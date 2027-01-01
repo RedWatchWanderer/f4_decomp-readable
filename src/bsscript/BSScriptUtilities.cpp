@@ -1269,27 +1269,21 @@ struct BSStorage {
 
 unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aInput, __int64 arSaveLoadInterface, __int64 arVM)
 {
-    __int64 v1008;
 
     unsigned int uiobjTypeCount;
 
 
     unsigned int v1013;
-    __int64 v1014;
 
 
     unsigned int uistructTypeCount;
     unsigned int v1022;
-    __int64 v1031;
     int v_lh1;
-    __int64 v1032;
-    unsigned int v1033;
 
     unsigned int v1039;
     bool bretVal;
 
     __int64 rmap;
-    unsigned int v1063;
     __int64 v1064;
 
     __int64 rstringTable;
@@ -1298,24 +1292,19 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
     __int64 v1095;
 
     unsigned char v1126;
-    v1008 = (__int64)(*(__int64*)((char*)((__int64)(aInput))));
 
     uiobjTypeCount = (unsigned int)((unsigned int)0);
 
 
     v1013 = (unsigned int)(uiobjTypeCount + (unsigned int)4);
-    v1014 = (__int64)((__int64)&v_lh1);
 
 
     uistructTypeCount = (unsigned int)(uiobjTypeCount);
-    v1022 = (int)reinterpret_cast<BSStorage*>(aInput)->Read((int)((int)(v1013)), (__int64)(v1014));
+    v1022 = (int)reinterpret_cast<BSStorage*>(aInput)->Read((int)((int)(v1013)), (__int64)(&v_lh1));
     if (v1022 == (unsigned int)0) {
-        v1031 = (__int64)(*(__int64*)((char*)(aInput)));
         uiobjTypeCount = (unsigned int)(v_lh1);
-        v1032 = (__int64)((__int64)&v_lh1);
-        v1033 = (unsigned int)((int)4);
 
-        v1039 = (int)reinterpret_cast<BSStorage*>(aInput)->Read((int)((int)(v1033)), (__int64)(v1032));
+        v1039 = (int)reinterpret_cast<BSStorage*>(aInput)->Read((int)((int)(4)), (__int64)(&v_lh1));
         if (v1039 == (unsigned int)0) {
             uistructTypeCount = (unsigned int)(v_lh1);
             bretVal = ((unsigned char)1);
@@ -1326,9 +1315,8 @@ unsigned char BSScript_Internal_ReadableTypeTable_Init(__int64 self, __int64 aIn
     LocalL:;
 
     rmap = (__int64)BSScript_Internal_ReadableTypeTable_GetSaveTypeInfo((__int64)(self));
-    v1063 = (unsigned int)(uistructTypeCount + uiobjTypeCount);
     v1064 = (__int64)(rmap + (__int64)8);
-    BSTScatterTableBase_ReserveImpl_ReadableTypeTable((__int64)(v1064), (int)((int)(v1063)));
+    BSTScatterTableBase_ReserveImpl_ReadableTypeTable((__int64)(v1064), (int)((int)(uistructTypeCount + uiobjTypeCount)));
 
     rstringTable = (__int64)(__int64)(&((BSScript::IVMSaveLoadInterface *)arSaveLoadInterface)->GetReadableStringTable());
     v1093 = (__int64)(rstringTable);
@@ -1935,15 +1923,13 @@ void BSScript_Internal_WritableTypeTable_dtor(uint64_t self)
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value101 == 0)) {
         BSTScatterTableBase_dtor_ObjectTypeInfo(value101 + 0x8);
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value101 - 0x8);
-        ScrapHeap_Deallocate(value301, value101 - 0x8);
+        ScrapHeap_Deallocate(*reinterpret_cast<const uint64_t*>(value101 - 0x8), value101 - 0x8);
         *reinterpret_cast<uint64_t*>(self) = 0;
     }
     const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value501 == 0)) {
         BSTScatterTableBase_dtor_StructTypeInfo(value501 + 0x8);
-        const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value501 - 0x8);
-        ScrapHeap_Deallocate(value681, value501 - 0x8);
+        ScrapHeap_Deallocate(*reinterpret_cast<const uint64_t*>(value501 - 0x8), value501 - 0x8);
         *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
     }
 }
@@ -2669,7 +2655,6 @@ void BSScript_Internal_WritableTypeTable_AddToTypeTable_StructTypeInfo(uint64_t 
     };
     LocalHelperState1 localState1;
     uint64_t localState2;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aSaveLoadInterface);
     const uint64_t callResult1 = reinterpret_cast<IVMSaveLoadInterface*>(aSaveLoadInterface)->GetWritableStringTable();
     const uint64_t callResult2 = BSScript_Internal_WritableTypeTable_GetStructMap(self);
     layout::BSScript_StructTypeInfo* value4 = apType->pPtr;
@@ -2701,15 +2686,13 @@ void BSScript_Internal_WritableTypeTable_Clear(uint64_t self)
     const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self);
     if (!(value101 == 0)) {
         BSTScatterTableBase_dtor_ObjectTypeInfo(value101 + 0x8);
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value101 - 0x8);
-        ScrapHeap_Deallocate(value301, value101 - 0x8);
+        ScrapHeap_Deallocate(*reinterpret_cast<const uint64_t*>(value101 - 0x8), value101 - 0x8);
         *reinterpret_cast<uint64_t*>(self) = 0;
     }
     const uint64_t value501 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value501 == 0)) {
         BSTScatterTableBase_dtor_StructTypeInfo(value501 + 0x8);
-        const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value501 - 0x8);
-        ScrapHeap_Deallocate(value681, value501 - 0x8);
+        ScrapHeap_Deallocate(*reinterpret_cast<const uint64_t*>(value501 - 0x8), value501 - 0x8);
         *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
     }
 }
@@ -3842,10 +3825,9 @@ __int64 BSScript_MakeFullyQualifiedStructName(__int64 a0, __int64 asParentObjTyp
 {
     const char* s1 = (const char*)asParentObjType;
     const char* s2 = (const char*)asStructName;
-    unsigned int v1006 = (unsigned int)BSFixedString_QEmptyString_local_static_guard;
-    unsigned char t1 = (unsigned char)((unsigned char)v1006 & (unsigned char)1);
+    unsigned char t1 = (unsigned char)((unsigned char)BSFixedString_QEmptyString_local_static_guard & (unsigned char)1);
     if (t1 == (unsigned char)0) {
-        unsigned int v1010 = (unsigned int)(v1006 | (unsigned int)1);
+        unsigned int v1010 = (unsigned int)((unsigned int)BSFixedString_QEmptyString_local_static_guard | (unsigned int)1);
         BSFixedString_QEmptyString_local_static_guard = (int)v1010;
         BSFixedString_ctor_char((__int64)BSFixedString_QEmptyString_empty, (__int64)"");
         atexit((void(*)())(uintptr_t)atexit_BSFixedString_QEmptyString_empty);
@@ -4105,9 +4087,7 @@ uint64_t BSScript_ObjectTypeInfo_GetVariable(layout::BSScript_ObjectTypeInfo*, u
 
 uint64_t BSScriptUtilities_lambda_70ad86ec_operator_call(lambda_70ad86ec* arg1, uint64_t arg2, uint64_t asName)
 {
-    const layout::BSTSmartPointer_ObjectTypeInfo* value1 = arg1->apObjTypeInfo;
-    layout::BSScript_ObjectTypeInfo* value2 = value1->pPtr;
-    BSScript_ObjectTypeInfo_GetVariable(value2, arg2, asName, 1);
+    BSScript_ObjectTypeInfo_GetVariable(arg1->apObjTypeInfo->pPtr, arg2, asName, 1);
     return arg2;
 }
 }   // namespace ns_BSScriptUtilities_lambda_70ad86ec_operator_call

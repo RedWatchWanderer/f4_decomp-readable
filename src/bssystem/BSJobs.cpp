@@ -502,8 +502,7 @@ void BSJobs_GetCPUCount(Object* arLogicalNum, Arg1* arCoreNum, Arg2* arPackageNu
 	BSJobs_GetCPUInfo(&cpuInfo);
 	arCoreNum->u0 = cpuInfo.processorCoreCount;
 	arLogicalNum->u0 = cpuInfo.logicalProcessorCount;
-	unsigned int v0 = cpuInfo.processorPackageCount;
-	arPackageNum->u0 = v0;
+	arPackageNum->u0 = cpuInfo.processorPackageCount;
 }
 }   // namespace ns_BSJobs_GetCPUCount
 

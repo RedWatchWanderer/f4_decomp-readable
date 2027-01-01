@@ -215,9 +215,7 @@ extern "C" __declspec(dllimport) void __stdcall ResetEvent(void*);
 
 void BSThreadStagesManager_ResetThreadStages()
 {
-    Object2* __restrict value7;
     auto t1 = (void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8;
-    value7 = (Object2*)(((t1))[(uint32_t)uiThreadStageIndex]);
     if (0 != (((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8)[(unsigned int)uiThreadStageIndex]))
     {
         auto t3 = (void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8;
@@ -264,8 +262,7 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 
 bool BSThreadStagesManager_TestThreadStage(uint64_t auiIndex, uint64_t auiStage)
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager + 0x8);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
     if (!(value3 == 0)) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);

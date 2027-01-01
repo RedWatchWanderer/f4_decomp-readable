@@ -258,8 +258,7 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 void CombatBehaviorContextSearch_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextSearch();
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self);
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value261);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<const uint64_t*>(self));
     BGSWorldLocation_SaveGame(self + 0x8, apSaveGameBuffer);
     AITimer_SaveGame(self + 0x20, apSaveGameBuffer);
     AITimeStamp_SaveGame(self + 0x28, apSaveGameBuffer);
@@ -2829,8 +2828,7 @@ void CombatBehaviorMemberFunc1_operator_cast_bool_bool_CombatGroup(uint64_t self
 {
     const uint64_t callResult1 = CombatBehaviorController_GetCurrentCombatGroup();
     const uint64_t callResult2 = CombatBehaviorTree_CombatBehaviorTarget_operator_cast_Actor(self + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-    reinterpret_cast<HelperCallback_31>(value3)(callResult1, callResult2);
+    reinterpret_cast<HelperCallback_31>(*reinterpret_cast<const uint64_t*>(self))(callResult1, callResult2);
     return;
 }
 }   // namespace ns_CombatBehaviorMemberFunc1_operator_cast_bool_bool_CombatGroup
@@ -5352,9 +5350,8 @@ uint64_t CombatBehaviorSearchLocation_dtor(uint64_t);
 
 void CombatBehaviorStack_Deallocate_CombatBehaviorSearchLocation(layout::CombatBehaviorStack* self)
 {
-    const uint32_t value1 = self->uiSize;
     const uint64_t value2 = reinterpret_cast<uint64_t>(self->pBuffer);
-    CombatBehaviorSearchLocation_dtor((static_cast<uint64_t>((value1 - 0x90)) + value2));
+    CombatBehaviorSearchLocation_dtor((static_cast<uint64_t>((self->uiSize - 0x90)) + value2));
     self->uiSize = (self->uiSize + 0xffffff70u);
 }
 }   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorSearchLocation
@@ -12178,15 +12175,11 @@ uint64_t CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_5(CombatPathingRe
 {
     CombatPathingRequest_ctor();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicySearchWander);
-    CombatNavmeshSearch* value391 = arGoalPolicy->pSearch;
-    self->GoalData.pSearch = value391;
-    const uint32_t value491 = arGoalPolicy->hActor.iBits;
-    self->GoalData.hActor.iBits = value491;
-    BSPathingLOSGridMap* value581 = arGoalPolicy->spLOSGridMap.pPtr;
-    self->GoalData.spLOSGridMap.pPtr = value581;
-    BSPathingLOSGridMap* value691 = arGoalPolicy->spLOSGridMap.pPtr;
-    if (!(value691 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At80*>(value691)->value);
+    self->GoalData.pSearch = arGoalPolicy->pSearch;
+    self->GoalData.hActor.iBits = arGoalPolicy->hActor.iBits;
+    self->GoalData.spLOSGridMap.pPtr = arGoalPolicy->spLOSGridMap.pPtr;
+    if (!(arGoalPolicy->spLOSGridMap.pPtr == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At80*>(arGoalPolicy->spLOSGridMap.pPtr)->value);
     }
     const uint32_t value851 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->WanderLocation.x);
     *reinterpret_cast<uint32_t*>(&self->GoalData.WanderLocation.x) = value851;
@@ -12194,16 +12187,12 @@ uint64_t CombatPathingRequestGeneric_ctor_CombatBehaviorSearch_5(CombatPathingRe
     *reinterpret_cast<uint32_t*>(&self->GoalData.WanderLocation.y) = value941;
     const uint32_t value1031 = *reinterpret_cast<uint32_t*>(&arGoalPolicy->WanderLocation.z);
     *reinterpret_cast<uint32_t*>(&self->GoalData.WanderLocation.z) = value1031;
-    BSPathingLOSMap* value1121 = arGoalPolicy->spLOSMap.pPtr;
-    self->GoalData.spLOSMap.pPtr = value1121;
-    BSPathingLOSMap* value1231 = arGoalPolicy->spLOSMap.pPtr;
-    if (!(value1231 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At70*>(value1231)->value);
+    self->GoalData.spLOSMap.pPtr = arGoalPolicy->spLOSMap.pPtr;
+    if (!(arGoalPolicy->spLOSMap.pPtr == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At70*>(arGoalPolicy->spLOSMap.pPtr)->value);
     }
-    CombatNavmeshSearch* value1361 = arSearchPolicy->pSearch;
-    self->SearchData.pSearch = value1361;
-    CombatPathingRequest* value1461 = arSearchPolicy->pRequest;
-    self->SearchData.pRequest = value1461;
+    self->SearchData.pSearch = arSearchPolicy->pSearch;
+    self->SearchData.pRequest = arSearchPolicy->pRequest;
     const uint64_t value1571 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(arSearchPolicy) + 0x10);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x1a8) = value1571;
     return reinterpret_cast<uint64_t>(self);
@@ -13247,34 +13236,22 @@ struct InterlockedWord4At80 {
 
 CombatPathingGoalPolicySearch* CombatPathingGoalPolicySearch_ctor(CombatPathingGoalPolicySearch* self, CombatPathingGoalPolicySearch* arg2)
 {
-    CombatNavmeshSearch* value101 = arg2->pSearch;
-    self->pSearch = value101;
-    const uint32_t value221 = arg2->hActor.iBits;
-    self->hActor.iBits = value221;
-    BSPathingLOSGridMap* value281 = arg2->spLOSGridMap.pPtr;
-    self->spLOSGridMap.pPtr = value281;
-    BSPathingLOSGridMap* value361 = arg2->spLOSGridMap.pPtr;
-    if (!(value361 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At80*>(value361)->value);
+    self->pSearch = arg2->pSearch;
+    self->hActor.iBits = arg2->hActor.iBits;
+    self->spLOSGridMap.pPtr = arg2->spLOSGridMap.pPtr;
+    if (!(arg2->spLOSGridMap.pPtr == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At80*>(arg2->spLOSGridMap.pPtr)->value);
     }
     BSTArray_NiPoint3_BSTArrayHeapAllocator_ctor_CombatCoverUtilities((reinterpret_cast<uint64_t>(&self->IgnoreLocationArray)), (reinterpret_cast<uint64_t>(&arg2->IgnoreLocationArray)));
-    const uint32_t value651 = *reinterpret_cast<uint32_t*>(&arg2->SearchLocation.x);
-    *reinterpret_cast<uint32_t*>(&self->SearchLocation.x) = value651;
-    const uint32_t value711 = *reinterpret_cast<uint32_t*>(&arg2->SearchLocation.y);
-    *reinterpret_cast<uint32_t*>(&self->SearchLocation.y) = value711;
-    const uint32_t value771 = *reinterpret_cast<uint32_t*>(&arg2->SearchLocation.z);
-    *reinterpret_cast<uint32_t*>(&self->SearchLocation.z) = value771;
-    const uint32_t value831 = *reinterpret_cast<uint32_t*>(&arg2->GoalLocation.x);
-    *reinterpret_cast<uint32_t*>(&self->GoalLocation.x) = value831;
-    const uint32_t value891 = *reinterpret_cast<uint32_t*>(&arg2->GoalLocation.y);
-    *reinterpret_cast<uint32_t*>(&self->GoalLocation.y) = value891;
-    const uint32_t value951 = *reinterpret_cast<uint32_t*>(&arg2->GoalLocation.z);
-    *reinterpret_cast<uint32_t*>(&self->GoalLocation.z) = value951;
-    BSPathingLOSMap* value1011 = arg2->spLOSMap.pPtr;
-    self->spLOSMap.pPtr = value1011;
-    BSPathingLOSMap* value1091 = arg2->spLOSMap.pPtr;
-    if (!(value1091 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At70*>(value1091)->value);
+    *reinterpret_cast<uint32_t*>(&self->SearchLocation.x) = *reinterpret_cast<uint32_t*>(&arg2->SearchLocation.x);
+    *reinterpret_cast<uint32_t*>(&self->SearchLocation.y) = *reinterpret_cast<uint32_t*>(&arg2->SearchLocation.y);
+    *reinterpret_cast<uint32_t*>(&self->SearchLocation.z) = *reinterpret_cast<uint32_t*>(&arg2->SearchLocation.z);
+    *reinterpret_cast<uint32_t*>(&self->GoalLocation.x) = *reinterpret_cast<uint32_t*>(&arg2->GoalLocation.x);
+    *reinterpret_cast<uint32_t*>(&self->GoalLocation.y) = *reinterpret_cast<uint32_t*>(&arg2->GoalLocation.y);
+    *reinterpret_cast<uint32_t*>(&self->GoalLocation.z) = *reinterpret_cast<uint32_t*>(&arg2->GoalLocation.z);
+    self->spLOSMap.pPtr = arg2->spLOSMap.pPtr;
+    if (!(arg2->spLOSMap.pPtr == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At70*>(arg2->spLOSMap.pPtr)->value);
     }
     return self;
 }
@@ -13326,8 +13303,7 @@ extern unsigned char CombatSearchLockData_vftable[];
 uint64_t CombatSearchLockData_ctor_BSPointerHandle(uint64_t self, layout::BSPointerHandle_Actor* ahActor)
 {
     uint32_t outputValue1;
-    const uint32_t value1 = ahActor->iBits;
-    outputValue1 = value1;
+    outputValue1 = ahActor->iBits;
     PathingLockData_ctor_BSPointerHandle(self, reinterpret_cast<uintptr_t>(&outputValue1), 1);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatSearchLockData_vftable);
     return self;

@@ -1188,9 +1188,7 @@ unsigned __int64 BSTScatterTableBase_dtor_CombatThreat(void*);
 void CombatThreatMap_dtor(CombatThreatMap* apThis)
 {
 	unsigned __int64 removeAllThreats = CombatThreatMap_RemoveAllThreats();
-	unsigned __int64 v0 = removeAllThreats;
 	unsigned __int64 k102 = BSTScatterTableBase_dtor_CombatThreat(&apThis->k10);
-	unsigned __int64 v1 = k102;
 	BSTSingletonSDMBase_pinstanceS_CombatThreatMap = 0;
 }
 }   // namespace ns_CombatThreatMap_dtor
@@ -1218,7 +1216,6 @@ inline uint32_t decref_17(int64_t * v1, int64_t * v2)
 void CombatThreatMap::RemoveAllThreats()
 {
     uint8_t *self = (uint8_t *)this;
-    int64_t *v1;
     int64_t *v2;
     uint32_t *v3;
     int v4;
@@ -1234,8 +1231,7 @@ void CombatThreatMap::RemoveAllThreats()
                 v3[4] = 0;
                 v3[5] = 0;
                 if (v2 != (int64_t *)0x0) {
-                    v1 = v2 + 1;
-                    decref_17(v1, v2);
+                    decref_17(v2 + 1, v2);
                 }
             }
             v3 = v3 + 6;
@@ -2904,18 +2900,14 @@ float CombatThreatMap_CalculateExplosionThreatRadius(uint64_t self, BGSExplosion
     const float fdamage = apExplosion->Data.fDamage;
     const float value2 = fCombatThreatExplosionMinimumDamage_uValue_str;
     if (!(fdamage > value2)) {
-        const float value3 = -1.0f;
-        return value3;
+        return -1.0f;
     }
-    const float value3 = apExplosion->Data.fOuterRadius;
     const float value4 = apExplosion->Data.fInnerRadius;
-    const float fradius = CombatFormulas_CalcExplosionDamageDistance(value4, value3, fdamage, value2);
-    const float value6 = fCombatThreatExplosionMinimumRadius_uValue_str;
-    if (fradius > value6) {
+    const float fradius = CombatFormulas_CalcExplosionDamageDistance(value4, apExplosion->Data.fOuterRadius, fdamage, value2);
+    if (fradius > fCombatThreatExplosionMinimumRadius_uValue_str) {
         return fradius;
     }
-    const float value7 = -1.0f;
-    return value7;
+    return -1.0f;
 }
 }   // namespace ns_CombatThreatMap_CalculateExplosionThreatRadius
 

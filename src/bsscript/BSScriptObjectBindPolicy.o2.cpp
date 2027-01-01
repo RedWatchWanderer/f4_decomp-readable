@@ -63,18 +63,14 @@ uint64_t std_vector_operator_assign_MediaLink(uint64_t arg1, uint64_t arg2)
         if (!(value211 == 0)) {
             const uint64_t value361 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
             std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Destroy(arg1, value211, value361);
-            const uint64_t value451 = *reinterpret_cast<const uint64_t*>(arg1);
-            bnet_impl_detail_ToValue_ctor_helper(value451);
+            bnet_impl_detail_ToValue_ctor_helper(*reinterpret_cast<const uint64_t*>(arg1));
             *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
             *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
             *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
         }
-        const uint64_t value651 = *reinterpret_cast<const uint64_t*>(arg2);
-        *reinterpret_cast<uint64_t*>(arg1) = value651;
-        const uint64_t value711 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value711;
-        const uint64_t value791 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value791;
+        *reinterpret_cast<uint64_t*>(arg1) = *reinterpret_cast<const uint64_t*>(arg2);
+        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
         *reinterpret_cast<uint64_t*>(arg2) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg2 + 0x8) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg2 + 0x10) = static_cast<uint64_t>(0);
@@ -12277,17 +12273,13 @@ struct InterlockedWord4At0 {
 uint64_t BSTScatterTableEntry_ctor_MergedBoundScript(BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript* self, uint64_t apNext, uint64_t aKey, layout::BSScript_MergedBoundScript* aValue)
 {
     BSFixedString_ctor_2(reinterpret_cast<uint64_t>(self), aKey);
-    layout::BSScript_BoundScript* value321 = aValue->pkChildScript.pPtr;
-    self->Value.pkChildScript.pPtr = value321;
-    layout::BSScript_BoundScript* value391 = aValue->pkChildScript.pPtr;
-    if (!(value391 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value391)->value);
+    self->Value.pkChildScript.pPtr = aValue->pkChildScript.pPtr;
+    if (!(aValue->pkChildScript.pPtr == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(aValue->pkChildScript.pPtr)->value);
     }
-    layout::BSScript_BoundScript* value501 = aValue->pkParentScript.pPtr;
-    self->Value.pkParentScript.pPtr = value501;
-    layout::BSScript_BoundScript* value581 = aValue->pkParentScript.pPtr;
-    if (!(value581 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value581)->value);
+    self->Value.pkParentScript.pPtr = aValue->pkParentScript.pPtr;
+    if (!(aValue->pkParentScript.pPtr == 0)) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(aValue->pkParentScript.pPtr)->value);
     }
     self->pNext = reinterpret_cast<BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript*>(apNext);
     return reinterpret_cast<uint64_t>(self);
@@ -13222,10 +13214,9 @@ unsigned int BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScr
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)iindex;
 	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->p0 = aValue->pkChildScript;
@@ -13242,7 +13233,7 @@ unsigned int BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScr
 	}
 	}
 	}
-	return v1;
+	return (unsigned int)iindex;
 }
 }   // namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScriptObjectBindPolicy
 

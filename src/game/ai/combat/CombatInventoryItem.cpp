@@ -353,8 +353,7 @@ public:
 
 void CombatInventoryItem_Initialize(layout::CombatInventoryItem* self, CombatInventoryItemSlot* arSlot)
 {
-    const BGSEquipSlot* value1 = arSlot->pEquipSlot;
-    self->Slot.pEquipSlot = value1;
+    self->Slot.pEquipSlot = arSlot->pEquipSlot;
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(arSlot) + 0x8);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x30) = value3;
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_1b*>(self)->GetCategory();
@@ -2990,7 +2989,6 @@ uint64_t CombatInventoryItemTorch_ctor_TESForm(uint64_t self, uint64_t apItem, f
     if (!(value82 == 0)) {
         const uint32_t atomicValue1131 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value82)->value));
         if (!(atomicValue1131 != 0)) {
-            const uint64_t value1191 = *reinterpret_cast<const uint64_t*>(value82);
             reinterpret_cast<TBO_InstanceData*>(value82)->Invoke(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1));
         }
     }
@@ -4409,13 +4407,11 @@ uint64_t CombatInventoryItemStaff_GetMagic(uint64_t self)
     if (!(value22 == 0)) {
         const uint32_t atomicValue351 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value22 + 0x8)->fetch_sub(1) - 1);
         if (!(atomicValue351 != 0)) {
-            const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value22);
             reinterpret_cast<TBO_InstanceData*>(value22)->Invoke(1);
         }
     }
     if (!(value12 == 0)) {
-        const uint64_t value561 = *reinterpret_cast<const uint64_t*>(value12 + 0xd0);
-        result = value561;
+        result = *reinterpret_cast<const uint64_t*>(value12 + 0xd0);
     } else {
         result = static_cast<uint64_t>(0);
     }

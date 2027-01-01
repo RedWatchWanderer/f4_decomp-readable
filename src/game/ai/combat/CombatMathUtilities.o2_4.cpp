@@ -11475,11 +11475,9 @@ struct Object
 
 unsigned char ActorState_IsAttackingFromCover(Object* apThis)
 {
-	unsigned int v0 = apThis->uc;
-	unsigned int v1 = ((v0 >> 0xb) & 7) - 2;
-	if ((v1) <= 3)
+	if ((((apThis->uc >> 0xb) & 7) - 2) <= 3)
 	{
-	if (!((((v0 >> 0xe) & 0xf) - 6) & 0xfffffffd))
+	if (!((((apThis->uc >> 0xe) & 0xf) - 6) & 0xfffffffd))
 	{
 	return 1;
 	}

@@ -427,8 +427,7 @@ uint64_t PlayerControls_SetupHeldStatesForForceRelease(uint64_t);
 
 uint32_t PlayerControls_ProcessEvent_MenuModeChangeEvent(uint64_t self, const MenuModeChangeEvent* arEvent)
 {
-    const uint8_t value1 = arEvent->bEnteringMenuMode;
-    if (!(value1 == 0)) {
+    if (!(arEvent->bEnteringMenuMode == 0)) {
         PlayerControls_SetupHeldStatesForForceRelease((self + 0xffffffffffffffe8ULL));
         return Continue;
     }
@@ -443,9 +442,8 @@ extern uint64_t pPlayer;
 
 uint32_t PlayerControls_ProcessEvent_TESFurnitureEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint64_t value1 = pPlayer;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arEvent);
-    if (!(value2 != value1)) {
+    if (!(value2 != pPlayer)) {
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arEvent + 0x10);
         if (!(value3 != 0)) {
             *reinterpret_cast<uint8_t*>(self + 0x68) = static_cast<uint8_t>(0);
@@ -1180,16 +1178,13 @@ void PlayerControls_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     bool bflag;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x1f0);
-    const uint8_t value3 = bflag;
-    reinterpret_cast<HeldStateHandler*>(value2)->SetHeldStateActive(static_cast<uint32_t>(value3));
+    reinterpret_cast<HeldStateHandler*>(value2)->SetHeldStateActive(static_cast<uint32_t>(bflag));
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x220);
-    const uint8_t value8 = bflag;
-    reinterpret_cast<AttackBlockHandler*>(value7)->SetHeldStateActive(static_cast<uint32_t>(value8));
+    reinterpret_cast<AttackBlockHandler*>(value7)->SetHeldStateActive(static_cast<uint32_t>(bflag));
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
     const uint64_t value12 = *reinterpret_cast<const uint64_t*>(self + 0x228);
-    const uint8_t value13 = bflag;
-    reinterpret_cast<DispatchInterface_85*>(value12)->SetHeldStateActive(static_cast<uint32_t>(value13));
+    reinterpret_cast<DispatchInterface_85*>(value12)->SetHeldStateActive(static_cast<uint32_t>(bflag));
     PlayerControls_SetupHeldStatesForForceRelease(self);
 }
 }   // namespace ns_PlayerControls_LoadGame

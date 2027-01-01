@@ -9555,10 +9555,8 @@ void BSLightingShaderMaterialMultiLayerParallax_LoadBinary(uint64_t self, NiStre
     const uint64_t value14 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
     const uint64_t callResult5 = reinterpret_cast<DispatchInterface_97*>(value14)->DoRead(self + 0xe4, 4);
     *reinterpret_cast<uint64_t*>(value14 + 0x8) = (*reinterpret_cast<const uint64_t*>(value14 + 0x8) + callResult5);
-    const uint32_t value18 = kStream->m_BSStreamHeader.uiVersion;
-    if (!(value18 <= 0x4a)) {
+    if (!(kStream->m_BSStreamHeader.uiVersion <= 0x4a)) {
         const uint64_t value19 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
-        const uint64_t value20 = *reinterpret_cast<const uint64_t*>(value19);
         const uint64_t callResult6 = reinterpret_cast<DispatchInterface_be*>(value19)->DoRead(self + 0xe8, 4);
         *reinterpret_cast<uint64_t*>(value19 + 0x8) = (*reinterpret_cast<const uint64_t*>(value19 + 0x8) + callResult6);
         return;
@@ -10775,8 +10773,7 @@ void BSLightingShaderMaterialBase_LoadBaseTextures(uint64_t self, uint64_t apTex
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x7), reinterpret_cast<void*>(self + 0x60), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(3, reinterpret_cast<void*>(self + 0x68), true);
     const uint64_t value1351 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    const uint64_t value1391 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
-    if (!(value1351 != value1391)) {
+    if (!(value1351 != BSGraphics_gState_pDefaultTextureNormalMap_m_pObject)) {
         const uint64_t value1481 = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
         if (!(value1351 == value1481)) {
             if (!(value1481 == 0)) {
@@ -10786,7 +10783,6 @@ void BSLightingShaderMaterialBase_LoadBaseTextures(uint64_t self, uint64_t apTex
             if (!(value1351 == 0)) {
                 const uint32_t atomicValue1781 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1351)->value));
                 if (!(atomicValue1781 != 0)) {
-                    const uint64_t value1841 = *reinterpret_cast<const uint64_t*>(value1351);
                     reinterpret_cast<NiRefObject*>(value1351)->DeleteThis();
                 }
             }
@@ -10818,8 +10814,7 @@ void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(uint64_t self, uin
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x38), 7, reinterpret_cast<void*>(self + 0x60), false);
     reinterpret_cast<BSTextureSet*>(apTextureSet)->GetTexture(reinterpret_cast<void*>(apInHandles + 0x18), 3, reinterpret_cast<void*>(self + 0x68), true);
     const uint64_t value1811 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    const uint64_t value1851 = BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
-    if (!(value1811 != value1851)) {
+    if (!(value1811 != BSGraphics_gState_pDefaultTextureNormalMap_m_pObject)) {
         const uint64_t value1941 = BSGraphics_gState_pDefaultTextureWhite_m_pObject;
         if (!(value1811 == value1941)) {
             if (!(value1941 == 0)) {
@@ -10829,7 +10824,6 @@ void BSLightingShaderMaterialBase_LoadBaseTextures_BSResource(uint64_t self, uin
             if (!(value1811 == 0)) {
                 const uint32_t atomicValue2241 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1811)->value));
                 if (!(atomicValue2241 != 0)) {
-                    const uint64_t value2301 = *reinterpret_cast<const uint64_t*>(value1811);
                     reinterpret_cast<NiRefObject*>(value1811)->DeleteThis();
                 }
             }

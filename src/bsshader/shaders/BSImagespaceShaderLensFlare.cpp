@@ -1127,9 +1127,8 @@ void atexit_BSImagespaceShaderLensFlare_SceneLights()
         if (BSImagespaceShaderLensFlare_SceneLights_iSize != 0)
         {
             void* value = BSImagespaceShaderLensFlare_SceneLights;
-            int value2 = BSImagespaceShaderLensFlare_SceneLights_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)BSImagespaceShaderLensFlare_SceneLights_iSize;
             do
             {
                 if (cur->m0 != 0)

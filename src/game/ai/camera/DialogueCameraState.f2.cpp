@@ -44,13 +44,9 @@ void BSFixedString_ctor_char(__int64, const char*);
 
 void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
 {
-    __int64 v1004;
-    __int64 v1005;
     unsigned int v1006;
-    unsigned int v1007;
     __int64 v1009;
     __int64 v1023;
-    __int64 v1038;
     __int64 v1043;
     __int64 v1052;
     float v1053;
@@ -58,103 +54,74 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
     bool v1055;
     bool v1056;
     unsigned int v1072;
-    unsigned int v1073;
     __int64 v1075;
-    __int64 v1089;
-    __int64 v1104;
     __int64 v1109;
     __int64 v1118;
     __int64 back;
-    __int64 v1133;
-    __int64 v1134;
     __int64 v1139;
     __int64 v1148;
     __int64 strafeLeft;
-    __int64 v1163;
-    __int64 v1164;
     __int64 v1169;
     __int64 v1178;
     __int64 strafeRight;
-    __int64 v1193;
-    __int64 v1194;
     __int64 v1199;
     __int64 v1208;
     float v1209;
     float v1210;
     __int64 v1211;
     __int64 v1212;
-    __int64 v1213;
-    __int64 v1217;
-    bool v1218;
-    bool v1219;
-    __int64 v1233;
-    __int64 v1237;
-    __int64 v1238;
     unsigned char t2;
     unsigned char t15;
-    v1004 = (__int64)((__int64)(apEvent));
-    v1005 = (__int64)((__int64)(self));
     if ((unsigned char)*(unsigned char*)((char*)((__int64)(self)) + 302) != (unsigned char)0) {
         v1006 = (unsigned int)((int)(*(int*)UserEvents_QTogglePOV_local_static_guard));
         t2 = (unsigned char)((unsigned char)(v1006) & (unsigned char)1);
         if (t2 == (unsigned char)0) {
-            v1007 = (unsigned int)(v1006 | (unsigned int)1);
             v1009 = (__int64)((__int64)UserEvents_QTogglePOV_TogglePOVStr);
-            *(int*)UserEvents_QTogglePOV_local_static_guard = (int)(v1007);
+            *(int*)UserEvents_QTogglePOV_local_static_guard = (int)(v1006 | (unsigned int)1);
             BSFixedString_ctor_char((__int64)(v1009), "TogglePOV");
             v1023 = (__int64)((__int64)atexit_UserEvents_QTogglePOV_TogglePOVStr);
             atexit((void (*)())v1023);
         }
-        v1038 = (__int64)(v1004);
-        v1043 = (__int64)(__int64)(&((ButtonEvent *)v1038)->QUserEvent());
+        v1043 = (__int64)(__int64)(&((ButtonEvent *)apEvent)->QUserEvent());
         v1052 = (__int64)((__int64)(*(__int64*)UserEvents_QTogglePOV_TogglePOVStr));
         if ((__int64)*(__int64*)((char*)(v1043)) == v1052) {
             v1053 = (float)((float)0);
-            if (!(v1053 != (float)*(float*)((char*)(v1004) + 56))) {
-                if (!(v1053 > (float)*(float*)((char*)(v1004) + 60))) {
+            if (!(v1053 != (float)*(float*)((char*)(apEvent) + 56))) {
+                if (!(v1053 > (float)*(float*)((char*)(apEvent) + 60))) {
                     v1054 = (__int64)((__int64)(pPlayer));
                     v1055 = false;
                     v1056 = false;
                     *(unsigned char*)bPlayerInputThisFrame = (unsigned char)((unsigned char)1);
                     PlayerCharacter_StopDialogueCamera((void*)(v1054), (bool)(v1055), (bool)(v1056));
-                    *(unsigned char*)((char*)(v1005) + 302) = (unsigned char)((unsigned char)0);
+                    *(unsigned char*)((char*)(self) + 302) = (unsigned char)((unsigned char)0);
                     return;
                 }
             }
         }
     }
-    if ((unsigned char)*(unsigned char*)((char*)(v1005) + 536) != (unsigned char)0) {
+    if ((unsigned char)*(unsigned char*)((char*)(self) + 536) != (unsigned char)0) {
         v1072 = (unsigned int)((int)(*(int*)UserEvents_QForward_local_static_guard));
         t15 = (unsigned char)((unsigned char)(v1072) & (unsigned char)1);
         if (t15 == (unsigned char)0) {
-            v1073 = (unsigned int)(v1072 | (unsigned int)1);
             v1075 = (__int64)((__int64)UserEvents_QForward_ForwardStr);
-            *(int*)UserEvents_QForward_local_static_guard = (int)(v1073);
+            *(int*)UserEvents_QForward_local_static_guard = (int)(v1072 | (unsigned int)1);
             BSFixedString_ctor_char((__int64)(v1075), "Forward");
-            v1089 = (__int64)((__int64)atexit_UserEvents_QForward_ForwardStr);
-            atexit((void (*)())v1089);
+            atexit((void (*)())(__int64)((__int64)atexit_UserEvents_QForward_ForwardStr));
         }
-        v1104 = (__int64)(v1004);
-        v1109 = (__int64)(__int64)(&((ButtonEvent *)v1104)->QUserEvent());
+        v1109 = (__int64)(__int64)(&((ButtonEvent *)apEvent)->QUserEvent());
         v1118 = (__int64)((__int64)(*(__int64*)UserEvents_QForward_ForwardStr));
         if ((__int64)*(__int64*)((char*)(v1109)) != v1118) {
             back = (__int64)UserEvents_QBack((__int64)(v1118));
-            v1133 = (__int64)(v1004);
-            v1134 = (__int64)(back);
-            v1139 = (__int64)(__int64)(&((ButtonEvent *)v1133)->QUserEvent());
-            v1148 = (__int64)(*(__int64*)((char*)(v1134)));
+            v1139 = (__int64)(__int64)(&((ButtonEvent *)apEvent)->QUserEvent());
+            v1148 = (__int64)(*(__int64*)((char*)(back)));
             if ((__int64)*(__int64*)((char*)(v1139)) != v1148) {
                 strafeLeft = (__int64)UserEvents_QStrafeLeft((__int64)(v1148));
-                v1163 = (__int64)(v1004);
-                v1164 = (__int64)(strafeLeft);
-                v1169 = (__int64)(__int64)(&((ButtonEvent *)v1163)->QUserEvent());
-                v1178 = (__int64)(*(__int64*)((char*)(v1164)));
+                v1169 = (__int64)(__int64)(&((ButtonEvent *)apEvent)->QUserEvent());
+                v1178 = (__int64)(*(__int64*)((char*)(strafeLeft)));
                 if ((__int64)*(__int64*)((char*)(v1169)) != v1178) {
                     strafeRight = (__int64)UserEvents_QStrafeRight((__int64)(v1178));
-                    v1193 = (__int64)(v1004);
-                    v1194 = (__int64)(strafeRight);
-                    v1199 = (__int64)(__int64)(&((ButtonEvent *)v1193)->QUserEvent());
-                    v1208 = (__int64)(*(__int64*)((char*)(v1194)));
+                    v1199 = (__int64)(__int64)(&((ButtonEvent *)apEvent)->QUserEvent());
+                    v1208 = (__int64)(*(__int64*)((char*)(strafeRight)));
                     if ((__int64)*(__int64*)((char*)(v1199)) != v1208) goto LocalL;
                 }
             }
@@ -167,22 +134,15 @@ void DialogueCameraState_HandleEvent_ButtonEvent(__int64 self, __int64 apEvent)
             v1211 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_PlayerControls));
             v1212 = (__int64)((__int64)(*(__int64*)NiPoint2_ZERO));
             *(__int64*)((char*)(v1211) + 68) = (__int64)(v1212);
-            v1213 = (__int64)(v1005);
-            DialogueCameraState_UpdatePlayerInput((__int64)(v1213));
+            DialogueCameraState_UpdatePlayerInput((__int64)(self));
             return;
         }
-        v1217 = (__int64)((__int64)(pPlayer));
-        v1218 = false;
-        v1219 = false;
-        PlayerCharacter_StopDialogueCamera((void*)(v1217), (bool)(v1218), (bool)(v1219));
-        v1233 = (__int64)(v1005);
-        DialogueCameraState_UpdatePlayerInput((__int64)(v1233));
+        PlayerCharacter_StopDialogueCamera((void*)(pPlayer), (bool)(false), (bool)(false));
+        DialogueCameraState_UpdatePlayerInput((__int64)(self));
         return;
     }
     LocalL:;
-    v1237 = (__int64)(v1004);
-    v1238 = (__int64)(v1005);
-    ThirdPersonState_HandleEvent((__int64)(v1238), (__int64)(v1237));
+    ThirdPersonState_HandleEvent((__int64)(self), (__int64)(apEvent));
     return;
 }
 

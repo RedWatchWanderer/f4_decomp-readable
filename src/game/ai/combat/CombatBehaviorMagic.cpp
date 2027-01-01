@@ -5736,8 +5736,7 @@ void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorCastImmediateSpell(
     AITimer_SaveGame((static_cast<uint64_t>(value151) + value241), reinterpret_cast<uint64_t>(apSaveGameBuffer));
     const uint8_t value381 = *reinterpret_cast<const uint8_t*>((static_cast<uint64_t>(value151) + value241) + 0x8);
     const uint32_t value421 = apSaveGameBuffer->iBufferPosition;
-    const uint32_t value471 = apSaveGameBuffer->iBufferSize;
-    if (!((value421 + 1) <= value471)) {
+    if (!((value421 + 1) <= apSaveGameBuffer->iBufferSize)) {
         BGSSaveGameBuffer_ExpandBuffer(reinterpret_cast<uint64_t>(apSaveGameBuffer), (value421 + 1));
     }
     const uint32_t value621 = apSaveGameBuffer->iBufferPosition;

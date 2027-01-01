@@ -1245,13 +1245,10 @@ public:
 
 uint64_t BSFile_DoRead(layout::BSFile* self, uint64_t apBuffer, uint64_t auiBytes)
 {
-    const uint32_t value151 = self->m_kSystemFile.uiFlags;
-    if (!(((value151 & 0x3fffffff) == 0) || ((value151 & 0x3fffffff) == 3))) {
-        const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self);
+    if (!(((self->m_kSystemFile.uiFlags & 0x3fffffff) == 0) || ((self->m_kSystemFile.uiFlags & 0x3fffffff) == 3))) {
         reinterpret_cast<DispatchInterface_2f*>(self)->Open(0, 0);
     }
-    const uint8_t value501 = self->bReadThroughStreamer;
-    if ((value501 != 0) || ((self->spPageCache.pPtr) != 0)) {
+    if ((self->bReadThroughStreamer != 0) || ((self->spPageCache.pPtr) != 0)) {
         const uint64_t callResult941 = BSFile_ReadUsingExtraFeatures(self, apBuffer, auiBytes);
         self->uiTrueFilePos = (self->uiTrueFilePos + callResult941);
         return callResult941;
@@ -1356,7 +1353,6 @@ unsigned __int64 BSTSmartPointer_operator_assign_BSFile(void*);
 void BSFile_SetPageCache(BSFile* apThis, void*, unsigned char aBasePageOffset)
 {
 	unsigned __int64 k1982 = BSTSmartPointer_operator_assign_BSFile(&apThis->k198);
-	unsigned __int64 v0 = k1982;
 	apThis->BasePageOffset = (unsigned char)((unsigned char)aBasePageOffset);
 }
 }   // namespace ns_BSFile_SetPageCache

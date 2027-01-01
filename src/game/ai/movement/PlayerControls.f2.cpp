@@ -2637,9 +2637,7 @@ void ToggleRunHandler_HandleEvent(ToggleRunHandler* self, layout::ButtonEvent* a
     if (!(_mm_cvtss_f32(_mm_setzero_ps()) != value31)) {
         const float value91 = apEvent->fHeldDownSecs;
         if (!(_mm_cvtss_f32(_mm_setzero_ps()) > value91)) {
-            PlayerControlsData* value151 = self->rData;
-            const uint8_t value191 = value151->bRunning;
-            value151->bRunning = static_cast<uint8_t>(value191 == 0);
+            self->rData->bRunning = static_cast<uint8_t>(self->rData->bRunning == 0);
         }
     }
     apEvent->eHandled = 2;
