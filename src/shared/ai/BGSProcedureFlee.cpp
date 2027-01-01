@@ -2106,7 +2106,7 @@ void BGSProcedureFleeExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, Cu
 
 // @f4 0x1406d5640  shared/ai/BGSProcedureFlee.cpp:1153
 namespace ns_BGSProcedureFleeExecState_InitLoadGame {
-struct Arg;
+struct BGSLoadFormBuffer;
 // Takes the forwarded argument.  src: reasoned name
 struct IAIWorldLocation {
     virtual void Unknown00();
@@ -2135,7 +2135,7 @@ struct IAIWorldLocation {
     virtual void QType();
     virtual void SaveGame();
     virtual void LoadGame();
-    virtual void InitLoadGame(Arg* arg) = 0;  // vtable +0xd0
+    virtual void InitLoadGame(BGSLoadFormBuffer* arg) = 0;  // vtable +0xd0
 };
 
 // An object with an optional part at +0x8.  src: reasoned name
@@ -2143,11 +2143,11 @@ struct BGSProcedureFleeExecState {
     char unknown000[0x8];
     IAIWorldLocation* pLocation;
 
-    void BGSProcedureFleeExecState_InitLoadGame(Arg* arg);
+    void BGSProcedureFleeExecState_InitLoadGame(BGSLoadFormBuffer* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void BGSProcedureFleeExecState::BGSProcedureFleeExecState_InitLoadGame(Arg* apLoadGameBuffer)
+void BGSProcedureFleeExecState::BGSProcedureFleeExecState_InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     if (pLocation)
         pLocation->InitLoadGame(apLoadGameBuffer);

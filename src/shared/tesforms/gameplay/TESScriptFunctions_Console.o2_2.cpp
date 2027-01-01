@@ -6703,12 +6703,14 @@ uint8_t BSGraphics_RenderTargetManager_QGetFreezeDynamicResolution(layout::BSGra
 // @f4 0x14054fa50  bsscript/BSScriptObjectTypeInfo.h:474
 // BSScript_PropertyGroupInfo_QHasProperties: reports whether the object's count field is non-zero.
 // Target's real name is unknown (no provenance source), hence the placeholder (Q9).
-struct BSScript_PropertyGroupInfo_QHasProperties_Arg {
+namespace BSScript {
+struct PropertyGroupInfo {
     char     _pad0[0x30];   // 0x00..0x2F: preceding fields, not read here
     uint32_t kPropertyNames_iSize;         // 0x30
 };
+}
 
-bool BSScript_PropertyGroupInfo_QHasProperties(BSScript_PropertyGroupInfo_QHasProperties_Arg* obj) {
+bool BSScript_PropertyGroupInfo_QHasProperties(BSScript::PropertyGroupInfo* obj) {
     return obj->kPropertyNames_iSize > 0;
 }
 
@@ -7968,13 +7970,13 @@ uint64_t BSBitReader_Read32(BitReader* reader)
 }
 
 // @f4 0x1405503a0  bsmain/bsbitstream.h:72
-struct BitCursor
+struct BSBitReader
 {
     uint64_t* pPtr;
     uint64_t uiBitOffset;
 };
 
-uint64_t BSBitReader_Read(BitCursor* cursor, uint64_t bitCount)
+uint64_t BSBitReader_Read(BSBitReader* cursor, uint64_t bitCount)
 {
     uint64_t bitPos = cursor->uiBitOffset;
     uint64_t* words = cursor->pPtr;

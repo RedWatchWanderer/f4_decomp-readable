@@ -186261,7 +186261,7 @@
 "functions":[
 {
 "address":"0x14171c160",
-"symbol":"?EnableOwner_Sync@@YAXPEAUEnableOwner@@@Z",
+"symbol":"?EnableOwner_Sync@@YAXPEAUBShkVisibilityController@@@Z",
 "size":71
 }
 ],

@@ -797,12 +797,12 @@ struct Actor
 };
 
 
-struct SaveWriter;
+struct BGSSaveGameBuffer;
 struct CombatPositionTracker;
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const ActorHandle* handle, Actor** actor);
-void BGSSaveGameBuffer_SaveFormID_TESForm(SaveWriter* writer, Actor* actor, unsigned flags);
-void CombatObjectT_SaveGame_CombatObject(CombatPositionTracker* tracker, SaveWriter* writer);
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* writer, Actor* actor, unsigned flags);
+void CombatObjectT_SaveGame_CombatObject(CombatPositionTracker* tracker, BGSSaveGameBuffer* writer);
 
 struct CombatPositionTracker
 {
@@ -810,10 +810,10 @@ struct CombatPositionTracker
     uint64_t trackerState;
     ActorHandle hActor;
 
-    void CombatPositionTracker_SaveGame(SaveWriter* writer);
+    void CombatPositionTracker_SaveGame(BGSSaveGameBuffer* writer);
 };
 
-void CombatPositionTracker::CombatPositionTracker_SaveGame(SaveWriter* apSaveGameBuffer)
+void CombatPositionTracker::CombatPositionTracker_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatObjectT_SaveGame_CombatObject(this, apSaveGameBuffer);
     ActorHandle handle = hActor;
@@ -2525,12 +2525,12 @@ void BSTScatterTableKernel_NoOpFunctor_CombatPositionMap()
 
 // @f4 0x1408c3db0  game/ai/combat/CombatEvents.h:137
 // src: reasoned name. An object with a void* field at +0x0.
-struct FieldHolder_ptr_0 {
+struct CombatMovementEvent {
     void* pActor;  // 0
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-void* CombatMovementEvent_QActor(const FieldHolder_ptr_0* holder)
+void* CombatMovementEvent_QActor(const CombatMovementEvent* holder)
 {
     return holder->pActor;
 }

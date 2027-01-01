@@ -714,7 +714,7 @@ extern "C" void CombatViewControllerPath_ClearCombatController(CombatViewControl
 
 // @f4 0x1409bcb10  game/ai/combat/CombatViewController.cpp:382
 namespace ns_CombatViewControllerPath_SaveGame {
-struct Arg;
+struct BGSSaveGameBuffer;
 
 
 // An object with a member at +0x30.  src: reasoned name
@@ -722,14 +722,14 @@ struct CombatViewControllerPath {
     char unknown000[0x30];
     AITimer Timer;
 
-    void CombatViewControllerPath_SaveGame(Arg* arg);
+    void CombatViewControllerPath_SaveGame(BGSSaveGameBuffer* arg);
 };
 
-void CombatViewController_SaveGame(CombatViewControllerPath* owner, Arg* arg);
-void AITimer_SaveGame(AITimer* member, Arg* arg);
+void CombatViewController_SaveGame(CombatViewControllerPath* owner, BGSSaveGameBuffer* arg);
+void AITimer_SaveGame(AITimer* member, BGSSaveGameBuffer* arg);
 
 // Lets the object and then its member handle the argument.
-void CombatViewControllerPath::CombatViewControllerPath_SaveGame(Arg* apSaveGameBuffer)
+void CombatViewControllerPath::CombatViewControllerPath_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatViewController_SaveGame(this, apSaveGameBuffer);
     AITimer_SaveGame(&Timer, apSaveGameBuffer);
@@ -738,7 +738,7 @@ void CombatViewControllerPath::CombatViewControllerPath_SaveGame(Arg* apSaveGame
 
 // @f4 0x1409bcb50  game/ai/combat/CombatViewController.cpp:391
 namespace ns_CombatViewControllerPath_LoadGame {
-struct LoadBuffer;
+struct BGSLoadGameBuffer;
 
 struct SavedHandle
 {
@@ -757,16 +757,16 @@ struct CombatViewControllerPath
     SavedHandle Flags;  // 0x2c
     AITimer Timer;      // 0x30
 
-    void LoadGame(LoadBuffer* buffer);
+    void LoadGame(BGSLoadGameBuffer* buffer);
 };
 
-void CombatObjectT_LoadGame_CombatObject(CombatViewControllerPath* controller, LoadBuffer* buffer);
-void BGSLoadGameBuffer_LoadDataEndian(LoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);
-void CombatFlagsT_int_LoadGame(SavedHandle* handle, LoadBuffer* buffer);
-void AITimer_LoadGame(AITimer* path, LoadBuffer* buffer);
+void CombatObjectT_LoadGame_CombatObject(CombatViewControllerPath* controller, BGSLoadGameBuffer* buffer);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);
+void CombatFlagsT_int_LoadGame(SavedHandle* handle, BGSLoadGameBuffer* buffer);
+void AITimer_LoadGame(AITimer* path, BGSLoadGameBuffer* buffer);
 
 // Loads the controller from a save: base data, position, progress, target and path.
-void CombatViewControllerPath::LoadGame(LoadBuffer* apLoadGameBuffer)
+void CombatViewControllerPath::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatObjectT_LoadGame_CombatObject(this, apLoadGameBuffer);
     pCombatController = 0;
@@ -943,7 +943,7 @@ void* CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatViewCo
 
 // @f4 0x1409bced0  game/ai/combat/combatdelegate.h:88
 namespace ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath {
-struct StateHandle;
+struct CombatPtr;
 
 struct TransitionState
 {
@@ -954,9 +954,9 @@ struct TransitionState
 };
 
 
-TransitionState* CombatPtr_GetObjectA(const StateHandle* handle);
+TransitionState* CombatPtr_GetObjectA(const CombatPtr* handle);
 
-void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath(const StateHandle* arObjectPtr, const CombatPathStateChangeEvent& aArgument1)
+void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath(const CombatPtr* arObjectPtr, const CombatPathStateChangeEvent& aArgument1)
 {
     TransitionState* state = CombatPtr_GetObjectA(arObjectPtr);
     const uint32_t phase = aArgument1.uiNewState;

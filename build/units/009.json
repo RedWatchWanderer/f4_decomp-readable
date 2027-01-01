@@ -22568,7 +22568,7 @@
 },
 {
 "address":"0x1419b1c40",
-"symbol":"?hkbParametricMotionGenerator_getGenerator@@YAPEAXPEAUTableHolder@@H@Z",
+"symbol":"?hkbParametricMotionGenerator_getGenerator@@YAPEAXPEAUhkbParametricMotionGenerator@@H@Z",
 "size":15
 },
 {

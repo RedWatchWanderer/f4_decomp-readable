@@ -86517,7 +86517,7 @@
 },
 {
 "address":"0x1414a59a0",
-"symbol":"?Json_StyledWriter_writeWithIndent@@YAXPEAUOwner_1414a59a0@@PEBD@Z",
+"symbol":"?Json_StyledWriter_writeWithIndent@@YAXPEAUStyledWriter@Json@@PEBD@Z",
 "size":50
 }
 ],
@@ -86527,7 +86527,7 @@
 "??_7BSAnimationDBData@ns_BSAnimationDBData_dtor@@6B@":"0x142db97b8",
 "?HktExtensionSC@ns_BShkbHkxDBUtils_QHKTExtension@@3DA":"0x145adfac8",
 "?HkxExtensionSC@ns_BShkbHkxDBUtils_QHKXExtension@@3DA":"0x145adfac0",
-"?Json_StyledWriter_writeIndent@@YAXPEAUOwner_1414a59a0@@PEBD@Z":"0x1414a3cd0",
+"?Json_StyledWriter_writeIndent@@YAXPEAUStyledWriter@Json@@PEBD@Z":"0x1414a3cd0",
 "?Json_StyledWriter_writeIndent@ns_Json_StyledWriter_writeWithIndent@@YAXPEAUOwner_1414a59a0@1@PEBD@Z":"0x1414a3cd0",
 "?ProjecthkxDBDataName@ns_BShkbHkxDBUtils_QProjecthkxDBDataName@@3DA":"0x145adfae0",
 "?TxtExtensionSC@ns_BShkbHkxDBUtils_QTXTExtension@@3DA":"0x145adfad0",
@@ -88033,7 +88033,7 @@
 },
 {
 "address":"0x1414a27a0",
-"symbol":"?Json_Exception_what@@YAPEAXPEAUStandInStruct@@@Z",
+"symbol":"?Json_Exception_what@@YAPEAXPEAUException@Json@@@Z",
 "size":16
 },
 {

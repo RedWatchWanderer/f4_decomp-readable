@@ -495,7 +495,7 @@ void TESCondition_dtor(void)
 
 // @f4 0x14072aa30  shared/ai/TESCondition.cpp:213
 namespace ns_TESCondition_Load {
-struct RecordReader;
+struct TESFile;
 struct MemoryManager;
 
 struct TESConditionItem
@@ -513,7 +513,7 @@ struct TESConditionItem
 struct TESCondition
 {
     TESConditionItem* pHead;
-    void Load(RecordReader* reader);
+    void Load(TESFile* reader);
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -521,11 +521,11 @@ extern int32_t MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-uint32_t TESFile_GetTESChunk(RecordReader* reader);
+uint32_t TESFile_GetTESChunk(TESFile* reader);
 TESConditionItem* TESConditionItem_ctor(void* storage);
-void TESConditionItem_Load(TESConditionItem* condition, RecordReader* reader);
+void TESConditionItem_Load(TESConditionItem* condition, TESFile* reader);
 
-void TESCondition::Load(RecordReader* apFile)
+void TESCondition::Load(TESFile* apFile)
 {
     const uint32_t conditionDataTag = 'ADTC';
     if (apFile && TESFile_GetTESChunk(apFile) == conditionDataTag)
@@ -1185,7 +1185,7 @@ int TESCondition_lambda_f0c80d73_operator_call(Target** slot)
 
 // @f4 0x14072b2a0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1196,7 +1196,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESCondition_lambda_6d9a2e3a_operator_call(void* self, Closable21e* apAlias)
+int TESCondition_lambda_6d9a2e3a_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();

@@ -142,26 +142,26 @@ bool TESContainer_lambda_4b841932_operator_call(void* context, ManagedObject* co
 // @f4 0x14014e2b0  shared/formcomponents/TESContainer.cpp:59
 namespace ns_ContainerObject_dtor {
 struct MemoryManager;
-struct OwnedRecord;
+struct ContainerItemExtra;
 
 class TESBoundObject;
 struct ContainerObject
 {
     void* owner;
     TESBoundObject* pObj;
-    OwnedRecord* pItemExtra;
+    ContainerItemExtra* pItemExtra;
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void ContainerItemExtra_dtor(OwnedRecord* record);
+void ContainerItemExtra_dtor(ContainerItemExtra* record);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void ContainerObject_dtor(ContainerObject* holder)
 {
-    OwnedRecord* record = holder->pItemExtra;
+    ContainerItemExtra* record = holder->pItemExtra;
     if (record)
     {
         ContainerItemExtra_dtor(record);
@@ -621,12 +621,12 @@ float TESContainer::GetContainerWeight() {
 
 // @f4 0x14014f110  shared/formcomponents/TESContainer.cpp:1311
 namespace ns_TESContainer_GetObjectCount {
-struct ItemForm;
+struct TESObject;
 
 struct ContainerObject
 {
     int32_t count;
-    const ItemForm* pObj;
+    const TESObject* pObj;
 };
 
 struct TESContainer
@@ -635,10 +635,10 @@ struct TESContainer
     ContainerObject** pContainerObjectsA;
     uint32_t uiNumContainerObjects;
 
-    int32_t TESContainer_GetObjectCount(const ItemForm* form) const;
+    int32_t TESContainer_GetObjectCount(const TESObject* form) const;
 };
 
-int32_t TESContainer::TESContainer_GetObjectCount(const ItemForm* apObject) const
+int32_t TESContainer::TESContainer_GetObjectCount(const TESObject* apObject) const
 {
     const uint32_t size = uiNumContainerObjects;
     int32_t icount = 0;

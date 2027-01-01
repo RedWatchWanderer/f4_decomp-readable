@@ -83,7 +83,7 @@ int TESConditionFunctions_lambda_2fbf3144_operator_call(void* self, BGSBaseAlias
 
 // @f4 0x1404da6d0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable221 {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -94,7 +94,7 @@ struct Closable221 {
 };
 
 // Closes the object when it exists; always reports success.
-int TESConditionFunctions_lambda_2fbf3144_helper_func_cdecl(Closable221* apAlias)
+int TESConditionFunctions_lambda_2fbf3144_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -270,21 +270,21 @@ bool CompareRefFilteredEditorLocations(TESObjectREFR* apRef, TESObjectREFR* apCo
 // @f4 0x1404db0e0  shared/tesforms/gameplay/TESConditionFunctions.cpp:7936
 namespace ns_CompareRefFilteredCurrentLocations {
 struct ActorBase;
-struct ActorData;
+struct BGSLocation;
 struct Group;
 
-ActorData* TESObjectREFR_GetCurrentLocation(ActorBase* a_actor);           // the actor's data
-Group* BGSLocation_FindLocationWithKeyword(ActorData* a_data, void* a_key);   // the group for a key
+BGSLocation* TESObjectREFR_GetCurrentLocation(ActorBase* a_actor);           // the actor's data
+Group* BGSLocation_FindLocationWithKeyword(BGSLocation* a_data, void* a_key);   // the group for a key
 
 // src: reasoned - true when both actors resolve to the same group for a_key.
 bool CompareRefFilteredCurrentLocations(ActorBase* apRef, ActorBase* apCompRef, void* apFilter)
 {
 	if (apRef && apCompRef) {
-		ActorData* firstData = TESObjectREFR_GetCurrentLocation(apRef);
+		BGSLocation* firstData = TESObjectREFR_GetCurrentLocation(apRef);
 		if (firstData) {
 			Group* group = BGSLocation_FindLocationWithKeyword(firstData, apFilter);
 			if (group) {
-				ActorData* secondData = TESObjectREFR_GetCurrentLocation(apCompRef);
+				BGSLocation* secondData = TESObjectREFR_GetCurrentLocation(apCompRef);
 				if (secondData)
 					return group == BGSLocation_FindLocationWithKeyword(secondData, apFilter);
 			}
@@ -1220,7 +1220,7 @@ void TESObjectREFR::TESObjectREFR_ForEachEquippedItem_lambda_b0a38f99(void* arFu
 
 // @f4 0x1404dc7a0  game/ai/AIProcess.h:1438
 namespace ns_AIProcess_ForEachEquippedItem_lambda_b1f4adc9 {
-struct EntryOwner;
+struct AIProcess;
 struct EntryArray;
 struct ConditionContext;
 
@@ -1251,12 +1251,12 @@ struct BSSpinLock
     }
 };
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(EntryOwner* owner);
-EntryArray* AIProcess_GetEquippedItemArray(EntryOwner* owner);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+EntryArray* AIProcess_GetEquippedItemArray(AIProcess* owner);
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 int32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_b85d3c7a(EntryArray* entries, const EntryCondition& condition);
 
-int32_t AIProcess_ForEachEquippedItem_lambda_b1f4adc9(EntryOwner* owner, uint8_t aeFormType, ConditionContext& arFunctor)
+int32_t AIProcess_ForEachEquippedItem_lambda_b1f4adc9(AIProcess* owner, uint8_t aeFormType, ConditionContext& arFunctor)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(owner);
     if (lock)
@@ -4289,12 +4289,14 @@ public:
   virtual ~NiRefObject();
   long refCount;
 };
-struct CapturedNiPointer {
+namespace BSScript {
+struct Object {
   uint64_t unknown00;
   NiRefObject *value;
 };
+}
 // src: reasoned assignment of a captured intrusive reference.
-void AssignCapturedNiPointer(const CapturedNiPointer *capture,
+void AssignCapturedNiPointer(const BSScript::Object *capture,
                              NiRefObject **arType) {
   NiRefObject *value = capture->value;
   NiRefObject *previous = *arType;

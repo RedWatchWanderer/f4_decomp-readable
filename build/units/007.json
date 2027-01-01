@@ -6396,12 +6396,12 @@
 },
 {
 "address":"0x141444a30",
-"symbol":"?BSScript_ArrayWrapper_BGSLocationRefType_QVariable@ns_BSScript_ArrayWrapper_BGSLocationRefType_QVariable@@YAPEAULocalVariable@1@PEBXPEAU21@@Z",
+"symbol":"?BSScript_ArrayWrapper_BGSLocationRefType_QVariable@ns_BSScript_ArrayWrapper_BGSLocationRefType_QVariable@@YAPEAUVariable@BSScript@1@PEBXPEAU231@@Z",
 "size":40
 },
 {
 "address":"0x141444a60",
-"symbol":"?BSScript_ArrayWrapper_TESObjectREFR_QVariable@ns_BSScript_ArrayWrapper_TESObjectREFR_QVariable@@YAPEAULocalVariable@1@PEBXPEAU21@@Z",
+"symbol":"?BSScript_ArrayWrapper_TESObjectREFR_QVariable@ns_BSScript_ArrayWrapper_TESObjectREFR_QVariable@@YAPEAUVariable@BSScript@1@PEBXPEAU231@@Z",
 "size":40
 },
 {
@@ -7541,8 +7541,8 @@
 "?BSScript_ArrayWrapper_TESObjectREFR_QTypeInfo@ns_BSScript_TypeTraits_BSScript_ArrayWrapper_TESObjectREFR_QTypeInfo@@YAXPEAX@Z":"0x141444030",
 "?BSScript_Internal_BindCObject_TESAmmo@ns_BSScript_Internal_CreateVarFromValue_TESAmmo@@YAXPEAUObjectPointer@1@PEBXPEAUIObjectHandlePolicy@1@PEAUIVirtualMachine@1@@Z":"0x1414470d0",
 "?BSScript_Object_DecRef@ns_BSScript_Internal_CreateVarFromValue_TESAmmo@@YAIPEAUObject@1@@Z":"0x1426ed210",
-"?BSScript_Object_GetHandle@ns_BSScript_TypeTraits_GameScript_FormOrInventoryObj_TypeMatches@@YA_KPEAUScriptObject@1@@Z":"0x1426ec110",
-"?BSScript_Object_GetHandle@ns_BSScript_TypeTraits_TESForm_TypeMatches_BGSTESObjectREFRBindings@@YA_KPEAUScriptObject@1@@Z":"0x1426ec110",
+"?BSScript_Object_GetHandle@ns_BSScript_TypeTraits_GameScript_FormOrInventoryObj_TypeMatches@@YA_KPEAUBSScript_Object@1@@Z":"0x1426ec110",
+"?BSScript_Object_GetHandle@ns_BSScript_TypeTraits_TESForm_TypeMatches_BGSTESObjectREFRBindings@@YA_KPEAUBSScript_Object@1@@Z":"0x1426ec110",
 "?BSScript_Object_dtor@ns_BSScript_Internal_CreateVarFromValue_TESAmmo@@YAXPEAUObject@1@@Z":"0x1426ebfa0",
 "?BSScript_Object_pHandlePolicy@ns_BSScript_TypeTraits_GameScript_FormOrInventoryObj_TypeMatches@@3PEAUIObjectHandlePolicy@1@EA":"0x14671e578",
 "?BSScript_Object_pHandlePolicy@ns_BSScript_TypeTraits_GameScript_FormOrInventoryObj_TypeMatches@@3PEAUScriptVM@1@EA":"0x14671e578",
@@ -7557,8 +7557,8 @@
 "?BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo@ns_BSScript_TypeTraits_TESObjectCELL_QTypeInfo_BGSTESObjectREFRBindings@@YA?AUValue@1@PEAPEAVCounted@1@I@Z":"0x1426fcb40",
 "?BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo@ns_BSScript_TypeTraits_TESTopic_QTypeInfo@@YA?AULookupStatus@1@PEAPEAVCountedObject@1@I@Z":"0x1426fcb40",
 "?BSScript_TypeInfo_ctor_ObjectTypeInfo@ns_BSScript_Internal_CreateVarFromValue_TESAmmo@@YAPEAUTypeInfo@1@PEAU21@PEAUObjectTypeInfo@1@_N@Z":"0x1426fcb80",
-"?BSScript_Variable_AsObjectReference@ns_BSScript_TypeTraits_GameScript_FormOrInventoryObj_TypeMatches@@YAPEAPEAUScriptObject@1@PEAX@Z":"0x1426ef0f0",
-"?BSScript_Variable_AsObjectReference@ns_BSScript_TypeTraits_TESForm_TypeMatches_BGSTESObjectREFRBindings@@YAPEAPEAUScriptObject@1@PEAX@Z":"0x1426ef0f0",
+"?BSScript_Variable_AsObjectReference@ns_BSScript_TypeTraits_GameScript_FormOrInventoryObj_TypeMatches@@YAPEAPEAUBSScript_Object@1@PEAX@Z":"0x1426ef0f0",
+"?BSScript_Variable_AsObjectReference@ns_BSScript_TypeTraits_TESForm_TypeMatches_BGSTESObjectREFRBindings@@YAPEAPEAUBSScript_Object@1@PEAX@Z":"0x1426ef0f0",
 "?BSScript_Variable_Assign@ns_BSScript_ArrayWrapper_BGSLocationRefType_QVariable@@YAXPEAXPEBX@Z":"0x1426f0fb0",
 "?BSScript_Variable_Assign@ns_BSScript_ArrayWrapper_TESObjectREFR_QVariable@@YAXPEAXPEBX@Z":"0x1426f0fb0",
 "?BSScript_Variable_Assign@ns_BSScript_ArrayWrapper_float_QVariable@@YAXPEAX0@Z":"0x1426f0fb0",

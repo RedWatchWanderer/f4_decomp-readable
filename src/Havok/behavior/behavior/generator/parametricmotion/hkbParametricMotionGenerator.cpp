@@ -691,13 +691,13 @@ int hkbParametricMotionGenerator_getNumGenerators(const Record* record)
 }
 
 // @f4 0x1419b1c40  Havok/behavior/behavior/generator/parametricmotion/hkbParametricMotionGenerator.cpp:329
-struct TableHolder
+struct hkbParametricMotionGenerator
 {
     uint8_t unk00[0x98];
     void** m_generators_m_data;
 };
 
-void* hkbParametricMotionGenerator_getGenerator(TableHolder* holder, int index)
+void* hkbParametricMotionGenerator_getGenerator(hkbParametricMotionGenerator* holder, int index)
 {
     return holder->m_generators_m_data[index];
 }

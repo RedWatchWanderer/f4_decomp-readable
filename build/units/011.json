@@ -46050,7 +46050,7 @@
 "functions":[
 {
 "address":"0x141aabd00",
-"symbol":"?hkDisplayCylinder_ctor@ns_hkDisplayCylinder_ctor@@YAPEAUhkDisplayCylinder@1@PEAU21@AEBUhkVector4f@1@PEAUObject3@1@MHH@Z",
+"symbol":"?hkDisplayCylinder_ctor@ns_hkDisplayCylinder_ctor@@YAPEAUhkDisplayCylinder@1@PEAU21@AEBUhkVector4f@1@PEAU31@MHH@Z",
 "size":132
 },
 {

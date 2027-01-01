@@ -5242,7 +5242,7 @@
 "functions":[
 {
 "address":"0x141244140",
-"symbol":"?FirstPersonState_GetCameraPitchFromNode@@YAMPEAUHolder@@@Z",
+"symbol":"?FirstPersonState_GetCameraPitchFromNode@@YAMPEAUFirstPersonState@@@Z",
 "size":147
 },
 {
@@ -37814,7 +37814,7 @@
 },
 {
 "address":"0x1410d4b90",
-"symbol":"?AccessLockedKeyTable@ns_LoadedReferenceMap_ForEachRef_lambda_0a74d5cb@@YAXPEAVLockedKeyCollection@1@_K@Z",
+"symbol":"?AccessLockedKeyTable@ns_LoadedReferenceMap_ForEachRef_lambda_0a74d5cb@@YAXPEAVLoadedReferenceMap@1@_K@Z",
 "size":64
 },
 {
@@ -38624,12 +38624,12 @@
 },
 {
 "address":"0x1410d8fd0",
-"symbol":"?CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_SaveGame@ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_SaveGame@@YAXPEAUContext@1@PEAUBlob@@PEAUArg@1@@Z",
+"symbol":"?CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_SaveGame@ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_SaveGame@@YAXPEAUContext@1@PEAUBlob@@PEAUBGSSaveFormBuffer@1@@Z",
 "size":17
 },
 {
 "address":"0x1410d8ff0",
-"symbol":"?CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_SaveGame@ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_SaveGame@@YAXPEAUContext@1@PEAUBlob@@PEAUArg@1@@Z",
+"symbol":"?CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_SaveGame@ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_SaveGame@@YAXPEAUContext@1@PEAUBlob@@PEAUBGSSaveFormBuffer@1@@Z",
 "size":17
 },
 {
@@ -38956,7 +38956,7 @@
 "??_C@_0O@DDDKHFKE@AcquireObject?$AA@":"0x142d66980",
 "?AITimer_LoadGame@ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_LoadGame@@YAXPEAX0@Z":"0x140e8f110",
 "?AITimer_SaveGame@ns_CombatBehaviorAcquireItem_SaveGame@@YAXPEAX_K@Z":"0x140e8f060",
-"?AITimer_SaveGame@ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_SaveGame@@YAXPEADPEAUArg@1@@Z":"0x140e8f060",
+"?AITimer_SaveGame@ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorUseTurret_SaveGame@@YAXPEADPEAUBGSSaveFormBuffer@1@@Z":"0x140e8f060",
 "?AITimer_fTimer@ns_CombatBehaviorTreeNodeObject_CombatBehaviorUseTurret_Enter@@3MA":"0x145ac7a08",
 "?AITimer_fTimer@ns_CombatBehaviorUseTurret_Update@@3MA":"0x145ac7a08",
 "?AcquireObjectTimerKey@ns_atexit_AcquireObjectTimerKey@@3DA":"0x145ad8b18",
@@ -39325,7 +39325,7 @@
 "?CombatBehaviorFindObject_SaveGame@@YAXPEAX0@Z":"0x1410cda70",
 "?CombatBehaviorFindObject_SaveGame@ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_SaveGame@@YAXPEAX0@Z":"0x1410cda70",
 "?CombatBehaviorFindObject_Update@ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindObject_Update@@YAXPEAX@Z":"0x1410cd780",
-"?CombatBehaviorFollowPath_SaveGame@ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_SaveGame@@YAXPEADPEAUArg@1@@Z":"0x14116e7a0",
+"?CombatBehaviorFollowPath_SaveGame@ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_SaveGame@@YAXPEADPEAUBGSSaveFormBuffer@1@@Z":"0x14116e7a0",
 "?CombatBehaviorFollowPath_Update@ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFollowPath_Update@@YAXPEAX@Z":"0x14116e710",
 "?CombatBehaviorFollowPath_ctor_CombatBehaviorMisc@CombatBehaviorFollowPath@ns_CombatBehaviorStack_Allocate_CombatBehaviorFollowPath@@QEAAPEAV12@XZ":"0x14116e6a0",
 "?CombatBehaviorFollowPath_dtor@ns_CombatBehaviorFollowPath_scalar_deleting_dtor@@YAXPEAXH@Z":"0x14116e6e0",
@@ -171759,7 +171759,7 @@
 },
 {
 "address":"0x1408ab020",
-"symbol":"?CombatFlagsT_int_LoadGame@@YAXPEAIPEAVDataStream@@@Z",
+"symbol":"?CombatFlagsT_int_LoadGame@@YAXPEAIPEAVBGSLoadGameBuffer@@@Z",
 "size":23
 },
 {
@@ -171894,7 +171894,7 @@
 "?AutoRegisterCombatObject_ctor_CombatPathRequestCovered@ns_init_registerCombatPath_Covered_None@@YAXPEAX@Z":"0x1408b1ea0",
 "?AutoRegisterPathBuilderFactory_ctor_CombatPathingRequestCovered@ns_init_autoRegisterCombatPathingRequestCoveredBuilder@@YAXPEAXH@Z":"0x1408b2230",
 "?AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingRequestCovered@ns_init_autoRegisterCombatPathingRequestCovered@@YAXPEAXH@Z":"0x1408b22f0",
-"?BGSLoadGameBuffer_LoadDataEndian@@YAXPEAVDataStream@@PEAXII@Z":"0x140d06e20",
+"?BGSLoadGameBuffer_LoadDataEndian@@YAXPEAVBGSLoadGameBuffer@@PEAXII@Z":"0x140d06e20",
 "?BGSLoadGameBuffer_LoadDataEndian@@YAXPEAX0II@Z":"0x140d06e20",
 "?BGSLoadGameBuffer_LoadDataEndian@ns_CombatCoveredPath_LoadGame@@YAX_J0HH@Z":"0x140d06e20",
 "?BGSLoadGameBuffer_LoadDataEndian@ns_CombatFlagsT_char_LoadGame@@YAXPEAX0HH@Z":"0x140d06e20",
@@ -268578,7 +268578,7 @@
 },
 {
 "address":"0x1408c2090",
-"symbol":"?CombatPositionTracker_SaveGame@CombatPositionTracker@ns_CombatPositionTracker_SaveGame@@QEAAXPEAUSaveWriter@2@@Z",
+"symbol":"?CombatPositionTracker_SaveGame@CombatPositionTracker@ns_CombatPositionTracker_SaveGame@@QEAAXPEAUBGSSaveGameBuffer@2@@Z",
 "size":114
 },
 {
@@ -268828,7 +268828,7 @@
 },
 {
 "address":"0x1408c3db0",
-"symbol":"?CombatMovementEvent_QActor@@YAPEAXPEBUFieldHolder_ptr_0@@@Z",
+"symbol":"?CombatMovementEvent_QActor@@YAPEAXPEBUCombatMovementEvent@@@Z",
 "size":4
 },
 {
@@ -269058,7 +269058,7 @@
 "?AutoRegisterPathBuilderFactory_ctor_CombatPathingRequestCovered@ns_init_autoRegisterCombatPathingRequestCoveredBuilder@@YAXPEAXH@Z":"0x1408b2230",
 "?AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingRequestCovered@ns_init_autoRegisterCombatPathingRequestCovered@@YAXPEAXH@Z":"0x1408b22f0",
 "?BGSSaveGameBuffer_ExpandBuffer@ns_CombatPosition_SaveGame@@YAXPEAXI@Z":"0x140d0a110",
-"?BGSSaveGameBuffer_SaveFormID_TESForm@ns_CombatPositionTracker_SaveGame@@YAXPEAUSaveWriter@1@PEAUActor@1@I@Z":"0x140d09aa0",
+"?BGSSaveGameBuffer_SaveFormID_TESForm@ns_CombatPositionTracker_SaveGame@@YAXPEAUBGSSaveGameBuffer@1@PEAUActor@1@I@Z":"0x140d09aa0",
 "?BSCRC32_GenerateCRC_2@ns_AutoRegisterCombatObject_CombatPositionTracker_ctor@@YAXPEAIIH@Z":"0x141b107a0",
 "?BSCRC32_GenerateCRC_char_ForceCaseMode@ns_init_autoRegisterCombatPathingRequestCovered@@YAXPEAXPEBDHH@Z":"0x141b10470",
 "?BSCRC32_GenerateCRC_char_ForceCaseMode@ns_init_autoRegisterCombatPathingRequestCoveredBuilder@@YAXPEAXPEBDHH@Z":"0x141b10470",
@@ -269314,7 +269314,7 @@
 "?CombatObjectBase_GenerateClassType@ns_CombatPositionTracker_GetClassType@@YAIPEBX@Z":"0x14108a550",
 "?CombatObjectBase_GenerateClassType@ns_CombatPositionTracker_GetObjectType@@YAIPEBX@Z":"0x14108a550",
 "?CombatObjectBase_GenerateClassType@ns_init_usCoveredPathShapeIDConst@@YAGPEBD@Z":"0x14108a550",
-"?CombatObjectT_SaveGame_CombatObject@ns_CombatPositionTracker_SaveGame@@YAXPEAUCombatPositionTracker@1@PEAUSaveWriter@1@@Z":"0x14108be50",
+"?CombatObjectT_SaveGame_CombatObject@ns_CombatPositionTracker_SaveGame@@YAXPEAUCombatPositionTracker@1@PEAUBGSSaveGameBuffer@1@@Z":"0x14108be50",
 "?CombatObjectT_SaveGame_CombatObject@ns_CombatPositionTracker_SaveGame@@YAXPEAUPositionTracker@1@PEAUSaveWriter@1@@Z":"0x14108be50",
 "?CombatPathRequest_CombatPathingRequestCovered_Start@ns_CombatPathT_StartRequest_CombatCoveredPath_CombatPathRequestCovered_CombatPathDestinationNone@@YAPEAXPEAX0@Z":"0x1408bef40",
 "?CombatPathRequest_CombatPathingRequestCovered_Start@ns_CombatPathT_StartRequest_CombatPath_CombatPathRequestCovered_CombatPathDestinationNone@@YAPEAXPEAX0@Z":"0x1408bef40",
@@ -289081,12 +289081,12 @@
 },
 {
 "address":"0x1409bcb10",
-"symbol":"?CombatViewControllerPath_SaveGame@CombatViewControllerPath@ns_CombatViewControllerPath_SaveGame@@QEAAXPEAUArg@2@@Z",
+"symbol":"?CombatViewControllerPath_SaveGame@CombatViewControllerPath@ns_CombatViewControllerPath_SaveGame@@QEAAXPEAUBGSSaveGameBuffer@2@@Z",
 "size":43
 },
 {
 "address":"0x1409bcb50",
-"symbol":"?LoadGame@CombatViewControllerPath@ns_CombatViewControllerPath_LoadGame@@QEAAXPEAULoadBuffer@2@@Z",
+"symbol":"?LoadGame@CombatViewControllerPath@ns_CombatViewControllerPath_LoadGame@@QEAAXPEAUBGSLoadGameBuffer@2@@Z",
 "size":106
 },
 {
@@ -289136,7 +289136,7 @@
 },
 {
 "address":"0x1409bced0",
-"symbol":"?CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath@ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath@@YAXPEBUStateHandle@1@AEBVCombatPathStateChangeEvent@@@Z",
+"symbol":"?CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath@ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath@@YAXPEBUCombatPtr@1@AEBVCombatPathStateChangeEvent@@@Z",
 "size":77
 },
 {
@@ -289534,11 +289534,11 @@
 "?AITimer_LoadGame@ns_CombatViewControllerGlance_LoadGame@@YAXPEAX0@Z":"0x140e8f110",
 "?AITimer_LoadGame@ns_CombatViewControllerPath_LoadGame@@YAXPEAUAITimer@1@PEAULoadBuffer@1@@Z":"0x140e8f110",
 "?AITimer_LoadGame@ns_CombatViewControllerPath_LoadGame@@YAXPEAUSavedPath@1@PEAULoadBuffer@1@@Z":"0x140e8f110",
-"?AITimer_LoadGame@ns_CombatViewControllerPath_LoadGame@@YAXPEAVAITimer@@PEAULoadBuffer@1@@Z":"0x140e8f110",
+"?AITimer_LoadGame@ns_CombatViewControllerPath_LoadGame@@YAXPEAVAITimer@@PEAUBGSLoadGameBuffer@1@@Z":"0x140e8f110",
 "?AITimer_SaveGame@ns_CombatBlackboardMember_CombatBlackboardMemberBase_AITimer_SaveObject@@YAXPEAX00@Z":"0x140e8f060",
 "?AITimer_SaveGame@ns_CombatViewControllerPath_SaveGame@@YAXPEAUAITimer@1@PEAUArg@1@@Z":"0x140e8f060",
 "?AITimer_SaveGame@ns_CombatViewControllerPath_SaveGame@@YAXPEAUMember@1@PEAUArg@1@@Z":"0x140e8f060",
-"?AITimer_SaveGame@ns_CombatViewControllerPath_SaveGame@@YAXPEAVAITimer@@PEAUArg@1@@Z":"0x140e8f060",
+"?AITimer_SaveGame@ns_CombatViewControllerPath_SaveGame@@YAXPEAVAITimer@@PEAUBGSSaveGameBuffer@1@@Z":"0x140e8f060",
 "?AITimer_fTimer@ns_CombatBlackboard_Set_AITimer_float@@3MA":"0x145ac7a08",
 "?AITimer_fTimer@ns_CombatViewControllerGlance_ctor_NiPoint3@@3MA":"0x145ac7a08",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
@@ -289558,7 +289558,7 @@
 "?AutoRegisterFactory_vftable_CombatViewControllerPath@ns_AutoRegisterCombatObject_CombatViewControllerPath_ctor@@3DA":"0x142d10710",
 "?AutoRegisterFactory_vftable_CombatViewControllerStandard@ns_AutoRegisterCombatObject_CombatViewControllerStandard_ctor@@3DA":"0x142d10610",
 "?BGSLoadGameBuffer_LoadDataEndian@ns_CombatViewControllerGlance_LoadGame@@YAXPEAX0II@Z":"0x140d06e20",
-"?BGSLoadGameBuffer_LoadDataEndian@ns_CombatViewControllerPath_LoadGame@@YAXPEAULoadBuffer@1@PEAXII@Z":"0x140d06e20",
+"?BGSLoadGameBuffer_LoadDataEndian@ns_CombatViewControllerPath_LoadGame@@YAXPEAUBGSLoadGameBuffer@1@PEAXII@Z":"0x140d06e20",
 "?BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5@ns_CombatViewControllerGlance_LoadGame@@YAXPEAX0@Z":"0x140009f10",
 "?BSCRC32_GenerateCRC_2@ns_AutoRegisterCombatObject_CombatTunnelPathController_ctor@@YAXPEAIIH@Z":"0x141b107a0",
 "?BSCRC32_GenerateCRC_2@ns_AutoRegisterCombatObject_CombatViewControllerGlance_ctor@@YAXPEAIIH@Z":"0x141b107a0",
@@ -289791,7 +289791,7 @@
 "?CombatEvent_GenerateEventID_uiEventTypeCounter@ns_init_CombatEventT_CombatPathTeleportEvent_uiEventID_CombatTunnelPath@@3IA":"0x145a594e0",
 "?CombatEvent_GenerateEventID_uiEventTypeCounter@ns_init_CombatEventT_CombatSuppressiveFireRequest_uiEventID_CombatTacticalUtilities@@3IA":"0x145a594e0",
 "?CombatFlagsT_int_LoadGame@ns_CombatViewControllerGlance_LoadGame@@YAXPEAX0@Z":"0x1408ab020",
-"?CombatFlagsT_int_LoadGame@ns_CombatViewControllerPath_LoadGame@@YAXPEAUSavedHandle@1@PEAULoadBuffer@1@@Z":"0x1408ab020",
+"?CombatFlagsT_int_LoadGame@ns_CombatViewControllerPath_LoadGame@@YAXPEAUSavedHandle@1@PEAUBGSLoadGameBuffer@1@@Z":"0x1408ab020",
 "?CombatObjectBase_GenerateClassType@@YAIPEBX@Z":"0x14108a550",
 "?CombatObjectBase_GenerateClassType@ns_AutoRegisterCombatObject_CombatTunnelPathController_ctor@@YAIPEBD@Z":"0x14108a550",
 "?CombatObjectBase_GenerateClassType@ns_AutoRegisterCombatObject_CombatViewControllerGlance_ctor@@YAIPEBD@Z":"0x14108a550",
@@ -289812,14 +289812,14 @@
 "?CombatObjectBase_dtor@ns_CombatViewControllerGlance_scalar_deleting_dtor@@YAXPEAX@Z":"0x14108a530",
 "?CombatObjectBase_dtor@ns_CombatViewController_scalar_deleting_dtor@@YAXPEAUCombatViewController@1@@Z":"0x14108a530",
 "?CombatObjectT_LoadGame_CombatObject@ns_CombatViewControllerGlance_LoadGame@@YAXPEAX0@Z":"0x14108b4c0",
-"?CombatObjectT_LoadGame_CombatObject@ns_CombatViewControllerPath_LoadGame@@YAXPEAUCombatViewControllerPath@1@PEAULoadBuffer@1@@Z":"0x14108b4c0",
+"?CombatObjectT_LoadGame_CombatObject@ns_CombatViewControllerPath_LoadGame@@YAXPEAUCombatViewControllerPath@1@PEAUBGSLoadGameBuffer@1@@Z":"0x14108b4c0",
 "?CombatPathMovementMessageEvent_local_static_guard@ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType@@3IA":"0x145a5d188",
 "?CombatPathMovementMessageEvent_uiclassType@ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType@@3IA":"0x145a5d184",
 "?CombatPathTeleportEvent_GetClassType_local_static_guard@ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType@@3IA":"0x145a5d180",
 "?CombatPathTeleportEvent_GetClassType_local_static_guard@ns_CombatPathTeleportEvent_GetClassType@@3IA":"0x145a5d180",
 "?CombatPathTeleportEvent_GetClassType_uiType@ns_CombatPathMovementMessageEvent_CombatPathTeleportEvent_GetClassType@@3IA":"0x145a5d17c",
 "?CombatPathTeleportEvent_GetClassType_uiType@ns_CombatPathTeleportEvent_GetClassType@@3IA":"0x145a5d17c",
-"?CombatPtr_GetObjectA@ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath@@YAPEAUTransitionState@1@PEBUStateHandle@1@@Z":"0x1409b3c20",
+"?CombatPtr_GetObjectA@ns_CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath@@YAPEAUTransitionState@1@PEBUCombatPtr@1@@Z":"0x1409b3c20",
 "?CombatPtr_ctor@ns_CombatDelegateUtilities_CombatDelegateFactory1_CreateDelegate_CombatViewControllerPath@@YAXPEAX@Z":"0x1409b3be0",
 "?CombatPtr_ctor@ns_CombatDelegate_void_cdecl_CombatPathTeleportEvent_ctor@@YAPEAUObject@1@PEAU21@_K@Z":"0x1409b3be0",
 "?CombatPtr_ctor@ns_CombatViewControllerPath_ctor@@YAXPEAX0@Z":"0x1409b3be0",
@@ -289860,7 +289860,7 @@
 "?CombatViewController_GetClassType_local_static_guard@ns_CombatViewController_GetObjectType@@3IA":"0x145a5d1f4",
 "?CombatViewController_GetClassType_uiclassType@ns_CombatViewController_GetClassType@@3IA":"0x145a5d1f0",
 "?CombatViewController_GetClassType_uiclassType@ns_CombatViewController_GetObjectType@@3IA":"0x145a5d1f0",
-"?CombatViewController_SaveGame@ns_CombatViewControllerPath_SaveGame@@YAXPEAUCombatViewControllerPath@1@PEAUArg@1@@Z":"0x1409bbec0",
+"?CombatViewController_SaveGame@ns_CombatViewControllerPath_SaveGame@@YAXPEAUCombatViewControllerPath@1@PEAUBGSSaveGameBuffer@1@@Z":"0x1409bbec0",
 "?CombatViewController_SaveGame@ns_CombatViewControllerPath_SaveGame@@YAXPEAUOwner@1@PEAUArg@1@@Z":"0x1409bbec0",
 "?CombatViewController_vftable@ns_CombatViewControllerGlance_dtor@@3QBEB":"0x142d10448",
 "?CombatViewController_vftable@ns_CombatViewControllerGlance_scalar_deleting_dtor@@3PEAXEA":"0x142d10448",

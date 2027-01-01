@@ -49471,7 +49471,7 @@
 },
 {
 "address":"0x1422f39a0",
-"symbol":"?Scaleform_HeapPT_SysAllocWrapper_Alloc@@YAXPEAUCounter@@_K@Z",
+"symbol":"?Scaleform_HeapPT_SysAllocWrapper_Alloc@@YAXPEAUSysAllocWrapper@HeapPT@Scaleform@@_K@Z",
 "size":21
 },
 {
@@ -61747,7 +61747,7 @@
 "functions":[
 {
 "address":"0x14233a970",
-"symbol":"??0SlotPool@@QEAA@PEAUPoolOwner@@@Z",
+"symbol":"??0SlotPool@@QEAA@PEAUProfileViews@Render@Scaleform@@@Z",
 "size":170
 }
 ],
@@ -182560,7 +182560,7 @@
 },
 {
 "address":"0x1406d5640",
-"symbol":"?BGSProcedureFleeExecState_InitLoadGame@BGSProcedureFleeExecState@ns_BGSProcedureFleeExecState_InitLoadGame@@QEAAXPEAUArg@2@@Z",
+"symbol":"?BGSProcedureFleeExecState_InitLoadGame@BGSProcedureFleeExecState@ns_BGSProcedureFleeExecState_InitLoadGame@@QEAAXPEAUBGSLoadFormBuffer@2@@Z",
 "size":21
 },
 {

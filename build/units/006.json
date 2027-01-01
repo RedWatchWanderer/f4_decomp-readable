@@ -154381,7 +154381,7 @@
 },
 {
 "address":"0x140cd9e60",
-"symbol":"?SaveGameSizeToFile@ns_SaveGameSizeToFile@@YAXPEAUByteWriter@1@II@Z",
+"symbol":"?SaveGameSizeToFile@ns_SaveGameSizeToFile@@YAXPEAUBGSSaveLoadFile@1@II@Z",
 "size":95
 },
 {
@@ -154503,7 +154503,7 @@
 "?BGSSaveLoadFile_Read@ns_BGSSaveLoadFile_Read@@YAXPEAD@Z":"0x140cda3e0",
 "?BGSSaveLoadFile_Read@ns_LoadGameDataFromFileFunction@@YAXXZ":"0x140cda3e0",
 "?BGSSaveLoadFile_Write@ns_SaveGameDataToFileFunction@@YAXXZ":"0x140cda410",
-"?BGSSaveLoadFile_Write@ns_SaveGameSizeToFile@@YAXPEAUByteWriter@1@PEBXI@Z":"0x140cda410",
+"?BGSSaveLoadFile_Write@ns_SaveGameSizeToFile@@YAXPEAUBGSSaveLoadFile@1@PEBXI@Z":"0x140cda410",
 "?BGSSaveLoadFile_Write@ns_SaveGameStringToFile@@YAXPEAXPEBXI@Z":"0x140cda410",
 "?BGSSaveLoadFormIDMap_AddFormID@ns_BGSSaveLoadFormIDMap_ctor@@YAXPEAUObject@1@H@Z":"0x140cdb160",
 "?BGSSaveLoadGame_SaveGameWarningFunction@@YAXPEAULog@@PEBDPEAD@Z":"0x140cde3d0",
@@ -239244,7 +239244,7 @@
 },
 {
 "address":"0x1413b42a0",
-"symbol":"?BSScript_NativeFunction1_StubHandler_CallStub_BGSRefCollectionAlias_TESObjectREFR_0_BGSBGSRefCollectionAliasBi@ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSRefCollectionAlias_TESObjectREFR_0_BGSBGSRefCollectionAliasBi@@YA_NAEAUBSScript_Variable@1@P6APEAUReturn_1413b42a0@1@PEAUIVirtualMachine_1413b42a0@1@IPEAUSelf_1413b42a0@1@I@ZIPEAUVirtualMachine_1413b42a0@1@I0@Z",
+"symbol":"?BSScript_NativeFunction1_StubHandler_CallStub_BGSRefCollectionAlias_TESObjectREFR_0_BGSBGSRefCollectionAliasBi@ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSRefCollectionAlias_TESObjectREFR_0_BGSBGSRefCollectionAliasBi@@YA_NAEAUBSScript_Variable@1@P6APEAUReturn_1413b42a0@1@PEAUIVirtualMachine_1413b42a0@1@IPEAUSelf_1413b42a0@1@I@ZIPEAUVirtualMachine@Internal@BSScript@1@I0@Z",
 "size":151
 }
 ],

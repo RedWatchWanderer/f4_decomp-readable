@@ -23578,7 +23578,7 @@
 "functions":[
 {
 "address":"0x141bc43c0",
-"symbol":"?CreateClone@NiIntegersExtraData@@QEAAPEAU1@AEAUClone@@@Z",
+"symbol":"?CreateClone@NiIntegersExtraData@@QEAAPEAU1@AEAUNiCloningProcess@@@Z",
 "size":209
 }
 ],
@@ -23591,7 +23591,7 @@
 "??_7NiIntegersExtraData@@6B@":"0x142e17dd8",
 "??_7NiIntegersExtraData@ns_NiIntegersExtraData_CreateClone@@6B@":"0x142e17dd8",
 "?BSGeometrySegmentData_CopyMembers@Ctor_BSGeometrySegmentData_ctor@ns_BSSegmentedTriShape_CreateClone@@QEAAXPEAU12@PEAUClone@2@@Z":"0x141b9bcb0",
-"?CopyMembers@NiIntegersExtraData@@QEAAXPEAU1@PEAUClone@@@Z":"0x141bc44a0",
+"?CopyMembers@NiIntegersExtraData@@QEAAXPEAU1@PEAUNiCloningProcess@@@Z":"0x141bc44a0",
 "?CopyMembers@NiIntegersExtraData@ns_NiIntegersExtraData_CreateClone@@QEAAXPEAU12@PEAUClone@2@@Z":"0x141bc44a0",
 "?CreateClone@BSSegmentedTriShape@ns_BSSegmentedTriShape_CreateClone@@QEAAPEAU12@AEAUClone@2@@Z":"0x141bc4f90",
 "?MemoryManager_Allocate@Heap@@QEAAPEAX_KI_N@Z":"0x141b0efd0",
@@ -51409,7 +51409,7 @@
 },
 {
 "address":"0x141c66540",
-"symbol":"?NiMeshPSysData_RegisterStreamables@ns_NiMeshPSysData_RegisterStreamables@@YA_NPEAUNiMeshPSysData@1@PEAVBinaryStream@1@@Z",
+"symbol":"?NiMeshPSysData_RegisterStreamables@ns_NiMeshPSysData_RegisterStreamables@@YA_NPEAUNiMeshPSysData@1@PEAVNiStream@1@@Z",
 "size":68
 },
 {
@@ -51434,7 +51434,7 @@
 },
 {
 "address":"0x141c67000",
-"symbol":"?NiMeshPSysData_ProcessClone@@YAXPEAUGraphHolder@@PEAX@Z",
+"symbol":"?NiMeshPSysData_ProcessClone@@YAXPEAUNiMeshPSysData@@PEAX@Z",
 "size":51
 },
 {
@@ -51673,7 +51673,7 @@
 "?NiPSysData_IsEqual@ns_NiMeshPSysData_IsEqual@@YA_NPEBUMeshParticleData@1@0@Z":"0x141c63fc0",
 "?NiPSysData_LinkObject@ns_NiMeshPSysData_LinkObject@@YA_KXZ":"0x141c63f40",
 "?NiPSysData_RegisterStreamables@ns_NiMeshPSysData_RegisterStreamables@@YA_NPEAUMeshParticleData@1@PEAVBinaryStream@1@@Z":"0x141c63f50",
-"?NiPSysData_RegisterStreamables@ns_NiMeshPSysData_RegisterStreamables@@YA_NPEAUNiMeshPSysData@1@PEAVBinaryStream@1@@Z":"0x141c63f50",
+"?NiPSysData_RegisterStreamables@ns_NiMeshPSysData_RegisterStreamables@@YA_NPEAUNiMeshPSysData@1@PEAVNiStream@1@@Z":"0x141c63f50",
 "?NiPSysData_ResolveAddedParticles@ns_NiMeshPSysData_ResolveAddedParticles@@YAXPEAVNiMeshPSysData@1@@Z":"0x141c644a0",
 "?NiPSysData_SaveBinary@ns_NiMeshPSysData_SaveBinary@@YAXPEAUNiMeshPSysData@1@PEAUNiStream@1@@Z":"0x141c63f60",
 "?NiPSysData_ctor@ns_NiMeshPSysData_ctor@@YAXPEAUNiMeshPSysData@1@@Z":"0x141c645a0",

@@ -56,18 +56,20 @@ BSScript_Variable* BSScript_ArrayWrapper_float_QVariable(void* self, BSScript_Va
 // @f4 0x141444a30  bsscript/bsscriptarraywrapper.h:67
 namespace ns_BSScript_ArrayWrapper_BGSLocationRefType_QVariable {
 // src: modding community (BSScript::Variable: a 64-bit type word, then the value)
-struct LocalVariable {
+namespace BSScript {
+struct Variable {
     union {
         unsigned long long type;
         unsigned int typeLow;
     };
     void* uiValue;  // 08
 };
+}
 
 void BSScript_Variable_Assign(void* target, const void* source);
 
 // src: reasoned; builds an empty variable in *result, assigns the source into it and returns result. Name unknown.
-LocalVariable* BSScript_ArrayWrapper_BGSLocationRefType_QVariable(const void* source, LocalVariable* result)
+BSScript::Variable* BSScript_ArrayWrapper_BGSLocationRefType_QVariable(const void* source, BSScript::Variable* result)
 {
     result->type = 0;
     result->typeLow = 0;
@@ -80,18 +82,20 @@ LocalVariable* BSScript_ArrayWrapper_BGSLocationRefType_QVariable(const void* so
 // @f4 0x141444a60  bsscript/bsscriptarraywrapper.h:67
 namespace ns_BSScript_ArrayWrapper_TESObjectREFR_QVariable {
 // src: modding community (BSScript::Variable: a 64-bit type word, then the value)
-struct LocalVariable {
+namespace BSScript {
+struct Variable {
     union {
         unsigned long long type;
         unsigned int typeLow;
     };
     void* uiValue;  // 08
 };
+}
 
 void BSScript_Variable_Assign(void* target, const void* source);
 
 // src: reasoned; builds an empty variable in *result, assigns the source into it and returns result (a second copy). Name unknown.
-LocalVariable* BSScript_ArrayWrapper_TESObjectREFR_QVariable(const void* source, LocalVariable* result)
+BSScript::Variable* BSScript_ArrayWrapper_TESObjectREFR_QVariable(const void* source, BSScript::Variable* result)
 {
     result->type = 0;
     result->typeLow = 0;
@@ -512,7 +516,7 @@ bool __fastcall CheckSlot(void* akVar) {
 
 // @f4 0x141445040  bsscript/bsscripttypetraitsobject.inl:383
 namespace ns_BSScript_TypeTraits_TESForm_TypeMatches_BGSTESObjectREFRBindings {
-struct ScriptObject;
+struct BSScript_Object;
 
 struct IObjectHandlePolicy
 {
@@ -523,8 +527,8 @@ struct IObjectHandlePolicy
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 int BSScript_TypeInfo_GetRawType();
-ScriptObject** BSScript_Variable_AsObjectReference(void* a1);
-uint64_t BSScript_Object_GetHandle(ScriptObject* object);
+BSScript_Object** BSScript_Variable_AsObjectReference(void* a1);
+uint64_t BSScript_Object_GetHandle(BSScript_Object* object);
 
 // Checks a VM flag, then asks the VM to validate the handle of the script object.
 bool BSScript_TypeTraits_TESForm_TypeMatches_BGSTESObjectREFRBindings(void* akVar, BSScript::IVirtualMachine&)
@@ -532,7 +536,7 @@ bool BSScript_TypeTraits_TESForm_TypeMatches_BGSTESObjectREFRBindings(void* akVa
     bool bisObj = (BSScript_TypeInfo_GetRawType() == BSScript::TypeInfo_RawType::OBJECT);
     if (bisObj)
     {
-        ScriptObject* object = *BSScript_Variable_AsObjectReference(akVar);
+        BSScript_Object* object = *BSScript_Variable_AsObjectReference(akVar);
         bisObj = object && BSScript_Object_pHandlePolicy->HandleIsType(0, BSScript_Object_GetHandle(object));
     }
     if (!bisObj)
@@ -543,7 +547,7 @@ bool BSScript_TypeTraits_TESForm_TypeMatches_BGSTESObjectREFRBindings(void* akVa
 
 // @f4 0x1414450a0  game/script/BGSGameScriptInventoryObj.h:136
 namespace ns_BSScript_TypeTraits_GameScript_FormOrInventoryObj_TypeMatches {
-struct ScriptObject;
+struct BSScript_Object;
 
 struct IObjectHandlePolicy
 {
@@ -554,8 +558,8 @@ struct IObjectHandlePolicy
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 int BSScript_TypeInfo_GetRawType();
-ScriptObject** BSScript_Variable_AsObjectReference(void* a1);
-uint64_t BSScript_Object_GetHandle(ScriptObject* object);
+BSScript_Object** BSScript_Variable_AsObjectReference(void* a1);
+uint64_t BSScript_Object_GetHandle(BSScript_Object* object);
 
 // Checks a VM flag, then asks the VM to validate the handle of the script object.
 bool BSScript_TypeTraits_GameScript_FormOrInventoryObj_TypeMatches(void* aVar, BSScript::IVirtualMachine& arVM)
@@ -563,7 +567,7 @@ bool BSScript_TypeTraits_GameScript_FormOrInventoryObj_TypeMatches(void* aVar, B
     bool result = (BSScript_TypeInfo_GetRawType() == BSScript::TypeInfo_RawType::OBJECT);
     if (result)
     {
-        ScriptObject* object = *BSScript_Variable_AsObjectReference(aVar);
+        BSScript_Object* object = *BSScript_Variable_AsObjectReference(aVar);
         result = object && BSScript_Object_pHandlePolicy->HandleIsType(0, BSScript_Object_GetHandle(object));
     }
     if (!result)

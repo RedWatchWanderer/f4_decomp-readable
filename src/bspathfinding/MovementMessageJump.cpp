@@ -190,7 +190,7 @@ uint32_t MovementMessageJump_GetClassType()
 
 // @f4 0x142538b60  bspathfinding/MovementMessageJump.cpp:79
 // Virtual interface so Slot1 sits at vtable+8 and Slot10 at +0x50 (Q5 flagged).
-class LocalV {
+class BSPathingStreamWrite {
 public:
     virtual void Slot0();
     virtual void Slot1(float);
@@ -214,10 +214,10 @@ public:
     float fJumpHeight;
     uint8_t ClampJumpDistance;
 
-    void MovementMessageJump_Write(LocalV* p2);
+    void MovementMessageJump_Write(BSPathingStreamWrite* p2);
 };
 
-void Cls::MovementMessageJump_Write(LocalV* arStream)
+void Cls::MovementMessageJump_Write(BSPathingStreamWrite* arStream)
 {
     arStream->Slot1(fJumpHeight);
     arStream->Slot10((uint32_t)ClampJumpDistance);

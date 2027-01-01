@@ -167,13 +167,17 @@ void Scaleform_HeapPT_SysAllocGranulator_Alloc(SysAllocGranulator* apArg1)
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_Alloc
 
 // @f4 0x1422f39a0  Scaleform/kernel/heappt/HeapPT_Root.cpp:210
-struct Counter
+namespace Scaleform {
+namespace HeapPT {
+struct SysAllocWrapper
 {
     uint8_t unk000[0x148];
     void* listener;
     uint8_t unk150[0x10];
     uint64_t counter;
 };
+}
+}
 
 struct Listener
 {
@@ -184,7 +188,7 @@ struct Listener
     virtual void unk20();
 };
 
-void Scaleform_HeapPT_SysAllocWrapper_Alloc(Counter* self, uint64_t amount)
+void Scaleform_HeapPT_SysAllocWrapper_Alloc(Scaleform::HeapPT::SysAllocWrapper* self, uint64_t amount)
 {
     self->counter += amount;
     Listener* listener = (Listener*)self->listener;

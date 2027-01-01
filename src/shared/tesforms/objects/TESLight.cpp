@@ -805,7 +805,7 @@ void* FindOrCreateNodeByName(void* apModel, void* arName)
 
 // @f4 0x140322460  shared/tesforms/objects/TESLight.cpp:830
 namespace ns_TESLight_lambda_94a5d1d5_operator_call {
-struct SceneObject;
+struct NiNode;
 struct LoadedNode;
 struct ResourceName;
 struct LoadContext;
@@ -829,9 +829,9 @@ struct NodeVisitor
     ContextProvider* const* apModel;
 };
 
-LoadedNode* BSConnectPoint_FindOrCreateNode(SceneObject*, ResourceName*, const char*, LoadContext*, void*);
+LoadedNode* BSConnectPoint_FindOrCreateNode(NiNode*, ResourceName*, const char*, LoadContext*, void*);
 
-uint32_t TESLight_lambda_94a5d1d5_operator_call(NodeVisitor* visitor, SceneObject* apNode)
+uint32_t TESLight_lambda_94a5d1d5_operator_call(NodeVisitor* visitor, NiNode* apNode)
 {
     uint32_t result = 0;
     if (apNode)
@@ -1233,21 +1233,21 @@ ConcreteFormFactory<TESObjectLIGH, 34>::~ConcreteFormFactory()
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BSLight {
     virtual void reset();
     virtual void deleteSelf(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSLight* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSLight_operator_assign_TESLight(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSLight_operator_assign_TESLight(RefCell42a* self, BSLight* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSLight* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {

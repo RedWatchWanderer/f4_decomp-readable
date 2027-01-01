@@ -233066,7 +233066,7 @@
 },
 {
 "address":"0x1402d1510",
-"symbol":"?TESFile_GetChunkDataStructStream_BGSDamageType_Data@ns_TESFile_GetChunkDataStructStream_BGSDamageType_Data@@YA_NPEAUPluginFile@1@PEAUData@1@@Z",
+"symbol":"?TESFile_GetChunkDataStructStream_BGSDamageType_Data@ns_TESFile_GetChunkDataStructStream_BGSDamageType_Data@@YA_NPEAUTESFile@1@PEAUData@1@@Z",
 "size":242
 },
 {
@@ -233210,7 +233210,7 @@
 "?BGSMod_Attachment_FirstPersonSuffix@ns_atexit_BGSMod_Attachment_FirstPersonSuffix@@3DA":"0x1458e3068",
 "?BGSMod_Attachment_HighResLODSuffix@ns_atexit_BGSMod_Attachment_HighResLODSuffix@@3DA":"0x1458e3070",
 "?BGSMod_Attachment_iDefaultObjectModKeywordChance@ns_atexit_BGSMod_Attachment_iDefaultObjectModKeywordChance@@3USetting@1@A":"0x1436e2170",
-"?BGSMod_Template_Items_Load@BGSObjectTemplate@ns_BGSDamageType_Load@@QEAAXPEAVTESFile@2@@Z":"0x140051400",
+"?BGSMod_Template_Items_Load@Items@Template@BGSMod@ns_BGSDamageType_Load@@QEAAXPEAVTESFile@4@@Z":"0x140051400",
 "?BSCRC32_GenerateCRC_2@ns_init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef@@YAXPEAIIH@Z":"0x141b107a0",
 "?BSCRC32_GenerateCRC_2@ns_init_registerBGSSoundDescriptorCompound_BGSCompoundSoundDef@@YAXPEAIIH@Z":"0x141b107a0",
 "?BSCRC32_GenerateCRC_char_ForceCaseMode@ns_init_registerBGSSoundDescriptorCompound_BGSAutoWeaponSoundDef@@YAXPEAIPEBDHH@Z":"0x141b10470",
@@ -233475,7 +233475,7 @@
 "?TESFile_GetChunkDataStructStream_BGSDamageType_Data@ns_BGSDamageType_Load@@YAXPEAVTESFile@1@PEAUDamageTypeData@1@@Z":"0x1402d1510",
 "?TESFile_GetChunkDataStructStream_BGSDamageType_Data@ns_BGSDamageType_Load@@YAXPEAVTESFile@1@PEAUData@1@@Z":"0x1402d1510",
 "?TESFile_GetChunkDataStructStream_OLD_Data@ns_BGSDamageType_Load@@YAXPEAVTESFile@1@PEAUOLD_Data@1@@Z":"0x1402d1610",
-"?TESFile_GetChunkData_uint@ns_TESFile_GetChunkDataStructStream_BGSDamageType_Data@@YA_NPEAUPluginFile@1@PEAXI@Z":"0x1401317f0",
+"?TESFile_GetChunkData_uint@ns_TESFile_GetChunkDataStructStream_BGSDamageType_Data@@YA_NPEAUTESFile@1@PEAXI@Z":"0x1401317f0",
 "?TESForm_AddCompileIndex@ns_BGSDamageType_InitItemImpl@@YAXAEAIPEAX@Z":"0x1401549f0",
 "?TESForm_AddCompileIndex@ns_TESForm_InitItemTT_MagicItem_TESForm_DefaultFormIDResolver_MagicItem@@YAXAEAIPEAVTESFile@1@@Z":"0x1401549f0",
 "?TESForm_GetFile@TESForm@ns_BGSDamageType_InitItemImpl@@QEAAPEAXH@Z":"0x140153690",

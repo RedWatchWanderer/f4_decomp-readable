@@ -20710,7 +20710,7 @@
 },
 {
 "address":"0x141e9e4d0",
-"symbol":"?hclObjectSpaceSkinPNTBOperator_getBufferUsage@@YAXPEBUObjectSpaceSkinOperator@@PEAUSkinAccessTracker@@@Z",
+"symbol":"?hclObjectSpaceSkinPNTBOperator_getBufferUsage@@YAXPEBUObjectSpaceSkinOperator@@PEAUhclBufferUsageTracker@@@Z",
 "size":118
 },
 {
@@ -21055,7 +21055,7 @@
 "?hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu@ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_2@@YAXPEAX000HPEAD@Z":"0x141fb4ca0",
 "?hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu@ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_3@@YAXPEAX000HPEAD@Z":"0x141fb4ca0",
 "?hclObjectSpaceDeformer_buildCompositeMatricesSubsetCpu@ns_hclObjectSpaceSkinOperator_executeCpu_hclObjectSpaceSkinPNTBOperatorCpu_4@@YAXPEAX000HPEAD@Z":"0x141fb4ca0",
-"?hclObjectSpaceDeformer_flagVerticesWritten@@YAXPEBUSkinBatchLists@@PEAUSkinAccessTracker@@HI@Z":"0x141fb2930",
+"?hclObjectSpaceDeformer_flagVerticesWritten@@YAXPEBUSkinBatchLists@@PEAUhclBufferUsageTracker@@HI@Z":"0x141fb2930",
 "?hclObjectSpaceDeformer_flagVerticesWritten@ns_hclObjectSpaceSkinPNTBOperator_getBufferUsage@@YAXPEBUSkinBatchLists@1@PEAUSkinAccessTracker@1@HI@Z":"0x141fb2930",
 "?hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPNTB_PackedBlockData_FloatComponent@ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_FloatComponent@@YAXPEAX0PEADPEAUOutput@@@Z":"0x141ea5fd0",
 "?hclObjectSpaceDeformer_objectSpaceDeformCpu_LocalBlockPNTB_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNT@ns_hclObjectSpaceSkinOperator_executeCpu_LocalBlockPNTB_PackedBlockData_SIMDComponent_hclObjectSpaceSkinPNTBOpera@@YAXPEAX0PEADPEAUOutput@@@Z":"0x141ea6ea0",

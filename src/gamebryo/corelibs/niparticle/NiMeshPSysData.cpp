@@ -375,7 +375,7 @@ void NiMeshPSysData_LinkObject(NiMeshPSysData* self, uint64_t kStream)
 
 // @f4 0x141c66540  gamebryo/corelibs/niparticle/NiMeshPSysData.cpp:266
 namespace ns_NiMeshPSysData_RegisterStreamables {
-class BinaryStream;
+class NiStream;
 class NiNode {
 public:
     virtual void Slot0();
@@ -407,7 +407,7 @@ public:
     virtual void CreateClone();
     virtual void LoadBinary();
     virtual void LinkObject();
-    virtual bool RegisterStreamables(BinaryStream* stream);
+    virtual bool RegisterStreamables(NiStream* stream);
 };
 
 struct NiMeshPSysData {
@@ -415,9 +415,9 @@ struct NiMeshPSysData {
     NiNode* m_spParticleMeshes;
 };
 
-extern bool NiPSysData_RegisterStreamables(NiMeshPSysData* particles, BinaryStream* stream);
+extern bool NiPSysData_RegisterStreamables(NiMeshPSysData* particles, NiStream* stream);
 
-bool NiMeshPSysData_RegisterStreamables(NiMeshPSysData* particles, BinaryStream* kStream)
+bool NiMeshPSysData_RegisterStreamables(NiMeshPSysData* particles, NiStream* kStream)
 {
     if (!NiPSysData_RegisterStreamables(particles, kStream))
         return false;
@@ -739,13 +739,13 @@ struct GraphManager
     virtual void ProcessClone(void* arg);  // 0x100
 };
 
-struct GraphHolder
+struct NiMeshPSysData
 {
     uint8_t m_auPad00[0xb0];
     GraphManager* m_spParticleMeshes;  // 0xb0
 };
 
-void NiMeshPSysData_ProcessClone(GraphHolder* self, void* arg)
+void NiMeshPSysData_ProcessClone(NiMeshPSysData* self, void* arg)
 {
     NiObject_ProcessClone(self, arg);
     self->m_spParticleMeshes->ProcessClone(arg);

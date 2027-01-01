@@ -5202,7 +5202,7 @@
 },
 {
 "address":"0x141b1b5b0",
-"symbol":"?BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify@BSTEventSource_BSTGlobalEvent_KillSDMEvent@ns_BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify@@QEAAXPEBVUnknownEvent@2@@Z",
+"symbol":"?BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify@BSTEventSource_BSTGlobalEvent_KillSDMEvent@ns_BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify@@QEAAXPEBVKillSDMEvent@BSTGlobalEvent@2@@Z",
 "size":753
 }
 ],
@@ -134415,7 +134415,7 @@
 },
 {
 "address":"0x1422e7290",
-"symbol":"?BSScaleformRenderer_GetTextureManager@@YAXPEAUObj@@@Z",
+"symbol":"?BSScaleformRenderer_GetTextureManager@@YAXPEAUBSScaleformRenderer@@@Z",
 "size":14
 },
 {

@@ -530,11 +530,11 @@ void BGSAttachParentArray::CopyComponent(BaseFormComponent* apCopyFC, TESForm* a
 
 // @f4 0x140047980  shared/formcomponents/BGSAttachParentArray.cpp:46
 namespace ns_FindGroupForParent {
-struct Form;
+struct BGSKeyword;
 
 struct BSTTuple_BGSKeyword_ptr_unsigned_int
 {
-    const Form* First;
+    const BGSKeyword* First;
     uint32_t Second;
 };
 
@@ -545,7 +545,7 @@ struct FormValues
     uint32_t allocatorFlags;
     uint32_t count;
 
-    uint32_t FindIndex(const Form* form) const
+    uint32_t FindIndex(const BGSKeyword* form) const
     {
         const uint32_t missing = UINT32_MAX;
         uint32_t found = missing;
@@ -569,7 +569,7 @@ struct FormValues
     }
 };
 
-uint32_t FindGroupForParent(const Form* apParent, const FormValues* apArray)
+uint32_t FindGroupForParent(const BGSKeyword* apParent, const FormValues* apArray)
 {
     uint32_t value = 0;
     if (apParent && apArray)

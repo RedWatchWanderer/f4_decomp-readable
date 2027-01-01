@@ -10515,7 +10515,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<ReleaseMuzzleFlashFunc
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_8f8fe562
 
 // @f4 0x140e8a880  game/ai/AIProcess.h:1438
-struct LocalS {
+struct AIProcess {
     uint64_t pMiddleLow;
     void* pMiddleHigh;
 };
@@ -10541,7 +10541,7 @@ struct BSSpinLockGuard {
 
 extern uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3b6c30c(void* a1, Pair16* a2);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_92ca0823(LocalS* self, bool aeFormType, void* arFunctor) {
+uint32_t AIProcess_ForEachEquippedItem_lambda_92ca0823(AIProcess* self, bool aeFormType, void* arFunctor) {
     BSSpinLock* lock = self->pMiddleHigh ? reinterpret_cast<BSSpinLock*>(reinterpret_cast<uint8_t*>(self->pMiddleHigh) + 0x280) : NULL;
     BSSpinLockGuard guard(lock);
     void* inner = self->pMiddleHigh ? (reinterpret_cast<uint8_t*>(self->pMiddleHigh) + 0x288) : NULL;
