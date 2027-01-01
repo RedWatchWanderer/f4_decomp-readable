@@ -15138,13 +15138,13 @@ struct HighProcessData {
 struct AIProcess {
     uint8_t unk00[0x10];
     HighProcessData* pHigh;       // 0x10
-    void FinishCurrentShout(bool reset);
+    void FinishCurrentShout(bool reset, const char* apErrorMessage);
 };
 
 void BSSoundHandle_Stop(BSSoundHandle* timer);
 void ClearArray_QueuedDialogueType_BSTArrayHeapAllocator(Effect* effect, bool flag);
 
-void AIProcess::FinishCurrentShout(bool abSuccess)
+void AIProcess::FinishCurrentShout(bool abSuccess, const char* apErrorMessage)
 {
     HighProcessData* state = pHigh;
     if (!state)

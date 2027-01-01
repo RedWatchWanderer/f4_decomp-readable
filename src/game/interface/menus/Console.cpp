@@ -416,7 +416,7 @@ void Console::ProcessHotkeyManagerInput()
 namespace ns_Console_GetVMBridge {
 extern void* Console_pVMBridge;
 
-void* Console_GetVMBridge()
+void* Console_GetVMBridge(bool abCreate)
 {
     return Console_pVMBridge;
 }

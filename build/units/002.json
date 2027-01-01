@@ -225987,12 +225987,12 @@
 },
 {
 "address":"0x1427d6ec0",
-"symbol":"?BSShaderManager_ReloadShaders_char@ns_BSShaderManager_ReloadShaders_char@@YAXXZ",
+"symbol":"?BSShaderManager_ReloadShaders_char@ns_BSShaderManager_ReloadShaders_char@@YAXPEBD@Z",
 "size":3
 },
 {
 "address":"0x1427d6ed0",
-"symbol":"?BSShaderManager_RegisterShaderLoader@ns_BSShaderManager_RegisterShaderLoader@@YAXXZ",
+"symbol":"?BSShaderManager_RegisterShaderLoader@ns_BSShaderManager_RegisterShaderLoader@@YAXPEBDPEAVBSReloadShaderI@@@Z",
 "size":3
 },
 {

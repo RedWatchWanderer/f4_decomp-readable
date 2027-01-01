@@ -1181,7 +1181,7 @@ void UIUtils_KillScreenEffects()
 // @f4 0x1412c1220  game/interface/UIUtils.cpp:628
 namespace ns_UIUtils_ShowTrainingMenu {
 // Does nothing (an empty override or callback).
-void UIUtils_ShowTrainingMenu()
+void UIUtils_ShowTrainingMenu(Actor* apTrainer)
 {
 }
 }   // namespace ns_UIUtils_ShowTrainingMenu

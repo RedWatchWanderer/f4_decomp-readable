@@ -402,12 +402,12 @@ struct CombatState {
     uint64_t unk48;
     uint64_t unk50;
     float fLastAttackTimeStamp;
-    void FiredProjectile();
+    void FiredProjectile(Projectile*);
 };
 
 extern float AITimer_fTimer;
 
-void CombatState::FiredProjectile()
+void CombatState::FiredProjectile(Projectile*)
 {
     float temp = AITimer_fTimer;
     *(int*)&fLastAttackTimeStamp = (int)*(int*)&temp;

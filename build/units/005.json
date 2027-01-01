@@ -18755,7 +18755,7 @@
 },
 {
 "address":"0x140eb3c60",
-"symbol":"?PlayerCharacter_SpeakDoneCallback@ns_PlayerCharacter_SpeakDoneCallback@@YAXXZ",
+"symbol":"?PlayerCharacter_SpeakDoneCallback@ns_PlayerCharacter_SpeakDoneCallback@@YAXPEAX_N@Z",
 "size":15
 },
 {
@@ -82527,7 +82527,7 @@
 },
 {
 "address":"0x141277050",
-"symbol":"?HelpMessageManager_Revert@HelpMessageManager@ns_HelpMessageManager_Revert@@QEAAXXZ",
+"symbol":"?HelpMessageManager_Revert@HelpMessageManager@ns_HelpMessageManager_Revert@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
 "size":196
 },
 {
@@ -175609,7 +175609,7 @@
 },
 {
 "address":"0x14125bfb0",
-"symbol":"?Console_GetVMBridge@ns_Console_GetVMBridge@@YAPEAXXZ",
+"symbol":"?Console_GetVMBridge@ns_Console_GetVMBridge@@YAPEAX_N@Z",
 "size":8
 },
 {

@@ -707,7 +707,7 @@ ARCHIVE_TYPE ArchiveManager::GetArchiveTypeFromFileExtension(const char* apExten
 
 // @f4 0x141b5ca80  bssystem/Archive.cpp:196
 // Always false (a trivial override).
-bool ArchiveManager_OutputProfileStats()
+bool ArchiveManager_OutputProfileStats(char* apFileName)
 {
     return false;
 }

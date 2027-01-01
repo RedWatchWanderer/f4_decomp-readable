@@ -23310,7 +23310,7 @@
 },
 {
 "address":"0x14123c610",
-"symbol":"?CombatAIFormulas_CalcChargeDistance@ns_CombatAIFormulas_CalcChargeDistance@@YAMPEAX@Z",
+"symbol":"?CombatAIFormulas_CalcChargeDistance@ns_CombatAIFormulas_CalcChargeDistance@@YAMPEAXPEAVActor@@@Z",
 "size":42
 },
 {
@@ -174354,7 +174354,7 @@
 },
 {
 "address":"0x141024a60",
-"symbol":"?CombatMember_LoadGame@CombatMember@ns_CombatMember_LoadGame@@QEAAXPEAVBGSLoadGameBuffer@2@@Z",
+"symbol":"?CombatMember_LoadGame@CombatMember@ns_CombatMember_LoadGame@@QEAAXPEAVBGSLoadGameBuffer@2@PEAVCombatGroup@@@Z",
 "size":196
 },
 {
@@ -240046,7 +240046,7 @@
 },
 {
 "address":"0x1411e97a0",
-"symbol":"?Find_CombatNavmeshSearchNode@ns_Find_CombatNavmeshSearchNode_ArrayEqualFunctor@@YAIAEBUPathLocations@1@AEBUCombatNavmeshSearchNode@1@I@Z",
+"symbol":"?Find_CombatNavmeshSearchNode@ns_Find_CombatNavmeshSearchNode_ArrayEqualFunctor@@YAIAEBUPathLocations@1@AEBUCombatNavmeshSearchNode@1@IAEBU?$ArrayEqualFunctor@UCombatNavmeshSearchNode@ns_Find_CombatNavmeshSearchNode_ArrayEqualFunctor@@U12@@@@Z",
 "size":536
 }
 ],
@@ -271935,7 +271935,7 @@
 },
 {
 "address":"0x14108cda0",
-"symbol":"?FiredProjectile@CombatState@ns_CombatState_FiredProjectile@@QEAAXXZ",
+"symbol":"?FiredProjectile@CombatState@ns_CombatState_FiredProjectile@@QEAAXPEAVProjectile@@@Z",
 "size":22
 },
 {

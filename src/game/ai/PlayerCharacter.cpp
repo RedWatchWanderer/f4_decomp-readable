@@ -15702,7 +15702,7 @@ struct Type
 
 extern Type* pPlayer;
 
-void PlayerCharacter_SpeakDoneCallback()
+void PlayerCharacter_SpeakDoneCallback(void*, bool)
 {
 	Type* v0 = pPlayer;
 	pPlayer->udfd = pPlayer->udfd & 0xfd;

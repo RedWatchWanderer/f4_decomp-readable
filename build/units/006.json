@@ -43453,7 +43453,7 @@
 },
 {
 "address":"0x140c4b7f0",
-"symbol":"?QuestMenuUtils_SetDisplayingMiscObjectives@@YAXXZ",
+"symbol":"?QuestMenuUtils_SetDisplayingMiscObjectives@@YAX_N@Z",
 "size":3
 },
 {
@@ -49693,7 +49693,7 @@
 },
 {
 "address":"0x1412c1220",
-"symbol":"?UIUtils_ShowTrainingMenu@ns_UIUtils_ShowTrainingMenu@@YAXXZ",
+"symbol":"?UIUtils_ShowTrainingMenu@ns_UIUtils_ShowTrainingMenu@@YAXPEAVActor@@@Z",
 "size":3
 },
 {
